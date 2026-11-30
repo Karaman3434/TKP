@@ -1,5 +1,12 @@
 /*
-  hareket-tablo.js — TKP.21.11.26-21:35.1671
+  hareket-tablo.js — TKP.30.11.26-07:46.1672
+  (önceki: TKP.21.11.26-21:35.1671)
+  ============================================================
+  GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
+  rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
+  rakam ekranda 13px, 360px'te 12px, PNG'de 16px (RAKAM_HUCRE_STIL / RAKAM_BOYUT_STIL). Ö.F hücresi de aynı rakam yapısında.
+  Eski CSS yamalarına dokunulmadı; satır içi stil onları ezer. Geri alma: bu iki sabit +
+  satirlarHtml içindeki style özniteliklerini kaldırmak yeterli.
   =================
   GÜNCELLEME (04.11.2026, 14:35, Abdullah onayı — mockup üzerinden): BEDELSİZ
   satır gösterimi. TOPLAM sütunu "NUMUNE" yerine "BEDELSİZ" (kırmızı); LİSTE,
@@ -78,10 +85,17 @@ var HareketTablo = (function(){
     return "<span class='belge-para-sayi" + (buyukMu ? " belge-para-sayi--buyuk" : "") + "'>" + sayiStr + "</span><span class='belge-para-birim'>" + birim + "</span>";
   }
 
+  // SAYISAL HÜCRE ÖLÇÜSÜ (30.11.2026, Abdullah onayı): rakam boyutu ve hücre içi üst boşluk
+  // TEK YERDEN, satır içi !important ile verilir; sayfa CSS'lerindeki id'li (send/belge/cart)
+  // kurallar bunu ezemez. Rakam boyutu --rakam-boyut değişkeninden (ekran 13px, ≤380px 12px, PNG 16px;
+  // belge-sayisal-hucre-ortak.css), hücre üst çizgisinden 8px, üstten hizalı.
+  var RAKAM_BOYUT_STIL = "font-size:var(--rakam-boyut,13px)!important;";
+  var RAKAM_HUCRE_STIL = "vertical-align:top!important;padding-top:8px!important;";
+
   // Yeni ortak İSK/NET hücre mimarisi: sayı, ince kısa çizgi ve etiket doğal akışta.
   function birimHucresiHtml(sayiStr, birim, tlHtml){
     var buyukMu = String(sayiStr).indexOf(".") > -1;
-    var degerHtml = "<span class='belge-birim-deger belge-para-sayi" + (buyukMu ? " belge-para-sayi--buyuk" : "") + "'>" + sayiStr + "</span>";
+    var degerHtml = "<span class='belge-birim-deger belge-para-sayi" + (buyukMu ? " belge-para-sayi--buyuk" : "") + "' style='" + RAKAM_BOYUT_STIL + "'>" + sayiStr + "</span>";
     // Birimsiz ADET: boş etiket ve dekoratif çizgi üretme; sayı aynı ortak değer sınıfında kalır.
     if(!birim){
       return "<span class='belge-birim-hucresi belge-birim-hucresi--birimsiz'>" + degerHtml + (tlHtml || "") + "</span>";
@@ -157,9 +171,9 @@ var HareketTablo = (function(){
       if(basit){
         return "<tr class='" + (zeminSinifi||"") + "'>"
           + urunHucre
-          + "<td>" + (u.adet!=null ? u.adet : "-") + "</td>"
-          + (bedelsizMi ? bdlCizgiTd : "<td>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl)+"</span>" : "-") + "</td>")
-          + "<td class='belge-td-toplam'>" + toplamHucreIcerik + "</td>"
+          + "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
+          + (bedelsizMi ? bdlCizgiTd : "<td style='" + RAKAM_HUCRE_STIL + "'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl)+"</span>" : "-") + "</td>")
+          + "<td class='belge-td-toplam' style='" + RAKAM_HUCRE_STIL + "'>" + toplamHucreIcerik + "</td>"
           + "</tr>";
       }
       var primHucre;
@@ -169,18 +183,18 @@ var HareketTablo = (function(){
       // ("BDLSİZ") çevrildi; bu da tek başına sığmadığı için nowrap +
       // küçük font (.belge-td-prim-bedelsiz) ile sarmalandı.
       else if(u.ozelEtiket === "bedelsiz"){ primHucre = bdlYazi; }
-      else if(u.iskonto>60){ primHucre = "Ö.F"; }
+      else if(u.iskonto>60){ primHucre = "<span class='belge-td-prim-tek belge-mail-rakam-stack'><span class='belge-birim-deger' style='" + RAKAM_BOYUT_STIL + "'>Ö.F</span></span>"; }
       else { primHucre = "<span class='belge-td-prim-tek belge-mail-rakam-stack'>" + birimHucresiHtml(Math.round(h.mudurPrimTL).toLocaleString("tr-TR"),"TL") + "</span>"; }
       return "<tr class='" + (zeminSinifi||"") + "'>"
         + "<td class='belge-td-sira'>" + (i+1) + "</td>"
         + urunHucre
-        + "<td class='belge-rakam-hucre'><span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
+        + "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
         + (bedelsizMi ? bdlCizgiTd + bdlCizgiTd + bdlCizgiTd : (
-            "<td class='belge-rakam-hucre'><span class='belge-mail-rakam-stack'>" + (u.listeFiyat!=null ? birimHucresiHtml(fmt(u.listeFiyat),"EURO") : "-") + "</span></td>"
-          + "<td class='belge-rakam-hucre'><span class='belge-mail-rakam-stack'>" + (iskYuz100 ? "-" : (u.iskonto!=null ? "<span class='belge-isk-metin'>"+birimHucresiHtml(u.iskonto,"%")+"</span>" : "-")) + "</span></td>"
-          + "<td class='belge-rakam-hucre'><span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl)+"</span>" : "-") + "</span></td>"))
-        + "<td class='belge-td-toplam belge-rakam-hucre'><span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
-        + (primGizli ? "" : "<td class='belge-td-prim'>" + primHucre + "</td>")
+            "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + (u.listeFiyat!=null ? birimHucresiHtml(fmt(u.listeFiyat),"EURO") : "-") + "</span></td>"
+          + "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + (iskYuz100 ? "-" : (u.iskonto!=null ? "<span class='belge-isk-metin'>"+birimHucresiHtml(u.iskonto,"%")+"</span>" : "-")) + "</span></td>"
+          + "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl)+"</span>" : "-") + "</span></td>"))
+        + "<td class='belge-td-toplam belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
+        + (primGizli ? "" : "<td class='belge-td-prim' style='" + RAKAM_HUCRE_STIL + "'>" + primHucre + "</td>")
         + "</tr>";
     }).join("");
   }

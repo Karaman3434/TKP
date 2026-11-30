@@ -1,7 +1,16 @@
-/* TKP — SAYISAL HÜCRE GEOMETRİSİ: TEK KANONİK KURAL
+/* TKP — SAYISAL HÜCRE GEOMETRİSİ: TEK KANONİK KURAL — TKP.30.11.26-07:46.1672
    Beş görünüm: İşlem Önizleme, Ürün Bul/Sepet, Gönder, PNG Mail, PNG WhatsApp.
-   Sayısal hücre rakamı: 16px; üst çizgiden 8px.
+   Sayısal hücre rakamı: ekranda 13px (≤380px: 12px), PNG'de 16px (--rakam-boyut);
+   üst çizgiden 8px; üstten hizalı; etiket aralığı 3px.
+   (30.11.2026) Üst boşluk ve boyut ayrıca hareket-tablo.js'te satır içi !important ile
+   kilitlidir (boyut --rakam-boyut değişkenini okur); bu dosya değişkeni ve etiket
+   aralığı/akış kurallarını taşır. 16px telefon ekranına sığmadığı için ekranda küçüldü.
    Renk/başlık tasarımı belge-style.css içinde ayrı tutulur. */
+
+/* Rakam boyutu değişkeni (hareket-tablo.js satır içi stili okur) */
+:root{--rakam-boyut:13px;}                       /* ekran: 411px ve üstü */
+@media (max-width:380px){:root{--rakam-boyut:12px;}} /* dar ekran (S22 = 360px) */
+#belgeGorselAlani{--rakam-boyut:16px;}            /* PNG: 600px sabit genişlik, 16px sığar */
 
 /* Standart tabloda ADET, LİSTE, İSK, NET, TOPLAM, PRİM (3–8) */
 .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(3),
@@ -17,7 +26,7 @@
 .belge-urun-tablo.belge-urun-tablo--basit tbody td:nth-child(4) {
   box-sizing:border-box!important;
   text-align:center!important;
-  vertical-align:middle!important;
+  vertical-align:top!important;
   padding-top:8px!important;
 }
 
@@ -35,7 +44,7 @@
 .belge-urun-tablo.belge-urun-tablo--basit tbody td:nth-child(3) .rozet-net,
 .belge-urun-tablo.belge-urun-tablo--basit tbody td:nth-child(4) .belge-mail-rakam-stack {
   display:flex!important; flex-direction:column!important; align-items:center!important;
-  justify-content:center!important; gap:0!important; position:static!important;
+  justify-content:flex-start!important; gap:0!important; position:static!important;
   inset:auto!important; transform:none!important; float:none!important; width:100%!important;
   height:auto!important; min-height:0!important; margin:0!important; padding:0!important;
   overflow:visible!important; box-sizing:border-box!important; text-align:center!important;
@@ -52,7 +61,7 @@
   box-sizing:border-box!important;
 }
 
-/* Altı sayısal sütunun tek rakam ölçüsü: 16px */
+/* Altı sayısal sütunun tek rakam ölçüsü: --rakam-boyut (hareket-tablo.js satır içi stili esas alınır) */
 .belge-urun-tablo tbody td:nth-child(3) .belge-birim-deger,
 .belge-urun-tablo tbody td:nth-child(4) .belge-birim-deger,
 .belge-urun-tablo tbody td:nth-child(5) .belge-birim-deger,
@@ -64,20 +73,20 @@
 .belge-urun-tablo.belge-urun-tablo--basit tbody td:nth-child(4) .belge-birim-deger {
   display:block!important; position:static!important; width:auto!important; height:auto!important;
   min-height:0!important; margin:0!important; padding:0!important; transform:none!important;
-  line-height:1.15!important; font-size:16px!important; font-weight:800!important;
+  line-height:1.15!important; font-size:var(--rakam-boyut,13px)!important; font-weight:800!important;
   text-align:center!important; white-space:nowrap!important;
   font-variant-numeric:tabular-nums!important;
 }
 
 /* Etiket/birim satırları; ölçüler rakam ölçüsünden ayrı */
 .belge-urun-tablo .belge-birim-cizgi {
-  display:block!important; position:static!important; flex:none!important; width:40%!important;
-  height:1px!important; min-height:1px!important; margin:1px auto!important; padding:0!important;
+  display:none!important; position:static!important; flex:none!important; width:40%!important;
+  height:1px!important; min-height:1px!important; margin:0 auto!important; padding:0!important;
   border:0!important; box-shadow:none!important; background:rgba(255,255,255,.58)!important;
 }
 .belge-urun-tablo .belge-birim-etiket {
   display:block!important; position:static!important; width:auto!important; height:auto!important;
-  min-height:0!important; margin:0!important; padding:0!important; transform:none!important;
+  min-height:0!important; margin:3px 0 0!important; padding:0!important; transform:none!important;
   line-height:1.1!important; font-size:9px!important; font-weight:800!important;
   text-align:center!important; white-space:nowrap!important;
 }
