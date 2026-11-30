@@ -1,5 +1,5 @@
 /*
-  customer-render.js — TKP.16.11.26-13:58.1654
+  customer-render.js — TKP.30.11.26-12:49.1673
   GÜNCELLEME (27.10.2026, Abdullah onayı — ana sayfa mini arama özelliği):
   "?musteriAc=<id-veya-ad>" parametresiyle buraya gelinirse, ilgili müşteri
   bulunup GERÇEK hızlı pencere (hizliPencereyiAc) otomatik açılır — bkz.
@@ -34,7 +34,7 @@ function cmIslemPopupAc(musteri, devam, yedek){
   }
   if(typeof IslemPopup !== "undefined"){ popupAc(); return; }
   var s = document.createElement("script");
-  s.src = "islem-popup.js?v=TKP.23.11.26-DELIVERY-TOGGLE-02";
+  s.src = "islem-popup.js?v=TKP.30.11.26-12:49.1673";
   s.onload = popupAc;
   s.onerror = function(){ hataGoster("İşlem penceresi dosyası yüklenemedi. Eski tasarıma geçiş engellendi."); };
   document.body.appendChild(s);
@@ -48,7 +48,7 @@ function cmAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(cmAbkModulYukleniyor) return;
   cmAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.16.11.26-13:58.1654";
+  s.src = "acik-belge-kontrol.js?v=TKP.30.11.26-12:49.1673";
   s.onload = function(){
     cmAbkModulYukleniyor = false;
     cmAbkModulBekleyenler.forEach(function(fn){ fn(); });

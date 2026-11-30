@@ -1,5 +1,7 @@
 /*
-  send-data.js — TKP.08.11.26-22:53.1517
+  send-data.js — TKP.30.11.26-12:49.1673
+  (30.11.2026: cariSnapshotOlustur, İşlem Yap panelinde seçilen işleme özel vade/fatura/kargo'yu snapshot'a yazar)
+  (önceki: TKP.08.11.26-22:53.1517)
   ============
   TEK görevi: sepeti + seçili müşteriyi + belge türünü alıp Firebase
   arşivine ESKİ UYGULAMAYLA UYUMLU bir kayıt yazmak. Uyumluluk önemli:
@@ -162,6 +164,18 @@ var SendData = (function(){
   }
 
 
+  // İŞLEME ÖZEL KOŞUL (30.11.2026): İşlem Yap panelinde seçilen vade/fatura/kargo (weiconv2_secili_iletisim'deki
+  // vadeOzel/faturaOzel/kargoOzel), YALNIZ aynı müşteri için uygulanır. Yoksa null.
+  function ozelKosulOku(musteri){
+    try{
+      var sk = JSON.parse(localStorage.getItem('weiconv2_secili_iletisim')||'{}');
+      if(sk && musteri && sk.musteriId && sk.musteriId === musteri.id && (sk.vadeOzel || sk.faturaOzel || sk.kargoOzel)){
+        return {vade:String(sk.vadeOzel||''), fatura:String(sk.faturaOzel||''), kargo:String(sk.kargoOzel||'')};
+      }
+    }catch(e){}
+    return null;
+  }
+
   // Snapshot: her yeni işlem için Cari bilgilerini bağımsız kayda sabitle.
   function cariSnapshotOlustur(musteri, adresler, ekSecenek){
     // Aşama ilerlet/tekrar akışında kaynak snapshot varsa tarihsel Cari bilgisi korunur.
@@ -173,6 +187,8 @@ var SendData = (function(){
     if(typeof IslemCariSnapshot === "undefined") return null;
     var secilen = adresler || {};
     var ek = {teslimatSecildi:!!secilen.teslimatAdresi,yetkililerSecildi:!!(secilen.yetkililer&&secilen.yetkililer.length),notSecildi:false};
+    var oz = ozelKosulOku(musteri);
+    if(oz) ek.ozelKosul = oz;
     var r = IslemCariSnapshot.musteridenOlustur(musteri,secilen,ek);
     if(r && r.gecerli) return r.snapshot;
 
@@ -277,6 +293,14 @@ var SendData = (function(){
               var eskiKayit = liste[eslesenIdx];
               // Snapshot tarihsel Cari verisidir: revize sırasında master'dan yeniden alınmaz.
               // Mevcut snapshot varsa revize sırasında aynen korunur. Legacy kayıtlar snapshot ile geriye dönük doldurulmaz.
+              // İSTİSNA (30.11.2026): bu kayıtta İşlem Yap panelinden işleme özel vade/fatura/kargo seçildiyse yalnız o alanlar güncellenir.
+              var ozRev = ozelKosulOku(musteri);
+              if(ozRev && eskiKayit.transactionCustomerInfo){
+                var sn = eskiKayit.transactionCustomerInfo;
+                ["vade","fatura","kargo"].forEach(function(a){
+                  if(ozRev[a]){ sn[a] = ozRev[a]; if(!sn.ozelKosul) sn.ozelKosul = {}; sn.ozelKosul[a] = true; }
+                });
+              }
               var eskiToplam = (eskiKayit.urunler||[]).reduce(function(s,u){ return s+(u.toplamEuro||0); }, 0);
               if(!eskiKayit.revizeGecmisi) eskiKayit.revizeGecmisi = [];
               eskiKayit.revizeGecmisi.push({ts: eskiKayit.revizeZamani||eskiKayit.ts, toplamEuro:eskiToplam, urunSayisi:(eskiKayit.urunler||[]).length});

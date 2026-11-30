@@ -1,5 +1,7 @@
 /*
-  vade-takip-data.js — TKP.11.11.26-18:32.1577
+  vade-takip-data.js — TKP.30.11.26-12:49.1673
+  (30.11.2026: işleme özel vade — snapshot.ozelKosul.vade varsa vade günü o işlemin snapshot'ından okunur)
+  (önceki: TKP.11.11.26-18:32.1577)
   ========================================
   FATURA · VADE · ÖDEME TAKİBİ — merkezi hesaplama modülü.
 
@@ -66,7 +68,10 @@ var VadeTakip = (function(){
   // Tek bir sipariş kaydını, müşterisiyle birlikte, hesaplanmış vade
   // bilgileriyle döndürür. musteri null/vadesizse durum "vadesiz" olur.
   function ogeOlustur(k, musteri){
-    var vadeGun = vadeGunSayisi(musteri);
+    // İşleme özel vade (İşlem Yap paneli): snapshot'ta ozelKosul.vade işaretliyse o işlemin kendi vadesi; yoksa müşteri kartındaki.
+    var snap = k.transactionCustomerInfo;
+    var vadeGun = (snap && snap.ozelKosul && snap.ozelKosul.vade) ? vadeGunSayisi({vade: snap.vade}) : null;
+    if(vadeGun === null) vadeGun = vadeGunSayisi(musteri);
     var kesimBasi = gunBasi(k.ts);
     var odendi = !!k.odendi;
     var oge = {

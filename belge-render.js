@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.16.11.26-PRIM-PREVIEW-01
+  belge-render.js — TKP.30.11.26-12:49.1673
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -495,7 +495,7 @@ function bhpIslemPopupAc(musteri, devam, yedek){
   var kart = document.getElementById("bhpPencere");
   if(typeof IslemPopup !== "undefined"){ IslemPopup.ac(musteri, devam, {kart: kart}); return; }
   var s = document.createElement("script");
-  s.src = "islem-popup.js?v=TKP.23.11.26-DELIVERY-SELECTION-01";
+  s.src = "islem-popup.js?v=TKP.30.11.26-12:49.1673";
   s.onload = function(){ IslemPopup.ac(musteri, devam, {kart: kart}); };
   s.onerror = function(){ if(typeof yedek === "function") yedek(); };
   document.body.appendChild(s);
@@ -509,7 +509,7 @@ function bhpAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(bhpAbkModulYukleniyor) return;
   bhpAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.16.11.26-13:58.1654";
+  s.src = "acik-belge-kontrol.js?v=TKP.30.11.26-12:49.1673";
   s.onload = function(){
     bhpAbkModulYukleniyor = false;
     bhpAbkModulBekleyenler.forEach(function(fn){ fn(); });

@@ -190,6 +190,13 @@ function secimKayitNesnesi(){
   var o = {fatura: secimler.fatura, teslimat: secimler.teslimat, yetkili: secimler.yetkili};
   var m = musteriVerisi;
   if(m && m.id) o.musteriId = m.id;
+  // İşleme özel vade/fatura/kargo (İşlem Yap paneli) bu sayfadaki seçim yenilenince kaybolmasın (30.11.2026).
+  try{
+    var eskiSecim = JSON.parse(localStorage.getItem("weiconv2_secili_iletisim") || "{}");
+    if(eskiSecim && m && m.id && eskiSecim.musteriId === m.id){
+      ["vadeOzel","faturaOzel","kargoOzel"].forEach(function(a){ if(eskiSecim[a]) o[a] = eskiSecim[a]; });
+    }
+  }catch(e){}
   if(secimTohum && secimTohum.yetkili === secimler.yetkili && Array.isArray(secimTohum.yetkililer)){
     o.yetkililer = secimTohum.yetkililer.slice();
     if(Array.isArray(secimTohum.yetkiliIsimleri)) o.yetkiliIsimleri = secimTohum.yetkiliIsimleri.slice();

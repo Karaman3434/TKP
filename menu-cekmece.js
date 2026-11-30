@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.21.11.26-21:35.1671
+// menu-cekmece.js — TKP.30.11.26-12:49.1673
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -632,7 +632,7 @@ function mcIslemPopupAc(musteri, devam, yedek){
   }
   if(typeof IslemPopup !== "undefined"){ popupAc(); return; }
   var s = document.createElement("script");
-  s.src = "islem-popup.js?v=TKP.23.11.26-DELIVERY-SELECTION-01";
+  s.src = "islem-popup.js?v=TKP.30.11.26-12:49.1673";
   s.onload = popupAc;
   s.onerror = function(){ mcIslemPopupYuklemeHatasi("İşlem penceresi dosyası yüklenemedi. Eski tasarıma geçiş engellendi."); };
   document.body.appendChild(s);
@@ -646,7 +646,7 @@ function mcAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(mcAbkModulYukleniyor) return;
   mcAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.16.11.26-13:58.1654";
+  s.src = "acik-belge-kontrol.js?v=TKP.30.11.26-12:49.1673";
   s.onload = function(){
     mcAbkModulYukleniyor = false;
     mcAbkModulBekleyenler.forEach(function(fn){ fn(); });
