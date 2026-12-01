@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.30.11.26-12:49.1673
+  belge-render.js — TKP.01.12.26-07:07.1674
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak

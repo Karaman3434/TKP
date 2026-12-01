@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.30.11.26-12:49.1673
+// menu-cekmece.js — TKP.01.12.26-07:07.1674
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -106,28 +106,18 @@
 // href: doğrudan bağlantı (altMenu YOKSA).
 // altMenu: DRAWER_ALT_MENULERI'ndeki anahtar (tıklayınca yana panel açılır).
 var MC_OGELER = [
-  // DEĞİŞİKLİK (26.10.2026, Abdullah onayı — mockup üzerinden): "Ürün Bul"
-  // artık diğer satırların çoğu gibi doğrudan linke gitmiyor — "Müşteri"
-  // satırındaki AYNI mekanizmayla (altMenu) küçük bir alt menü açıyor
-  // (bkz. DRAWER_ALT_MENULERI.urun). Etiket de "Ürün" olarak kısaltıldı —
-  // açılan alt menünün başlığı zaten "Ürün Bul" diyor, iki seviyede aynı
-  // metni tekrar etmemek için.
-  // EKLENDİ (27.10.2026): miniArama — bu satırın yanına inline arama kutusu
-  // basar (bkz. mcOgeHtml). "urun" satırında AYRICA miniAramaIzin ile ince
-  // taneli bir izin kontrolü var — Ürün Bul sayfasının KENDİSİNDE arama
-  // kutusu "sepetAramaGoster" iznine bağlı (bkz. urun-arama.js uaIzinleriUygula);
-  // bu izin kapalıyken drawer kısayolu sayfadan DAHA FAZLA yetki vermemeli,
-  // o yüzden aynı anahtar burada da kontrol ediliyor (yoksa satır eski
-  // haline / sadece altMenu'ye düşer). Müşteri'de böyle ince bir alt izin
-  // yok (customer.html'de arama herkese "musteriBul" ile açık).
-  { anahtarlar: ["sepet"], ikon: "🔍", renk: "#5dade2", etiket: "Ürün", altMenu: "urun", miniArama: "urun", miniAramaIzin: "sepetAramaGoster" },
-  { anahtarlar: ["musteriBul"], ikon: "👥", renk: "#5dade2", etiket: "Müşteri", altMenu: "musteri", miniArama: "musteri" },
-  { anahtarlar: ["islemGecmisi"], ikon: "🕐", etiket: "Son İşlemler", href: "son-islemler.html" },
-  { anahtarlar: ["markaKarsilastirma"], ikon: "🔄", renk: "#5dade2", etiket: "Marka Karşılaştırma", href: "marka-karsilastirma.html" },
-  { anahtarlar: ["raporlar", "satisListesi", "hareketler", "ziyaret", "takipGerekenler"], ikon: "📊", renk: "#f5b041", etiket: "Raporlar", altMenu: "raporlar" },
-  { anahtarlar: ["vadeTakip"], ikon: "📄", etiket: "Ödeme Takip", href: "vade-takip.html" },
-  { anahtarlar: ["kmTakip"], ikon: "🚗", renk: "#ec7063", etiket: "Araç KM", altMenu: "arackm", aracKmDurum: true },   // 11.11.2026 (Abdullah): Araç KM, Kişisel sekmesinin hemen üst satırına taşındı
-  { anahtarlar: ["maasHesaplama", "netMaasHesaplama", "avansTakibi", "odenebilirKomisyon"], ikon: "🔒", renk: "#f5c451", etiket: "Kişisel", altMenu: "kisisel" }
+  // 30.11.2026 (üst açılır menü): her satırın tur'u yeni panelde nerede çizileceğini belirler —
+  //   "arama" = tam genişlik arama satırı (sol ▾ = alt menü), "tus" = 3'lü tuş ızgarası, "km" = KM kartı.
+  //   ikon = MC_MENU_IKON anahtarı. İzin kuralları (anahtarlar/miniAramaIzin) AYNEN korundu.
+  //   "Marka Karşılaştırma" etiketi Abdullah'ın tasarımındaki gibi "Karşılaştırma Tablosu" oldu (href aynı).
+  { anahtarlar: ["sepet"], tur: "arama", ikon: "urun", etiket: "Ürün", yer: "Ürün Arama Motoru…", altMenu: "urun", miniArama: "urun", miniAramaIzin: "sepetAramaGoster" },
+  { anahtarlar: ["musteriBul"], tur: "arama", ikon: "musteri", etiket: "Müşteri", yer: "Müşteri Arama Motoru…", altMenu: "musteri", miniArama: "musteri" },
+  { anahtarlar: ["islemGecmisi"], tur: "tus", ikon: "son", etiket: "Son İşlemler", href: "son-islemler.html" },
+  { anahtarlar: ["markaKarsilastirma"], tur: "tus", ikon: "kars", etiket: "Karşılaştırma Tablosu", href: "marka-karsilastirma.html" },
+  { anahtarlar: ["raporlar", "satisListesi", "hareketler", "ziyaret", "takipGerekenler"], tur: "tus", ikon: "rap", etiket: "Raporlar", altMenu: "raporlar" },
+  { anahtarlar: ["vadeTakip"], tur: "tus", ikon: "odeme", etiket: "Ödeme Takip", href: "vade-takip.html" },
+  { anahtarlar: ["kmTakip"], tur: "km", etiket: "Araç KM", altMenu: "arackm", aracKmDurum: true },
+  { anahtarlar: ["maasHesaplama", "netMaasHesaplama", "avansTakibi", "odenebilirKomisyon"], tur: "tus", ikon: "kisisel", etiket: "Kişisel", altMenu: "kisisel" }
 ];
 var MC_ANASAYFA_ANAHTAR = "anaSayfa";
 
@@ -196,7 +186,7 @@ var DRAWER_ALT_MENULERI = {
 // yüklemeden. mcAracKmDurumMetni null ise (hiç kayıt yoksa) satır eski
 // haliyle (tek satır) görünür.
 var AY_ADLARI_KISA_MC = ["", "Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-var mcAracKmDurumMetni = null;
+var mcAracKmDurumMetni = null;   // 30.11.2026: artık {tarih:"26.11.2026", saat:"17:24", km:"86.430"} nesnesi (veya null)
 
 function mcAracKmDurumunuGetir(){
   try{
@@ -210,10 +200,10 @@ function mcAracKmDurumunuGetir(){
       });
       if(enSonAnahtar){
         var parcalar = enSonAnahtar.split("-");
-        var gun = parseInt(parcalar[2], 10);
-        var ay = parseInt(parcalar[1], 10);
+        var tarihMetni = String(parseInt(parcalar[2], 10)).padStart(2, "0") + "." + String(parseInt(parcalar[1], 10)).padStart(2, "0") + "." + parcalar[0];
         var kmMetni = Number(kayitlar[enSonAnahtar].km).toLocaleString("tr-TR");
-        mcAracKmDurumMetni = gun + " " + AY_ADLARI_KISA_MC[ay] + " · KM Girildi (" + kmMetni + ")";
+        var saat = String(kayitlar[enSonAnahtar].saat || "");
+        mcAracKmDurumMetni = { tarih: tarihMetni, saat: /^\d{1,2}:\d{2}$/.test(saat) ? saat : "", km: kmMetni };
       } else {
         mcAracKmDurumMetni = null;
       }
@@ -352,16 +342,35 @@ function mcMiniSonucKapat(){
   if(tipMenu) tipMenu.hidden = true;
 }
 
-// altMenuAc'daki kenar-taşma kontrolüyle AYNI formül (hem yatay hem dikey).
+// Sonuç paneli, ilgili arama satırının (.mm-ara) hemen altına, menü panelinin sol kenarıyla hizalı açılır.
 function mcMiniSonucKonumla(input){
-  var panel=mcMiniAramaPanel;if(!panel||!input)return;
-  if(panel.classList.contains("as-drawer-mini-sonuc-panel--aksiyon")){var drawer=document.querySelector(".as-drawer"),dr=drawer?drawer.getBoundingClientRect():null,w=Math.min(window.innerWidth*.5625,285,window.innerWidth-16),left=dr?(dr.left+dr.width*.5):Math.max(8,(window.innerWidth-w)/2);if(left+w>window.innerWidth-8)left=window.innerWidth-w-8;if(left<8)left=8;panel.style.width=w+"px";panel.style.left=left+"px";
-    /* Aksiyon paneli müşteri arama kutusunun altından başlar (ürün arama kutusu değil). */
-    var musteriInput=document.querySelector("#mcMusteriAra, #mcMusteriArama, input[data-mc-musteri], .mc-musteri-arama input, [data-mc-role='musteri-search'] input");
-    var musteriAlan=musteriInput?musteriInput.closest(".mc-musteri-arama, .mc-arama-grup, .mc-hizli-arama-musteri, [data-mc-role='musteri-search']")||musteriInput:musteriInput;
-    var mr=musteriAlan?musteriAlan.getBoundingClientRect():null;
-    panel.style.top=mr?(mr.bottom+6)+"px":"50%";panel.style.transform=mr?"none":"translateY(-50%)";panel.style.maxHeight=mr?Math.max(120,window.innerHeight-mr.bottom-12)+"px":"calc(100vh - 24px)";return;}
-  panel.style.transform="none";var rect=input.getBoundingClientRect(),pw=panel.offsetWidth,sol=rect.left;if(sol+pw>window.innerWidth-8)sol=window.innerWidth-pw-8;if(sol<8)sol=8;var ust=rect.bottom+4,ph=panel.offsetHeight;if(ust+ph>window.innerHeight-8)ust=window.innerHeight-ph-8;if(ust<8)ust=8;panel.style.left=sol+"px";panel.style.top=ust+"px";
+  var panel = mcMiniAramaPanel; if(!panel || !input) return;
+  var satir = (input.closest && input.closest(".mm-ara")) || input;
+  var sr = satir.getBoundingClientRect();
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var aksiyon = panel.classList.contains("as-drawer-mini-sonuc-panel--aksiyon");
+  panel.style.transform = "none";
+  if(aksiyon){
+    // Müşteri işlem penceresi: arama satırının altında, yatayda ortalı; sığmazsa menünün üst kenarına (üst barın altına) kadar yukarı çıkar.
+    var w = Math.min(300, vw - 16);
+    panel.style.setProperty("width", w + "px", "important");
+    var barAlt = parseInt((document.getElementById("asDrawerOverlay") || {style:{}}).style.top, 10) || 0;
+    var h = panel.offsetHeight;
+    var ust = sr.bottom + 6;
+    if(ust + h > vh - 8) ust = Math.max(barAlt + 8, vh - h - 8);
+    panel.style.left = Math.max(8, (vw - w) / 2) + "px";
+    panel.style.top = ust + "px";
+    panel.style.setProperty("max-height", Math.max(160, vh - ust - 8) + "px", "important");
+    return;
+  }
+  panel.style.removeProperty("width");
+  var w2 = Math.min(430, vw - 16);
+  panel.style.width = w2 + "px";
+  var sol = sr.left; if(sol + w2 > vw - 8) sol = vw - 8 - w2; if(sol < 8) sol = 8;
+  var ust2 = sr.bottom + 6;
+  panel.style.left = sol + "px";
+  panel.style.top = ust2 + "px";
+  panel.style.maxHeight = Math.max(140, vh - ust2 - 12) + "px";
 }
 
 // ---- Ürün sonuçları: urun-arama.js uaSonuclariCiz ile AYNI satır/izin
@@ -713,8 +722,7 @@ function mcPopoverGeriAc(m){
     (function dene(){
       deneme++;
       var inp = document.querySelector("[data-mini-arama='musteri']");
-      var drawer = document.getElementById("asDrawer");
-      var hazir = inp && inp.getBoundingClientRect().height > 0 && drawer && drawer.getBoundingClientRect().left >= -1;
+      var hazir = inp && inp.getBoundingClientRect().height > 0 && asDrawerAcikMi();
       if(!hazir){ if(deneme < 30) setTimeout(dene, 100); return; }
       mcMusteriModulunuYukle(function(){
         // Müşteri listesi Firebase'den biraz geç gelebilir — kısa süre beklenir,
@@ -855,10 +863,11 @@ function altMenuKapat(){
   var panel = document.getElementById("asDrawerAltMenu");
   if(!panel) return;
   panel.hidden = true;
-  if(mcAltMenuAcikTetikleyici) mcAltMenuAcikTetikleyici.classList.remove("as-drawer-oge--acik");
+  if(mcAltMenuAcikTetikleyici) mcAltMenuAcikTetikleyici.classList.remove("mm-acik");
   mcAltMenuAcikTetikleyici = null;
 }
 
+// Alt menü: dokunulan tuşun ALTINDA küçük açılır liste (yandan panel DEĞİL). Tuşa tekrar dokunmak kapatır.
 function altMenuAc(anahtar, tetikleyiciEl){
   try{
     var tanim = DRAWER_ALT_MENULERI[anahtar];
@@ -867,56 +876,131 @@ function altMenuAc(anahtar, tetikleyiciEl){
     altMenuKapat();
 
     var panel = document.getElementById("asDrawerAltMenu");
-    document.getElementById("asDrawerAltMenuBaslik").textContent = tanim.baslik;
     document.getElementById("asDrawerAltMenuListe").innerHTML = tanim.ogeler.filter(function(o){
       return !o.izin || mcIzinliMi([o.izin]);
     }).map(function(o){
-      return "<a class='as-drawer-altmenu-oge" + (o.sinif ? " " + o.sinif : "") + "' href='" + o.href + "'>"
-        + "<span class='as-drawer-altmenu-oge-ikon' aria-hidden='true'>" + o.ikon + "</span>"
+      return "<a class='mm-pop-oge" + (o.sinif ? " " + o.sinif : "") + "' href='" + o.href + "'>"
+        + "<span class='mm-pop-ikon' aria-hidden='true'>" + o.ikon + "</span>"
         + "<span>" + o.etiket + "</span></a>";
     }).join("");
 
     panel.hidden = false;
     var rect = tetikleyiciEl.getBoundingClientRect();
-    var panelGenislik = panel.offsetWidth;
-    var sol = rect.right + 6;
-    if(sol + panelGenislik > window.innerWidth - 8){ sol = window.innerWidth - panelGenislik - 8; }
+    var pw = panel.offsetWidth, ph = panel.offsetHeight;
+    var sol = rect.left;
+    if(sol + pw > window.innerWidth - 8) sol = window.innerWidth - 8 - pw;
     if(sol < 8) sol = 8;
-    var ust = rect.top;
-    var panelYukseklik = panel.offsetHeight;
-    if(ust + panelYukseklik > window.innerHeight - 8){ ust = window.innerHeight - panelYukseklik - 8; }
-    if(ust < 8) ust = 8;
+    var ust = rect.bottom + 8;
+    var yukari = false;
+    if(ust + ph > window.innerHeight - 8){ ust = Math.max(8, rect.top - ph - 8); yukari = true; }
+    panel.classList.toggle("mm-pop--yukari", yukari);
     panel.style.left = sol + "px";
     panel.style.top = ust + "px";
+    panel.style.setProperty("--mm-ok", Math.max(10, Math.min(pw - 24, rect.left + rect.width / 2 - sol - 7)) + "px");
 
-    tetikleyiciEl.classList.add("as-drawer-oge--acik");
+    tetikleyiciEl.classList.add("mm-acik");
     mcAltMenuAcikTetikleyici = tetikleyiciEl;
   }catch(e){ if(typeof hataGoster === "function") hataGoster("Alt menü açılamadı: " + e.message); }
 }
 
+// Panelin üst kenarı = sabit üst barın (Geri/Beklet/Kapat/Kaydet/Gönder) alt kenarı; üst bar açık/kullanılabilir kalır.
+function mcMenuUstKonumla(){
+  var bar = document.querySelector(".app-ust-sabit") || document.querySelector(".ub-bar");
+  var ov = document.getElementById("asDrawerOverlay");
+  if(!ov) return;
+  var alt = bar ? Math.round(bar.getBoundingClientRect().bottom) : 0;
+  if(!(alt > 0)) alt = 0;
+  ov.style.top = alt + "px";
+}
+
+function asDrawerAcikMi(){
+  var ov = document.getElementById("asDrawerOverlay");
+  return !!(ov && !ov.hidden);
+}
+
 function asDrawerAc(){
   try{
+    mcMenuKur();
     var overlay = document.getElementById("asDrawerOverlay");
-    var drawer = document.getElementById("asDrawer");
-    if(!overlay || !drawer) return;
+    if(!overlay) return;
+    mcMenuUstKonumla();
+    // Kimlik doğrulama olayı menü bağlanmadan önce geçtiyse liste boş kalmasın: açılışta boşsa şimdi bas.
+    var tuslarEl = document.getElementById("mmTuslar");
+    if(tuslarEl && !tuslarEl.children.length) mcDrawerListesiOlustur();
     overlay.hidden = false;
     document.body.classList.add("as-drawer-kilit");
-    requestAnimationFrame(function(){ drawer.classList.add("as-drawer--acik"); });
   }catch(e){ if(typeof hataGoster === "function") hataGoster("Menü açılamadı: " + e.message); }
 }
 function asDrawerKapat(){
   try{
     var overlay = document.getElementById("asDrawerOverlay");
-    var drawer = document.getElementById("asDrawer");
-    if(!overlay || !drawer) return;
-    // 11.11.2026: çekmece kapanırken İşlem Seç popup'ı + tip listesi de kapanır (✕ = hepsi).
+    if(!overlay) return;
+    // Menü kapanırken İşlem Seç popup'ı + tip listesi + alt menü + arama sonuçları da kapanır.
     try{ if(typeof IslemPopup !== "undefined") IslemPopup.kapat(); }catch(e){}
     altMenuKapat();
     mcMiniSonucKapat();
-    drawer.classList.remove("as-drawer--acik");
+    overlay.hidden = true;
     document.body.classList.remove("as-drawer-kilit");
-    setTimeout(function(){ overlay.hidden = true; }, 250);
   }catch(e){}
+}
+
+// ============================================================================
+// ÜST AÇILIR MENÜ PANELİ (30.11.2026, Abdullah onayı — mockup üzerinden:
+// "Ok tmm onaylıyorum kodlayalım canlıya"). Eski YANDAN açılan çekmece
+// kaldırıldı; menü artık üst barın (Geri/Beklet/Kapat/Kaydet/Gönder) HEMEN
+// ALTINDAN aşağı açılan tek bir panel. Panelin HTML'i ~43 sayfada kopya
+// DEĞİL, BURADA tek yerden üretiliyor (mcMenuKur). Menü ögeleri/izinler/arama
+// davranışı AYNI kaldı (MC_OGELER, DRAWER_ALT_MENULERI). Kimlikler (asDrawerOverlay,
+// asDrawer, asDrawerIsim, asDrawerEposta, asDrawerAnaSayfa, versiyonEtiketi,
+// btnAsCikis, btnAsKullaniciDuzenle, asAyarlarHataRozeti) eski ad ile korundu —
+// home-render.js / surum-takip.js / ust-bar-davranis.js buna bağlı.
+// Kapatma: panelin dışına (karartılan alana) dokun veya üstteki Menü tuşuna
+// tekrar bas. Alt menüler (Raporlar/Kişisel/KM/Ürün/Müşteri ▾) yandan panel
+// DEĞİL, dokunulan tuşun altında küçük açılır liste.
+// ============================================================================
+var MC_MENU_IKON = {
+  urun: "<svg viewBox='0 0 24 24'><path d='M12 2l9 5v10l-9 5-9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/></svg>",
+  musteri: "<svg viewBox='0 0 24 24'><circle cx='9' cy='8' r='3.2'/><circle cx='17' cy='9.5' r='2.5'/><path d='M2.5 20c0-3.6 2.8-6 6.5-6s6.5 2.4 6.5 6M15.5 14.4c3.4-.5 6 1.3 6 5'/></svg>",
+  ara: "<svg viewBox='0 0 24 24'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg>",
+  son: "<svg viewBox='0 0 24 24'><rect x='3' y='3' width='14' height='18' rx='2'/><path d='M7 8h6M7 12h4'/><circle cx='17' cy='17' r='5' style='fill:#0a56a8'/><path d='M17 14.5V17l1.8 1.2'/></svg>",
+  kars: "<svg viewBox='0 0 24 24'><path d='M4 8h14l-3-3M20 16H6l3 3'/></svg>",
+  rap: "<svg viewBox='0 0 24 24'><path d='M4 20V14M10 20V9M16 20V4M22 20H2'/></svg>",
+  odeme: "<svg viewBox='0 0 24 24'><path d='M6 2h9l4 4v16H6z'/><path d='M9 11h7M9 15h7M9 7h3'/></svg>",
+  kisisel: "<svg viewBox='0 0 24 24'><rect x='2.5' y='4.5' width='19' height='15' rx='2.5'/><circle cx='8.5' cy='10.5' r='2.2'/><path d='M5 16c.5-2 2-2.8 3.5-2.8S11.5 14 12 16M14.5 9.5h5M14.5 13h5'/></svg>",
+  ayar: "<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='3.2'/><path d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/></svg>",
+  ev: "<svg viewBox='0 0 24 24'><path d='M3 11l9-8 9 8M5.5 9.5V21h13V9.5M10 21v-6h4v6'/></svg>",
+  cikis: "<svg viewBox='0 0 24 24'><path d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'/></svg>"
+};
+function mcMenuKur(){
+  try{
+    if(document.getElementById("asDrawerOverlay") && document.getElementById("asDrawer") && document.getElementById("asDrawer").getAttribute("data-mm")) return;
+    var eski = document.getElementById("asDrawerOverlay");
+    if(eski && eski.parentNode) eski.parentNode.removeChild(eski);
+    var ov = document.createElement("div");
+    ov.className = "mm-overlay";
+    ov.id = "asDrawerOverlay";
+    ov.hidden = true;
+    ov.innerHTML =
+      "<div class='mm-panel' id='asDrawer' data-mm='1' role='dialog' aria-label='Menü'><div class='mm-ic'>"
+      + "<div class='mm-profil'>"
+      +   "<div class='mm-avatar' aria-hidden='true'>👤</div>"
+      +   "<div class='mm-isim-blok'>"
+      +     "<div class='mm-isim-satir'><span class='mm-isim' id='asDrawerIsim'>Hesabım</span>"
+      +       (document.getElementById("kaOverlay") ? "<button type='button' class='mm-duzenle' id='btnAsKullaniciDuzenle' title='Kullanıcı adını düzenle' aria-label='Kullanıcı adını düzenle'>✎</button>" : "")
+      +     "</div>"
+      +     "<div class='mm-eposta' id='asDrawerEposta'>…</div>"
+      +   "</div>"
+      +   "<a class='mm-ev' id='asDrawerAnaSayfa' href='home.html' aria-label='Ana Sayfa' title='Ana Sayfa'>" + MC_MENU_IKON.ev + "</a>"
+      + "</div>"
+      + "<div id='asDrawerListe' class='mm-liste'><div id='mmAramalar'></div><div class='mm-izgara'><div id='mmTuslar' class='mm-dc'></div>"
+      +   "<a class='mm-tus mm-tus--kirmizi' href='menu.html'>" + MC_MENU_IKON.ayar + "<span>Ayarlar</span><span class='mm-rozet' id='asAyarlarHataRozeti' hidden>0</span></a></div>"
+      +   "<div id='mmKm'></div></div>"
+      + "<div class='mm-alt'><div class='mm-versiyon' id='versiyonEtiketi'>İŞ TAKİP</div>"
+      +   "<button type='button' class='mm-cikis' id='btnAsCikis'>" + MC_MENU_IKON.cikis + "<span>Çıkış Yap</span></button></div>"
+      + "</div></div>"
+      + "<div class='mm-pop' id='asDrawerAltMenu' hidden><div id='asDrawerAltMenuListe'></div></div>";
+    document.body.appendChild(ov);
+  }catch(e){ if(typeof hataGoster === "function") hataGoster("Menü kurulamadı: " + e.message); }
 }
 
 // ---------- İZİN FİLTRELİ İÇERİK OLUŞTURMA ----------
@@ -934,68 +1018,61 @@ function mcIzinliMi(anahtarlar){
   return false;
 }
 
-function mcOgeHtml(o){
+function mcSvg(anahtar){ return MC_MENU_IKON[anahtar] || ""; }
+
+// ARAMA SATIRI: [ikon ▾ (alt menü) | arama kutusu | 🔍]. İzin yoksa satır soluk + kilitli (kutu/tuşlar pasif).
+function mcAramaSatiriHtml(o){
   var acik = mcIzinliMi(o.anahtarlar);
-  var ikonStil = o.renk ? " style='color:" + o.renk + ";'" : "";
-  var ikHtml = "<span class='as-drawer-ikon'" + ikonStil + " aria-hidden='true'>" + o.ikon + "</span>";
+  var aramaAcik = acik && (!o.miniAramaIzin || window.izinVarMi(o.miniAramaIzin));
+  var sol = acik
+    ? "<button type='button' class='mm-ara-sol' data-alt-menu='" + o.altMenu + "' aria-haspopup='true' aria-label='" + o.etiket + " işlemleri'>" + mcSvg(o.ikon) + "<u>▾</u></button>"
+    : "<span class='mm-ara-sol'>" + mcSvg(o.ikon) + "<u>🔒</u></span>";
+  var inp = "<input type='search' class='mm-ara-input' " + (aramaAcik ? "data-mini-arama='" + o.miniArama + "' " : "disabled ") + "placeholder='" + o.yer + "' autocomplete='off' aria-label='" + o.etiket + " ara'>";
+  var git = "<button type='button' class='mm-ara-git'" + (aramaAcik ? "" : " disabled") + " aria-label='" + o.etiket + " ara'>" + mcSvg("ara") + "</button>";
+  return "<div class='mm-ara" + (acik ? "" : " mm-kilitli") + "'>" + sol + inp + git + "</div>";
+}
 
-  // MİNİ ARAMA SATIRI — ortak tasarım tüm menü sayfalarında standarttır.
-  if(o.miniArama && acik && (!o.miniAramaIzin || window.izinVarMi(o.miniAramaIzin))){
-    return "<div class='as-drawer-oge as-drawer-oge--miniarama as-drawer-oge--miniarama-yeni'>"
-      + "<div class='as-drawer-mini-etiket-satir'>"
-      + ikHtml
-      + "<span class='as-drawer-mini-etiket-ayrac' aria-hidden='true'></span>"
-      + "<span class='as-drawer-mini-etiket-metin'>" + o.etiket + "</span>"
-      + "<button type='button' class='as-drawer-mini-islem' data-alt-menu='" + o.altMenu + "' aria-label='" + o.etiket + " ek işlemleri' aria-haspopup='true' aria-expanded='false'>•••</button>"
-      + "</div>"
-      + "<div class='as-drawer-mini-arama-kutu'>"
-      + "<input type='search' class='as-drawer-mini-arama-input-sabit' data-mini-arama='" + o.miniArama + "' placeholder='" + o.etiket + " ara...' autocomplete='off'>"
-      + "<span class='as-drawer-mini-arama-ikon' aria-hidden='true'>⌕</span>"
-      + "</div>"
-      + "</div>";
-  }
+// TUŞ: tek tuş; altMenu varsa ▾ + açılır liste, href varsa doğrudan sayfa; izin yoksa soluk + 🔒 (href/altMenu YOK).
+function mcTusHtml(o, ekSinif, ekIc){
+  var acik = mcIzinliMi(o.anahtarlar || []);
+  var ic = mcSvg(o.ikon) + "<span>" + o.etiket + "</span>" + (ekIc || "");
+  var ok = !acik ? "<em aria-hidden='true'>🔒</em>" : (o.altMenu ? "<em aria-hidden='true'>▾</em>" : "");
+  var sinif = "mm-tus" + (ekSinif ? " " + ekSinif : "") + (acik ? "" : " mm-kilitli");
+  if(!acik) return "<button type='button' class='" + sinif + "' tabindex='-1' aria-disabled='true' disabled>" + ic + ok + "</button>";
+  if(o.altMenu) return "<button type='button' class='" + sinif + "' data-alt-menu='" + o.altMenu + "'>" + ic + ok + "</button>";
+  return "<a class='" + sinif + "' href='" + o.href + "'>" + ic + ok + "</a>";
+}
 
-  var etHtml;
-  if(o.aracKmDurum && acik && mcAracKmDurumMetni){
-    etHtml = "<span class='as-drawer-etiket-blok'><span class='as-drawer-etiket'>" + o.etiket + "</span><span class='as-drawer-km-durum'>" + mcAracKmDurumMetni + "</span></span>";
-  } else {
-    etHtml = "<span class='as-drawer-etiket'>" + o.etiket + "</span>";
-  }
-  var okHtml = "<span class='as-drawer-ok' aria-hidden='true'>" + (acik ? "›" : "🔒") + "</span>";
-  if(!acik){
-    if(o.altMenu){
-      return "<button type='button' class='as-drawer-oge as-drawer-oge--buton as-drawer-oge--kilitli' tabindex='-1' aria-disabled='true' disabled>" + ikHtml + etHtml + okHtml + "</button>";
-    }
-    return "<a class='as-drawer-oge as-drawer-oge--kilitli' href='#' tabindex='-1' aria-disabled='true' onclick='return false;'>" + ikHtml + etHtml + okHtml + "</a>";
-  }
-  if(o.altMenu){
-    return "<button type='button' class='as-drawer-oge as-drawer-oge--buton' data-alt-menu='" + o.altMenu + "'>" + ikHtml + etHtml + okHtml + "</button>";
-  }
-  return "<a class='as-drawer-oge' href='" + o.href + "'>" + ikHtml + etHtml + okHtml + "</a>";
+function mcKmKartiHtml(o){
+  var acik = mcIzinliMi(o.anahtarlar);
+  var d = (acik && mcAracKmDurumMetni) ? mcAracKmDurumMetni : null;
+  var durum = d
+    ? "<span class='mm-km-d'><span class='mm-km-y'>Son Kayıt: " + mcHtmlEsc(d.tarih) + "</span><span class='mm-km-a'><span>" + mcHtmlEsc(d.tarih) + "</span>" + (d.saat ? "<span>" + mcHtmlEsc(d.saat) + "</span>" : "") + "<span>" + mcHtmlEsc(d.km) + " km</span></span></span>"
+    : "<span class='mm-km-d'></span>";
+  var ok = !acik ? "<em aria-hidden='true'>🔒</em>" : "<em aria-hidden='true'>▾</em>";
+  var ic = "<span class='mm-km-e'>KM</span>" + durum + ok;
+  if(!acik) return "<button type='button' class='mm-km mm-kilitli' tabindex='-1' aria-disabled='true' disabled aria-label='" + o.etiket + "'>" + ic + "</button>";
+  return "<button type='button' class='mm-km' data-alt-menu='" + o.altMenu + "' aria-label='" + o.etiket + "'>" + ic + "</button>";
 }
 
 function mcDrawerListesiOlustur(){
   try{
+    mcMenuKur();
     var liste = document.getElementById("asDrawerListe");
     if(liste){
-      liste.innerHTML = MC_OGELER.map(mcOgeHtml).join("");
-      {
-        var miniSatirlar = Array.prototype.filter.call(liste.children, function(el){
-          return el.classList && el.classList.contains("as-drawer-oge--miniarama-yeni");
-        });
-        if(miniSatirlar.length){
-          var hizliArama = document.createElement("section");
-          hizliArama.className = "as-drawer-hizli-arama";
-          hizliArama.innerHTML = "<div class='as-drawer-hizli-arama-baslik'><span aria-hidden='true'>⌕</span><span>HIZLI ARAMA</span></div><div class='as-drawer-hizli-arama-icerik'></div>";
-          var hizliIcerik = hizliArama.querySelector(".as-drawer-hizli-arama-icerik");
-          liste.insertBefore(hizliArama, miniSatirlar[0]);
-          miniSatirlar.forEach(function(el){ hizliIcerik.appendChild(el); });
-        }
-      }
-      // Yeni oluşturulan data-alt-menu düğmelerini bağla — asDrawerBagla
-      // sayfa yüklenirken SADECE o anda DOM'da var olan düğmeleri
-      // bağlamıştı; izinler çözüldükten SONRA burada yeniden
-      // oluşturulan satırlar için bağlama burada tekrarlanır.
+      var aramalar = "", tuslar = "", km = "";
+      MC_OGELER.forEach(function(o){
+        if(o.tur === "arama") aramalar += mcAramaSatiriHtml(o);
+        else if(o.tur === "km") km += mcKmKartiHtml(o);
+        else tuslar += mcTusHtml(o);
+      });
+      // Ayarlar tuşu (izin kontrolü yok — eski menüdeki gibi herkese açık; kırmızı, okunmamış hata rozetli) mcMenuKur'da
+      // SABİT basılır: home-render.js rozet düğümüne referans tutup sonradan günceller, yeniden basımda kopmasın diye.
+      document.getElementById("mmAramalar").innerHTML = aramalar;
+      document.getElementById("mmTuslar").innerHTML = tuslar;
+      document.getElementById("mmKm").innerHTML = km;
+
+      // Menü içeriği izinler çözüldükten sonra yeniden basıldığı için tıklama bağları burada kurulur.
       liste.querySelectorAll("[data-alt-menu]").forEach(function(btn){
         btn.onclick = function(ev){
           ev.preventDefault();
@@ -1003,27 +1080,31 @@ function mcDrawerListesiOlustur(){
           altMenuAc(this.getAttribute("data-alt-menu"), this);
         };
       });
-      // EKLENDİ (27.10.2026): mini arama kutuları da izinler çözüldükten
-      // sonra burada yeniden oluşturuluyor — data-alt-menu düğmeleriyle AYNI
-      // sebep (bu satırlar sayfa ilk yüklenirken DOM'da yok, sonradan basılıyor).
       liste.querySelectorAll("[data-mini-arama]").forEach(mcMiniAramaBagla);
+      // Arama tuşu (🔍): kutuya odaklanır ve yazılı olanı arar; boşsa sadece odaklanır.
+      liste.querySelectorAll(".mm-ara-git").forEach(function(b){
+        b.onclick = function(ev){
+          ev.preventDefault(); ev.stopPropagation();
+          var inp = b.parentNode.querySelector(".mm-ara-input");
+          if(!inp || inp.disabled) return;
+          inp.focus();
+          try{ inp.dispatchEvent(new Event("input")); }catch(e){}
+        };
+      });
     }
     var anaSayfaEl = document.getElementById("asDrawerAnaSayfa");
     if(anaSayfaEl){
       var anaAcik = window.izinVarMi(MC_ANASAYFA_ANAHTAR);
-      var ok = anaSayfaEl.querySelector(".as-drawer-ok");
       if(anaAcik){
-        anaSayfaEl.classList.remove("as-drawer-oge--kilitli");
+        anaSayfaEl.classList.remove("mm-kilitli");
         anaSayfaEl.removeAttribute("tabindex");
         anaSayfaEl.removeAttribute("aria-disabled");
         anaSayfaEl.setAttribute("href", "home.html");
-        if(ok) ok.textContent = "›";
       } else {
-        anaSayfaEl.classList.add("as-drawer-oge--kilitli");
+        anaSayfaEl.classList.add("mm-kilitli");
         anaSayfaEl.setAttribute("tabindex", "-1");
         anaSayfaEl.setAttribute("aria-disabled", "true");
         anaSayfaEl.removeAttribute("href");
-        if(ok) ok.textContent = "🔒";
       }
     }
   }catch(e){ if(typeof hataGoster === "function") hataGoster("Menü izinleri uygulanamadı: " + e.message); }
@@ -1038,9 +1119,7 @@ function mcKatmanKapatici(){
   if(mcMiniAramaPanel && !mcMiniAramaPanel.hidden){ mcMiniSonucKapat(); return true; }
   var alt = document.getElementById("asDrawerAltMenu");
   if(alt && !alt.hidden){ altMenuKapat(); return true; }
-  var ov = document.getElementById("asDrawerOverlay");
-  var dr = document.getElementById("asDrawer");
-  if(ov && !ov.hidden && dr && dr.classList.contains("as-drawer--acik")){ asDrawerKapat(); return true; }
+  if(asDrawerAcikMi()){ asDrawerKapat(); return true; }
   return false;
 }
 
@@ -1063,23 +1142,18 @@ function mcSayfayaGec(href){
 function asDrawerBagla(){
   try{
     if(window.Nav) Nav.kapaticiEkle(mcKatmanKapatici);
+    mcMenuKur();
+    // Üst bardaki Menü tuşu: aç / tekrar basınca kapat.
     var btnAc = document.getElementById("btnAsMenuAc");
-    if(btnAc) btnAc.onclick = asDrawerAc;
-    var btnKapat = document.getElementById("btnAsMenuKapat");
-    if(btnKapat) btnKapat.onclick = asDrawerKapat;
+    if(btnAc) btnAc.onclick = function(){ if(asDrawerAcikMi()) asDrawerKapat(); else asDrawerAc(); };
     var overlay = document.getElementById("asDrawerOverlay");
     if(overlay){
+      // Panelin dışına (karartılan alana) dokunmak menüyü kapatır.
       overlay.addEventListener("click", function(ev){
         if(ev.target === overlay) asDrawerKapat();
       });
     }
-    document.querySelectorAll("[data-alt-menu]").forEach(function(btn){
-      btn.onclick = function(ev){
-        ev.preventDefault();
-        ev.stopPropagation();
-        altMenuAc(this.getAttribute("data-alt-menu"), this);
-      };
-    });
+    window.addEventListener("resize", function(){ if(asDrawerAcikMi()) mcMenuUstKonumla(); });
     // Menüdeki (çekmece + yana açılan alt menü) TÜM sayfa bağlantıları: yakalama aşamasında tek noktadan
     // geçirilir — o anki sayfa bekletilir, hedef sayfaya doğrudan geçilir (bkz. mcSayfayaGec).
     if(overlay){
@@ -1107,7 +1181,7 @@ function asDrawerBagla(){
     // tıklamak da "dışarı" sayılmaz (27.10.2026, aksiyon menüsü eklendi).
     document.addEventListener("click", function(ev){
       if(!mcMiniAramaPanel || mcMiniAramaPanel.hidden) return;
-      if(mcMiniAramaPanel.contains(ev.target) || ev.target.closest("[data-mini-arama]") || ev.target.closest("#mcMusteriTipMenu")) return;
+      if(mcMiniAramaPanel.contains(ev.target) || ev.target.closest("[data-mini-arama]") || ev.target.closest(".mm-ara-git") || ev.target.closest("#mcMusteriTipMenu")) return;
       mcMiniSonucKapat();
     });
     var btnCikis = document.getElementById("btnAsCikis");
@@ -1122,7 +1196,22 @@ function asDrawerBagla(){
   }catch(e){ if(typeof hataGoster === "function") hataGoster("Menü bağlanamadı: " + e.message); }
 }
 
+// Menüdeki kullanıcı adı: CihazData yüklü sayfalarda kayıtlı kullanıcı adı, yoksa "Hesabım".
+// (home-render.js'teki asDrawerIsimGuncelle aynı kimliği kullanır; burası diğer sayfalar için.)
+function mcIsimGuncelle(){
+  try{
+    var el = document.getElementById("asDrawerIsim");
+    if(!el || typeof CihazData === "undefined" || !CihazData.benimKullaniciAdim) return;
+    var adi = CihazData.benimKullaniciAdim();
+    if(adi) el.textContent = adi;
+  }catch(e){}
+}
+
+// Menü HTML'i bu dosyadan üretilir (sayfalarda kopya yok). Script gövde sonunda yüklendiğinden DOM hazırsa hemen kurulur —
+// home-render.js gibi sonradan çalışan dosyalar #asDrawerIsim / #btnAsKullaniciDuzenle'yi hazır bulur.
+if(document.body) mcMenuKur();
 document.addEventListener("DOMContentLoaded", function(){
+  mcMenuKur();
   asDrawerBagla();
 });
 // ?menu=<alt menü anahtarı> (05.11.2026, Abdullah onayı): Raporlar alt
@@ -1148,8 +1237,7 @@ function mcUrldenMenuAc(){
       deneme++;
       var tetik = document.querySelector('[data-alt-menu="' + anahtar + '"]');
       var r = tetik ? tetik.getBoundingClientRect() : null;
-      var drawer = document.getElementById("asDrawer");
-      var drawerAcik = drawer && drawer.getBoundingClientRect().left >= -1;
+      var drawerAcik = asDrawerAcikMi();
       if(tetik && r.height > 0 && drawerAcik){
         // Liste kısa süre sonra yeniden çizilmesin diye bir kare daha bekleyip tekrar ölç.
         setTimeout(function(){
@@ -1171,6 +1259,7 @@ window.addEventListener("istakipAuthHazir", function(ev){
   try{
     var el = document.getElementById("asDrawerEposta");
     if(el && ev.detail && ev.detail.user) el.textContent = ev.detail.user.email;
+    mcIsimGuncelle();
   }catch(e){}
 });
 

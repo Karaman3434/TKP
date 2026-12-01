@@ -1,5 +1,5 @@
 /*
-  customer-render.js — TKP.30.11.26-12:49.1673
+  customer-render.js — TKP.01.12.26-07:07.1674
   GÜNCELLEME (27.10.2026, Abdullah onayı — ana sayfa mini arama özelliği):
   "?musteriAc=<id-veya-ad>" parametresiyle buraya gelinirse, ilgili müşteri
   bulunup GERÇEK hızlı pencere (hizliPencereyiAc) otomatik açılır — bkz.

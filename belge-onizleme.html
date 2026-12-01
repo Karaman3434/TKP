@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.30.11.26-12:49.1673 — belge-onizleme.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.01.12.26-07:07.1674 — belge-onizleme.html -->
 <!--
-  İŞ TAKİP — BELGE ÖNİZLEME v2 — VERSİYON: TKP.30.11.26-07:46.1672
+  İŞ TAKİP — BELGE ÖNİZLEME v2 — VERSİYON: TKP.01.12.26-07:07.1674
   ====================================
   WEICON logosu tek başına üstte, CARİ BİLGİ şeridi (isim, vade/fatura/
   kargo, fatura adresi, teslimat adresi, yetkili bilgisi), tablo başlığında
@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.21.11.26-21:35.1671">
-<link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.21.11.26-21:35.1671">
+<link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.01.12.26-07:07.1674">
 <link rel="stylesheet" href="ust-bar-style.css?v=TKP.21.11.26-21:35.1671">
 <link rel="stylesheet" href="arama-stili.css?v=TKP.14.11.26-SEARCH40-01">
 <link rel="stylesheet" href="onayli-panel-standardi.css?v=TKP.15.11.26-23:14.1652">
@@ -86,44 +86,7 @@
      menu-cekmece.js tarafından TEK bir yerden (MC_OGELER tablosu)
      dinamik oluşturulur — bkz. menu-cekmece.js. Yapı ve stil home.html
      ile BİREBİR aynı (home-anasayfa-style.css + menu-cekmece-style.css). -->
-<div class="as-drawer-overlay" id="asDrawerOverlay" hidden>
-  <div class="as-drawer" id="asDrawer">
-
-    <div class="as-drawer-ustbar">
-      <span class="as-drawer-logo">İŞ TAKİP</span>
-      <button class="as-drawer-kapat" id="btnAsMenuKapat" aria-label="Menüyü kapat">✕</button>
-    </div>
-
-    <div class="as-drawer-profil">
-      <div class="as-drawer-avatar" aria-hidden="true">👤</div>
-      <div class="as-drawer-isim-blok">
-        <div class="as-drawer-isim" id="asDrawerIsim">Hesabım</div>
-        <div class="as-drawer-eposta" id="asDrawerEposta">…</div>
-      </div>
-    </div>
-
-    <a class="as-drawer-anasayfa" id="asDrawerAnaSayfa" href="home.html">
-      <span class="as-drawer-ikon" aria-hidden="true">🏠</span>
-      <span class="as-drawer-etiket">Ana Sayfa</span>
-      <span class="as-drawer-ok" aria-hidden="true">›</span>
-    </a>
-
-    <nav class="as-drawer-liste" id="asDrawerListe"></nav>
-
-    <div class="as-drawer-versiyon" id="versiyonEtiketi">*** İŞ TAKİP WG.231026.1200.973 ***</div>
-
-    <div class="as-drawer-ayarlar-blok">
-      <a class="as-drawer-oge" href="menu.html"><span class="as-drawer-ikon" style="color:#5dade2;" aria-hidden="true">⚙️</span><span class="as-drawer-etiket">Ayarlar</span><span class="as-drawer-hata-rozet" id="asAyarlarHataRozeti" hidden>0</span></a>
-    </div>
-
-    <button class="as-drawer-cikis" id="btnAsCikis"><span aria-hidden="true">🚪</span>Çıkış Yap</button>
-  </div>
-
-  <div class="as-drawer-altmenu" id="asDrawerAltMenu" hidden>
-    <div class="as-drawer-altmenu-baslik" id="asDrawerAltMenuBaslik"></div>
-    <div class="as-drawer-altmenu-liste" id="asDrawerAltMenuListe"></div>
-  </div>
-</div>
+<!-- Menü paneli (üstten açılan) — HTML'i menu-cekmece.js (mcMenuKur) üretir; sayfalarda kopya YOK (tek kaynak). -->
 <main class="sayfa">
   <div id="belgeIcerik"></div>
   <div class="belge-gecmis-kutu" id="belgeGecmisiKutu" hidden></div>
@@ -303,7 +266,7 @@
 <script src="belge-render.js?v=TKP.30.11.26-12:49.1673"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <script src="ust-bar-davranis.js?v=TKP.21.11.26-21:35.1671"></script>
-<script src="menu-cekmece.js?v=TKP.30.11.26-12:49.1673"></script>
+<script src="menu-cekmece.js?v=TKP.01.12.26-07:07.1674"></script>
 <!-- EKLENDİ (08.11.2026, Abdullah onayı): üst bardaki Kaydet tuşu (açık düzenleme penceresini kaydeder). -->
 <script src="ust-bar-eylem.js?v=TKP.21.11.26-21:35.1671"></script>
 </body>
