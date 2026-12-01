@@ -1,5 +1,5 @@
 /*
-  customer-add-render.js — TKP.17.11.26-01:38.1655
+  customer-add-render.js — TKP.01.12.26-22:07.1675
   =======================
   Sadece yeni müşteri ekleme formunun mantığı. customer-render.js'ten
   ayrı — o dosya artık sadece LİSTE ile ilgileniyor.
@@ -55,6 +55,15 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   kodTazele();
   if(CustomerData.listeDegistiginde) CustomerData.listeDegistiginde(kodTazele);
+
+  // VADE · FATURA · KARGO (01.12.2026, Abdullah onayı): İşlem paneliyle aynı ortak seçici (kosul-secici.js).
+  // Kullanıcı dokunmadığı alan boş kaydedilir (eskiden de boş bırakılabiliyordu).
+  var kosulKap = document.getElementById("yeniMusteriKosul");
+  var kosul = null;
+  if(kosulKap && typeof KosulSecici !== "undefined"){
+    kosulKap.innerHTML = KosulSecici.html({}, {});
+    kosul = KosulSecici.bagla(kosulKap, {});
+  }
 
   // İL KUTUSU (09.11.2026, Abdullah isteği): artık seçim kutusu DEĞİL — ilçe
   // gibi elle yazılan metin kutusu (eski 81 il listesi doldurması kaldırıldı).
@@ -116,11 +125,11 @@ document.addEventListener("DOMContentLoaded", function(){
       sehir: document.getElementById("yeniMusteriSehir").value,
       il: "", // ilçe+il tek kutuda (yeniMusteriSehir)
       acikAdres: document.getElementById("yeniMusteriAcikAdres").value,
-      vade: document.getElementById("yeniMusteriVade").value,
-      fatura: document.getElementById("yeniMusteriFatura").value,
+      vade: (kosul && kosul.degerler().vade) || "",
+      fatura: (kosul && kosul.degerler().fatura) || "",
       telefon: document.getElementById("yeniMusteriTelefon").value,
       eposta: document.getElementById("yeniMusteriEposta").value,
-      kargo: document.getElementById("yeniMusteriKargo").value,
+      kargo: (kosul && kosul.degerler().kargo) || "",
       teslimatAdresi: document.getElementById("yeniMusteriTeslimatAdresi").value,
       // EKLENDİ (20.10.2026, Abdullah onayı): Yetkili Kişi kutusu artık
       // Yeni Müşteri formunda da var — doluysa customer-data.js kayda

@@ -1,6 +1,9 @@
 /*
-  cari-kart-render.js — TKP.17.11.26-01:38.1655
+  cari-kart-render.js — TKP.01.12.26-22:07.1675
   ====================
+  01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
+  (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
+
   Cari Kart v6 — ana sayfa TAMAMEN salt-görüntüleme (isim/şehir,
   Vade/Fatura/Kargo, Fatura Adresi/Yetkili Kişi/Teslimat Adresi/Not
   blokları — hiçbirinde buton yok). Tek eylem: "✏️ Bilgiyi Düzenle" →
@@ -116,12 +119,9 @@ var TIP_META = {
 // kadar kayıt eklenebilir; varsayılan olarak sadece ilk VARSAYILAN_GORUNUR
 // kadarı görünür, fazlası etiketin yanındaki "N kayıt" rozetine
 // dokununca açılır (bkz. anaSayfayiRenderEt / rozetTiklariniBagla).
-var KAYIT_LIMIT = { fatura: 3, teslimat: 3, yetkili: null };
 var VARSAYILAN_GORUNUR = 2;
 var genisletilmis = { fatura: false, teslimat: false, yetkili: false };
 
-var aktifTip = null, aktifEylem = null, aktifIndex = null;
-var silTip = null, silIndex = null;
 
 function escapeText(s){ var d = document.createElement("div"); d.textContent = s||""; return d.innerHTML; }
 
@@ -361,9 +361,7 @@ function alanlariDoldur(musteri){
   genisletilmis = {fatura:false, teslimat:false, yetkili:false};
   MusteriSeridi.uygula("cariKartMusteriSeridi", musteri);
 
-  document.getElementById("ozetVadeDeger").textContent = vadeGosterimMetni(musteri);
-  document.getElementById("ozetFaturaDeger").textContent = musteri.fatura || "—";
-  document.getElementById("ozetKargoDeger").textContent = musteri.kargo || "—";
+  kosulOzetiCiz(musteri);
 
   anaSayfayiRenderEt();
 }
@@ -391,390 +389,37 @@ function toastGoster(msg){
   toastZamanlayici = setTimeout(function(){ t.classList.remove("gorunur"); }, 1800);
 }
 
-function ac(id){ document.getElementById(id).hidden = false; }
-function kapat(id){ document.getElementById(id).hidden = true; }
 
-// ---- Genel amaçlı picker (birden fazla kayıt arasından seçim) ----
-function pickerGoster(baslikMetni, altMetni, ogeler){
-  document.getElementById("pickerBaslik").textContent = baslikMetni;
-  document.getElementById("pickerAlt").textContent = altMetni;
-  document.getElementById("pickerListesi").innerHTML = ogeler.map(function(o, i){
-    return "<button class='picker-item' data-idx='" + i + "'><div class='ust'>" + escapeText(o.baslik) + "</div>" + (o.alt ? "<div class='alt'>" + escapeText(o.alt) + "</div>" : "") + "</button>";
-  }).join("");
-  document.getElementById("pickerListesi").querySelectorAll(".picker-item").forEach(function(btn, i){
-    btn.onclick = function(){ kapat("pickerOverlay"); ogeler[i].onSecim(); };
+// DÜZENLEME ARTIK BURADA YAPILMIYOR (01.12.2026, Abdullah onayı): bu sayfa yalnız görüntüler. Cari, Fatura Adresi,
+// Teslimat Adresi, Yetkili ve Not düzenlemeleri üst bardaki BİM tuşundan açılan sekmeli panelde (cari-panel.js);
+// eski alttan açılan form/seçici/silme pencereleri kaldırıldı.
+
+// VADE · FATURA · KARGO — yalnız görüntü, ortak seçici (kosul-secici.js) ile İşlem paneliyle aynı tasarım.
+function kosulOzetiCiz(m){
+  var el = document.getElementById("ckKosulOzet");
+  if(!el || !m || typeof KosulSecici === "undefined") return;
+  el.innerHTML = KosulSecici.html(m, {salt:true});
+  KosulSecici.bagla(el, m);
+}
+
+// BİM paneli (cari-panel.js). İşlem akışındaki eski kısıtlar aynen korunur: "İşlem Yap" akışında hiçbir şey
+// düzenlenmez ("salt"); sepet/gönder'den açıldıysa yalnız Not düzenlenir ("notSadece").
+function cariPaneliAc(sekme){
+  if(typeof CariPanel === "undefined" || !musteriVerisi) return;
+  var kisit = akistanGeldiMi ? "salt" : (sepettenAcildiMi ? "notSadece" : null);
+  var btn = document.getElementById("btnCariBilgiMenu");
+  CariPanel.ac({
+    musteri: musteriVerisi, sekme: sekme || "cari", kisit: kisit,
+    onDegisti: function(m){
+      if(!m) return;
+      musteriVerisi = m; seciliMusteriAdi = m.ad;
+      MusteriSeridi.uygula("cariKartMusteriSeridi", m);
+      kosulOzetiCiz(m);
+      anaSayfayiRenderEt();
+    },
+    onKapat: function(){ if(btn) btn.classList.remove("ub-bilgi-secili"); }
   });
-  ac("pickerOverlay");
-}
-
-// ---- "Ekle/Düzenle/Sil" butonlarının eylem başlatıcısı ----
-function eylemBaslat(bolumId, eylem){
-  if(bolumId === "cari"){
-    if(eylem === "ekle"){
-      var mevcutFatura = kayitlariGetir(musteriVerisi, "fatura");
-      if(mevcutFatura.length >= KAYIT_LIMIT.fatura){ toastGoster("En fazla " + KAYIT_LIMIT.fatura + " fatura adresi eklenebilir."); return; }
-      formAc("fatura", "ekle"); return;
-    }
-
-    var faturaListesi = kayitlariGetir(musteriVerisi, "fatura");
-
-    if(eylem === "duzenle"){
-      // Artık ara bir "Ne düzenlemek istiyorsun?" seçim ekranı YOK —
-      // doğrudan tüm cari bilgileri (müşteri adı dahil) tek formda açılır.
-      formAc("cari-tam", "duzenle");
-      return;
-    }
-
-    if(eylem === "sil"){
-      if(faturaListesi.length === 0){ toastGoster("Henüz kayıtlı fatura adresi yok."); return; }
-      if(faturaListesi.length === 1){ silSor("fatura", 0); return; }
-      var silOgeler = faturaListesi.map(function(k, i){
-        return {baslik: kayitBaslik("fatura",k), alt: kayitAltMetin("fatura",k), onSecim:function(){ silSor("fatura", i); }};
-      });
-      pickerGoster("🗑️ Hangi fatura adresini silmek istiyorsun?", "Fatura Adresi — bir kayıt seç", silOgeler);
-      return;
-    }
-    return;
-  }
-
-  // yetkili / teslimat / not — ortak akış
-  aktifTip = bolumId;
-  aktifEylem = eylem;
-  if(eylem === "ekle"){
-    if(Number.isFinite(KAYIT_LIMIT[bolumId])){
-      var mevcut = kayitlariGetir(musteriVerisi, bolumId);
-      if(mevcut.length >= KAYIT_LIMIT[bolumId]){ toastGoster("En fazla " + KAYIT_LIMIT[bolumId] + " " + TIP_META[bolumId].tekil + " eklenebilir."); return; }
-    }
-    formAc(bolumId, "ekle"); return;
-  }
-
-  var liste = kayitlariGetir(musteriVerisi, bolumId);
-  if(liste.length === 0){ toastGoster("Henüz kayıtlı " + TIP_META[bolumId].tekil + " yok."); return; }
-  // DÜZELTME (05.10.2026, Abdullah'ın bildirdiği hata): eskiden Düzenle
-  // her zaman doğrudan İLK kayda gidiyordu (ara seçim yoktu) — birden
-  // fazla kayıt olduğunda (örn. 3-4 yetkili kişi) istenen kaydı
-  // düzenlemek imkânsızdı, hep ilk kayıt açılıyordu. Artık Sil'de zaten
-  // var olan "hangisini istiyorsun?" seçim ekranı Düzenle'de de kullanılıyor.
-  if(eylem === "duzenle"){
-    if(liste.length === 1){ formAc(bolumId, "duzenle", 0); return; }
-    var duzenleOgeler = liste.map(function(k, i){
-      return {baslik: kayitBaslik(bolumId,k), alt: kayitAltMetin(bolumId,k), onSecim:function(){ formAc(bolumId, "duzenle", i); }};
-    });
-    pickerGoster("✏️ Hangisini düzenlemek istiyorsun?", TIP_META[bolumId].baslik + " — bir kayıt seç", duzenleOgeler);
-    return;
-  }
-
-  if(liste.length === 1){ silSor(bolumId, 0); return; }
-  var ogeler2 = liste.map(function(k, i){
-    return {baslik: kayitBaslik(bolumId,k), alt: kayitAltMetin(bolumId,k), onSecim:function(){ silSor(bolumId, i); }};
-  });
-  pickerGoster("🗑️ Hangisini silmek istiyorsun?", TIP_META[bolumId].baslik + " — bir kayıt seç", ogeler2);
-}
-
-function silSor(tip, i){
-  silTip = tip; silIndex = i;
-  var kayit = kayitlariGetir(musteriVerisi, tip)[i];
-  document.getElementById("silOnayMetin").textContent = "\"" + kayitBaslik(tip, kayit) + "\" kalıcı olarak silinecek.";
-  ac("silOnayOverlay");
-}
-
-function silOnayla(){
-  var btn = document.getElementById("silOnaylaBtn");
-  btn.disabled = true;
-  function tamamla(basarili, err){
-    btn.disabled = false;
-    if(!basarili){ hataGoster("Silinemedi: " + (err && err.message ? err.message : "bilinmeyen hata")); return; }
-    kapat("silOnayOverlay");
-    toastGoster("Silindi.");
-  }
-  if(silTip === "fatura" || silTip === "teslimat"){
-    CustomerData.musteriAdresSil(seciliMusteriAdi, silTip, silIndex, tamamla, musteriVerisi.id);
-  } else if(silTip === "yetkili"){
-    CustomerData.yetkiliSil(seciliMusteriAdi, silIndex, tamamla, musteriVerisi.id);
-  } else if(silTip === "not"){
-    if(musteriVerisi.notlar && musteriVerisi.notlar.length){
-      CustomerData.notSil(seciliMusteriAdi, silIndex, tamamla, musteriVerisi.id);
-    } else {
-      CustomerData.musteriNotSil(seciliMusteriAdi, tamamla, musteriVerisi.id);
-    }
-  }
-}
-
-// ---- Ekle / Düzenle formu ----
-// VADE artık sayısal (gün) giriş. Eski müşterilerde serbest metin olabilir
-// ("45 gün" gibi) — number input bunu göstermez, o yüzden placeholder'a
-// taşıyoruz ki rep eski değeri görüp doğru sayıyı girebilsin.
-function vadeSayisalDeger(v){
-  var n = parseInt(String(v||"").trim(), 10);
-  return (!isNaN(n) && n >= 0 && String(n) === String(v||"").trim()) ? String(n) : "";
-}
-function vadePlaceholder(v){
-  var eski = String(v||"").trim();
-  var sayisalMi = eski === vadeSayisalDeger(v) && eski !== "";
-  var metin = (eski && !sayisalMi) ? ("örn. 45 (önceki: " + eski + ")") : "örn. 45";
-  return escapeText(metin).replace(/'/g, "&#39;");
-}
-// İLÇE + İL TEK KUTU (16.11.2026, Abdullah isteği): ayrı İL kutusu kaldırıldı; ilçe ve il
-// tek kutuya "İlçe - İl" biçiminde birlikte yazılır (fotoğraf/kameradan okunan konum da
-// aynı kutuya birlikte yazılır). Kayıtta metnin tamamı sehir alanında tutulur, il alanı boşaltılır.
-// Eski müşteride ilçe ve il ayrı kayıtlıysa kutu ikisini birleştirip gösterir.
-function konumTekKutuHtml(m){
-  var deger = (typeof CustomerData !== "undefined" && CustomerData.konumTekKutuMetni) ? CustomerData.konumTekKutuMetni(m) : (m.sehir||"");
-  return "<div class='form-etiket'>İLÇE - İL</div><input class='form-input' id='fSehir' placeholder='örn. Yakutiye - Erzurum' autocomplete='off' value=\"" + escapeText(deger) + "\">";
-}
-// VADE / FATURA / KARGO (16.11.2026, Abdullah isteği): tek satırda yan yana.
-function vadeFaturaKargoSatiriHtml(m){
-  return "<div class='form-satir-3'>"
-    + "<div><div class='form-etiket'>VADE (gün)</div><input class='form-input' type='number' min='0' step='1' inputmode='numeric' id='fVade' placeholder='" + vadePlaceholder(m.vade) + "' value=\"" + escapeText(vadeSayisalDeger(m.vade)) + "\"></div>"
-    + "<div><div class='form-etiket'>FATURA</div><input class='form-input' id='fFatura' placeholder='örn. EURO' value=\"" + escapeText(m.fatura||"") + "\"></div>"
-    + "<div><div class='form-etiket'>KARGO</div><input class='form-input' id='fKargo' placeholder='örn. Ücretsiz' value=\"" + escapeText(m.kargo||"") + "\"></div>"
-    + "</div>";
-}
-function formAlanlariHtml(tip){
-  if(tip === "cari-tam"){
-    var m = musteriVerisi;
-    var ilkFatura = (kayitlariGetir(m,"fatura")[0]) || {};
-    // MÜŞTERİ KODU (09.11.2026, Abdullah isteği): isim kutusundan önce, salt-okunur
-    // ve DEĞİŞMEZ kod — isim değişse de aynı kod üzerinden devam edilir.
-    return "<div class='musteri-kod-serit'><span class='musteri-kod-serit__etiket'>Müşteri kodu</span><span class='musteri-kod-serit__kod'>" + escapeText(m.id||"—") + "</span></div>"
-      + "<div class='form-etiket'>MÜŞTERİ (TİCARİ) İSMİ</div><input class='form-input' id='fAd' placeholder='Müşteri ismi' value=\"" + escapeText(m.ad||"") + "\">"
-      + "<p class='ck-not-aciklama' style='margin:-6px 0 10px'>Bu ismi değiştirirsen, geçmiş sipariş/teklif/görev kayıtları da otomatik olarak yeni isme taşınır.</p>"
-      + konumTekKutuHtml(m)
-      + vadeFaturaKargoSatiriHtml(m)
-      + "<div class='form-etiket'>FATURA ADRESİ</div><textarea class='form-textarea' id='fDetay' rows='3' placeholder='Açık adres'>" + escapeText(ilkFatura.adres||"") + "</textarea>";
-  }
-  if(tip === "temel"){
-    var m2 = musteriVerisi;
-    return konumTekKutuHtml(m2) + vadeFaturaKargoSatiriHtml(m2);
-  }
-  if(tip === "fatura" || tip === "teslimat"){
-    // TELEFON/E-POSTA (19.10.2026, Abdullah onayı — "7 fotoğraf" turu):
-    // SADECE Fatura Adresi formunda — müşteri eklenirken girilen şirket
-    // telefonu/e-postası (musteri.telefon/eposta, eskiden sadece Cari
-    // Bilgi'de Fatura Adresi'nin altında gösteriliyor ve HİÇBİR yerden
-    // düzenlenemiyordu) artık burada görülüp güncellenebiliyor; bu bilgi
-    // Belge Önizleme/Gönder/Mail'de de Fatura Adresi ile birlikte gösterilir
-    // (bkz. hareket-tablo.js cariKutulariHtml). Teslimat formu ETKİLENMEDİ.
-    return "<button class='form-foto-doldur-btn' type='button' id='btnFormFotoDoldur'>📷 Fotoğraf/Ekran Görüntüsünden Doldur</button>"
-      + "<div class='form-etiket'>ETİKET (ör. Fabrika 2 Fatura Adresi)</div><input class='form-input' id='fBaslik' placeholder='Etiket'>"
-      + "<div class='form-etiket'>AÇIK ADRES</div><textarea class='form-textarea' id='fDetay' rows='3' placeholder='Açık adres'></textarea>"
-      + (tip === "fatura" ? (
-          "<div class='form-satir-2' style='margin-top:10px'>"
-          + "<div><div class='form-etiket'>TELEFON</div><input class='form-input' id='fFaturaTel' placeholder='Telefon' type='tel'></div>"
-          + "<div><div class='form-etiket'>E-POSTA</div><input class='form-input' id='fFaturaEposta' placeholder='E-posta' type='email'></div>"
-          + "</div>"
-        ) : "");
-  }
-  if(tip === "yetkili"){
-    return "<button class='form-foto-doldur-btn' type='button' id='btnFormFotoDoldur'>📷 Fotoğraf/Ekran Görüntüsünden Doldur</button>"
-      + "<div class='form-satir-2'>"
-      + "<div><div class='form-etiket'>İSİM SOYİSİM</div><input class='form-input' id='fIsim' placeholder='İsim Soyisim'></div>"
-      + "<div><div class='form-etiket'>GÖREV</div><input class='form-input' id='fGorev' placeholder='Görev'></div>"
-      + "</div><div class='form-satir-2' style='margin-top:10px'>"
-      + "<div><div class='form-etiket'>TELEFON</div><input class='form-input' id='fTel' placeholder='Telefon' type='tel'></div>"
-      + "<div><div class='form-etiket'>E-POSTA</div><input class='form-input' id='fEposta' placeholder='E-posta' type='email'></div>"
-      + "</div>";
-  }
-  // not — sadece metin, ayrı başlık alanı yok
-  return "<div class='form-etiket'>NOT METNİ</div><textarea class='form-textarea' id='fDetay' rows='3' placeholder='Not metni'></textarea>";
-}
-
-// Sadece alan boşsa doldurur — kullanıcının elle yazdığı bir şeyin
-// üzerine yazmaz.
-function doldurBosIse(id, deger){
-  if(!deger) return;
-  var el = document.getElementById(id);
-  if(el && !el.value.trim()) el.value = deger;
-}
-
-// FotoDoldur.ac()'tan dönen AI verisini, açık olan formun tipine göre
-// (fatura/teslimat/yetkili) doğru alanlara dağıtır.
-function formAlanlariniFotoIleDoldur(tip, veri){
-  if(tip === "fatura"){
-    doldurBosIse("fBaslik", "Fatura Adresi");
-    var faturaAdres = veri.acikAdres || "";
-    if(veri.vergiDairesi || veri.vergiNo){
-      faturaAdres += (faturaAdres ? "\n" : "") + [veri.vergiDairesi, veri.vergiNo].filter(Boolean).join(" / ");
-    }
-    doldurBosIse("fDetay", faturaAdres);
-  } else if(tip === "teslimat"){
-    doldurBosIse("fBaslik", "Teslimat Adresi");
-    doldurBosIse("fDetay", veri.teslimatAdresi || veri.acikAdres);
-  } else if(tip === "yetkili"){
-    doldurBosIse("fIsim", veri.yetkiliIsim);
-    doldurBosIse("fGorev", veri.yetkiliGorev);
-    doldurBosIse("fTel", veri.telefon);
-    doldurBosIse("fEposta", veri.eposta);
-  }
-}
-
-function formAc(tip, eylem, index){
-  aktifTip = tip; aktifEylem = eylem; aktifIndex = (index===undefined?null:index);
-  kapat("pickerOverlay");
-  var baslikMetni = (tip === "temel" || tip === "cari-tam") ? "Cari Bilgileri" : TIP_META[tip].baslik;
-  document.getElementById("formBaslik").textContent = (tip === "temel" ? "⚙️ Temel Bilgileri Düzenle" : (tip === "cari-tam" ? "✏️ Cari Bilgileri Düzenle" : (eylem==="ekle" ? "➕ Yeni " + baslikMetni + " Ekle" : "✏️ " + baslikMetni + " Düzenle")));
-  document.getElementById("formIcerik").innerHTML = formAlanlariHtml(tip);
-
-  // ŞİRKET TELEFONU/E-POSTASI ÖN DOLDURMA (19.10.2026, Abdullah onayı):
-  // bu alan adres kaydına (ekle/düzenle) değil, müşterinin kendisine ait
-  // (musteri.telefon/eposta) — bu yüzden "ekle" ile "düzenle" ayrımı
-  // gözetmeksizin, her Fatura Adresi formunda mevcut değerle dolduruluyor.
-  if(tip === "fatura"){
-    var faturaTelEl = document.getElementById("fFaturaTel");
-    var faturaEpostaEl = document.getElementById("fFaturaEposta");
-    if(faturaTelEl) faturaTelEl.value = (musteriVerisi && musteriVerisi.telefon) || "";
-    if(faturaEpostaEl) faturaEpostaEl.value = (musteriVerisi && musteriVerisi.eposta) || "";
-  }
-
-  // YENİ (15.10.2026, Abdullah'ın isteğiyle): "📷 Fotoğraf/Ekran
-  // Görüntüsünden Doldur" — sadece fatura/teslimat/yetkili formlarında
-  // var (bkz. formAlanlariHtml). Zaten doluysa üzerine yazmaz.
-  var fotoBtn = document.getElementById("btnFormFotoDoldur");
-  if(fotoBtn){
-    fotoBtn.onclick = function(){
-      FotoDoldur.ac(function(veri){ formAlanlariniFotoIleDoldur(tip, veri); });
-    };
-  }
-
-  if(eylem === "duzenle" && tip !== "temel" && tip !== "cari-tam"){
-    var kayit = kayitlariGetir(musteriVerisi, tip)[index];
-    if(tip === "yetkili"){
-      document.getElementById("fIsim").value = kayit.isim || "";
-      document.getElementById("fGorev").value = kayit.gorev || "";
-      document.getElementById("fTel").value = kayit.telefon || "";
-      document.getElementById("fEposta").value = kayit.eposta || "";
-    } else if(tip === "not"){
-      document.getElementById("fDetay").value = kayit.metin || "";
-    } else {
-      document.getElementById("fBaslik").value = kayit.etiket || "";
-      document.getElementById("fDetay").value = kayit.adres || "";
-    }
-  }
-  ac("formOverlay");
-}
-
-function formKaydet(){
-  var tip = aktifTip;
-  var btn = document.getElementById("formKaydetBtn");
-
-  function tamamla(basarili, err){
-    btn.disabled = false;
-    btn.textContent = "✓ Kaydet";
-    if(!basarili){ hataGoster("Kaydedilemedi: " + (err && err.message ? err.message : "bilinmeyen hata")); return; }
-    kapat("formOverlay");
-    toastGoster(tip === "temel" || tip === "cari-tam" ? "Güncellendi." : (aktifEylem==="ekle" ? "Eklendi." : "Güncellendi."));
-  }
-
-  if(tip === "cari-tam"){
-    var yeniAd = document.getElementById("fAd").value.trim();
-    if(!yeniAd){ toastGoster("Müşteri ismi boş olamaz."); return; }
-    var eskiAd = musteriVerisi.ad;
-    var adres = document.getElementById("fDetay").value.trim();
-    var guncelBilgi2 = {
-      ad: yeniAd,
-      sehir: document.getElementById("fSehir").value.trim(),
-      il: "", // ilçe+il tek kutuda (fSehir) — bkz. konumTekKutuHtml
-      vade: document.getElementById("fVade").value.trim(),
-      fatura: document.getElementById("fFatura").value.trim(),
-      kargo: document.getElementById("fKargo").value.trim()
-    };
-    btn.disabled = true; btn.textContent = "Kaydediliyor...";
-
-    function temelVeAdresiKaydet(){
-      CustomerData.musteriGuncelle(seciliMusteriAdi, guncelBilgi2, function(basarili3, err3){
-        if(!basarili3){ tamamla(false, err3); return; }
-        seciliMusteriAdi = yeniAd; // artık kayıtları bu isimle arayacağız
-        // Yalnızca gerçek faturaAdresleri dizisi varsa mevcut adresi güncelle.
-        // kayitlariGetir() eski acikAdres alanını da sanal kayıt olarak gösterdiğinden,
-        // eski kayıtlar için index 0 güncellemesi "Adres bulunamadı" hatası verebilir.
-        var ilkFaturaVarMi = Array.isArray(musteriVerisi.faturaAdresleri) && musteriVerisi.faturaAdresleri.length > 0;
-        if(ilkFaturaVarMi){
-          CustomerData.musteriAdresGuncelle(yeniAd, "fatura", 0, "Fatura Adresi", adres, tamamla, musteriVerisi.id);
-        } else if(adres){
-          CustomerData.musteriAdresEkle(yeniAd, "fatura", "Fatura Adresi", adres, tamamla, musteriVerisi.id);
-        } else {
-          tamamla(true);
-        }
-      }, musteriVerisi.id);
-    }
-
-    if(yeniAd !== eskiAd && typeof ReportsData !== "undefined"){
-      // İsim değişti — önce geçmiş sipariş/teklif/proforma/numune ve görev
-      // kayıtlarını yeni isme taşı (ReportsData.kayitlariBirlestir zaten
-      // musteriId eşleşmesini de destekliyor), SONRA cari kaydın kendisini
-      // güncelle. Bu sıra, taşıma sırasında eski kaydın "kaybolmuş" gibi
-      // görünmesini engeller.
-      ReportsData.kayitlariBirlestir(eskiAd, musteriVerisi.id||null, yeniAd, musteriVerisi.id||null, function(tasindiMi, tasimaErr){
-        if(!tasindiMi){ tamamla(false, tasimaErr); return; }
-        temelVeAdresiKaydet();
-      });
-    } else {
-      temelVeAdresiKaydet();
-    }
-    return;
-  }
-
-  if(tip === "temel"){
-    var guncelBilgi = {
-      sehir: document.getElementById("fSehir").value.trim(),
-      il: "", // ilçe+il tek kutuda (fSehir) — bkz. konumTekKutuHtml
-      vade: document.getElementById("fVade").value.trim(),
-      fatura: document.getElementById("fFatura").value.trim(),
-      kargo: document.getElementById("fKargo").value.trim()
-    };
-    btn.disabled = true; btn.textContent = "Kaydediliyor...";
-    CustomerData.musteriGuncelle(seciliMusteriAdi, guncelBilgi, tamamla, musteriVerisi.id);
-    return;
-  }
-
-  if(tip === "yetkili"){
-    var isim = document.getElementById("fIsim").value.trim();
-    if(!isim){ toastGoster("İsim boş olamaz."); return; }
-    var kisi = {
-      isim: isim,
-      gorev: document.getElementById("fGorev").value.trim(),
-      telefon: document.getElementById("fTel").value.trim(),
-      eposta: document.getElementById("fEposta").value.trim()
-    };
-    btn.disabled = true; btn.textContent = "Kaydediliyor...";
-    if(aktifEylem === "ekle") CustomerData.yetkiliEkle(seciliMusteriAdi, kisi, tamamla, musteriVerisi.id);
-    else CustomerData.yetkiliGuncelle(seciliMusteriAdi, aktifIndex, kisi, tamamla, musteriVerisi.id);
-    return;
-  }
-
-  if(tip === "not"){
-    var metin = document.getElementById("fDetay").value.trim();
-    if(!metin){ toastGoster("Not metni boş olamaz."); return; }
-    var notObj = {baslik: "", metin: metin};
-    btn.disabled = true; btn.textContent = "Kaydediliyor...";
-    if(aktifEylem === "ekle") CustomerData.notEkle(seciliMusteriAdi, notObj, tamamla, musteriVerisi.id);
-    else CustomerData.notGuncelle(seciliMusteriAdi, aktifIndex, notObj, tamamla, musteriVerisi.id);
-    return;
-  }
-
-  // fatura / teslimat
-  var baslik = document.getElementById("fBaslik").value.trim();
-  var detay = document.getElementById("fDetay").value.trim();
-  if(!baslik){ toastGoster("Etiket boş olamaz."); return; }
-  btn.disabled = true; btn.textContent = "Kaydediliyor...";
-
-  function adresKaydini_yap(){
-    if(aktifEylem === "ekle") CustomerData.musteriAdresEkle(seciliMusteriAdi, tip, baslik, detay, tamamla, musteriVerisi.id);
-    else CustomerData.musteriAdresGuncelle(seciliMusteriAdi, tip, aktifIndex, baslik, detay, tamamla, musteriVerisi.id);
-  }
-
-  // ŞİRKET TELEFONU/E-POSTASI (19.10.2026, Abdullah onayı): SADECE Fatura
-  // Adresi formunda — adres kaydından ÖNCE, musteri.telefon/eposta güncellenir.
-  if(tip === "fatura"){
-    var faturaTel = document.getElementById("fFaturaTel").value.trim();
-    var faturaEposta = document.getElementById("fFaturaEposta").value.trim();
-    CustomerData.musteriGuncelle(seciliMusteriAdi, {telefon: faturaTel, eposta: faturaEposta}, function(basarili4, err4){
-      if(!basarili4){ tamamla(false, err4); return; }
-      adresKaydini_yap();
-    }, musteriVerisi.id);
-  } else {
-    adresKaydini_yap();
-  }
+  if(btn) btn.classList.add("ub-bilgi-secili");
 }
 
 window.addEventListener("error", function(ev){
@@ -824,101 +469,27 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   seciliMusteriAdi = secili.ad;
   alanlariDoldur(secili);
-  // BELGE ÖNİZLEME "DÜZENLE" HAPI (09.11.2026, Abdullah isteği): Belge
-  // Önizleme'deki müşteri şeridindeki DÜZENLE tuşu bu bayrağı bırakıp buraya
-  // gelir — Cari Bilgileri Düzenle formu hemen açılır. Bayrak her halükarda
-  // silinir; İşlem Yap / Sepet akışında (düzenleme kısıtlı) form AÇILMAZ.
+  // BELGE ÖNİZLEME "DÜZENLE" HAPI (09.11.2026, Abdullah isteği): Belge Önizleme'deki müşteri şeridindeki DÜZENLE tuşu bu
+  // bayrağı bırakıp buraya gelir — Cari paneli (Cari sekmesi) hemen açılır. Bayrak her halükarda silinir; İşlem Yap
+  // akışında (düzenleme kısıtlı) panel açılmaz.
+  var bimBtn = document.getElementById("btnCariBilgiMenu");
+  var bimIpucu = document.getElementById("ckBimIpucu");
+  if(bimIpucu && akistanGeldiMi) bimIpucu.hidden = true;
   try{
     if(localStorage.getItem("weiconv2_cari_duzenle_ac") === "1"){
       localStorage.removeItem("weiconv2_cari_duzenle_ac");
-      if(!akistanGeldiMi && !sepettenAcildiMi) eylemBaslat("cari", "duzenle");
+      if(!akistanGeldiMi && !sepettenAcildiMi) cariPaneliAc("cari");
     }
   }catch(e){}
 
-  // YENİ TASARIM (WG.100926.196): başlık satırındaki "Bilgiyi Güncelle" /
-  // 🗑️ kaldırıldı — artık bölümün İÇERİĞİNE dokununca bir popup açılıyor
-  // (Bilgiyi Güncelle / Ekle / Sil / Kapat). "cari" (Temel Bilgiler)
-  // eklenip silinemeyeceği için o bölümde sadece Güncelle+Kapat görünür.
-  // EKLENDİ (29.10.2026, Abdullah onayı) — müşteri (ticari) ismine DOĞRUDAN
-  // dokununca, "cari" bölümünün ara popup'ı (Bilgiyi Güncelle/Kapat) hiç
-  // açılmadan, doğrudan "Cari Bilgileri Düzenle" formu (isim dahil) açılır.
-  // Aynı akistanGeldiMi/sepettenAcildiMi kısıtı diğer bölümlerle TUTARLI —
-  // İşlem Yap seçim akışındayken burada da düzenleme yapılamaz.
-  // Cari düzenleme ve işlem ayrıntısı artık tek i menüsünde.
-  var bilgiBtn = document.getElementById("btnCariBilgiMenu");
-  var bilgiOverlay = document.getElementById("ckBilgiMenuOverlay");
-  var bilgiMenu = document.getElementById("ckBilgiMenu");
-  function cariBilgiMenuKapat(){ if(bilgiOverlay) bilgiOverlay.hidden = true; if(bilgiBtn) bilgiBtn.classList.remove("ub-bilgi-secili"); }
-  if(bilgiBtn && bilgiOverlay && bilgiMenu){
-    bilgiBtn.onclick = function(){
-      if(!bilgiOverlay.hidden){ cariBilgiMenuKapat(); return; }
-      bilgiOverlay.hidden = false;
-      var r = bilgiBtn.getBoundingClientRect(), w = bilgiMenu.offsetWidth || 300;
-      var left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8));
-      bilgiMenu.style.top = (r.bottom + 8) + "px";
-      bilgiMenu.style.left = left + "px";
-      bilgiMenu.style.setProperty("--ck-bilgi-ok-x", Math.max(18, Math.min(w - 18, (r.left + r.width/2) - left)) + "px");
-      bilgiBtn.classList.add("ub-bilgi-secili");
-    };
-    bilgiOverlay.addEventListener("click", function(ev){ if(ev.target === bilgiOverlay) cariBilgiMenuKapat(); });
-    document.getElementById("btnCariDuzenleMenu").onclick = function(){ cariBilgiMenuKapat(); if(akistanGeldiMi || sepettenAcildiMi) return; eylemBaslat("cari", "duzenle"); };
-    document.getElementById("btnCariIslemAyrintiMenu").onclick = function(){
-      cariBilgiMenuKapat(); if(!musteriVerisi) return;
-      try{ CustomerData.sec(musteriVerisi); CustomerData.sonGoruntulendi(musteriVerisi.ad); }catch(e){}
-      window.location.href = "customer-detail.html";
+  // BİM TUŞU (01.12.2026, Abdullah onayı): üst barın altında sekmeli Cari paneli açar/kapatır (Cari · Fatura Adresi ·
+  // Teslimat · Yetkili · Not). Dışına dokunmak kapatır. "İşlem Ayrıntı" artık panelin Cari sekmesinde.
+  if(bimBtn){
+    bimBtn.onclick = function(){
+      if(typeof CariPanel !== "undefined" && CariPanel.acikMi()){ CariPanel.kapat(); return; }
+      cariPaneliAc("cari");
     };
   }
-
-  var acikBolumEylem = null;
-  document.querySelectorAll(".ck-tiklanabilir-alan[data-bolum]").forEach(function(alan){
-    alan.onclick = function(){
-      var bolum = this.getAttribute("data-bolum");
-      // İşlem Yap akışında (seçim modu) bu ekranda bilgi düzenlenmez,
-      // sadece işlem için fatura/teslimat/yetkili seçimi yapılır. YENİ
-      // (27.10.2026, Abdullah onayı — "Yeni Rota" turu): "sepetten açıldı"
-      // modunda NOT bölümü bu kısıtın DIŞINDA — not eklenip düzenlenebilir,
-      // sadece fatura/teslimat/yetkili/temel bilgi seçimle sınırlı kalır.
-      if(akistanGeldiMi) return;
-      if(sepettenAcildiMi && bolum !== "not") return;
-      acikBolumEylem = bolum;
-      var eklenipSilinebilir = acikBolumEylem !== "cari";
-      document.getElementById("bolumEylemBaslik").textContent = (TIP_META[acikBolumEylem] ? TIP_META[acikBolumEylem].ikon + " " + TIP_META[acikBolumEylem].baslik : "Temel Bilgiler");
-      document.getElementById("btnBolumEkle").hidden = !eklenipSilinebilir;
-      document.getElementById("btnBolumSil").hidden = !eklenipSilinebilir;
-      document.getElementById("bolumEylemOverlay").hidden = false;
-    };
-  });
-  document.getElementById("btnBolumGuncelle").onclick = function(){
-    document.getElementById("bolumEylemOverlay").hidden = true;
-    if(acikBolumEylem === "cari"){ eylemBaslat("cari","duzenle"); return; }
-    var liste = kayitlariGetir(musteriVerisi, acikBolumEylem);
-    eylemBaslat(acikBolumEylem, liste.length === 0 ? "ekle" : "duzenle");
-  };
-  document.getElementById("btnBolumEkle").onclick = function(){
-    document.getElementById("bolumEylemOverlay").hidden = true;
-    eylemBaslat(acikBolumEylem, "ekle");
-  };
-  document.getElementById("btnBolumSil").onclick = function(){
-    document.getElementById("bolumEylemOverlay").hidden = true;
-    eylemBaslat(acikBolumEylem, "sil");
-  };
-  document.getElementById("btnBolumEylemKapat").onclick = function(){
-    document.getElementById("bolumEylemOverlay").hidden = true;
-  };
-
-  // Form Kaydet + Sil Onayla
-  document.getElementById("formKaydetBtn").onclick = formKaydet;
-  document.getElementById("silOnaylaBtn").onclick = silOnayla;
-
-  // Tüm overlay'lerin kapatma tuşları (dışarı tıklama + "Vazgeç" tuşları)
-  document.querySelectorAll("[data-kapat]").forEach(function(el){
-    el.onclick = function(){ kapat(this.getAttribute("data-kapat")); };
-  });
-  document.querySelectorAll(".overlay").forEach(function(ov){
-    ov.addEventListener("click", function(ev){
-      if(ev.target === ov) kapat(ov.id);
-    });
-  });
 
   // --- Alt buton (22.09.2026): artık SADECE "İşlem Yap" akışından (yeni
   // Numune/Teklif/Sipariş başlatmak için) geldiyse görünür ve
@@ -1091,8 +662,7 @@ document.addEventListener("DOMContentLoaded", function(){
     // Sayfadan çıkarken akış bayrakları eskisi gibi temizlenir.
     if(window.Nav){
       Nav.kapaticiEkle(function(){
-        var acikForm = document.getElementById("formOverlay");
-        if(acikForm && !acikForm.hidden){ kapat("formOverlay"); return true; }
+        if(typeof CariPanel !== "undefined" && CariPanel.acikMi()){ CariPanel.kapat(); return true; }
         return false;
       });
       Nav.ayrilirken(function(){
@@ -1118,9 +688,7 @@ document.addEventListener("DOMContentLoaded", function(){
     musteriVerisi = taze;
     seciliMusteriAdi = taze.ad;
     MusteriSeridi.uygula("cariKartMusteriSeridi", taze);
-    document.getElementById("ozetVadeDeger").textContent = vadeGosterimMetni(taze);
-    document.getElementById("ozetFaturaDeger").textContent = taze.fatura || "—";
-    document.getElementById("ozetKargoDeger").textContent = taze.kargo || "—";
+    kosulOzetiCiz(taze);
     anaSayfayiRenderEt();
   });
 });

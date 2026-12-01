@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.01.12.26-07:07.1674 — customer.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.01.12.26-22:07.1675 — customer.html -->
 <!--
   İŞ TAKİP — MÜŞTERİ LİSTESİ v3
   ====================================
@@ -24,6 +24,9 @@
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
 <link rel="stylesheet" href="customer-style.css?v=TKP.08.11.26-13:14.1505">
+<!-- 01.12.2026 (Abdullah onayı): hızlı penceredeki sekmeli Cari paneli 📷 "Fotoğraftan doldur" kullanır (foto-doldur.js);
+     onun ortak .overlay/.sheet bileşenleri bu dosyada (customer-add.html'deki gibi). -->
+<link rel="stylesheet" href="cari-kart-style.css?v=TKP.17.11.26-01:38.1655">
 <!-- YENİ (06.10.2026, Abdullah'ın isteğiyle) — SADECE bu sayfada: iPad/tablet
      genişliğinde (>640px) içerik artık home.html'de zaten uygulanan kuralla
      AYNI şekilde kenardan kenara — home-style.css'teki genel
@@ -31,6 +34,14 @@
      (≤640px) HİÇ ETKİLENMİYOR. Kanıt: body max-width kısıtlaması iPad 9'da
      (~820px) içeriği 640px'e sıkıştırıp kenarlarda ~90px boşluk bırakıyordu
      — mockup ile doğrulandı, Abdullah onayladı. -->
+<style>
+/* HIZLI PENCERE — SEKMELİ CARİ PANELİ (01.12.2026, Abdullah onayı): pencere arama satırının altında tam genişlik,
+   üstte küçük ok; içinde başlık + 5 sekme (cari-panel.js) + aşağıda eski işlem listesi (DEĞİŞMEDİ). */
+.cm-altmenu{left:0;right:0;max-width:none;min-width:0;padding:0 0 6px}
+.cm-altmenu::before{content:"";position:absolute;top:-7px;left:56px;width:14px;height:14px;background:#eaf1fa;transform:rotate(45deg);border-radius:2px 0 0 0}
+.cm-altmenu-musteri-baslik{margin-bottom:0}
+#cmCariPanel{padding:0 10px;border-bottom:1px solid #eef1f5;margin-bottom:4px}
+</style>
 <style>@media (min-width:641px){ body{ max-width:none !important; } } </style>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.21.11.26-21:35.1671">
@@ -82,6 +93,7 @@
          hizliPencereyiAc). Arama satırının HEMEN ALTINDA, dar bir kutu. -->
     <div class="cm-altmenu" id="cmAltMenu" hidden>
       <div class="cm-altmenu-musteri-baslik" id="cmAltMenuBaslik"></div>
+      <div id="cmCariPanel"></div>
       <div id="cmAltMenuListe"></div>
     </div>
 
@@ -116,6 +128,7 @@
 <script src="ust-sabit-olcum.js?v=WG.271026.2238.1146"></script>
 <script src="cihaz-data.js?v=WG.271026.2238.1122"></script>
 <script src="cihaz-isim-zorunlu.js?v=TKP.01.11.26-22:45.1346"></script>
+<script src="ust-bar-eylem.js?v=TKP.01.12.26-22:07.1675"></script>
 <script src="ust-bar-davranis.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="customer-data.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="reports-data.js?v=TKP.21.11.26-21:35.1671"></script>
@@ -125,7 +138,11 @@
 <script src="hata-log.js?v=WG.271026.2238.1128"></script>
 <script src="rota-takip.js?v=TKP.21.11.26-21:35.1671"></script>
 <script>document.addEventListener("DOMContentLoaded", function(){ RotaTakip.kaydet("customer.html", "🔍 Müşteri Bul"); RotaTakip.ciz("rotaSeridi"); });</script>
-<script src="customer-render.js?v=TKP.30.11.26-12:49.1673"></script>
+<script src="ai-config.js?v=WG.271026.2206.1120"></script>
+<script src="foto-doldur.js?v=TKP.17.11.26-01:38.1655"></script>
+<script src="kosul-secici.js?v=TKP.01.12.26-22:07.1675"></script>
+<script src="cari-panel.js?v=TKP.01.12.26-22:07.1675"></script>
+<script src="customer-render.js?v=TKP.01.12.26-22:07.1675"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.21.11.26-21:35.1671"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->

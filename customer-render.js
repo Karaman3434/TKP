@@ -1,5 +1,5 @@
 /*
-  customer-render.js — TKP.01.12.26-07:07.1674
+  customer-render.js — TKP.01.12.26-22:07.1675
   GÜNCELLEME (27.10.2026, Abdullah onayı — ana sayfa mini arama özelliği):
   "?musteriAc=<id-veya-ad>" parametresiyle buraya gelinirse, ilgili müşteri
   bulunup GERÇEK hızlı pencere (hizliPencereyiAc) otomatik açılır — bkz.
@@ -356,19 +356,24 @@ function hizliPencereyiAc(musteri){
     var panel = document.getElementById("cmAltMenu");
     var rozetler = cmRozetSayilariniHesapla(musteri);
 
-    // Ortak cari bilgi başlığı: müşteri seridi + fatura adresi fallback (legacy acikAdres).
-    var cmFaturaAdres = (musteri.faturaAdresleri && musteri.faturaAdresleri.length && musteri.faturaAdresleri[0].adres)
-      ? musteri.faturaAdresleri[0].adres : (musteri.acikAdres || "");
-    document.getElementById("cmAltMenuBaslik").innerHTML =
-      "<span><span class='ms-kod'>" + htmlEsc(musteri.id||"—") + "</span></span>"
-      + "<span class='ms-ad'>" + htmlEsc(musteri.ad||"") + "</span>"
-      + ((CustomerData.konumMetni(musteri)) ? "<span class='ms-sehir'>" + htmlEsc(CustomerData.konumMetni(musteri)) + "</span>" : "")
-      + "<div class='ms-cari-ozet'>"
-      + "<span><b>VADE</b> " + htmlEsc(musteri.vade||"—") + "</span>"
-      + "<span><b>FATURA</b> " + htmlEsc(musteri.fatura||"—") + "</span>"
-      + "<span><b>KARGO</b> " + htmlEsc(musteri.kargo||"—") + "</span>"
-      + "</div>"
-      + "<div class='ms-cari-adres'><b>FATURA ADRESİ</b><div>" + htmlEsc(cmFaturaAdres||"Girilmemiş") + "</div></div>";
+    // Başlık: kod · ad · konum. Vade/fatura/kargo ve adres/yetkili/not artık aşağıdaki sekmeli Cari panelinde (cari-panel.js).
+    function baslikCiz(mm){
+      document.getElementById("cmAltMenuBaslik").innerHTML =
+        "<span><span class='ms-kod'>" + htmlEsc(mm.id||"—") + "</span></span>"
+        + "<span class='ms-ad'>" + htmlEsc(mm.ad||"") + "</span>"
+        + ((CustomerData.konumMetni(mm)) ? "<span class='ms-sehir'>" + htmlEsc(CustomerData.konumMetni(mm)) + "</span>" : "");
+    }
+    baslikCiz(musteri);
+    // SEKMELİ CARİ PANELİ (01.12.2026, Abdullah onayı): Cari · Fatura Adresi · Teslimat · Yetkili · Not — başlangıçta kapalı,
+    // sekmeye dokununca açılır. Kaydet = üst bardaki mor Kaydet tuşu.
+    var cariKap = document.getElementById("cmCariPanel");
+    if(cariKap && typeof CariPanel !== "undefined"){
+      cariKap.hidden = false;
+      CariPanel.baglan(cariKap, {
+        musteri: musteri, sekme: null, kisit: null,
+        onDegisti: function(g){ if(g){ cmAcikMusteri = g; baslikCiz(g); } }
+      });
+    }
 
     var ogeler = [
       {ikon:"🏢", etiket:"Cari", aksiyon:"cari"},
@@ -397,6 +402,7 @@ function hizliPencereyiAc(musteri){
 function hizliPencereyiKapat(){
   var panel = document.getElementById("cmAltMenu");
   if(panel) panel.hidden = true;
+  if(typeof CariPanel !== "undefined") CariPanel.kapat(true);
   cmTipMenuKapat();
   cmAcikMusteri = null;
 }
@@ -428,6 +434,12 @@ function cmTipMenuKonumlandir(){
       sol = (window.innerWidth - 8) - sarmalayiciRect.left - ikinciGenislik;
     }
     ikinci.style.left = sol + "px";
+    // Hızlı pencere tam genişlik olduğundan yan pencere, işlem listesinin hizasında açılır (sekmelerin üstünü kapatmasın).
+    var liste = document.getElementById("cmAltMenuListe");
+    if(liste){
+      ikinci.style.marginTop = "0";
+      ikinci.style.top = Math.round(liste.getBoundingClientRect().top - sarmalayiciRect.top) + "px";
+    }
   }catch(e){}
 }
 
@@ -549,7 +561,9 @@ document.addEventListener("DOMContentLoaded", function(){
   document.addEventListener("click", function(ev){
     var panel = document.getElementById("cmAltMenu");
     if(!panel || panel.hidden) return;
-    if(ev.target.closest("#cmAltMenu") || ev.target.closest("#cmTipMenu") || ev.target.closest(".musteri-karti")) return;
+    // composedPath: panel içi dokunuş (örn. ✎ ile kart yeniden çizilir, hedef DOM'dan kopar) ve foto penceresi dışarı sayılmasın.
+    var yol = ev.composedPath ? ev.composedPath() : [];
+    if(yol.indexOf(panel) >= 0 || ev.target.closest("#cmAltMenu") || ev.target.closest("#cmTipMenu") || ev.target.closest(".musteri-karti") || ev.target.closest("#fdSecOverlay") || ev.target.closest(".ub-btn--kaydet") || ev.target.id === "cpKaydetBtn") return; // üst bardaki Kaydet (gizli panel düğmesini tıklatır): pencere kapanmasın
     hizliPencereyiKapat();
   });
   // TİP SEÇİM YAN PENCERESİ (15.10.2026) — "İşlem Yap"tan açılan panelde

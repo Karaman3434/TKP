@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.01.12.26-07:07.1674 — customer-add.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.01.12.26-22:07.1675 — customer-add.html -->
 <!--
   İŞ TAKİP — YENİ MÜŞTERİ EKLE v3
   ======================================
@@ -54,65 +54,77 @@
      ile BİREBİR aynı (home-anasayfa-style.css + menu-cekmece-style.css). -->
 <!-- Menü paneli (üstten açılan) — HTML'i menu-cekmece.js (mcMenuKur) üretir; sayfalarda kopya YOK (tek kaynak). -->
 
-<main class="sayfa">
+<main class="sayfa ym-sayfa">
 
-  <div class="yeni-musteri-baslik">YENİ MÜŞTERİ KAYDET</div>
+  <!-- YENİ MÜŞTERİ TASARIMI (01.12.2026, Abdullah onayı — mockup): İşlem panelindeki vade tamburu / fatura / kargo
+       (ortak bileşen kosul-secici.js), kırmızı çerçeveli Teslimat adresi, Yetkili kişi. Düz renkler (mavi-gri), özel bilgi kırmızı. -->
+  <style>
+    .ym-sayfa .ym-ust{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #cfd8e6;border-radius:10px;padding:8px 10px;margin-bottom:10px}
+    .ym-kod{flex:none;background:#073B70;color:#fff;border-radius:6px;font-weight:800;font-size:13px;padding:3px 8px}
+    .ym-kodet{flex:1;font-size:14px;font-weight:800;color:#073B70}
+    .ym-cam{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #b8c9df;border-radius:8px;padding:3px 8px;background:#fff;color:#3569b8;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;touch-action:manipulation}
+    .ym-cam svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .ym-sayfa .yeni-musteri-form{background:#f4f6fa;border:0;border-radius:0;padding:0;gap:7px}
+    .ym-sayfa .yeni-musteri-form input,.ym-sayfa .yeni-musteri-form textarea{border:1.5px solid #cfd8e6;border-radius:10px;padding:0 12px;font-size:14px;font-weight:700;color:#17365d;background:#fff;height:42px}
+    .ym-sayfa .yeni-musteri-form textarea{height:auto;min-height:64px;padding:10px 12px;line-height:1.3}
+    .ym-sayfa .yeni-musteri-form input:focus,.ym-sayfa .yeni-musteri-form textarea:focus{border-color:#3569b8;outline:none}
+    .ym-sayfa .ic-kutu{background:#fff;border:1.5px solid #b8c9df;border-radius:12px;padding:8px 10px 6px;margin-top:6px}
+    .ym-sayfa .ic-kutu-baslik{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#073B70;margin-bottom:7px}
+    .ym-sayfa .ic-kutu-baslik small{font-weight:700;opacity:.7}
+    .ym-sayfa .ic-kutu-baslik .ym-cam{margin-left:auto}
+    .ym-sayfa .ic-kutu .form-satir-2{gap:7px}
+    .ym-sayfa .ic-kutu input,.ym-sayfa .ic-kutu textarea{margin-bottom:6px}
+    .ym-sayfa .ic-kutu--kirmizi{border-color:#c8202a;background:#fff8f8}
+    .ym-sayfa .ic-kutu--kirmizi .ic-kutu-baslik{color:#c8202a}
+    .ym-sayfa .ic-kutu--kirmizi .ym-cam{border-color:#e6a0a5;color:#c8202a}
+    .ym-sayfa .ic-kutu--kirmizi textarea{border-color:#e6a0a5}
+    .ym-sayfa .yardim-notu{color:#5b6b82;font-weight:600}
+    .ym-sayfa .form-kaydet-btn--buyuk{min-height:50px;border-radius:12px}
+  </style>
 
   <section class="yeni-musteri-form">
-    <button class="form-foto-doldur-btn" type="button" id="btnYeniMusteriFotoDoldur">📷 Fotoğraf/Ekran Görüntüsünden Doldur</button>
-    <!-- MÜŞTERİ KODU (09.11.2026, Abdullah isteği): form açılır açılmaz
-         sıradaki kod (M-0043 gibi) otomatik gösterilir; kayıtta aynı kod
-         kullanılır ve isim değişse de bir daha değişmez. -->
-    <div class="musteri-kod-serit">
-      <span class="musteri-kod-serit__etiket">Müşteri kodu</span>
-      <span class="musteri-kod-serit__kod" id="yeniMusteriKod">…</span>
+    <!-- MÜŞTERİ KODU (09.11.2026, Abdullah isteği): form açılır açılmaz sıradaki kod (M-0043 gibi) otomatik gösterilir;
+         kayıtta aynı kod kullanılır ve isim değişse de bir daha değişmez. -->
+    <div class="ym-ust">
+      <span class="ym-kod" id="yeniMusteriKod">…</span>
+      <span class="ym-kodet">Müşteri kodu</span>
+      <button class="ym-cam" type="button" id="btnYeniMusteriFotoDoldur" aria-label="Fotoğraf veya ekran görüntüsünden doldur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotoğraftan doldur</button>
     </div>
     <input type="text" id="yeniMusteriAdi" placeholder="Müşteri Adı *">
-    <!-- İL (01.11.2026, Abdullah onayı — mockup üzerinden): Şehir (ilçe)
-         alanının yanına ayrı bir İL kutusu eklendi — mail/WhatsApp'a giden
-         tabloda "İlçe / İl" biçiminde gösterilir (bkz. hareket-tablo.js
-         cariKutulariHtml). 09.11.2026 (Abdullah isteği): İl artık SEÇİM
-         KUTUSU DEĞİL, ilçe gibi ELLE yazılan metin kutusu; fotoğraftan
-         okumada ilçe/il otomatik ayrılıp iki kutuya yazılır. -->
     <!-- 16.11.2026 (Abdullah isteği): İlçe ve İl TEK kutu — "İlçe - İl" birlikte yazılır
          (fotoğraf/kameradan okunan konum da bu kutuya birlikte yazılır). -->
     <input type="text" id="yeniMusteriSehir" placeholder="İlçe - İl (örn. Yakutiye - Erzurum)" autocomplete="off">
     <input type="text" id="yeniMusteriAcikAdres" placeholder="📍 Açık Adres (varsa, opsiyonel)">
-    <div class="form-satir-3">
-      <input type="text" id="yeniMusteriVade" placeholder="Vade (gün) — örn. 45" inputmode="numeric" pattern="[0-9]*">
-      <input type="text" id="yeniMusteriFatura" placeholder="Fatura">
-      <input type="text" id="yeniMusteriKargo" placeholder="Kargo">
-    </div>
+
+    <!-- VADE · FATURA · KARGO: ortak seçici (kosul-secici.js), İşlem paneliyle aynı tasarım. Dokunulmayan alan boş kaydedilir. -->
+    <div id="yeniMusteriKosul"></div>
 
     <div class="ic-kutu">
-      <div class="ic-kutu-baslik">📞 İletişim Bilgileri</div>
+      <div class="ic-kutu-baslik">📞 İletişim</div>
       <div class="form-satir-2">
         <input type="tel" id="yeniMusteriTelefon" placeholder="Telefon">
         <input type="email" id="yeniMusteriEposta" placeholder="E-posta">
       </div>
     </div>
-    <!-- EKLENDİ (20.10.2026, Abdullah onayı — mockup üzerinden): Teslimat
-         Adresi ve Yetkili Kişi artık Cari Kart'taki gibi KENDİ 📷 butonuna
-         sahip; Yetkili Kişi kutusu da bu ekrana (kaydetmeden önce) eklendi. -->
-    <div class="ic-kutu">
-      <div class="ic-kutu-baslik">🚚 Teslimat Adresi (varsa, opsiyonel)</div>
-      <button class="form-foto-doldur-btn" type="button" id="btnTeslimatFotoDoldur">📷 Fotoğraf/Ekran Görüntüsünden Doldur</button>
+    <div class="ic-kutu ic-kutu--kirmizi">
+      <div class="ic-kutu-baslik">🚚 Teslimat adresi <small>(varsa)</small>
+        <button class="ym-cam" type="button" id="btnTeslimatFotoDoldur" aria-label="Teslimat adresini fotoğraftan doldur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
       <textarea id="yeniMusteriTeslimatAdresi" placeholder="Teslimat adresi" rows="2"></textarea>
     </div>
 
     <div class="ic-kutu">
-      <div class="ic-kutu-baslik">👤 Yetkili Kişi (varsa, opsiyonel)</div>
-      <button class="form-foto-doldur-btn" type="button" id="btnYetkiliFotoDoldur">📷 Fotoğraf/Ekran Görüntüsünden Doldur</button>
+      <div class="ic-kutu-baslik">👤 Yetkili kişi <small>(varsa)</small>
+        <button class="ym-cam" type="button" id="btnYetkiliFotoDoldur" aria-label="Yetkili kişiyi fotoğraftan doldur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div>
       <div class="form-satir-2">
         <input type="text" id="yeniMusteriYIsim" placeholder="İsim Soyisim">
         <input type="text" id="yeniMusteriYGorev" placeholder="Görev">
       </div>
-      <div class="form-satir-2" style="margin-top:10px">
+      <div class="form-satir-2">
         <input type="tel" id="yeniMusteriYTelefon" placeholder="Telefon">
         <input type="email" id="yeniMusteriYEposta" placeholder="E-posta">
       </div>
     </div>
-    <div class="yardim-notu">💡 Daha fazla yetkili kişi eklemek isterseniz, kaydettikten sonra müşteri kartından "Yetkili Kişi Ekle" ile ekleyebilirsiniz.</div>
+    <div class="yardim-notu">💡 Daha fazla yetkili kişi eklemek isterseniz, kaydettikten sonra müşteri kartında BİM tuşundan ekleyebilirsiniz.</div>
 
     <button class="form-kaydet-btn form-kaydet-btn--buyuk" id="btnYeniMusteriKaydet">YENİ MÜŞTERİ BİLGİLERİNİ KAYDET</button>
   </section>
@@ -129,12 +141,13 @@
 <script src="cihaz-data.js?v=WG.271026.2238.1122"></script>
 <script src="cihaz-isim-zorunlu.js?v=TKP.01.11.26-22:45.1346"></script>
 <script src="ust-bar-davranis.js?v=TKP.21.11.26-21:35.1671"></script>
-<script src="ust-bar-eylem.js?v=TKP.21.11.26-21:35.1671"></script>
+<script src="ust-bar-eylem.js?v=TKP.01.12.26-22:07.1675"></script>
 <script src="customer-data.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="hata-log.js?v=WG.271026.2238.1128"></script>
 <script src="ai-config.js?v=WG.271026.2206.1120"></script>
 <script src="foto-doldur.js?v=TKP.17.11.26-01:38.1655"></script>
-<script src="customer-add-render.js?v=TKP.17.11.26-01:38.1655"></script>
+<script src="kosul-secici.js?v=TKP.01.12.26-22:07.1675"></script>
+<script src="customer-add-render.js?v=TKP.01.12.26-22:07.1675"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.21.11.26-21:35.1671"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
