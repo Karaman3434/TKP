@@ -10,7 +10,7 @@
  */
 var IslemCariSnapshot = (function(){
   "use strict";
-  var ZORUNLU = ["musteriKodu","musteriAdi","vade","fatura","kargo","faturaAdresi"];
+  var ZORUNLU = ["musteriKodu","musteriAdi","vade","fatura","kargo"];
   function temiz(v){ if(v && typeof v==="object" && v.adres!=null) v=v.adres; return v == null ? "" : String(v).trim(); }
   function kopyala(v){ return v == null ? null : JSON.parse(JSON.stringify(v)); }
   function olustur(alanlar){
