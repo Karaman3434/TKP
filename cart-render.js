@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.15.11.26-15:05.1649
+  cart-render.js — TKP.03.12.26-00:30.1679
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -277,9 +277,9 @@ function cartGecmisPopoverKonumla(){
   var kutu = ov.querySelector(".tip-secim-kutu");
   if(!kutu) return;
   var r = btn.getBoundingClientRect();
-  var w = Math.min(window.innerWidth * 0.94, 440);
-  var merkez = r.left + (r.width / 2);
-  var left = Math.max(8, Math.min(merkez - w / 2, window.innerWidth - w - 8));
+  // 03.12.2026 (Abdullah isteği): pencere kenardan kenara — tam ekran genişliği, sol=0.
+  var w = window.innerWidth;
+  var left = 0;
   kutu.style.setProperty("position", "fixed", "important");
   kutu.style.setProperty("width", w + "px", "important");
   kutu.style.setProperty("max-width", w + "px", "important");

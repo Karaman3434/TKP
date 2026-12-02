@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.15.11.26-15:05.1649
+  cart-style.css — TKP.03.12.26-00:30.1679
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -1995,4 +1995,14 @@ body.cart-sayfa .cart-cari-panel .cart-cari-konum{
   text-align:center!important;
   margin:0!important;
   padding:0!important;
+}
+
+/* 03.12.2026 (Abdullah isteği): Geçmiş penceresi (BİM/İ) kenardan kenara — köşe/yan çizgi yok. Konum/genişlik: cart-render.js cartGecmisPopoverKonumla */
+body.cart-sayfa .cart-gecmis-popover > .tip-secim-kutu{
+  border-radius:0 !important;
+  border-left:0 !important;
+  border-right:0 !important;
+  padding-left:4px !important;
+  padding-right:4px !important;
+  box-sizing:border-box !important;
 }

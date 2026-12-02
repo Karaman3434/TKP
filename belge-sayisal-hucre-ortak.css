@@ -1,4 +1,4 @@
-/* TKP — SAYISAL HÜCRE GEOMETRİSİ: TEK KANONİK KURAL — TKP.30.11.26-07:46.1672
+/* TKP — SAYISAL HÜCRE GEOMETRİSİ: TEK KANONİK KURAL — TKP.03.12.26-00:30.1679
    Beş görünüm: İşlem Önizleme, Ürün Bul/Sepet, Gönder, PNG Mail, PNG WhatsApp.
    Sayısal hücre rakamı: ekranda 13px (≤380px: 12px), PNG'de 16px (--rakam-boyut);
    üst çizgiden 8px; üstten hizalı; etiket aralığı 3px.
@@ -117,3 +117,11 @@
 #belgeGorselAlani table.belge-urun-tablo--giden tbody td:nth-child(4) .belge-birim-hucresi,
 #belgeGorselAlani table.belge-urun-tablo--giden tbody td:nth-child(7) .belge-birim-hucresi {color:#17324d!important;}
 #belgeGorselAlani table.belge-urun-tablo--giden tbody td:nth-child(6) .belge-net-tl {color:#fff!important;visibility:visible!important;opacity:1!important;}
+
+/* İSK ve NET rakamı %20 büyük (03.12.2026, Abdullah isteği; hareket-tablo.js birimHucresiHtml vurgu).
+   Büyük rakamın taban çizgisi diğer sütunlarla AYNI hizada kalsın ve alttaki % / EURO / ≈TL etiketi
+   yerinden oynamasın diye üst/alt boşluk rakam boyuna oranla geri çekilir. */
+body .belge-urun-tablo tbody td .belge-birim-deger.belge-birim-deger--vurgu:not(#a):not(#b){
+  margin-top:calc(var(--rakam-boyut,13px)*-0.154)!important;
+  margin-bottom:calc(var(--rakam-boyut,13px)*-0.077)!important;
+}
