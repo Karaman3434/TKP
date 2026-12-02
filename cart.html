@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.03.12.26-00:30.1679 — cart.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.03.12.26-00:47.1680 — cart.html -->
 <!--
   27.10.2026 PERFORMANS KAZANIMI: html2canvas'ın bu sayfada en baştan
   yüklenen statik <script> etiketi kaldırıldı — artık cart-render.js'teki
@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="calc-style.css?v=WG.011126.1022.1262">
 <link rel="stylesheet" href="belge-style.css?v=TKP.27.11.27-ADET-ALIGN-04">
 <link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
-<link rel="stylesheet" href="cart-style.css?v=TKP.03.12.26-00:30.1679">
+<link rel="stylesheet" href="cart-style.css?v=TKP.03.12.26-00:47.1680">
 <link rel="stylesheet" href="detail-style.css?v=TKP.11.11.26-15:39.1570">
 <!-- YENİ (12.10.2026, Abdullah onayı) — Belge Önizleme'de onaylanan açık
      gri zemin + türe-özel rozet renk tasarımı Sepet tablosuna taşındı.
@@ -67,7 +67,7 @@
     <a class="ub-btn ub-btn--geri" href="home.html" aria-label="Geri">‹</a>
     <button type="button" class="ub-btn ub-btn--bekle" id="btnUstBeklet" disabled aria-label="Beklet"><span class="ub-bekle-cizgiler"><span></span><span></span></span></button>
     <button type="button" class="ub-btn ub-btn--kapat" id="btnUstKapat" data-ozel-kapat="1" disabled aria-label="Kapat">✕</button>
-    <button type="button" class="ub-btn ub-btn--bilgi" id="btnCartBilgi" aria-label="Müşterinin geçmiş ürün alımları" title="Geçmiş ürün alımları">İ</button>
+    <button type="button" class="ub-btn ub-btn--bilgi" id="btnCartBilgi" aria-label="Müşterinin geçmiş ürün alımları" title="Geçmiş ürün alımları">İ<span class="ub-rozet" id="cartBilgiRozet" hidden>!</span></button>
   </div>
 </div>
 <!-- 15.11.2026: Sepet'e özel ikinci rota paneli (#rotaPaneli) KALDIRILDI — rota, tüm sayfalarda ortak olan üst bardaki panelden (ust-bar-davranis.js) gelir. Altta yalnız sayfa etiketi var. -->
@@ -326,12 +326,15 @@
        iPad/telefonda kenardan kenara açılır, tablo büyük yazı + tek satır
        tarih + sayı altında küçük EURO (bkz. cart-style.css #musteriGecmisOverlay). -->
   <div class="tip-secim-overlay cart-gecmis-popover" id="musteriGecmisOverlay" hidden>
-    <div class="tip-secim-kutu" style="max-height:80vh; overflow-y:auto;">
-      <div class="tip-secim-baslik" id="musteriGecmisBaslik">🕓 İşlem Geçmişi</div>
-      <div class="data-table-container"><table class="belge-urun-tablo">
-        <thead><tr><th style='width:27%;'>ÜRÜN</th><th style='width:22%;'>TARİH</th><th style='width:8%;'>ADET</th><th style='width:15%;'>LİSTE</th><th style='width:12%;'>İSK</th><th style='width:16%;'>NET</th></tr></thead>
-        <tbody id="musteriGecmisTabloGovde"></tbody>
-      </table></div>
+    <!-- YENİ TASARIM (03.12.2026, Abdullah onayı — mockup 4/10): lacivert başlık + müşteri kartı + sarı uyarı + ürün kartları.
+         Tablo kalktı; ürün satırına dokununca sepete eklenme davranışı aynı (bkz. cart-render.js musteriGecmisiniAc). -->
+    <div class="tip-secim-kutu mg-kutu">
+      <div class="mg-baslik"><span class="mg-baslik-ik" id="mgBaslikIk"></span><span class="mg-baslik-ad">Geçmiş Alımlar</span><button type="button" class="mg-x" id="mgKapat" aria-label="Kapat">✕</button></div>
+      <div class="mg-icerik">
+        <div id="mgSerit"></div>
+        <div class="mg-uyari" id="mgUyari" hidden></div>
+        <div class="mg-liste" id="musteriGecmisTabloGovde"></div>
+      </div>
     </div>
   </div>
 
@@ -440,7 +443,7 @@
 <script src="ust-bar-davranis.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="ust-bar-eylem.js?v=TKP.02.12.26-07:58.1676"></script>
 <script src="ayarlar-sync.js?v=WG.271026.2238.1132"></script>
-<script src="ikon-svg.js?v=TKP.02.12.26-23:53.1678"></script>
+<script src="ikon-svg.js?v=TKP.03.12.26-00:47.1680"></script>
 <script src="hareket-tablo.js?v=TKP.03.12.26-00:30.1679"></script>
 <script src="cart-data.js?v=TKP.03.11.26-18:20.1457"></script>
 <script src="product-data.js?v=TKP.21.11.26-21:35.1671"></script>
@@ -459,7 +462,7 @@
      panel sırası artık doğrudan HTML sırasıyla belirleniyor (kur, arama, SEPET HESAP, tarih, müşteri, tablo). */
 });</script>
 <script src="kur-panel.js?v=TKP.21.11.26-21:35.1671"></script>
-<script src="cart-render.js?v=TKP.03.12.26-00:30.1679"></script>
+<script src="cart-render.js?v=TKP.03.12.26-00:47.1680"></script>
 <script src="urun-arama.js?v=TKP.13.11.26-20:30.1613"></script>
 <script src="hesapla-popup.js?v=TKP.17.11.26-20:20.1662"></script>
 <!-- yarim-kalan-uyari.js KALDIRILDI (01.11.2026): bugünkü üst-bar birleştirmesiyle

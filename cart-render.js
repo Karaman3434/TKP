@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.03.12.26-00:30.1679
+  cart-render.js — TKP.03.12.26-00:47.1680
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -227,21 +227,15 @@ function urunuHesaplamayaGonder(idx){
 // ama sepet tamam değilse buton görünür ama pasif/tıklanamaz kalır.
 function cariBilgiOzetiHtml(musteri, gonderDisabledMi){
   var izinVar = crIzinVarMi("sepetGonder");
-  var kod = musteri && musteri.id ? String(musteri.id) : "";
-  var konum = (typeof CustomerData !== "undefined" && CustomerData.konumMetni)
-    ? CustomerData.konumMetni(musteri)
-    : [musteri && musteri.sehir, musteri && musteri.il].filter(Boolean).join(" / ");
   var esc = (typeof HareketTablo !== "undefined" && HareketTablo.htmlEsc) ? HareketTablo.htmlEsc : function(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
-  var kodHtml = kod ? "<span class='cart-cari-kod'>" + esc(kod) + "</span>" : "";
-  var ikonGonder = (typeof IkonSvg !== "undefined") ? IkonSvg.svg("gonder") : "";
-  return "<div class='musteri-serit musteri-serit--islem cart-cari-panel'>"
-    + "<span class='cart-cari-bilgi'>" + kodHtml
-    + "<b class='cart-cari-ad'>" + esc(musteri.ad||"") + "</b>"
-    + (konum ? "<span class='cart-cari-konum'>" + esc(konum) + "</span>" : "")
-    + "</span>"
-    + (izinVar ? "<button type='button' class='ms-gonder-btn' id='btnMusteriGonder' title='Gönder' aria-label='Gönder'" + (gonderDisabledMi ? " disabled" : "") + ">" + ikonGonder + "</button>" : "")
-    + "<button type='button' class='ms-gecmis-btn' id='btnMusteriGecmis' title='İşlem Geçmişi' aria-label='İşlem Geçmişi'>🕓<span class='ms-gecmis-etiket'>GEÇMİŞ</span></button>"
-    + "</div>";
+  // YENİ TASARIM (03.12.2026, Abdullah onayı): tek kaynak MusteriSeridi.kart (lacivert şerit). GEÇMİŞ tuşu kalktı
+  // (artık üst bardaki İ/BİM tuşundan açılır); GÖNDER tuşu da görünmez — üst bardaki Gönder (ust-bar-eylem.js)
+  // #btnMusteriGonder'i hedef alıp durumunu (disabled) okuduğu için eleman DOM'da, ama GİZLİ duruyor.
+  var kart = (typeof MusteriSeridi !== "undefined" && MusteriSeridi.kart)
+    ? MusteriSeridi.kart(musteri, {})
+    : "<div class='ms-kart'><b>" + esc(musteri.ad||"") + "</b></div>";
+  return "<div class='cart-cari-kart'>" + kart + "</div>"
+    + (izinVar ? "<button type='button' class='ms-gonder-btn cart-gizli-hedef' id='btnMusteriGonder' tabindex='-1' aria-hidden='true' style='display:none'" + (gonderDisabledMi ? " disabled" : "") + "></button>" : "");
 }
 
 // MÜŞTERİSİZ GÖNDER ŞERİDİ (01.11.2026, Abdullah onayı — mockup üzerinden):
@@ -284,7 +278,10 @@ function cartGecmisPopoverKonumla(){
   kutu.style.setProperty("width", w + "px", "important");
   kutu.style.setProperty("max-width", w + "px", "important");
   kutu.style.setProperty("left", left + "px", "important");
-  kutu.style.setProperty("top", (r.bottom + 3 * 96 / 25.4) + "px", "important");
+  var bar = document.querySelector(".app-ust-sabit .ub-grup") || btn;
+  var ust = Math.max(r.bottom, bar.getBoundingClientRect().bottom) + 6;
+  kutu.style.setProperty("top", ust + "px", "important");
+  kutu.style.setProperty("max-height", "calc(100dvh - " + Math.round(ust) + "px - 6px)", "important");
 }
 
 // İŞLEM GEÇMİŞİNDEN SEPETE EKLE (10.11.2026, Abdullah isteği): geçmiş tablosunda
@@ -295,6 +292,59 @@ function cartGecmisPopoverKonumla(){
 // penceresiyle açılır. Yetki: Hesapla/Sepete ekle izni (sepetHesaplaAc) gerekir.
 var mgSatirlar = [];
 var mgSepetteSayi = {};
+// SEPET ↔ GEÇMİŞ EŞLEŞMESİ (03.12.2026, Abdullah isteği): sepetteki ürün bu müşteriye daha önce satılmışsa
+// BİM (İ) tuşunda "!" çıkar. Eşleşme: Berta kodu, Abas kodu veya ürün adından biri aynıysa.
+function mgAnahtarlar(berta, abas, ad){
+  var r = [];
+  function ek(on, v){ v = String(v||"").trim().toLocaleLowerCase("tr-TR"); if(v && v !== "-") r.push(on + v); }
+  ek("b:", berta); ek("a:", abas); ek("n:", ad);
+  return r;
+}
+function mgSepetteMi(berta, abas, ad){
+  var anahtarlar = mgAnahtarlar(berta, abas, ad);
+  if(!anahtarlar.length) return false;
+  var liste = (typeof CartData !== "undefined" && CartData.liste) ? CartData.liste() : [];
+  for(var i=0;i<liste.length;i++){
+    var k = mgAnahtarlar(liste[i].berta, liste[i].abas, liste[i].ad);
+    for(var j=0;j<k.length;j++){ if(anahtarlar.indexOf(k[j]) > -1) return true; }
+  }
+  return false;
+}
+var mgOnbellek = {id:null, ts:0, gruplar:[]};
+function mgGruplariAl(musteri, taze){
+  try{
+    if(!musteri || typeof ReportsData === "undefined" || typeof ReportsData.musteriUrunGecmisi !== "function") return [];
+    var simdi = Date.now();
+    if(!taze && mgOnbellek.id === musteri.id && (simdi - mgOnbellek.ts) < 30000) return mgOnbellek.gruplar;
+    var g = ReportsData.musteriUrunGecmisi(musteri.ad, musteri.id) || [];
+    // Boş sonuç önbelleğe ALINMAZ (rapor verisi geç yüklenebilir)
+    mgOnbellek = g.length ? {id: musteri.id, ts: simdi, gruplar: g} : {id:null, ts:0, gruplar:[]};
+    return g;
+  }catch(e){ return []; }
+}
+// Sepetteki, bu müşteriye daha önce satılmış ürün sayısı
+function mgSepettekiEslesmeSayisi(musteri, taze){
+  var gruplar = mgGruplariAl(musteri, taze);
+  if(!gruplar.length) return 0;
+  var anahtarSeti = {};
+  gruplar.forEach(function(g){ var k0 = g.kayitlar && g.kayitlar[0]; mgAnahtarlar(k0 && k0.berta, k0 && k0.abas, g.ad).forEach(function(a){ anahtarSeti[a] = 1; }); });
+  var liste = (typeof CartData !== "undefined" && CartData.liste) ? CartData.liste() : [];
+  var sayi = 0;
+  liste.forEach(function(u){ if(mgAnahtarlar(u.berta, u.abas, u.ad).some(function(a){ return anahtarSeti[a]; })) sayi++; });
+  return sayi;
+}
+// İ (BİM) tuşundaki kırmızı "!" rozeti
+function cartBilgiRozetiGuncelle(){
+  try{
+    var rozet = document.getElementById("cartBilgiRozet");
+    if(!rozet) return;
+    var musteri = (typeof CustomerData !== "undefined") ? CustomerData.seciliyiOku() : null;
+    var n = musteri ? mgSepettekiEslesmeSayisi(musteri, false) : 0;
+    rozet.hidden = !(n > 0);
+    var btn = document.getElementById("btnCartBilgi");
+    if(btn) btn.setAttribute("aria-label", n > 0 ? ("Geçmiş alımlar — sepetteki " + n + " ürünü müşteri daha önce almış") : "Müşterinin geçmiş ürün alımları");
+  }catch(e){}
+}
 function mgToastGoster(metin){
   var kutu = document.createElement("div");
   kutu.textContent = metin;
@@ -338,12 +388,13 @@ function mgSatiriSepeteEkle(i){
     });
     var anahtar = v.ad;
     mgSepetteSayi[anahtar] = (mgSepetteSayi[anahtar] || 0) + 1;
-    var tr = document.querySelector("#musteriGecmisTabloGovde tr[data-i='" + i + "']");
-    if(tr){
-      tr.classList.add("mg-eklendi");
-      var rozet = tr.querySelector(".mg-sepet-rozet");
-      if(!rozet){ rozet = document.createElement("span"); rozet.className = "mg-sepet-rozet"; tr.querySelector(".mg-urun").appendChild(rozet); }
-      rozet.textContent = "✓ Sepette";
+    var kartEl = document.querySelector("#musteriGecmisTabloGovde .mg-kart[data-i='" + i + "']");
+    if(kartEl){
+      kartEl.classList.add("mg-kart--sepette");
+      if(!kartEl.querySelector(".mg-sepette")){
+        var ad = kartEl.querySelector(".mg-kart-ad");
+        if(ad){ var r = document.createElement("span"); r.className = "mg-sepette"; r.textContent = "Sepette"; ad.appendChild(r); }
+      }
     }
     sayfayiCiz();
     mgToastGoster("✓ Sepete eklendi: " + v.ad);
@@ -358,43 +409,59 @@ function musteriGecmisiniAc(){
     }
     var musteri = CustomerData.seciliyiOku();
     if(!musteri) return;
-    // DEĞİŞİKLİK (12.10.2026, Abdullah onayı): ara "ürüne tıkla, sonra aç"
-    // liste ekranı kaldırıldı — artık TEK tablo; gruplar zaten
-    // ReportsData.musteriUrunGecmisi() tarafından her ürün için en yeniden
-    // en eskiye sıralı geliyor (kayitlar[0] = o ürünün EN YENİ kaydı), o
-    // yüzden her gruptan sadece kayitlar[0] alınıyor — aynı üründen birden
-    // fazla kayıt varsa SADECE en yeni/en yakın tarihli olan gösterilir.
-    var gruplar = ReportsData.musteriUrunGecmisi(musteri.ad, musteri.id);
-    var baslikEl = document.getElementById("musteriGecmisBaslik");
+    // Her üründen SADECE en yeni kayıt (kayitlar[0]) gösterilir (12.10.2026). Gruplar zaten en yeniden eskiye sıralı.
+    // YENİ TASARIM (03.12.2026, Abdullah onayı): tablo yerine ürün kartları; SEPETTE olan ürünler en üstte,
+    // yeşil çerçeveli + "Sepette" rozetli. Veri/dokununca-sepete-ekle mantığı aynı.
+    var gruplar = mgGruplariAl(musteri, true);
     var govdeEl = document.getElementById("musteriGecmisTabloGovde");
-    baslikEl.textContent = "🕓 İşlem Geçmişi";
+    var seritEl = document.getElementById("mgSerit");
+    var uyariEl = document.getElementById("mgUyari");
+    var ikEl = document.getElementById("mgBaslikIk");
+    if(ikEl && !ikEl.firstChild && typeof IkonSvg !== "undefined") ikEl.innerHTML = IkonSvg.svg("gecmis");
+    if(seritEl && typeof MusteriSeridi !== "undefined") seritEl.innerHTML = MusteriSeridi.kart(musteri, {});
     mgSepetteSayi = {};
+    mgSatirlar = [];
 
     if(gruplar.length === 0){
-      govdeEl.innerHTML = "<tr><td colspan='6' style='text-align:center;color:#44494f;padding:16px 0;'>Bu müşteriye henüz sipariş/teklif olarak girilmiş bir ürün yok.</td></tr>";
+      govdeEl.innerHTML = "<div class='mg-bos'>Bu müşteriye henüz sipariş/teklif olarak girilmiş bir ürün yok.</div>";
+      if(uyariEl) uyariEl.hidden = true;
     } else {
-      mgSatirlar = [];
-      govdeEl.innerHTML = gruplar.map(function(g, gi){
-        var k = g.kayitlar[0]; // en yeni kayıt
+      var ogeler = gruplar.map(function(g){
+        var k = g.kayitlar[0];
+        return {g: g, k: k, sepette: mgSepetteMi(k.berta, k.abas, g.ad)};
+      });
+      var sepetteSayi = ogeler.filter(function(o){ return o.sepette; }).length;
+      // sepettekiler önce (kendi içinde sıra korunur)
+      ogeler = ogeler.filter(function(o){ return o.sepette; }).concat(ogeler.filter(function(o){ return !o.sepette; }));
+      function sayiBlok(et, deger, alt, sinif){
+        return "<div class='mg-ol" + (sinif ? " " + sinif : "") + "'><i>" + et + "</i><b>" + deger + "</b><u>" + (alt || "&nbsp;") + "</u></div>";
+      }
+      govdeEl.innerHTML = ogeler.map(function(o, gi){
+        var g = o.g, k = o.k;
         mgSatirlar[gi] = {ad: g.ad, berta: k.berta||"", abas: k.abas||"", adet: k.adet||0, listeFiyat: k.listeFiyat||0, iskonto: k.iskonto||0};
         var tipEtiket = TIP_ETIKET_MUSTERI_GECMIS[k.tip] || "";
         var d = new Date(k.ts);
-        var tarihFormatli = String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0") + "." + d.getFullYear();
-        function sayiBirim(sayi, birim, stil){
-          return "<span class='belge-para-sayi'" + (stil ? " style='" + stil + "'" : "") + ">" + sayi + "</span><span class='belge-para-birim'" + (stil ? " style='" + stil + "'" : "") + ">" + birim + "</span>";
-        }
-        return "<tr class='mg-satir' data-i='" + gi + "'>"
-          + "<td class='mg-urun'>"
-            // 10.11.2026 (Abdullah isteği): Ürün Bul tablosundaki gibi, ürün adının ÜSTÜNDE Berta (B) / Abas (A) kodu
-            + ((k.berta || k.abas) ? "<div class='tablo-kod'><span class='kod-blok kod-blok--b'>BERTA " + htmlEsc(k.berta||"-") + "</span><span class='kod-blok kod-blok--a'>ABAS " + htmlEsc(k.abas||"-") + "</span></div>" : "")
-            + htmlEsc(g.ad) + "</td>"
-          + "<td class='mg-tarih'><b>" + tarihFormatli + "</b>" + (tipEtiket ? "<span class='mg-tip'>(" + tipEtiket + ")</span>" : "") + "</td>"
-          + "<td>" + (k.adet||0) + "</td>"
-          + "<td>" + sayiBirim(CartData.fmt(k.listeFiyat), "EURO") + "</td>"
-          + "<td>" + sayiBirim(CartData.fmt(k.iskonto), "%", "color:#c0392b;") + "</td>"
-          + "<td><span class='rozet-net'>" + sayiBirim(CartData.fmt(k.netFiyat), "EURO") + "</span></td>"
-          + "</tr>";
+        var tarihFormatli = String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0") + "." + String(d.getFullYear()).slice(-2);
+        return "<div class='mg-kart" + (o.sepette ? " mg-kart--sepette" : "") + "' data-i='" + gi + "'>"
+          + "<div class='mg-kart-bas'>"
+            + (k.berta ? "<span class='mg-kod mg-kod--b'>BERTA " + htmlEsc(k.berta) + "</span>" : "")
+            + (k.abas ? "<span class='mg-kod mg-kod--a'>ABAS " + htmlEsc(k.abas) + "</span>" : "")
+          + "</div>"
+          + "<div class='mg-kart-ad'><span class='mg-ad-metin'>" + htmlEsc(g.ad) + "</span>" + (o.sepette ? "<span class='mg-sepette'>Sepette</span>" : "") + "</div>"
+          + "<div class='mg-olcu'>"
+            + sayiBlok("TARİH", tarihFormatli, htmlEsc(tipEtiket).toLocaleUpperCase("tr-TR"), "mg-ol--tarih")
+            + sayiBlok("ADET", (k.adet||0), "")
+            + sayiBlok("LİSTE", CartData.fmt(k.listeFiyat), "EURO")
+            + sayiBlok("İSK", String(Math.round((k.iskonto||0)*100)/100).replace(".", ","), "%", "mg-ol--isk")
+            + sayiBlok("NET", CartData.fmt(k.netFiyat), "EURO", "mg-ol--net")
+          + "</div></div>";
       }).join("");
+      if(uyariEl){
+        if(sepetteSayi > 0){
+          uyariEl.innerHTML = "<span class='mg-uyari-ik'>!</span><span>Sepetteki " + sepetteSayi + " ürünü bu müşteri daha önce almış</span>";
+          uyariEl.hidden = false;
+        } else uyariEl.hidden = true;
+      }
     }
     document.getElementById("musteriGecmisOverlay").hidden = false;
     cartGecmisPopoverKonumla();
@@ -478,6 +545,7 @@ function sayfayiCiz(){
       } else {
         document.getElementById("cariBilgiAlani").innerHTML = "";
       }
+      cartBilgiRozetiGuncelle();
       grupSariAlani.innerHTML = "";
       grupYesilAlani.innerHTML = "";
       bosMesaj.hidden = false;
@@ -504,6 +572,7 @@ function sayfayiCiz(){
     // boştu).
     if(musteri){
       document.getElementById("cariBilgiAlani").innerHTML = cariBilgiOzetiHtml(musteri, !tamamMi);
+      cartBilgiRozetiGuncelle();
       // EKLENDİ (27.10.2026, Abdullah onayı — "Yeni Rota" turu): isme
       // dokununca Cari Kart (fatura/teslimat/yetkili seçimi + not ekleme
       // için) AYRI bir sayfa olarak açılır — musteri-serit.js'e (11 sayfada
@@ -520,6 +589,7 @@ function sayfayiCiz(){
       // için ince bir şerit geldi (sadece izin varsa gösterilir, eski
       // "sepetGonder" izin kuralıyla aynı).
       document.getElementById("cariBilgiAlani").innerHTML = gonderVarMi ? musterisizGonderSeridiHtml(tamamMi) : "";
+      cartBilgiRozetiGuncelle();
       seciliAdresler = {};
     }
     var gonderBtnEl = document.getElementById("btnMusteriGonder") || document.getElementById("btnSepetGonderMusterisiz");
@@ -1278,6 +1348,7 @@ document.addEventListener("DOMContentLoaded", function(){
   var gecmisOv = document.getElementById("musteriGecmisOverlay");
   if(gecmisOv) gecmisOv.addEventListener("click", function(ev){
     if(ev.target === gecmisOv) gecmisOv.hidden = true;
+    if(ev.target && ev.target.closest && ev.target.closest("#mgKapat")) gecmisOv.hidden = true;
   });
   window.addEventListener("resize", function(){ if(gecmisOv && !gecmisOv.hidden) cartGecmisPopoverKonumla(); });
   // NOT (01.11.2026): eski "btnMenu" id'si bugünkü üst-bar birleştirmesiyle
@@ -1309,8 +1380,8 @@ document.addEventListener("DOMContentLoaded", function(){
   // iptal etmez / sepeti boşaltmaz). Kapalıyken ✕ eskisi gibi çalışır.
   var mgGovde = document.getElementById("musteriGecmisTabloGovde");
   if(mgGovde) mgGovde.addEventListener("click", function(ev){
-    var tr = ev.target && ev.target.closest ? ev.target.closest("tr.mg-satir") : null;
-    if(tr) mgSatiriSepeteEkle(parseInt(tr.getAttribute("data-i"), 10));
+    var kart = ev.target && ev.target.closest ? ev.target.closest(".mg-kart") : null;
+    if(kart) mgSatiriSepeteEkle(parseInt(kart.getAttribute("data-i"), 10));
   });
   document.addEventListener("click", function(ev){
     var ov = document.getElementById("musteriGecmisOverlay");

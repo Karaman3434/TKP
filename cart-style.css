@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.03.12.26-00:30.1679
+  cart-style.css — TKP.03.12.26-00:47.1680
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2006,3 +2006,41 @@ body.cart-sayfa .cart-gecmis-popover > .tip-secim-kutu{
   padding-right:4px !important;
   box-sizing:border-box !important;
 }
+
+
+/* ===== 03.12.2026 — Abdullah onayı (mockup 4/10): Sepet müşteri şeridi, İ "!" rozeti, GEÇMİŞ ALIMLAR penceresi ===== */
+#cariBilgiAlani .cart-cari-kart{margin:6px 0 4px}
+#cariBilgiAlani .cart-cari-kart .ms-kart{margin:0}
+.ub-rozet{position:absolute;top:-7px;right:-5px;min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#d7202c;border:2px solid #fff;color:#fff;font-size:14px;font-weight:900;line-height:18px;text-align:center;pointer-events:none;z-index:2}
+.ub-rozet[hidden]{display:none!important}
+
+body.cart-sayfa .cart-gecmis-popover > .tip-secim-kutu.mg-kutu{padding:0!important;border:0!important;border-bottom:2px solid #052a52!important;border-radius:0!important;background:#fff!important;overflow-y:auto!important;overflow-x:hidden!important;box-shadow:0 10px 24px rgba(0,0,0,.3)!important}
+.mg-baslik{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;background:#073B70;color:#fff;padding:10px 12px;border-bottom:2px solid #052a52}
+.mg-baslik-ik{flex:none;display:block;width:28px;height:28px}
+.mg-baslik-ik svg{display:block;width:100%;height:100%}
+.mg-baslik-ad{flex:1;font-size:22px;font-weight:800;line-height:1.1}
+.mg-x{flex:none;width:36px;height:36px;border:0;background:transparent;color:#fff;font-size:26px;font-weight:700;line-height:1;cursor:pointer;touch-action:manipulation}
+.mg-icerik{padding:8px}
+#mgSerit .ms-kart{margin:0 0 8px}
+.mg-uyari{display:flex;align-items:center;gap:8px;background:#fff3c4;border:1.5px solid #e2b400;border-radius:12px;padding:8px 10px;margin:0 0 8px;font-size:15px;font-weight:700;color:#3a2f00}
+.mg-uyari[hidden]{display:none!important}
+.mg-uyari-ik{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#d7202c;color:#fff;font-weight:900;font-size:16px}
+.mg-kart{border:1.5px solid #1257c7;border-radius:12px;background:#fff;margin:0 0 8px;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.mg-kart:active{opacity:.9}
+.mg-kart--sepette{border-color:#169a4c}
+.mg-kart-bas{display:flex;flex-wrap:wrap;gap:6px;padding:7px 8px;background:#e3edfb}
+.mg-kart--sepette .mg-kart-bas{background:#e3f6ea}
+.mg-kod{display:inline-block;border-radius:999px;padding:2px 10px;color:#fff;font-size:13px;font-weight:800;line-height:1.35;white-space:nowrap}
+.mg-kod--b{background:#1257c7}.mg-kod--a{background:#c8202a}
+.mg-kart-ad{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px 2px;font-size:17px;font-weight:800;color:#111827;line-height:1.2}
+.mg-ad-metin{min-width:0}
+.mg-sepette{flex:none;border-radius:999px;background:#169a4c;border:1.5px solid #0f7a3a;color:#fff;padding:2px 12px;font-size:13.5px;font-weight:800}
+.mg-olcu{display:grid;grid-template-columns:1.4fr .75fr 1.1fr .8fr 1.05fr;padding:4px 4px 8px}
+.mg-ol{text-align:center;min-width:0;padding:0 2px}
+.mg-ol + .mg-ol{border-left:1px solid #cdd6e4}
+.mg-ol i{display:block;font-style:normal;font-size:12px;font-weight:800;color:#5b6b82;line-height:1.2}
+.mg-ol b{display:block;font-size:19px;font-weight:800;color:#111827;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mg-ol u{display:block;text-decoration:none;font-size:11px;font-weight:800;color:#5b6b82;line-height:1.2}
+.mg-ol--isk b{color:#e0293b}.mg-ol--net b{color:#0f8a3c}
+.mg-bos{padding:18px 8px;text-align:center;color:#44494f;font-size:15px}
+@media (max-width:380px){.mg-ol b{font-size:16.5px}.mg-kart-ad{font-size:16px}.mg-baslik-ad{font-size:20px}}

@@ -1,5 +1,5 @@
 /*
-  ikon-svg.js — TKP.02.12.26-23:53.1678
+  ikon-svg.js — TKP.03.12.26-00:47.1680
   ==================================
   PAYLAŞILAN TEK-RENK İKON SİSTEMİ (28.10.2026, Abdullah onayı — mockup
   üzerinden onaylandı): Programda emoji ikonlar (📄🚚👤🧾📅📝📞✉️ vb.) yerine
@@ -61,6 +61,12 @@ var IkonSvg = (function(){
     dokun: "<path d='M9 11V5.5a1.6 1.6 0 0 1 3.2 0V10l4 .8a2 2 0 0 1 1.6 2.3L17 18a3 3 0 0 1-3 2.4h-2.6a3 3 0 0 1-2.4-1.2L6 15.6a1.5 1.5 0 0 1 2.3-1.9L9 14.6'/><path d='M5.5 5L4.2 3.7M4 9H2.3M13.5 3.2l.5-1.5M7 2.8l-.6-1.5'/>",
 
     kalem: "<path d='M4 20l1-4L17 4l3 3L8 19z'/>",
+    // İŞLEM PENCERELERİ (03.12.2026): çöp, kapat (✕), onay (✓), numune (şişe), ok (›)
+    ilerlet: "<path d='M21 3L3 11l7 3 3 7z'/><path d='M21 3L10 14'/>",
+    cop: "<path d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6'/>",
+    kapat: "<path d='M5 5l14 14M19 5L5 19'/>",
+    tik: "<path d='M5 12.5l4.5 4.5L19 7'/>",
+    numune: "<path d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3'/>",
     gonder: "<path d='M12 16V4'/><path d='M7 9l5-5 5 5'/><path d='M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3'/>"
   };
 

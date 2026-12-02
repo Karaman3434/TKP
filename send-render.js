@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.02.12.26-23:53.1678
+  send-render.js — TKP.03.12.26-00:47.1680
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1141,9 +1141,10 @@ document.addEventListener("DOMContentLoaded", function(){
   function mailBilgiMenuAc(){
     if(!mailBilgiBtn || !mailBilgiOverlay || !mailBilgiMenu) return;
     mailBilgiOverlay.hidden = false;
-    var r = mailBilgiBtn.getBoundingClientRect(), w = mailBilgiMenu.offsetWidth || 300;
-    mailBilgiMenu.style.top = (r.bottom + 8) + "px";
-    mailBilgiMenu.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + "px";
+    // YATAY PENCERE (03.12.2026, Abdullah onayı): görünüm/konum islem-pencere.js (Belge Önizleme ile aynı)
+    var g0 = gonderBaglam || {};
+    var tur0 = (g0.tip && typeof TipEtiket !== "undefined" && TipEtiket.uzun[g0.tip]) ? TipEtiket.uzun[g0.tip] : "";
+    IslemPencere.hazirla(mailBilgiMenu, {baslik:"Cari ve İşlem", ikon:"cari", serit: (g0.musteri ? {ust: tur0 || g0.musteri.ad, alt: tur0 ? g0.musteri.ad : ""} : null), kapat: mailBilgiMenuKapat});
     mailBilgiBtn.classList.add("ub-bilgi-secili");
   }
   if(mailBilgiBtn && mailBilgiOverlay && mailBilgiMenu){

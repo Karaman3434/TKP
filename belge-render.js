@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.02.12.26-23:53.1678
+  belge-render.js — TKP.03.12.26-00:47.1680
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -989,19 +989,18 @@ document.addEventListener("DOMContentLoaded", function(){
     if(!sonuc.basarili){ hataGoster(sonuc.mesaj); return; }
     belgeOncekiSayfayaDon();
   };
+  // YATAY İŞLEM PENCERELERİ (03.12.2026, Abdullah onayı): görünüm/konum islem-pencere.js + islem-pencere-style.css (tek kaynak)
+  function ipSerit(){
+    var k = sonCizilenKayit;
+    if(!k) return null;
+    var tur = (typeof TipEtiket !== "undefined" && TipEtiket.uzun[k.tip]) ? TipEtiket.uzun[k.tip] : (TIP_ETIKET_BELGE[k.tip] || "Belge");
+    return {ust: tur + (k.kod ? " · " + k.kod : ""), alt: k.musteri || ""};
+  }
+  function ipTumunuKapat(){ acilirKapat("ilerletSecOverlay"); acilirKapat("cikarSecOverlay"); acilirKapat("islemlerOverlay"); belgeBilgiMenuKapat(); }
   // AÇILIR LİSTE (05.11.2026, Abdullah onayı): "Kapat" tuşu kalktı — dışarı
   // dokununca kapanır. Konum: "i" tuşunun hemen altı, sağa yaslı.
   function acilirKonumla(menuId){
-    var p = document.getElementById(menuId);
-    var t = document.getElementById("btnIslemlerAc");
-    if(!p) return;
-    var vw = window.innerWidth;
-    var r = t ? t.getBoundingClientRect() : { top:10, bottom:54, left:vw - 56, right:vw - 8, width:48 };
-    var w = p.offsetWidth || 190;
-    var sol = Math.max(6, Math.min(r.right + 2 - w, vw - w - 6));
-    p.style.top = (r.bottom + 8) + "px";
-    p.style.left = sol + "px";
-    p.style.setProperty("--ok-sol", Math.max(10, Math.min(w - 22, r.left + r.width / 2 - sol - 6)) + "px");
+    if(typeof IslemPencere !== "undefined") IslemPencere.konumla(document.getElementById(menuId));
   }
   function acilirKapat(zeminId){
     document.getElementById(zeminId).hidden = true;
@@ -1009,6 +1008,7 @@ document.addEventListener("DOMContentLoaded", function(){
     if(t) t.classList.remove("ub-ayrinti-secili");
   }
   function ayrintiAcilirAc(){
+    IslemPencere.satirlariDoldur();
     // İkinci pencere, ilk İ menüsünü kapatmadan onun ÜSTÜNDE açılır.
     var sec = ReportsData.ilerletSecenekleri(sonCizilenKayit);
     var ilerletBtn = document.getElementById("msIlerlet");
@@ -1017,7 +1017,7 @@ document.addEventListener("DOMContentLoaded", function(){
     ilerletBtn.disabled = !sec.length;
     ilerletBtn.setAttribute("aria-disabled", sec.length ? "false" : "true");
     var bekleyenMod = ReportsData.bekleyenModu(sonCizilenKayit);
-    ilerletBtn.lastChild.nodeValue = bekleyenMod ? "Bekleyeni İlerlet" : "İlerlet";
+    var ilerletBaslik = ilerletBtn.querySelector(".ip-met strong"); if(ilerletBaslik) ilerletBaslik.textContent = bekleyenMod ? "Bekleyeni İlerlet" : "İlerlet";
     document.getElementById("msCikar").hidden = !bekleyenMod;
 
     var z = document.getElementById("islemlerOverlay");
@@ -1025,19 +1025,7 @@ document.addEventListener("DOMContentLoaded", function(){
     var ilkMenu = document.getElementById("belgeBilgiMenu");
     var ayrintiBtn = document.getElementById("btnIslemAyrintiBilgi");
     z.hidden = false;
-    // Ölçüm, görünür olduktan sonra yapılır; mobil ekranda taşma güvenliği korunur.
-    var vw = window.innerWidth;
-    var mr = ilkMenu.getBoundingClientRect();
-    var ar = ayrintiBtn.getBoundingClientRect();
-    var w = p.offsetWidth || 228;
-    var h = p.offsetHeight || 170;
-    var left = Math.round(mr.left + mr.width * 0.75);
-    if(left + w > vw - 6) left = vw - w - 6;
-    if(left < 6) left = 6;
-    var top = Math.max(8, Math.round(mr.top));
-    p.style.top = top + "px";
-    p.style.left = left + "px";
-    p.style.setProperty("--alt-ok-sol", Math.max(14, Math.min(w - 26, ar.left + ar.width / 2 - left - 8)) + "px");
+    IslemPencere.hazirla(p, {baslik:"İşlem Ayrıntı", ikon:"belge", serit: ipSerit(), kapat: ipTumunuKapat});
     var t = document.getElementById("btnIslemlerAc");
     if(t) t.classList.add("ub-ayrinti-secili");
   }
@@ -1119,10 +1107,7 @@ document.addEventListener("DOMContentLoaded", function(){
       var m = document.getElementById("belgeBilgiMenu");
       if(!z || !m) return;
       z.hidden = false;
-      var r = btnIslemlerAcEl.getBoundingClientRect();
-      var w = m.offsetWidth || 300;
-      m.style.top = (r.bottom + 8) + "px";
-      m.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + "px";
+      IslemPencere.hazirla(m, {baslik:"Cari ve İşlem", ikon:"cari", serit: ipSerit(), kapat: belgeBilgiMenuKapat});
       btnIslemlerAcEl.classList.add("ub-bilgi-secili");
     };
 
@@ -1274,7 +1259,7 @@ document.addEventListener("DOMContentLoaded", function(){
   // "Tekrarla" seçeneği KALDIRILDI (18.10.2026, Abdullah'ın isteğiyle) —
   // popup artık SADECE gerçek sonraki-aşama seçeneklerini gösteriyor.
   var TIP_ETIKET_ILERLET = TipEtiket.kisa;
-  var TIP_IKON_ILERLET = {numune:"🧪", teklif:"📄", proforma:"🧾", siparis:"📦"};
+  var TIP_IKON_ILERLET = {numune:"numune", teklif:"belge", proforma:"belge", siparis:"urun"};
   // (05.11.2026, Abdullah onayı — mockup üzerinden) İlerlet artık "Devam Et"/
   // "Kapat" tuşlu pencere DEĞİL: "i" tuşunun altında küçük açılır liste; bir
   // aşamaya dokunmak doğrudan o aşamaya ilerletir. Seçenekler tek yerden:
@@ -1290,7 +1275,7 @@ document.addEventListener("DOMContentLoaded", function(){
       var liste = document.getElementById("ilerletSecenekListesi");
       liste.innerHTML = secenekler.map(function(tip){
         return "<button type='button' class='acilir-menu-oge acilir-menu-oge--" + tip + "' data-tip='" + tip + "'>"
-          + "<span class='acilir-menu-ikon'>" + (TIP_IKON_ILERLET[tip]||"▶") + "</span>" + (TIP_ETIKET_ILERLET[tip]||tip) + "</button>";
+          + IslemPencere.satirHtml(TIP_IKON_ILERLET[tip]||"ilerlet", (TipEtiket.uzun[tip]||tip), (TIP_ETIKET_ILERLET[tip]||tip) + " olarak devam et") + "</button>";
       }).join("");
       liste.querySelectorAll("[data-tip]").forEach(function(btn){
         btn.onclick = function(){
@@ -1304,19 +1289,13 @@ document.addEventListener("DOMContentLoaded", function(){
           }catch(e){ hataGoster("İlerletilemedi: " + e.message); }
         };
       });
-      // Ana pencere açık kalır; seçenekler sağ kenarında yaklaşık %25 örtüşür.
       var z = document.getElementById("ilerletSecOverlay");
       var p = document.getElementById("ilerletAcilir");
-      var parent = document.getElementById("ayrintiAcilir");
       z.hidden = false;
-      var pr = parent.getBoundingClientRect();
-      var vw = window.innerWidth, vh = window.innerHeight;
-      var w = p.offsetWidth || 190, h = p.offsetHeight || 120;
-      var left = Math.round(pr.right - w * 0.25);
-      left = Math.max(6, Math.min(left, vw - w - 6));
-      var top = Math.max(8, Math.min(Math.round(pr.top), vh - h - 8));
-      p.style.top = top + "px";
-      p.style.left = left + "px";
+      IslemPencere.hazirla(p, {baslik:"İlerlet", ikon:"ilerlet", serit: ipSerit(), kapat: function(){ acilirKapat("ilerletSecOverlay"); }});
+      // Alttaki İşlem Ayrıntı penceresini tamamen örtsün (taşan satır görünmesin)
+      var altP = document.getElementById("ayrintiAcilir");
+      if(altP) p.style.minHeight = altP.offsetHeight + "px";
       var t = document.getElementById("btnIslemlerAc");
       if(t) t.classList.add("ub-ayrinti-secili");
     }catch(e){ hataGoster("İlerlet seçenekleri açılamadı: " + e.message); }
@@ -1334,11 +1313,11 @@ document.addEventListener("DOMContentLoaded", function(){
       var mod = ReportsData.bekleyenModu(sonCizilenKayit);
       if(!mod) return;
       var secenekler = mod === "stok"
-        ? [{k:"kacan", ikon:"❌", ad:"Kaçan satış olarak kapat"}, {k:"normal", ikon:"✅", ad:"İşareti kaldır (normal sipariş)"}]
-        : [{k:"bakiye", ikon:"📦", ad:"Bakiyeyi kapat (vazgeçildi)"}];
+        ? [{k:"kacan", ikon:"kapat", ad:"Kaçan satış olarak kapat", alt:"Sipariş kaçan satış olarak kapanır"}, {k:"normal", ikon:"tik", ad:"İşareti kaldır", alt:"Normal sipariş olarak devam eder"}]
+        : [{k:"bakiye", ikon:"urun", ad:"Bakiyeyi kapat", alt:"Vazgeçildi; sevk edilen kısım satış olarak kalır"}];
       var liste = document.getElementById("cikarSecenekListesi");
       liste.innerHTML = secenekler.map(function(o){
-        return "<button type='button' class='acilir-menu-oge acilir-menu-oge--notr' data-secim='" + o.k + "'><span class='acilir-menu-ikon'>" + o.ikon + "</span>" + o.ad + "</button>";
+        return "<button type='button' class='acilir-menu-oge acilir-menu-oge--notr' data-secim='" + o.k + "'>" + IslemPencere.satirHtml(o.ikon, o.ad, o.alt) + "</button>";
       }).join("");
       liste.querySelectorAll("[data-secim]").forEach(function(btn){
         btn.onclick = function(){
@@ -1352,7 +1331,7 @@ document.addEventListener("DOMContentLoaded", function(){
         };
       });
       document.getElementById("cikarSecOverlay").hidden = false;
-      acilirKonumla("cikarAcilir");
+      IslemPencere.hazirla(document.getElementById("cikarAcilir"), {baslik:"Bekleyenden Çıkar", ikon:"bekleyen", serit: ipSerit(), kapat: function(){ acilirKapat("cikarSecOverlay"); }});
       var t = document.getElementById("btnIslemlerAc");
       if(t) t.classList.add("ub-ayrinti-secili");
     }catch(e){ hataGoster("Liste açılamadı: " + e.message); }

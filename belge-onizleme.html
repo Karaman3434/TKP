@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.03.12.26-00:30.1679 — belge-onizleme.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.03.12.26-00:47.1680 — belge-onizleme.html -->
 <!--
   İŞ TAKİP — BELGE ÖNİZLEME v2 — VERSİYON: TKP.01.12.26-07:07.1674
   ====================================
@@ -37,6 +37,7 @@
      customer-detail.html'de zaten vardı). -->
 <link rel="stylesheet" href="cari-kart-style.css?v=TKP.02.12.26-23:53.1678">
 <link rel="stylesheet" href="cari-blok-style.css?v=TKP.03.12.26-00:30.1679">
+<link rel="stylesheet" href="islem-pencere-style.css?v=TKP.03.12.26-00:47.1680">
 <link rel="stylesheet" href="belge-style.css?v=TKP.27.11.27-ADET-ALIGN-04">
 <link rel="stylesheet" href="reports-style.css?v=TKP.21.11.26-21:35.1671">
 <link rel="stylesheet" href="vade-takip-style.css?v=TKP.11.11.26-15:48.1571">
@@ -101,16 +102,8 @@
   <!-- BİLGİ MENÜSÜ: üst bardaki turuncu i tuşundan açılır. -->
   <div class="bo-bilgi-menu-zemin" id="belgeBilgiMenuOverlay" hidden>
     <div class="bo-bilgi-menu" id="belgeBilgiMenu" role="menu" aria-label="Cari ve işlem seçenekleri">
-      <button type="button" class="bo-bilgi-menu-oge" id="btnCariDuzenleBilgi">
-        <span class="bo-bilgi-menu-ikon bo-bilgi-menu-ikon--cari" aria-hidden="true">♙</span>
-        <span class="bo-bilgi-menu-metin"><strong>Cari Düzenle</strong><small>Müşteri (cari) bilgilerini düzenle</small></span>
-        <span class="bo-bilgi-menu-ok" aria-hidden="true">›</span>
-      </button>
-      <button type="button" class="bo-bilgi-menu-oge" id="btnIslemAyrintiBilgi">
-        <span class="bo-bilgi-menu-ikon bo-bilgi-menu-ikon--islem" aria-hidden="true">▤</span>
-        <span class="bo-bilgi-menu-metin"><strong>İşlem Ayrıntı</strong><small>Bu işlem (belge) bilgilerini düzenle</small></span>
-        <span class="bo-bilgi-menu-ok" aria-hidden="true">›</span>
-      </button>
+      <button type="button" class="bo-bilgi-menu-oge" id="btnCariDuzenleBilgi" data-ip-ik="cari" data-ip-baslik="Cari Düzenle" data-ip-alt="Müşteri (cari) bilgilerini düzenle"></button>
+      <button type="button" class="bo-bilgi-menu-oge" id="btnIslemAyrintiBilgi" data-ip-ik="belge" data-ip-baslik="İşlem Ayrıntı" data-ip-alt="Bu işlem (belge) bilgilerini düzenle"></button>
     </div>
   </div>
 
@@ -124,10 +117,10 @@
        açılır listesinin .iletisim-acilir görünümüyle aynı). -->
   <div class="acilir-menu-zemin" id="islemlerOverlay" hidden>
     <div class="acilir-menu" id="ayrintiAcilir">
-      <button class="acilir-menu-oge acilir-menu-oge--notr" id="msDuzenle"><span class="acilir-menu-ikon">✏️</span>Bilgi Güncelle</button>
-      <button class="acilir-menu-oge acilir-menu-oge--ilerlet" id="msIlerlet"><span class="acilir-menu-ikon">▶</span>İlerlet</button>
-      <button class="acilir-menu-oge acilir-menu-oge--notr" id="msCikar" hidden><span class="acilir-menu-ikon">⏏️</span>Bekleyenden Çıkar</button>
-      <button class="acilir-menu-oge acilir-menu-oge--sil" id="msSil"><span class="acilir-menu-ikon">🗑️</span>Kaydı sil</button>
+      <button class="acilir-menu-oge acilir-menu-oge--notr" id="msDuzenle" data-ip-ik="kalem" data-ip-baslik="Bilgi Güncelle" data-ip-alt="Ürün, adet, yetkili, adres, not"></button>
+      <button class="acilir-menu-oge acilir-menu-oge--ilerlet" id="msIlerlet" data-ip-ik="ilerlet" data-ip-baslik="İlerlet" data-ip-alt="Teklifi proforma veya siparişe dönüştür"></button>
+      <button class="acilir-menu-oge acilir-menu-oge--notr" id="msCikar" data-ip-ik="bekleyen" data-ip-baslik="Bekleyenden Çıkar" data-ip-alt="Bekleyen işareti kaldırılır veya kapatılır" hidden></button>
+      <button class="acilir-menu-oge acilir-menu-oge--sil" id="msSil" data-ip-ik="cop" data-ip-baslik="Kaydı sil" data-ip-alt="Bu belge kalıcı olarak silinir"></button>
     </div>
   </div>
 
@@ -189,6 +182,7 @@
   <div class="acilir-menu-zemin" id="ilerletSecOverlay" hidden>
     <div class="acilir-menu" id="ilerletAcilir">
       <div id="ilerletSecenekListesi"></div>
+      <div class="ip-ipucu">Dokunduğun aşamaya doğrudan ilerler. Pencere dışına dokunmak kapatır.</div>
     </div>
   </div>
 
@@ -240,7 +234,8 @@
 <script src="reports-safety-fix.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="hata-log.js?v=WG.271026.2238.1128"></script>
 <script src="product-data.js?v=TKP.21.11.26-21:35.1671"></script>
-<script src="ikon-svg.js?v=TKP.02.12.26-23:53.1678"></script>
+<script src="ikon-svg.js?v=TKP.03.12.26-00:47.1680"></script>
+<script src="islem-pencere.js?v=TKP.03.12.26-00:47.1680"></script>
 <script src="hareket-tablo.js?v=TKP.03.12.26-00:30.1679"></script>
 <!-- EKLENDİ (15.10.2026) — hareket-tablo.js'in cariKutulariHtml()'i artık
      MusteriSeridi.html() çağırıyor, bu yüzden bu sayfada da yüklü olmalı. -->
@@ -264,7 +259,7 @@
 <script src="tarih-secici.js?v=TKP.10.11.26-09:30.1537"></script>
 <script src="odeme-vade-ui.js?v=TKP.11.11.26-18:32.1577"></script>
 <script src="rota-takip.js?v=TKP.21.11.26-21:35.1671"></script>
-<script src="belge-render.js?v=TKP.02.12.26-23:53.1678"></script>
+<script src="belge-render.js?v=TKP.03.12.26-00:47.1680"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <script src="ust-bar-davranis.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="menu-cekmece.js?v=TKP.02.12.26-23:53.1678"></script>
