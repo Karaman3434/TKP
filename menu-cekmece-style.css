@@ -1,5 +1,5 @@
 /*
-  menu-cekmece-style.css — TKP.01.12.26-07:07.1674
+  menu-cekmece-style.css — TKP.03.12.26-01:22.1681
   ============================================================================
   "Menü her sayfada" (23.10.2026, Abdullah'ın isteğiyle — mockup onaylandı).
   Bu dosya SADECE net-yeni sınıfları içerir:
@@ -942,3 +942,61 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 /* Üst açılır menüde müşteri işlem penceresi dikeyde ortalanmaz (eski çekmece düzeninden kalan translateY(-50%) kapatıldı):
    konumu JS (mcMiniSonucKonumla) arama satırının altına göre verir. */
 .as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--aksiyon{transform:none!important;}
+
+/* ============================================================================
+   03.12.2026 (Abdullah onayı — "Öneri 1"): ARAMA RENKLERİ + KENARDAN KENARA DOLU ZEMİNLİ SONUÇ LİSTESİ
+   Ürün Ara = MAVİ, Müşteri Ara = YEŞİL. Sonuç paneli ekranı soldan sağa doldurur; zemini arama motorunun
+   rengi, her sonuç beyaz kart. Müşteri kartında üstte müşteri satırı, altında son 5 işlem (Son İşlemler gibi).
+   ============================================================================ */
+.mm-ara--urun{border-color:#1257c7;}
+.mm-ara--urun .mm-ara-sol{background:#e3edfb; border-right-color:#9fb8e6; color:#1257c7;}
+.mm-ara--urun .mm-ara-sol svg{stroke:#0b3d91;}
+.mm-ara--urun .mm-ara-sol.mm-acik{background:#cfe0f8;}
+.mm-ara--urun .mm-ara-input{color:#0b3d91;}
+.mm-ara--urun .mm-ara-git{background:#1257c7;}
+.mm-ara--musteri{border-color:#169a4c;}
+.mm-ara--musteri .mm-ara-sol{background:#e3f6ea; border-right-color:#9bd3b0; color:#0f7a3a;}
+.mm-ara--musteri .mm-ara-sol svg{stroke:#0f7a3a;}
+.mm-ara--musteri .mm-ara-sol.mm-acik{background:#cdeedb;}
+.mm-ara--musteri .mm-ara-input{color:#0f5e2e;}
+.mm-ara--musteri .mm-ara-git{background:#169a4c;}
+
+.as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--urun,
+.as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--musteri{
+  left:0; width:100vw; max-width:100vw; box-sizing:border-box; border-radius:0; padding:8px; box-shadow:0 8px 24px rgba(0,0,0,.3);
+}
+.as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--urun{background:#1257c7; border-top:2px solid #0b3d91; border-bottom:2px solid #0b3d91;}
+.as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--musteri{background:#169a4c; border-top:2px solid #0f7a3a; border-bottom:2px solid #0f7a3a;}
+.as-drawer-mini-sonuc-panel--urun .as-drawer-mini-bos,
+.as-drawer-mini-sonuc-panel--musteri .as-drawer-mini-bos{color:#fff;}
+
+.as-drawer-mini-sonuc-panel .mc-liste{display:flex; flex-direction:column; gap:8px;}
+.as-drawer-mini-sonuc-panel .mc-kart{background:#fff; border:1.5px solid #0b3d91; border-radius:12px; overflow:hidden;}
+.as-drawer-mini-sonuc-panel--musteri .mc-kart{border-color:#0f7a3a;}
+
+/* Ürün kartı */
+.as-drawer-mini-sonuc-panel .mc-urun{display:flex; align-items:center; gap:8px; padding:8px 10px;}
+.as-drawer-mini-sonuc-panel .mc-urun .product-cell{flex:1; min-width:0;}
+.as-drawer-mini-sonuc-panel .mc-urun .urun-islem-grup{flex:none;}
+
+/* Müşteri kartı: üst satır */
+.as-drawer-mini-sonuc-panel .mc-musteri .musteri-karti{
+  display:flex; align-items:center; gap:10px; min-height:0; padding:8px 10px;
+  background:#e3f6ea; border:0; border-left:0; border-bottom:1.5px solid #9bd3b0; cursor:pointer;
+}
+.as-drawer-mini-sonuc-panel .mc-musteri .musteri-kod-h{flex:none; background:#c8202a; border:1.5px solid #9d1820; color:#fff; border-radius:999px; padding:3px 10px; font-size:14px; font-weight:800; line-height:1.2;}
+.as-drawer-mini-sonuc-panel .mc-musteri .musteri-metin-h{flex:1; min-width:0;}
+.as-drawer-mini-sonuc-panel .mc-musteri .musteri-firma-h{white-space:normal; font-size:16.15px; line-height:1.15; word-spacing:0; letter-spacing:-.3px;}
+.as-drawer-mini-sonuc-panel .mc-musteri .musteri-konum-h{color:#1257c7; font-weight:800;}
+.as-drawer-mini-sonuc-panel .mc-musteri .musteri-ok-h{flex:none; color:#c8202a; font-size:22px;}
+
+/* Müşteri kartı: son 5 işlem satırları (Son İşlemler satırının sadeleşmiş hâli) */
+.as-drawer-mini-sonuc-panel .mc-isl{display:flex; align-items:center; gap:8px; padding:6px 10px 6px 0; border-top:1px solid #e1e7ef; font-size:13.5px; cursor:pointer;}
+.as-drawer-mini-sonuc-panel .mc-isl:first-of-type{border-top:0;}
+.as-drawer-mini-sonuc-panel .mc-isl:active{background:#f1f5fa;}
+.as-drawer-mini-sonuc-panel .mc-isl-bar{flex:none; width:5px; align-self:stretch; border-radius:0 3px 3px 0; background:var(--bar,#999);}
+.as-drawer-mini-sonuc-panel .mc-isl-pil{flex:none; width:52px; text-align:center; border-radius:6px; padding:2px 0; font-weight:800; font-size:12.5px;}
+.as-drawer-mini-sonuc-panel .mc-isl-kod{flex:1; min-width:0; font-weight:700; color:#334155; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.as-drawer-mini-sonuc-panel .mc-isl-tarih{flex:none; color:#64748b; font-weight:700;}
+.as-drawer-mini-sonuc-panel .mc-isl-tutar{flex:none; width:82px; text-align:right; font-weight:800; color:#111827; white-space:nowrap;}
+.as-drawer-mini-sonuc-panel .mc-isl-yok{padding:7px 10px 9px; color:#7a8799; font-size:13px; font-style:italic;}

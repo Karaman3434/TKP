@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.02.12.26-23:53.1678
+// menu-cekmece.js — TKP.03.12.26-01:22.1681
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -314,6 +314,34 @@ function mcUrunModulunuYukle(hazirOlunca){
   document.body.appendChild(s);
 }
 
+// Son işlem satırları için ReportsData (her sayfada yüklü değil): müşteri araması ilk kullanıldığında tembel yüklenir.
+// Yüklenemezse arama yine çalışır, sadece işlem satırları çıkmaz.
+var mcRaporBekleyenler = [], mcRaporYukleniyor = false;
+var mcRaporDinleyiciBagliMi = false;
+function mcRaporDinleyiciyiBagla(){
+  // Arşiv Firebase'den geç gelirse (sayfa kendi ReportsData'sını yüklemediyse) açık müşteri listesi yeniden çizilir.
+  if(mcRaporDinleyiciBagliMi || typeof ReportsData === "undefined" || !ReportsData.arsivDegistiginde) return;
+  mcRaporDinleyiciBagliMi = true;
+  ReportsData.arsivDegistiginde(function(){ mcMiniAramaYenidenCiz("musteri"); });
+}
+function mcRaporModulunuYukle(hazirOlunca){
+  if(typeof ReportsData !== "undefined"){ mcRaporDinleyiciyiBagla(); hazirOlunca(); return; }
+  mcRaporBekleyenler.push(hazirOlunca);
+  if(mcRaporYukleniyor) return;
+  mcRaporYukleniyor = true;
+  function bitir(){
+    mcRaporYukleniyor = false;
+    mcRaporDinleyiciyiBagla();
+    var liste = mcRaporBekleyenler; mcRaporBekleyenler = [];
+    liste.forEach(function(fn){ try{ fn(); }catch(e){} });
+  }
+  var s = document.createElement("script");
+  s.src = "reports-data.js?v=TKP.21.11.26-21:35.1671";
+  s.onload = bitir;
+  s.onerror = bitir;
+  document.body.appendChild(s);
+}
+
 function mcMusteriModulunuYukle(hazirOlunca){
   if(typeof CustomerData !== "undefined"){ mcMusteriDinleyiciyiBagla(); hazirOlunca(); return; }
   mcMusteriModulBekleyenler.push(hazirOlunca);
@@ -379,14 +407,13 @@ function mcMiniSonucKonumla(input){
     panel.style.setProperty("max-height", Math.max(160, vh - ust - 8) + "px", "important");
     return;
   }
+  // 03.12.2026 (Abdullah onayı — "Öneri 1"): sonuç listesi kenardan kenara, arama satırının hemen altından başlar.
   panel.style.removeProperty("width");
-  var w2 = Math.min(430, vw - 16);
-  panel.style.width = w2 + "px";
-  var sol = sr.left; if(sol + w2 > vw - 8) sol = vw - 8 - w2; if(sol < 8) sol = 8;
+  panel.style.left = "0px";
+  panel.style.width = vw + "px";
   var ust2 = sr.bottom + 6;
-  panel.style.left = sol + "px";
   panel.style.top = ust2 + "px";
-  panel.style.maxHeight = Math.max(140, vh - ust2 - 12) + "px";
+  panel.style.maxHeight = Math.max(140, vh - ust2) + "px";
 }
 
 // ---- Ürün sonuçları: urun-arama.js uaSonuclariCiz ile AYNI satır/izin
@@ -400,22 +427,25 @@ function mcUrunSonuclariniCiz(q, panel){
     panel.innerHTML = "<p class='as-drawer-mini-bos'>Sonuç bulunamadı.</p>";
     return;
   }
-  var html = "<div class='data-table-container'><table class='data-table'><tbody>";
+  panel.classList.remove("as-drawer-mini-sonuc-panel--musteri");
+  panel.classList.add("as-drawer-mini-sonuc-panel--urun");
+  // 03.12.2026 (Abdullah onayı — "Öneri 1"): her ürün BEYAZ bir kart; liste zemini arama motorunun mavisi.
+  var html = "<div class='mc-liste'>";
   for(var i=0;i<sonuclar.length;i++){
     var idx = sonuclar[i].idx;
     var bilgi = ProductData.urunBilgisi(sonuclar[i].item);
-    html += "<tr>"
-      + "<td class='product-cell" + (webAcVarMi ? " product-cell--tikla" : "") + "' data-idx='" + idx + "' title='" + (webAcVarMi ? "dokununca WEICON sayfası açılır" : "") + "'>"
+    html += "<div class='mc-kart mc-urun'>"
+      + "<div class='product-cell" + (webAcVarMi ? " product-cell--tikla" : "") + "' data-idx='" + idx + "' title='" + (webAcVarMi ? "dokununca WEICON sayfası açılır" : "") + "'>"
       + "<div class='tablo-kod'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span> " + mcHtmlEsc(bilgi.berta||"-") + "</span> <span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span> " + mcHtmlEsc(bilgi.abas||"-") + "</span></div>"
       + "<div class='urun-adi'>" + mcHtmlEsc(bilgi.ad) + "</div>"
-      + "</td>"
-      + "<td class='urun-islem-hucre'><div class='urun-islem-grup'>"
+      + "</div>"
+      + "<div class='urun-islem-grup'>"
       + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + " €</span>"
       + (hesaplaVarMi ? "<button class='btn-hesapla-ac' data-idx='" + idx + "' title='Hesapla ve Sepete Ekle' aria-label='Hesapla ve Sepete Ekle'>HESAPLA</button>" : "")
-      + "</div></td>"
-      + "</tr>";
+      + "</div>"
+      + "</div>";
   }
-  html += "</tbody></table></div>";
+  html += "</div>";
   panel.innerHTML = html;
 
   if(webAcVarMi){
@@ -473,6 +503,29 @@ function mcMusteriSonIslemBilgisi(m){
     return en;
   }catch(e){ return null; }
 }
+// 03.12.2026: müşteri kartındaki "son 5 işlem" — Son İşlemler listesiyle AYNI kaynak (ReportsData.islemSorgula, en yeni önce).
+var MC_ISLEM_TIP = {
+  teklif:   {kisa:TipEtiket.kisa.teklif,   bar:"#28a745", bg:"#b9e6c4", fg:"#14572a"},
+  numune:   {kisa:TipEtiket.kisa.numune,   bar:"#c2185b", bg:"#f6c1d6", fg:"#8e1244"},
+  proforma: {kisa:TipEtiket.kisa.proforma, bar:"#e8820c", bg:"#fbd5a6", fg:"#8f4d04"},
+  siparis:  {kisa:TipEtiket.kisa.siparis,  bar:"#1257c7", bg:"#c3d6f7", fg:"#0b3d91"}
+};
+function mcIslemSatirlariGosterilsinMi(){
+  try{
+    if(typeof ReportsData === "undefined" || !ReportsData.islemSorgula) return false;
+    if(typeof window.izinVarMi !== "function") return true;
+    return window.izinVarMi("islemGecmisi") || window.izinVarMi("hareketler");
+  }catch(e){ return false; }
+}
+function mcMusteriSonIslemleri(m, adet){
+  try{
+    return ReportsData.islemSorgula({musteriId:m.id||"", musteriAd:m.ad||"", limit:adet}).kayitlar
+      .filter(function(k){ return !!MC_ISLEM_TIP[k.tip]; });
+  }catch(e){ return []; }
+}
+function mcTutarMetni(n){
+  return (n||0).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
 function mcMusteriTarihKisaYil(ts){
   var d = new Date(ts);
   var gg = String(d.getDate()).padStart(2,"0");
@@ -487,16 +540,23 @@ function mcMusteriSonuclariniCiz(q, panel){
   panel.classList.remove("as-drawer-mini-sonuc-panel--aksiyon");
   mcMusteriAksiyonGosteriliyorMu = false;
   var sonuclar = CustomerData.ara(q).slice(0, 8);
+  panel.classList.remove("as-drawer-mini-sonuc-panel--urun");
+  panel.classList.add("as-drawer-mini-sonuc-panel--musteri");
   if(sonuclar.length === 0){
     panel.innerHTML = "<p class='as-drawer-mini-bos'>Sonuç bulunamadı.</p>";
     return;
   }
-  var html = "<div class='musteri-liste-kutu'>";
+  // 03.12.2026 (Abdullah onayı — "Öneri 1"): her müşteri BEYAZ bir kart; üstte müşteri satırı, altında son 5 işlem
+  // (Son İşlemler'deki gibi: tür renk çubuğu, tür kutusu, belge kodu, tarih, tutar). Liste zemini arama motorunun yeşili.
+  var islemGoster = mcIslemSatirlariGosterilsinMi();
+  var html = "<div class='mc-liste'>";
+  var islemlerDizisi = [];
   for(var i=0;i<sonuclar.length;i++){
     var m = sonuclar[i];
-    // 11.11.2026 (Abdullah): sonuç satırı SADECE müşteri adı + ilçe/il (son işlem rozeti, tarih ve şerit kaldırıldı);
-    // konum satırı artık kırpılmıyor (alt satırda tam görünür).
-    html += "<div class='musteri-karti' data-i='" + i + "'>"
+    var islemler = islemGoster ? mcMusteriSonIslemleri(m, 5) : [];
+    islemlerDizisi.push(islemler);
+    html += "<div class='mc-kart mc-musteri'>"
+      + "<div class='musteri-karti' data-i='" + i + "'>"
       + "<div class='musteri-kod-h'>" + mcHtmlEsc(m.id||"—") + "</div>"
       + "<div class='musteri-metin-h'>"
       +   "<div class='musteri-firma-h'>" + mcHtmlEsc(m.ad||"") + "</div>"
@@ -504,9 +564,36 @@ function mcMusteriSonuclariniCiz(q, panel){
       + "</div>"
       + "<div class='musteri-ok-h'>&#8250;</div>"
       + "</div>";
+    if(islemGoster){
+      if(islemler.length === 0){
+        html += "<div class='mc-isl-yok'>Henüz işlem yok</div>";
+      } else {
+        islemler.forEach(function(k, j){
+          var tm = MC_ISLEM_TIP[k.tip] || MC_ISLEM_TIP.siparis;
+          html += "<div class='mc-isl' data-i='" + i + "' data-j='" + j + "' style='--bar:" + tm.bar + ";'>"
+            + "<span class='mc-isl-bar'></span>"
+            + "<span class='mc-isl-pil' style='background:" + tm.bg + ";color:" + tm.fg + ";'>" + mcHtmlEsc(tm.kisa) + "</span>"
+            + "<span class='mc-isl-kod'>" + mcHtmlEsc(k.kod || "—") + "</span>"
+            + "<span class='mc-isl-tarih'>" + mcMusteriTarihKisaYil(k.ts) + "</span>"
+            + "<span class='mc-isl-tutar'>" + (k._tutar > 0 ? mcTutarMetni(k._tutar) + " €" : "—") + "</span>"
+            + "</div>";
+        });
+      }
+    }
+    html += "</div>";
   }
   html += "</div>";
   panel.innerHTML = html;
+
+  panel.querySelectorAll(".mc-isl").forEach(function(el){
+    el.onclick = function(ev){
+      ev.stopPropagation();
+      var k = (islemlerDizisi[parseInt(this.getAttribute("data-i"),10)] || [])[parseInt(this.getAttribute("data-j"),10)];
+      if(!k) return;
+      try{ localStorage.setItem("weiconv2_goruntulenen_belge", JSON.stringify({tip:k.tip, ts:k.ts})); }catch(e){}
+      mcSayfayaGec("belge-onizleme.html");
+    };
+  });
 
   panel.querySelectorAll(".musteri-karti").forEach(function(kart, i){
     kart.onclick = function(ev){
@@ -840,7 +927,7 @@ function mcMiniAramaBagla(inp){
 
   function modulHazirOlunca(cb){
     if(tur === "urun") mcUrunModulunuYukle(cb);
-    else mcMusteriModulunuYukle(cb);
+    else mcMusteriModulunuYukle(function(){ mcRaporModulunuYukle(cb); });
   }
 
   function calistir(){
@@ -1040,7 +1127,7 @@ function mcAramaSatiriHtml(o){
     : "<span class='mm-ara-sol'>" + mcSvg(o.ikon) + "<u>🔒</u></span>";
   var inp = "<input type='search' class='mm-ara-input' " + (aramaAcik ? "data-mini-arama='" + o.miniArama + "' " : "disabled ") + "placeholder='" + o.yer + "' autocomplete='off' aria-label='" + o.etiket + " ara'>";
   var git = "<button type='button' class='mm-ara-git'" + (aramaAcik ? "" : " disabled") + " aria-label='" + o.etiket + " ara'>" + mcSvg("ara") + "</button>";
-  return "<div class='mm-ara" + (acik ? "" : " mm-kilitli") + "'>" + sol + inp + git + "</div>";
+  return "<div class='mm-ara" + (o.miniArama ? " mm-ara--" + o.miniArama : "") + (acik ? "" : " mm-kilitli") + "'>" + sol + inp + git + "</div>";
 }
 
 // TUŞ: tek tuş; altMenu varsa ▾ + açılır liste, href varsa doğrudan sayfa; izin yoksa soluk + 🔒 (href/altMenu YOK).
