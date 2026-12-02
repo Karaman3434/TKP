@@ -1,5 +1,5 @@
 /*
-  cari-panel.js — TKP.01.12.26-22:07.1675
+  cari-panel.js — TKP.02.12.26-17:53.1677
   =======================================
   ORTAK CARİ PANELİ — yan yana 5 sekme: Cari · Fatura Adresi · Teslimat (kırmızı) · Yetkili · Not.
   Cari ile ilgili TÜM düzenleme (cari bilgi, fatura adresi, teslimat adresi, yetkili, not) buradan yapılır; Cari Kart
@@ -435,7 +435,7 @@ var CariPanel = (function(){
     stilEkle(); kaydetDugmesiKur(); dinleyiciKur();
     var m = opts.musteri || {};
     aktif = {kok:null, govde:kapsayici, id:m.id || null, ad:m.ad || null, sekme:(opts.sekme === undefined ? "cari" : opts.sekme),
-             form:null, silOnay:null, kirli:false, kaydediyor:false, opts:opts, kosul:null, tip:tip};
+             form:(opts.form || null), silOnay:null, kirli:false, kaydediyor:false, opts:opts, kosul:null, tip:tip};   // opts.form: {eylem:"ekle"} → panel doğrudan Ekle formuyla açılır (Cari Kart '+ Ekle' tuşları)
     kapsayici.addEventListener("click", tiklama);
     kapsayici.addEventListener("input", function(){ if(aktif) aktif.kirli = true; });
     render();

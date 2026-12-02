@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.02.12.26-07:58.1676 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.02.12.26-17:53.1677 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -150,7 +150,8 @@ var MusteriPencere = (function(){
     + ".mp-tip{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:2px solid;border-radius:12px;padding:4px 8px;font-family:inherit;font-weight:800;font-size:14.5px;line-height:1.15;text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
     + ".mp-tip:active{opacity:.8}"
     // Cari Kart sayfası içinde (kabuk statik)
-    + ".mp-win--sayfa .mp-govde{overflow-y:auto}"
+    + ".mp-win--sayfa{height:auto;overflow:visible}"   // Cari Kart: içerik kadar uzar, sayfa kayar
+    + ".mp-win--sayfa .mp-govde{overflow:visible;flex:none}"
     + "@media (prefers-reduced-motion:reduce){.mp-satir-ok,.mp-islem svg{transition:none}}";
     document.head.appendChild(st);
   }
@@ -229,7 +230,7 @@ var MusteriPencere = (function(){
       + "<span class='mp-ad'>" + esc(m.ad || "") + "</span>"
       + (konum ? "<span class='mp-konum'>" + sv(IK.pin) + "<span style='overflow:hidden;text-overflow:ellipsis'>" + esc(konum) + "</span></span>" : "");
   }
-  // opt: {baslik, ikon, musteri, x: fn, sayfa: bool}  →  {win, govde, serit}
+  // opt: {baslik, ikon, musteri, x: fn, sayfa: bool, seritSiz: bool (kendi müşteri kartını çizen sayfalar için)}  →  {win, govde, serit}
   function kabuk(opt){
     stilEkle();
     var m = opt.musteri || {};
@@ -240,7 +241,7 @@ var MusteriPencere = (function(){
     win.innerHTML =
         "<div class='mp-head'>" + sv(IK[opt.ikon || "musteri"]) + "<span class='mp-head-ad'>" + esc(opt.baslik || "Müşteri İşlemleri") + "</span>"
       +   "<button type='button' class='mp-x' aria-label='Kapat'>✕</button></div>"
-      + "<div class='mp-serit'>" + seritHtml(m) + "</div>"
+      + (opt.seritSiz ? "" : "<div class='mp-serit'>" + seritHtml(m) + "</div>")
       + "<div class='mp-govde'></div>";
     var x = win.querySelector(".mp-x");
     x.addEventListener("click", function(ev){ ev.stopPropagation(); if(typeof opt.x === "function") opt.x(); });

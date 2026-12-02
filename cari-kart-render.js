@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.02.12.26-07:58.1676
+  cari-kart-render.js — TKP.02.12.26-17:53.1677
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -114,14 +114,7 @@ var TIP_META = {
   not:      {baslik:"Not",             tekil:"not",             ikon:"📝"}
 };
 
-// DARALTILMIŞ PANEL + ADET ROZETİ (12.10.2026, Abdullah onayı — mockup
-// üzerinden): Fatura/Teslimat/Yetkili bloklarında en fazla KAYIT_LIMIT
-// kadar kayıt eklenebilir; varsayılan olarak sadece ilk VARSAYILAN_GORUNUR
-// kadarı görünür, fazlası etiketin yanındaki "N kayıt" rozetine
-// dokununca açılır (bkz. anaSayfayiRenderEt / rozetTiklariniBagla).
-var VARSAYILAN_GORUNUR = 2;
-var genisletilmis = { fatura: false, teslimat: false, yetkili: false };
-
+// (12.10.2026'daki 'N kayıt' rozeti / VARSAYILAN_GORUNUR daraltması 02.12.2026'da kalktı: tüm kayıtlar kartta görünür, 'Daha Fazla Göster' yalnız ayrıntıyı açar.)
 
 function escapeText(s){ var d = document.createElement("div"); d.textContent = s||""; return d.innerHTML; }
 
@@ -169,12 +162,14 @@ function kayitAltMetin(tip, kayit){
 // göstermeye gerek yok, o zaten kullanılacak. "İşleme Devam Et"e
 // basınca seçim localStorage'a yazılır; cart.html ve send.html bunu
 // okuyup varsayılan ilk kayıt yerine SENİN işaretlediğini kullanır.
-var secimler = {fatura:0, teslimat:0, yetkili:0};
+// ÇOKLU YETKİLİ KURALI (aynen korunur): yetkili birden fazla seçilebilir (en az 1 kişi kalır; ilk seçilen "Ana Yetkili"),
+// fatura adresi tek seçilir, teslimat İSTEĞE BAĞLIDIR (seçiliye tekrar dokunmak kaldırır → -1).
+var secimler = {fatura:0, teslimat:0, yetkili:[0]};
 
 // 12.11.2026 (Abdullah'ın bildirdiği hata — "tik koymadığım kişinin adı mailde çıkıyor"): Cari Kart seçim modunda açılınca
-// eskiden hep ilk kayıtla (0) başlıyor ve "Bu Seçimlerle Devam Et" / Gönder'e dönüş, İşlem Yap penceresinde yapılan seçimi
-// sessizce ilk kişiyle EZİYORDU. Artık aynı müşteri için kayıtlı seçim varsa ondan başlanır; yetkili değiştirilmediyse çoklu
-// seçim + adlar aynen korunur, değiştirildiyse seçilen kişinin adı yazılır.
+// eskiden hep ilk kayıtla başlıyor ve "Bu Seçimlerle Devam Et" / Gönder'e dönüş, İşlem Yap penceresinde yapılan seçimi
+// sessizce ilkini kullanarak EZİYORDU. Artık aynı müşteri için kayıtlı seçim varsa ondan başlanır (02.12.2026: çoklu yetkili
+// dahil; seçilen kişiler önce ADLARINA göre bulunur, bulunamazsa sıra numarasına bakılır).
 var secimTohum = null;
 function secimiTohumla(m){
   if(secimTohum !== null || !m) return;
@@ -183,13 +178,28 @@ function secimiTohumla(m){
     var k = JSON.parse(localStorage.getItem("weiconv2_secili_iletisim") || "{}");
     if(!k || !m.id || k.musteriId !== m.id) return;
     secimTohum = k;
-    ["fatura","teslimat","yetkili"].forEach(function(a){ if(Number.isInteger(k[a]) && k[a] >= 0) secimler[a] = k[a]; });
+    if(Number.isInteger(k.fatura) && k.fatura >= 0) secimler.fatura = k.fatura;
+    if(Number.isInteger(k.teslimat) && k.teslimat >= -1) secimler.teslimat = k.teslimat;
+    var kisiler = m.iletisimler || [], sec = [];
+    if(Array.isArray(k.yetkiliIsimleri) && k.yetkiliIsimleri.length){
+      k.yetkiliIsimleri.forEach(function(ad){
+        var ix = kisiler.findIndex(function(x){ return x && x.isim === ad; });
+        if(ix >= 0 && sec.indexOf(ix) < 0) sec.push(ix);
+      });
+    }
+    if(!sec.length){
+      var idx = Array.isArray(k.yetkililer) && k.yetkililer.length ? k.yetkililer : (Number.isInteger(k.yetkili) ? [k.yetkili] : []);
+      idx.forEach(function(ix){ if(Number.isInteger(ix) && ix >= 0 && ix < kisiler.length && sec.indexOf(ix) < 0) sec.push(ix); });
+    }
+    if(sec.length) secimler.yetkili = sec.sort(function(a, b){ return a - b; });
   }catch(e){}
 }
 function secimKayitNesnesi(){
-  var o = {fatura: secimler.fatura, teslimat: secimler.teslimat, yetkili: secimler.yetkili};
   var m = musteriVerisi;
+  var ys = secimler.yetkili.slice().sort(function(a, b){ return a - b; });
+  var o = {fatura: secimler.fatura, teslimat: secimler.teslimat, yetkili: ys[0], yetkililer: ys};
   if(m && m.id) o.musteriId = m.id;
+  if(m && m.iletisimler) o.yetkiliIsimleri = ys.map(function(ix){ return (m.iletisimler[ix] && m.iletisimler[ix].isim) || ""; });
   // İşleme özel vade/fatura/kargo (İşlem Yap paneli) bu sayfadaki seçim yenilenince kaybolmasın (30.11.2026).
   try{
     var eskiSecim = JSON.parse(localStorage.getItem("weiconv2_secili_iletisim") || "{}");
@@ -197,12 +207,6 @@ function secimKayitNesnesi(){
       ["vadeOzel","faturaOzel","kargoOzel"].forEach(function(a){ if(eskiSecim[a]) o[a] = eskiSecim[a]; });
     }
   }catch(e){}
-  if(secimTohum && secimTohum.yetkili === secimler.yetkili && Array.isArray(secimTohum.yetkililer)){
-    o.yetkililer = secimTohum.yetkililer.slice();
-    if(Array.isArray(secimTohum.yetkiliIsimleri)) o.yetkiliIsimleri = secimTohum.yetkiliIsimleri.slice();
-  } else if(m && m.iletisimler && m.iletisimler[secimler.yetkili] && m.iletisimler[secimler.yetkili].isim){
-    o.yetkiliIsimleri = [m.iletisimler[secimler.yetkili].isim];
-  }
   return o;
 }
 
@@ -229,165 +233,219 @@ var gonderdenAcildiMi = localStorage.getItem("weiconv2_gonderden_cari_acildi") =
 var sepettenAcildiMi = gonderdenAcildiMi || localStorage.getItem("weiconv2_sepetten_cari_acildi") === "1";
 var cariDonusSayfasi = gonderdenAcildiMi ? "send.html" : "cart.html";
 
+// ============================================================================================================
+// CARİ KART PENCERESİ (02.12.2026, Abdullah'ın fotoğraflı tasarımı)
+// Ana Sayfa menüsüyle aynı ölçüde (kenardan kenara, 452 px) tek pencere: lacivert başlık + kaydırılan gövde
+//   müşteri kartı (M-kodu · ad · konum) · VADE/FATURA/KARGO kutuları (salt okunur) · Fatura · Teslimat · Yetkili · Not.
+// İŞLEM SEÇ yok. Düzenleme (silme/değiştirme dahil) BİM panelinde; "+ Ekle" ve kalem tuşları BİM'i ilgili sekmede açar.
+// Seçim kuralları: yukarıdaki secimler açıklaması. Kısıtlar aynen: İşlem Yap akışında (salt) hiçbir şey düzenlenmez,
+// sepet/gönderden açıldıysa yalnız Not düzenlenir — o modlarda Ekle/kalem tuşları görünmez, Seç tuşları çalışır.
+// ============================================================================================================
+var CK_LIMIT = {fatura:3, teslimat:3};            // cari-panel.js LIMIT ile aynı
+var ckDurum = {kapali:{fatura:false, teslimat:false, yetkili:false}, detay:{fatura:false, teslimat:false, yetkili:false}};
+function ckIk(ad){ return (typeof IkonSvg !== "undefined") ? IkonSvg.svg(ad) : ""; }
+function ckDuzenlenebilirMi(){ return !akistanGeldiMi && !sepettenAcildiMi; }
+function ckNotDuzenlenebilirMi(){ return !akistanGeldiMi; }
+
+function ckKonum(m){
+  var k = "";
+  try{ k = CustomerData.konumMetni(m) || ""; }catch(e){}
+  return String(k).replace(/\s*\/\s*/g, " - ").toLocaleUpperCase("tr-TR");
+}
+
+// Müşteri kartı + VADE/FATURA/KARGO kutuları
+function ckUstCiz(m){
+  var el = document.getElementById("ckUst");
+  if(!el || !m) return;
+  var d = (typeof MusteriPencere !== "undefined") ? MusteriPencere.kosulDegerleri(m) : {vade:"—", fatura:"—", kargo:"—"};
+  function kutu(sinif, ik, et, de){
+    return "<div class='ckp-kt ckp-kt--" + sinif + "'><span class='ckp-kt-ik'>" + ckIk(ik) + "</span><span class='ckp-kt-ayrac'></span>"
+      + "<span class='ckp-kt-metin'><span class='ckp-kt-et'>" + et + "</span><span class='ckp-kt-de" + (String(de).length > 8 ? " ckp-kt-de--uzun" : "") + "'>" + escapeText(de) + "</span></span></div>";
+  }
+  var konum = ckKonum(m);
+  el.innerHTML =
+      "<div class='ckp-musteri'><span class='ckp-kod'>" + escapeText(m.id || "—") + "</span><span class='ckp-mayrac'></span>"
+    + "<span class='ckp-isim'><span class='ckp-ad'>" + escapeText(m.ad || "") + "</span>"
+    + (konum ? "<span class='ckp-yer'><span class='ckp-yer-ik'>" + ckIk("pin") + "</span>" + escapeText(konum) + "</span>" : "") + "</span></div>"
+    + "<div class='ckp-kosul'>" + kutu("vade", "vade", "VADE", d.vade) + kutu("fatura", "fatura", "FATURA", d.fatura) + kutu("kargo", "kargo", "KARGO", d.kargo) + "</div>";
+}
+
+function ckKartIskelet(tip, ik, baslik, rozet, govde, alt, ekDugme){
+  var kapali = !!ckDurum.kapali[tip];
+  var chev = (tip === "not") ? "" :
+    "<button type='button' class='ckp-ikbtn' data-ck='kapat' data-tip='" + tip + "' aria-label='" + (kapali ? "Aç" : "Kapat") + "'>" + ckIk(kapali ? "asagi" : "yukari") + "</button>";
+  return "<section class='ckp-kart ckp-kart--" + tip + "'>"
+    + "<div class='ckp-bas'><span class='ckp-bas-ik'>" + ckIk(ik) + "</span><span class='ckp-bas-ad'>" + baslik + "</span>"
+    + (rozet ? "<span class='ckp-top'>" + rozet + "</span>" : "") + (ekDugme || "") + chev + "</div>"
+    + (kapali ? "" : "<div class='ckp-govde-ic'>" + govde + "</div>" + (alt || "")) + "</section>";
+}
+function ckAltSira(tip, n, ekleMetni, dahaSayi, dahaAcik){
+  var ekleVar = ckDuzenlenebilirMi() && (!Number.isFinite(CK_LIMIT[tip]) || n < CK_LIMIT[tip]);
+  var dahaVar = dahaSayi > 0 || dahaAcik;
+  if(!ekleVar && !dahaVar) return "";
+  var ekle = ekleVar
+    ? "<button type='button' class='ckp-ekle' data-ck='ekle' data-tip='" + tip + "'><span class='ckp-ekle-ik'>" + ckIk("arti") + "</span>" + ekleMetni + "</button>" : "<span></span>";
+  var daha = dahaVar
+    ? "<button type='button' class='ckp-daha' data-ck='daha' data-tip='" + tip + "'>" + (dahaAcik ? "Daha Az Göster" : "Daha Fazla Göster (" + dahaSayi + ")") + "<span class='ckp-daha-ik'>" + ckIk(dahaAcik ? "yukari" : "asagi") + "</span></button>" : "";
+  return "<div class='ckp-alt-sira'>" + ekle + daha + "</div>";
+}
+// Satır listesi: ilk CK_GORUNUR satır + seçili olanlar her zaman görünür; kalanı "Daha Fazla Göster (N)" ile açılır
+var CK_GORUNUR = 3;
+function ckSatirlar(tip, liste, seciliMi){
+  var acik = !!ckDurum.detay[tip], gizli = 0, html = "";
+  liste.forEach(function(k, i){
+    var sec = seciliMi(i);
+    if(!acik && i >= CK_GORUNUR && !sec){ gizli++; return; }
+    html += ckSatirHtml(tip, k, i, sec, "");
+  });
+  return {html:html, gizli:gizli, acik:acik && liste.length > CK_GORUNUR};
+}
+function ckBos(metin){ return "<div class='ckp-bos'>" + metin + "</div>"; }
+
+function ckIletisimHtml(tel, eposta){
+  var p = [];
+  if(tel) p.push("<span class='ckp-il'><span class='ckp-il-ik'>" + ckIk("telefon") + "</span>" + escapeText(tel) + "</span>");
+  if(eposta) p.push("<span class='ckp-il'><span class='ckp-il-ik'>" + ckIk("mail") + "</span>" + escapeText(eposta) + "</span>");
+  return p.length ? "<div class='ckp-iletisim'>" + p.join("<span class='ckp-il-ayrac'>|</span>") + "</div>" : "";
+}
+
+function ckFaturaHtml(m){
+  var liste = kayitlariGetir(m, "fatura");
+  if(secimler.fatura >= liste.length) secimler.fatura = 0;
+  var detay = ckDurum.detay.fatura ? " ckp-detay" : "";
+  var govde, sr = {gizli:0, acik:false};
+  if(!liste.length) govde = ckBos("Henüz fatura adresi eklenmemiş.");
+  else if(liste.length === 1) govde = "<div class='ckp-adres" + detay + "' data-ck='daha' data-tip='fatura'>" + escapeText(kayitAltMetin("fatura", liste[0])) + "</div>";
+  else { sr = ckSatirlar("fatura", liste, function(i){ return secimler.fatura === i; }); govde = sr.html; }
+  var ek = "";
+  var tel = (m.telefon || "").trim(), ep = (m.eposta || "").trim();
+  if(tel || ep) ek = "<div class='ckp-firma-il'>" + ckIletisimHtml(tel, ep) + "</div>";
+  var kopya = liste.length ? "<button type='button' class='ckp-ikbtn' data-ck='kopyala' aria-label='Adresi kopyala'>" + ckIk("kopya") + "</button>" : "";
+  var alt = ckAltSira("fatura", liste.length, "Fatura Adresi Ekle", sr.gizli, sr.acik);
+  return ckKartIskelet("fatura", "dosya", "FATURA ADRESİ", liste.length > 1 ? "Toplam " + liste.length + " Adres" : "", govde + ek, alt, kopya);
+}
+
+function ckSatirHtml(tip, k, i, seciliMi, detay){
+  var no = "<span class='ckp-no" + (seciliMi ? (tip === "teslimat" ? " ckp-no--kirmizi" : " ckp-no--mavi") : "") + "'>" + (i + 1) + "</span>";
+  var ik = "<span class='ckp-satir-ik" + (tip === "teslimat" ? " ckp-satir-ik--kirmizi" : "") + "'>" + ckIk(tip === "yetkili" ? "kisi" : "pin") + "</span>";
+  var metin, sag;
+  if(tip === "yetkili"){
+    metin = "<div class='ckp-baslik'>" + escapeText(k.isim || "(isimsiz)") + (k.gorev ? " <span class='ckp-gorev'>(" + escapeText(k.gorev) + ")</span>" : "") + "</div>"
+      + ckIletisimHtml((k.telefon || "").trim(), (k.eposta || "").trim());
+    var sira = secimler.yetkili.slice().sort(function(a, b){ return a - b; }).indexOf(i);
+    sag = seciliMi ? "<span class='ckp-aktif" + (sira === 0 ? "" : " ckp-aktif--hafif") + "'>" + (sira === 0 ? "Ana Yetkili" : "Seçili ✓") + "</span>" : "<span class='ckp-btn'>Seç</span>";
+  }else{
+    var bas = kayitBaslik(tip, k);
+    metin = "<div class='ckp-baslik'>" + escapeText(bas) + "</div><div class='ckp-alt'>" + escapeText(kayitAltMetin(tip, k)) + "</div>";
+    sag = seciliMi ? "<span class='ckp-aktif'>Aktif</span>" : "<span class='ckp-btn'>Seç</span>";
+  }
+  return "<div class='ckp-satir" + detay + (seciliMi ? " ckp-satir--secili" : "") + "' data-ck='sec' data-tip='" + tip + "' data-i='" + i + "'>"
+    + no + ik + "<div class='ckp-metin'>" + metin + "</div><div class='ckp-sag'>" + sag + "</div></div>";
+}
+
+function ckListeKart(tip, m){
+  var liste = kayitlariGetir(m, tip);
+  var ad = tip === "teslimat" ? "TESLİMAT ADRESİ" : "YETKİLİ BİLGİSİ";
+  var tekil = tip === "teslimat" ? "Adres" : "Yetkili";
+  var detay = ckDurum.detay[tip] ? " ckp-detay" : "";
+  if(tip === "teslimat" && secimler.teslimat >= liste.length) secimler.teslimat = 0;
+  if(tip === "yetkili"){
+    secimler.yetkili = secimler.yetkili.filter(function(ix){ return ix < liste.length; });
+    if(liste.length && !secimler.yetkili.length) secimler.yetkili = [0];
+  }
+  var sr = ckSatirlar(tip, liste, function(i){ return tip === "teslimat" ? secimler.teslimat === i : secimler.yetkili.indexOf(i) >= 0; });
+  var govde = liste.length ? sr.html
+    : ckBos("Henüz " + TIP_META[tip].tekil + " eklenmemiş.");
+  return ckKartIskelet(tip, tip === "teslimat" ? "kargo" : "kisi", ad, liste.length ? "Toplam " + liste.length + " " + tekil : "", govde,
+    ckAltSira(tip, liste.length, tip === "teslimat" ? "Teslimat Adresi Ekle" : "Yetkili Ekle", sr.gizli, sr.acik));
+}
+
+function ckNotHtml(m){
+  var liste = kayitlariGetir(m, "not");
+  var kalem = ckNotDuzenlenebilirMi()
+    ? "<button type='button' class='ckp-ikbtn' data-ck='not' aria-label='Notu düzenle'>" + ckIk("kalem") + "</button>" : "";
+  var govde = liste.length
+    ? liste.map(function(k){
+        return "<div class='ckp-not'>" + (k.baslik ? "<div class='ckp-baslik'>" + escapeText(k.baslik) + "</div>" : "") + "<div class='ckp-not-metin'>" + escapeText(kayitAltMetin("not", k)) + "</div></div>";
+      }).join("")
+    : "<div class='ckp-not ckp-not--bos'>Henüz not eklenmemiş.</div>";
+  return ckKartIskelet("not", "not", "NOT", "", govde, "", kalem);
+}
+
 function anaSayfayiRenderEt(){
-  var m = musteriVerisi;
+  var m = musteriVerisi, el = document.getElementById("ckKartAlani");
+  if(!m || !el) return;
   secimiTohumla(m);
-  ["fatura","teslimat","yetkili","not"].forEach(function(tip){
-    var liste = kayitlariGetir(m, tip);
-    var kapsayici = document.getElementById(tip + "Listesi");
-    var rozetEl = document.getElementById(tip + "Rozet");
-    if(liste.length === 0){
-      kapsayici.innerHTML = "<div class='ck-kart-bos'>Henüz " + TIP_META[tip].tekil + " eklenmemiş.</div>";
-      if(rozetEl) rozetEl.hidden = true;
-      return;
-    }
+  var ust = ckPencere && ckPencere.govde ? ckPencere.govde.scrollTop : 0;
+  el.innerHTML = ckFaturaHtml(m) + ckListeKart("teslimat", m) + ckListeKart("yetkili", m) + ckNotHtml(m);
+  if(ckPencere && ckPencere.govde) ckPencere.govde.scrollTop = ust;
+}
 
-    // "Not" bloğu artık çerçeve İÇİNDE (customer-cari-kart.html, 19.10.2026
-    // Abdullah onayı) ama kendi İÇ görünümü hâlâ eski .ck-kart (rozet/
-    // daraltma yok) — bu DEĞİŞMEDİ, sadece dış konumu değişti.
-    if(tip === "not"){
-      kapsayici.innerHTML = liste.map(function(k){
-        return "<div class='ck-kart'><div class='ck-kart-ust'>" + escapeText(kayitBaslik(tip,k)) + "</div><div class='ck-kart-alt'>" + escapeText(kayitAltMetin(tip,k)) + "</div></div>";
-      }).join("");
-      return;
-    }
+function ckKopyala(){
+  var m = musteriVerisi; if(!m) return;
+  var liste = kayitlariGetir(m, "fatura"); if(!liste.length) return;
+  var metin = kayitAltMetin("fatura", liste[Math.min(secimler.fatura, liste.length - 1)]);
+  function bitti(){ toastGoster("Adres kopyalandı"); }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(metin).then(bitti, function(){ ckKopyalaYedek(metin, bitti); }); return; }
+  }catch(e){}
+  ckKopyalaYedek(metin, bitti);
+}
+function ckKopyalaYedek(metin, bitti){
+  try{
+    var ta = document.createElement("textarea"); ta.value = metin; ta.style.cssText = "position:fixed;left:-9999px;top:0;";
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); bitti();
+  }catch(e){ toastGoster("Kopyalanamadı"); }
+}
 
-    if(secimler[tip] >= liste.length) secimler[tip] = 0;
-    var acikMi = !!genisletilmis[tip];
-    var tiklanabilirMi = liste.length > 1;
-
-    if(rozetEl){
-      if(liste.length > VARSAYILAN_GORUNUR){
-        rozetEl.hidden = false;
-        rozetEl.classList.toggle("ck-kayit-rozet--acik", acikMi);
-        rozetEl.innerHTML = "<span>" + liste.length + " kayıt</span><span class='ck-kayit-rozet-ok'>▾</span>";
-      } else {
-        rozetEl.hidden = true;
-        rozetEl.classList.remove("ck-kayit-rozet--acik");
+function ckKartAlaniOlaylari(el){
+  el.addEventListener("click", function(ev){
+    var t = ev.target.closest ? ev.target.closest("[data-ck]") : null;
+    if(!t || !el.contains(t)) return;
+    var eylem = t.getAttribute("data-ck"), tip = t.getAttribute("data-tip");
+    var i = parseInt(t.getAttribute("data-i"), 10);
+    if(eylem === "sec"){
+      if(tip === "fatura") secimler.fatura = i;
+      else if(tip === "teslimat") secimler.teslimat = (secimler.teslimat === i) ? -1 : i;     // teslimat isteğe bağlı
+      else if(tip === "yetkili"){
+        var q = secimler.yetkili.indexOf(i);
+        if(q >= 0){ if(secimler.yetkili.length > 1) secimler.yetkili.splice(q, 1); }          // en az 1 kişi kalır
+        else{ secimler.yetkili.push(i); secimler.yetkili.sort(function(a, b){ return a - b; }); }
       }
-    }
-
-    kapsayici.innerHTML = liste.map(function(k, i){
-      var seciliMi = secimler[tip] === i;
-      // BELGE ÖNİZLEME TASARIMI (05.11.2026, Abdullah isteği — "cari kartın
-      // görüntülendiği HER yerde Belge Önizleme baz alınsın"): içerik artık
-      // Belge Önizleme/Gönder ile AYNI görünümde — adres düz metin,
-      // yetkili "İsim (görev) — 📞 · ✉". Tek kayıtta seçim tiki ve varsayılan
-      // başlık ("Fatura Adresi") gösterilmez; birden fazla kayıtta tik + başlık
-      // gösterilir (seçim/düzenleme işlevi AYNEN korundu).
-      var gizliMi = !acikMi && i >= VARSAYILAN_GORUNUR;
-      var classes = "ck-satir" + (tiklanabilirMi ? " ck-satir--secilebilir" : "") + (seciliMi ? " ck-satir--secili" : "") + (gizliMi ? " ck-satir--gizli" : "");
-      var dataAttr = tiklanabilirMi ? " data-tip='" + tip + "' data-i='" + i + "'" : "";
-      var tikHtml = tiklanabilirMi ? "<div class='ck-satir-tik" + (seciliMi ? " ck-satir-tik--secili" : "") + "'>" + (seciliMi ? "✓" : "") + "</div>" : "";
-      var metinHtml;
-      if(tip === "yetkili"){
-        metinHtml = (typeof HareketTablo !== "undefined")
-          ? HareketTablo.yetkiliSatiriHtml(k.isim || "(isimsiz)", k.telefon, k.eposta, k.gorev)
-          : "<span class='ck-satir-detay'>" + escapeText(kayitBaslik(tip,k) + " — " + kayitAltMetin(tip,k)) + "</span>";
-      } else {
-        var ozelBaslikMi = kayitBaslik(tip,k) !== TIP_META[tip].baslik;
-        metinHtml = ((tiklanabilirMi || ozelBaslikMi) ? "<span class='ck-satir-etiket'>" + escapeText(kayitBaslik(tip,k)) + "</span>" : "")
-          + "<span class='ck-satir-detay'>" + escapeText(kayitAltMetin(tip,k)) + "</span>";
-      }
-      return "<div class='" + classes + "'" + dataAttr + ">"
-        + tikHtml
-        + "<div class='ck-satir-metin'>" + metinHtml + "</div>"
-        + "</div>";
-    }).join("");
-
-    // Şirket telefonu/e-postası — listenin ALTINA, tek seferlik.
-    if(tip === "fatura"){
-      var ek = faturaIletisimSatiri();
-      if(ek) kapsayici.innerHTML += ek;
-    }
-  });
-
-  secimTiklariniBagla();
-  rozetTiklariniBagla();
-}
-
-function secimTiklariniBagla(){
-  // HATA DÜZELTME (19.10.2026, Abdullah'ın bildirdiği hata): ev.stopPropagation()
-  // satırın tıklamasını üstteki ".ck-tiklanabilir-alan[data-bolum]" dinleyicisine
-  // hiç ulaştırmıyordu — bir bölümde (örn. Yetkili) 2+ kayıt varsa satırlar
-  // kutunun TAMAMINI kaplıyor, boş alan kalmıyor, bu yüzden Ekle/Düzenle/Sil
-  // popup'ı asla açılamıyordu (sadece satırı "seçili" yapıp duruyordu).
-  // stopPropagation kaldırıldı: artık satıra dokununca hem seçim güncelleniyor
-  // hem de tıklama yukarı taşıp bölüm eylem popup'ını açıyor (tek dokunuşla iki iş).
-  document.querySelectorAll(".ck-satir--secilebilir").forEach(function(el){
-    el.onclick = function(ev){
-      var tip = this.getAttribute("data-tip");
-      var i = parseInt(this.getAttribute("data-i"), 10);
-      secimler[tip] = i;
       anaSayfayiRenderEt();
-    };
+    }else if(eylem === "kapat"){ ckDurum.kapali[tip] = !ckDurum.kapali[tip]; anaSayfayiRenderEt(); }
+    else if(eylem === "daha"){ ckDurum.detay[tip] = !ckDurum.detay[tip]; anaSayfayiRenderEt(); }
+    else if(eylem === "kopyala"){ ckKopyala(); }
+    else if(eylem === "ekle"){ cariPaneliAc(tip, {eylem:"ekle", index:null}); }
+    else if(eylem === "not"){ cariPaneliAc("not"); }
   });
 }
 
-function rozetTiklariniBagla(){
-  document.querySelectorAll(".ck-kayit-rozet").forEach(function(el){
-    el.onclick = function(ev){
-      ev.stopPropagation();
-      var tip = el.id.replace("Rozet", "").toLowerCase();
-      // id "faturaRozet" -> "fatura" vb. — sadece bilinen 3 tip için anlamlı.
-      if(genisletilmis[tip] === undefined) return;
-      genisletilmis[tip] = !genisletilmis[tip];
-      anaSayfayiRenderEt();
-    };
-  });
-}
-
-// ŞİRKET TELEFONU/E-POSTASI (01.10.2026, Abdullah'ın isteğiyle) — yeni
-// müşteri eklenirken girilen telefon/eposta (yetkili kişiden AYRI, şirket
-// seviyesinde) artık Fatura Adresi kutusunun altında gösteriliyor. İkisi
-// de boşsa hiçbir şey eklenmez, kutu eskisi gibi kalır.
-// TEK SATIR + SVG İKON (28.10.2026, Abdullah onayı — "ikon tasarımı" turu,
-// mockup üzerinden onaylandı): telefon ve mail artık HER ZAMAN aynı satırda
-// ("·" ayracıyla, hareket-tablo.js'teki faturaIletisimHtml ile BİREBİR aynı
-// yapı), emoji yerine ikon-svg.js'teki düz SVG'ler kullanılıyor.
-function faturaIletisimSatiri(){
-  var m = musteriVerisi;
-  if(!m) return "";
-  var ikonVarMi = (typeof IkonSvg !== "undefined");
-  var parcalar = [];
-  if(m.telefon && m.telefon.trim()) parcalar.push("<span class='ck-iletisim-parca'><span class='ck-kart-iletisim-ikon'>" + (ikonVarMi ? IkonSvg.svg("telefon") : "📞") + "</span>" + escapeText(m.telefon.trim()) + "</span>");
-  if(m.eposta && m.eposta.trim()) parcalar.push("<span class='ck-iletisim-parca'><span class='ck-kart-iletisim-ikon'>" + (ikonVarMi ? IkonSvg.svg("mail") : "✉️") + "</span>" + escapeText(m.eposta.trim()) + "</span>");
-  if(parcalar.length === 0) return "";
-  return "<div class='ck-kart-iletisim'>" + parcalar.join("<span class='ck-iletisim-ayrac'>·</span>") + "</div>";
-}
-
-// CARİ KART PENCERESİ (02.12.2026): ortak kabuk (musteri-pencere.js) — başlık "Cari Kart" + müşteri şeridi; mevcut çubuk/bloklar
-// içine taşınır. ✕ = üst bardaki Kapat (btnUstKapat) ile aynı iş. İŞLEM SEÇ yok.
+// Pencere kabuğu (musteri-pencere.js): başlık "Cari Kart" + ✕ (= üst bardaki Kapat). Gövde kaydırılır.
 var ckPencere = null;
 function ckPencereKur(m){
   if(ckPencere || typeof MusteriPencere === "undefined") return;
-  var cerceve = document.querySelector(".belge-adres-yetkili-cerceve");
-  var kosul = document.getElementById("ckKosulOzet");
-  if(!cerceve || !kosul) return;
+  var kok = document.getElementById("ckPencereKok");
+  if(!kok) return;
   var k = MusteriPencere.kabuk({
-    baslik: "Cari Kart", ikon: "cari", musteri: m, sayfa: true,
+    baslik: "Cari Kart", ikon: "cari", musteri: m, sayfa: true, seritSiz: true,
     x: function(){ var b = document.getElementById("btnUstKapat"); if(b && !b.disabled) b.click(); }
   });
-  var ana = cerceve.parentNode;
-  ana.insertBefore(k.win, ana.firstChild);
-  k.govde.parentNode.insertBefore(kosul, k.govde);   // koşul çubuğu başlık+şeritten sonra, kaydırılmaz
-  k.govde.appendChild(cerceve);
-  var ipucu = document.getElementById("ckBimIpucu");
-  if(ipucu) k.govde.appendChild(ipucu);
+  k.govde.classList.add("ckp-govde");
+  k.govde.innerHTML = "<div id='ckUst'></div><div id='ckKartAlani'></div>";
+  kok.appendChild(k.win);
   ckPencere = k;
+  ckKartAlaniOlaylari(document.getElementById("ckKartAlani"));
 }
 function ckSeritYaz(m){
   ckPencereKur(m);
-  if(ckPencere) MusteriPencere.seritiGuncelle(ckPencere, m);
+  ckUstCiz(m);
 }
 
 function alanlariDoldur(musteri){
   musteriVerisi = musteri;
-  genisletilmis = {fatura:false, teslimat:false, yetkili:false};
+  ckDurum.detay = {fatura:false, teslimat:false, yetkili:false};
   ckSeritYaz(musteri);
-
-  kosulOzetiCiz(musteri);
-
   anaSayfayiRenderEt();
 }
 
@@ -419,27 +477,18 @@ function toastGoster(msg){
 // Teslimat Adresi, Yetkili ve Not düzenlemeleri üst bardaki BİM tuşundan açılan sekmeli panelde (cari-panel.js);
 // eski alttan açılan form/seçici/silme pencereleri kaldırıldı.
 
-// VADE · FATURA · KARGO — yalnız görüntü: İşlem Yap penceresindekiyle aynı lacivert çubuk, ama dokunulamaz.
-// Müşteri oluşturulurken seçilir; sonradan yalnız BİM > Cari sekmesinden değişir.
-function kosulOzetiCiz(m){
-  var el = document.getElementById("ckKosulOzet");
-  if(!el || !m || typeof MusteriPencere === "undefined") return;
-  el.innerHTML = MusteriPencere.kosulBar(MusteriPencere.kosulDegerleri(m), {salt:true});
-}
-
 // BİM paneli (cari-panel.js). İşlem akışındaki eski kısıtlar aynen korunur: "İşlem Yap" akışında hiçbir şey
 // düzenlenmez ("salt"); sepet/gönder'den açıldıysa yalnız Not düzenlenir ("notSadece").
-function cariPaneliAc(sekme){
+function cariPaneliAc(sekme, form){
   if(typeof CariPanel === "undefined" || !musteriVerisi) return;
   var kisit = akistanGeldiMi ? "salt" : (sepettenAcildiMi ? "notSadece" : null);
   var btn = document.getElementById("btnCariBilgiMenu");
   CariPanel.ac({
-    musteri: musteriVerisi, sekme: sekme || "cari", kisit: kisit,
+    musteri: musteriVerisi, sekme: sekme || "cari", form: form || null, kisit: kisit,
     onDegisti: function(m){
       if(!m) return;
       musteriVerisi = m; seciliMusteriAdi = m.ad;
       ckSeritYaz(m);
-      kosulOzetiCiz(m);
       anaSayfayiRenderEt();
     },
     onKapat: function(){ if(btn) btn.classList.remove("ub-bilgi-secili"); }
@@ -498,8 +547,6 @@ document.addEventListener("DOMContentLoaded", function(){
   // bayrağı bırakıp buraya gelir — Cari paneli (Cari sekmesi) hemen açılır. Bayrak her halükarda silinir; İşlem Yap
   // akışında (düzenleme kısıtlı) panel açılmaz.
   var bimBtn = document.getElementById("btnCariBilgiMenu");
-  var bimIpucu = document.getElementById("ckBimIpucu");
-  if(bimIpucu && akistanGeldiMi) bimIpucu.hidden = true;
   try{
     if(localStorage.getItem("weiconv2_cari_duzenle_ac") === "1"){
       localStorage.removeItem("weiconv2_cari_duzenle_ac");
@@ -713,7 +760,6 @@ document.addEventListener("DOMContentLoaded", function(){
     musteriVerisi = taze;
     seciliMusteriAdi = taze.ad;
     ckSeritYaz(taze);
-    kosulOzetiCiz(taze);
     anaSayfayiRenderEt();
   });
 });

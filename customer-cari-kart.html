@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.02.12.26-07:58.1676 — customer-cari-kart.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.02.12.26-17:53.1677 — customer-cari-kart.html -->
 <!--
   İŞ TAKİP — CARİ KART v7
   ==============================
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
 <link rel="stylesheet" href="customer-style.css?v=TKP.08.11.26-13:14.1505">
 <link rel="stylesheet" href="detail-style.css?v=TKP.11.11.26-15:39.1570">
-<link rel="stylesheet" href="cari-kart-style.css?v=TKP.22.11.26-3-BIM-ANCHOR">
+<link rel="stylesheet" href="cari-kart-style.css?v=TKP.02.12.26-17:53.1677">
 <link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
 <link rel="stylesheet" href="send-style.css?v=TKP.21.11.26-21:35.1671">
 <!-- EKLENDİ (27.10.2026, Abdullah'ın isteğiyle — "açık belge" uyarısında
@@ -89,60 +89,11 @@
 <!-- BİM tuşu (btnCariBilgiMenu) artık sekmeli Cari Paneli açar (cari-panel.js) — eski "Cari Düzenle / İşlem Ayrıntı" menüsü kaldırıldı. -->
 <main class="sayfa">
 
-  <!-- CARİ KART PENCERESİ (02.12.2026, Abdullah'ın fotoğraflı tasarımı): başlık + müşteri şeridi + salt-okunur VADE·FATURA·KARGO
-       çubuğu + adres/yetkili/not blokları, Ana Sayfa menüsüyle aynı ölçüde (kenardan kenara, 452 px) TEK pencere olarak
-       musteri-pencere.js kabuğuyla kurulur (bkz. cari-kart-render.js ckPencereKur). İŞLEM SEÇ burada YOK.
+  <!-- CARİ KART PENCERESİ (02.12.2026, Abdullah'ın fotoğraflı tasarımı): Ana Sayfa menüsüyle aynı ölçüde (kenardan kenara, 452 px)
+       TEK pencere — musteri-pencere.js kabuğu + cari-kart-render.js (ckPencereKur) ile kurulur: başlık "Cari Kart", müşteri kartı,
+       VADE·FATURA·KARGO kutuları (salt okunur), Fatura/Teslimat/Yetkili/Not kartları. İŞLEM SEÇ burada YOK.
        Vade/Fatura/Kargo müşteri oluşturulurken seçilir, sonra sabittir; düzenleme BİM tuşundan (Cari sekmesi). -->
-  <div id="ckKosulOzet"></div>
-
-  <!-- TEK ÇERÇEVE (18.10.2026, Abdullah onayı — Cari Kart mockup; 19.10.2026
-       GÜNCELLEME, Abdullah onayı: Not bloğu da artık AYNI çerçevenin İÇİNDE
-       — eskiden kapsam dışı, kendi çerçevesiz "dışarıda" bırakılmıştı, bu
-       hem görsel tutarsızlıktı hem de Abdullah'ın isteğiyle kaldırıldı):
-       Fatura/Teslimat/Yetkili/Not artık ayrı ayrı değil, dördünü birlikte
-       saran TEK dış çerçeve içinde (bkz. cari-kart-style.css
-       .belge-adres-yetkili-cerceve — Sipariş Formu'nda da aynı sınıf
-       kullanılıyor). -->
-  <div class="belge-adres-yetkili-cerceve">
-
-  <!-- FATURA ADRESLERİ -->
-  <div class="ck-blok-etiket ck-blok-etiket--fatura">
-    <span><span class="ck-blok-etiket-ikon" id="etiketIkonFatura">🧾</span>FATURA ADRESİ</span>
-    <span class="ck-kayit-rozet" id="faturaRozet" hidden></span>
-  </div>
-  <section class="ck-blok">
-    <div class="ck-kart-liste" id="faturaListesi"></div>
-  </section>
-
-  <!-- TESLİMAT ADRESLERİ -->
-  <div class="ck-blok-etiket ck-blok-etiket--teslimat">
-    <span><span class="ck-blok-etiket-ikon" id="etiketIkonTeslimat">🚚</span>TESLİMAT ADRESİ</span>
-    <span class="ck-kayit-rozet" id="teslimatRozet" hidden></span>
-  </div>
-  <section class="ck-blok">
-    <div class="ck-kart-liste" id="teslimatListesi"></div>
-  </section>
-
-  <!-- YETKİLİ KİŞİLER -->
-  <div class="ck-blok-etiket ck-blok-etiket--yetkili">
-    <span><span class="ck-blok-etiket-ikon" id="etiketIkonYetkili">👤</span>YETKİLİ BİLGİSİ</span>
-    <span class="ck-kayit-rozet" id="yetkiliRozet" hidden></span>
-  </div>
-  <section class="ck-blok">
-    <div class="ck-kart-liste" id="yetkiliListesi"></div>
-  </section>
-
-  <!-- NOTLAR -->
-  <div class="ck-blok-etiket ck-blok-etiket--not">
-    <span><span class="ck-blok-etiket-ikon" id="etiketIkonNot">📝</span>NOT</span>
-  </div>
-  <section class="ck-blok">
-    <div class="ck-kart-liste" id="notListesi"></div>
-  </section>
-
-  </div>
-  <!-- /belge-adres-yetkili-cerceve -->
-  <div class="ck-bim-ipucu" id="ckBimIpucu">Düzenlemek için üst bardaki <b>BİM</b> tuşuna dokun: Cari · Fatura Adresi · Teslimat · Yetkili · Not.</div>
+  <div id="ckPencereKok"></div>
 
   <div class="ck-alt-buton-satir">
     <!-- 09.11.2026 (Abdullah isteği): alttaki "Kapat" tuşu kaldırıldı; üstteki ✕ (btnUstKapat) aynı işi yapar (bkz. cari-kart-render.js). -->
@@ -219,12 +170,12 @@
 <!-- EKLENDİ (27.10.2026, Abdullah'ın isteğiyle) — "açık belge" uyarısında
      belgenin ürün tablosunu çizmek için Sepet/Gönder/Belge Önizleme ile
      paylaşılan TEK tablo üretici (bkz. cari-kart-render.js). -->
-<script src="ikon-svg.js?v=TKP.01.11.26-17:06.1322"></script>
+<script src="ikon-svg.js?v=TKP.02.12.26-17:53.1677"></script>
 <script src="hareket-tablo.js?v=TKP.30.11.26-07:46.1672"></script>
 <script src="kosul-secici.js?v=TKP.01.12.26-22:07.1675"></script>
-<script src="musteri-pencere.js?v=TKP.02.12.26-07:58.1676"></script>
-<script src="cari-panel.js?v=TKP.01.12.26-22:07.1675"></script>
-<script src="cari-kart-render.js?v=TKP.02.12.26-07:58.1676"></script>
+<script src="musteri-pencere.js?v=TKP.02.12.26-17:53.1677"></script>
+<script src="cari-panel.js?v=TKP.02.12.26-17:53.1677"></script>
+<script src="cari-kart-render.js?v=TKP.02.12.26-17:53.1677"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet" bu sayfada açık olan müşteriyi hatırlasın diye özelleştirildi. -->
 <script>
   window.BEKLEYEN_ISLEM_AYAR = {

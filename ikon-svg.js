@@ -1,5 +1,5 @@
 /*
-  ikon-svg.js — TKP.01.11.26-17:06.1322
+  ikon-svg.js — TKP.02.12.26-17:53.1677
   ==================================
   PAYLAŞILAN TEK-RENK İKON SİSTEMİ (28.10.2026, Abdullah onayı — mockup
   üzerinden onaylandı): Programda emoji ikonlar (📄🚚👤🧾📅📝📞✉️ vb.) yerine
@@ -40,6 +40,13 @@ var IkonSvg = (function(){
     // ikonuyla (eskiden orada tek başına tanımlıydı) ve 01.11.2026'dan
     // itibaren Sepet'teki Gönder ikonuyla AYNI — TEK KAYNAK kuralı
     // gereği artık SADECE burada tanımlı.
+    // 02.12.2026 (Cari Kart penceresi): konum, kopyala, yukarı/aşağı ok, artı, kalem
+    pin: "<path d='M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/>",
+    kopya: "<rect x='9' y='9' width='11' height='11' rx='2'/><path d='M5 15V6a2 2 0 0 1 2-2h9'/>",
+    yukari: "<path d='M5 15l7-7 7 7'/>",
+    asagi: "<path d='M5 9l7 7 7-7'/>",
+    arti: "<path d='M12 5v14M5 12h14'/>",
+    kalem: "<path d='M4 20l1-4L17 4l3 3L8 19z'/>",
     gonder: "<path d='M12 16V4'/><path d='M7 9l5-5 5 5'/><path d='M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3'/>"
   };
 

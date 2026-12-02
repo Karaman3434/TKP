@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.02.12.26-07:58.1676
+// menu-cekmece.js — TKP.02.12.26-17:53.1677
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -640,7 +640,7 @@ function mcIslemPopupAc(musteri, devam, yedek){
   }
   if(typeof IslemPopup !== "undefined"){ popupAc(); return; }
   var s = document.createElement("script");
-  s.src = "musteri-pencere.js?v=TKP.02.12.26-07:58.1676";
+  s.src = "musteri-pencere.js?v=TKP.02.12.26-17:53.1677";
   s.onload = popupAc;
   s.onerror = function(){ mcIslemPopupYuklemeHatasi("İşlem penceresi dosyası yüklenemedi. Eski tasarıma geçiş engellendi."); };
   document.body.appendChild(s);
@@ -820,7 +820,7 @@ function mcMusteriHizliPencereGoster(musteri, panel){
     }
     if(typeof MusteriPencere !== "undefined"){ ac(); return; }
     var s = document.createElement("script");
-    s.src = "musteri-pencere.js?v=TKP.02.12.26-07:58.1676";
+    s.src = "musteri-pencere.js?v=TKP.02.12.26-17:53.1677";
     s.onload = ac;
     s.onerror = function(){ mcIslemPopupYuklemeHatasi("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); };
     document.body.appendChild(s);

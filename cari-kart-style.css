@@ -1,4 +1,4 @@
-/* cari-kart-style.css — TKP.17.11.26-01:38.1655 */
+/* cari-kart-style.css — TKP.02.12.26-17:53.1677 */
 .cari-baslik-serit {
   background: #003a70;
   color: #ffffff;
@@ -812,3 +812,102 @@
 .belge-not-satir+.belge-not-satir{margin-top:3px;}
 .belge-not-etiket{flex:0 0 auto;color:#dc2626;font-weight:900;font-size:12px;line-height:1.4;}
 .belge-not-metin{flex:1;min-width:0;font-size:12px;line-height:1.4;color:#1a2733;white-space:pre-line;overflow-wrap:anywhere;}
+
+/* ============================================================================================================
+   CARİ KART PENCERESİ (02.12.2026, Abdullah'ın fotoğraflı tasarımı) — sınıflar .ckp-* (eski .ck-* kuralları kullanılmıyor)
+   Düz (flat) renkler; her renkli kutu kendi renginin koyu tonunda 1.5px kenarlık. Kırmızı = çok özel (müşteri kodu, konum, teslimat).
+   ============================================================================================================ */
+.mp-win .ckp-govde{padding:8px 8px 10px}
+.ckp-musteri{display:flex;align-items:center;gap:10px;border:1.5px solid #1257c7;border-radius:14px;background:#fff;padding:8px 10px;margin:0 0 8px}
+.ckp-kod{flex:none;background:#c8202a;border:1.5px solid #9d1820;color:#fff;border-radius:12px;padding:6px 11px;font-weight:800;font-size:17px;line-height:1.1;white-space:nowrap}
+.ckp-mayrac{flex:none;width:2px;align-self:stretch;background:#aab6c6;border-radius:1px}
+.ckp-isim{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ckp-ad{font-size:18px;font-weight:800;color:#0c2f66;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.ckp-yer{display:flex;align-items:center;gap:4px;color:#c8202a;font-weight:800;font-size:14px;line-height:1.2}
+.ckp-yer-ik{flex:none;width:16px;height:16px;display:block}
+
+.ckp-kosul{display:grid;grid-template-columns:1.15fr .85fr 1.1fr;gap:6px;border:1.5px solid #1257c7;border-radius:14px;padding:6px;margin:0 0 8px}
+.ckp-kt{display:flex;align-items:center;gap:6px;min-width:0;border:1.5px solid;border-radius:10px;padding:6px 6px;color:#fff}
+.ckp-kt--vade{background:#1257c7;border-color:#0b3d91}
+.ckp-kt--fatura{background:#169a4c;border-color:#0f7a3a}
+.ckp-kt--kargo{background:#e8820c;border-color:#b8650a}
+.ckp-kt-ik{flex:none;width:22px;height:22px;display:block}
+.ckp-kt-ayrac{flex:none;width:1px;align-self:stretch;background:rgba(255,255,255,.6)}
+.ckp-kt-metin{display:flex;flex-direction:column;min-width:0;flex:1}
+.ckp-kt-et{font-size:11px;font-weight:800;letter-spacing:.3px;opacity:.95;line-height:1.1}
+.ckp-kt-de{font-size:18px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ckp-kt-de--uzun{font-size:14px}
+
+.ckp-kart{border:1.5px solid #1257c7;border-radius:12px;background:#fff;margin:0 0 8px;overflow:hidden}
+.ckp-kart--teslimat{border-color:#c8202a}
+.ckp-kart--fatura{border-left-width:5px}
+.ckp-kart--not{border-color:#d4a800;background:#fff8d6}
+.ckp-bas{display:flex;align-items:center;gap:8px;padding:7px 8px;background:#e3edfb}
+.ckp-kart--teslimat .ckp-bas{background:#fde5e5}
+.ckp-kart--not .ckp-bas{background:#fbe79a}
+.ckp-bas-ik{flex:none;width:24px;height:24px;display:block;color:#1257c7}
+.ckp-kart--teslimat .ckp-bas-ik{color:#c8202a}
+.ckp-kart--not .ckp-bas-ik{color:#3a2f00}
+.ckp-bas-ad{flex:1;min-width:0;font-size:16px;font-weight:800;color:#0c2f66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ckp-kart--teslimat .ckp-bas-ad{color:#c8202a}
+.ckp-kart--not .ckp-bas-ad{color:#111827}
+.ckp-top{flex:none;border-radius:999px;border:1.5px solid #0b3d91;background:#1257c7;color:#fff;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.ckp-kart--teslimat .ckp-top{background:#c8202a;border-color:#9d1820}
+.ckp-ikbtn{flex:none;width:34px;height:34px;padding:6px;box-sizing:border-box;border:1.5px solid #b8c9df;border-radius:9px;background:#fff;color:#0c2f66;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:block}
+.ckp-kart--teslimat .ckp-ikbtn{border-color:#e6a0a5;color:#c8202a}
+.ckp-kart--not .ckp-ikbtn{border-color:#d4a800;color:#3a2f00}
+.ckp-ikbtn:active{opacity:.7}
+
+.ckp-adres{padding:9px 10px;font-size:14.5px;font-weight:600;color:#111827;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.ckp-adres.ckp-detay{white-space:normal;word-break:break-word}
+.ckp-firma-il{padding:0 10px 8px}
+.ckp-bos{padding:10px;font-size:14px;color:#556170}
+
+.ckp-satir{display:flex;align-items:center;gap:8px;min-height:54px;padding:7px 8px;border-top:1px solid #dfe6f1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ckp-satir:first-child{border-top:0}
+.ckp-satir:active{background:#f1f6fd}
+.ckp-no{flex:none;width:26px;height:26px;border-radius:50%;background:#7b8794;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ckp-no--mavi{background:#1257c7}
+.ckp-no--kirmizi{background:#c8202a}
+.ckp-satir-ik{flex:none;width:22px;height:22px;display:block;color:#1257c7}
+.ckp-satir-ik--kirmizi{color:#c8202a}
+.ckp-metin{flex:1;min-width:0}
+.ckp-baslik{font-size:15.5px;font-weight:800;color:#111827;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ckp-gorev{font-size:13px;font-weight:600;color:#667085}
+.ckp-alt{font-size:13.5px;font-weight:500;color:#1f2937;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.ckp-detay .ckp-baslik,.ckp-detay .ckp-alt{white-space:normal;word-break:break-word}
+.ckp-sag{flex:none}
+.ckp-btn{display:block;min-width:56px;text-align:center;border:1.5px solid #9fb1c9;background:#eef2f8;color:#0c2f66;border-radius:9px;font-size:14px;font-weight:800;padding:6px 10px}
+.ckp-aktif{display:block;min-width:56px;text-align:center;border:1.5px solid #0f7a3a;background:#169a4c;color:#fff;border-radius:9px;font-size:13px;font-weight:800;padding:6px 8px;white-space:nowrap}
+.ckp-aktif--hafif{background:#e4f6ea;color:#0f7a3a}
+
+.ckp-iletisim{display:flex;flex-wrap:wrap;align-items:center;gap:1px 6px;font-size:13.5px;font-weight:500;color:#1f2937;line-height:1.3;margin-top:1px}
+.ckp-il{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
+.ckp-il-ik{flex:none;width:15px;height:15px;display:block;color:#1257c7}
+.ckp-il-ayrac{color:#9aa6b5;font-weight:400}
+
+.ckp-alt-sira{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-top:1px solid #dfe6f1}
+.ckp-ekle,.ckp-daha{display:inline-flex;align-items:center;gap:6px;min-height:34px;font-family:inherit;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ckp-ekle{border:0;background:transparent;color:#0c3f9e;font-size:14.5px;padding:0}
+.ckp-ekle-ik{width:28px;height:28px;padding:5px;box-sizing:border-box;border:1.5px solid #b8c9df;border-radius:50%;background:#fff;display:block}
+.ckp-kart--teslimat .ckp-ekle{color:#c8202a}
+.ckp-kart--teslimat .ckp-ekle-ik{border-color:#e6a0a5}
+.ckp-daha{border:1.5px solid #b8c9df;border-radius:9px;background:#f4f7fc;color:#0c2f66;font-size:13.5px;padding:0 10px}
+.ckp-daha-ik{width:16px;height:16px;display:block}
+
+.ckp-not{padding:8px 10px;border-top:1px solid #ecd36a}
+.ckp-not:first-child{border-top:0}
+.ckp-not .ckp-baslik{white-space:normal}
+.ckp-not-metin{font-size:14px;font-weight:500;color:#1f2937;line-height:1.35;white-space:pre-line;overflow-wrap:anywhere}
+.ckp-not--bos{color:#6b5d1a;font-size:13.5px;min-height:34px}
+
+@media (max-width:400px){
+  .ckp-kt{gap:5px;padding:6px 5px}
+  .ckp-kt-ik{width:20px;height:20px}
+  .ckp-kt-de{font-size:16.5px}
+  .ckp-bas{gap:6px;padding:7px 6px}
+  .ckp-bas-ad{font-size:14.5px}
+  .ckp-top{padding:3px 8px;font-size:11px}
+}
+
+.ckp-satir[data-tip=yetkili] .ckp-baslik{white-space:normal;word-break:break-word}

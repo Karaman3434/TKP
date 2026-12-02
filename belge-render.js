@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.02.12.26-07:58.1676
+  belge-render.js — TKP.02.12.26-17:53.1677
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -494,7 +494,7 @@ function bhpRozetHTML(sayi){
 function bhpIslemPopupAc(musteri, devam, yedek){
   if(typeof IslemPopup !== "undefined"){ IslemPopup.ac(musteri, devam, {kapandi: bhpKapat}); return; }
   var s = document.createElement("script");
-  s.src = "musteri-pencere.js?v=TKP.02.12.26-07:58.1676";
+  s.src = "musteri-pencere.js?v=TKP.02.12.26-17:53.1677";
   s.onload = function(){ IslemPopup.ac(musteri, devam, {kapandi: bhpKapat}); };
   s.onerror = function(){ if(typeof yedek === "function") yedek(); };
   document.body.appendChild(s);
@@ -566,7 +566,7 @@ function bhpAc(musteri, ankorEl){
     }
     if(typeof MusteriPencere !== "undefined"){ ac(); return; }
     var s = document.createElement("script");
-    s.src = "musteri-pencere.js?v=TKP.02.12.26-07:58.1676";
+    s.src = "musteri-pencere.js?v=TKP.02.12.26-17:53.1677";
     s.onload = ac;
     s.onerror = function(){ hataGoster("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); };
     document.body.appendChild(s);
