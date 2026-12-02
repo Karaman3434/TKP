@@ -1,5 +1,5 @@
 /*
-  ust-bar-eylem.js — TKP.01.12.26-22:07.1675
+  ust-bar-eylem.js — TKP.02.12.26-07:58.1676
   ==========================================
   Üst barın (.ub-bar) SONUNDAKİ sayfa eylem tuşları: Kaydet (mor) ve Gönder
   (turkuaz) — Menü/Geri/Beklet/Kapat ile aynı ölçüde (Abdullah onayı,
@@ -85,10 +85,7 @@
       { tur:"kaydet", gerekli:true,
         hedef:function(){ return (typeof CariPanel !== "undefined") ? CariPanel.kaydetDugmesi() : null; } }
     ],
-    // MÜŞTERİ BUL (01.12.2026): hızlı penceredeki sekmeli Cari panelinin Kaydet'i (pencere kapalıyken pasif).
-    "customer.html": [
-      { tur:"kaydet", hedef:function(){ return (typeof CariPanel !== "undefined") ? CariPanel.kaydetDugmesi() : null; } }
-    ],
+    // MÜŞTERİ BUL: (02.12.2026) hızlı pencerede artık düzenleme yok — Cari Kart kutusu Cari Kart sayfasına gider; Kaydet tuşu yok.
     // FATURA AÇIKLAMASI (10.11.2026, Abdullah isteği): bir faturaya dokunulup açıklama yazılırken Kaydet burada;
     // form kapalıyken tuş hiç görünmez. Kapat = üstteki ✕ (önce formu kapatır — odeme-vade-ui.js).
     "vade-takip.html":      [ { tur:"kaydet", gerekli:true, hedef:function(){ return (typeof OdemeVadeUI !== "undefined") ? OdemeVadeUI.fnKaydetHedef() : null; } } ],

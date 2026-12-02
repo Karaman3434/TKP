@@ -1,5 +1,5 @@
 /*
-  customer-render.js — TKP.01.12.26-22:07.1675
+  customer-render.js — TKP.02.12.26-07:58.1676
   GÜNCELLEME (27.10.2026, Abdullah onayı — ana sayfa mini arama özelliği):
   "?musteriAc=<id-veya-ad>" parametresiyle buraya gelinirse, ilgili müşteri
   bulunup GERÇEK hızlı pencere (hizliPencereyiAc) otomatik açılır — bkz.
@@ -21,20 +21,19 @@
 
 // "İŞLEM YAP" YENİ ROTA (08.11.2026, Abdullah onayı): İşlem Yap'a dokununca eski yan tip
 // paneli yerine cari kart POPUP'ı açılır (fatura/teslimat/yetkili seçimi + İŞLEM SEÇ) —
-// bkz. islem-popup.js. Modül gerektiğinde yüklenir; yüklenemezse eski yan panel açılır.
+// bkz. musteri-pencere.js. Modül gerektiğinde yüklenir; yüklenemezse eski yan panel açılır.
 function cmIslemPopupAc(musteri, devam, yedek){
-  var kart = document.getElementById("cmAltMenu");
   function popupAc(){
     if(typeof IslemPopup === "undefined" || !IslemPopup || typeof IslemPopup.ac !== "function"){
       hataGoster("Müşteri işlem penceresi yüklenemedi. Eski işlem ekranına geçilmedi. Sayfayı yenileyip tekrar deneyin.");
       return;
     }
-    try{ IslemPopup.ac(musteri, devam, {kart: kart}); }
+    try{ IslemPopup.ac(musteri, devam, {kapandi: hizliPencereyiKapat}); }
     catch(e){ hataGoster("Müşteri işlem penceresi açılamadı: " + (e && e.message ? e.message : e)); }
   }
   if(typeof IslemPopup !== "undefined"){ popupAc(); return; }
   var s = document.createElement("script");
-  s.src = "islem-popup.js?v=TKP.30.11.26-12:49.1673";
+  s.src = "musteri-pencere.js?v=TKP.02.12.26-07:58.1676";
   s.onload = popupAc;
   s.onerror = function(){ hataGoster("İşlem penceresi dosyası yüklenemedi. Eski tasarıma geçiş engellendi."); };
   document.body.appendChild(s);
@@ -350,59 +349,33 @@ function cmRozetHTML(sayi){
 
 var cmAcikMusteri = null;
 
+// MÜŞTERİ İŞLEMLERİ PENCERESİ (02.12.2026, Abdullah'ın fotoğraflı tasarımı): arama satırının altındaki küçük kutu kalktı;
+// yerine Ana Sayfa menüsüyle aynı ölçüde (kenardan kenara, 452 px) ortak pencere açılır — bkz. musteri-pencere.js.
+// Kutular (Temas · İşlem Yap · Fatura · Geçmiş · Ürün · Bekleyen · Cari Kart) cmAksiyonuUygula'ya gider.
 function hizliPencereyiAc(musteri){
   try{
     cmAcikMusteri = musteri;
-    var panel = document.getElementById("cmAltMenu");
-    var rozetler = cmRozetSayilariniHesapla(musteri);
-
-    // Başlık: kod · ad · konum. Vade/fatura/kargo ve adres/yetkili/not artık aşağıdaki sekmeli Cari panelinde (cari-panel.js).
-    function baslikCiz(mm){
-      document.getElementById("cmAltMenuBaslik").innerHTML =
-        "<span><span class='ms-kod'>" + htmlEsc(mm.id||"—") + "</span></span>"
-        + "<span class='ms-ad'>" + htmlEsc(mm.ad||"") + "</span>"
-        + ((CustomerData.konumMetni(mm)) ? "<span class='ms-sehir'>" + htmlEsc(CustomerData.konumMetni(mm)) + "</span>" : "");
-    }
-    baslikCiz(musteri);
-    // SEKMELİ CARİ PANELİ (01.12.2026, Abdullah onayı): Cari · Fatura Adresi · Teslimat · Yetkili · Not — başlangıçta kapalı,
-    // sekmeye dokununca açılır. Kaydet = üst bardaki mor Kaydet tuşu.
-    var cariKap = document.getElementById("cmCariPanel");
-    if(cariKap && typeof CariPanel !== "undefined"){
-      cariKap.hidden = false;
-      CariPanel.baglan(cariKap, {
-        musteri: musteri, sekme: null, kisit: null,
-        onDegisti: function(g){ if(g){ cmAcikMusteri = g; baslikCiz(g); } }
+    function ac(){
+      var rozetler = cmRozetSayilariniHesapla(musteri);
+      MusteriPencere.ac(musteri, {
+        rozetler: rozetler,
+        aksiyon: function(ad){ cmAksiyonuUygula(ad); },
+        kapandi: hizliPencereyiKapat
       });
     }
-
-    var ogeler = [
-      {ikon:"🏢", etiket:"Cari", aksiyon:"cari"},
-      {ikon:"📍", etiket:"Temas", aksiyon:"temas", rozet:rozetler.temas},
-      {ikon:"🔍", etiket:"İşlem Yap", aksiyon:"islemyap"},
-      {ikon:"📄", etiket:"Fatura ve Ödeme Takip", aksiyon:"fatura", rozet:rozetler.fatura},
-      {ikon:"🕐", etiket:"İşlem Geçmişi", aksiyon:"gecmis", rozet:rozetler.gecmis},
-      {ikon:"📦", etiket:"Ürün Geçmişi", aksiyon:"urun", rozet:rozetler.urun},
-      {ikon:"📦", etiket:"Bekleyen Ürünler", aksiyon:"bekleyen", rozet:rozetler.bekleyen}
-    ];
-    document.getElementById("cmAltMenuListe").innerHTML = ogeler.map(function(o){
-      return "<button type='button' class='cm-altmenu-oge' data-aksiyon='" + o.aksiyon + "'>"
-        + "<span class='cm-altmenu-oge-sol'><span class='cm-altmenu-oge-ikon' aria-hidden='true'>" + o.ikon + "</span><span>" + o.etiket + "</span></span>"
-        + cmRozetHTML(o.rozet||0)
-        + "</button>";
-    }).join("");
-
-    document.getElementById("cmAltMenuListe").querySelectorAll(".cm-altmenu-oge").forEach(function(btn){
-      btn.onclick = function(){ cmAksiyonuUygula(this.getAttribute("data-aksiyon")); };
-    });
-
-    panel.hidden = false;
+    if(typeof MusteriPencere !== "undefined"){ ac(); return; }
+    var s = document.createElement("script");
+    s.src = "musteri-pencere.js?v=TKP.02.12.26-07:58.1676";
+    s.onload = ac;
+    s.onerror = function(){ hataGoster("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); };
+    document.body.appendChild(s);
   }catch(e){ hataGoster("Hızlı pencere açılamadı: " + e.message); }
 }
 
 function hizliPencereyiKapat(){
+  try{ if(typeof MusteriPencere !== "undefined") MusteriPencere.sessizKapat(); }catch(e){}
   var panel = document.getElementById("cmAltMenu");
   if(panel) panel.hidden = true;
-  if(typeof CariPanel !== "undefined") CariPanel.kapat(true);
   cmTipMenuKapat();
   cmAcikMusteri = null;
 }

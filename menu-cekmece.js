@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.01.12.26-07:07.1674
+// menu-cekmece.js — TKP.02.12.26-07:58.1676
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -618,7 +618,7 @@ function mcMusteriTipMenuOlustur(){
 
 // "İŞLEM YAP" YENİ ROTA (08.11.2026, Abdullah onayı): İşlem Yap'a dokununca eski yan tip
 // paneli yerine cari kart POPUP'ı açılır (fatura/teslimat/yetkili seçimi + İŞLEM SEÇ) —
-// bkz. islem-popup.js. Modül gerektiğinde yüklenir; yüklenemezse eski yan panel açılır.
+// bkz. musteri-pencere.js. Modül gerektiğinde yüklenir; yüklenemezse eski yan panel açılır.
 function mcIslemPopupYuklemeHatasi(mesaj){
   console.error(mesaj);
   if(typeof hataGoster === "function"){ hataGoster(mesaj); return; }
@@ -630,18 +630,17 @@ function mcIslemPopupYuklemeHatasi(mesaj){
   setTimeout(function(){ if(kutu.parentNode) kutu.parentNode.removeChild(kutu); }, 8000);
 }
 function mcIslemPopupAc(musteri, devam, yedek){
-  var kart = (typeof mcMiniAramaPanel !== "undefined") ? mcMiniAramaPanel : null;
   function popupAc(){
     if(typeof IslemPopup === "undefined" || !IslemPopup || typeof IslemPopup.ac !== "function"){
       mcIslemPopupYuklemeHatasi("Müşteri işlem penceresi yüklenemedi. Eski işlem ekranına geçilmedi. Sayfayı yenileyip tekrar deneyin.");
       return;
     }
-    try{ IslemPopup.ac(musteri, devam, {kart: kart}); }
+    try{ IslemPopup.ac(musteri, devam, {kapandi: mcMiniSonucKapat}); }
     catch(e){ mcIslemPopupYuklemeHatasi("Müşteri işlem penceresi açılamadı: " + (e && e.message ? e.message : e)); }
   }
   if(typeof IslemPopup !== "undefined"){ popupAc(); return; }
   var s = document.createElement("script");
-  s.src = "islem-popup.js?v=TKP.30.11.26-12:49.1673";
+  s.src = "musteri-pencere.js?v=TKP.02.12.26-07:58.1676";
   s.onload = popupAc;
   s.onerror = function(){ mcIslemPopupYuklemeHatasi("İşlem penceresi dosyası yüklenemedi. Eski tasarıma geçiş engellendi."); };
   document.body.appendChild(s);
@@ -804,23 +803,27 @@ function mcMusteriAksiyonuUygula(aksiyon){
   }
 }
 
+// MÜŞTERİ İŞLEMLERİ PENCERESİ (02.12.2026, Abdullah'ın fotoğraflı tasarımı): arama sonucu panelinin içindeki küçük kutu kalktı;
+// yerine Ana Sayfa menüsüyle aynı ölçüde (kenardan kenara, 452 px) ortak pencere açılır — bkz. musteri-pencere.js.
+// Kutular mcMusteriAksiyonuUygula'ya gider; kapanınca arama durumu eskisi gibi temizlenir (mcMiniSonucKapat).
 function mcMusteriHizliPencereGoster(musteri, panel){
   try{
     mcMusteriAcikKisi = musteri; mcMusteriAksiyonGosteriliyorMu = true;
     var tipMenu = document.getElementById("mcMusteriTipMenu"); if(tipMenu) tipMenu.hidden = true;
-    panel.classList.add("as-drawer-mini-sonuc-panel--aksiyon");
-    var rozetler = mcMusteriRozetSayilariniHesapla(musteri);
-    var baslikHtml = "<div class='cm-altmenu-musteri-baslik' id='mcMusteriBaslikCari' role='button' tabindex='0' aria-label='Cari kartı aç'>"
-      + "<span><span class='ms-kod'>" + mcHtmlEsc(musteri.id||"—") + "</span></span>" + "<span class='ms-ad'>" + mcHtmlEsc(musteri.ad||"") + "</span>"
-      + (mcKonum(musteri) ? "<span class='ms-sehir'>" + mcHtmlEsc(mcKonum(musteri)) + "</span>" : "") + "</div>";
-    var ogeler = [{ikon:"📍",etiket:"Temas",aksiyon:"temas",rozet:rozetler.temas},{ikon:"🔍",etiket:"İşlem Yap",aksiyon:"islemyap"},{ikon:"📄",etiket:"Fatura ve Ödeme Takip",aksiyon:"fatura",rozet:rozetler.fatura},{ikon:"🕐",etiket:"İşlem Geçmişi",aksiyon:"gecmis",rozet:rozetler.gecmis},{ikon:"📦",etiket:"Ürün Geçmişi",aksiyon:"urun",rozet:rozetler.urun},{ikon:"📦",etiket:"Bekleyen Ürünler",aksiyon:"bekleyen",rozet:rozetler.bekleyen}];
-    var listeHtml = ogeler.map(function(o){return "<button type='button' class='cm-altmenu-oge' data-aksiyon='"+o.aksiyon+"'><span class='cm-altmenu-oge-sol'><span class='cm-altmenu-oge-ikon' aria-hidden='true'>"+o.ikon+"</span><span>"+o.etiket+"</span></span>"+mcMusteriRozetHTML(o.rozet||0)+"<span class='cm-altmenu-oge-ok' aria-hidden='true'>›</span></button>";}).join("");
-    var popupBaslikHtml = "<div class='cm-altmenu-baslikbar'><span>Müşteri İşlemleri</span><button type='button' class='cm-altmenu-kapat' id='mcMusteriPopupKapat' aria-label='Müşteri işlemlerini kapat'>✕</button></div>";
-    panel.innerHTML = popupBaslikHtml + baslikHtml + "<div id='mcMusteriHizliListe'>"+listeHtml+"</div>";
-    var popupKapat=panel.querySelector("#mcMusteriPopupKapat");if(popupKapat)popupKapat.onclick=function(ev){ev.stopPropagation();mcMiniSonucKapat();};
-    var basEl=panel.querySelector("#mcMusteriBaslikCari");if(basEl)basEl.onclick=function(){mcMusteriAksiyonuUygula("cari");};
-    panel.querySelectorAll("#mcMusteriHizliListe .cm-altmenu-oge").forEach(function(btn){btn.onclick=function(){mcMusteriAksiyonuUygula(this.getAttribute("data-aksiyon"));};});
-    if(mcMiniAramaAktifInput)mcMiniSonucKonumla(mcMiniAramaAktifInput);
+    panel.hidden = true;   // eski sonuç kutusu artık görünmez; pencere ortak modülden gelir
+    function ac(){
+      MusteriPencere.ac(musteri, {
+        rozetler: mcMusteriRozetSayilariniHesapla(musteri),
+        aksiyon: function(ad){ mcMusteriAksiyonuUygula(ad); },
+        kapandi: mcMiniSonucKapat
+      });
+    }
+    if(typeof MusteriPencere !== "undefined"){ ac(); return; }
+    var s = document.createElement("script");
+    s.src = "musteri-pencere.js?v=TKP.02.12.26-07:58.1676";
+    s.onload = ac;
+    s.onerror = function(){ mcIslemPopupYuklemeHatasi("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); };
+    document.body.appendChild(s);
   }catch(e){if(typeof hataGoster==="function")hataGoster("Hızlı pencere açılamadı: "+e.message);}
 }
 
@@ -936,7 +939,7 @@ function asDrawerKapat(){
     var overlay = document.getElementById("asDrawerOverlay");
     if(!overlay) return;
     // Menü kapanırken İşlem Seç popup'ı + tip listesi + alt menü + arama sonuçları da kapanır.
-    try{ if(typeof IslemPopup !== "undefined") IslemPopup.kapat(); }catch(e){}
+    try{ if(typeof MusteriPencere !== "undefined") MusteriPencere.sessizKapat(); }catch(e){}
     altMenuKapat();
     mcMiniSonucKapat();
     overlay.hidden = true;
@@ -1112,7 +1115,7 @@ function mcDrawerListesiOlustur(){
 
 // GERİ (‹) KATMAN KAPATICISI (11.11.2026, ortak Nav): açık olanların EN ÜSTTEKİNİ kapatır —
 // tip listesi → müşteri işlem kartı / arama sonuçları → alt menü → çekmece. (İŞLEM SEÇ popup'ı ve
-// onun listesi kendi kapatıcısını islem-popup.js'ten ekler, o daha üstte olduğu için önce denenir.)
+// onun listesi kendi kapatıcısını musteri-pencere.js'ten ekler, o daha üstte olduğu için önce denenir.)
 function mcKatmanKapatici(){
   var tip = document.getElementById("mcMusteriTipMenu");
   if(tip && !tip.hidden){ tip.hidden = true; return true; }

@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.01.12.26-22:07.1675
+  cari-kart-render.js — TKP.02.12.26-07:58.1676
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -356,10 +356,35 @@ function faturaIletisimSatiri(){
   return "<div class='ck-kart-iletisim'>" + parcalar.join("<span class='ck-iletisim-ayrac'>·</span>") + "</div>";
 }
 
+// CARİ KART PENCERESİ (02.12.2026): ortak kabuk (musteri-pencere.js) — başlık "Cari Kart" + müşteri şeridi; mevcut çubuk/bloklar
+// içine taşınır. ✕ = üst bardaki Kapat (btnUstKapat) ile aynı iş. İŞLEM SEÇ yok.
+var ckPencere = null;
+function ckPencereKur(m){
+  if(ckPencere || typeof MusteriPencere === "undefined") return;
+  var cerceve = document.querySelector(".belge-adres-yetkili-cerceve");
+  var kosul = document.getElementById("ckKosulOzet");
+  if(!cerceve || !kosul) return;
+  var k = MusteriPencere.kabuk({
+    baslik: "Cari Kart", ikon: "cari", musteri: m, sayfa: true,
+    x: function(){ var b = document.getElementById("btnUstKapat"); if(b && !b.disabled) b.click(); }
+  });
+  var ana = cerceve.parentNode;
+  ana.insertBefore(k.win, ana.firstChild);
+  k.govde.parentNode.insertBefore(kosul, k.govde);   // koşul çubuğu başlık+şeritten sonra, kaydırılmaz
+  k.govde.appendChild(cerceve);
+  var ipucu = document.getElementById("ckBimIpucu");
+  if(ipucu) k.govde.appendChild(ipucu);
+  ckPencere = k;
+}
+function ckSeritYaz(m){
+  ckPencereKur(m);
+  if(ckPencere) MusteriPencere.seritiGuncelle(ckPencere, m);
+}
+
 function alanlariDoldur(musteri){
   musteriVerisi = musteri;
   genisletilmis = {fatura:false, teslimat:false, yetkili:false};
-  MusteriSeridi.uygula("cariKartMusteriSeridi", musteri);
+  ckSeritYaz(musteri);
 
   kosulOzetiCiz(musteri);
 
@@ -394,12 +419,12 @@ function toastGoster(msg){
 // Teslimat Adresi, Yetkili ve Not düzenlemeleri üst bardaki BİM tuşundan açılan sekmeli panelde (cari-panel.js);
 // eski alttan açılan form/seçici/silme pencereleri kaldırıldı.
 
-// VADE · FATURA · KARGO — yalnız görüntü, ortak seçici (kosul-secici.js) ile İşlem paneliyle aynı tasarım.
+// VADE · FATURA · KARGO — yalnız görüntü: İşlem Yap penceresindekiyle aynı lacivert çubuk, ama dokunulamaz.
+// Müşteri oluşturulurken seçilir; sonradan yalnız BİM > Cari sekmesinden değişir.
 function kosulOzetiCiz(m){
   var el = document.getElementById("ckKosulOzet");
-  if(!el || !m || typeof KosulSecici === "undefined") return;
-  el.innerHTML = KosulSecici.html(m, {salt:true});
-  KosulSecici.bagla(el, m);
+  if(!el || !m || typeof MusteriPencere === "undefined") return;
+  el.innerHTML = MusteriPencere.kosulBar(MusteriPencere.kosulDegerleri(m), {salt:true});
 }
 
 // BİM paneli (cari-panel.js). İşlem akışındaki eski kısıtlar aynen korunur: "İşlem Yap" akışında hiçbir şey
@@ -413,7 +438,7 @@ function cariPaneliAc(sekme){
     onDegisti: function(m){
       if(!m) return;
       musteriVerisi = m; seciliMusteriAdi = m.ad;
-      MusteriSeridi.uygula("cariKartMusteriSeridi", m);
+      ckSeritYaz(m);
       kosulOzetiCiz(m);
       anaSayfayiRenderEt();
     },
@@ -687,7 +712,7 @@ document.addEventListener("DOMContentLoaded", function(){
     if(!taze) return;
     musteriVerisi = taze;
     seciliMusteriAdi = taze.ad;
-    MusteriSeridi.uygula("cariKartMusteriSeridi", taze);
+    ckSeritYaz(taze);
     kosulOzetiCiz(taze);
     anaSayfayiRenderEt();
   });

@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.01.12.26-07:07.1674
+  belge-render.js — TKP.02.12.26-07:58.1676
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -490,13 +490,12 @@ function bhpRozetHTML(sayi){
 
 // "İŞLEM YAP" YENİ ROTA (08.11.2026, Abdullah onayı): İşlem Yap'a dokununca eski yan tip
 // paneli yerine cari kart POPUP'ı açılır (fatura/teslimat/yetkili seçimi + İŞLEM SEÇ) —
-// bkz. islem-popup.js. Modül gerektiğinde yüklenir; yüklenemezse eski yan panel açılır.
+// bkz. musteri-pencere.js. Modül gerektiğinde yüklenir; yüklenemezse eski yan panel açılır.
 function bhpIslemPopupAc(musteri, devam, yedek){
-  var kart = document.getElementById("bhpPencere");
-  if(typeof IslemPopup !== "undefined"){ IslemPopup.ac(musteri, devam, {kart: kart}); return; }
+  if(typeof IslemPopup !== "undefined"){ IslemPopup.ac(musteri, devam, {kapandi: bhpKapat}); return; }
   var s = document.createElement("script");
-  s.src = "islem-popup.js?v=TKP.30.11.26-12:49.1673";
-  s.onload = function(){ IslemPopup.ac(musteri, devam, {kart: kart}); };
+  s.src = "musteri-pencere.js?v=TKP.02.12.26-07:58.1676";
+  s.onload = function(){ IslemPopup.ac(musteri, devam, {kapandi: bhpKapat}); };
   s.onerror = function(){ if(typeof yedek === "function") yedek(); };
   document.body.appendChild(s);
 }
@@ -523,145 +522,9 @@ function bhpAcikBelgeKontrolIleDevamEt(musteri, tip){
   document.body.appendChild(s);
 }
 
-function bhpPencereOlustur(){
-  if(document.getElementById("bhpPencere")) return;
-  var panel = document.createElement("div");
-  panel.className = "belge-hizli-pencere";
-  panel.id = "bhpPencere";
-  panel.hidden = true;
-  panel.innerHTML = "<div class='cm-altmenu-musteri-baslik' id='bhpBaslik'></div><div id='bhpListe'></div>";
-  document.body.appendChild(panel);
-
-  var tipMenu = document.createElement("div");
-  tipMenu.className = "belge-hizli-pencere-tipmenu";
-  tipMenu.id = "bhpTipMenu";
-  tipMenu.hidden = true;
-  tipMenu.innerHTML = "<div class='cm-tipmenu-baslik'>Ne için ürün arıyorsun?</div>"
-    + "<button type='button' class='cm-tipmenu-oge cm-tipmenu-oge--numune' data-tip='numune'><span class='cm-tipmenu-oge-ikon'>🧪</span><span data-tip-tam='numune'>"+TipEtiket.buyukAl('numune')+"</span></button>"
-    + "<button type='button' class='cm-tipmenu-oge cm-tipmenu-oge--teklif' data-tip='teklif'><span class='cm-tipmenu-oge-ikon'>💬</span><span data-tip-tam='teklif'>"+TipEtiket.buyukAl('teklif')+"</span></button>"
-    + "<button type='button' class='cm-tipmenu-oge cm-tipmenu-oge--proforma' data-tip='proforma'><span class='cm-tipmenu-oge-ikon'>🧾</span><span data-tip-tam='proforma'>"+TipEtiket.buyukAl('proforma')+"</span></button>"
-    + "<button type='button' class='cm-tipmenu-oge cm-tipmenu-oge--siparis' data-tip='siparis'><span class='cm-tipmenu-oge-ikon'>📦</span><span data-tip-tam='siparis'>"+TipEtiket.buyukAl('siparis')+"</span></button>";
-  document.body.appendChild(tipMenu);
-
-  // ROTA DEĞİŞİKLİĞİ (27.10.2026, Abdullah onayı): tip seçilince artık
-  // Cari Kart'a UĞRAMADAN direkt cart.html'e gidiliyor — bkz.
-  // acik-belge-kontrol.js (açık belge kontrolü dahil, TEK paylaşılan
-  // modülden; aynı değişiklik menu-cekmece.js ve customer-render.js'teki
-  // eşdeğer tip menülerine de uygulandı).
-  tipMenu.querySelectorAll(".cm-tipmenu-oge").forEach(function(btn){
-    btn.onclick = function(){
-      if(!bhpAcikMusteri) return;
-      var tip = this.getAttribute("data-tip");
-      bhpAcikBelgeKontrolIleDevamEt(bhpAcikMusteri, tip);
-    };
-  });
-
-  document.addEventListener("click", function(ev){
-    if(ev.target.closest("#bhpPencere") || ev.target.closest("#bhpTipMenu") || ev.target.closest(".musteri-serit")) return;
-    bhpKapat();
-  });
-  window.addEventListener("resize", function(){
-    var p = document.getElementById("bhpPencere");
-    if(p && !p.hidden && bhpSonAnkorEl) bhpKonumla(bhpSonAnkorEl, p);
-    var tm = document.getElementById("bhpTipMenu");
-    if(tm && !tm.hidden) bhpTipMenuKonumla();
-  });
-}
-
-// KONUMLANDIRMA DEĞİŞİKLİĞİ (01.11.2026, Abdullah onayı — mockup üzerinden,
-// ekran görüntüsüyle bildirilen hata): eskiden tetikleyici elemanın
-// (müşteri şeridi) SOL kenarına hizalıydı ve ekranın altına taşarsa YUKARI
-// ÇEVRİLİYORDU — 8 satırlı bu menüde bu, kısa ekranlarda pencerenin
-// müşteri şeridinin ÜSTÜNE binmesine yol açıyordu (kök neden: panel
-// yüksekliği + şeridin altındaki boşluk ekrana sığmayınca eski kod
-// pencereyi yukarı itiyordu). Artık:
-// 1) Yatayda her zaman EKRANA ortalanıyor (tetikleyicinin konumundan
-//    bağımsız) — menu-cekmece.js mcMiniSonucKonumla'daki taşma-kenar
-//    formülünden FARKLI, kasıtlı yeni davranış, SADECE bu pencere için.
-// 2) Dikeyde ASLA yukarı çevrilmiyor — her zaman müşteri şeridinin hemen
-//    altından başlıyor; ekrana sığmazsa pencerenin kendisi kısalıp
-//    kaydırılabilir oluyor (bkz. CSS: max-height burada JS'ten verilir,
-//    overflow-y:auto .belge-hizli-pencere kuralında, belge-onizleme-
-//    style-v2.css).
-//
-// İKİNCİ DÜZELTME (01.11.2026, Abdullah'ın canlı siteden bildirdiği hata —
-// ekran görüntüsü: pencere hâlâ müşteri şeridinin üstüne biniyor VE kendi
-// başlığındaki müşteri ismi okunmuyordu): KÖK NEDEN farklıydı — yukarıdaki
-// yatay/dikey mantığı DOĞRU çalışıyordu, ama tetikleyici eleman (müşteri
-// şeridi) pencere AÇIKKEN başka bir nedenle (örn. CustomerData/ReportsData
-// canlı veri dinleyicisi `denemeCiz`'i tekrar çağırıp #belgeIcerik'i
-// yeniden çizdiğinde) DOM'dan kopup yerini TAZE bir şeride bırakabiliyor.
-// Pencere açıkken mobilde SIK görülen bir "resize" olayı (adres çubuğu/
-// araç çubuğu ayarlanması gibi) geldiğinde, aşağıdaki `window resize`
-// dinleyicisi `bhpKonumla`'yı bu KOPUK (artık ekranda yeri olmayan)
-// eleman ile tekrar çağırıyordu — kopuk bir elemanın ölçümü (rect) HER
-// ZAMAN sıfır döner, bu da pencereyi "ust=8" sınırına, yani ekranın en
-// üstüne zıplatıyordu. Bu hem müşteri şeridinin üstüne binmesine (şerit
-// kendi gerçek konumunda kalırken pencere en üste atlıyor) HEM DE
-// pencerenin KENDİ başlığının (.cm-altmenu-musteri-baslik — kod+ad+şehir)
-// üstteki sabit menü şeridinin (.app-ust-sabit, z-index:1000) ALTINDA
-// kalıp görünmez olmasına yol açıyordu (bu pencere z-index:500'dü — bkz.
-// belge-onizleme-style-v2.css, orada da düzeltildi). Artık:
-// 3) Her konumlandırmada ankor eleman GEÇERLİ Mİ (hâlâ belgede/DOM'da bağlı
-//    mı, ölçümü sıfır değil mi) kontrol ediliyor; kopuksa GÜNCEL müşteri
-//    şeridi DOM'dan yeniden aranıp onunla devam ediliyor; o da yoksa
-//    (örn. belge artık ekranda değilse) pencere konumsuz bırakılmıyor,
-//    doğrudan KAPATILIYOR.
-// 4) Üst sınır artık sabit "8px" değil — üstteki sabit menü şeridi
-//    (.app-ust-sabit) varsa onun ALT kenarı + 6px: pencere hiçbir zaman o
-//    şeridin altında/arkasında kalmıyor.
-var bhpSonAnkorEl = null;
-
-function bhpAnkorGecerliMi(el){
-  if(!el || !el.isConnected) return false;
-  var r = el.getBoundingClientRect();
-  return !(r.top === 0 && r.bottom === 0 && r.left === 0 && r.right === 0);
-}
-
-function bhpKonumla(ankorEl, panel){
-  if(!bhpAnkorGecerliMi(ankorEl)){
-    var guncelSerit = document.querySelector("#belgeIcerik .musteri-serit");
-    if(bhpAnkorGecerliMi(guncelSerit)){
-      ankorEl = guncelSerit;
-      bhpSonAnkorEl = guncelSerit;
-    } else {
-      bhpKapat();
-      return;
-    }
-  }
-  var rect = ankorEl.getBoundingClientRect();
-  var panelGenislik = panel.offsetWidth;
-  var sol = (window.innerWidth - panelGenislik) / 2;
-  if(sol < 8) sol = 8;
-  if(sol + panelGenislik > window.innerWidth - 8){ sol = window.innerWidth - panelGenislik - 8; }
-  var minUst = 8;
-  var ustSabit = document.querySelector(".app-ust-sabit");
-  if(ustSabit){
-    var usRect = ustSabit.getBoundingClientRect();
-    if(usRect.bottom + 6 > minUst) minUst = usRect.bottom + 6;
-  }
-  var ust = rect.bottom + 6;
-  if(ust < minUst) ust = minUst;
-  var kalanYukseklik = window.innerHeight - ust - 8;
-  panel.style.maxHeight = Math.max(kalanYukseklik, 120) + "px";
-  panel.style.left = sol + "px";
-  panel.style.top = ust + "px";
-}
-
-function bhpTipMenuKonumla(){
-  try{
-    var ilk = document.getElementById("bhpPencere");
-    var ikinci = document.getElementById("bhpTipMenu");
-    if(!ilk || !ikinci) return;
-    var ilkRect = ilk.getBoundingClientRect();
-    var ikinciGenislik = ikinci.offsetWidth;
-    var sol = ilkRect.right + 8;
-    if(sol + ikinciGenislik > window.innerWidth - 8){ sol = window.innerWidth - 8 - ikinciGenislik; }
-    if(sol < 8) sol = 8;
-    ikinci.style.left = sol + "px";
-    ikinci.style.top = ilkRect.top + "px";
-  }catch(e){}
-}
+// MÜŞTERİ İŞLEMLERİ PENCERESİ (02.12.2026, Abdullah'ın fotoğraflı tasarımı): şeridin altındaki küçük kutu ve yan tip menüsü
+// kalktı; yerine Ana Sayfa menüsüyle aynı ölçüde (kenardan kenara, 452 px) ortak pencere açılır — bkz. musteri-pencere.js.
+// (Eski bhpPencereOlustur / bhpKonumla / bhpTipMenuKonumla kodu bu yüzden silindi.)
 
 function bhpAksiyonuUygula(aksiyon){
   if(!bhpAcikMusteri) return;
@@ -673,8 +536,7 @@ function bhpAksiyonuUygula(aksiyon){
       bhpIslemPopupAc(bhpIslemMusteri, function(tip){
         bhpAcikBelgeKontrolIleDevamEt(bhpIslemMusteri, tip);
       }, function(){
-        document.getElementById("bhpTipMenu").hidden = false;
-        bhpTipMenuKonumla();
+        hataGoster("İşlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin.");
       });
       break;
     case "fatura": window.location.href = "customer-detail.html?ac=fatura"; break;
@@ -688,48 +550,26 @@ function bhpAksiyonuUygula(aksiyon){
 }
 
 function bhpKapat(){
-  var p = document.getElementById("bhpPencere");
-  if(p) p.hidden = true;
-  var tm = document.getElementById("bhpTipMenu");
-  if(tm) tm.hidden = true;
+  try{ if(typeof MusteriPencere !== "undefined") MusteriPencere.sessizKapat(); }catch(e){}
   bhpAcikMusteri = null;
 }
 
 function bhpAc(musteri, ankorEl){
   try{
-    bhpPencereOlustur();
     bhpAcikMusteri = musteri;
-    bhpSonAnkorEl = ankorEl;
-    var panel = document.getElementById("bhpPencere");
-    document.getElementById("bhpTipMenu").hidden = true;
-    var rozetler = bhpRozetSayilariniHesapla(musteri);
-
-    document.getElementById("bhpBaslik").innerHTML =
-      "<span><span class='ms-kod'>" + htmlEsc(musteri.id||"—") + "</span></span>"
-      + "<span class='ms-ad'>" + htmlEsc(musteri.ad||"") + "</span>"
-      + ((typeof CustomerData !== "undefined" && CustomerData.konumMetni ? CustomerData.konumMetni(musteri) : (musteri.sehir||"")) ? "<span class='ms-sehir'>" + htmlEsc(typeof CustomerData !== "undefined" && CustomerData.konumMetni ? CustomerData.konumMetni(musteri) : musteri.sehir) + "</span>" : "");
-
-    var ogeler = [
-      {ikon:"🏢", etiket:"Cari", aksiyon:"cari"},
-      {ikon:"📍", etiket:"Temas", aksiyon:"temas", rozet:rozetler.temas},
-      {ikon:"🔍", etiket:"İşlem Yap", aksiyon:"islemyap"},
-      {ikon:"📄", etiket:"Fatura ve Ödeme Takip", aksiyon:"fatura", rozet:rozetler.fatura},
-      {ikon:"🕐", etiket:"İşlem Geçmişi", aksiyon:"gecmis", rozet:rozetler.gecmis},
-      {ikon:"📦", etiket:"Ürün Geçmişi", aksiyon:"urun", rozet:rozetler.urun},
-      {ikon:"📦", etiket:"Bekleyen Ürünler", aksiyon:"bekleyen", rozet:rozetler.bekleyen}
-    ];
-    document.getElementById("bhpListe").innerHTML = ogeler.map(function(o){
-      return "<button type='button' class='cm-altmenu-oge' data-aksiyon='" + o.aksiyon + "'>"
-        + "<span class='cm-altmenu-oge-sol'><span class='cm-altmenu-oge-ikon' aria-hidden='true'>" + o.ikon + "</span><span>" + o.etiket + "</span></span>"
-        + bhpRozetHTML(o.rozet||0)
-        + "</button>";
-    }).join("");
-    document.getElementById("bhpListe").querySelectorAll(".cm-altmenu-oge").forEach(function(btn){
-      btn.onclick = function(){ bhpAksiyonuUygula(this.getAttribute("data-aksiyon")); };
-    });
-
-    panel.hidden = false;
-    bhpKonumla(ankorEl, panel);
+    function ac(){
+      MusteriPencere.ac(musteri, {
+        rozetler: bhpRozetSayilariniHesapla(musteri),
+        aksiyon: function(ad){ bhpAksiyonuUygula(ad); },
+        kapandi: bhpKapat
+      });
+    }
+    if(typeof MusteriPencere !== "undefined"){ ac(); return; }
+    var s = document.createElement("script");
+    s.src = "musteri-pencere.js?v=TKP.02.12.26-07:58.1676";
+    s.onload = ac;
+    s.onerror = function(){ hataGoster("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); };
+    document.body.appendChild(s);
   }catch(e){ hataGoster("Hızlı pencere açılamadı: " + e.message); }
 }
 
