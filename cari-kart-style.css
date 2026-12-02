@@ -1,4 +1,4 @@
-/* cari-kart-style.css — TKP.02.12.26-17:53.1677 */
+/* cari-kart-style.css — TKP.02.12.26-23:53.1678 */
 .cari-baslik-serit {
   background: #003a70;
   color: #ffffff;
@@ -911,3 +911,12 @@
 }
 
 .ckp-satir[data-tip=yetkili] .ckp-baslik{white-space:normal;word-break:break-word}
+
+#ckUst .ms-kart{margin:0 0 8px}
+@media (max-width:430px){
+  .ckp-bas{gap:6px;padding:6px 6px}
+  .ckp-bas-ad{font-size:15px}
+  .ckp-ikbtn{width:32px;height:32px;padding:6px}
+  .ckp-top{padding:2px 8px;font-size:11px}
+}
+@media (max-width:380px){.ckp-top-t{display:none}}

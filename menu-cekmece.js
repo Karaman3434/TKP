@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.02.12.26-17:53.1677
+// menu-cekmece.js — TKP.02.12.26-23:53.1678
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -105,6 +105,22 @@
 //   edilecek anahtarlar — herhangi biri geçerse satır açık (kilitli değil).
 // href: doğrudan bağlantı (altMenu YOKSA).
 // altMenu: DRAWER_ALT_MENULERI'ndeki anahtar (tıklayınca yana panel açılır).
+// MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
+// Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
+window.MusteriPencereYukle = function(tamam, hata){
+  var D = "TKP.02.12.26-23:53.1678";
+  var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
+  (function sira(i){
+    if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
+    if(typeof window[adimlar[i][0]] !== "undefined"){ sira(i + 1); return; }
+    var s = document.createElement("script");
+    s.src = adimlar[i][1] + "?v=" + D;
+    s.onload = function(){ sira(i + 1); };
+    s.onerror = function(){ if(typeof hata === "function") hata(); };
+    document.body.appendChild(s);
+  })(0);
+};
+
 var MC_OGELER = [
   // 30.11.2026 (üst açılır menü): her satırın tur'u yeni panelde nerede çizileceğini belirler —
   //   "arama" = tam genişlik arama satırı (sol ▾ = alt menü), "tus" = 3'lü tuş ızgarası, "km" = KM kartı.
@@ -639,11 +655,7 @@ function mcIslemPopupAc(musteri, devam, yedek){
     catch(e){ mcIslemPopupYuklemeHatasi("Müşteri işlem penceresi açılamadı: " + (e && e.message ? e.message : e)); }
   }
   if(typeof IslemPopup !== "undefined"){ popupAc(); return; }
-  var s = document.createElement("script");
-  s.src = "musteri-pencere.js?v=TKP.02.12.26-17:53.1677";
-  s.onload = popupAc;
-  s.onerror = function(){ mcIslemPopupYuklemeHatasi("İşlem penceresi dosyası yüklenemedi. Eski tasarıma geçiş engellendi."); };
-  document.body.appendChild(s);
+  MusteriPencereYukle(popupAc, function(){ mcIslemPopupYuklemeHatasi("İşlem penceresi dosyası yüklenemedi. Eski tasarıma geçiş engellendi."); });
 }
 
 var mcAbkModulYukleniyor = false;
@@ -819,11 +831,7 @@ function mcMusteriHizliPencereGoster(musteri, panel){
       });
     }
     if(typeof MusteriPencere !== "undefined"){ ac(); return; }
-    var s = document.createElement("script");
-    s.src = "musteri-pencere.js?v=TKP.02.12.26-17:53.1677";
-    s.onload = ac;
-    s.onerror = function(){ mcIslemPopupYuklemeHatasi("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); };
-    document.body.appendChild(s);
+    MusteriPencereYukle(ac, function(){ mcIslemPopupYuklemeHatasi("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); });
   }catch(e){if(typeof hataGoster==="function")hataGoster("Hızlı pencere açılamadı: "+e.message);}
 }
 

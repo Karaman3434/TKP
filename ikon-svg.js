@@ -1,5 +1,5 @@
 /*
-  ikon-svg.js — TKP.02.12.26-17:53.1677
+  ikon-svg.js — TKP.02.12.26-23:53.1678
   ==================================
   PAYLAŞILAN TEK-RENK İKON SİSTEMİ (28.10.2026, Abdullah onayı — mockup
   üzerinden onaylandı): Programda emoji ikonlar (📄🚚👤🧾📅📝📞✉️ vb.) yerine
@@ -46,6 +46,20 @@ var IkonSvg = (function(){
     yukari: "<path d='M5 15l7-7 7 7'/>",
     asagi: "<path d='M5 9l7 7 7-7'/>",
     arti: "<path d='M12 5v14M5 12h14'/>",
+    // 02.12.2026 (Müşteri İşlemleri / Cari Kart yeni tasarım): musteri-pencere.js'in kendi ikonları buraya taşındı (TEK KAYNAK)
+    musteri: "<circle cx='9' cy='8' r='3.2'/><circle cx='17' cy='9.5' r='2.5'/><path d='M2.5 20c0-3.6 2.8-6 6.5-6s6.5 2.4 6.5 6M15.5 14.4c3.4-.5 6 1.3 6 5'/>",
+    cari: "<rect x='2.5' y='4.5' width='19' height='15' rx='2.5'/><circle cx='8.5' cy='10.5' r='2.2'/><path d='M5 16c.5-2 2-2.8 3.5-2.8S11.5 14 12 16M14.5 9.5h5M14.5 13h5'/>",
+    temas: "<path d='M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z'/>",
+    belge: "<path d='M6 2h9l4 4v16H6z'/><path d='M9 11h7M9 15h7M9 7h3'/>",
+    gecmis: "<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>",
+    urun: "<path d='M12 2l9 5v10l-9 5-9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/>",
+    bekleyen: "<path d='M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4'/>",
+    sag: "<path d='M9 5l7 7-7 7'/>",
+    // İŞLEM YAP: kalemli belge (artı DEĞİL — Abdullah'ın seçtiği ikon)
+    islemyap: "<path d='M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4'/><path d='M13 3l4 4v2M9 10h5M9 14h2'/><path d='M20.2 12.4l-6.6 6.6-3 .6.6-3 6.6-6.6a1.6 1.6 0 0 1 2.4 2.4z'/>",
+    // "dokun" — müşteri şeridine dokununca Cari Kart açılır
+    dokun: "<path d='M9 11V5.5a1.6 1.6 0 0 1 3.2 0V10l4 .8a2 2 0 0 1 1.6 2.3L17 18a3 3 0 0 1-3 2.4h-2.6a3 3 0 0 1-2.4-1.2L6 15.6a1.5 1.5 0 0 1 2.3-1.9L9 14.6'/><path d='M5.5 5L4.2 3.7M4 9H2.3M13.5 3.2l.5-1.5M7 2.8l-.6-1.5'/>",
+
     kalem: "<path d='M4 20l1-4L17 4l3 3L8 19z'/>",
     gonder: "<path d='M12 16V4'/><path d='M7 9l5-5 5 5'/><path d='M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3'/>"
   };

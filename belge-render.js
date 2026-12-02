@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.02.12.26-17:53.1677
+  belge-render.js — TKP.02.12.26-23:53.1678
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -403,7 +403,7 @@ function belgeyiCiz(kayit, musteri){
     }
     // MÜŞTERİ HIZLI PENCERESİ (27.10.2026) — şerit her çizimde yeniden
     // oluştuğu için dinleyici de her seferinde yeniden bağlanıyor.
-    var seritEl = document.querySelector("#belgeIcerik .musteri-serit");
+    var seritEl = document.querySelector("#belgeIcerik .ms-kart");
     if(seritEl && musteri){
       seritEl.style.cursor = "pointer";
       seritEl.onclick = function(ev){
@@ -493,11 +493,7 @@ function bhpRozetHTML(sayi){
 // bkz. musteri-pencere.js. Modül gerektiğinde yüklenir; yüklenemezse eski yan panel açılır.
 function bhpIslemPopupAc(musteri, devam, yedek){
   if(typeof IslemPopup !== "undefined"){ IslemPopup.ac(musteri, devam, {kapandi: bhpKapat}); return; }
-  var s = document.createElement("script");
-  s.src = "musteri-pencere.js?v=TKP.02.12.26-17:53.1677";
-  s.onload = function(){ IslemPopup.ac(musteri, devam, {kapandi: bhpKapat}); };
-  s.onerror = function(){ if(typeof yedek === "function") yedek(); };
-  document.body.appendChild(s);
+  MusteriPencereYukle(function(){ IslemPopup.ac(musteri, devam, {kapandi: bhpKapat}); }, function(){ if(typeof yedek === "function") yedek(); });
 }
 
 var bhpAbkModulYukleniyor = false;
@@ -565,11 +561,7 @@ function bhpAc(musteri, ankorEl){
       });
     }
     if(typeof MusteriPencere !== "undefined"){ ac(); return; }
-    var s = document.createElement("script");
-    s.src = "musteri-pencere.js?v=TKP.02.12.26-17:53.1677";
-    s.onload = ac;
-    s.onerror = function(){ hataGoster("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); };
-    document.body.appendChild(s);
+    MusteriPencereYukle(ac, function(){ hataGoster("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); });
   }catch(e){ hataGoster("Hızlı pencere açılamadı: " + e.message); }
 }
 

@@ -1,0 +1,51 @@
+/* cari-blok-style.css — TKP.02.12.26-23:53.1678
+   CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
+   HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
+   Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
+   1.5px koyusu kenarlıklı. Lacivert müşteri şeridi: musteri-serit.js (.ms-kart). */
+.cb-kosul{display:grid;grid-template-columns:1.15fr .85fr 1.1fr;gap:6px;margin:0 0 8px}
+.cb-kt{display:flex;align-items:center;gap:6px;min-width:0;border:1.5px solid;border-radius:10px;padding:6px;color:#fff;box-sizing:border-box}
+.cb-kt--vade{background:#1257c7;border-color:#0b3d91}
+.cb-kt--fatura{background:#169a4c;border-color:#0f7a3a}
+.cb-kt--kargo{background:#e8820c;border-color:#b8650a}
+.cb-kt-ik{flex:none;display:block;width:22px;height:22px}
+.cb-kt-ay{flex:none;width:1px;align-self:stretch;background:rgba(255,255,255,.6)}
+.cb-kt-metin{display:flex;flex-direction:column;min-width:0;flex:1}
+.cb-kt-et{font-size:11px;font-weight:800;letter-spacing:.3px;line-height:1.1}
+.cb-kt-de{font-size:16px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.cb-kart{border:1.5px solid #1257c7;border-radius:12px;background:#fff;margin:0 0 8px;overflow:hidden;box-sizing:border-box}
+.cb-kart--fatura{border-left-width:5px}
+.cb-kart--teslimat{border-color:#c8202a}
+.cb-kart--not{border-color:#d4a800;background:#fff8d6}
+.cb-bas{display:flex;align-items:center;gap:8px;padding:7px 8px;background:#e3edfb}
+.cb-bas--teslimat{background:#fde5e5}
+.cb-bas--not{background:#fbe79a}
+.cb-bas-ik{flex:none;display:block;width:24px;height:24px;color:#1257c7}
+.cb-bas--teslimat .cb-bas-ik{color:#c8202a}
+.cb-bas--not .cb-bas-ik{color:#3a2f00}
+.cb-bas-ad{flex:1;min-width:0;font-size:16px;font-weight:800;color:#0c2f66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-bas--teslimat .cb-bas-ad{color:#c8202a}
+.cb-bas--not .cb-bas-ad{color:#111827}
+.cb-pil{flex:none;border-radius:999px;border:1.5px solid #0b3d91;background:#1257c7;color:#fff;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.cb-kopya{flex:none;width:34px;height:34px;padding:7px;box-sizing:border-box;border:1.5px solid #b8c9df;border-radius:9px;background:#fff;color:#0c2f66;cursor:pointer;touch-action:manipulation}
+.cb-kart--teslimat .cb-kopya{border-color:#e6a0a5;color:#c8202a}
+.cb-kopya-ik{display:block;width:100%;height:100%}
+.cb-govde{padding:8px 10px}
+.cb-govde--liste{padding:0}
+.cb-adres{font-size:14.5px;font-weight:500;color:#1f2937;line-height:1.3;word-break:break-word}
+.cb-iletisim{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:6px;font-size:13px;color:#334155}
+.cb-iletisim-parca{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cb-iletisim-ik{display:inline-block;width:16px;height:16px;color:#1257c7;flex:none}
+.cb-iletisim-parca + .cb-iletisim-parca{padding-left:8px;border-left:1.5px solid #334155}
+.cb-yk-ilet{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;padding-left:8px;border-left:1.5px solid #334155;font-size:13px}
+.cb-yk{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:7px 10px;font-size:13.5px;color:#1f2937}
+.cb-yk + .cb-yk{border-top:1px solid #dbe3ee}
+.cb-yk-ik{flex:none;display:block;width:20px;height:20px;color:#1257c7}
+.cb-yk-ad{font-weight:800;font-size:14.5px;color:#111827}
+.cb-no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#7b8798;color:#fff;font-size:12px;font-weight:800}
+.cb-no--ana{background:#1257c7}
+.cb-not-metin{font-size:14px;color:#3a2f00;line-height:1.3;white-space:pre-wrap;word-break:break-word}
+.cb-not-metin + .cb-not-metin{margin-top:6px}
+/* Gönder "Değiştir" tuşu başlık çubuğunda (send-render.js secimDegistirmeyiKur) */
+.cb-bas .gs-degistir-tus{flex:none;margin-left:auto}

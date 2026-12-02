@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.02.12.26-17:53.1677 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.02.12.26-23:53.1678 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -36,21 +36,13 @@ var MusteriPencere = (function(){
   var KARGO_SECENEK  = [{k:"BIZ", ad:"Bize ait", deger:"Bize ait"}, {k:"MUSTERI", ad:"Müşteriye ait", deger:"Müşteriye ait"}];
 
   function sv(yol, ek){ return "<svg viewBox='0 0 24 24' aria-hidden='true'" + (ek || "") + ">" + yol + "</svg>"; }
-  var IK = {
-    musteri:  "<circle cx='9' cy='8' r='3.2'/><circle cx='17' cy='9.5' r='2.5'/><path d='M2.5 20c0-3.6 2.8-6 6.5-6s6.5 2.4 6.5 6M15.5 14.4c3.4-.5 6 1.3 6 5'/>",
-    cari:     "<rect x='2.5' y='4.5' width='19' height='15' rx='2.5'/><circle cx='8.5' cy='10.5' r='2.2'/><path d='M5 16c.5-2 2-2.8 3.5-2.8S11.5 14 12 16M14.5 9.5h5M14.5 13h5'/>",
-    pin:      "<path d='M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z'/><circle cx='12' cy='10' r='2.5'/>",
-    temas:    "<path d='M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z'/>",
-    islem:    "<path d='M6 2h9l4 4v16H6z'/><path d='M12 11v6M9 14h6'/>",
-    fatura:   "<path d='M6 2h9l4 4v16H6z'/><path d='M9 11h7M9 15h7M9 7h3'/>",
-    gecmis:   "<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>",
-    urun:     "<path d='M12 2l9 5v10l-9 5-9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/>",
-    bekleyen: "<path d='M6 2h12M6 22h12M7 2v4l5 6-5 6v4M17 2v4l-5 6 5 6v4'/>",
-    teslimat: "<path d='M1 6h13v10H1zM14 9h5l3 3v4h-8'/><circle cx='6' cy='18' r='2'/><circle cx='17' cy='18' r='2'/>",
-    kisi:     "<circle cx='12' cy='8' r='4'/><path d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/>",
-    sag:      "<path d='M9 5l7 7-7 7'/>",
-    asagi:    "<path d='M5 9l7 7 7-7'/>"
-  };
+  // İKONLAR TEK KAYNAK: ikon-svg.js (IkonSvg.PATH). Burada yalnız eski ad -> yeni ad eşlemesi var.
+  var IK_ESLEME = {islem:"islemyap", fatura:"belge", teslimat:"kargo", takvim:"vade"};
+  function ikYol(ad){
+    var P = (typeof IkonSvg !== "undefined" && IkonSvg.PATH) ? IkonSvg.PATH : {};
+    return P[IK_ESLEME[ad] || ad] || "";
+  }
+
 
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -74,24 +66,24 @@ var MusteriPencere = (function(){
     + ".mp-head-ad{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".mp-x{flex:none;width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:24px;font-weight:700;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
     + ".mp-x:active{background:rgba(255,255,255,.16)}"
-    // müşteri şeridi
-    + ".mp-serit{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 12px;background:#fff;border-bottom:1px solid #dfe6f1;box-sizing:border-box}"
-    + ".mp-kod{flex:none;background:" + KIRMIZI + ";color:#fff;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px;letter-spacing:.2px}"
-    + ".mp-ad{flex:1 1 auto;min-width:0;font-weight:800;font-size:16px;color:" + NAVY + ";line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
-    + ".mp-konum{flex:0 1 auto;max-width:44%;display:flex;align-items:center;gap:3px;color:" + KIRMIZI + ";font-weight:800;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
-    + ".mp-konum svg{width:15px;height:15px;flex:none;stroke:" + KIRMIZI + ";fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}"
+    // müşteri şeridi (kart görünümü musteri-serit.js'te — TEK kaynak)
+    + ".mp-serit{flex:none;padding:8px;background:#fff;box-sizing:border-box}"
     // gövde
-    + ".mp-govde{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px;box-sizing:border-box}"
-    // 1) menü kutuları
-    + ".mp-izgara{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:72px;gap:8px}"
-    + ".mp-tus{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:12px;background:" + MAVI + ";color:#fff;font-family:inherit;font-weight:800;font-size:13.5px;line-height:1.15;text-align:center;padding:0 6px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
-    + ".mp-tus svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}"
-    + ".mp-tus:active{opacity:.85}"
-    + ".mp-tus--kirmizi{background:" + KIRMIZI + "}"
-    + ".mp-tus--gri{background:#5b6b82;grid-column:1 / -1}"
-    + ".mp-tus--gri{flex-direction:row;gap:10px}"
-    + ".mp-rozet{position:absolute;right:7px;top:6px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:" + KIRMIZI + ";font-size:12px;font-weight:800;line-height:20px;text-align:center;padding:0 5px;box-sizing:border-box}"
-    + ".mp-tus--kirmizi .mp-rozet{color:" + KIRMIZI + "}"
+    + ".mp-govde{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 8px 10px;box-sizing:border-box}"
+    + ".mp-kosul + .mp-govde{padding-top:8px}"
+    // 1) menü kutuları — düz renk + kendi renginin 1.5px koyusu kenarlık
+    + ".mp-tam{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:64px;margin:0 0 8px;border:1.5px solid #9d1820;border-radius:14px;background:" + KIRMIZI + ";color:#fff;font-family:inherit;font-weight:800;font-size:21px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
+    + ".mp-tam svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}"
+    + ".mp-tam-ay{flex:none;width:1.5px;height:32px;background:rgba(255,255,255,.55)}"
+    + ".mp-tam:active,.mp-tus:active{opacity:.85}"
+    + ".mp-izgara{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:62px;gap:8px}"
+    + ".mp-tus{position:relative;display:flex;align-items:center;gap:9px;border:1.5px solid #0b3d91;border-radius:14px;background:#1257c7;color:#fff;font-family:inherit;font-weight:800;font-size:15.5px;line-height:1.15;text-align:left;padding:0 10px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
+    + ".mp-tus svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}"
+    + ".mp-tus-et{min-width:0}"
+    + ".mp-tus--turuncu{background:#e8820c;border-color:#b8650a}"
+    + ".mp-tus--yesil{background:#169a4c;border-color:#0f7a3a}"
+    + ".mp-tus[data-bos]{cursor:default}"
+    + ".mp-rozet{position:absolute;right:-4px;top:-7px;min-width:21px;height:21px;border-radius:999px;background:" + KIRMIZI + ";border:1.5px solid #9d1820;color:#fff;font-size:11.5px;font-weight:800;line-height:18px;text-align:center;padding:0 5px;box-sizing:border-box}"
     // 2) koşul çubuğu (vade · fatura · kargo)
     + ".mp-kosul{flex:none;display:grid;grid-template-columns:1fr .85fr 1.3fr;gap:8px;padding:8px 12px;background:" + NAVY + ";border-top:1px solid rgba(255,255,255,.18)}"
     + ".mp-kb{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-family:inherit;padding:5px 10px 6px;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative}"
@@ -214,7 +206,7 @@ var MusteriPencere = (function(){
     var salt = !!(opt && opt.salt);
     function kb(ad, et, ikon, de){
       return "<button type='button' class='mp-kb' data-kb='" + ad + "'" + (salt ? " disabled" : "") + ">"
-        + "<span class='mp-kb-et'>" + sv(IK[ikon]) + et + "</span><span class='mp-kb-de'>" + esc(de) + "</span></button>";
+        + "<span class='mp-kb-et'>" + sv(ikYol(ikon)) + et + "</span><span class='mp-kb-de'>" + esc(de) + "</span></button>";
     }
     return "<div class='mp-kosul'>"
       + kb("vade", "VADE", "gecmis", d.vade)
@@ -224,14 +216,13 @@ var MusteriPencere = (function(){
   }
 
   // ---------------------------------------------------------------- kabuk (başlık + müşteri şeridi + gövde)
-  function seritHtml(m){
-    var konum = String(konumMetni(m) || "").toLocaleUpperCase("tr-TR");
-    return "<span class='mp-kod'>" + esc(m.id || "—") + "</span>"
-      + "<span class='mp-ad'>" + esc(m.ad || "") + "</span>"
-      + (konum ? "<span class='mp-konum'>" + sv(IK.pin) + "<span style='overflow:hidden;text-overflow:ellipsis'>" + esc(konum) + "</span></span>" : "");
+  function seritHtml(m, opt){
+    opt = opt || {};
+    if(typeof MusteriSeridi === "undefined" || !MusteriSeridi.kart) return "";
+    return MusteriSeridi.kart(m, {el: !!opt.seritTikla, ok: !!opt.seritTikla, tikla: !!opt.seritTikla});
   }
   // opt: {baslik, ikon, musteri, x: fn, sayfa: bool, seritSiz: bool (kendi müşteri kartını çizen sayfalar için)}  →  {win, govde, serit}
-  function kabuk(opt){
+  function kabuk(opt){   // opt.seritTikla: fn → şeride dokununca çağrılır (el + › gösterilir)
     stilEkle();
     var m = opt.musteri || {};
     var win = document.createElement("div");
@@ -239,15 +230,21 @@ var MusteriPencere = (function(){
     win.setAttribute("role", "dialog");
     win.setAttribute("aria-label", opt.baslik || "Müşteri İşlemleri");
     win.innerHTML =
-        "<div class='mp-head'>" + sv(IK[opt.ikon || "musteri"]) + "<span class='mp-head-ad'>" + esc(opt.baslik || "Müşteri İşlemleri") + "</span>"
+        "<div class='mp-head'>" + sv(ikYol(opt.ikon || "musteri")) + "<span class='mp-head-ad'>" + esc(opt.baslik || "Müşteri İşlemleri") + "</span>"
       +   "<button type='button' class='mp-x' aria-label='Kapat'>✕</button></div>"
-      + (opt.seritSiz ? "" : "<div class='mp-serit'>" + seritHtml(m) + "</div>")
+      + (opt.seritSiz ? "" : "<div class='mp-serit'>" + seritHtml(m, opt) + "</div>")
       + "<div class='mp-govde'></div>";
     var x = win.querySelector(".mp-x");
     x.addEventListener("click", function(ev){ ev.stopPropagation(); if(typeof opt.x === "function") opt.x(); });
-    return {win: win, govde: win.querySelector(".mp-govde"), serit: win.querySelector(".mp-serit")};
+    var seritEl = win.querySelector(".mp-serit");
+    if(seritEl && typeof opt.seritTikla === "function"){
+      seritEl.addEventListener("click", function(ev){
+        if(ev.target.closest && ev.target.closest("[data-ms-tikla]")) opt.seritTikla();
+      });
+    }
+    return {win: win, govde: win.querySelector(".mp-govde"), serit: seritEl, seritTikla: opt.seritTikla};
   }
-  function seritiGuncelle(k, m){ if(k && k.serit) k.serit.innerHTML = seritHtml(m || {}); }
+  function seritiGuncelle(k, m){ if(k && k.serit) k.serit.innerHTML = seritHtml(m || {}, {seritTikla: k.seritTikla}); }
 
   // ---------------------------------------------------------------- tek pencere yöneticisi
   var kok = null, kapandiCb = null;
@@ -290,34 +287,40 @@ var MusteriPencere = (function(){
   }
 
   // ================================================================ 1) MÜŞTERİ İŞLEMLERİ
+  // 02.12.2026 (Abdullah'ın fotoğraflı tasarımı): İşlem Yap TAM SATIR; altında satır başına 2 sekme. "Cari Kart" sekmesi KALDIRILDI —
+  // müşteri şeridine dokunmak Cari Kart'ı açar (aksiyon "cari"). "Ziyaret ve Ödeme Takip" şimdilik BOŞTA (yalnız sekme, işlev/rozet yok).
   var MENU_KUTULARI = [
-    {ad:"temas",    et:"Temas",                 ik:"temas"},
-    {ad:"islemyap", et:"İşlem Yap",             ik:"islem", kirmizi:true},
-    {ad:"fatura",   et:"Fatura ve Ödeme Takip", ik:"fatura"},
-    {ad:"gecmis",   et:"İşlem Geçmişi",         ik:"gecmis"},
-    {ad:"urun",     et:"Ürün Geçmişi",          ik:"urun"},
-    {ad:"bekleyen", et:"Bekleyen Ürünler",      ik:"bekleyen"},
-    {ad:"cari",     et:"Cari Kart",             ik:"cari", gri:true}
+    {ad:"temas",    et:"Temas",                  ik:"temas"},
+    {ad:"gecmis",   et:"İşlem Geçmişi",          ik:"gecmis",   renk:"turuncu"},
+    {ad:"fatura",   et:"Fatura ve Ödeme Takip",  ik:"fatura",   renk:"yesil"},
+    {ad:"urun",     et:"Ürün Geçmişi",           ik:"urun"},
+    {ad:"bekleyen", et:"Bekleyen Ürünler",       ik:"bekleyen"},
+    {ad:"ziyaret",  et:"Ziyaret ve Ödeme Takip", ik:"takvim",   bos:true}
   ];
   // opt: {rozetler:{temas,fatura,gecmis,urun,bekleyen}, aksiyon(ad), kapandi()}
   function ac(musteri, opt){
     opt = opt || {};
     var m = musteri || {};
     var roz = opt.rozetler || {};
-    var k = kabuk({baslik:"Müşteri İşlemleri", ikon:"musteri", musteri:m, x:kapat});
-    k.govde.innerHTML = "<div class='mp-izgara'>" + MENU_KUTULARI.map(function(o){
-      var n = roz[o.ad] || 0;
-      return "<button type='button' class='mp-tus" + (o.kirmizi ? " mp-tus--kirmizi" : "") + (o.gri ? " mp-tus--gri" : "") + "' data-aksiyon='" + o.ad + "'>"
-        + sv(IK[o.ik]) + "<span>" + esc(o.et) + "</span>"
-        + (n > 0 ? "<span class='mp-rozet'>" + n + "</span>" : "") + "</button>";
-    }).join("") + "</div>";
+    function aksiyonVer(ad){
+      // Pencere sessizce kaybolur (İşlem Yap'ta aynı yere yenisi açılır); ne yapılacağı çağıran sayfanındır.
+      sessizKapat();
+      if(typeof opt.aksiyon === "function") opt.aksiyon(ad, m);
+    }
+    var k = kabuk({baslik:"Müşteri İşlemleri", ikon:"musteri", musteri:m, x:kapat, seritTikla:function(){ aksiyonVer("cari"); }});
+    k.govde.innerHTML =
+        "<button type='button' class='mp-tam' data-aksiyon='islemyap'>" + sv(ikYol("islem")) + "<span class='mp-tam-ay'></span><span>İşlem Yap</span></button>"
+      + "<div class='mp-izgara'>" + MENU_KUTULARI.map(function(o){
+          var n = o.bos ? 0 : (roz[o.ad] || 0);
+          return "<button type='button' class='mp-tus" + (o.renk ? " mp-tus--" + o.renk : "") + "' data-aksiyon='" + o.ad + "'" + (o.bos ? " data-bos='1'" : "") + ">"
+            + sv(ikYol(o.ik)) + "<span class='mp-tus-et'>" + esc(o.et) + "</span>"
+            + (n > 0 ? "<span class='mp-rozet'>" + n + "</span>" : "") + "</button>";
+        }).join("") + "</div>";
     kokKur(k, opt.kapandi);
-    k.govde.querySelectorAll(".mp-tus").forEach(function(b){
+    k.govde.querySelectorAll("[data-aksiyon]").forEach(function(b){
       b.addEventListener("click", function(){
-        var ad = this.getAttribute("data-aksiyon");
-        // Pencere sessizce kaybolur (İşlem Yap'ta aynı yere yenisi açılır); ne yapılacağı çağıran sayfanındır.
-        sessizKapat();
-        if(typeof opt.aksiyon === "function") opt.aksiyon(ad, m);
+        if(this.getAttribute("data-bos")) return;      // henüz işlevi yok — pencere açık kalır
+        aksiyonVer(this.getAttribute("data-aksiyon"));
       });
     });
     return k;
@@ -370,9 +373,9 @@ var MusteriPencere = (function(){
       var kutu = "<button type='button' class='mp-kutu" + (secili ? " mp-kutu--on" : "") + (b.sabit ? " mp-kutu--kilit" : "") + "' data-kutu='" + a + "' aria-label='" + esc(b.et) + "'" + (b.sabit ? " tabindex='-1'" : "") + "></button>";
       return "<div class='mp-satir" + (acikSatir === a ? " mp-satir--acik" : "") + "' data-satir='" + a + "'>"
         + kutu
-        + "<svg class='mp-satir-ik" + (b.kirmizi ? " mp-satir-ik--kirmizi" : "") + "' viewBox='0 0 24 24' aria-hidden='true'>" + IK[b.ik] + "</svg>"
+        + "<svg class='mp-satir-ik" + (b.kirmizi ? " mp-satir-ik--kirmizi" : "") + "' viewBox='0 0 24 24' aria-hidden='true'>" + ikYol(b.ik) + "</svg>"
         + "<button type='button' class='mp-satir-met' data-ac='" + a + "'><span class='mp-satir-et'>" + b.et + "</span><span class='mp-satir-oz'>" + esc(ozet(a)) + "</span></button>"
-        + (coklu ? "<svg class='mp-satir-ok' viewBox='0 0 24 24' aria-hidden='true' data-ac='" + a + "'>" + IK.sag + "</svg>" : "<span style='width:20px;flex:none'></span>")
+        + (coklu ? "<svg class='mp-satir-ok' viewBox='0 0 24 24' aria-hidden='true' data-ac='" + a + "'>" + ikYol("sag") + "</svg>" : "<span style='width:20px;flex:none'></span>")
         + "</div>"
         + (acikSatir === a && coklu ? listeHtml(a) : "");
     }
@@ -402,7 +405,7 @@ var MusteriPencere = (function(){
         ? alanlar.map(satirHtml).join("")
         : "<div class='mp-not'>Kayıtlı ek adres veya yetkili bilgisi bulunmuyor.</div>";
       govde.innerHTML = govdeHtml
-        + "<button type='button' class='mp-islem" + (tiplerAcik ? " mp-islem--acik" : "") + "' id='mpIslemSec'>İŞLEM SEÇ " + sv(IK.asagi) + "</button>"
+        + "<button type='button' class='mp-islem" + (tiplerAcik ? " mp-islem--acik" : "") + "' id='mpIslemSec'>İŞLEM SEÇ " + sv(ikYol("asagi")) + "</button>"
         + "<div class='mp-tipler' id='mpTipler'" + (tiplerAcik ? "" : " hidden") + ">"
         + TIPLER.map(function(t){
             return "<button type='button' class='mp-tip' data-tip='" + t.tip + "' style='color:" + t.renk + ";background:" + t.zemin + ";border-color:" + t.renk + "'><span>" + t.ikon + "</span><span>" + esc(tipAd(t)) + "</span></button>";

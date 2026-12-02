@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.15.11.26-23:14.1652
+  send-render.js — TKP.02.12.26-23:53.1678
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1287,9 +1287,9 @@ document.addEventListener("DOMContentLoaded", function(){
       try{ secim = JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){}
 
       var bolumler = [
-        { sinif:"ck-blok-etiket--yetkili", alanAdi:"yetkili", liste:g.musteri.iletisimler || [],
+        { sinif:"cb-bas--yetkili", alanAdi:"yetkili", liste:g.musteri.iletisimler || [],
           satir:function(k){ return {ad:(k.isim||"(isimsiz)"), alt:(k.telefon||k.eposta||"")}; } },
-        { sinif:"ck-blok-etiket--teslimat", alanAdi:"teslimat", liste:g.musteri.teslimatAdresleri || [],
+        { sinif:"cb-bas--teslimat", alanAdi:"teslimat", liste:g.musteri.teslimatAdresleri || [],
           satir:function(k){ return {ad:(k.etiket||"Teslimat Adresi"), alt:(k.adres||"")}; } }
       ];
 
@@ -1297,7 +1297,7 @@ document.addEventListener("DOMContentLoaded", function(){
         if(b.liste.length < 2) return;
         var etiket = alan.querySelector("." + b.sinif);
         if(!etiket) return;
-        var blok = etiket.nextElementSibling;           // .ck-blok (mevcut seçili değer)
+        var blok = etiket.nextElementSibling;           // .cb-govde (mevcut seçili değer)
         var secili = (secim[b.alanAdi] != null && b.liste[secim[b.alanAdi]]) ? secim[b.alanAdi] : 0;
         if(b.alanAdi === "yetkili"){   // 12.11.2026: vurgulanan kişi, gerçekte kullanılan (ada göre çözülen) kişi olsun
           var cozulen = CustomerData.seciliYetkilileriCoz({iletisimler: b.liste}, secim)[0];
@@ -1396,7 +1396,7 @@ document.addEventListener("DOMContentLoaded", function(){
   // seçilir. Görsel ipucu yok (Sepet'teki eski davranışla aynı).
   document.addEventListener("click", function(ev){
     try{
-      var hedef = ev.target.closest && ev.target.closest("#tamOnizlemeAlani .ms-ad, #mailOnizlemeTablo .ms-ad, #whatsappOnizlemeTablo .belge-musteri-ad");
+      var hedef = ev.target.closest && ev.target.closest("#tamOnizlemeAlani .ms-kart, #mailOnizlemeTablo .ms-kart, #whatsappOnizlemeTablo .belge-musteri-ad");
       if(!hedef) return;
       var mailAcik = !document.getElementById("mailOnizlemeOverlay").hidden;
       var waAcik = !document.getElementById("whatsappOnizlemeOverlay").hidden;

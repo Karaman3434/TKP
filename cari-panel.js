@@ -1,5 +1,5 @@
 /*
-  cari-panel.js — TKP.02.12.26-17:53.1677
+  cari-panel.js — TKP.02.12.26-23:53.1678
   =======================================
   ORTAK CARİ PANELİ — yan yana 5 sekme: Cari · Fatura Adresi · Teslimat (kırmızı) · Yetkili · Not.
   Cari ile ilgili TÜM düzenleme (cari bilgi, fatura adresi, teslimat adresi, yetkili, not) buradan yapılır; Cari Kart
@@ -99,6 +99,22 @@ var CariPanel = (function(){
     + ".cp-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:86vw;background:#073B70;color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;z-index:99998;opacity:0;pointer-events:none;transition:opacity .2s}"
     + ".cp-toast--on{opacity:1}"
     // hızlı pencere içinde (Müşteri Bul): kenar boşluğu yok
+    + ".cp-bas{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;height:46px;padding:0 6px 0 14px;background:#073B70;color:#fff;font-weight:800;font-size:16px}"
+    + ".cp-bas-ik{flex:none;display:block;width:24px;height:24px}"
+    + ".cp-bas-ad{flex:1;min-width:0}"
+    + ".cp-x{flex:none;width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:24px;font-weight:700;line-height:1;cursor:pointer;touch-action:manipulation}"
+    + ".cp-serit-bosluk{height:8px}"
+    + ".cp-sekme{border-width:1.5px;border-style:solid}"
+    + ".cp-sekme--cari{background:#e9eff9;border-color:#9fb1c9;color:#073B70}"
+    + ".cp-sekme--cari.cp-sekme--on{background:#073B70;border-color:#052a52;color:#fff}"
+    + ".cp-sekme--fatura,.cp-sekme--yetkili{background:#e3edfb;border-color:#9fb8e6;color:#0b3d91}"
+    + ".cp-sekme--fatura.cp-sekme--on,.cp-sekme--yetkili.cp-sekme--on{background:#1257c7;border-color:#0b3d91;color:#fff}"
+    + ".cp-sekme--kirmizi{background:#fde5e5;border-color:#e6a0a5;color:#c8202a}"
+    + ".cp-sekme--kirmizi.cp-sekme--on{background:#c8202a;border-color:#9d1820;color:#fff}"
+    + ".cp-sekme--not{background:#fbe79a;border-color:#d4a800;color:#3a2f00}"
+    + ".cp-sekme--not.cp-sekme--on{background:#e0b400;border-color:#b08d00;color:#111}"
+    + ".cp-kart{border-color:#9fb8e6}"
+    + ".cp-kart--acik{border-color:#1257c7}"
     + ".cp-icinde .cp-govde{padding:8px 0 4px}";
     document.head.appendChild(st);
   }
@@ -158,7 +174,7 @@ var CariPanel = (function(){
   // ---------- çizim ----------
   function sekmelerHtml(){
     return "<div class='cp-sek'>" + SEKMELER.map(function(s){
-      var c = "cp-sekme" + (s.k === "teslimat" ? " cp-sekme--kirmizi" : "") + (aktif.sekme === s.k ? " cp-sekme--on" : "");
+      var c = "cp-sekme cp-sekme--" + s.k + (s.k === "teslimat" ? " cp-sekme--kirmizi" : "") + (aktif.sekme === s.k ? " cp-sekme--on" : "");
       return "<button type='button' class='" + c + "' data-sekme='" + s.k + "'>" + svg(s.ikon) + "<span>" + esc(s.ad) + "</span></button>";
     }).join("") + "</div>";
   }
@@ -257,7 +273,9 @@ var CariPanel = (function(){
     if(aktif.sekme){
       icerik = "<div class='cp-ic" + (aktif.sekme === "teslimat" ? " cp-k" : "") + "'>" + (aktif.sekme === "cari" ? cariSekmesiHtml(m) : listeSekmesiHtml(aktif.sekme, m)) + "</div>";
     }
-    aktif.govde.innerHTML = sekmelerHtml() + icerik;
+    // 02.12.2026: BİM penceresi (üstten açılan) lacivert müşteri şeridiyle başlar; Müşteri Bul içinde (icinde) kendi şeridi var
+    var seritHtml = (aktif.tip === "ust" && typeof MusteriSeridi !== "undefined" && MusteriSeridi.kart) ? MusteriSeridi.kart(m, {}) + "<div class='cp-serit-bosluk'></div>" : "";
+    aktif.govde.innerHTML = seritHtml + sekmelerHtml() + icerik;
     aktif.kirli = false;
     aktif.kosul = null;
     if(aktif.sekme === "cari" && duzenlenebilir("cari")) aktif.kosul = KosulSecici.bagla(aktif.govde, m);
@@ -447,7 +465,8 @@ var CariPanel = (function(){
     stilEkle();
     var kok = document.createElement("div");
     kok.className = "cp-kok"; kok.id = "cpKok";
-    kok.innerHTML = "<div class='cp-perde'></div><div class='cp-pop'><div class='cp-govde'></div></div>";
+    var basIk = (typeof IkonSvg !== "undefined") ? "<span class='cp-bas-ik'>" + IkonSvg.svg("cari") + "</span>" : "";
+    kok.innerHTML = "<div class='cp-perde'></div><div class='cp-pop'><div class='cp-bas'>" + basIk + "<span class='cp-bas-ad'>Cari Düzenle</span><button type='button' class='cp-x' aria-label='Kapat'>✕</button></div><div class='cp-govde'></div></div>";
     document.body.appendChild(kok);
     var ust = 0;
     ["#app-ust-sabit", ".app-ust-sabit", ".ub-bar"].forEach(function(sel){
@@ -460,6 +479,7 @@ var CariPanel = (function(){
     baslat(govde, opts, "ust");
     aktif.kok = kok;
     kok.querySelector(".cp-perde").addEventListener("click", function(){ kapat(); });
+    kok.querySelector(".cp-x").addEventListener("click", function(){ kapat(); });
     return true;
   }
 

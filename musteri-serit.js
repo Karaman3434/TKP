@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.21.11.26-21:35.1671
+  musteri-serit.js — TKP.02.12.26-23:53.1678
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -39,34 +39,52 @@ var MusteriSeridi = (function(){
   // (parametre verilmezse) HİÇBİR ŞEKİLDE etkilenmez (gecmisButonu ile
   // AYNI opt-in deseni). opts.gonderDisabled true ise buton görünür ama
   // tıklanamaz (sepet henüz tamamlanmadıysa).
+  // 02.12.2026: TÜM sayfalar (Gönder, Belge, Ürün Bul, Cari Hub/Detay …) aynı lacivert kartı kullanır — eski ms-ad şeridi kalktı.
+  // opts.islemTablosu → sağda "›" (dokununca müşteri penceresi açılan sayfalar); opts.koduGizle → Mail/PNG'de cari kodu yok.
   function html(musteri, opts){
     if(!musteri) return "";
-    var kod = (musteri.id && !(opts && opts.koduGizle)) ? "<b class='ms-kod'>" + esc(musteri.id) + "</b> " : "";
-    // KONUM = "İlçe / İL" (03.11.2026) — tek kaynak CustomerData.konumMetni;
-    // customer-data.js yüklü olmayan sayfada yedek: ilçe + il kendi nesnesinden.
+    opts = opts || {};
+    return kart(musteri, {koduGizle: opts.koduGizle, ok: !!opts.islemTablosu, tikla: !!opts.islemTablosu});
+  }
+
+  // ================================================================ YENİ MÜŞTERİ ŞERİDİ KARTI (02.12.2026, Abdullah'ın fotoğraflı tasarımı)
+  // TEK KAYNAK: lacivert yuvarlak kart — [kırmızı cari kodu] | müşteri adı + konum (pin + "İLÇE - İL").
+  // Müşteri İşlemleri, Cari Kart, BİM pencereleri, İşlem sayfaları (Son İşlemler / Belge / Gönder), Sepet bunu kullanır.
+  // opts: koduGizle (Mail/PNG), el (dokun ikonu), ok (›), tikla (kart dokunulabilir: data-ms-tikla), png (html2canvas için satır içi stil gerekmez)
+  function kartStilEkle(){
+    if(typeof document === "undefined" || document.getElementById("msKartStil")) return;
+    var st = document.createElement("style");
+    st.id = "msKartStil";
+    st.textContent =
+      ".ms-kart{display:flex;align-items:center;gap:10px;box-sizing:border-box;background:#073B70;border:1.5px solid #052a52;border-radius:14px;padding:9px 10px;color:#fff;font-family:inherit}"
+    + ".ms-kart--tikla{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
+    + ".ms-kart--tikla:active{opacity:.88}"
+    + ".ms-kart-kod{flex:none;background:#c8202a;border:1.5px solid #9d1820;border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px;line-height:1.1;letter-spacing:.2px;color:#fff}"
+    + ".ms-kart-ay{flex:none;width:1.5px;align-self:stretch;background:rgba(255,255,255,.55)}"
+    + ".ms-kart-m{flex:1 1 auto;min-width:0}"
+    + ".ms-kart-ad{font-size:17px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    + ".ms-kart-konum{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden}"
+    + ".ms-kart-konum span{overflow:hidden;text-overflow:ellipsis}"
+    + ".ms-kart-ik{flex:none;display:block;width:14px;height:14px}"
+    + ".ms-kart-el{flex:none;display:block;width:26px;height:26px;opacity:.95}"
+    + ".ms-kart-ok{flex:none;display:block;width:20px;height:20px}";
+    document.head.appendChild(st);
+  }
+  function kart(musteri, opts){
+    if(!musteri) return "";
+    opts = opts || {};
+    kartStilEkle();
+    function ik(ad, sinif){ return (typeof IkonSvg !== "undefined") ? "<span class='" + sinif + "' aria-hidden='true'>" + IkonSvg.svg(ad) + "</span>" : ""; }
     var konum = (typeof CustomerData !== "undefined" && CustomerData.konumMetni)
       ? CustomerData.konumMetni(musteri)
       : [musteri.sehir, musteri.il].filter(Boolean).join(" / ");
-    var sehir = konum ? "<span class='ms-ayrac'>-</span><span class='ms-sehir'>" + esc(konum) + "</span>" : "";
-    var gecmisBtn = (opts && opts.gecmisButonu) ? "<button type='button' class='ms-gecmis-btn' id='btnMusteriGecmis' title='İşlem Geçmişi' aria-label='İşlem Geçmişi'>🕓<span class='ms-gecmis-etiket'>GEÇMİŞ</span></button>" : "";
-    // opts.gecmisAsili (05.11.2026, Abdullah onayı — "2 numaralı tasarım"): şeridin
-    // ALT KENARINA asılı küçük "🕓 geçmiş alımlar ▾" etiketi — ek satır/tuş yok,
-    // tıklamayı şeridin kendisi alır (bkz. cart-render.js gecmisBagla). Sadece
-    // bunu açıkça isteyen sayfa (cart.html) true geçer.
-    var gecmisAsili = (opts && opts.gecmisAsili) ? "<span class='ms-gecmis-asili' aria-hidden='true'>🕓 geçmiş alımlar ▾</span>" : "";
-    var gonderIkon = (typeof IkonSvg !== "undefined") ? IkonSvg.svg("gonder") : "";
-    var gonderBtn = (opts && opts.gonderButonu) ? "<button type='button' class='ms-gonder-btn' id='btnMusteriGonder' title='Gönder' aria-label='Gönder'" + (opts.gonderDisabled ? " disabled" : "") + ">" + gonderIkon + "</button>" : "";
-    if(opts && opts.islemTablosu){
-      return "<div class='musteri-serit musteri-serit--islem'>"
-        + "<span class='ms-islem-bilgi'><b class='ms-islem-ad'>" + esc(musteri.ad) + "</b>"
-        + (konum ? "<span class='ms-islem-konum'>" + esc(konum) + "</span>" : "")
-        + "</span>" + (gecmisBtn || "") + (gonderBtn || "") + (opts && !opts.gonderButonu ? "<span class='ms-islem-ok' aria-hidden='true'>›</span>" : "") + gecmisAsili + "</div>";
-    }
-    return "<div class='musteri-serit" + (gecmisAsili ? " musteri-serit--asili" : "") + "'>"
-      + "<span class='ms-ad'>" + kod + esc(musteri.ad) + sehir + "</span>"
-      + gecmisBtn
-      + gonderBtn
-      + gecmisAsili
+    konum = String(konum || "").replace(/\s*\/\s*/g, " - ").toLocaleUpperCase("tr-TR");   // fotoğraftaki biçim: "İLÇE - İL"
+    var kod = (musteri.id && !opts.koduGizle) ? "<span class='ms-kart-kod'>" + esc(musteri.id) + "</span><span class='ms-kart-ay'></span>" : "";
+    return "<div class='ms-kart" + (opts.tikla ? " ms-kart--tikla" : "") + "'" + (opts.tikla ? " role='button' tabindex='0' data-ms-tikla='1'" : "") + ">"
+      + kod
+      + "<div class='ms-kart-m'><div class='ms-kart-ad'>" + esc(musteri.ad) + "</div>"
+      + (konum ? "<div class='ms-kart-konum'>" + ik("pin", "ms-kart-ik") + "<span>" + esc(konum) + "</span></div>" : "") + "</div>"
+      + (opts.el ? ik("dokun", "ms-kart-el") : "") + (opts.ok ? ik("sag", "ms-kart-ok") : "")
       + "</div>";
   }
 
@@ -77,6 +95,6 @@ var MusteriSeridi = (function(){
     el.innerHTML = html(musteri, opts);
   }
 
-  return { html: html, uygula: uygula };
+  return { html: html, uygula: uygula, kart: kart, kartStilEkle: kartStilEkle };
 
 })();

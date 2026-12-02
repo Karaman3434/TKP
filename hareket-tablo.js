@@ -1,5 +1,5 @@
 /*
-  hareket-tablo.js — TKP.30.11.26-07:46.1672
+  hareket-tablo.js — TKP.02.12.26-23:53.1678
   (önceki: TKP.21.11.26-21:35.1671)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
@@ -457,82 +457,91 @@ var HareketTablo = (function(){
     // yerde MusteriSeridi.html() ile basılır) uyularak artık o da kullanılıyor
     // — bu fonksiyonu çağıran her sayfa (Gönder, Mail, Belge Önizleme) artık
     // musteri-serit.js/css'i de yüklüyor olmalı.
+    // 02.12.2026 (Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"): lacivert şerit + renkli VADE/FATURA/KARGO karoları +
+    // Fatura (mavi, solda şerit) / Teslimat (kırmızı) / Yetkili (mavi) AYRI kartlar + Not. Stil: cari-blok-style.css (.cb-*).
+    // koduGizle=true (Mail/WhatsApp görseli) → cari kodu yok ve etkileşim tuşları (kopyala) basılmaz.
+    var etkilesim = !koduGizle;
     var isimHtml = (typeof MusteriSeridi !== "undefined")
       ? MusteriSeridi.html(musteri, {koduGizle: koduGizle, islemTablosu: !!islemTablosu})
       : "<div class='ck-isim-satir'><b class='ck-isim-nokta'>•</b> " + htmlEsc(musteri.ad) + "</div>";
-    // İKON SİSTEMİ (28.10.2026, Abdullah onayı): emoji yerine ikon-svg.js'teki
-    // düz, tek-renk (müşteri ismiyle aynı lacivert) SVG ikonlar, %20 daha
-    // büyük (bkz. cari-kart-style.css .ozet-ikon/.ck-blok-etiket-ikon).
     var ikonVarMi = (typeof IkonSvg !== "undefined");
-    function ozIk(ad, emoji){ return "<span class='ozet-ikon'>" + (ikonVarMi ? IkonSvg.svg(ad) : emoji) + "</span>"; }
-    function etIk(ad, emoji){ return "<span class='ck-blok-etiket-ikon'>" + (ikonVarMi ? IkonSvg.svg(ad) : emoji) + "</span>"; }
+    function ik(ad, sinif){ return "<span class='" + sinif + "' aria-hidden='true'>" + (ikonVarMi ? IkonSvg.svg(ad) : "") + "</span>"; }
+    function karo(sinif, ikAd, et, de){
+      return "<div class='cb-kt cb-kt--" + sinif + "'>" + ik(ikAd, "cb-kt-ik") + "<span class='cb-kt-ay'></span>"
+        + "<span class='cb-kt-metin'><span class='cb-kt-et'>" + et + "</span><span class='cb-kt-de'>" + htmlEsc(de || "-") + "</span></span></div>";
+    }
     var html = isimHtml
-      + "<div class='ozet-satir-3 ozet-satir-3--birlesik'>"
-      +   "<div class='ozet-alan'>" + ozIk("vade","📅") + "<div class='ozet-metin'><div class='ozet-baslik'>VADE</div><div class='ozet-deger'>" + htmlEsc(vade||"-") + "</div></div></div>"
-      +   "<div class='ozet-alan'>" + ozIk("fatura","🧾") + "<div class='ozet-metin'><div class='ozet-baslik'>FATURA</div><div class='ozet-deger'>" + htmlEsc(faturaTuru||"-") + "</div></div></div>"
-      +   "<div class='ozet-alan'>" + ozIk("kargo","🚚") + "<div class='ozet-metin'><div class='ozet-baslik'>KARGO</div><div class='ozet-deger'>" + htmlEsc(kargo||"-") + "</div></div></div>"
-      + "</div>";
-    // ÖDEME GÜNÜ PANELİ (10.11.2026, Abdullah onayı): SADECE Belge Önizleme
-    // (belge-render.js) 11. parametreyi gönderir — VADE/FATURA/KARGO'nun hemen
-    // altında, program içi bilgi amaçlı. Gönder / Mail / WhatsApp bu parametreyi
-    // HİÇ geçirmez, dolayısıyla müşteriye giden metinde asla görünmez.
+      + "<div class='cb-kosul'>" + karo("vade", "vade", "VADE", vade) + karo("fatura", "fatura", "FATURA", faturaTuru) + karo("kargo", "kargo", "KARGO", kargo) + "</div>";
+    // ÖDEME GÜNÜ PANELİ (10.11.2026): yalnız Belge Önizleme 11. parametreyi geçirir (program içi bilgi; Gönder/Mail/WhatsApp'a hiç girmez).
     if(ekKosulHtml) html += ekKosulHtml;
-    // TEK ÇERÇEVE (18.10.2026, Abdullah onayı — "Sipariş Formu" v3 mockup):
-    // Fatura Adresi / Teslimat Adresi / Yetkili artık ayrı ayrı kutucuklar
-    // DEĞİL — eski iç tasarım (etiket + ince ayraç çizgisi) AYNEN korunarak
-    // üçünü birlikte saran TEK bir dış çerçeve (.belge-adres-yetkili-cerceve).
-    // ŞİRKET TELEFONU/E-POSTASI (19.10.2026, Abdullah onayı — "7 fotoğraf"
-    // turu): Cari Bilgi'de zaten Fatura Adresi'nin altında gösteriliyordu
-    // (cari-kart-render.js'in KENDİ ayrı çizim yolu, bkz. faturaIletisimSatiri)
-    // — bu paylaşılan fonksiyon AYNI ".ck-kart-iletisim" tasarımıyla şimdi
-    // Belge Önizleme/Gönder/Mail'e de taşıyor (musteri.telefon/eposta).
-    // TEK SATIR (28.10.2026, Abdullah onayı — "ikon tasarımı" turu, mockup
-    // üzerinden onaylandı): telefon ve mail artık HER ZAMAN aynı satırda,
-    // Yetkili satırındaki "·" ayracıyla aynı dilde yan yana — önceden iki
-    // ayrı alt alta satırdı.
-    var faturaIletisimHtml = "";
-    if((musteri.telefon && musteri.telefon.trim()) || (musteri.eposta && musteri.eposta.trim())){
-      var faturaIletisimParcalari = [];
-      if(musteri.telefon && musteri.telefon.trim()) faturaIletisimParcalari.push("<span class='ck-iletisim-parca'><span class='ck-kart-iletisim-ikon'>" + (ikonVarMi ? IkonSvg.svg("telefon") : "📞") + "</span>" + htmlEsc(musteri.telefon.trim()) + "</span>");
-      if(musteri.eposta && musteri.eposta.trim()) faturaIletisimParcalari.push("<span class='ck-iletisim-parca'><span class='ck-kart-iletisim-ikon'>" + (ikonVarMi ? IkonSvg.svg("mail") : "✉️") + "</span>" + htmlEsc(musteri.eposta.trim()) + "</span>");
-      faturaIletisimHtml = "<div class='ck-kart-iletisim'>" + faturaIletisimParcalari.join("<span class='ck-iletisim-ayrac'>·</span>") + "</div>";
+    function kopyaTusu(){
+      return etkilesim ? "<button type='button' class='cb-kopya' data-cb-kopya='1' aria-label='Adresi kopyala'>" + ik("kopya", "cb-kopya-ik") + "</button>" : "";
     }
-    var adresYetkiliIcHtml = "<div class='cari-form-bolum cari-form-bolum--fatura'><div class='ck-blok-etiket ck-blok-etiket--fatura'><span>" + etIk("dosya","📄") + "FATURA ADRESİ</span></div>"
-      + "<div class='ck-blok'><div class='ck-kart-liste'><div class='ck-kart'>"
-      +   (faturaAdr ? htmlEsc(faturaAdr) + sehirEk : "<span class='belge-adres-bos'>Girilmemiş</span>")
-      +   faturaIletisimHtml
-      + "</div></div></div></div>";
-    // Yeni onaylı tasarım: bölümler tek dış çerçeve içinde, yalnız düz yatay ayraçlarla ayrılır.
+    function bas(sinifTip, ikAd, ad, sag){
+      // etiket sınıfı (ck-blok-etiket--X yerine cb-bas--X): send-render.js "Değiştir" tuşu başlığa (cb-bas--teslimat/yetkili) eklenir
+      return "<div class='cb-bas cb-bas--" + sinifTip + "'>" + ik(ikAd, "cb-bas-ik") + "<span class='cb-bas-ad'>" + ad + "</span>" + (sag || "") + "</div>";
+    }
+    var iletisim = "";
+    var telefon = musteri.telefon && String(musteri.telefon).trim(), eposta = musteri.eposta && String(musteri.eposta).trim();
+    if(telefon || eposta){
+      iletisim = "<div class='cb-iletisim'>"
+        + (telefon ? "<span class='cb-iletisim-parca'>" + ik("telefon", "cb-iletisim-ik") + htmlEsc(telefon) + "</span>" : "")
+        + (eposta ? "<span class='cb-iletisim-parca'>" + ik("mail", "cb-iletisim-ik") + htmlEsc(eposta) + "</span>" : "") + "</div>";
+    }
+    var faturaMetin = faturaAdr ? htmlEsc(faturaAdr) + sehirEk : "<span class='belge-adres-bos'>Girilmemiş</span>";
+    var kartlar = "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA ADRESİ", faturaAdr ? kopyaTusu() : "")
+      + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + faturaMetin + "</div>" + iletisim + "</div></section>";
     if(teslimatAdr || !teslimatBossaGizle){
-      var teslimatVurgulu = !!(teslimatAdr && String(teslimatAdr).trim());
-      adresYetkiliIcHtml += "<div class='cari-form-ayrac' aria-hidden='true'></div><div class='cari-form-bolum cari-form-bolum--teslimat'>"
-        + (teslimatVurgulu ? "<div class='teslimat-adres-vurgulu'>" : "")
-        + "<div class='ck-blok-etiket ck-blok-etiket--teslimat'><span>" + etIk("kargo","🚚") + "TESLİMAT ADRESİ</span></div>"
-        + "<div class='ck-blok'><div class='ck-kart-liste'><div class='ck-kart'>"
-        +   (teslimatAdr ? htmlEsc(teslimatAdr) : "<span class='belge-adres-bos'>Girilmemiş</span>")
-        + "</div></div></div>"
-        + (teslimatVurgulu ? "</div>" : "")
-        + "</div>";
+      kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", (teslimatAdr && String(teslimatAdr).trim()) ? kopyaTusu() : "")
+        + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + (teslimatAdr ? htmlEsc(teslimatAdr) : "<span class='belge-adres-bos'>Girilmemiş</span>") + "</div></div></section>";
     }
-    var yetkiliIcHtml = (yetkiliListesi||[]).map(function(k){ return yetkiliSatiriHtml(k.isim, k.telefon, k.eposta); }).join("");
-    if(yetkiliIcHtml){
-      adresYetkiliIcHtml += "<div class='cari-form-ayrac' aria-hidden='true'></div><div class='cari-form-bolum cari-form-bolum--yetkili'><div class='ck-blok-etiket ck-blok-etiket--yetkili'><span>" + etIk("kisi","👤") + "YETKİLİ</span></div>"
-        + "<div class='ck-blok'><div class='ck-kart-liste'><div class='ck-kart'>" + yetkiliIcHtml + "</div></div></div></div>";
+    var yetkililer = yetkiliListesi || [];
+    if(yetkililer.length){
+      var coklu = yetkililer.length > 1;
+      kartlar += "<section class='cb-kart cb-kart--yetkili'>"
+        + bas("yetkili", "kisi", "YETKİLİ BİLGİSİ", coklu ? "<span class='cb-pil'>Toplam " + yetkililer.length + " Yetkili</span>" : "")
+        + "<div class='cb-govde cb-govde--liste'>" + yetkililer.map(function(k, i){
+            return "<div class='cb-yk'>" + (coklu ? "<span class='cb-no" + (i === 0 ? " cb-no--ana" : "") + "'>" + (i + 1) + "</span>" : "") + ik("kisi", "cb-yk-ik")
+              + "<span class='cb-yk-ad'>" + htmlEsc(k.isim || "-") + "</span>"
+              + ((k.telefon || k.eposta) ? "<span class='cb-yk-ilet'>"
+                  + (k.telefon ? "<span class='cb-iletisim-parca'>" + ik("telefon", "cb-iletisim-ik") + htmlEsc(k.telefon) + "</span>" : "")
+                  + (k.eposta ? "<span class='cb-iletisim-parca'>" + ik("mail", "cb-iletisim-ik") + htmlEsc(k.eposta) + "</span>" : "") + "</span>" : "")
+              + "</div>";
+          }).join("") + "</div></section>";
     }
-    // NOT AYRI ÇERÇEVE: adres/teslimat/yetkili çerçevesinden ayrılır.
-    var notHtml = "";
     var notListesi = (musteri.notlar && musteri.notlar.length) ? musteri.notlar
       : ((musteri.not && musteri.not.trim()) ? [{baslik:"", metin: musteri.not.trim()}] : []);
     if(bosBlokGizle){
       notListesi = notListesi.filter(function(n){ return n && n.metin && String(n.metin).trim(); });
     }
     if(notListesi.length){
-      notHtml = "<div class='belge-not-cerceve'>" + notListesi.map(function(n){
-            return "<div class='belge-not-satir'><span class='belge-not-etiket'>NOT</span><span class='belge-not-metin'>" + htmlEsc(n.metin||"") + "</span></div>";
-          }).join("") + "</div>";
+      kartlar += "<section class='cb-kart cb-kart--not'>" + bas("not", "not", "NOT", "")
+        + "<div class='cb-govde'>" + notListesi.map(function(n){ return "<div class='cb-not-metin'>" + htmlEsc(n.metin || "") + "</div>"; }).join("") + "</div></section>";
     }
-    html += "<div class='belge-adres-yetkili-cerceve'>" + adresYetkiliIcHtml + "</div>" + notHtml;
-    return html;
+    return html + kartlar;
+  }
+
+  // Adres kartındaki kopyala tuşu (yalnız ekran; Mail/PNG'de basılmaz). Tek dinleyici — tüm sayfalar için.
+  if(typeof document !== "undefined" && !window.__cbKopyaBagli){
+    window.__cbKopyaBagli = true;
+    document.addEventListener("click", function(ev){
+      var t = ev.target.closest && ev.target.closest("[data-cb-kopya]");
+      if(!t) return;
+      var kart = t.closest(".cb-kart"), adres = kart && kart.querySelector("[data-cb-adres]");
+      if(!adres) return;
+      var metin = adres.textContent.trim();
+      function bitti(){
+        var d = document.createElement("div");
+        d.textContent = "Adres kopyalandı";
+        d.style.cssText = "position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#073B70;color:#fff;padding:10px 16px;border-radius:10px;font-weight:800;font-size:14px;z-index:99999";
+        document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 1400);
+      }
+      function yedek(){
+        try{ var ta = document.createElement("textarea"); ta.value = metin; ta.style.cssText = "position:fixed;left:-9999px;top:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); bitti(); }catch(e){}
+      }
+      try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(metin).then(bitti, yedek); return; } }catch(e){}
+      yedek();
+    });
   }
 
   return {

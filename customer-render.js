@@ -1,5 +1,5 @@
 /*
-  customer-render.js — TKP.02.12.26-17:53.1677
+  customer-render.js — TKP.02.12.26-23:53.1678
   GÜNCELLEME (27.10.2026, Abdullah onayı — ana sayfa mini arama özelliği):
   "?musteriAc=<id-veya-ad>" parametresiyle buraya gelinirse, ilgili müşteri
   bulunup GERÇEK hızlı pencere (hizliPencereyiAc) otomatik açılır — bkz.
@@ -32,11 +32,7 @@ function cmIslemPopupAc(musteri, devam, yedek){
     catch(e){ hataGoster("Müşteri işlem penceresi açılamadı: " + (e && e.message ? e.message : e)); }
   }
   if(typeof IslemPopup !== "undefined"){ popupAc(); return; }
-  var s = document.createElement("script");
-  s.src = "musteri-pencere.js?v=TKP.02.12.26-17:53.1677";
-  s.onload = popupAc;
-  s.onerror = function(){ hataGoster("İşlem penceresi dosyası yüklenemedi. Eski tasarıma geçiş engellendi."); };
-  document.body.appendChild(s);
+  MusteriPencereYukle(popupAc, function(){ hataGoster("İşlem penceresi dosyası yüklenemedi. Eski tasarıma geçiş engellendi."); });
 }
 
 var cmAbkModulYukleniyor = false;
@@ -364,11 +360,7 @@ function hizliPencereyiAc(musteri){
       });
     }
     if(typeof MusteriPencere !== "undefined"){ ac(); return; }
-    var s = document.createElement("script");
-    s.src = "musteri-pencere.js?v=TKP.02.12.26-17:53.1677";
-    s.onload = ac;
-    s.onerror = function(){ hataGoster("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); };
-    document.body.appendChild(s);
+    MusteriPencereYukle(ac, function(){ hataGoster("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); });
   }catch(e){ hataGoster("Hızlı pencere açılamadı: " + e.message); }
 }
 

@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.02.12.26-17:53.1677
+  cari-kart-render.js — TKP.02.12.26-23:53.1678
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -264,12 +264,14 @@ function ckUstCiz(m){
   }
   var konum = ckKonum(m);
   el.innerHTML =
-      "<div class='ckp-musteri'><span class='ckp-kod'>" + escapeText(m.id || "—") + "</span><span class='ckp-mayrac'></span>"
-    + "<span class='ckp-isim'><span class='ckp-ad'>" + escapeText(m.ad || "") + "</span>"
-    + (konum ? "<span class='ckp-yer'><span class='ckp-yer-ik'>" + ckIk("pin") + "</span>" + escapeText(konum) + "</span>" : "") + "</span></div>"
+      (typeof MusteriSeridi !== "undefined" ? MusteriSeridi.kart(m, {tikla: ckDuzenlenebilirMi()}) : "")
     + "<div class='ckp-kosul'>" + kutu("vade", "vade", "VADE", d.vade) + kutu("fatura", "fatura", "FATURA", d.fatura) + kutu("kargo", "kargo", "KARGO", d.kargo) + "</div>";
 }
 
+// Başlıktaki kalem: BİM'de ilgili sekmeyi açar (düzenle / sil / ekle orada). Akıştan ya da sepetten gelince görünmez.
+function ckKalemDugmesi(tip){
+  return ckDuzenlenebilirMi() ? "<button type='button' class='ckp-ikbtn' data-ck='duzenle' data-tip='" + tip + "' aria-label='Düzenle'>" + ckIk("kalem") + "</button>" : "";
+}
 function ckKartIskelet(tip, ik, baslik, rozet, govde, alt, ekDugme){
   var kapali = !!ckDurum.kapali[tip];
   var chev = (tip === "not") ? "" :
@@ -322,7 +324,7 @@ function ckFaturaHtml(m){
   if(tel || ep) ek = "<div class='ckp-firma-il'>" + ckIletisimHtml(tel, ep) + "</div>";
   var kopya = liste.length ? "<button type='button' class='ckp-ikbtn' data-ck='kopyala' aria-label='Adresi kopyala'>" + ckIk("kopya") + "</button>" : "";
   var alt = ckAltSira("fatura", liste.length, "Fatura Adresi Ekle", sr.gizli, sr.acik);
-  return ckKartIskelet("fatura", "dosya", "FATURA ADRESİ", liste.length > 1 ? "Toplam " + liste.length + " Adres" : "", govde + ek, alt, kopya);
+  return ckKartIskelet("fatura", "dosya", "FATURA ADRESİ", liste.length > 1 ? "<span class='ckp-top-t'>Toplam </span>" + liste.length + " Adres" : "", govde + ek, alt, kopya + ckKalemDugmesi("fatura"));
 }
 
 function ckSatirHtml(tip, k, i, seciliMi, detay){
@@ -356,8 +358,8 @@ function ckListeKart(tip, m){
   var sr = ckSatirlar(tip, liste, function(i){ return tip === "teslimat" ? secimler.teslimat === i : secimler.yetkili.indexOf(i) >= 0; });
   var govde = liste.length ? sr.html
     : ckBos("Henüz " + TIP_META[tip].tekil + " eklenmemiş.");
-  return ckKartIskelet(tip, tip === "teslimat" ? "kargo" : "kisi", ad, liste.length ? "Toplam " + liste.length + " " + tekil : "", govde,
-    ckAltSira(tip, liste.length, tip === "teslimat" ? "Teslimat Adresi Ekle" : "Yetkili Ekle", sr.gizli, sr.acik));
+  return ckKartIskelet(tip, tip === "teslimat" ? "kargo" : "kisi", ad, liste.length ? "<span class='ckp-top-t'>Toplam </span>" + liste.length + " " + tekil : "", govde,
+    ckAltSira(tip, liste.length, tip === "teslimat" ? "Teslimat Adresi Ekle" : "Yetkili Ekle", sr.gizli, sr.acik), ckKalemDugmesi(tip));
 }
 
 function ckNotHtml(m){
@@ -418,6 +420,7 @@ function ckKartAlaniOlaylari(el){
     else if(eylem === "kopyala"){ ckKopyala(); }
     else if(eylem === "ekle"){ cariPaneliAc(tip, {eylem:"ekle", index:null}); }
     else if(eylem === "not"){ cariPaneliAc("not"); }
+    else if(eylem === "duzenle"){ cariPaneliAc(tip); }
   });
 }
 
@@ -436,6 +439,11 @@ function ckPencereKur(m){
   kok.appendChild(k.win);
   ckPencere = k;
   ckKartAlaniOlaylari(document.getElementById("ckKartAlani"));
+  // Şerit dokununca BİM'de Cari sekmesi (ad / ilçe-il / vade-fatura-kargo düzenlenir) — yalnız düzenlenebilir modda
+  var ckUstEl = document.getElementById("ckUst");
+  if(ckUstEl) ckUstEl.addEventListener("click", function(ev){
+    if(ev.target.closest && ev.target.closest("[data-ms-tikla]")) cariPaneliAc("cari");
+  });
 }
 function ckSeritYaz(m){
   ckPencereKur(m);
