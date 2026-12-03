@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.03.12.26-08:47.1682
+// menu-cekmece.js — TKP.03.12.26-10:39.1683
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -753,7 +753,7 @@ function mcAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(mcAbkModulYukleniyor) return;
   mcAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.30.11.26-12:49.1673";
+  s.src = "acik-belge-kontrol.js?v=TKP.03.12.26-10:39.1683";
   s.onload = function(){
     mcAbkModulYukleniyor = false;
     mcAbkModulBekleyenler.forEach(function(fn){ fn(); });

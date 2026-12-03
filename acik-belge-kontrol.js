@@ -1,5 +1,5 @@
 /*
-  acik-belge-kontrol.js — TKP.30.11.26-07:46.1672 (YENİ DOSYA, 27.10.2026)
+  acik-belge-kontrol.js — TKP.03.12.26-10:39.1683 (YENİ DOSYA, 27.10.2026)
   (önceki: TKP.16.11.26-13:58.1654) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
   ============================================================
   ROTA DEĞİŞİKLİĞİ (Abdullah onayı): "İşlem Yap" → tip seç akışı artık
@@ -206,9 +206,15 @@ var AcikBelgeKontrol = (function(){
   // yedeğinin geri yüklenmemesi için cart-data.js'teki "temizlendi" damgası
   // da (sifirla() ile AYNI mantık) yazılır. İlerletilen taslak YOKSA (kullanıcı
   // kendi elle eklediği ürünlerle devam ediyorsa) hiçbir şeye dokunulmaz.
-  function bayatIlerletTaslaginiTemizle(){
+  // YENİ İŞLEM = TEMİZ SEPET (03.12.2026, Abdullah'ın isteği — "müşteri seçilince bir önceki işlemin
+  // ürünü sepette kalmasın; yanlışlıkla fark etmeden devam edersem müşteriye yanlış sipariş gider"):
+  // "İşlem Yap" → işlem türü seçildiği AN sepetteki her şey (elle eklenen ürünler dahil), hesaplama
+  // düzenleme işareti, ilerletilen belge bayrağı ve 10 dk sayacı silinir; Firebase sepet yedeğinin
+  // eski ürünü geri yüklememesi için "temizlendi" damgası yazılır (cart-data.js sifirla() ile AYNI mantık).
+  // Bekletilen işlemlere (Bekleyen İşlemler) DOKUNMAZ. "Bu belgeyi kullan" yolu bunu çağırmaz
+  // (revizeBaslat sepeti zaten kendi belgesiyle doldurur).
+  function sepetiYeniIslemIcinTemizle(){
     try{
-      if(!localStorage.getItem("weiconv2_ilerlet_kaynak")) return;
       ["weiconv2_ilerlet_kaynak","weiconv2_sepet_baslangic_zamani","weiconv2_hesapla_duzenle_idx"].forEach(function(k){
         try{ localStorage.removeItem(k); }catch(e){}
       });
@@ -250,7 +256,7 @@ var AcikBelgeKontrol = (function(){
       if(typeof hataGoster === "function") hataGoster("Müşteri bilgisi kaydedilemedi. Lütfen tekrar deneyin. [ABK 1654 istisna: " + (e && e.message) + "]");
       return;
     }
-    bayatIlerletTaslaginiTemizle();
+    sepetiYeniIslemIcinTemizle();
     localStorage.setItem("weiconv2_onceden_secilen_tip", tip);
     // cart-render.js bağlantı kontrolü bu bayrakla müşteri seçimini korur.
     localStorage.setItem("weiconv2_sepet_musteri_baglantisi", "1");
