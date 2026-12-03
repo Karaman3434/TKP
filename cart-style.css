@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.04.12.26-00:21.1704
+  cart-style.css — TKP.04.12.26-01:05.1706
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2152,3 +2152,111 @@ body.cart-sayfa #rotaSeridi.cart-islem-etiketi { margin-bottom: 0 !important; }
   padding: 12px; text-align: center; font-size: 13px; font-weight: 700; color: #8a97a8;
 }
 .hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim-bos[hidden] { display: none; }
+
+
+/* =========================================================================
+   04.12.2026 (2) — HESAPLA PENCERESİ: DİP ve NET TL küçük bilgi olarak panellerin içine (Abdullah onayı)
+   - Liste Fiyatı paneli beyaz; DİP etiketi + rakamı kırmızı, alt satırın SOL kenarında yan yana.
+   - NET EURO paneli tek satır; NET TL etiketi + rakamı panelin alt satırının SOL kenarında.
+   - Rakamların sonundaki EURO / TL birim yazıları kalktı (etiketlerde zaten yazıyor).
+   - Ürün adı + Berta/Abas bloğu ortalı ve kırmızı çerçeveli.
+   Küçük yazı boyu: ana rakamın ~%25-30'u (okunabilir kalsın diye en az 10px).
+   ========================================================================= */
+.hesapla-kutu.hesapla-kutu--sepet .hc-grid-tek { grid-template-columns: 1fr; }
+
+.hesapla-kutu.hesapla-kutu--sepet .hc-kutu--liste {
+  position: relative;
+  background: #ffffff;
+  height: 74px; min-height: 74px;
+  overflow: visible;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-sol {
+  position: absolute;
+  left: 8px; bottom: 4px;
+  display: flex; align-items: baseline; gap: 4px;
+  margin: 0; padding: 0;
+  font-size: 10px; font-weight: 800; line-height: 1;
+  white-space: nowrap;
+  z-index: 2;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-sol .hc-mini-etiket,
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-sol .hc-mini-deger { font-size: 10px; font-weight: 800; line-height: 1; }
+/* DİP: kırmızı harf + rakam */
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-dip,
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-dip .hc-mini-etiket { color: #d4141e; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-kutu .hc-mini-dip input {
+  order: 0; display: inline-block !important;
+  width: 8ch !important; min-width: 0; height: auto; min-height: 0;
+  margin: 0; padding: 0; border: 0; background: transparent;
+  font-size: 10px !important; font-weight: 800 !important; line-height: 1 !important;
+  color: #d4141e !important; text-align: left !important;
+  -moz-appearance: textfield; appearance: textfield;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-dip input::-webkit-outer-spin-button,
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-dip input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* NET EURO: tek satır panel, içinde NET TL (beyaz, sol alt) */
+.hesapla-kutu.hesapla-kutu--sepet .hc-turuncu-kart.hc-net-euro { position: relative; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-nettl,
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-nettl .hc-mini-etiket,
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-nettl .hc-mini-deger { color: #ffffff; }
+
+/* Rakam sonundaki EURO / TL birim yazıları kalktı */
+.hesapla-kutu.hesapla-kutu--sepet .hc-turuncu-birim { display: none !important; }
+
+/* Ürün adı + kodlar: ortalı, kırmızı çerçeveli */
+.hesapla-kutu.hesapla-kutu--sepet .hp-baslik-sol {
+  text-align: center;
+  border: 2px solid #d4141e;
+  border-radius: 10px;
+  padding: 3px 8px 4px;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hp-baslik-sol .hesapla-baslik,
+.hesapla-kutu.hesapla-kutu--sepet .hp-baslik-sol .hesapla-kod { text-align: center; }
+
+
+/* =========================================================================
+   04.12.2026 (3) — HESAPLA PENCERESİ: RAKAM BOYLARI + DÖVİZ PANELİ (Abdullah onayı — mockup üzerinden)
+   1) Liste, Adet, Toplam EUR, Fatura Toplam: aynı rakam boyu/kalınlığı (26px).
+      (Fatura çok büyük tutarda sığmazsa hesapla-popup.js degerleriSigdir() yalnız o rakamı küçültür.)
+   2) İSKONTO ve NET EURO rakamı +%30 (31.2 → 40.6px / 31.3 → 40.7px); PANEL BOYU SABİT
+      (74px / 68px) — büyüme etiket-rakam arası boşluktan alındı.
+   3) Günün Döviz Kurları paneli (yalnız cart.html): 67.5px → 48.6px (-%28); başlık 2 satır, küçük yazı;
+      EUR/USD etiket ve rakamları küçüldü. Üst sabit alan yüksekliği otomatik ölçüldüğü için
+      (ust-sabit-olcum.js) pencere de kendiliğinden yukarı kayar.
+   ========================================================================= */
+.hesapla-kutu.hesapla-kutu--sepet #hpListeFiyat,
+.hesapla-kutu.hesapla-kutu--sepet #hpAdet,
+.hesapla-kutu.hesapla-kutu--sepet #hpToplamEuro,
+.hesapla-kutu.hesapla-kutu--sepet #hpFaturaToplam {
+  font-size: 26px !important; font-weight: 800 !important; line-height: 1.05 !important;
+}
+
+.hesapla-kutu.hesapla-kutu--sepet .hc-kutu--isk { gap: 0 !important; justify-content: center !important; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-kutu--isk #hpIskonto {
+  font-size: 40.6px !important; line-height: .95 !important;
+  height: 40px !important; min-height: 0 !important; margin: 0 !important;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hc-kutu--isk .hc-kutu-etiket {
+  min-height: 0 !important; padding: 0 !important; line-height: 1 !important; margin-bottom: 1px;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hc-turuncu-kart.hc-net-euro { justify-content: center !important; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-net-euro .hc-turuncu-etiket { margin: 0 !important; line-height: 1 !important; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-net-euro #hpIskontoluFiyat {
+  font-size: 40.7px !important; line-height: .95 !important; height: 40px !important; margin: 0 !important;
+}
+
+body.cart-sayfa #hpKurRozetBtn.kur-ust-satir { min-height: 0 !important; height: 48.6px !important; }
+body.cart-sayfa #hpKurRozetBtn .dv-sabit,
+body.cart-sayfa #hpKurRozetBtn .dv-kart { height: 48.6px !important; min-height: 0 !important; }
+body.cart-sayfa #hpKurRozetBtn .dv-mobil-baslik {
+  font-size: 10px !important; line-height: 1.12 !important;
+  padding: 3px 6px !important; height: 100% !important; box-sizing: border-box; align-items: center;
+}
+body.cart-sayfa #hpKurRozetBtn .dv-mobil-baslik .dv-logo { font-size: 10.5px !important; }
+body.cart-sayfa #hpKurRozetBtn .dv-mobil-baslik span { white-space: nowrap; }
+body.cart-sayfa #hpKurRozetBtn .dv-btn { width: 17px !important; height: 17px !important; font-size: 9.5px !important; min-width: 0 !important; padding: 0 !important; }
+body.cart-sayfa #hpKurRozetBtn .dv-kutu { height: 100% !important; gap: 0 !important; }
+body.cart-sayfa #hpKurRozetBtn .dv-kod { font-size: 10px !important; }
+body.cart-sayfa #hpKurRozetBtn .dv-bayrak { font-size: 13px !important; }
+body.cart-sayfa #hpKurRozetBtn .dv-kur { font-size: 17.5px !important; line-height: 1.05 !important; }

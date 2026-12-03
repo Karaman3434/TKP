@@ -1,5 +1,5 @@
 /*
-  katalog-data.js — VERSİYON: TKP.04.12.26-00:21.1704 — Katalog (PDF) verisi
+  katalog-data.js — VERSİYON: TKP.04.12.26-00:52.1705 — Katalog (PDF) verisi
   ======================================
   EKLENDİ (03.12.2026, Abdullah onayı — "Katalog tuşu"): Her yıl değişen
   WEICON PDF kataloğu programa (bu cihaza) yüklenir; Ürün Bul'da bulunan
@@ -377,12 +377,17 @@ var KatalogData = (function(){
         if(kod){
           var dx = Math.max(k.x - (kod.x + kod.w), kod.x - (k.x + k.w), 0);
           var dy = Math.max(k.y - (kod.y + kod.h), kod.y - (k.y + k.h), 0);
-          puan = Math.sqrt(dx*dx + dy*dy) - 0.35 * Math.sqrt(a);
+          puan = Math.sqrt(dx*dx + dy*dy) - (sf[i] ? 0.35 : 0.1) * Math.sqrt(a);
         } else {
           puan = -a;                                         // kod konumu yoksa (isim eşleşmesi): en büyük uygun resim
         }
-        if(!sf[i]) return;                                   // yalnız ürün (arka planı kesilmiş/şeffaf) resimleri; uygulama fotoğrafları gösterilmez
-        if(!en || puan < en.puan) en = {k: k, puan: puan, seffaf: true};
+        if(!sf[i]){
+          // Ürün (kesme) resmi yoksa: koda en yakın düzgün oranlı fotoğraf (uygulama/ürün fotoğrafı) yedek olarak
+          var oran = k.w / k.h;
+          if(a < 8000 || oran < 0.4 || oran > 2.5) return;
+          puan += 100000;
+        }
+        if(!en || puan < en.puan) en = {k: k, puan: puan, seffaf: sf[i]};
       });
       return en ? {k: en.k, seffaf: en.seffaf} : null;
     });

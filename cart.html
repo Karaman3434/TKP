@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.04.12.26-00:21.1704 — cart.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.04.12.26-01:05.1706 — cart.html -->
 <!--
   27.10.2026 PERFORMANS KAZANIMI: html2canvas'ın bu sayfada en baştan
   yüklenen statik <script> etiketi kaldırıldı — artık cart-render.js'teki
@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="calc-style.css?v=WG.011126.1022.1262">
 <link rel="stylesheet" href="belge-style.css?v=TKP.03.12.26-14:32.1694">
 <link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
-<link rel="stylesheet" href="cart-style.css?v=TKP.04.12.26-00:21.1704">
+<link rel="stylesheet" href="cart-style.css?v=TKP.04.12.26-01:05.1706">
 <link rel="stylesheet" href="detail-style.css?v=TKP.11.11.26-15:39.1570">
 <!-- YENİ (12.10.2026, Abdullah onayı) — Belge Önizleme'de onaylanan açık
      gri zemin + türe-özel rozet renk tasarımı Sepet tablosuna taşındı.
@@ -235,36 +235,35 @@
 
       <div id="hpGecmisAlimIpucu" class="gecmis-alim-ipucu" hidden></div>
 
+      <!-- DÜZEN (04.12.2026, Abdullah onayı): DİP fiyat ayrı panel olmaktan çıktı → Liste Fiyatı
+           panelinin içinde, alt satırın soluna küçük "DİP" + rakam (kırmızı). Adet onun yanına geldi,
+           İskonto tek başına. NET TL ayrı panel olmaktan çıktı → NET EURO panelinin içinde alt satırın
+           soluna "NET TL" + rakam. Tüm id'ler (hpListeFiyat, hpDipFiyat, hpAdet, hpIskonto,
+           hpIskontoluFiyat, hpTlBirimFiyat) AYNEN; hesaplama JS'i değişmedi. -->
       <div class="hc-grid-2">
-        <div class="hc-kutu">
+        <div class="hc-kutu hc-kutu--liste">
           <div class="hc-kutu-etiket">Liste Fiyatı (EUR)</div>
           <input type="number" step="0.01" id="hpListeFiyat" value="0">
+          <label class="hc-mini-sol hc-mini-dip"><span class="hc-mini-etiket">DİP</span><input type="number" step="0.01" id="hpDipFiyat" value="0" aria-label="Dip (Maliyet) EUR"></label>
         </div>
-        <div class="hc-kutu">
-          <input type="number" step="0.01" id="hpDipFiyat" value="0">
-          <div class="hc-kutu-etiket">Dip (Maliyet) (EUR)</div>
-        </div>
-      </div>
-
-      <div class="hc-grid-2">
         <div class="hc-kutu">
           <div class="hc-kutu-etiket">Adet</div>
           <input type="number" step="1" min="1" id="hpAdet" value="1">
         </div>
+      </div>
+
+      <div class="hc-grid-2 hc-grid-tek">
         <div class="hc-kutu hc-kutu--isk">
           <input type="number" step="0.1" id="hpIskonto" value="0">
           <div class="hc-kutu-etiket">İskonto (%)</div>
         </div>
       </div>
 
-      <div class="hc-grid-2">
+      <div class="hc-grid-2 hc-grid-tek">
         <div class="hc-turuncu-kart hc-net-euro">
           <div class="hc-turuncu-etiket">NET BİRİM FİYAT EURO</div>
           <div class="hc-turuncu-deger" id="hpIskontoluFiyat">-</div>
-        </div>
-        <div class="hc-turuncu-kart hc-net-tl">
-          <div class="hc-turuncu-etiket">NET BİRİM FİYAT TL</div>
-          <div class="hc-turuncu-deger" id="hpTlBirimFiyat">-</div>
+          <div class="hc-mini-sol hc-mini-nettl"><span class="hc-mini-etiket">NET TL</span><span class="hc-mini-deger" id="hpTlBirimFiyat">-</span></div>
         </div>
       </div>
 
@@ -477,7 +476,7 @@
 <script src="kur-panel.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="cart-render.js?v=TKP.03.12.26-14:02.1692"></script>
 <!-- EKLENDİ (03.12.2026, Abdullah onayı): Katalog (PDF) düğmesi — veri + görüntüleyici urun-arama.js'ten ÖNCE yüklenir. -->
-<script src="katalog-data.js?v=TKP.04.12.26-00:21.1704"></script>
+<script src="katalog-data.js?v=TKP.04.12.26-00:52.1705"></script>
 <script src="katalog-goruntuleyici.js?v=TKP.03.12.26-19:50.1700"></script>
 <script src="urun-arama.js?v=TKP.03.12.26-19:50.1700"></script>
 <script src="hesapla-popup.js?v=TKP.04.12.26-00:21.1704"></script>
