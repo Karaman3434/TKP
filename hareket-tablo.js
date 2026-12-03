@@ -1,5 +1,5 @@
 /*
-  hareket-tablo.js — TKP.03.12.26-12:53.1688
+  hareket-tablo.js — TKP.03.12.26-14:32.1694
   (önceki: TKP.21.11.26-21:35.1671)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
@@ -224,14 +224,14 @@ var HareketTablo = (function(){
     var basHucreler = "";
     if(basit){
       colgroup = "<colgroup><col style='width:46%;'><col style='width:12%;'><col style='width:19%;'><col style='width:23%;'></colgroup>";
-      basHucreler = "<th style='width:46%;'>ÜRÜN BİLGİSİ</th><th style='width:12%;'>ADET</th><th style='width:19%;'>NET</th><th style='width:23%;'>TOPLAM</th>";
+      basHucreler = "<th style='width:46%;'>ÜRÜN BİLGİSİ</th><th style='width:12%;'>ADET</th><th style='width:19%;'>NET<span class='belge-net-alt'>BİRİM FİYAT</span></th><th style='width:23%;'>TOPLAM</th>";
     } else if(primGizli){
       // 8 sütunlu referans ölçüsünden PRİM sütunu çıkarılarak kalan oranlar normalize edildi.
-      colgroup = "<colgroup><col style='width:4.02%;'><col style='width:33.24%;'><col style='width:10.42%;'><col style='width:11.79%;'><col style='width:11.19%;'><col style='width:14.44%;'><col style='width:14.88%;'></colgroup>";
-      basHucreler = "<th style='width:4.02%;'></th><th style='width:33.24%;'>ÜRÜN BİLGİSİ</th><th style='width:10.42%;'>ADET</th><th style='width:11.79%;'>LİSTE</th><th style='width:11.19%;'>İSK</th><th style='width:14.44%;'>NET</th><th style='width:14.88%;'>TOPLAM</th>";
+      colgroup = "<colgroup><col style='width:4.02%;'><col style='width:31.28%;'><col style='width:10.42%;'><col style='width:11.79%;'><col style='width:11.19%;'><col style='width:16.4%;'><col style='width:14.88%;'></colgroup>";
+      basHucreler = "<th style='width:4.02%;'></th><th style='width:31.28%;'>ÜRÜN BİLGİSİ</th><th style='width:10.42%;'>ADET</th><th style='width:11.79%;'>LİSTE</th><th style='width:11.19%;'>İSK</th><th style='width:16.4%;'>NET<span class='belge-net-alt'>BİRİM FİYAT</span></th><th style='width:14.88%;'>TOPLAM</th>";
     } else {
-      colgroup = "<colgroup><col style='width:3.57%;'><col style='width:29.53%;'><col style='width:9.26%;'><col style='width:10.48%;'><col style='width:9.94%;'><col style='width:12.83%;'><col style='width:13.22%;'><col style='width:11.17%;'></colgroup>";
-      basHucreler = "<th style='width:3.57%;'>SR</th><th style='width:29.53%;'>ÜRÜN BİLGİSİ</th><th style='width:9.26%;'>ADET</th><th style='width:10.48%;'>LİSTE</th><th style='width:9.94%;'>İSK</th><th style='width:12.83%;'>NET</th><th style='width:13.22%;'>TOPLAM</th><th style='width:11.17%;'>PRİM</th>";
+      colgroup = "<colgroup><col style='width:3.57%;'><col style='width:27.06%;'><col style='width:9.26%;'><col style='width:10.48%;'><col style='width:9.94%;'><col style='width:15.3%;'><col style='width:13.22%;'><col style='width:11.17%;'></colgroup>";
+      basHucreler = "<th style='width:3.57%;'>SR</th><th style='width:27.06%;'>ÜRÜN BİLGİSİ</th><th style='width:9.26%;'>ADET</th><th style='width:10.48%;'>LİSTE</th><th style='width:9.94%;'>İSK</th><th style='width:15.3%;'>NET<span class='belge-net-alt'>BİRİM FİYAT</span></th><th style='width:13.22%;'>TOPLAM</th><th style='width:11.17%;'>PRİM</th>";
     }
     return "<div class='data-table-container'><table class='belge-urun-tablo" + (basit ? " belge-urun-tablo--basit" : "") + (ekSinif ? " " + ekSinif : "") + "'>"
       + colgroup

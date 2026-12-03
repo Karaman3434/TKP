@@ -1,4 +1,4 @@
-/* belge-style.css — TKP.03.12.26-13:37.1691
+/* belge-style.css — TKP.03.12.26-14:32.1694
    GÜNCELLEME (04.11.2026, Abdullah onayı): BEDELSİZ satır — .belge-bdl-yazi
    (kırmızı BEDELSİZ) ve .belge-td-bdl-iptal/.belge-bdl-cizgi (boş hücre + kırmızı çizgi).
    (önceki: TKP.11.11.26-19:45.1581)
@@ -1603,3 +1603,8 @@
 .belge-urun-tablo tbody td .belge-td-sayi,
 .belge-urun-tablo tbody td .belge-td-birim { text-align:center!important; margin-left:auto!important; margin-right:auto!important; }
 .belge-urun-tablo tbody td { font-variant-numeric: tabular-nums; }
+
+/* NET BAŞLIĞI ALT ETİKETİ (03.12.2026, Abdullah onayı — mockup 17, Öneri B): NET'in altında, NET puntosunun %60'ı kadar "BİRİM FİYAT" —
+   müşteri NET rakamının birim fiyat olduğunu anlasın. Tüm tablolarda (Son İşlemler, Ürün Bul, Sepet, Hesapla, Gönder, Mail/WhatsApp önizleme ve PNG)
+   tek kaynaktan (hareket-tablo.js urunTablosuHtml) gelir; punto em ile başlığa bağlıdır. */
+.belge-urun-tablo thead th .belge-net-alt{display:block;font-size:.6em;font-weight:800;line-height:1.1;margin-top:2px;letter-spacing:-.1px;white-space:nowrap;color:#fff}
