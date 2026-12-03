@@ -1,5 +1,5 @@
 /*
-  hareket-tablo.js — TKP.03.12.26-10:42.1684
+  hareket-tablo.js — TKP.03.12.26-11:19.1685
   (önceki: TKP.21.11.26-21:35.1671)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
@@ -438,7 +438,7 @@ var HareketTablo = (function(){
   // TESLİMAT ADRESİ (boş/sadece boşluk) ve NOT (metni boş olan kayıtlar)
   // HİÇ basılmaz. SADECE send-render.js'in Mail/WhatsApp önizleme ve giden
   // görsel çağrıları geçer; Cari Kart/Sepet/Belge Önizleme etkilenmez.
-  function cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, yetkiliListesi, koduGizle, teslimatBossaGizle, bosBlokGizle, ekKosulHtml, islemTablosu){
+  function cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, yetkiliListesi, koduGizle, teslimatBossaGizle, bosBlokGizle, ekKosulHtml, islemTablosu, ustKod){
     if(bosBlokGizle){
       teslimatBossaGizle = true;
       if(teslimatAdr && !String(teslimatAdr).trim()) teslimatAdr = "";
@@ -465,7 +465,7 @@ var HareketTablo = (function(){
     // koduGizle=true (Mail/WhatsApp görseli) → cari kodu yok ve etkileşim tuşları (kopyala) basılmaz.
     var etkilesim = !koduGizle;
     var isimHtml = (typeof MusteriSeridi !== "undefined")
-      ? MusteriSeridi.html(musteri, {koduGizle: koduGizle, islemTablosu: !!islemTablosu})
+      ? MusteriSeridi.html(musteri, {koduGizle: koduGizle, islemTablosu: !!islemTablosu, ustKod: ustKod || ""})
       : "<div class='ck-isim-satir'><b class='ck-isim-nokta'>•</b> " + htmlEsc(musteri.ad) + "</div>";
     var ikonVarMi = (typeof IkonSvg !== "undefined");
     function ik(ad, sinif){ return "<span class='" + sinif + "' aria-hidden='true'>" + (ikonVarMi ? IkonSvg.svg(ad) : "") + "</span>"; }

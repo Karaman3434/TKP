@@ -1,4 +1,4 @@
-/* send-style.css — TKP.15.11.26-23:14.1652 — aynı kural: gradyan/gölge yığılması yok.
+/* send-style.css — TKP.03.12.26-11:19.1685 — aynı kural: gradyan/gölge yığılması yok.
    GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim açılır listesi + Mail/WhatsApp/Tablo
    önizleme pencereleri kenardan kenara (dosya sonundaki iki blok). */
 
@@ -1908,3 +1908,11 @@ body.as-drawer-kilit { overflow: hidden; }
 #belgeGorselAlani table.belge-urun-tablo--giden tbody td.belge-td-toplam .belge-bdl-yazi{display:block!important;position:relative!important;width:100%!important;margin:0!important;padding:0!important;text-align:center!important;white-space:nowrap!important;line-height:1.05!important;transform:translateY(-1px)!important;}
 #belgeGorselAlani table.belge-urun-tablo--giden tbody td.belge-td-toplam:has(.belge-bdl-yazi){position:relative!important;text-align:center!important;vertical-align:middle!important;}
 #belgeGorselAlani table.belge-urun-tablo--giden tbody td.belge-td-toplam:has(.belge-bdl-yazi)::after{content:""!important;position:absolute!important;left:30%!important;right:30%!important;top:50%!important;height:1px!important;background:rgba(0,0,0,.2)!important;}
+
+/* 03.12.2026 (Abdullah onayı — mockup 10): Mail önizlemesinde İNCE "Engomu-Abbas Kodu" giriş paneli (tarih satırı ile müşteri şeridi arasında).
+   Yalnız giriş içindir; mail görselinin (PNG) içine girmez. */
+.eak-panel{display:flex;align-items:center;gap:6px;margin:4px 0;padding:2px 8px;border:1.5px solid #6d4bc3;border-radius:8px;background:#f1ecfc}
+.eak-panel label{flex:none;font-size:11.5px;font-weight:800;color:#4b2fa0;white-space:nowrap}
+.eak-panel .eak-giris{flex:1;min-width:0;height:22px;margin:0;border:1.5px solid #b8a6ea;border-radius:6px;background:#fff;padding:0 7px;font-size:13px;font-weight:700;color:#1b1b2f;box-sizing:border-box}
+.eak-panel .eak-sil{flex:none;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:#e4dcf7;color:#4b2fa0;font-size:10px;font-weight:800;line-height:18px;text-align:center;cursor:pointer}
+.eak-panel .eak-sil[hidden]{display:none}

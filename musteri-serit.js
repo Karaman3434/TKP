@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.02.12.26-23:53.1678
+  musteri-serit.js — TKP.03.12.26-11:19.1685
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -44,7 +44,7 @@ var MusteriSeridi = (function(){
   function html(musteri, opts){
     if(!musteri) return "";
     opts = opts || {};
-    return kart(musteri, {koduGizle: opts.koduGizle, ok: !!opts.islemTablosu, tikla: !!opts.islemTablosu});
+    return kart(musteri, {koduGizle: opts.koduGizle, ok: !!opts.islemTablosu, tikla: !!opts.islemTablosu, ustKod: opts.ustKod});
   }
 
   // ================================================================ YENİ MÜŞTERİ ŞERİDİ KARTI (02.12.2026, Abdullah'ın fotoğraflı tasarımı)
@@ -62,6 +62,8 @@ var MusteriSeridi = (function(){
     + ".ms-kart-kod{flex:none;background:#c8202a;border:1.5px solid #9d1820;border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px;line-height:1.1;letter-spacing:.2px;color:#fff}"
     + ".ms-kart-ay{flex:none;width:1.5px;align-self:stretch;background:rgba(255,255,255,.55)}"
     + ".ms-kart-m{flex:1 1 auto;min-width:0}"
+    + ".ms-kart-ust{font-size:10.5px;font-weight:700;letter-spacing:.2px;line-height:1.1;margin-bottom:2px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    + ".ms-kart-ust b{font-weight:800;letter-spacing:.5px}"
     + ".ms-kart-ad{font-size:17px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".ms-kart-konum{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden}"
     + ".ms-kart-konum span{overflow:hidden;text-overflow:ellipsis}"
@@ -82,7 +84,11 @@ var MusteriSeridi = (function(){
     var kod = (musteri.id && !opts.koduGizle) ? "<span class='ms-kart-kod'>" + esc(musteri.id) + "</span><span class='ms-kart-ay'></span>" : "";
     return "<div class='ms-kart" + (opts.tikla ? " ms-kart--tikla" : "") + "'" + (opts.tikla ? " role='button' tabindex='0' data-ms-tikla='1'" : "") + ">"
       + kod
-      + "<div class='ms-kart-m'><div class='ms-kart-ad'>" + esc(musteri.ad) + "</div>"
+      + "<div class='ms-kart-m'>"
+      // 03.12.2026 (Abdullah onayı): yalnız Mail PNG'de, isteğe bağlı "Engomu-Abbas Kodu" — ismin ÜST satırında, küçük, beyaz.
+      // Hiçbir yerde kaydedilmez; bkz. send-render.js (mailEngomuKodu).
+      + (opts.ustKod ? "<div class='ms-kart-ust'>Engomu-Abbas Kodu: <b>" + esc(opts.ustKod) + "</b></div>" : "")
+      + "<div class='ms-kart-ad'>" + esc(musteri.ad) + "</div>"
       + (konum ? "<div class='ms-kart-konum'>" + ik("pin", "ms-kart-ik") + "<span>" + esc(konum) + "</span></div>" : "") + "</div>"
       + (opts.el ? ik("dokun", "ms-kart-el") : "") + (opts.ok ? ik("sag", "ms-kart-ok") : "")
       + "</div>";

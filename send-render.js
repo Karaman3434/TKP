@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.03.12.26-00:47.1680
+  send-render.js — TKP.03.12.26-11:19.1685
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -293,6 +293,64 @@ function whatsappGidenTarihSaatHtml(tarihMetni){
     + "</div>";
 }
 
+// ============================================================================
+// MAİL İÇİN İSTEĞE BAĞLI "ENGOMU-ABBAS KODU" (03.12.2026, Abdullah onayı — mockup 10/11, Seçenek A)
+// Şirket sistemindeki müşteri kodu. SADECE Mail önizlemesinde elle girilir; girilirse YALNIZ mail PNG'sinde müşteri
+// isminin üst satırında küçük/beyaz basılır. Müşteri kaydına, Cari Karta, Firebase'e veya başka hiçbir yere YAZILMAZ,
+// programın başka yerinde kullanılmaz. Aynı işlemde Cari Kart'a gidip dönülürse kaybolmasın diye sadece bu sekmenin
+// geçici belleğinde (sessionStorage), işlem koduna bağlı tutulur — başka işleme/müşteriye geçmez.
+// ============================================================================
+var MAIL_ENGOMU_ANAHTAR = "weiconv2_mail_engomu_kodu";
+function mailEngomuIslemAnahtari(){
+  try{ return String((sonKaydedilenBelge && sonKaydedilenBelge.kayit && sonKaydedilenBelge.kayit.kod) || ""); }catch(e){ return ""; }
+}
+function mailEngomuKodunuOku(){
+  try{
+    var k = mailEngomuIslemAnahtari(); if(!k) return "";
+    var v = JSON.parse(sessionStorage.getItem(MAIL_ENGOMU_ANAHTAR) || "null");
+    return (v && v.k === k) ? String(v.v || "") : "";
+  }catch(e){ return ""; }
+}
+function mailEngomuKodunuYaz(deger){
+  try{
+    var k = mailEngomuIslemAnahtari(); if(!k) return;
+    deger = String(deger || "").trim().slice(0, 30);
+    if(deger) sessionStorage.setItem(MAIL_ENGOMU_ANAHTAR, JSON.stringify({k: k, v: deger}));
+    else sessionStorage.removeItem(MAIL_ENGOMU_ANAHTAR);
+  }catch(e){}
+}
+// Mail önizlemesindeki ince giriş paneli (tarih/tür satırı ile müşteri şeridi arasında). PNG'ye GİRMEZ (PNG ayrı üretilir).
+function mailEngomuPaneliHtml(){
+  var d = mailEngomuKodunuOku();
+  return "<div class='eak-panel' id='mailEngomuPanel'><label for='mailEngomuKodu'>Engomu-Abbas Kodu:</label>"
+    + "<input type='text' id='mailEngomuKodu' class='eak-giris' maxlength='30' autocomplete='off' autocapitalize='off' spellcheck='false' value=\"" + htmlEsc(d).replace(/"/g, "&quot;") + "\">"
+    + "<button type='button' class='eak-sil' id='mailEngomuSil' aria-label='Kodu sil'" + (d ? "" : " hidden") + ">&#10005;</button></div>";
+}
+document.addEventListener("input", function(ev){
+  try{
+    var h = ev.target;
+    if(!h || h.id !== "mailEngomuKodu") return;
+    mailEngomuKodunuYaz(h.value);
+    var sil = document.getElementById("mailEngomuSil"); if(sil) sil.hidden = !h.value.trim();
+    // önizlemedeki şeritte (yeniden çizmeden, odak kaybolmasın diye) satırı anında güncelle
+    var m = document.querySelector("#mailOnizlemeTablo .ms-kart-m"); if(!m) return;
+    var ust = m.querySelector(".ms-kart-ust");
+    var v = h.value.trim();
+    if(!v){ if(ust) ust.remove(); return; }
+    if(!ust){ ust = document.createElement("div"); ust.className = "ms-kart-ust"; m.insertBefore(ust, m.firstChild); }
+    ust.innerHTML = "Engomu-Abbas Kodu: <b></b>";
+    ust.querySelector("b").textContent = v;
+  }catch(e){}
+});
+document.addEventListener("click", function(ev){
+  try{
+    var b = ev.target.closest && ev.target.closest("#mailEngomuSil");
+    if(!b) return;
+    var h = document.getElementById("mailEngomuKodu");
+    if(h){ h.value = ""; h.dispatchEvent(new Event("input", {bubbles:true})); h.focus(); }
+  }catch(e){}
+});
+
 function tamOnizlemeHtmlOlustur(musteri, sepet, tip, kur, kdv, kanal, kod){
   var basit = kanal === "whatsapp";
   var tarihStrOnizleme = tarihSaatStr();
@@ -335,12 +393,12 @@ function tamOnizlemeHtmlOlustur(musteri, sepet, tip, kur, kdv, kanal, kod){
     // turu, mockup üzerinden onaylandı): son parametre (true) teslimat
     // adresi girilmemişse bu canlı önizlemede de bloğu hiç göstermez; cari
     // kodu (koduGizle=false) eskisi gibi görünmeye devam eder.
-    musteriBlokHtml = HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, false, true, true, null, true);
+    musteriBlokHtml = HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, false, true, true, null, true, kanal === "mail" ? mailEngomuKodunuOku() : "");
     // 15.11.2026 (Abdullah isteği): İşlem hareket etiketi + tarih/saat paneli
     // artık Gönder canlı önizlemesinde de (kanal yok) Mail önizleme ve maile
     // giden görselle AYNI: müşteri cari isminin ÜST satırında.
     html = HareketTablo.islemHareketHtml(tip, new Date())
-      + "<div class='belge-kart-ayrac'></div>"
+      + (kanal === "mail" ? mailEngomuPaneliHtml() : "<div class='belge-kart-ayrac'></div>")
       + musteriBlokHtml
       + "<div class='belge-kart-ayrac'></div>"
       + "<div class='belge-kart belge-kart--urun-cerceveli'>";
@@ -531,7 +589,7 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
       // Eski işlem paneli müşteri kartının altından kaldırılır.
       cariBaslikHtml = HareketTablo.islemHareketHtml(tip, tarihStr)
         + "<div class='belge-kart-ayrac'></div>"
-        + HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, true, true, true, null, true);
+        + HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, true, true, true, null, true, mailEngomuKodunuOku());
       cariGovdeHtml = "";
     } else {
       cariBaslikHtml = HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, true, true, true);
