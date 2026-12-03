@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.03.12.26-00:47.1680
+  cart-render.js — TKP.03.12.26-14:02.1692
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1284,7 +1284,12 @@ function musterisizTabloGonder(kanal){
             genelToplam: CartData.genelToplam(kur, kdv).toplamEuro
           });
       }
+      // 03.12.2026 (Abdullah isteği): WhatsApp görselinde üst ve alt panel kenarda kesik duruyordu — yakalama sırasında üst/alta 8px boşluk.
+      var oncekiPadding = alan.style.padding, oncekiBoxSizing = alan.style.boxSizing, oncekiYukseklik = alan.style.height;
+      if(kanal === "whatsapp"){ alan.style.boxSizing = "border-box"; alan.style.padding = "8px 0"; alan.style.height = "auto"; }
+      function yakalamaBoslugunuGeriAl(){ alan.style.padding = oncekiPadding; alan.style.boxSizing = oncekiBoxSizing; alan.style.height = oncekiYukseklik; }
       html2canvas(alan, {backgroundColor:"#ffffff", scale:2}).then(function(canvas){
+        yakalamaBoslugunuGeriAl();
         canvas.toBlob(function(blob){
           if(!blob){ hataGoster("Görsel oluşturulamadı."); return; }
           var dosya = new File([blob], "WEICON_Fiyat_Bilgisi.png", {type:"image/png"});
@@ -1317,7 +1322,7 @@ function musterisizTabloGonder(kanal){
             musterisizSepetiSifirla();
           }
         }, "image/png");
-      }).catch(function(){ hataGoster("Görsel oluşturulamadı."); });
+      }).catch(function(){ yakalamaBoslugunuGeriAl(); hataGoster("Görsel oluşturulamadı."); });
     });
   }catch(e){ hataGoster("Tablo gönderimi başarısız: " + e.message); }
 }

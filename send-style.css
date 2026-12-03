@@ -1,4 +1,4 @@
-/* send-style.css — TKP.03.12.26-13:37.1691 — aynı kural: gradyan/gölge yığılması yok.
+/* send-style.css — TKP.03.12.26-14:02.1692 — aynı kural: gradyan/gölge yığılması yok.
    GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim açılır listesi + Mail/WhatsApp/Tablo
    önizleme pencereleri kenardan kenara (dosya sonundaki iki blok). */
 
@@ -1918,7 +1918,7 @@ body.as-drawer-kilit { overflow: hidden; }
 .eak-panel .eak-ekle:disabled{background:#b9b3c9;cursor:default}
 
 /* WHATSAPP GÖRSELİ — müşteri ismi paneli (03.12.2026): tarih/saat panelinin altında, ortalı; kod yok. */
-.whatsapp-giden-musteri{margin:6px 0 0}
+.whatsapp-giden-musteri{margin:6px 0 8px}
 .whatsapp-giden-musteri .ms-kart{justify-content:center;padding:8px 14px}
 .whatsapp-giden-musteri .ms-kart-m{flex:0 1 auto;max-width:100%;text-align:center}
 .whatsapp-giden-musteri .ms-kart-ad{text-align:center}

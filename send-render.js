@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.03.12.26-13:37.1691
+  send-render.js — TKP.03.12.26-14:02.1692
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -735,6 +735,9 @@ function belgeGorseliniOlustur(kanal, callback){
         yakalama.style.opacity = "0.001";
         yakalama.style.pointerEvents = "none";
         yakalama.style.backgroundColor = "#ffffff";
+        // 03.12.2026 (Abdullah isteği): WhatsApp görselinde en üstteki FİYAT TEKLİFİ paneli ve en alttaki GENEL TOPLAM paneli görselin kenarında
+        // kesik duruyordu — üst ve alta küçük boşluk (yanlar aynı, 1px).
+        if(kanal === "whatsapp"){ yakalama.style.boxSizing = "border-box"; yakalama.style.padding = "8px 0"; }
         document.body.appendChild(yakalama);
 
         function yakalamayiTemizle(){
