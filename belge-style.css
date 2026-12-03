@@ -1,4 +1,4 @@
-/* belge-style.css — TKP.21.11.26-21:35.1671
+/* belge-style.css — TKP.03.12.26-13:37.1691
    GÜNCELLEME (04.11.2026, Abdullah onayı): BEDELSİZ satır — .belge-bdl-yazi
    (kırmızı BEDELSİZ) ve .belge-td-bdl-iptal/.belge-bdl-cizgi (boş hücre + kırmızı çizgi).
    (önceki: TKP.11.11.26-19:45.1581)
@@ -1264,11 +1264,25 @@
   color: #fff !important;
   font-weight: 900 !important;
 }
-.belge-urun-tablo tbody td:nth-child(6) .rozet-net,
-.belge-urun-tablo--basit tbody td:nth-child(3) .rozet-net {
+.belge-urun-tablo tbody td:nth-child(6) .rozet-net {
   background: var(--urun-net-bg) !important;
   color: #fff !important;
   text-align: center !important;
+}
+/* WHATSAPP TABLOSU (03.12.2026, Abdullah onayı): NET yeşili hücrenin TAMAMINI doldurur (Mail tablosundaki gibi) — eskiden yalnız rakamın
+   etrafında küçük bir yeşil kutu vardı, hücrede boşluk kalıyordu. Rakam konumu aynı (hücre üst boşluğu sayisal-hucre-ortak.css'te).
+   İki ve daha fazla ürün olduğunda alt alta gelen yeşil hücreler birbirine karışmasın diye satırlar arasında ince beyaz çizgi var. */
+.belge-urun-tablo.belge-urun-tablo--basit tbody tr:not(.hareket-satir--sari):not(.hareket-satir--yesil) td:nth-child(3),
+.belge-urun-tablo.belge-urun-tablo--basit tbody td:nth-child(3) {
+  background: var(--urun-net-bg) !important;
+}
+.belge-urun-tablo--basit tbody td:nth-child(3) .rozet-net {
+  background: transparent !important;
+  color: #fff !important;
+  text-align: center !important;
+}
+.belge-urun-tablo.belge-urun-tablo--basit tbody tr + tr td:nth-child(3) {
+  border-top: 2px solid #fff !important;
 }
 .belge-urun-tablo tbody td:nth-child(6) .rozet-net .belge-net-tl {
   font-size: 9px !important;

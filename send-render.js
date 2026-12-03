@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.03.12.26-13:32.1690
+  send-render.js — TKP.03.12.26-13:37.1691
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -612,7 +612,12 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
     cariBaslikHtml = "<div class='whatsapp-giden-hareket-baslik'>"
       + "<div class='whatsapp-giden-tek-panel'><span class='whatsapp-giden-fiyat-teklifi'>FİYAT TEKLİFİ</span>"
       + whatsappGidenTarihSaatHtml(tarihStr)
-      + "</div></div>";
+      + "</div></div>"
+      // 03.12.2026 (Abdullah onayı): müşteri seçiliyse tarih/saat panelinin ALTINDA, tablonun üstünde müşteri ismi paneli.
+      // Yalnız ad + ilçe/il: M-kodu ve Engomu-Abbas kodu WhatsApp'a girmez (koduGizle=true, açık kod verilmiyor).
+      // Müşterisiz hızlı gönderim (cart.html) bu fonksiyonu kullanmaz, orada panel hiç olmaz.
+      + ((musteri && musteri.ad && typeof MusteriSeridi !== "undefined")
+          ? "<div class='whatsapp-giden-musteri'>" + MusteriSeridi.html(musteri, {koduGizle: true, ustKod: ""}) + "</div>" : "");
     cariGovdeHtml = "";
   } else {
     // BİRLEŞİK CARİ KUTUSU (27.09.2026): giden görsel de artık Cari Bilgi
