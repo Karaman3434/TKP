@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.11.11.26-18:32.1577
+  home-takvim-render.js — TKP.03.12.26-17:23.1696
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -408,7 +408,7 @@
       if(islemler.length){
         h += "<div class='ht-ayrac'>İŞLEMLER</div>";
         islemler.forEach(function(k){
-          h += "<div class='ht-d-kayit ht-d-islem'><i>" + hhmm(k.ts) + "</i><span class='ht-d-ad'><b>" + kodAd(k.musteriId, k.musteri || "-") + "</b> · " + esc(k.tipAd) + (k.kod ? " " + esc(k.kod) : "") + "</span></div>";
+          h += "<div class='ht-d-kayit ht-d-islem'><i>" + hhmm(k.ts) + "</i><span class='ht-d-ad'><b>" + kodAd(k.musteriId, k.musteri || "-") + "</b> · <b class='ht-tip ht-tip--" + esc(k.tip) + "'>" + esc(k.tipAd) + "</b>" + (k.kod ? " " + esc(k.kod) : "") + "</span></div>";
         });
       }
       var odemeler = odemeGunleri()[a] || [];

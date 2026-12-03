@@ -1,4 +1,4 @@
-/* home-takvim-style.css — TKP.13.11.26-22:10.1620
+/* home-takvim-style.css — TKP.03.12.26-17:23.1696
    ANA SAYFA TAKVİMİ (05.11.2026, Abdullah onayı — mockup onaylandı).
    Ürün görselinin yerine geçen aylık takvim + gün temas paneli (yukarı açılır)
    + not defteri penceresi. Tüm sınıflar "ht-" önekli.
@@ -174,6 +174,13 @@
 .ht-d-ad { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ht-d-islem { color: #6a7686; font-size: 13px; }
 .ht-d-islem b { color: #44505f; font-weight: 700; }
+/* İŞLEM KISA KODLARI RENKLİ (03.12.2026, Abdullah): SİP / F.TEK / P.FAT / NUM kendi tür renginde (programdaki tür renkleriyle aynı:
+   sipariş mavi, fiyat teklifi yeşil, proforma mor, numune kahve). */
+.ht-d-islem b.ht-tip { font-weight: 800; }
+.ht-d-islem b.ht-tip--siparis  { color: #3569b8; }
+.ht-d-islem b.ht-tip--teklif   { color: #0e6b34; }
+.ht-d-islem b.ht-tip--proforma { color: #8e44ad; }
+.ht-d-islem b.ht-tip--numune   { color: #b7601f; }
 .ht-d-bos { color: #a8b3c2; font-style: italic; }
 .ht-mk { width: 17px; height: 17px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .ht-mk svg { width: 11px; height: 11px; fill: #fff; }
