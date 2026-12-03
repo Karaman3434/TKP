@@ -1,5 +1,5 @@
 /*
-  urun-arama.js — TKP.11.11.26-14:20.1566
+  urun-arama.js — TKP.03.12.26-19:28.1699
   GÜNCELLEME (04.11.2026, Abdullah onayı): arama bölümü ikiye bölündü; müşteri paneli
   arama kutusu ile sonuç listesi arasında (uaIzinleriUygula iki bölümü birden gizler).
   GÜNCELLEME (27.10.2026, Abdullah onayı — mini arama özelliği): aşağıdaki
@@ -85,6 +85,15 @@ function uaAramaSatiriDurumunuGuncelle(odaklandiMi){
   }catch(e){}
 }
 
+// Katalog düğmesi HTML'i — katalogda eşleşme yoksa boş döner (düğme görünmez).
+function uaKatalogDugmesi(bilgi, katalogVarMi, idx){
+  if(!katalogVarMi || bilgi.ekstra) return "";
+  var e = null;
+  try{ e = KatalogData.eslestir({ad:bilgi.ad, berta:bilgi.berta, abas:bilgi.abas}); }catch(err){ e = null; }
+  if(!e) return "";
+  return "<button type='button' class='kat-ac-btn" + (e.yontem === "ABAS" ? "" : " kat-ac-btn--isim") + "' data-idx='" + idx + "' title='Katalog sayfasını aç' aria-label='Katalog sayfa " + e.sayfalar[0] + " — aç'>📖 s." + e.sayfalar[0] + "</button>";
+}
+
 function uaSonuclariCiz(){
   try{
     var q = document.getElementById("searchInput").value;
@@ -117,6 +126,11 @@ function uaSonuclariCiz(){
     // hem erişilebilir 🤖 düğmesi tamamen devre dışı kalır, satırın
     // mevcut davranışı (kısa dokunma → WEICON sayfası) DEĞİŞMEDEN çalışır.
     var aiVarMi = uaIzinVarMi("sepetAiAc") && (typeof AiUrunPanel !== "undefined");
+    // EKLENDİ (03.12.2026, Abdullah onayı): KATALOG düğmesi — ürün, yüklenen PDF
+    // katalogda bulunduysa satırın sağ üstünde yeşil "📖 s.N" görünür; dokununca
+    // katalog sayfası program içinde açılır (katalog-goruntuleyici.js). Ürün
+    // hücresinin kendi dokunuşu (WEICON sayfası) DEĞİŞMEDİ.
+    var katalogVarMi = uaIzinVarMi("sepetKatalogAc") && (typeof KatalogData !== "undefined") && (typeof KatalogGoruntuleyici !== "undefined") && KatalogData.hazirMi();
 
     var html = "";
     for(var i=0;i<sonuclar.length;i++){
@@ -136,6 +150,7 @@ function uaSonuclariCiz(){
         + "<td class='product-cell" + (webAcVarMi && !ekMi ? " product-cell--tikla" : "") + "' data-idx='" + idx + "'" + (ekMi ? " data-ek-satir='1'" : "") + " title='" + (webAcVarMi && !ekMi ? "dokununca WEICON sayfası açılır" : "") + "'>"
         + "<div class='tablo-kod'>" + ekRozet + "<span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span> " + htmlEsc(bilgi.berta||"-") + "</span><span class='kod-ayrac' aria-hidden='true'></span><span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span> " + htmlEsc(bilgi.abas||"-") + "</span></div>"
         + "<div class='urun-adi'>" + htmlEsc(bilgi.ad) + "</div>"
+        + uaKatalogDugmesi(bilgi, katalogVarMi, idx)
         + "</td>"
         + "<td class='urun-islem-hucre'><div class='urun-islem-grup'>"
         + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + " €</span>"
@@ -145,6 +160,21 @@ function uaSonuclariCiz(){
         + "</tr>";
     }
     liste.innerHTML = html;
+
+    if(katalogVarMi){
+      liste.querySelectorAll(".kat-ac-btn").forEach(function(btn){
+        var dur = function(e){ e.stopPropagation(); };
+        btn.addEventListener("touchstart", dur, {passive: true});
+        btn.addEventListener("mousedown", dur);
+        btn.addEventListener("pointerdown", dur);
+        btn.onclick = function(e){
+          e.stopPropagation();
+          var realIdx = parseInt(this.getAttribute("data-idx"), 10);
+          var bilgi = ProductData.urunBilgisi(sonuclar.find(function(s){return s.idx===realIdx;}).item);
+          KatalogGoruntuleyici.ac({ad:bilgi.ad, berta:bilgi.berta, abas:bilgi.abas});
+        };
+      });
+    }
 
     // Ürün hücresine dokununca WEICON sayfasını aç (eskiden ayrı 🔗
     // butonuydu — 02.10.2026, Abdullah'ın isteğiyle davranış satıra taşındı).
@@ -428,6 +458,8 @@ document.addEventListener("DOMContentLoaded", function(){
   document.getElementById("btnEkstraSil").onclick = uaEkstraSilTiklandi;
 
   window.addEventListener("istakipAuthHazir", uaIzinleriUygula);
+  // Katalog indeksi (IndexedDB) arama yazıldıktan SONRA hazır olursa listeyi yenile.
+  try{ if(typeof KatalogData !== "undefined") KatalogData.hazirOlunca(function(){ uaSonuclariCiz(); }); }catch(e){}
   uaIzinleriUygula();
   ProductData.katalogDegistiginde(uaSonuclariCiz);
   uaSonuclariCiz();
