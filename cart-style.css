@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.03.12.26-15:25.1695
+  cart-style.css — TKP.04.12.26-00:21.1704
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2044,3 +2044,111 @@ body.cart-sayfa .cart-gecmis-popover > .tip-secim-kutu.mg-kutu{padding:0!importa
 .mg-ol--isk b{color:#e0293b}.mg-ol--net b{color:#0f8a3c}
 .mg-bos{padding:18px 8px;text-align:center;color:#44494f;font-size:15px}
 @media (max-width:380px){.mg-ol b{font-size:16.5px}.mg-kart-ad{font-size:16px}.mg-baslik-ad{font-size:20px}}
+
+
+/* =========================================================================
+   04.12.2026 — HESAPLA PENCERESİ YENİ DÜZEN (Abdullah onayı — mockup üzerinden)
+   Yalnız cart.html (.hesapla-kutu--sepet). Hesaplama/ekleme JS'ine dokunulmaz.
+   1) Paneller arası boşluk 1 mm; turuncu sayfa şeridi ile Günün Döviz Kurları arası 1 mm.
+   2) Ürün adı +%20; Berta (mavi) / Abas (kırmızı) kodları ürün tablosundaki renkte.
+   3) İSK kırmızı, NET EURO yeşil, NET TL beyaz (ürün tablosundaki İSK/NET renkleri).
+   4) SEPETE EKLE: prim panelinin altında tek satır büyük turuncu panel, sepet simgesi sağ uçta.
+   5) Altta ürünün katalog resmi (#hpUrunResim).
+   ========================================================================= */
+body.cart-sayfa #hpKurRozetBtn { margin-top: 1mm !important; }
+body.cart-sayfa #rotaSeridi.cart-islem-etiketi { margin-bottom: 0 !important; }
+
+.hesapla-kutu.hesapla-kutu--sepet {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1mm;
+  padding: 1mm 8px 12px;
+  height: calc(100% - 1mm);
+  max-height: none;
+  border-radius: 14px 14px 0 0;
+  box-sizing: border-box;
+}
+.hesapla-kutu.hesapla-kutu--sepet > * { flex: none; }
+.hesapla-kutu.hesapla-kutu--sepet .hp-baslik-satir { margin-bottom: 1mm; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-grid-2 { gap: 1mm; margin-bottom: 1mm; }
+.hesapla-kutu.hesapla-kutu--sepet .hp-prim { margin-top: 1mm; margin-bottom: 1mm; }
+.hesapla-kutu.hesapla-kutu--sepet .gecmis-alim-ipucu { margin-bottom: 1mm; }
+
+.hesapla-kutu.hesapla-kutu--sepet .hesapla-baslik { font-size: 18px; line-height: 1.15; }
+.hesapla-kutu.hesapla-kutu--sepet .hesapla-kod { font-size: 13.2px; font-weight: 700; color: #5b6b7e; }
+.hesapla-kutu.hesapla-kutu--sepet .hp-kod-b { color: #1769d2; }
+.hesapla-kutu.hesapla-kutu--sepet .hp-kod-a { color: #c4161f; }
+
+/* İSK kırmızı */
+.hesapla-kutu.hesapla-kutu--sepet .hc-kutu--isk {
+  background: #ef454d !important;
+  border-color: #c9262e !important;
+}
+/* NET EURO yeşil / NET TL beyaz */
+.hesapla-kutu.hesapla-kutu--sepet .hc-turuncu-kart.hc-net-euro {
+  background: #07843d !important;
+  border: 2px solid #056a31 !important;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hc-turuncu-kart.hc-net-tl {
+  background: #ffffff !important;
+  border: 2px solid #111 !important;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hc-turuncu-kart.hc-net-tl .hc-turuncu-etiket { color: #4a5b70 !important; text-shadow: none !important; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-turuncu-kart.hc-net-tl .hc-turuncu-deger,
+.hesapla-kutu.hesapla-kutu--sepet .hc-turuncu-kart.hc-net-tl .hc-turuncu-birim { color: #14243a !important; text-shadow: none !important; }
+
+/* SEPETE EKLE — tek satır büyük turuncu panel */
+.hesapla-kutu.hesapla-kutu--sepet #hpBtnListeyeEkle {
+  position: relative;
+  display: flex; flex-direction: row; align-items: center; justify-content: center;
+  width: 100%; height: 58px; min-height: 58px;
+  margin: 0 0 1mm;
+  padding: 0 56px;
+  border: 0; border-radius: 12px;
+  background: linear-gradient(#f4801f, #e0680a) !important;
+  color: #fff;
+  box-shadow: 0 2px 0 #b9540a;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+.hesapla-kutu.hesapla-kutu--sepet #hpBtnListeyeEkle:active { background: linear-gradient(#e0720f, #cc5f08) !important; }
+.hesapla-kutu.hesapla-kutu--sepet #hpBtnListeyeEkle .hp-btn-etiket {
+  font-size: 24px; font-weight: 900; letter-spacing: .6px; line-height: 1;
+}
+.hesapla-kutu.hesapla-kutu--sepet #hpBtnListeyeEkle .hp-sepet-ikon {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px;
+}
+.hesapla-kutu.hesapla-kutu--sepet #hpBtnListeyeEkle .hp-sepet-sayac {
+  top: 3px; right: 6px;
+}
+
+/* Ürünün katalog resmi — kalan boşluğu doldurur */
+.hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 150px;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #d6e0ea;
+  border-radius: 12px;
+  background: #f7f9fb;
+  overflow: hidden;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim[hidden] { display: none; }
+.hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim img {
+  display: block;
+  max-width: 100%; max-height: 100%;
+  width: auto; height: auto;
+  object-fit: contain;
+  position: absolute; inset: 0; margin: auto;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim img[hidden] { display: none; }
+.hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim .hp-urun-resim-kat {
+  position: absolute; left: 8px; right: auto; top: auto; bottom: 6px;
+  font-size: 11px; padding: 4px 9px;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim .hp-urun-resim-kat[hidden] { display: none; }
+.hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim-bos {
+  padding: 12px; text-align: center; font-size: 13px; font-weight: 700; color: #8a97a8;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim-bos[hidden] { display: none; }

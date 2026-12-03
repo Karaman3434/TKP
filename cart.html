@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.03.12.26-20:48.1703 — cart.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.04.12.26-00:21.1704 — cart.html -->
 <!--
   27.10.2026 PERFORMANS KAZANIMI: html2canvas'ın bu sayfada en baştan
   yüklenen statik <script> etiketi kaldırıldı — artık cart-render.js'teki
@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="calc-style.css?v=WG.011126.1022.1262">
 <link rel="stylesheet" href="belge-style.css?v=TKP.03.12.26-14:32.1694">
 <link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
-<link rel="stylesheet" href="cart-style.css?v=TKP.03.12.26-15:25.1695">
+<link rel="stylesheet" href="cart-style.css?v=TKP.04.12.26-00:21.1704">
 <link rel="stylesheet" href="detail-style.css?v=TKP.11.11.26-15:39.1570">
 <!-- YENİ (12.10.2026, Abdullah onayı) — Belge Önizleme'de onaylanan açık
      gri zemin + türe-özel rozet renk tasarımı Sepet tablosuna taşındı.
@@ -231,7 +231,6 @@
           <div class="hesapla-baslik" id="hpUrunAd">Ürün</div>
           <div class="hesapla-kod" id="hpUrunKod"></div>
         </div>
-        <button class="hc-listeye-ekle-buton hc-listeye-ekle-buton--bekliyor" id="hpBtnListeyeEkle"><svg class="hp-sepet-ikon" preserveAspectRatio="none" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 7H6.2"/><circle cx="9.5" cy="20.2" r="1.4" fill="#fff"/><circle cx="17.5" cy="20.2" r="1.4" fill="#fff"/></svg><span class="hp-btn-etiket" data-sabit="1">SEPETE EKLE</span><span class="hp-sepet-sayac" id="hpSepetSayac" hidden></span></button>
       </div>
 
       <div id="hpGecmisAlimIpucu" class="gecmis-alim-ipucu" hidden></div>
@@ -259,12 +258,12 @@
       </div>
 
       <div class="hc-grid-2">
-        <div class="hc-turuncu-kart">
-          <div class="hc-turuncu-etiket">İSKONTO EURO BİRİM FİYAT</div>
+        <div class="hc-turuncu-kart hc-net-euro">
+          <div class="hc-turuncu-etiket">NET BİRİM FİYAT EURO</div>
           <div class="hc-turuncu-deger" id="hpIskontoluFiyat">-</div>
         </div>
-        <div class="hc-turuncu-kart">
-          <div class="hc-turuncu-etiket">İSKONTO TL BİRİM FİYAT</div>
+        <div class="hc-turuncu-kart hc-net-tl">
+          <div class="hc-turuncu-etiket">NET BİRİM FİYAT TL</div>
           <div class="hc-turuncu-deger" id="hpTlBirimFiyat">-</div>
         </div>
       </div>
@@ -286,6 +285,19 @@
           <div><div class="hp-prim-etiket">ORAN</div><div class="hp-prim-deger hp-prim-deger--yesil" id="hpPrimYuzde">-</div></div>
           <div><div class="hp-prim-etiket">TUTAR</div><div class="hp-prim-deger" id="hpPrimTL">-</div></div>
         </div>
+      </div>
+
+      <!-- YENİ (04.12.2026, Abdullah onayı — mockup): SEPETE EKLE artık prim panelinin
+           altında tek satırlık büyük turuncu panel (sepet simgesi sağ uçta). Aynı #hpBtnListeyeEkle
+           düğmesi: kimlik, sayaç (#hpSepetSayac) ve tıklama mantığı hesapla-popup.js'te AYNEN. -->
+              <button type="button" class="hc-listeye-ekle-buton hc-listeye-ekle-buton--bekliyor" id="hpBtnListeyeEkle"><svg class="hp-sepet-ikon" preserveAspectRatio="none" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 7H6.2"/><circle cx="9.5" cy="20.2" r="1.4" fill="#fff"/><circle cx="17.5" cy="20.2" r="1.4" fill="#fff"/></svg><span class="hp-btn-etiket" data-sabit="1">SEPETE EKLE</span><span class="hp-sepet-sayac" id="hpSepetSayac" hidden></span></button>
+
+      <!-- YENİ (04.12.2026, Abdullah onayı): ürünün KATALOGDAKİ resmi (katalog-data.js urunResmi).
+           Ürün seçilir seçilmez burada belirir; yeni ürün aranınca yerini ona bırakır. -->
+      <div class="hp-urun-resim" id="hpUrunResim" hidden>
+        <img id="hpUrunResimImg" alt="" decoding="async">
+        <button type="button" class="kat-ac-btn hp-urun-resim-kat" id="hpUrunResimKat" hidden>📖 s.<span id="hpUrunResimSayfa"></span></button>
+        <div class="hp-urun-resim-bos" id="hpUrunResimBos" hidden></div>
       </div>
     </div>
   </div>
@@ -465,10 +477,10 @@
 <script src="kur-panel.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="cart-render.js?v=TKP.03.12.26-14:02.1692"></script>
 <!-- EKLENDİ (03.12.2026, Abdullah onayı): Katalog (PDF) düğmesi — veri + görüntüleyici urun-arama.js'ten ÖNCE yüklenir. -->
-<script src="katalog-data.js?v=TKP.03.12.26-20:17.1701"></script>
+<script src="katalog-data.js?v=TKP.04.12.26-00:21.1704"></script>
 <script src="katalog-goruntuleyici.js?v=TKP.03.12.26-19:50.1700"></script>
 <script src="urun-arama.js?v=TKP.03.12.26-19:50.1700"></script>
-<script src="hesapla-popup.js?v=TKP.17.11.26-20:20.1662"></script>
+<script src="hesapla-popup.js?v=TKP.04.12.26-00:21.1704"></script>
 <!-- yarim-kalan-uyari.js KALDIRILDI (01.11.2026): bugünkü üst-bar birleştirmesiyle
      (#btnMenu -> #btnAsMenuAc) bu dosyanın menü tıklamasını yakalayan kısmı zaten
      kırılmıştı (element bulunamıyordu, confirm() hiç tetiklenmiyordu). Abdullah'ın

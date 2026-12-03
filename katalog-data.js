@@ -1,5 +1,5 @@
 /*
-  katalog-data.js — VERSİYON: TKP.03.12.26-20:17.1701 — Katalog (PDF) verisi
+  katalog-data.js — VERSİYON: TKP.04.12.26-00:21.1704 — Katalog (PDF) verisi
   ======================================
   EKLENDİ (03.12.2026, Abdullah onayı — "Katalog tuşu"): Her yıl değişen
   WEICON PDF kataloğu programa (bu cihaza) yüklenir; Ürün Bul'da bulunan
@@ -308,6 +308,159 @@ var KatalogData = (function(){
     return pdfBelgeSozleri[pb.anahtar].then(function(doc){ return {doc: doc, yerel: p - pb.ilk + 1}; });
   }
 
+  // ÜRÜN RESMİ (04.12.2026, Abdullah onayı): Hesapla penceresinde ürünün katalogdaki fotoğrafı.
+  // Eşleşen sayfadaki resimlerin konumu PDF.js işlem listesinden okunur; ürün kodunun KONUMUNA en yakın,
+  // sayfayı kaplamayan (arka plan değil) ve çok küçük olmayan (ikon/logo değil) resim seçilir, o bölge
+  // çizilip JPEG olarak döner. Sonuç bellekte tutulur → aynı ürün ikinci kez anında gelir.
+  var resimOnbellek = {};
+  function carp(a, b){
+    return [a[0]*b[0] + a[2]*b[1], a[1]*b[0] + a[3]*b[1], a[0]*b[2] + a[2]*b[3], a[1]*b[2] + a[3]*b[3],
+            a[0]*b[4] + a[2]*b[5] + a[4], a[1]*b[4] + a[3]*b[5] + a[5]];
+  }
+  function sayfaResimleri(page, lib, vp){
+    return page.getOperatorList().then(function(ol){
+      var O = lib.OPS, kutular = [], ctm = vp.transform.slice(), yigin = [];
+      for(var i = 0; i < ol.fnArray.length; i++){
+        var f = ol.fnArray[i], a = ol.argsArray[i];
+        if(f === O.save){ yigin.push(ctm.slice()); }
+        else if(f === O.restore){ if(yigin.length) ctm = yigin.pop(); }
+        else if(f === O.transform){ ctm = carp(ctm, a); }
+        else if(f === O.paintFormXObjectBegin){ yigin.push(ctm.slice()); if(a && a[0]) ctm = carp(ctm, a[0]); }
+        else if(f === O.paintFormXObjectEnd){ if(yigin.length) ctm = yigin.pop(); }
+        else if(f === O.paintImageXObject || f === O.paintInlineImageXObject){
+          var xs = [], ys = [];
+          [[0,0],[1,0],[0,1],[1,1]].forEach(function(n){
+            xs.push(ctm[0]*n[0] + ctm[2]*n[1] + ctm[4]);
+            ys.push(ctm[1]*n[0] + ctm[3]*n[1] + ctm[5]);
+          });
+          var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+          kutular.push({x: x0, y: y0, w: x1 - x0, h: y1 - y0, id: (a && a[0]) || null,
+                        duz: Math.abs(ctm[1]) + Math.abs(ctm[2]) < 0.02 * (Math.abs(ctm[0]) + Math.abs(ctm[3]))});
+        }
+      }
+      return kutular;
+    });
+  }
+  // Ürün fotoğrafları katalogda arka planı kesilmiş (şeffaf) resim olarak durur; uygulama/çalışma fotoğrafları
+  // ise dikdörtgen ve opaktır. Resim 24x24'e çizilip şeffaf pikseli var mı bakılır.
+  function seffafMi(page, id){
+    return new Promise(function(coz){
+      if(!id){ coz(false); return; }
+      setTimeout(function(){ coz(false); }, 3000);
+      try{
+        page.objs.get(id, function(o){
+          try{
+            var kaynak = o && o.bitmap;
+            if(!kaynak){ coz(false); return; }
+            var c = document.createElement("canvas"); c.width = 24; c.height = 24;
+            var x = c.getContext("2d"); x.drawImage(kaynak, 0, 0, 24, 24);
+            var d = x.getImageData(0, 0, 24, 24).data, n = 0;
+            for(var i = 3; i < d.length; i += 4) if(d[i] < 200) n++;
+            coz(n >= 6);
+          }catch(e){ coz(false); }
+        });
+      }catch(e){ coz(false); }
+    });
+  }
+  function resimSec(page, kutular, sayfaW, sayfaH, kod){
+    var alan = sayfaW * sayfaH, adaylar = [];
+    kutular.forEach(function(k){
+      var a = k.w * k.h;
+      if(k.w < 45 || k.h < 45 || a < 4500) return;          // ikon / logo / çizgi
+      if(a > alan * 0.30 || k.w > sayfaW * 0.9) return;      // sayfa arka planı / büyük manzara
+      adaylar.push(k);
+    });
+    return Promise.all(adaylar.map(function(k){ return seffafMi(page, k.id); })).then(function(sf){
+      var en = null;
+      adaylar.forEach(function(k, i){
+        var a = k.w * k.h, puan;
+        if(kod){
+          var dx = Math.max(k.x - (kod.x + kod.w), kod.x - (k.x + k.w), 0);
+          var dy = Math.max(k.y - (kod.y + kod.h), kod.y - (k.y + k.h), 0);
+          puan = Math.sqrt(dx*dx + dy*dy) - 0.35 * Math.sqrt(a);
+        } else {
+          puan = -a;                                         // kod konumu yoksa (isim eşleşmesi): en büyük uygun resim
+        }
+        if(!sf[i]) return;                                   // yalnız ürün (arka planı kesilmiş/şeffaf) resimleri; uygulama fotoğrafları gösterilmez
+        if(!en || puan < en.puan) en = {k: k, puan: puan, seffaf: true};
+      });
+      return en ? {k: en.k, seffaf: en.seffaf} : null;
+    });
+  }
+  // Resmin KENDİSİ çizilir (sayfadaki yazı/zemin karışmaz; şeffaf kesme beyaz zemine oturur).
+  function bitmapResim(page, k){
+    return new Promise(function(coz){
+      if(!k.id || !k.duz){ coz(null); return; }
+      setTimeout(function(){ coz(null); }, 3000);
+      try{
+        page.objs.get(k.id, function(o){
+          try{
+            var kaynak = o && o.bitmap;
+            if(!kaynak || !kaynak.width){ coz(null); return; }
+            var olcek = Math.min(1, 700 / Math.max(kaynak.width, kaynak.height));
+            var cv = document.createElement("canvas");
+            cv.width = Math.max(1, Math.round(kaynak.width * olcek)); cv.height = Math.max(1, Math.round(kaynak.height * olcek));
+            var ctx = cv.getContext("2d");
+            ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+            ctx.drawImage(kaynak, 0, 0, cv.width, cv.height);
+            coz({url: cv.toDataURL("image/jpeg", 0.88), en: cv.width, boy: cv.height});
+          }catch(e){ coz(null); }
+        });
+      }catch(e){ coz(null); }
+    });
+  }
+  // Yedek: resim bitmap olarak alınamazsa (döndürülmüş vb.) o bölge sayfadan çizilir.
+  function sayfaBolgesiCiz(page, vp1, k){
+    var pad = 2;
+    var x0 = Math.max(0, k.x - pad), y0 = Math.max(0, k.y - pad);
+    var w = Math.min(vp1.width - x0, k.w + 2*pad), h = Math.min(vp1.height - y0, k.h + 2*pad);
+    var olcek = Math.min(2.2, 700 / Math.max(w, h));
+    var vp = page.getViewport({scale: olcek});
+    var cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(w * olcek)); cv.height = Math.max(1, Math.round(h * olcek));
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    return page.render({canvasContext: ctx, viewport: vp, transform: [1, 0, 0, 1, -x0 * olcek, -y0 * olcek]}).promise.then(function(){
+      return {url: cv.toDataURL("image/jpeg", 0.88), en: cv.width, boy: cv.height};
+    });
+  }
+  function urunResmi(bilgi){
+    var e = eslestir(bilgi, indeks);
+    if(!e || !e.sayfalar.length) return Promise.resolve(null);
+    var anahtar = String(bilgi.abas || "") + "|" + String(bilgi.ad || "");
+    if(resimOnbellek[anahtar]) return resimOnbellek[anahtar];
+    var sayfaNo = e.sayfalar[0];
+    var kk = (e.yontem === "ABAS") ? KatalogDataKodKonum(bilgi.abas, sayfaNo) : null;
+    var soz = Promise.all([pdfjsYukle(), sayfaBelgesi(sayfaNo)]).then(function(r){
+      var lib = r[0];
+      return r[1].doc.getPage(r[1].yerel).then(function(page){
+        var vp1 = page.getViewport({scale: 1});
+        return sayfaResimleri(page, lib, vp1).then(function(kutular){
+          var kod = kk ? {x: kk[1], y: kk[2], w: kk[3], h: kk[4]} : null;
+          return resimSec(page, kutular, vp1.width, vp1.height, kod);
+        }).then(function(sec){
+          if(!sec) return null;
+          return bitmapResim(page, sec.k).then(function(res){
+            return res || sayfaBolgesiCiz(page, vp1, sec.k);
+          }).then(function(res){
+            return {url: res.url, sayfa: sayfaNo, yontem: e.yontem, en: res.en, boy: res.boy, urunMu: sec.seffaf};
+          });
+        });
+      });
+    }).catch(function(){ return null; });
+    // 15 sn içinde gelmezse vazgeç (arayüz asılı kalmasın); sonuç yoksa önbellekten at
+    var vazgec = new Promise(function(coz){ setTimeout(function(){ coz(null); }, 15000); });
+    var son = Promise.race([soz, vazgec]).then(function(r){ if(!r) delete resimOnbellek[anahtar]; return r; });
+    resimOnbellek[anahtar] = son;
+    return son;
+  }
+  function KatalogDataKodKonum(abas, sayfaNo){
+    var l = indeks && indeks.kodlar[String(abas || "")];
+    if(!l) return null;
+    for(var i = 0; i < l.length; i++) if(l[i][0] === sayfaNo) return l[i];
+    return null;
+  }
+
   return {
     hazirMi: function(){ return !!indeks; },
     ozet: function(){ return indeks ? indeks.meta : null; },
@@ -327,6 +480,7 @@ var KatalogData = (function(){
     yukle: yukle,
     sil: sil,
     sayfaBelgesi: sayfaBelgesi,
+    urunResmi: urunResmi,
     pdfjsYukle: pdfjsYukle,
     // test / iç kullanım
     _indeksUret: indeksUret,

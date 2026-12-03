@@ -1,5 +1,5 @@
 /*
-  hesapla-popup.js — TKP.08.11.26-12:34.1504
+  hesapla-popup.js — TKP.04.12.26-00:21.1704
   =======================================
   GÜNCELLENDİ (02.11.2026, Abdullah onayı — mockup onaylandı: "Ok tmm
   kodlayalım"): cart.html'de alttaki "Kapat" ve "SEPETE EKLE" butonları
@@ -230,6 +230,52 @@ var HesaplaPopup = (function(){
     }catch(e){}
   }
 
+  function htmlKacisi(t){
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // KATALOG RESMİ (04.12.2026, Abdullah onayı): #hpUrunResim yalnız cart.html'de var. Ürün seçilir seçilmez
+  // katalogdaki resmi gösterilir; yeni ürün açılınca yerini ona bırakır (önceki ürünün resmi KALMAZ).
+  var resimSirasi = 0;
+  function urunResminiGoster(bilgi){
+    var kap = document.getElementById("hpUrunResim");
+    if(!kap) return;
+    var img = document.getElementById("hpUrunResimImg");
+    var kat = document.getElementById("hpUrunResimKat");
+    var bos = document.getElementById("hpUrunResimBos");
+    var sira = ++resimSirasi;
+    function durum(resim, mesaj){
+      if(sira !== resimSirasi) return;
+      kap.hidden = false;
+      if(resim){
+        img.src = resim.url; img.hidden = false; bos.hidden = true;
+        document.getElementById("hpUrunResimSayfa").textContent = resim.sayfa;
+        kat.hidden = false; kat.onclick = function(ev){
+          ev.preventDefault(); ev.stopPropagation();
+          try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(e){}
+          if(typeof KatalogGoruntuleyici !== "undefined") KatalogGoruntuleyici.ac({ad: bilgi.ad, abas: bilgi.abas, berta: bilgi.berta});
+        };
+      } else {
+        img.removeAttribute("src"); img.hidden = true; kat.hidden = true; kat.onclick = null;
+        bos.textContent = mesaj || ""; bos.hidden = !mesaj;
+      }
+    }
+    // Önceki ürünün resmi hemen kalksın (yeni gelene kadar boş alan)
+    durum(null, "");
+    try{
+      if(typeof izinVarMi === "function" && !izinVarMi("sepetKatalogAc")){ kap.hidden = true; return; }
+      if(typeof KatalogData === "undefined"){ kap.hidden = true; return; }
+      var hazir = KatalogData.ilkYukleme || Promise.resolve();
+      hazir.then(function(){
+        if(sira !== resimSirasi) return;
+        if(!KatalogData.hazirMi()){ kap.hidden = true; return; }
+        return KatalogData.urunResmi(bilgi).then(function(r){
+          durum(r, r ? "" : "Katalogda bu ürünün resmi bulunamadı");
+        });
+      }).catch(function(){ durum(null, "Katalog resmi yüklenemedi"); });
+    }catch(e){ kap.hidden = true; }
+  }
+
   // urun: {ad, berta, abas, fiyat}  (yeni) veya sepetteki tam ürün nesnesi (düzenleme)
   // duzenleIdx: null = yeni ürün olarak eklenecek, dolu = bu idx güncellenecek
   function ac(urun, duzenleIdx){
@@ -239,10 +285,12 @@ var HesaplaPopup = (function(){
       seciliUrunBilgi = {ad:urun.ad, berta:urun.berta, abas:urun.abas};
 
       document.getElementById("hpUrunAd").textContent = urun.ad;
+      // Berta/Abas kodları kendi renginde (ürün tablosundaki gibi — renkler cart-style.css'te,
+      // yalnız cart.html penceresinde; calc.html'de span'lar renksiz kalır) — 04.12.2026
       var kodParcalari = [];
-      if(urun.berta) kodParcalari.push("Berta: " + urun.berta);
-      if(urun.abas) kodParcalari.push("Abas: " + urun.abas);
-      document.getElementById("hpUrunKod").textContent = kodParcalari.join("   │   ");
+      if(urun.berta) kodParcalari.push("Berta: <span class='hp-kod-b'>" + htmlKacisi(urun.berta) + "</span>");
+      if(urun.abas) kodParcalari.push("Abas: <span class='hp-kod-a'>" + htmlKacisi(urun.abas) + "</span>");
+      document.getElementById("hpUrunKod").innerHTML = kodParcalari.join("   │   ");
 
       var listeFiyat = (duzenlenenIdx !== null) ? (urun.listeFiyat||0) : (urun.fiyat||0);
       document.getElementById("hpListeFiyat").value = listeFiyat;
@@ -257,6 +305,7 @@ var HesaplaPopup = (function(){
       gecmisAlimIpucunuGuncelle(seciliUrunBilgi);
       hesaplaVeGoster();
       sepetSayaciniGuncelle();
+      urunResminiGoster(seciliUrunBilgi);
       document.getElementById("hpOverlay").hidden = false;
       try{ kurDegeriniGoster(); }catch(e){}
       degerleriSigdir();
