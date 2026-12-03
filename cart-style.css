@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.04.12.26-01:25.1708
+  cart-style.css — TKP.04.12.26-01:43.1709
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2302,3 +2302,26 @@ body.cart-sayfa #hpKurRozetBtn .dv-kur { font-size: 16px !important; line-height
   object-fit: contain;
   padding: 0;
 }
+
+
+/* =========================================================================
+   04.12.2026 (6) — Boşluklar ve DİP / NET TL yazısı (Abdullah onayı — mockup üzerinden)
+   • Sepete Ekle paneli ile katalog resmi arası 5 mm
+   • Hesapla penceresindeki ürün etiketi ile Günün Döviz Kurları paneli arası 3 mm
+   • Ürün ara kutusu ile Günün Döviz Kurları paneli arası 3 mm
+   • DİP ve NET TL etiket + rakam %10 büyük (11px → 12.1px) ve kalın
+   ========================================================================= */
+body.cart-sayfa .sayfa { padding-top: 3mm !important; }
+.hesapla-kutu.hesapla-kutu--sepet { margin-top: 3mm !important; height: calc(100% - 3mm) !important; padding-top: 0 !important; }
+.hesapla-kutu.hesapla-kutu--sepet #hpBtnListeyeEkle { margin-bottom: 5mm !important; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-sol,
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-sol .hc-mini-etiket,
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-sol .hc-mini-deger,
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-dip input,
+.hesapla-kutu.hesapla-kutu--sepet .hc-kutu .hc-mini-dip input,
+.hesapla-kutu.hesapla-kutu--sepet #hpTlBirimFiyat { font-size: 12.1px !important; font-weight: 900 !important; }
+
+/* 04.12.2026 (6b) — DİP / NET TL büyüyünce rakamla çakışmasın: içerik 4-5px yukarı (panel boyu sabit) */
+.hesapla-kutu.hesapla-kutu--sepet .hc-kutu--liste { padding-bottom: 9px !important; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-net-euro { padding-bottom: 10px !important; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-net-euro #hpIskontoluFiyat { padding-left: 24px !important; box-sizing: border-box; }

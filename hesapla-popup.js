@@ -1,5 +1,5 @@
 /*
-  hesapla-popup.js — TKP.04.12.26-01:18.1707
+  hesapla-popup.js — TKP.04.12.26-01:43.1709
   =======================================
   GÜNCELLENDİ (02.11.2026, Abdullah onayı — mockup onaylandı: "Ok tmm
   kodlayalım"): cart.html'de alttaki "Kapat" ve "SEPETE EKLE" butonları
@@ -81,22 +81,38 @@ var HesaplaPopup = (function(){
   function degerleriSigdir(){
     try{
       if(!hpPencereAcikMi()) return;
-      ["hpIskontoluFiyat","hpTlBirimFiyat","hpToplamEuro","hpFaturaToplam","hpPrimTL","hpPrimYuzde"].forEach(function(id){
+      // 04.12.2026: CSS'teki boyutlar !important olduğundan satır içi boyut da !important yazılır
+      // (yoksa küçültme hiç uygulanmaz ve "EURO / TL" kesilirdi).
+      function boyutYaz(el, px, birimler, oran){
+        el.style.setProperty("font-size", px + "px", "important");
+        if(oran) for(var j=0;j<birimler.length;j++) birimler[j].style.fontSize = (px*oran) + "px";
+      }
+      function sigdir(id){
         var el = document.getElementById(id);
-        if(!el) return;
+        if(!el) return null;
         var birimler = el.querySelectorAll(".hc-turuncu-birim");
-        el.style.fontSize = "";
+        el.style.removeProperty("font-size");
         for(var i=0;i<birimler.length;i++) birimler[i].style.fontSize = "";
         var boyut = parseFloat(getComputedStyle(el).fontSize) || 20;
         var birimBoyut = birimler.length ? parseFloat(getComputedStyle(birimler[0]).fontSize) : 0;
         var oran = birimBoyut && boyut ? (birimBoyut / boyut) : 0;
-        var guvenlik = 40;
+        var guvenlik = 60;
         while(el.scrollWidth > el.clientWidth + 0.5 && boyut > 12 && guvenlik-- > 0){
           boyut -= 0.5;
-          el.style.fontSize = boyut + "px";
-          if(oran) for(var j=0;j<birimler.length;j++) birimler[j].style.fontSize = (boyut*oran) + "px";
+          boyutYaz(el, boyut, birimler, oran);
         }
-      });
+        return {el:el, boyut:boyut, birimler:birimler, oran:oran};
+      }
+      ["hpIskontoluFiyat","hpTlBirimFiyat","hpPrimTL","hpPrimYuzde"].forEach(sigdir);
+      // Liste / Adet / Toplam / Fatura rakamları HER ZAMAN aynı boyda kalsın: en dar olana göre ortak boy
+      var sepetMi = !!document.querySelector(".hesapla-kutu--sepet");
+      var grup = (sepetMi ? ["hpListeFiyat","hpAdet","hpToplamEuro","hpFaturaToplam"] : ["hpToplamEuro","hpFaturaToplam"]).map(sigdir).filter(Boolean);
+      if(sepetMi && grup.length){
+        var ortak = Math.min.apply(null, grup.map(function(g){ return g.boyut; }));
+        grup.forEach(function(g){
+          if(g.boyut !== ortak || g.el.style.getPropertyValue("font-size")) boyutYaz(g.el, ortak, g.birimler, g.oran);
+        });
+      }
     }catch(e){}
   }
 
