@@ -1,4 +1,4 @@
-/* home-takvim-style.css — TKP.03.12.26-17:23.1696
+/* home-takvim-style.css — TKP.03.12.26-17:41.1697
    ANA SAYFA TAKVİMİ (05.11.2026, Abdullah onayı — mockup onaylandı).
    Ürün görselinin yerine geçen aylık takvim + gün temas paneli (yukarı açılır)
    + not defteri penceresi. Tüm sınıflar "ht-" önekli.
@@ -793,3 +793,13 @@
 .as-sayfa .ht-gun--bugun, .as-sayfa .ht-gun--bugun .ht-gun-no {
   background:#ffe600 !important; color:#062c54 !important; border-color:#fff !important;
 }
+
+/* SERBEST NOT — SEÇENEK B (03.12.2026, Abdullah onayı — mockup 21): önce not alanı (3 satır), altında "＋ Firma bağla (isteğe bağlı)". */
+.ht-yeni .ht-d-metin { min-height: 111px; }
+.ht-defter--aj .ht-yeni .ht-d-metin { min-height: 87px; }
+.ht-bagla { margin: 8px 0 0 10px; display: inline-flex; align-items: center; gap: 5px; border: 1.5px dashed #8fa8c8; border-radius: 14px; background: #f3f8ff; color: #2c4f80; font-size: 13px; font-weight: 700; padding: 5px 12px; cursor: pointer; }
+.ht-bagla small { font-weight: 600; color: #6b82a3; font-size: 11.5px; }
+.ht-bagla:active { opacity: .7; }
+.ht-mk--not { background: #f2b01e; font-size: 11px; line-height: 1; }
+.ht-defter--aj .ht-mk--not { font-size: 10px; }
+.ht-d-ad--serbest { white-space: nowrap; flex: none; font-weight: 700; }

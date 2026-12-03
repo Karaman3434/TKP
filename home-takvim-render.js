@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.03.12.26-17:23.1696
+  home-takvim-render.js — TKP.03.12.26-17:41.1697
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -330,9 +330,9 @@
     var yeniHtml =
         "<div class='ht-yeni'>"
       +   "<div class='ht-ayrac' id='htAyrac'>YENİ KAYIT</div>"
+      +   "<textarea class='ht-d-metin' id='htNot' rows='3' placeholder='Not yaz…' spellcheck='false'></textarea>"
       +   "<div id='htFirmaAlan'></div>"
       +   "<div id='htOner'></div>"
-      +   "<textarea class='ht-d-metin' id='htNot' rows='1' placeholder='Not yaz…' spellcheck='false'></textarea>"
       +   "<div class='ht-alt'><label class='ht-hat' id='htHat'><s id='htHatKutu'></s><span id='htHatYazi'>🔔 Hatırlatma ekle</span><input type='date' id='htHatTarih' hidden></label>"
       +   "<button type='button' class='ht-kay' id='htKaydet' disabled>✓ Kaydet</button></div>"
       + "</div>";
@@ -399,7 +399,7 @@
         String(m || "").split("\n").forEach(function(sat, idx){
           if(sat.trim()){
             satirlar.push({kind: "defter", t: t, idx: idx, metin: sat.trim()});
-            h += "<div class='ht-d-kayit'>" + miniIk(t) + "<span class='ht-d-ad'>" + esc(sat.trim()) + "</span>" + dugme(satirlar.length - 1) + "</div>";
+            h += "<div class='ht-d-kayit'><span class='ht-mk ht-mk--not' title='" + esc(TUR_T[t].ad) + "'>📝</span><span class='ht-d-ad ht-d-ad--serbest'>Serbest not</span><em>— " + esc(sat.trim()) + "</em>" + dugme(satirlar.length - 1) + "</div>";
           }
         });
       });
@@ -422,17 +422,28 @@
       el("htKagit").innerHTML = h;
     }
 
-    function kaydetDurum(){ el("htKaydet").disabled = !(firma || (duz && duz.kind === "defter")); }
+    // 03.12.2026 (Abdullah, Seçenek B): firma ZORUNLU DEĞİL — önce not yazılır; firma istenirse "＋ Firma bağla" ile eklenir.
+    // Firmasız not, eski serbest defter satırı olarak (gün + seçili tür) GunNotlariData'ya yazılır.
+    var araAcik = false;
+    function kaydetDurum(){ el("htKaydet").disabled = !(firma || el("htNot").value.trim() || (duz && duz.kind === "defter")); }
     function firmaCiz(){
       var alan = el("htFirmaAlan");
+      if(firma || duz) araAcik = false;
       if(duz && duz.kind === "defter"){
         alan.innerHTML = "";   // eski serbest defter satırı: firma yok, sadece metin düzeltilir
       } else if(firma){
         alan.innerHTML = "<div class='ht-firma'>" + miniIk(secTur) + "<b>" + kodAd(firma.id, firma.ad) + "</b>" + (firma.sehir ? "<small>· " + esc(firma.sehir) + "</small>" : "") + (duz ? "" : "<u id='htFirmaSil'>✕</u>") + "</div>";
         if(!duz) el("htFirmaSil").onclick = function(){ firma = null; firmaCiz(); };
+      } else if(!araAcik){
+        alan.innerHTML = "<div class='ht-bagla' id='htFirmaBagla' role='button' tabindex='0'>＋ Firma bağla <small>(isteğe bağlı)</small></div>";
+        el("htFirmaBagla").onclick = function(){ araAcik = true; firmaCiz(); var fa = el("htFirmaAra"); if(fa) fa.focus(); };
       } else {
         alan.innerHTML = "<div class='ht-yaz ht-yaz--ara'><input type='text' id='htFirmaAra' placeholder='Firma ara' autocomplete='off' spellcheck='false'><span aria-hidden='true'>🔍</span></div>";
-        el("htFirmaAra").addEventListener("input", onerCiz);
+        var fai = el("htFirmaAra");
+        fai.addEventListener("input", onerCiz);
+        fai.addEventListener("blur", function(){
+          setTimeout(function(){ if(document.body.contains(zemin) && !firma && araAcik && !el("htFirmaAra").value.trim()){ araAcik = false; firmaCiz(); } }, 180);
+        });
       }
       el("htOner").innerHTML = "";
       kaydetDurum();
@@ -456,6 +467,7 @@
     var notEl = el("htNot");
     function boyutla(){ notEl.style.height = "auto"; notEl.style.height = Math.max(38, notEl.scrollHeight) + "px"; }
     notEl.addEventListener("input", boyutla);
+    notEl.addEventListener("input", kaydetDurum);
 
     function hatGuncelle(){
       el("htHatKutu").classList.toggle("ht-hat-acik", hatirlatma);
@@ -465,6 +477,7 @@
     el("htHat").addEventListener("click", function(ev){
       if(ev.target === el("htHatTarih")) return;
       ev.preventDefault();
+      if(!firma && !duz){ ipucu("Hatırlatma için önce ＋ Firma bağla", true); return; }
       hatirlatma = !hatirlatma;
       if(hatirlatma && !el("htHatTarih").value) el("htHatTarih").value = yarinAnahtar(a);
       hatGuncelle();
@@ -539,7 +552,28 @@
         }
         return;
       }
-      if(!firma || typeof CustomerData === "undefined") return;
+      if(!firma){
+        // FİRMASIZ SERBEST NOT: gün + seçili tür defterine yeni satır olarak eklenir.
+        var metinS = notEl.value.trim().replace(/\s*\n\s*/g, " ");
+        if(!metinS || typeof GunNotlariData === "undefined") return;
+        var sbtn = this;
+        sbtn.disabled = true; sbtn.textContent = "Kaydediliyor…";
+        var mevcut = String(GunNotlariData.metin(a, secTur) || "").replace(/\s+$/, "");
+        GunNotlariData.kaydet(a, secTur, (mevcut ? mevcut + "\n" : "") + metinS, function(basarili, err){
+          if(!document.body.contains(zemin)) return;
+          sbtn.textContent = "✓ Kaydet";
+          if(basarili){
+            notEl.value = ""; boyutla(); kaydetDurum(); listeCiz();
+            ipucu("Serbest not kaydedildi ✓ · kapatmak için dışına dokun");
+            var k2 = aj ? el("htAjDefter") : el("htKagit"); k2.scrollTop = k2.scrollHeight;
+          } else {
+            kaydetDurum();
+            ipucu("Kaydedilemedi: " + (err && err.message ? err.message : "bilinmeyen hata"), true);
+          }
+        });
+        return;
+      }
+      if(typeof CustomerData === "undefined") return;
       var btn = this;
       btn.disabled = true; btn.textContent = "Kaydediliyor…";
       var hat = hatirlatma ? (el("htHatTarih").value || null) : null;
