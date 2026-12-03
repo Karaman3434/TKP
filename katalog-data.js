@@ -1,5 +1,5 @@
 /*
-  katalog-data.js — VERSİYON: TKP.03.12.26-19:50.1700 — Katalog (PDF) verisi
+  katalog-data.js — VERSİYON: TKP.03.12.26-20:17.1701 — Katalog (PDF) verisi
   ======================================
   EKLENDİ (03.12.2026, Abdullah onayı — "Katalog tuşu"): Her yıl değişen
   WEICON PDF kataloğu programa (bu cihaza) yüklenir; Ürün Bul'da bulunan
@@ -22,8 +22,8 @@ var KatalogData = (function(){
   var DB_SURUM = 1;
   var DEPO = "kv";
   var KOD_RE = /\b1\d{7}\b/g;
-  var PDFJS_YOL = "pdfjs/pdf.js?v=TKP.03.12.26-pdfjs3.11.174";
-  var WORKER_YOL = "pdfjs/pdf.worker.js?v=TKP.03.12.26-pdfjs3.11.174";
+  var PDFJS_YOL = "pdf.js?v=TKP.03.12.26-pdfjs3.11.174";
+  var WORKER_YOL = "pdf.worker.js?v=TKP.03.12.26-pdfjs3.11.174";
 
   var indeks = null;          // {meta:{ad,boyut,sayfa,tarih,kodSayisi}, kodlar:{abas:[[p,x,y,w,h],..]}, metin:[norm sayfa metni...], sayfaBoyut:[w,h]}
   var hazirDinleyiciler = [];
@@ -198,19 +198,32 @@ var KatalogData = (function(){
   // PDF'ler parça parça okunur, cihaza İNDİRİLMEZ) | "cihaz" = "Katalog Güncelle" ile bu cihaza yüklenen PDF.
   // İkisi de varsa TARİHİ yeni olan kullanılır (yeni yıl dosyaları siteye gelince eski cihaz kopyası geçersiz kalır).
   var kaynak = null;
-  var SITE_INDEKS = "katalog/katalog-indeks.json";
+  // Dosyalar ana klasörde (düz) durur: katalog-indeks.json, katalog-1.pdf, katalog-2.pdf, pdf.js, pdf.worker.js.
+  // Bulunamazsa "katalog/" klasörü de denenir.
+  var SITE_INDEKS = "katalog-indeks.json";
+  var SITE_TABAN = "";
 
   var siteDurumu = "";
   function siteIndeksiOku(){
     if(typeof fetch !== "function"){ siteDurumu = "bu tarayıcı fetch desteklemiyor"; return Promise.resolve(null); }
-    return fetch(SITE_INDEKS, {cache: "no-cache"}).then(function(r){
-      if(!r.ok){ siteDurumu = SITE_INDEKS + " bulunamadı (HTTP " + r.status + ") — katalog klasörü siteye yüklenmemiş olabilir"; return null; }
-      return r.json();
-    }).then(function(ix){
-      if(ix && ix.kodlar && ix.metin && ix.meta && ix.meta.parcalar){ siteDurumu = "tamam"; return ix; }
-      if(!siteDurumu) siteDurumu = SITE_INDEKS + " beklenen biçimde değil";
-      return null;
-    }).catch(function(e){ siteDurumu = SITE_INDEKS + " okunamadı: " + (e && e.message ? e.message : e); return null; });
+    function dene(taban){
+      return fetch(taban + SITE_INDEKS, {cache: "no-cache"}).then(function(r){
+        if(!r.ok){ siteDurumu = taban + SITE_INDEKS + " bulunamadı (HTTP " + r.status + ")"; return null; }
+        return r.json().then(function(ix){
+          if(ix && ix.kodlar && ix.metin && ix.meta && ix.meta.parcalar){ siteDurumu = "tamam"; SITE_TABAN = taban; return ix; }
+          siteDurumu = taban + SITE_INDEKS + " beklenen biçimde değil";
+          return null;
+        });
+      }).catch(function(e){ siteDurumu = taban + SITE_INDEKS + " okunamadı: " + (e && e.message ? e.message : e); return null; });
+    }
+    return dene("").then(function(ix){
+      if(ix) return ix;
+      var ilk = siteDurumu;
+      return dene("katalog/").then(function(ix2){
+        if(!ix2) siteDurumu = ilk + " — katalog dosyaları siteye yüklenmemiş olabilir";
+        return ix2;
+      });
+    });
   }
 
   function duyur(){ hazirDinleyiciler.forEach(function(fn){ try{ fn(indeks); }catch(e){} }); }
@@ -286,7 +299,7 @@ var KatalogData = (function(){
       } else {
         soz = pdfjsYukle().then(function(lib){
           // Dosya parça parça (range) okunur; hepsini arka planda indirme (disableAutoFetch)
-          return lib.getDocument({url: "katalog/" + pb.dosya + "?v=" + pb.ver, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144}).promise;
+          return lib.getDocument({url: SITE_TABAN + pb.dosya + "?v=" + pb.ver, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144}).promise;
         });
       }
       pdfBelgeSozleri[pb.anahtar] = soz;

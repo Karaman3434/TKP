@@ -1,5 +1,5 @@
 /*
-  katalog-yukle-render.js — VERSİYON: TKP.03.12.26-19:50.1700 — "Katalog (PDF) Yükle" ekranı (03.12.2026, Abdullah onayı)
+  katalog-yukle-render.js — VERSİYON: TKP.03.12.26-20:17.1701 — "Katalog (PDF) Yükle" ekranı (03.12.2026, Abdullah onayı)
   ===================================================================================
   Seçilen PDF'i KatalogData.yukle() ile bu cihazın IndexedDB'sine kaydeder ve
   ABAS kod indeksini çıkarır. Firebase'e / sunucuya HİÇBİR ŞEY yazılmaz;
@@ -21,7 +21,7 @@ function katMevcutYaz(){
   var btnSil = document.getElementById("btnKatSil");
   var o = KatalogData.ozet();
   if(!o){
-    kutu.textContent = "Katalog bulunamadı: ne site dosyaları (katalog klasörü) ne de bu cihazda yüklü bir PDF var. Site durumu: " + (KatalogData.siteDurumu() || "kontrol ediliyor…");
+    kutu.textContent = "Katalog bulunamadı: ne site dosyaları (GitHub) ne de bu cihazda yüklü bir PDF var. Site durumu: " + (KatalogData.siteDurumu() || "kontrol ediliyor…");
     btnSil.hidden = true;
     return;
   }
@@ -30,7 +30,7 @@ function katMevcutYaz(){
   var cihaz = KatalogData.kaynak() === "cihaz";
   kutu.innerHTML = "<b>Kullanılan katalog:</b> " + (o.ad || "katalog.pdf").replace(/</g, "&lt;")
     + "<br>" + o.sayfa + " sayfa · " + o.kodSayisi + " ürün kodu · " + katBoyutYazi(o.boyut || 0) + " · hazırlanma: " + tarih
-    + "<br><b>Kaynak:</b> " + (cihaz ? "bu cihaza yüklenen PDF" : "site dosyaları (katalog klasörü)");
+    + "<br><b>Kaynak:</b> " + (cihaz ? "bu cihaza yüklenen PDF" : "site dosyaları (GitHub)");
   btnSil.hidden = !cihaz;
 }
 
