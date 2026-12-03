@@ -1,5 +1,5 @@
 /*
-  hareket-tablo.js — TKP.03.12.26-11:19.1685
+  hareket-tablo.js — TKP.03.12.26-12:53.1688
   (önceki: TKP.21.11.26-21:35.1671)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
@@ -465,7 +465,7 @@ var HareketTablo = (function(){
     // koduGizle=true (Mail/WhatsApp görseli) → cari kodu yok ve etkileşim tuşları (kopyala) basılmaz.
     var etkilesim = !koduGizle;
     var isimHtml = (typeof MusteriSeridi !== "undefined")
-      ? MusteriSeridi.html(musteri, {koduGizle: koduGizle, islemTablosu: !!islemTablosu, ustKod: ustKod || ""})
+      ? MusteriSeridi.html(musteri, {koduGizle: koduGizle, islemTablosu: !!islemTablosu, ustKod: ustKod})
       : "<div class='ck-isim-satir'><b class='ck-isim-nokta'>•</b> " + htmlEsc(musteri.ad) + "</div>";
     var ikonVarMi = (typeof IkonSvg !== "undefined");
     function ik(ad, sinif){ return "<span class='" + sinif + "' aria-hidden='true'>" + (ikonVarMi ? IkonSvg.svg(ad) : "") + "</span>"; }

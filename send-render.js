@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.03.12.26-12:29.1687
+  send-render.js — TKP.03.12.26-12:53.1688
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -300,14 +300,13 @@ function whatsappGidenTarihSaatHtml(tarihMetni){
 // programın başka yerinde kullanılmaz. Aynı işlemde Cari Kart'a gidip dönülürse kaybolmasın diye sadece bu sekmenin
 // geçici belleğinde (sessionStorage), işlem koduna bağlı tutulur — başka işleme/müşteriye geçmez.
 // ============================================================================
-// ENGOMU-ABBAS KODU (03.12.2026, Abdullah onayı — mockup 10/11)
-// Şirket sistemindeki müşteri kodu. Müşteri kaydında (engomuKod) BİR KEZ tutulur: Cari Kart'taki şeridin içinde, isim
-// satırının üstünde görünür/girilir; bu Gönder panelinde de hazır dolu gelir (boşsa burada yazılan müşteriye kaydolur).
-// Mail PNG'sinde müşteri isminin üst satırında küçük/beyaz basılır; WhatsApp'a girmez. Programın başka hiçbir yerinde
-// (filtre, sıralama, rota) kullanılmaz — cari kodu (M-0061) aynen kalır.
+// ENGOMU-ABBAS KODU (03.12.2026, Abdullah onayı — mockup 15, Seçenek 1-4)
+// Şirket sistemindeki müşteri kodu. Girileceği TEK YER bu Gönder / Mail önizleme paneli: kodu yaz → "Ekle". Eklenen kod
+// müşterinin kaydına (engomuKod) bir kez yazılır; sonraki işlemlerde panel dolu gelir. Şeritlerde M-kodunun altında küçük
+// "E.A.K <kod>" kutusu, Mail PNG'sinde ise müşteri isminin başında kırmızı "ENGOMU-ABBAS KODU" kutusu olarak görünür.
+// WhatsApp'a girmez. Filtre/sıralama/rota hiçbir yerde bu kodu kullanmaz — cari kodu (M-0061) aynen kalır.
 // ============================================================================
-var mailEngomuYerel = null;        // bu sayfada yazılan (kayıt tamamlanana kadar geçerli) değer; null = müşteri kaydındaki geçerli
-var mailEngomuZamanlayici = null;
+var mailEngomuEklenen = null;      // bu sayfada "Ekle" ile eklenen değer; null = müşteri kaydındaki geçerli
 function mailEngomuMusteri(){
   var m = null;
   try{ m = (sonKaydedilenBelge && sonKaydedilenBelge.musteri) || (gonderBaglam && gonderBaglam.musteri) || null; }catch(e){}
@@ -321,63 +320,75 @@ function mailEngomuKayitliKod(){
   }catch(e){ return String(m.engomuKod || ""); }
 }
 function mailEngomuKodunuOku(){
-  return mailEngomuYerel !== null ? mailEngomuYerel : mailEngomuKayitliKod();
-}
-function mailEngomuKodunuYaz(deger){
-  mailEngomuYerel = String(deger || "").trim().slice(0, 30);
-}
-function mailEngomuKaydet(){
-  try{
-    if(mailEngomuZamanlayici){ clearTimeout(mailEngomuZamanlayici); mailEngomuZamanlayici = null; }
-    var m = mailEngomuMusteri(); if(!m || mailEngomuYerel === null) return;
-    var yeni = mailEngomuYerel;
-    if(yeni === mailEngomuKayitliKod()){ mailEngomuYerel = null; return; }
-    CustomerData.musteriEngomuKodKaydet(m.ad, yeni, function(ok){
-      if(ok && mailEngomuYerel === yeni) mailEngomuYerel = null;   // kayıt tamam → artık müşteri kaydı geçerli
-    }, m.id);
-  }catch(e){}
+  return mailEngomuEklenen !== null ? mailEngomuEklenen : mailEngomuKayitliKod();
 }
 // Mail önizlemesindeki ince giriş paneli (tarih/tür satırı ile müşteri şeridi arasında). PNG'ye GİRMEZ (PNG ayrı üretilir).
 function mailEngomuPaneliHtml(){
-  // Aynı panel hem ana Gönder önizlemesinde hem Mail önizleme penceresinde olabilir → id kullanılmaz (tekrar etmesin), sınıfla bulunur.
+  // Aynı panel hem ana Gönder önizlemesinde hem Mail önizleme penceresinde olabilir → id kullanılmaz, sınıfla bulunur.
   var d = mailEngomuKodunuOku();
-  return "<div class='eak-panel'><label class='eak-etiket'>Engomu-Abbas Kodu:"
-    + "<input type='text' class='eak-giris' maxlength='30' autocomplete='off' autocapitalize='off' spellcheck='false' value=\"" + htmlEsc(d).replace(/"/g, "&quot;") + "\"></label>"
-    + "<button type='button' class='eak-sil' aria-label='Kodu sil'" + (d ? "" : " hidden") + ">&#10005;</button></div>";
+  return "<div class='eak-panel'><label class='eak-etiket'>ENGOMU-ABBAS KODU:"
+    + "<input type='text' class='eak-giris' maxlength='30' autocomplete='off' autocapitalize='characters' spellcheck='false' value=\"" + htmlEsc(d).replace(/"/g, "&quot;") + "\"></label>"
+    + "<button type='button' class='eak-ekle'" + " disabled>" + (d ? "\u2713 Eklendi" : "Ekle") + "</button></div>";
 }
-function mailEngomuSeritlariniGuncelle(v){
-  document.querySelectorAll("#tamOnizlemeAlani .ms-kart-m, #mailOnizlemeTablo .ms-kart-m").forEach(function(m){
-    var ust = m.querySelector(".ms-kart-ust");
-    if(!v){ if(ust) ust.remove(); return; }
-    if(!ust){ ust = document.createElement("div"); ust.className = "ms-kart-ust"; m.insertBefore(ust, m.firstChild); }
-    ust.innerHTML = "Engomu-Abbas Kodu: <b></b>";
-    ust.querySelector("b").textContent = v;
+// Düğme durumu: boş+kayıt yok → Ekle (pasif) · farklı → Ekle · aynı → ✓ Eklendi (pasif) · boşaltılmış+kayıt var → Kaldır
+function mailEngomuDugmeleriniGuncelle(){
+  var cur = mailEngomuKodunuOku();
+  document.querySelectorAll(".eak-panel").forEach(function(pn){
+    var gir = pn.querySelector(".eak-giris"), btn = pn.querySelector(".eak-ekle");
+    if(!gir || !btn) return;
+    var v = gir.value.trim();
+    if(v && v === cur){ btn.textContent = "✓ Eklendi"; btn.disabled = true; }
+    else if(!v && cur){ btn.textContent = "Kaldır"; btn.disabled = false; }
+    else if(!v){ btn.textContent = "Ekle"; btn.disabled = true; }
+    else { btn.textContent = "Ekle"; btn.disabled = false; }
   });
+}
+// Şeritler yeniden çizilmeden (sayfa ve kaydırma bozulmasın) yalnız müşteri şeridi tazelenir.
+function mailEngomuSeritleriniYenile(){
+  var m = mailEngomuMusteri(); if(!m || typeof MusteriSeridi === "undefined") return;
+  var kod = mailEngomuKodunuOku();
+  document.querySelectorAll("#tamOnizlemeAlani .ms-kart, #mailOnizlemeTablo .ms-kart").forEach(function(k){
+    var gecici = document.createElement("div");
+    gecici.innerHTML = MusteriSeridi.html(m, {koduGizle: false, islemTablosu: true, ustKod: kod});
+    if(gecici.firstChild) k.replaceWith(gecici.firstChild);
+  });
+}
+function mailEngomuEkle(v){
+  v = String(v || "").trim().slice(0, 30);
+  mailEngomuEklenen = v;
+  document.querySelectorAll(".eak-giris").forEach(function(o){ o.value = v; });
+  mailEngomuSeritleriniYenile();
+  mailEngomuDugmeleriniGuncelle();
+  var m = mailEngomuMusteri();
+  try{
+    CustomerData.musteriEngomuKodKaydet(m.ad, v, function(ok, err){
+      if(!ok){ try{ hataGoster("Engomu-Abbas Kodu müşteriye kaydedilemedi: " + (err && err.message ? err.message : err)); }catch(e){} }
+    }, m.id);
+  }catch(e){}
 }
 document.addEventListener("input", function(ev){
   try{
     var h = ev.target;
     if(!h || !h.classList || !h.classList.contains("eak-giris")) return;
-    var v = h.value.trim();
-    mailEngomuKodunuYaz(h.value);
-    // diğer panel(ler) ve silme düğmeleri eşitlenir; şeritler yeniden çizilmeden (odak kaybolmasın diye) güncellenir
     document.querySelectorAll(".eak-giris").forEach(function(o){ if(o !== h) o.value = h.value; });
-    document.querySelectorAll(".eak-sil").forEach(function(sl){ sl.hidden = !v; });
-    mailEngomuSeritlariniGuncelle(v);
-    if(mailEngomuZamanlayici) clearTimeout(mailEngomuZamanlayici);
-    mailEngomuZamanlayici = setTimeout(mailEngomuKaydet, 900);
+    mailEngomuDugmeleriniGuncelle();
   }catch(e){}
 });
-document.addEventListener("change", function(ev){
-  try{ if(ev.target && ev.target.classList && ev.target.classList.contains("eak-giris")) mailEngomuKaydet(); }catch(e){}
-});
-window.addEventListener("pagehide", function(){ mailEngomuKaydet(); });
 document.addEventListener("click", function(ev){
   try{
-    var b = ev.target.closest && ev.target.closest(".eak-sil");
-    if(!b) return;
+    var b = ev.target.closest && ev.target.closest(".eak-ekle");
+    if(!b || b.disabled) return;
     var h = b.parentNode.querySelector(".eak-giris");
-    if(h){ h.value = ""; h.dispatchEvent(new Event("input", {bubbles:true})); h.focus(); }
+    if(h) mailEngomuEkle(h.value);
+  }catch(e){}
+});
+document.addEventListener("keydown", function(ev){
+  try{
+    if(ev.key !== "Enter" || !ev.target || !ev.target.classList || !ev.target.classList.contains("eak-giris")) return;
+    ev.preventDefault();
+    var b = ev.target.parentNode.parentNode.querySelector(".eak-ekle");
+    if(b && !b.disabled) mailEngomuEkle(ev.target.value);
+    ev.target.blur();
   }catch(e){}
 });
 
@@ -855,6 +866,7 @@ function mailOnizlemeAc(){
     mailIslemNotu=mailNotOnceki;
     document.getElementById("mailOnizlemeOverlay").hidden = false;
     kosulSatirlariniSigdir(document.getElementById("mailOnizlemeTablo"));
+    mailEngomuDugmeleriniGuncelle();
   }catch(e){ hataGoster("Mail önizleme açılamadı: " + e.message); }
 }
 
@@ -1353,6 +1365,7 @@ document.addEventListener("DOMContentLoaded", function(){
     document.getElementById("tamOnizlemeAlani").innerHTML = tamOnizlemeHtmlOlustur(g.musteri, g.sepet, g.tip, g.kur, g.kdv, null, g.kod);
     kosulSatirlariniSigdir(document.getElementById("tamOnizlemeAlani"));
     secimDegistirmeyiKur();
+    mailEngomuDugmeleriniGuncelle();
   }
 
   // YETKİLİ / TESLİMAT "DEĞİŞTİR" (03.11.2026, Abdullah onayı — mockup
