@@ -1,5 +1,5 @@
 /*
-  hareket-tablo.js — TKP.03.12.26-14:32.1694
+  hareket-tablo.js — TKP.03.12.26-20:46.1702
   (önceki: TKP.21.11.26-21:35.1671)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
@@ -91,6 +91,8 @@ var HareketTablo = (function(){
   // belge-sayisal-hucre-ortak.css), hücre üst çizgisinden 8px, üstten hizalı.
   var RAKAM_BOYUT_STIL = "font-size:var(--rakam-boyut,13px)!important;";
   var RAKAM_HUCRE_STIL = "vertical-align:top!important;padding-top:8px!important;";
+  // BEDELSİZ hücreleri (kırmızı çizgiler + "BEDELSİZ" yazısı) hücrenin dikey ortasında durur (03.12.2026, Abdullah onayı).
+  var BDL_ORTA_STIL = "vertical-align:middle!important;padding-top:0!important;padding-bottom:0!important;";
 
   // Yeni ortak İSK/NET hücre mimarisi: sayı, ince kısa çizgi ve etiket doğal akışta.
   // VURGU (03.12.2026, Abdullah'ın isteğiyle): İSK ve NET rakamları diğer sütunlardan %20 büyük;
@@ -162,7 +164,7 @@ var HareketTablo = (function(){
       var bdlYazi = "<span class='belge-bdl-yazi'>BEDELSİZ</span>";
       // Bedelsizde LİSTE/İSK/NET hücreleri boş; sadece kırmızı çizgi (gerçek
       // eleman — ::after değil — çünkü Gönder'deki html2canvas görseli de çizsin).
-      var bdlCizgiTd = "<td class='belge-td-bdl-iptal belge-bdl-beyaz-hucre' style='background:#fff!important;background-color:#fff!important;color:#fff!important;'><span class='belge-bdl-cizgi' style='display:block;width:100%;height:2px;background:#d62828!important;margin:0;padding:0;'></span></td>";
+      var bdlCizgiTd = "<td class='belge-td-bdl-iptal belge-bdl-beyaz-hucre' style='background:#fff!important;background-color:#fff!important;color:#fff!important;" + BDL_ORTA_STIL + "'><span class='belge-bdl-cizgi' style='display:block;width:100%;height:2px;background:#d62828!important;margin:0;padding:0;'></span></td>";
       var toplamHucreIcerik = !toplamVarMi ? "-" : (bedelsizMi ? bdlYazi : birimHucresiHtml(fmt(h.toplamEuro),"EURO"));
       var netTl = toplamVarMi ? netTlHtml(h.iskontoluFiyat, kur) : "";
       // DÜZELTME (15.10.2026, Abdullah onayı): harf (B/A) ile kod arasındaki
@@ -176,7 +178,7 @@ var HareketTablo = (function(){
           + urunHucre
           + "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
           + (bedelsizMi ? bdlCizgiTd : "<td style='" + RAKAM_HUCRE_STIL + "'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</td>")
-          + "<td class='belge-td-toplam' style='" + RAKAM_HUCRE_STIL + "'>" + toplamHucreIcerik + "</td>"
+          + "<td class='belge-td-toplam' style='" + (bedelsizMi ? BDL_ORTA_STIL : RAKAM_HUCRE_STIL) + "'>" + toplamHucreIcerik + "</td>"
           + "</tr>";
       }
       var primHucre;
@@ -196,8 +198,8 @@ var HareketTablo = (function(){
             "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + (u.listeFiyat!=null ? birimHucresiHtml(fmt(u.listeFiyat),"EURO") : "-") + "</span></td>"
           + "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + (iskYuz100 ? "-" : (u.iskonto!=null ? "<span class='belge-isk-metin'>"+birimHucresiHtml(u.iskonto,"%","",true)+"</span>" : "-")) + "</span></td>"
           + "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</span></td>"))
-        + "<td class='belge-td-toplam belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
-        + (primGizli ? "" : "<td class='belge-td-prim' style='" + RAKAM_HUCRE_STIL + "'>" + primHucre + "</td>")
+        + "<td class='belge-td-toplam belge-rakam-hucre' style='" + (bedelsizMi ? BDL_ORTA_STIL : RAKAM_HUCRE_STIL) + "'><span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
+        + (primGizli ? "" : "<td class='belge-td-prim' style='" + (bedelsizMi ? BDL_ORTA_STIL : RAKAM_HUCRE_STIL) + "'>" + primHucre + "</td>")
         + "</tr>";
     }).join("");
   }

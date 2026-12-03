@@ -1,5 +1,5 @@
 /*
-  cart-tablo-style-v2.css — TKP.02.11.26-10:22.1365
+  cart-tablo-style-v2.css — TKP.03.12.26-20:48.1703
   ================================================================
   Belge Önizleme'de onaylanan tasarım dili (açık gri zemin + türün
   rengi SADECE kendi rozetinde) Sepet/Hesapla tablosuna taşındı
@@ -146,10 +146,12 @@ body.cart-sayfa .belge-urun-tablo {
   border-radius: 12px !important;
   overflow: hidden;
 }
+/* 03.12.2026 (Abdullah onayı): SR/ÜRÜN BİLGİSİ/ADET/LİSTE/TOPLAM/PRİM etiket satırı zemini
+   diğer ürün tablolarındaki gibi lacivert (#073b70), yazı beyaz. İSK (5) ve NET (6) kendi renginde kalır. */
 body.cart-sayfa .belge-urun-tablo thead th {
-  background: #e7eef8 !important;
-  color: #174b86 !important;
-  border-color: #cbd7e4 !important;
+  background: #073b70 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
   font-weight: 800 !important;
 }
 body.cart-sayfa .belge-urun-tablo thead th:nth-child(5) {
