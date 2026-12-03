@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.04.12.26-01:18.1707
+  cart-style.css — TKP.04.12.26-01:25.1708
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2283,3 +2283,22 @@ body.cart-sayfa #hpKurRozetBtn .dv-kur { font-size: 16px !important; line-height
   height: auto !important; min-height: 0 !important; margin: 0 !important; line-height: 1.05 !important;
 }
 .hesapla-kutu.hesapla-kutu--sepet #hpListeFiyat { padding-left: 34px !important; }
+
+
+/* =========================================================================
+   04.12.2026 (5) — Katalog resmi: SEPETE EKLE paneli ile resim arası TAM 1 mm (çerçeve/dolgu yok),
+   resim üste yaslı ve ortalı; boyu bir öncekinin %90'ı (alan boyunun %72'si → %64.8'i). Tam sığar, kırpılmaz.
+   ========================================================================= */
+.hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  align-items: flex-start;
+}
+.hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim img {
+  left: 50%; top: 0; transform: translateX(-50%);
+  width: auto; max-width: 90%;
+  height: 64.8%;
+  object-fit: contain;
+  padding: 0;
+}
