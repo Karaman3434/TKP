@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.21.11.26-21:35.1671
+  customer-data.js — TKP.03.12.26-12:29.1687
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -776,6 +776,17 @@ var CustomerData = (function(){
     }, geriBildir);
   }
 
+  // ENGOMU-ABBAS KODU (03.12.2026, Abdullah onayı): şirket sistemindeki müşteri kodu — müşteri kaydında SADECE bilgi olarak durur
+  // (alan: engomuKod). Filtre/sıralama/ilerleme hiçbir yerde bunu kullanmaz; yalnız Cari Kart'ta görünür ve Mail PNG'sine basılır.
+  function musteriEngomuKodKaydet(musteriAd, kod, geriBildir, musteriId){
+    guvenliYaz(function(tazeListe){
+      var idx = musteriIndexBul(tazeListe, musteriAd, musteriId);
+      if(idx===-1) throw new Error("Müşteri bulunamadı");
+      kod = String(kod || "").trim().slice(0, 30);
+      if(kod) tazeListe[idx].engomuKod = kod; else delete tazeListe[idx].engomuKod;
+    }, geriBildir || function(){});
+  }
+
   function musteriAdresEkle(musteriAd, tip, etiket, adres, geriBildir, musteriId){
     guvenliYaz(function(tazeListe){
       var idx = musteriIndexBul(tazeListe, musteriAd, musteriId);
@@ -1019,6 +1030,7 @@ var CustomerData = (function(){
     kodAdHtml: kodAdHtml,
     benzerMusterileriBul: benzerMusterileriBul,
     musteriGuncelle: musteriGuncelle,
+    musteriEngomuKodKaydet: musteriEngomuKodKaydet,
     musteriBul: musteriBul,
     musteriAdresEkle: musteriAdresEkle,
     musteriAdresSil: musteriAdresSil,

@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.02.12.26-23:53.1678
+  cari-kart-render.js — TKP.03.12.26-12:29.1687
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -264,7 +264,7 @@ function ckUstCiz(m){
   }
   var konum = ckKonum(m);
   el.innerHTML =
-      (typeof MusteriSeridi !== "undefined" ? MusteriSeridi.kart(m, {tikla: ckDuzenlenebilirMi()}) : "")
+      (typeof MusteriSeridi !== "undefined" ? MusteriSeridi.kart(m, {tikla: ckDuzenlenebilirMi(), ustKod: m.engomuKod || "", ustKodDuzenle: ckDuzenlenebilirMi()}) : "")
     + "<div class='ckp-kosul'>" + kutu("vade", "vade", "VADE", d.vade) + kutu("fatura", "fatura", "FATURA", d.fatura) + kutu("kargo", "kargo", "KARGO", d.kargo) + "</div>";
 }
 
@@ -442,8 +442,33 @@ function ckPencereKur(m){
   // Şerit dokununca BİM'de Cari sekmesi (ad / ilçe-il / vade-fatura-kargo düzenlenir) — yalnız düzenlenebilir modda
   var ckUstEl = document.getElementById("ckUst");
   if(ckUstEl) ckUstEl.addEventListener("click", function(ev){
+    var eak = ev.target.closest && ev.target.closest("[data-eak]");
+    if(eak){ ev.stopPropagation(); if(ckDuzenlenebilirMi() && !eak.querySelector("input")) ckEngomuDuzenleAc(eak); return; }
     if(ev.target.closest && ev.target.closest("[data-ms-tikla]")) cariPaneliAc("cari");
   });
+}
+// Engomu-Abbas Kodu (03.12.2026): şeridin isim üstündeki satır dokununca yerinde giriş alanına döner; Enter/✓/odak çıkışı kaydeder.
+function ckEngomuDuzenleAc(satir){
+  var onceki = satir.getAttribute("data-eak-deger") || "";
+  satir.innerHTML = "Engomu-Abbas Kodu: <input type='text' maxlength='30' autocomplete='off' autocapitalize='off' spellcheck='false'><button type='button' aria-label='Kaydet'>&#10003;</button>";
+  var gir = satir.querySelector("input"), bitti = false;
+  gir.value = onceki;
+  function bitir(){
+    if(bitti) return; bitti = true;
+    var yeni = gir.value.trim().slice(0, 30);
+    if(yeni === onceki){ ckUstCiz(musteriVerisi); return; }
+    var m = musteriVerisi; if(!m) return;
+    if(yeni) m.engomuKod = yeni; else delete m.engomuKod;
+    ckUstCiz(m);
+    CustomerData.musteriEngomuKodKaydet(m.ad, yeni, function(ok, err){
+      if(!ok){ try{ alert("Engomu-Abbas Kodu kaydedilemedi"); }catch(e){} }
+    }, m.id);
+  }
+  gir.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); gir.blur(); } });
+  gir.addEventListener("blur", bitir);
+  satir.querySelector("button").addEventListener("mousedown", function(e){ e.preventDefault(); gir.blur(); });
+  satir.querySelector("button").addEventListener("touchstart", function(e){ e.preventDefault(); gir.blur(); }, {passive:false});
+  gir.focus();
 }
 function ckSeritYaz(m){
   ckPencereKur(m);

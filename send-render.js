@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.03.12.26-11:19.1685
+  send-render.js — TKP.03.12.26-12:29.1687
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -300,53 +300,83 @@ function whatsappGidenTarihSaatHtml(tarihMetni){
 // programın başka yerinde kullanılmaz. Aynı işlemde Cari Kart'a gidip dönülürse kaybolmasın diye sadece bu sekmenin
 // geçici belleğinde (sessionStorage), işlem koduna bağlı tutulur — başka işleme/müşteriye geçmez.
 // ============================================================================
-var MAIL_ENGOMU_ANAHTAR = "weiconv2_mail_engomu_kodu";
-function mailEngomuIslemAnahtari(){
-  try{ return String((sonKaydedilenBelge && sonKaydedilenBelge.kayit && sonKaydedilenBelge.kayit.kod) || ""); }catch(e){ return ""; }
+// ENGOMU-ABBAS KODU (03.12.2026, Abdullah onayı — mockup 10/11)
+// Şirket sistemindeki müşteri kodu. Müşteri kaydında (engomuKod) BİR KEZ tutulur: Cari Kart'taki şeridin içinde, isim
+// satırının üstünde görünür/girilir; bu Gönder panelinde de hazır dolu gelir (boşsa burada yazılan müşteriye kaydolur).
+// Mail PNG'sinde müşteri isminin üst satırında küçük/beyaz basılır; WhatsApp'a girmez. Programın başka hiçbir yerinde
+// (filtre, sıralama, rota) kullanılmaz — cari kodu (M-0061) aynen kalır.
+// ============================================================================
+var mailEngomuYerel = null;        // bu sayfada yazılan (kayıt tamamlanana kadar geçerli) değer; null = müşteri kaydındaki geçerli
+var mailEngomuZamanlayici = null;
+function mailEngomuMusteri(){
+  var m = null;
+  try{ m = (sonKaydedilenBelge && sonKaydedilenBelge.musteri) || (gonderBaglam && gonderBaglam.musteri) || null; }catch(e){}
+  return m;
+}
+function mailEngomuKayitliKod(){
+  var m = mailEngomuMusteri(); if(!m) return "";
+  try{
+    var taze = (m.id && typeof CustomerData !== "undefined" && CustomerData.musteriIdIleBul) ? CustomerData.musteriIdIleBul(m.id) : null;
+    return String((taze || m).engomuKod || "");
+  }catch(e){ return String(m.engomuKod || ""); }
 }
 function mailEngomuKodunuOku(){
-  try{
-    var k = mailEngomuIslemAnahtari(); if(!k) return "";
-    var v = JSON.parse(sessionStorage.getItem(MAIL_ENGOMU_ANAHTAR) || "null");
-    return (v && v.k === k) ? String(v.v || "") : "";
-  }catch(e){ return ""; }
+  return mailEngomuYerel !== null ? mailEngomuYerel : mailEngomuKayitliKod();
 }
 function mailEngomuKodunuYaz(deger){
+  mailEngomuYerel = String(deger || "").trim().slice(0, 30);
+}
+function mailEngomuKaydet(){
   try{
-    var k = mailEngomuIslemAnahtari(); if(!k) return;
-    deger = String(deger || "").trim().slice(0, 30);
-    if(deger) sessionStorage.setItem(MAIL_ENGOMU_ANAHTAR, JSON.stringify({k: k, v: deger}));
-    else sessionStorage.removeItem(MAIL_ENGOMU_ANAHTAR);
+    if(mailEngomuZamanlayici){ clearTimeout(mailEngomuZamanlayici); mailEngomuZamanlayici = null; }
+    var m = mailEngomuMusteri(); if(!m || mailEngomuYerel === null) return;
+    var yeni = mailEngomuYerel;
+    if(yeni === mailEngomuKayitliKod()){ mailEngomuYerel = null; return; }
+    CustomerData.musteriEngomuKodKaydet(m.ad, yeni, function(ok){
+      if(ok && mailEngomuYerel === yeni) mailEngomuYerel = null;   // kayıt tamam → artık müşteri kaydı geçerli
+    }, m.id);
   }catch(e){}
 }
 // Mail önizlemesindeki ince giriş paneli (tarih/tür satırı ile müşteri şeridi arasında). PNG'ye GİRMEZ (PNG ayrı üretilir).
 function mailEngomuPaneliHtml(){
+  // Aynı panel hem ana Gönder önizlemesinde hem Mail önizleme penceresinde olabilir → id kullanılmaz (tekrar etmesin), sınıfla bulunur.
   var d = mailEngomuKodunuOku();
-  return "<div class='eak-panel' id='mailEngomuPanel'><label for='mailEngomuKodu'>Engomu-Abbas Kodu:</label>"
-    + "<input type='text' id='mailEngomuKodu' class='eak-giris' maxlength='30' autocomplete='off' autocapitalize='off' spellcheck='false' value=\"" + htmlEsc(d).replace(/"/g, "&quot;") + "\">"
-    + "<button type='button' class='eak-sil' id='mailEngomuSil' aria-label='Kodu sil'" + (d ? "" : " hidden") + ">&#10005;</button></div>";
+  return "<div class='eak-panel'><label class='eak-etiket'>Engomu-Abbas Kodu:"
+    + "<input type='text' class='eak-giris' maxlength='30' autocomplete='off' autocapitalize='off' spellcheck='false' value=\"" + htmlEsc(d).replace(/"/g, "&quot;") + "\"></label>"
+    + "<button type='button' class='eak-sil' aria-label='Kodu sil'" + (d ? "" : " hidden") + ">&#10005;</button></div>";
 }
-document.addEventListener("input", function(ev){
-  try{
-    var h = ev.target;
-    if(!h || h.id !== "mailEngomuKodu") return;
-    mailEngomuKodunuYaz(h.value);
-    var sil = document.getElementById("mailEngomuSil"); if(sil) sil.hidden = !h.value.trim();
-    // önizlemedeki şeritte (yeniden çizmeden, odak kaybolmasın diye) satırı anında güncelle
-    var m = document.querySelector("#mailOnizlemeTablo .ms-kart-m"); if(!m) return;
+function mailEngomuSeritlariniGuncelle(v){
+  document.querySelectorAll("#tamOnizlemeAlani .ms-kart-m, #mailOnizlemeTablo .ms-kart-m").forEach(function(m){
     var ust = m.querySelector(".ms-kart-ust");
-    var v = h.value.trim();
     if(!v){ if(ust) ust.remove(); return; }
     if(!ust){ ust = document.createElement("div"); ust.className = "ms-kart-ust"; m.insertBefore(ust, m.firstChild); }
     ust.innerHTML = "Engomu-Abbas Kodu: <b></b>";
     ust.querySelector("b").textContent = v;
+  });
+}
+document.addEventListener("input", function(ev){
+  try{
+    var h = ev.target;
+    if(!h || !h.classList || !h.classList.contains("eak-giris")) return;
+    var v = h.value.trim();
+    mailEngomuKodunuYaz(h.value);
+    // diğer panel(ler) ve silme düğmeleri eşitlenir; şeritler yeniden çizilmeden (odak kaybolmasın diye) güncellenir
+    document.querySelectorAll(".eak-giris").forEach(function(o){ if(o !== h) o.value = h.value; });
+    document.querySelectorAll(".eak-sil").forEach(function(sl){ sl.hidden = !v; });
+    mailEngomuSeritlariniGuncelle(v);
+    if(mailEngomuZamanlayici) clearTimeout(mailEngomuZamanlayici);
+    mailEngomuZamanlayici = setTimeout(mailEngomuKaydet, 900);
   }catch(e){}
 });
+document.addEventListener("change", function(ev){
+  try{ if(ev.target && ev.target.classList && ev.target.classList.contains("eak-giris")) mailEngomuKaydet(); }catch(e){}
+});
+window.addEventListener("pagehide", function(){ mailEngomuKaydet(); });
 document.addEventListener("click", function(ev){
   try{
-    var b = ev.target.closest && ev.target.closest("#mailEngomuSil");
+    var b = ev.target.closest && ev.target.closest(".eak-sil");
     if(!b) return;
-    var h = document.getElementById("mailEngomuKodu");
+    var h = b.parentNode.querySelector(".eak-giris");
     if(h){ h.value = ""; h.dispatchEvent(new Event("input", {bubbles:true})); h.focus(); }
   }catch(e){}
 });
@@ -393,12 +423,12 @@ function tamOnizlemeHtmlOlustur(musteri, sepet, tip, kur, kdv, kanal, kod){
     // turu, mockup üzerinden onaylandı): son parametre (true) teslimat
     // adresi girilmemişse bu canlı önizlemede de bloğu hiç göstermez; cari
     // kodu (koduGizle=false) eskisi gibi görünmeye devam eder.
-    musteriBlokHtml = HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, false, true, true, null, true, kanal === "mail" ? mailEngomuKodunuOku() : "");
+    musteriBlokHtml = HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, false, true, true, null, true, kanal !== "whatsapp" ? mailEngomuKodunuOku() : "");
     // 15.11.2026 (Abdullah isteği): İşlem hareket etiketi + tarih/saat paneli
     // artık Gönder canlı önizlemesinde de (kanal yok) Mail önizleme ve maile
     // giden görselle AYNI: müşteri cari isminin ÜST satırında.
     html = HareketTablo.islemHareketHtml(tip, new Date())
-      + (kanal === "mail" ? mailEngomuPaneliHtml() : "<div class='belge-kart-ayrac'></div>")
+      + (kanal !== "whatsapp" ? mailEngomuPaneliHtml() : "<div class='belge-kart-ayrac'></div>")
       + musteriBlokHtml
       + "<div class='belge-kart-ayrac'></div>"
       + "<div class='belge-kart belge-kart--urun-cerceveli'>";

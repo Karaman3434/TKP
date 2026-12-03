@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.03.12.26-11:19.1685
+  musteri-serit.js — TKP.03.12.26-12:29.1687
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -64,6 +64,11 @@ var MusteriSeridi = (function(){
     + ".ms-kart-m{flex:1 1 auto;min-width:0}"
     + ".ms-kart-ust{font-size:10.5px;font-weight:700;letter-spacing:.2px;line-height:1.1;margin-bottom:2px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".ms-kart-ust b{font-weight:800;letter-spacing:.5px}"
+    // 03.12.2026 (Abdullah onayı): Cari Kart'ta da Mail PNG'deki gibi — isim satırının ÜSTÜNDE, küçük, beyaz; kod yoksa "ekle" (dokununca yerinde girilir).
+    + ".ms-kart-ust--duz{cursor:pointer;min-height:14px}"
+    + ".ms-kart-ust u{font-weight:800;color:#9cc4ff;text-decoration:underline dotted;text-underline-offset:2px}"
+    + ".ms-kart-ust input{width:120px;max-width:55%;height:18px;box-sizing:border-box;border:0;border-radius:4px;padding:0 5px;margin-left:4px;font:800 12px inherit;color:#0b2540;background:#fff;outline:none;vertical-align:middle}"
+    + ".ms-kart-ust button{width:18px;height:18px;margin-left:4px;border:0;border-radius:50%;padding:0;background:#1f9d55;color:#fff;font-size:11px;font-weight:800;line-height:18px;vertical-align:middle}"
     + ".ms-kart-ad{font-size:17px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".ms-kart-konum{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden}"
     + ".ms-kart-konum span{overflow:hidden;text-overflow:ellipsis}"
@@ -86,8 +91,10 @@ var MusteriSeridi = (function(){
       + kod
       + "<div class='ms-kart-m'>"
       // 03.12.2026 (Abdullah onayı): yalnız Mail PNG'de, isteğe bağlı "Engomu-Abbas Kodu" — ismin ÜST satırında, küçük, beyaz.
-      // Hiçbir yerde kaydedilmez; bkz. send-render.js (mailEngomuKodu).
-      + (opts.ustKod ? "<div class='ms-kart-ust'>Engomu-Abbas Kodu: <b>" + esc(opts.ustKod) + "</b></div>" : "")
+      // Kod müşteri kaydında (engomuKod) durur; bkz. send-render.js (mailEngomuKodunuOku).
+      + (opts.ustKodDuzenle
+          ? "<div class='ms-kart-ust ms-kart-ust--duz' data-eak='1' data-eak-deger=\"" + esc(opts.ustKod || "") + "\">Engomu-Abbas Kodu: " + (opts.ustKod ? "<b>" + esc(opts.ustKod) + "</b>" : "<u>ekle</u>") + "</div>"
+          : (opts.ustKod ? "<div class='ms-kart-ust'>Engomu-Abbas Kodu: <b>" + esc(opts.ustKod) + "</b></div>" : ""))
       + "<div class='ms-kart-ad'>" + esc(musteri.ad) + "</div>"
       + (konum ? "<div class='ms-kart-konum'>" + ik("pin", "ms-kart-ik") + "<span>" + esc(konum) + "</span></div>" : "") + "</div>"
       + (opts.el ? ik("dokun", "ms-kart-el") : "") + (opts.ok ? ik("sag", "ms-kart-ok") : "")
