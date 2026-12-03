@@ -1,5 +1,5 @@
 /*
-  hesapla-popup.js — TKP.04.12.26-00:21.1704
+  hesapla-popup.js — TKP.04.12.26-01:18.1707
   =======================================
   GÜNCELLENDİ (02.11.2026, Abdullah onayı — mockup onaylandı: "Ok tmm
   kodlayalım"): cart.html'de alttaki "Kapat" ve "SEPETE EKLE" butonları
@@ -250,13 +250,17 @@ var HesaplaPopup = (function(){
       if(resim){
         img.src = resim.url; img.hidden = false; bos.hidden = true;
         document.getElementById("hpUrunResimSayfa").textContent = resim.sayfa;
-        kat.hidden = false; kat.onclick = function(ev){
-          ev.preventDefault(); ev.stopPropagation();
+        // Resme (veya 📖 tuşuna) dokununca ürünün katalog sayfası açılır — sayfa ürünün tanımını/özelliklerini anlatır
+        var katAc = function(ev){
+          if(ev){ ev.preventDefault(); ev.stopPropagation(); }
           try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(e){}
           if(typeof KatalogGoruntuleyici !== "undefined") KatalogGoruntuleyici.ac({ad: bilgi.ad, abas: bilgi.abas, berta: bilgi.berta});
         };
+        kat.hidden = false; kat.onclick = katAc;
+        kap.onclick = katAc; kap.classList.add("hp-urun-resim--tik");
       } else {
         img.removeAttribute("src"); img.hidden = true; kat.hidden = true; kat.onclick = null;
+        kap.onclick = null; kap.classList.remove("hp-urun-resim--tik");
         bos.textContent = mesaj || ""; bos.hidden = !mesaj;
       }
     }
