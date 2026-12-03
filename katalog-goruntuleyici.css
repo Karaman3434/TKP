@@ -1,4 +1,4 @@
-/* katalog-goruntuleyici.css — TKP.03.12.26-19:28.1699 — Katalog sayfa görüntüleyici (03.12.2026, Abdullah onayı; mockup 22) */
+/* katalog-goruntuleyici.css — TKP.03.12.26-19:50.1700 — Katalog sayfa görüntüleyici (03.12.2026, Abdullah onayı; mockup 22) */
 #katOverlay{position:fixed;inset:0;z-index:2147483000;background:#e9edf3;display:none;flex-direction:column;font-family:inherit;-webkit-tap-highlight-color:transparent}
 #katOverlay.kat-acik{display:flex}
 #katOverlay .kat-ust{flex:none;background:#0d3d8c;color:#fff;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px 12px}
@@ -22,3 +22,5 @@
 .kat-ac-btn{position:absolute;right:4px;top:3px;z-index:2;border:0;border-radius:999px;background:#17692f;color:#fff;font-size:12px;font-weight:800;line-height:1;padding:5px 9px;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25);font-family:inherit}
 .kat-ac-btn:active{background:#0f4f21}
 .kat-ac-btn--isim{background:#2f6f8f}
+/* Menü çekmecesindeki (ana sayfa) ürün aramasında hücre dar: düğme kodun/adın üstüne binmesin diye 3. satırda durur */
+.mc-urun .product-cell .kat-ac-btn{position:static;display:inline-block;margin-top:3px;font-size:11px;padding:3px 9px;box-shadow:none}

@@ -1,5 +1,5 @@
 /*
-  urun-arama.js — TKP.03.12.26-19:28.1699
+  urun-arama.js — TKP.03.12.26-19:50.1700
   GÜNCELLEME (04.11.2026, Abdullah onayı): arama bölümü ikiye bölündü; müşteri paneli
   arama kutusu ile sonuç listesi arasında (uaIzinleriUygula iki bölümü birden gizler).
   GÜNCELLEME (27.10.2026, Abdullah onayı — mini arama özelliği): aşağıdaki

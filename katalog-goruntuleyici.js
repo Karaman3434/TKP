@@ -1,5 +1,5 @@
 /*
-  katalog-goruntuleyici.js — VERSİYON: TKP.03.12.26-19:28.1699 — Katalog sayfa görüntüleyici
+  katalog-goruntuleyici.js — VERSİYON: TKP.03.12.26-19:50.1700 — Katalog sayfa görüntüleyici
   ======================================================
   EKLENDİ (03.12.2026, Abdullah onayı — "katalog tuşuna basınca programın
   içinde eşleşen ürünün sayfası açılsın"). Tam ekran katman: PDF.js ile

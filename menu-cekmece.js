@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.03.12.26-11:19.1685
+// menu-cekmece.js — TKP.03.12.26-19:50.1700
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -419,8 +419,50 @@ function mcMiniSonucKonumla(input){
 // ---- Ürün sonuçları: urun-arama.js uaSonuclariCiz ile AYNI satır/izin
 // mantığı (sepetWebAc/sepetHesaplaAc), sadece 30 değil 8 sonuçla sınırlı
 // (küçük yüzen pencere) ve HESAPLA butonu yerine kısaltılmış "HESAP". ----
-function mcUrunSonuclariniCiz(q, panel){
+// EKLENDİ (03.12.2026, Abdullah isteği): arama motorunda katalog düğmesi. Katalog kodu tüm sayfalara
+// statik yüklenmez; ürün sonucu ilk kez çizilince (izin varsa) bir kez tembel yüklenir.
+var mcKatalogSozu = null;
+function mcKatalogYukle(){
+  if(mcKatalogSozu) return mcKatalogSozu;
+  var D = "TKP.03.12.26-19:50.1700";
+  mcKatalogSozu = new Promise(function(coz){
+    if(typeof KatalogData !== "undefined" && typeof KatalogGoruntuleyici !== "undefined"){ coz(); return; }
+    if(!document.getElementById("katalogGoruntuleyiciCss")){
+      var l = document.createElement("link"); l.id = "katalogGoruntuleyiciCss"; l.rel = "stylesheet"; l.href = "katalog-goruntuleyici.css?v=" + D;
+      document.head.appendChild(l);
+    }
+    var adimlar = [["KatalogData", "katalog-data.js"], ["KatalogGoruntuleyici", "katalog-goruntuleyici.js"]];
+    (function sira(i){
+      if(i >= adimlar.length){ coz(); return; }
+      if(typeof window[adimlar[i][0]] !== "undefined"){ sira(i + 1); return; }
+      var s = document.createElement("script");
+      s.src = adimlar[i][1] + "?v=" + D;
+      s.onload = function(){ sira(i + 1); };
+      s.onerror = function(){ coz(); };
+      document.body.appendChild(s);
+    })(0);
+  });
+  return mcKatalogSozu;
+}
+function mcKatalogDugmesi(bilgi, katVar, idx){
+  if(!katVar || bilgi.ekstra) return "";
+  var e = null;
+  try{ e = KatalogData.eslestir({ad:bilgi.ad, berta:bilgi.berta, abas:bilgi.abas}); }catch(err){ e = null; }
+  if(!e) return "";
+  return "<button type='button' class='kat-ac-btn" + (e.yontem === "ABAS" ? "" : " kat-ac-btn--isim") + "' data-idx='" + idx + "' title='Katalog sayfasını aç' aria-label='Katalog sayfa " + e.sayfalar[0] + " — aç'>📖 s." + e.sayfalar[0] + "</button>";
+}
+
+function mcUrunSonuclariniCiz(q, panel, katalogTekrar){
   var webAcVarMi = window.izinVarMi("sepetWebAc");
+  var katIzin = window.izinVarMi("sepetKatalogAc");
+  var katVar = katIzin && (typeof KatalogData !== "undefined") && (typeof KatalogGoruntuleyici !== "undefined") && KatalogData.hazirMi();
+  if(katIzin && !katalogTekrar && !katVar){
+    // katalog kodu/indeksi henüz yok → arka planda yükle, hazır olunca (aynı arama hâlâ açıksa) bir kez yeniden çiz
+    panel.setAttribute("data-kat-q", q);
+    mcKatalogYukle().then(function(){ return (typeof KatalogData !== "undefined") ? KatalogData.ilkYukleme : null; }).then(function(){
+      if(typeof KatalogData !== "undefined" && KatalogData.hazirMi() && panel.getAttribute("data-kat-q") === q && panel.isConnected) mcUrunSonuclariniCiz(q, panel, true);
+    });
+  }
   var hesaplaVarMi = window.izinVarMi("sepetHesaplaAc");
   var sonuclar = ProductData.ara(q).slice(0, 8);
   if(sonuclar.length === 0){
@@ -438,6 +480,7 @@ function mcUrunSonuclariniCiz(q, panel){
       + "<div class='product-cell" + (webAcVarMi ? " product-cell--tikla" : "") + "' data-idx='" + idx + "' title='" + (webAcVarMi ? "dokununca WEICON sayfası açılır" : "") + "'>"
       + "<div class='tablo-kod'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span> " + mcHtmlEsc(bilgi.berta||"-") + "</span> <span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span> " + mcHtmlEsc(bilgi.abas||"-") + "</span></div>"
       + "<div class='urun-adi'>" + mcHtmlEsc(bilgi.ad) + "</div>"
+      + mcKatalogDugmesi(bilgi, katVar, idx)
       + "</div>"
       + "<div class='urun-islem-grup'>"
       + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + " €</span>"
@@ -448,6 +491,23 @@ function mcUrunSonuclariniCiz(q, panel){
   html += "</div>";
   panel.innerHTML = html;
 
+  if(katVar){
+    panel.querySelectorAll(".kat-ac-btn").forEach(function(btn){
+      var dur = function(e){ e.stopPropagation(); };
+      btn.addEventListener("touchstart", dur, {passive: true});
+      btn.addEventListener("mousedown", dur);
+      btn.addEventListener("pointerdown", dur);
+      btn.onclick = function(e){
+        e.stopPropagation();
+        var realIdx = parseInt(this.getAttribute("data-idx"), 10);
+        var s = sonuclar.find(function(sn){ return sn.idx===realIdx; });
+        if(!s) return;
+        var bilgi = ProductData.urunBilgisi(s.item);
+        try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(er){}
+        KatalogGoruntuleyici.ac({ad:bilgi.ad, berta:bilgi.berta, abas:bilgi.abas});
+      };
+    });
+  }
   if(webAcVarMi){
     panel.querySelectorAll(".product-cell--tikla").forEach(function(td){
       td.onclick = function(){

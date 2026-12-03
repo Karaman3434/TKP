@@ -1,5 +1,5 @@
 /*
-  katalog-data.js — VERSİYON: TKP.03.12.26-19:28.1699 — Katalog (PDF) verisi
+  katalog-data.js — VERSİYON: TKP.03.12.26-19:50.1700 — Katalog (PDF) verisi
   ======================================
   EKLENDİ (03.12.2026, Abdullah onayı — "Katalog tuşu"): Her yıl değişen
   WEICON PDF kataloğu programa (bu cihaza) yüklenir; Ürün Bul'da bulunan
@@ -200,14 +200,17 @@ var KatalogData = (function(){
   var kaynak = null;
   var SITE_INDEKS = "katalog/katalog-indeks.json";
 
+  var siteDurumu = "";
   function siteIndeksiOku(){
-    if(typeof fetch !== "function") return Promise.resolve(null);
+    if(typeof fetch !== "function"){ siteDurumu = "bu tarayıcı fetch desteklemiyor"; return Promise.resolve(null); }
     return fetch(SITE_INDEKS, {cache: "no-cache"}).then(function(r){
-      if(!r.ok) return null;
+      if(!r.ok){ siteDurumu = SITE_INDEKS + " bulunamadı (HTTP " + r.status + ") — katalog klasörü siteye yüklenmemiş olabilir"; return null; }
       return r.json();
     }).then(function(ix){
-      return (ix && ix.kodlar && ix.metin && ix.meta && ix.meta.parcalar) ? ix : null;
-    }).catch(function(){ return null; });
+      if(ix && ix.kodlar && ix.metin && ix.meta && ix.meta.parcalar){ siteDurumu = "tamam"; return ix; }
+      if(!siteDurumu) siteDurumu = SITE_INDEKS + " beklenen biçimde değil";
+      return null;
+    }).catch(function(e){ siteDurumu = SITE_INDEKS + " okunamadı: " + (e && e.message ? e.message : e); return null; });
   }
 
   function duyur(){ hazirDinleyiciler.forEach(function(fn){ try{ fn(indeks); }catch(e){} }); }
@@ -296,6 +299,7 @@ var KatalogData = (function(){
     hazirMi: function(){ return !!indeks; },
     ozet: function(){ return indeks ? indeks.meta : null; },
     kaynak: function(){ return kaynak; },
+    siteDurumu: function(){ return siteDurumu; },
     sayfaBoyut: function(){ return indeks ? indeks.sayfaBoyut : [595.276, 841.89]; },
     sayfaSayisi: function(){ return indeks ? indeks.meta.sayfa : 0; },
     eslestir: function(bilgi){ return eslestir(bilgi, indeks); },
@@ -319,6 +323,6 @@ var KatalogData = (function(){
 })();
 
 if(typeof window !== "undefined" && typeof document !== "undefined"){
-  KatalogData.indeksiYukle();
+  KatalogData.ilkYukleme = KatalogData.indeksiYukle();
 }
 if(typeof module !== "undefined" && module.exports){ module.exports = KatalogData; }
