@@ -1,5 +1,5 @@
 /*
-  customer-render.js — TKP.02.12.26-23:53.1678
+  customer-render.js — TKP.03.12.26-08:47.1682
   GÜNCELLEME (27.10.2026, Abdullah onayı — ana sayfa mini arama özelliği):
   "?musteriAc=<id-veya-ad>" parametresiyle buraya gelinirse, ilgili müşteri
   bulunup GERÇEK hızlı pencere (hizliPencereyiAc) otomatik açılır — bkz.
@@ -362,6 +362,33 @@ function hizliPencereyiAc(musteri){
     if(typeof MusteriPencere !== "undefined"){ ac(); return; }
     MusteriPencereYukle(ac, function(){ hataGoster("Müşteri işlem penceresi dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin."); });
   }catch(e){ hataGoster("Hızlı pencere açılamadı: " + e.message); }
+}
+
+// GERİ ROTAYI İZLER (03.12.2026): pencere açıkken başka sayfaya geçilirse Geri ile dönünce aynı müşterinin penceresi açılır.
+if(window.Nav && Nav.durumYakala){
+  Nav.durumYakala("musteriPencere", function(){
+    try{
+      if(!cmAcikMusteri) return null;   // pencere aksiyon seçilince kendini kapatır; "açık müşteri" kapandi() ile silinir
+      var a = document.getElementById("musteriAra"), sh = document.getElementById("musteriSehirFiltre");
+      return {id: cmAcikMusteri.id || "", ad: cmAcikMusteri.ad || "", ara: a ? a.value : "", sehir: sh ? sh.value : ""};
+    }catch(e){ return null; }
+  });
+  Nav.durumYukle("musteriPencere", function(d){
+    if(!d) return;
+    var n = 0;
+    (function dene(){
+      var m = null;
+      try{ m = (d.id && CustomerData.musteriIdIleBul(d.id)) || (d.ad && CustomerData.musteriBul(d.ad)); }catch(e){}
+      if(!m){ if(n++ < 30) setTimeout(dene, 150); return; }
+      try{
+        var a = document.getElementById("musteriAra"), sh = document.getElementById("musteriSehirFiltre");
+        if(a && d.ara && !a.value){ a.value = d.ara; }
+        if(sh && d.sehir && !sh.value){ sh.value = d.sehir; }
+        if(typeof listeyiCiz === "function") listeyiCiz();
+      }catch(e){}
+      hizliPencereyiAc(m);
+    })();
+  });
 }
 
 function hizliPencereyiKapat(){

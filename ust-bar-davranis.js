@@ -1,5 +1,5 @@
 /*
-  ust-bar-davranis.js — TKP.15.11.26-7-TUS-AKTIF-RENK-02 (YENİDEN YAZILDI, 11.11.2026)
+  ust-bar-davranis.js — TKP.03.12.26-08:47.1682 (YENİDEN YAZILDI, 11.11.2026)
   ===========================================================================
   GERİ (‹) ve KAPAT (✕) için TEK, ORTAK davranış — TÜM sayfalarda aynı (Abdullah'ın
   11.11.2026 isteği + 3 onay: Kapat boşken Ana Sayfa / sistem Geri = ‹ / Geri geldiğin yol).
@@ -24,6 +24,12 @@
   ([id$=Overlay]) için en altta GENEL bir kapatıcı vardır.
   Nav.ayrilirken(fn): sayfadan Geri/Kapat ile ÇIKARKEN çalışacak temizlik.
 
+  GERİ = ROTAYI AYNEN GERİ İZLER (03.12.2026, Abdullah): sayfadan başka sayfaya geçerken o sayfada AÇIK olan
+  pencere/durum (ör. Ana Sayfa'da arama → seçilen müşterinin "Müşteri İşlemleri" penceresi) sayfa terk edilirken
+  kaydedilir; Geri ile o sayfaya dönüldüğünde AYNI pencere yeniden açılır. Sonra Geri bir adım daha geri gider
+  (pencere kapanır → menü kapanır → önceki sayfa…). Kapat (✕) bu kayıtları siler, Ana Sayfa'ya temiz döner.
+  Kullanım (sayfa kodu): Nav.durumYakala("ad", function(){ return açıksa {…} : null; });
+                          Nav.durumYukle("ad", function(durum){ …pencereyi yeniden aç… });
   İZOLE: try/catch içinde; hata sayfanın geri kalanını bozmaz. Yetki/erişim kontrollerine
   dokunmaz (sadece gezinme).
 */
@@ -78,8 +84,53 @@
   }
   function git(href){ ayrilirkenCalistir(); window.location.href = href; }
 
+  // ---- AÇIK PENCERE DURUMU: terk ederken kaydet, Geri ile dönünce yeniden aç (03.12.2026) ----
+  var DURUM_ANAHTAR = "weiconv2_nav_durum";   // { "<dosya>": { "<ad>": durum } }
+  var GERI_ANAHTAR  = "weiconv2_nav_geri";    // "1": son geçiş Geri ile yapıldı
+  var yakalayicilar = {}, yukleyiciler = {};
+  function durumOku(){ try{ var v = JSON.parse(sessionStorage.getItem(DURUM_ANAHTAR) || "{}"); return (v && typeof v === "object") ? v : {}; }catch(e){ return {}; } }
+  function durumYaz(v){ try{ sessionStorage.setItem(DURUM_ANAHTAR, JSON.stringify(v)); }catch(e){} }
+  function durumYakala(ad, fn){ if(ad && typeof fn === "function") yakalayicilar[ad] = fn; }
+  function durumYukle(ad, fn){ if(ad && typeof fn === "function") yukleyiciler[ad] = fn; }
+  function geriIsaretle(){ try{ sessionStorage.setItem(GERI_ANAHTAR, "1"); }catch(e){} }
+  function sayfaDurumunuKaydet(){
+    try{
+      var f = dosya(window.location.pathname);
+      var d = {}, var_ = false;
+      Object.keys(yakalayicilar).forEach(function(ad){
+        try{ var v = yakalayicilar[ad](); if(v){ d[ad] = v; var_ = true; } }catch(e){}
+      });
+      var tum = durumOku();
+      if(var_) tum[f] = d; else delete tum[f];
+      durumYaz(tum);
+    }catch(e){}
+  }
+  function sayfaDurumunuYukle(){
+    try{
+      var geriMi = sessionStorage.getItem(GERI_ANAHTAR) === "1";
+      try{ sessionStorage.removeItem(GERI_ANAHTAR); }catch(e){}
+      var f = dosya(window.location.pathname);
+      var tum = durumOku();
+      var d = tum[f];
+      delete tum[f];
+      if(f === "home.html" && !geriMi) tum = {};   // Ana Sayfa'ya Geri dışında gelindi (Kapat / menü): kayıtların hepsi geçersiz
+      durumYaz(tum);
+      if(!geriMi || !d) return;
+      var yukle = function(){
+        setTimeout(function(){
+          Object.keys(d).forEach(function(ad){
+            try{ if(yukleyiciler[ad]) yukleyiciler[ad](d[ad]); }catch(e){}
+          });
+        }, 80);
+      };
+      if(document.readyState === "complete") yukle(); else window.addEventListener("load", yukle);
+    }catch(e){}
+  }
+  window.addEventListener("pagehide", sayfaDurumunuKaydet);
+
   function geri(statikHref){
     if(ustKapat()) return;
+    geriIsaretle();
     git(geriHedefi(statikHref));
   }
   function kapat(){
@@ -170,8 +221,10 @@
         var y = yiginOku();
         if(f === "home.html" || y.length < 2){
           if(f === "home.html"){ window.history.back(); return; }   // Ana Sayfa: normal çıkış
+          geriIsaretle();
           git("home.html"); return;
         }
+        geriIsaretle();
         git(geriHedefi(null));
       }catch(e){}
     });
@@ -188,10 +241,13 @@
     geri: geri,
     kapat: kapat,
     git: git,
-    geriHedefi: geriHedefi
+    geriHedefi: geriHedefi,
+    durumYakala: durumYakala,
+    durumYukle: durumYukle
   };
 
   sayfayiKaydet();
+  sayfaDurumunuYukle();
   if(document.readyState === "loading"){
     document.addEventListener("DOMContentLoaded", function(){ tusBagla(); sistemGeriBagla(); });
   } else { tusBagla(); sistemGeriBagla(); }

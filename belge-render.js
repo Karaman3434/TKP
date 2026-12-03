@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.03.12.26-00:47.1680
+  belge-render.js — TKP.03.12.26-08:47.1682
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -544,6 +544,28 @@ function bhpAksiyonuUygula(aksiyon){
       break;
   }
 }
+
+// GERİ ROTAYI İZLER (03.12.2026): müşteri penceresi açıkken başka sayfaya geçilirse Geri ile dönünce yeniden açılır.
+(function bhpGeriDurumuKur(){
+  // ust-bar-davranis.js bu sayfada belge-render.js'ten SONRA yüklendiği için kayıt DOMContentLoaded'a bırakılır.
+  if(!(window.Nav && Nav.durumYakala)){ document.addEventListener("DOMContentLoaded", function(){ if(window.Nav && Nav.durumYakala) bhpGeriDurumuKur(); }, {once:true}); return; }
+  Nav.durumYakala("musteriPencere", function(){
+    try{
+      if(!bhpAcikMusteri) return null;   // pencere aksiyon seçilince kendini kapatır; "açık müşteri" kapandi() ile silinir
+      return {id: bhpAcikMusteri.id || "", ad: bhpAcikMusteri.ad || ""};
+    }catch(e){ return null; }
+  });
+  Nav.durumYukle("musteriPencere", function(d){
+    if(!d) return;
+    var n = 0;
+    (function dene(){
+      var m = null;
+      try{ m = (d.id && CustomerData.musteriIdIleBul(d.id)) || (d.ad && CustomerData.musteriBul(d.ad)); }catch(e){}
+      if(!m){ if(n++ < 30) setTimeout(dene, 150); return; }
+      bhpAc(m, null);
+    })();
+  });
+})();
 
 function bhpKapat(){
   try{ if(typeof MusteriPencere !== "undefined") MusteriPencere.sessizKapat(); }catch(e){}

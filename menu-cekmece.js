@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.03.12.26-01:22.1681
+// menu-cekmece.js — TKP.03.12.26-08:47.1682
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -1347,6 +1347,19 @@ function mcUrldenMenuAc(){
       if(deneme < 30) setTimeout(dene, 100);
     })();
   }catch(e){}
+}
+
+// GERİ ROTAYI İZLER (03.12.2026, Abdullah): müşteri penceresi açıkken (Cari / Temas / Geçmiş … sayfasına geçilirken)
+// Geri ile bu sayfaya dönülünce aynı müşterinin "Müşteri İşlemleri" penceresi (menü + arama dahil) yeniden açılır.
+// Sonraki Geri pencereyi, sonraki menüyü kapatır, en sonunda Ana Sayfa'dan çıkılır — ortak Nav (ust-bar-davranis.js).
+if(window.Nav && Nav.durumYakala){
+  Nav.durumYakala("menuMusteriPencere", function(){
+    try{
+      if(!mcMusteriAcikKisi || !mcMusteriAksiyonGosteriliyorMu) return null;   // pencere, aksiyon seçilince kendini kapatır; "açık müşteri" kapandi() ile silinir
+      return {id: mcMusteriAcikKisi.id || "", ad: mcMusteriAcikKisi.ad || ""};
+    }catch(e){ return null; }
+  });
+  Nav.durumYukle("menuMusteriPencere", function(d){ if(d && (d.id || d.ad)) mcPopoverGeriAc({id: d.id, ad: d.ad}); });
 }
 
 window.addEventListener("istakipAuthHazir", function(ev){
