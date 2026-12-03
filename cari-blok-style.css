@@ -1,4 +1,4 @@
-/* cari-blok-style.css — TKP.03.12.26-00:30.1679
+/* cari-blok-style.css — TKP.03.12.26-10:42.1684
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
@@ -12,7 +12,7 @@
 .cb-kt-ay{flex:none;width:1px;align-self:stretch;background:rgba(255,255,255,.6)}
 .cb-kt-metin{display:flex;flex-direction:column;min-width:0;flex:1}
 .cb-kt-et{font-size:11px;font-weight:800;letter-spacing:.3px;line-height:1}
-.cb-kt-de{font-size:16px;font-weight:800;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-kt-de{font-size:16px;font-weight:800;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:3px;margin-bottom:-3px}/* alt çıkıntılı harfler (g, ş, y, p) kesilmesin: 03.12.2026 — padding kırpma kutusunu büyütür, negatif margin yüksekliği aynı tutar */
 
 .cb-kart{border:1.5px solid #1257c7;border-radius:12px;background:#fff;margin:0 0 8px;overflow:hidden;box-sizing:border-box}
 .cb-kart--fatura{border-left-width:5px}

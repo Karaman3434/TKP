@@ -1,5 +1,5 @@
 /*
-  hareket-tablo.js — TKP.03.12.26-00:30.1679
+  hareket-tablo.js — TKP.03.12.26-10:42.1684
   (önceki: TKP.21.11.26-21:35.1671)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
@@ -470,6 +470,8 @@ var HareketTablo = (function(){
     var ikonVarMi = (typeof IkonSvg !== "undefined");
     function ik(ad, sinif){ return "<span class='" + sinif + "' aria-hidden='true'>" + (ikonVarMi ? IkonSvg.svg(ad) : "") + "</span>"; }
     function karo(sinif, ikAd, et, de){
+      // 03.12.2026 (Abdullah): "45 gün" → "45 Gün", "TL fatura" → "TL Fatura" (yalnız gösterim; kayıtlı değer değişmez).
+      de = String(de || "").replace(/\bgün\b/gi, "Gün").replace(/\bfatura\b/gi, "Fatura");
       return "<div class='cb-kt cb-kt--" + sinif + "'>" + ik(ikAd, "cb-kt-ik") + "<span class='cb-kt-ay'></span>"
         + "<span class='cb-kt-metin'><span class='cb-kt-et'>" + et + "</span><span class='cb-kt-de'>" + htmlEsc(de || "-") + "</span></span></div>";
     }
