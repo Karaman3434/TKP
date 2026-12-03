@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.03.12.26-00:47.1680
+  cart-style.css — TKP.03.12.26-15:25.1695
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -1647,7 +1647,7 @@ body.cart-sayfa #rotaSeridi.cart-islem-etiketi[data-tip="siparis"]  { color: #35
 body.cart-sayfa #rotaSeridi.cart-islem-etiketi[data-tip="teklif"]   { color: #0e6b34 !important; }
 body.cart-sayfa #rotaSeridi.cart-islem-etiketi[data-tip="proforma"] { color: #8e44ad !important; }
 body.cart-sayfa #rotaSeridi.cart-islem-etiketi[data-tip="numune"]   { color: #b7601f !important; }
-body.cart-sayfa #cartTarihPaneli { margin-bottom: 3mm !important; }
+body.cart-sayfa #cartTarihPaneli { margin-bottom: 3.78px !important; }
 
 /* WHATSAPP MÜŞTERİSİZ GÖRSELİ — send-style.css'teki onaylı başlıkla aynı
    tipografi ve tarih-saat şeridi. Yalnızca #musterisizOnizlemeTablo alanı. */

@@ -351,3 +351,21 @@ body.gonder-sayfa .belge-gt-kdv2 { color:var(--islem-formu-beyaz)!important; }
     width:100%!important;max-width:none!important;box-sizing:border-box!important;
   }
 }
+
+
+/* STANDART PANEL ARALIĞI — TÜM İŞLEM SAYFALARI (03.12.2026, Abdullah onayı — mockup 19)
+   İşlem etiketi/tarih-saat paneli → müşteri paneli → vade/fatura/kargo → fatura adresi → teslimat → yetkili → not →
+   ürün tablosu → genel toplam: hepsi arası 1 mm (3,78px). Önceki karışık değerler (4/6/8/11/5 px) bu blokla tek standarda iner.
+   Cari blok içi aralıklar cari-blok-style.css'te (aynı değer). Genel Toplam kutusu iç boşluğu da burada daraltıldı. */
+html body[class] .islem-hareket-paneli,
+html body[class] .belge-kart--cari-ust,
+html body[class] .belge-kart--urun-cerceveli,
+html body[class] .belge-gt-kutu,
+html body[class] .belge-not-cerceve{margin-top:0!important;margin-bottom:3.78px!important;}
+html body[class] .belge-gt-kutu + .ozet-satir-3,
+html body[class] .ozet-satir-3.bo-odeme-gunu{margin-top:0!important;margin-bottom:3.78px!important;}
+html body[class] .belge-gt-satir{padding-top:3px!important;padding-bottom:3px!important;}
+html body[class] .belge-gt-kutu{min-height:0!important;}
+/* Sepet/Hesapla sayfası: Tarih paneli ve müşteri şeridi de aynı 1 mm standardında */
+html body[class] .cart-tarih-paneli{margin-bottom:3.78px!important;}
+html body[class] #cariBilgiAlani .cart-cari-kart{margin:0 0 3.78px!important;}
