@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.03.12.26-12:53.1688
+  send-render.js — TKP.03.12.26-13:32.1690
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -349,7 +349,9 @@ function mailEngomuSeritleriniYenile(){
   var kod = mailEngomuKodunuOku();
   document.querySelectorAll("#tamOnizlemeAlani .ms-kart, #mailOnizlemeTablo .ms-kart").forEach(function(k){
     var gecici = document.createElement("div");
-    gecici.innerHTML = MusteriSeridi.html(m, {koduGizle: false, islemTablosu: true, ustKod: kod});
+    // Gönder canlı önizlemesi program görünümü (M-kodu + E.A.K); Mail penceresi gönderilecek PNG ile aynı (M-kodu yok, büyük kutu)
+    var mailMi = !!(k.closest && k.closest("#mailOnizlemeTablo"));
+    gecici.innerHTML = MusteriSeridi.html(m, {koduGizle: mailMi, islemTablosu: true, ustKod: kod});
     if(gecici.firstChild) k.replaceWith(gecici.firstChild);
   });
 }
@@ -434,7 +436,7 @@ function tamOnizlemeHtmlOlustur(musteri, sepet, tip, kur, kdv, kanal, kod){
     // turu, mockup üzerinden onaylandı): son parametre (true) teslimat
     // adresi girilmemişse bu canlı önizlemede de bloğu hiç göstermez; cari
     // kodu (koduGizle=false) eskisi gibi görünmeye devam eder.
-    musteriBlokHtml = HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, false, true, true, null, true, kanal !== "whatsapp" ? mailEngomuKodunuOku() : "");
+    musteriBlokHtml = HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, (kanal === "mail" || kanal === "whatsapp"), true, true, null, true, kanal !== "whatsapp" ? mailEngomuKodunuOku() : "");
     // 15.11.2026 (Abdullah isteği): İşlem hareket etiketi + tarih/saat paneli
     // artık Gönder canlı önizlemesinde de (kanal yok) Mail önizleme ve maile
     // giden görselle AYNI: müşteri cari isminin ÜST satırında.

@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.03.12.26-13:20.1689
+  musteri-serit.js — TKP.03.12.26-13:32.1690
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -83,6 +83,50 @@ var MusteriSeridi = (function(){
     + ".ms-kart-ok{flex:none;display:block;width:20px;height:20px}";
     document.head.appendChild(st);
   }
+  // ENGOMU-ABBAS KODU — program şeritlerinde (03.12.2026, Abdullah isteği: "her yerde"): işlem kaydından/anlık görüntüden gelen müşteri
+  // nesnesinde kod olmayabilir (ör. Belge/İşlem Önizleme). Bu yüzden kod HER ZAMAN müşterinin güncel kaydından okunur; müşteri listesi şerit
+  // çizildikten SONRA yüklenirse ya da kod sonradan değişirse, sayfadaki şeritler yerinde tazelenir (eakTazele).
+  function taze(m){
+    try{
+      if(m && m.id && typeof CustomerData !== "undefined" && CustomerData.musteriIdIleBul){
+        var g = CustomerData.musteriIdIleBul(m.id);
+        if(g) return g;
+      }
+    }catch(e){}
+    return m || {};
+  }
+  var eakIzlendi = false, eakZamanlayici = null;
+  function eakTazele(tumu){
+    if(typeof document === "undefined") return;
+    document.querySelectorAll(".ms-kart[data-ms-id]").forEach(function(k){
+      if(!tumu && k.getAttribute("data-eak-ok")) return;
+      var g = null;
+      try{ g = (typeof CustomerData !== "undefined" && CustomerData.musteriIdIleBul) ? CustomerData.musteriIdIleBul(k.getAttribute("data-ms-id")) : null; }catch(e){}
+      if(!g) return;                                   // liste henüz yok → sonra yeniden denenir
+      k.setAttribute("data-eak-ok", "1");
+      var kod = String(g.engomuKod || ""), pil = k.querySelector(".ms-kart-eak"), sol = k.querySelector(".ms-kart-sol"), mp = k.querySelector(".ms-kart-kod");
+      if(kod){
+        if(pil){ pil.textContent = "E.A.K " + kod; return; }
+        if(!mp) return;
+        sol = document.createElement("span"); sol.className = "ms-kart-sol";
+        mp.parentNode.insertBefore(sol, mp); sol.appendChild(mp);
+        pil = document.createElement("span"); pil.className = "ms-kart-eak"; pil.textContent = "E.A.K " + kod; sol.appendChild(pil);
+      } else if(pil && sol){
+        sol.parentNode.insertBefore(mp, sol); sol.remove();
+      }
+    });
+  }
+  function eakIzle(){
+    if(eakIzlendi || typeof document === "undefined") return;
+    eakIzlendi = true;
+    try{ if(typeof CustomerData !== "undefined" && CustomerData.listeDegistiginde) CustomerData.listeDegistiginde(function(){ eakTazele(true); }); }catch(e){}
+    try{
+      new MutationObserver(function(){
+        if(eakZamanlayici) return;
+        eakZamanlayici = setTimeout(function(){ eakZamanlayici = null; eakTazele(false); }, 60);
+      }).observe(document.documentElement, {childList: true, subtree: true});
+    }catch(e){}
+  }
   function kart(musteri, opts){
     if(!musteri) return "";
     opts = opts || {};
@@ -94,7 +138,8 @@ var MusteriSeridi = (function(){
     konum = String(konum || "").replace(/\s*\/\s*/g, " - ").toLocaleUpperCase("tr-TR");   // fotoğraftaki biçim: "İLÇE - İL"
     // ustKod verilmişse (metin, boş da olabilir) AÇIK değerdir (Gönder önizlemesi / Mail PNG); verilmemişse müşteri kaydındaki engomuKod
     // yalnız program içi şeritlerde (koduGizle değilken) gösterilir — Mail/WhatsApp görseline kendiliğinden girmez.
-    var eakKod = (opts.ustKod !== undefined && opts.ustKod !== null) ? String(opts.ustKod) : (opts.koduGizle ? "" : String(musteri.engomuKod || ""));
+    var acikKod = (opts.ustKod !== undefined && opts.ustKod !== null);
+    var eakKod = acikKod ? String(opts.ustKod) : (opts.koduGizle ? "" : String(taze(musteri).engomuKod || ""));
     var kod = "";
     if(opts.koduGizle){
       if(eakKod) kod = "<span class='ms-kart-kod ms-kart-kod--eak'><i>ENGOMU-ABBAS</i><i>MÜŞTERİ KODU</i><b>" + esc(eakKod) + "</b></span><span class='ms-kart-ay'></span>";
@@ -102,7 +147,9 @@ var MusteriSeridi = (function(){
       var pil = "<span class='ms-kart-kod'>" + esc(musteri.id) + "</span>";
       kod = (eakKod ? "<span class='ms-kart-sol'>" + pil + "<span class='ms-kart-eak'>E.A.K " + esc(eakKod) + "</span></span>" : pil) + "<span class='ms-kart-ay'></span>";
     }
-    return "<div class='ms-kart" + (opts.tikla ? " ms-kart--tikla" : "") + (opts.koduGizle && eakKod ? " ms-kart--eakvar" : "") + "'" + (opts.tikla ? " role='button' tabindex='0' data-ms-tikla='1'" : "") + ">"
+    var programMi = !acikKod && !opts.koduGizle && !!musteri.id;
+    if(programMi) eakIzle();
+    return "<div class='ms-kart" + (opts.tikla ? " ms-kart--tikla" : "") + (opts.koduGizle && eakKod ? " ms-kart--eakvar" : "") + "'" + (opts.tikla ? " role='button' tabindex='0' data-ms-tikla='1'" : "") + (programMi ? " data-ms-id=\"" + esc(musteri.id) + "\"" : "") + ">"
       + kod
       + "<div class='ms-kart-m'>"
       + "<div class='ms-kart-ad'>" + esc(musteri.ad) + "</div>"
@@ -118,6 +165,6 @@ var MusteriSeridi = (function(){
     el.innerHTML = html(musteri, opts);
   }
 
-  return { html: html, uygula: uygula, kart: kart, kartStilEkle: kartStilEkle };
+  return { html: html, uygula: uygula, kart: kart, kartStilEkle: kartStilEkle, eakTazele: eakTazele };
 
 })();
