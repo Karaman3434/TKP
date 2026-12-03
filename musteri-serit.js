@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.03.12.26-12:53.1688
+  musteri-serit.js — TKP.03.12.26-13:20.1689
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -68,9 +68,13 @@ var MusteriSeridi = (function(){
     // Mail PNG'sinde (koduGizle) M-kodu yerine, isim başında kırmızı "ENGOMU-ABBAS KODU" kutusu.
     + ".ms-kart-sol{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px}"
     + ".ms-kart-eak{background:#c8202a;border:1.5px solid #9d1820;border-radius:999px;padding:2px 9px;font-weight:800;font-size:10px;line-height:1.2;letter-spacing:.4px;color:#fff;white-space:nowrap}"
-    + ".ms-kart-kod--eak{display:block;padding:3px 11px 4px;border-radius:14px;text-align:center;line-height:1.05;font-size:inherit}"
-    + ".ms-kart-kod--eak small{display:block;font-size:8.5px;font-weight:800;letter-spacing:.5px}"
-    + ".ms-kart-kod--eak b{display:block;font-size:15px;font-weight:800;letter-spacing:.4px}"
+    // Mail PNG kutusu (Seçenek A, 03.12.2026): 3 satır — ENGOMU-ABBAS / MÜŞTERİ KODU / kod (kod fontu isim fontundan %20 küçük); kutu panelin
+    // en başında, dikey çizgiden sonra isim + ilçe/il kalan alanın ortasında. Kod yoksa (ms-kart--eakvar yok) eski ortalı düzen aynen kalır.
+    + ".ms-kart-kod--eak{display:block;padding:3px 9px 4px;border-radius:12px;text-align:center;line-height:1.08;font-size:inherit}"
+    + ".ms-kart-kod--eak i{display:block;font-style:normal;font-size:8px;font-weight:800;letter-spacing:.5px}"
+    + ".ms-kart-kod--eak b{display:block;font-size:13.6px;font-weight:800;letter-spacing:.4px;margin-top:1px;white-space:nowrap}"
+    + ".ms-kart.ms-kart--eakvar,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar{justify-content:flex-start;padding-left:10px;padding-right:34px}"
+    + ".ms-kart.ms-kart--eakvar .ms-kart-m,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar .ms-kart-m{flex:1 1 auto;min-width:0;max-width:none;text-align:center}"
     + ".ms-kart-ad{font-size:17px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".ms-kart-konum{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden}"
     + ".ms-kart-konum span{overflow:hidden;text-overflow:ellipsis}"
@@ -93,12 +97,12 @@ var MusteriSeridi = (function(){
     var eakKod = (opts.ustKod !== undefined && opts.ustKod !== null) ? String(opts.ustKod) : (opts.koduGizle ? "" : String(musteri.engomuKod || ""));
     var kod = "";
     if(opts.koduGizle){
-      if(eakKod) kod = "<span class='ms-kart-kod ms-kart-kod--eak'><small>ENGOMU-ABBAS KODU</small><b>" + esc(eakKod) + "</b></span><span class='ms-kart-ay'></span>";
+      if(eakKod) kod = "<span class='ms-kart-kod ms-kart-kod--eak'><i>ENGOMU-ABBAS</i><i>MÜŞTERİ KODU</i><b>" + esc(eakKod) + "</b></span><span class='ms-kart-ay'></span>";
     } else if(musteri.id){
       var pil = "<span class='ms-kart-kod'>" + esc(musteri.id) + "</span>";
       kod = (eakKod ? "<span class='ms-kart-sol'>" + pil + "<span class='ms-kart-eak'>E.A.K " + esc(eakKod) + "</span></span>" : pil) + "<span class='ms-kart-ay'></span>";
     }
-    return "<div class='ms-kart" + (opts.tikla ? " ms-kart--tikla" : "") + "'" + (opts.tikla ? " role='button' tabindex='0' data-ms-tikla='1'" : "") + ">"
+    return "<div class='ms-kart" + (opts.tikla ? " ms-kart--tikla" : "") + (opts.koduGizle && eakKod ? " ms-kart--eakvar" : "") + "'" + (opts.tikla ? " role='button' tabindex='0' data-ms-tikla='1'" : "") + ">"
       + kod
       + "<div class='ms-kart-m'>"
       + "<div class='ms-kart-ad'>" + esc(musteri.ad) + "</div>"
