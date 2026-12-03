@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.03.12.26-14:02.1692
+  send-render.js — TKP.03.12.26-14:23.1693
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -766,7 +766,8 @@ function belgeGorseliniOlustur(kanal, callback){
                 clonedArea.style.position = "fixed";
                 clonedArea.style.width = pngEkranGenisligi + "px";
                 clonedArea.style.margin = "0 1px";
-                clonedArea.style.padding = "0";
+                clonedArea.style.padding = kanal === "whatsapp" ? "8px 0" : "0";   // WhatsApp: üst/alt nefes payı clone'da da korunur
+                clonedArea.style.boxSizing = "border-box";
                 var formWrap = clonedArea.querySelector(".mail-giden-yeni-form-tasarim");
                 if(formWrap){formWrap.style.width="100%";formWrap.style.maxWidth="none";formWrap.style.margin="0";formWrap.style.padding="0";formWrap.style.boxSizing="border-box";}
                 var inner = clonedArea.querySelector("#mailOnizlemeTablo");
