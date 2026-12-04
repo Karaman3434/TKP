@@ -1,4 +1,4 @@
-/* islem-liste-style.css — TKP.04.12.26-23:05.1719
+/* islem-liste-style.css — TKP.04.12.26-23:23.1720
    ORTAK İŞLEM LİSTESİ STİLİ (02.11.2026, Abdullah onayı): Son İşlemler,
    Satış Listesi, Ay Detay ve Kaçan Satışlar artık bu TEK dosyadan stillenir
    (islem-liste.js). Satır / gün bandı / rozet kuralları, onaylı "Son
@@ -255,32 +255,6 @@
   width: 1.5px; height: 15px; background: #b9c1cc; border-radius: 1px;
 }
 
-
-/* =========================================================================
-   04.12.2026 (Abdullah onayı — mockup P1): müşteri adına dokununca ÜRÜN BİLGİSİ penceresi.
-   Ortada küçük pencere; Kapat tuşu yok (dışına dokun = kapanır). Liste satır tasarımına dokunulmadı.
-   ========================================================================= */
-.il-pop-dim { position:fixed; inset:0; z-index:100000; display:flex; align-items:center; justify-content:center;
-  padding:14px; background:rgba(8,20,45,.58); }
-.il-pop { width:100%; max-width:430px; max-height:86vh; display:flex; flex-direction:column; overflow:hidden;
-  background:#fff; border-radius:16px; box-shadow:0 14px 40px rgba(0,0,0,.45); font-family:inherit; }
-.il-pop-ust { padding:12px 12px 6px; text-align:center; }
-.il-pop-baslik { font-size:17px; font-weight:900; color:#0B315F; line-height:1.2; }
-.il-pop-alt { margin-top:2px; font-size:11.5px; font-weight:700; color:#667; }
-.il-pop-tablo { margin:6px 10px 0; border:2px solid #0B315F; border-radius:10px; overflow:hidden; display:flex; flex-direction:column; min-height:0; }
-.il-pop-th, .il-pop-tr { display:grid; grid-template-columns:1fr 36px 64px 70px; gap:4px; padding:5px 6px; align-items:center; text-align:center; }
-.il-pop-th { background:#0B315F; color:#fff; font-size:10.5px; font-weight:800; }
-.il-pop-th span:first-child, .il-pop-u { text-align:left; }
-.il-pop-govde { overflow-y:auto; -webkit-overflow-scrolling:touch; }
-.il-pop-tr { padding:6px; border-top:1px solid #dfe6f0; font-size:12.5px; font-weight:700; color:#0B315F; }
-.il-pop-th + .il-pop-govde .il-pop-tr:first-child { border-top:0; }
-.il-pop-k1 { color:#1c5cb0; font-size:11px; font-weight:800; }
-.il-pop-k2 { color:#c0392b; font-size:11px; font-weight:800; }
-.il-pop-n { font-size:12.5px; font-weight:800; line-height:1.15; }
-.il-pop-bdl { color:#c0392b; font-size:10.5px; }
-.il-pop-bos { margin:10px; padding:14px; text-align:center; font-size:12.5px; font-weight:700; color:#667; border:2px dashed #cfd8e6; border-radius:10px; }
-.il-pop-toplam { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:8px 10px 0; padding:7px 10px;
-  background:#eef3fa; border-radius:8px; font-size:13px; font-weight:800; color:#0B315F; }
-.il-pop-toplam em { font-style:normal; font-size:11.5px; color:#c0392b; }
-.il-pop-btn { margin:9px 10px 11px; padding:11px; border:0; border-radius:11px; cursor:pointer;
-  background:linear-gradient(#0f4c97,#0a3a78); color:#fff; font-size:15px; font-weight:900; font-family:inherit; -webkit-tap-highlight-color:transparent; }
+/* 04.12.2026: Ürün Bilgisi penceresi artık Shadow DOM içinde çizilir; stili islem-liste.js içinde (ILPOP_KENDI_CSS) ve Belge Önizleme stil dosyalarındadır.
+   Dış katman: koyu arka plan. */
+.il-pop-dim { position:fixed; inset:0; z-index:100000; background:rgba(8,20,45,.58); }

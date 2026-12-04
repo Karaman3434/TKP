@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.03.12.26-11:19.1685
+  belge-render.js — TKP.04.12.26-23:23.1720
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -150,13 +150,8 @@ function paraHtml(sayiStr, birim){
 // "hesapla" callback'i için TEK kaynak. adet parametresi ana tabloda
 // item.adet, bakiye tablosunda item.bakiyeAdet olarak geçilir.
 function belgeSatirDegerHesapla(item, adet, kaydinKuru){
-  var netBirimFiyat = item.iskBirim!==undefined ? item.iskBirim : (item.listeFiyat||0);
-  var toplamEuro = netBirimFiyat * (adet||0);
-  var mk = netBirimFiyat - (item.dipFiyat||0);
-  var ozelFiyatMi = (item.iskonto||0) > 60;
-  var satirPrim = ozelFiyatMi ? 0 : mk*(adet||0)*0.22;
-  var satirPrimTl = Math.round(satirPrim * kaydinKuru);
-  return { toplamEuro: toplamEuro, iskontoluFiyat: netBirimFiyat, prim: satirPrim, primTl: satirPrimTl, mudurPrimTL: satirPrimTl };
+  // 04.12.2026: formül TEK yerde (HareketTablo.kayitSatirDeger) — Son İşlemler penceresiyle aynı kaynak.
+  return HareketTablo.kayitSatirDeger(item, adet, kaydinKuru);
 }
 // HareketTablo.satirlarHtml/urunTablosuHtml'in beklediği "hesapla(u)"
 // imzasında bir adaptör — CartData.hesapla ile AYNI dönüş şeklini taşır

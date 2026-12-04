@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.03.12.26-20:46.1702
-  (önceki: TKP.21.11.26-21:35.1671)
+  hareket-tablo.js — TKP.04.12.26-23:23.1720
+  (önceki: TKP.03.12.26-20:46.1702)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -551,7 +551,35 @@ var HareketTablo = (function(){
     });
   }
 
+  // KAYITLI BELGE ÜRÜN BLOĞU (04.12.2026, Abdullah onayı): Belge Önizleme'deki ÜRÜN TABLOSU + GENEL TOPLAM (PRİM, kur) bloğu
+  // kaydedilmiş bir işlemden TEK yerden üretilir. Fiyat listesi sonradan değişse de geçmiş belge, kayıttaki iskBirim/dipFiyat'tan
+  // okunur (CartData.hesapla gibi yeniden hesaplanmaz). Belge Önizleme (belge-render.js) ve Son İşlemler penceresi aynı kaynağı kullanır.
+  function kayitSatirDeger(item, adet, kur){
+    var netBirimFiyat = item.iskBirim!==undefined ? item.iskBirim : (item.listeFiyat||0);
+    var toplamEuro = netBirimFiyat * (adet||0);
+    var mk = netBirimFiyat - (item.dipFiyat||0);
+    var ozelFiyatMi = (item.iskonto||0) > 60;
+    var satirPrim = ozelFiyatMi ? 0 : mk*(adet||0)*0.22;
+    var satirPrimTl = Math.round(satirPrim * kur);
+    return { toplamEuro: toplamEuro, iskontoluFiyat: netBirimFiyat, prim: satirPrim, primTl: satirPrimTl, mudurPrimTL: satirPrimTl };
+  }
+  function kayitliUrunBlokHtml(kayit){
+    var urunler = kayit.urunler || [];
+    var kur = kayit.kur || kayit._kur || (parseFloat(localStorage.getItem("weicon_kur"))||0);
+    var netEuro = 0, toplamPrimTl = 0;
+    urunler.forEach(function(item){
+      var r = kayitSatirDeger(item, item.adet, kur);
+      netEuro += r.toplamEuro;
+      if(r.prim > 0) toplamPrimTl += r.primTl;
+    });
+    var tablo = urunTablosuHtml(urunler, function(u){ return kayitSatirDeger(u, u.adet, kur); }, "", false, false, kur, null, true);
+    return "<div class='belge-kart belge-kart--urun-cerceveli'>" + tablo + "</div>"
+      + genelToplamHtml({ genelToplam: netEuro, kur: kur, kurManuelMi: !!kayit.kurManuel, primTl: toplamPrimTl > 0 ? toplamPrimTl : null });
+  }
+
   return {
+    kayitSatirDeger: kayitSatirDeger,
+    kayitliUrunBlokHtml: kayitliUrunBlokHtml,
     satirlarHtml: satirlarHtml,
     islemHareketHtml: islemHareketHtml,
     urunTablosuHtml: urunTablosuHtml,
