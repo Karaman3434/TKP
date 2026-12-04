@@ -1,5 +1,5 @@
 /*
-  odenebilir-komisyon-render.js — VERSİYON: TKP.04.12.26-15:15.1715
+  odenebilir-komisyon-render.js — VERSİYON: TKP.04.12.26-15:50.1716
   ================================================================
   04.11.2026 (Abdullah onayı — mockup üzerinden) YENİDEN TASARIM:
   1) FOTOĞRAF YÜKLEME / OCR KALDIRILDI (Tesseract, sıkıştırma, 1./2. Fotoğraf).
@@ -295,30 +295,34 @@ function ekstraSatirlariniCiz(liste, silinebilir){
 /* ---------------------------------------------------------------------
    ÖDENEBİLİR KOMİSYON KUTUSU + BRÜT → NET PRİM
    --------------------------------------------------------------------- */
-function farkKutusunuYaz(basi, sonu, bosMetin){
-  var degerEl = el("okFarkDeger"), altEl = el("okFarkAlt"), kutu = el("okFarkKutu");
-  if(basi && sonu){
-    var fark = KomisyonDonemData.kayitTutar(sonu) - KomisyonDonemData.kayitTutar(basi);
-    degerEl.textContent = fmtIsaretli(fark);
-    altEl.textContent = tarihGoster(sonu.tarih) + " tutarı − " + tarihGoster(basi.tarih) + " tutarı"
-      + (fark < 0 ? " · Brüt prime 0 olarak yansır" : "");
-    kutu.classList.toggle("ok-fark-kutu--eksi", fark < 0);
-  } else {
-    degerEl.textContent = "—";
-    altEl.textContent = bosMetin;
-    kutu.classList.remove("ok-fark-kutu--eksi");
-  }
-}
+/* 04.12.2026 (Abdullah onayı): iki panel — Ödenebilir Komisyon (BRÜT = ay farkı + ekstra prim) ve
+   NET Ödenebilir Komisyon (brüt tutardan kesinti düşülmüş). Eski "Brüt Prim → Net Prim" tablosu kalktı.
+   basi/sonu: Ay Başı / Ay Sonu kaydı (ya da null); ekstra: ekstra prim toplamı;
+   brut/net: sayı ya da null (— gösterilir). */
+function komisyonKutulariniYaz(basi, sonu, bosMetin, ekstra, brut, net){
+  var kutu = el("okFarkKutu"), degerEl = el("okFarkDeger"), ekEl = el("okFarkEk"), altEl = el("okFarkAlt");
+  ekstra = ekstra > 0 ? ekstra : 0;
+  var fark = (basi && sonu) ? KomisyonDonemData.kayitTutar(sonu) - KomisyonDonemData.kayitTutar(basi) : null;
 
-function brutNetYaz(komisyon, ekstra, brut, net){
-  // komisyon/ekstra/brut/net: sayı ya da null (— gösterilir)
-  el("bnKomisyonDeger").textContent = komisyon == null ? "—" : fmtIsaretli(komisyon);
-  var eSatir = el("bnEkstraSatir");
-  eSatir.hidden = !(ekstra > 0);
-  el("bnEkstraDeger").textContent = ekstra > 0 ? "+" + fmtTL_BN(ekstra) : "—";
-  el("bnToplamFarkDeger").textContent = brut == null ? "—" : fmtIsaretli(brut);
-  el("bnPrimKesintiOran").textContent = (brut == null || net == null) ? "—" : fmtOranSadece_BN(brut, net);
-  el("bnNetPrimDeger").textContent = net == null ? "—" : fmtTL_BN(net);
+  degerEl.textContent = brut == null ? "—" : fmtIsaretli(brut);
+  kutu.classList.toggle("ok-fark-kutu--eksi", fark != null && fark < 0 && !(ekstra > 0));
+
+  var ek = "";
+  if(brut != null && ekstra > 0){
+    ek = (fark != null && fark < 0)
+      ? "Ay farkı " + fmtIsaretli(fark) + " (0 sayıldı) + " + fmtTL_BN(ekstra) + " ekstra prim"
+      : fmtTL_BN(Math.max(0, brut - ekstra)) + " komisyon + " + fmtTL_BN(ekstra) + " ekstra prim";
+  } else if(brut != null && fark != null && fark < 0){
+    ek = "Ay farkı " + fmtIsaretli(fark) + " · brüt prime 0 olarak yansır";
+  }
+  ekEl.textContent = ek; ekEl.hidden = !ek;
+
+  altEl.textContent = (basi && sonu)
+    ? "Bu hesaplama " + tarihGoster(basi.tarih) + " ile " + tarihGoster(sonu.tarih) + " arasında yapılmıştır"
+    : bosMetin;
+
+  el("okNetDeger").textContent = (brut == null || net == null) ? "—" : fmtIsaretli(net);
+  el("okNetAlt").textContent = (brut == null || net == null) ? "—" : fmtOranSadece_BN(brut, net) + " düşüldü";
 }
 
 /* ---------------------------------------------------------------------
@@ -353,13 +357,12 @@ function acikDonemiCiz(){
     var ekstraListe = KomisyonDonemData.ekstraListe();
     ekstraSatirlariniCiz(ekstraListe, true);
 
-    farkKutusunuYaz(basi, sonu, basi ? "Ay sonu tutarını yazınca hesaplanır" : "Ay başı ve ay sonu tutarını yazınca hesaplanır");
-
+    var bosMetin = basi ? "Ay sonu tutarını yazınca hesaplanır" : "Ay başı ve ay sonu tutarını yazınca hesaplanır";
     var h = MaasOrtakHesap.hesapla(acik.ay, acik.yil);
     if(!h.komisyonTamMi && !ekstraListe.length){
-      brutNetYaz(null, 0, null, null);
+      komisyonKutulariniYaz(basi, sonu, bosMetin, 0, null, null);
     } else {
-      brutNetYaz(h.komisyonTamMi ? h.fotoBrutPrim : null, h.ekstraPrim, h.brutPrim, h.sonuc.netPrim);
+      komisyonKutulariniYaz(basi, sonu, bosMetin, h.ekstraPrim, h.brutPrim, h.sonuc.netPrim);
     }
   }catch(e){ hataGoster("Ödenebilir komisyon gösterilemedi: " + e.message); }
 }
@@ -379,8 +382,7 @@ function kapaliDonemiCiz(k){
   sNot.textContent = "🔒 Kapalı dönem (salt okunur)";
   girisleriDoldur(null, null, true, true);
   ekstraSatirlariniCiz([], false);
-  farkKutusunuYaz(null, null, "Bu dönemin ay başı/ay sonu kaydı arşivde yok");
-  brutNetYaz(null, 0, k.brutPrim || 0, k.netPrim || 0);
+  komisyonKutulariniYaz(null, null, "Bu dönemin ay başı/ay sonu kaydı arşivde yok", 0, k.brutPrim || 0, k.netPrim || 0);
 
   KomisyonDonemData.arsivOku(anahtar, function(a){
     if(okArsivAnahtar !== anahtar || okGezinmeOfset === 0) return;
@@ -388,15 +390,13 @@ function kapaliDonemiCiz(k){
     if(!a) return;
     var basi = devirKaydiniHazirla(a.birinci || null, anahtar), sonu = a.ikinci || null;
     girisleriDoldur(basi, sonu, true, true);
-    farkKutusunuYaz(basi, sonu, "Bu dönemin ay başı/ay sonu kaydı arşivde yok");
     var ekstra = a.ekstraPrimler ? Object.keys(a.ekstraPrimler).map(function(id){
       var x = a.ekstraPrimler[id];
       return {id: id, aciklama: x.aciklama || "", tutar: parseFloat(x.tutar) || 0, zaman: x.zaman || 0};
     }).sort(function(p,q){ return p.zaman - q.zaman; }) : [];
     ekstraSatirlariniCiz(ekstra, false);
     var ekstraTop = ekstra.reduce(function(t, x){ return t + x.tutar; }, 0);
-    var komisyon = (basi && sonu) ? Math.max(0, KomisyonDonemData.kayitTutar(sonu) - KomisyonDonemData.kayitTutar(basi)) : null;
-    brutNetYaz(komisyon, ekstraTop, k.brutPrim || 0, k.netPrim || 0);
+    komisyonKutulariniYaz(basi, sonu, "Bu dönemin ay başı/ay sonu kaydı arşivde yok", ekstraTop, k.brutPrim || 0, k.netPrim || 0);
   });
 }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.03.12.26-17:41.1697 — odenebilir-komisyon.html (04.11.2026: fotoğraf/OCR kaldırıldı; Ay Başı/Ay Sonu manuel giriş) -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.04.12.26-15:50.1716 — odenebilir-komisyon.html (04.12.2026: Ödenebilir Komisyon brüt+net iki panel, Brüt→Net tablosu kaldırıldı; 04.11.2026: fotoğraf/OCR kaldırıldı; Ay Başı/Ay Sonu manuel giriş) -->
 <!--
   İŞ TAKİP V2 — VERSİYON: TKP.03.12.26-11:19.1685 — odenebilir-komisyon.html
   =================================================================================
@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="home-style.css?v=TKP.01.11.26-22:45.1344">
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
-<link rel="stylesheet" href="odenebilir-komisyon-style.css?v=TKP.21.11.26-21:35.1671">
+<link rel="stylesheet" href="odenebilir-komisyon-style.css?v=TKP.04.12.26-15:50.1716">
 <link rel="stylesheet" href="maas-hesaplama-style.css?v=TKP.02.11.26-21:05.1449">
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.21.11.26-21:35.1671">
@@ -103,20 +103,15 @@
       </div>
     </div>
     <div class="ok-fark-kutu" id="okFarkKutu">
-      <div class="ok-fark-kutu-etiket">ÖDENEBİLİR KOMİSYON</div>
+      <div class="ok-fark-kutu-etiket">ÖDENEBİLİR KOMİSYON (BRÜT)</div>
       <div class="ok-fark-kutu-deger" id="okFarkDeger">—</div>
+      <div class="ok-fark-kutu-ek" id="okFarkEk" hidden></div>
       <div class="ok-fark-kutu-alt" id="okFarkAlt">Ay sonu tutarını yazınca hesaplanır</div>
     </div>
-  </section>
-
-  <section class="ok-kutu" id="okBrutNetPrimKutu">
-    <div class="ok-kutu-baslik">🎯 Brüt Prim → Net Prim</div>
-    <div class="ok-bn-satir"><span>Ödenebilir Komisyon</span><span id="bnKomisyonDeger">—</span></div>
-    <div class="ok-bn-satir" id="bnEkstraSatir" hidden><span>Ekstra kayıp prim</span><span id="bnEkstraDeger">—</span></div>
-    <div class="ok-fark-toplam-serit" id="bnToplamFarkSerit"><span id="bnToplamFarkEtiket">TOPLAM BRÜT PRİM</span><span id="bnToplamFarkDeger">—</span></div>
-    <div class="mh-tutar-kart-alt" id="bnNetAlt">
-      <span class="mh-kesinti-oran" id="bnPrimKesintiOran">—</span>
-      <span class="mh-net-deger">Net Prim: <b id="bnNetPrimDeger">—</b></span>
+    <div class="ok-fark-kutu ok-fark-kutu--net" id="okNetKutu">
+      <div class="ok-fark-kutu-etiket">NET ÖDENEBİLİR KOMİSYON</div>
+      <div class="ok-fark-kutu-deger" id="okNetDeger">—</div>
+      <div class="ok-fark-kutu-alt" id="okNetAlt">—</div>
     </div>
   </section>
 
@@ -137,7 +132,7 @@
 <script src="maas-kayit-data.js?v=WG.271026.2238.1125"></script>
 <script src="maas-hesaplama-data.js?v=TKP.02.11.26-20:12.1443"></script>
 <script src="maas-ortak-hesap.js?v=TKP.02.11.26-20:28.1447"></script>
-<script src="odenebilir-komisyon-render.js?v=TKP.04.12.26-15:15.1715"></script>
+<script src="odenebilir-komisyon-render.js?v=TKP.04.12.26-15:50.1716"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.21.11.26-21:35.1671"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
