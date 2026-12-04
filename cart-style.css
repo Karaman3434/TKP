@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.04.12.26-14:17.1713
+  cart-style.css — TKP.04.12.26-14:41.1714
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2364,3 +2364,14 @@ body.cart-sayfa #dovizSabitPanel .dv-mobil-baslik { padding-top: 2px !important;
 body.cart-sayfa #dovizSabitPanel .dv-kutu {
   padding-top: 2px !important; padding-bottom: 2px !important; border-bottom: 0 !important;
 }
+
+
+/* =========================================================================
+   04.12.2026 (9) — Abdullah onayı (mockup, ölçülü): Hesapla penceresi dikey boşlukları
+   • Ürün adı paneli ile altındaki Liste/Adet paneli arası = 4 mm
+   • Diğer tüm paneller arası (dikey) = 2 mm (PRİM'in üstü/altı dahil; eskiden PRİM üstü 2 mm'ye çift boşlukla çıkıyordu)
+   Yan yana panellerin yatay boşluğu (1 mm) aynı kalır.
+   ========================================================================= */
+.hesapla-kutu.hesapla-kutu--sepet .hp-baslik-satir { margin-bottom: 4mm !important; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-grid-2 { margin-bottom: 2mm !important; }
+.hesapla-kutu.hesapla-kutu--sepet .hp-prim { margin-top: 0 !important; margin-bottom: 2mm !important; }
