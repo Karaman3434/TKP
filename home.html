@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.03.12.26-17:41.1697 — home.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.04.12.26-19:06.1718 — home.html -->
 <!--
   İŞ TAKİP — ANA SAYFA v5 (sade "flat" tasarım + gerçek hedef ilerlemesi)
   =============================================================================
@@ -62,7 +62,7 @@
 <link rel="stylesheet" href="ust-bar-style.css?v=TKP.21.11.26-21:35.1671">
 <link rel="stylesheet" href="arama-stili.css?v=TKP.14.11.26-SEARCH40-01">
 <link rel="stylesheet" href="tarih-panel-ortak.css?v=TKP.04.12.26-18:16.1717">
-<link rel="stylesheet" href="home-b-tasarim.css?v=TKP.04.12.26-18:16.1717">
+<link rel="stylesheet" href="home-b-tasarim.css?v=TKP.04.12.26-19:06.1718">
 </head>
 <body>
 
@@ -102,6 +102,19 @@
       <div class="dv-sabit" id="dovizSabitPanel"></div>
     </div>
   </div>
+
+  <!-- 09.11.2026 (Abdullah onayı — mockup): Bugün / işlem / sipariş / temas / iş günü özeti (04.12.2026, Abdullah onayı: tarih+kur panelinin hemen altına taşındı, yükseklik +%15, bant şeritle birlikte)
+       leştirildi.
+       Görünürlüğü takvimle aynı ("ziyaret" izni) — home-takvim-render.js erisimUygula. -->
+  <div class="ht-ozet" id="htOzet" hidden>
+    <b class="ht-ozet-bugun" id="htOzetBugun" role="button" tabindex="0">Bugün</b>
+    <span class="ht-ozet-oge ht-ozet-oge--islem"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M13.4 15.6a1 1 0 1 0-3-3l-5 5a2 2 0 0 0-.5.9l-.8 2.9a.5.5 0 0 0 .6.6l2.9-.8a2 2 0 0 0 .9-.5z"/></svg></i><span id="htOzetIslem">0</span> işlem</span>
+    <span class="ht-ozet-oge ht-ozet-oge--siparis"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 21.7a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7z"/><path d="M12 22V12M3.3 7l7.7 4.7a2 2 0 0 0 2 0L20.7 7M7.5 4.3l9 5.1"/></svg></i><span id="htOzetSiparis">0</span> sipariş</span>
+    <span class="ht-ozet-oge ht-ozet-oge--temas"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i><span id="htOzetTemas">0</span> temas</span>
+  </div>
+  <!-- 04.12.2026 (Abdullah onayı — mockup B): "iş günü kaldı" bilgisi Bugün şeridinden çıktı; şeridin hemen altında kırmızı çerçeveli bantta.
+       #isGunuDeger aynı kaldı (home-render.js doldurur). Görünürlük takvim/şeritle aynı izin (home-takvim-render.js erisimUygula). -->
+  <div class="ht-kalan-serit" id="htKalanSerit" hidden><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></i><span>Ayın bitmesine</span><b id="isGunuDeger">-</b><span>iş günü kaldı</span></div>
 
   <div class="as-hedef-blok">
     <div class="as-hedef-kart" onclick="window.location.href='satis-listesi.html?kapsam=ay'">
@@ -156,19 +169,6 @@
       <div class="as-kart-deger" id="anaSayfaBugunPrim">0,00 TL</div>
     </div>
   </div>
-
-
-  <!-- 09.11.2026 (Abdullah onayı — mockup): Bugün / işlem / sipariş / temas / iş günü özeti Bugün satış ve prim kutularının altına, takvimin üstüne yerleştirildi.
-       Görünürlüğü takvimle aynı ("ziyaret" izni) — home-takvim-render.js erisimUygula. -->
-  <div class="ht-ozet" id="htOzet" hidden>
-    <b class="ht-ozet-bugun" id="htOzetBugun" role="button" tabindex="0">Bugün</b>
-    <span class="ht-ozet-oge ht-ozet-oge--islem"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M13.4 15.6a1 1 0 1 0-3-3l-5 5a2 2 0 0 0-.5.9l-.8 2.9a.5.5 0 0 0 .6.6l2.9-.8a2 2 0 0 0 .9-.5z"/></svg></i><span id="htOzetIslem">0</span> işlem</span>
-    <span class="ht-ozet-oge ht-ozet-oge--siparis"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 21.7a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7z"/><path d="M12 22V12M3.3 7l7.7 4.7a2 2 0 0 0 2 0L20.7 7M7.5 4.3l9 5.1"/></svg></i><span id="htOzetSiparis">0</span> sipariş</span>
-    <span class="ht-ozet-oge ht-ozet-oge--temas"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i><span id="htOzetTemas">0</span> temas</span>
-  </div>
-  <!-- 04.12.2026 (Abdullah onayı — mockup B): "iş günü kaldı" bilgisi Bugün şeridinden çıktı; şeridin hemen altında kırmızı çerçeveli bantta.
-       #isGunuDeger aynı kaldı (home-render.js doldurur). Görünürlük takvim/şeritle aynı izin (home-takvim-render.js erisimUygula). -->
-  <div class="ht-kalan-serit" id="htKalanSerit" hidden><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></i><span>Ayın bitmesine</span><b id="isGunuDeger">-</b><span>iş günü kaldı</span></div>
 
 
   <!-- ANA SAYFA TAKVİMİ: aylık görünüm, tarih ve satış özetlerinin altında.

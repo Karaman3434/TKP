@@ -1,5 +1,5 @@
 /*
-  home-b-tasarim.css — TKP.04.12.26-18:16.1717
+  home-b-tasarim.css — TKP.04.12.26-19:06.1718
   04.12.2026 (Abdullah onayı — mockup B): YALNIZ görünüm. Üç bölüm:
    1) Tarih + EUR/USD kur paneli → artık tarih-panel-ortak.css (Ana Sayfa + Sepet ortak)
    2) Bugün / işlem / sipariş / temas şeridi (çizgi ikonlu, yuvarlak renkli ikon)
@@ -9,10 +9,11 @@
 */
 
 /* ---------- 1) TARİH + SAAT + KUR PANELİ: tarih-panel-ortak.css (tek yer) ---------- */
-main.as-sayfa .as-tarih-satir { display:block !important; margin:0 0 1mm !important; }
+main.as-sayfa .as-tarih-satir { display:block !important; margin:0 0 5px !important; }  /* 04.12.2026: altında 5 px boşluk */
 
 /* ---------- 2) BUGÜN ŞERİDİ ---------- */
 main.as-sayfa .ht-ozet {
+  height:53px; box-sizing:border-box; margin-bottom:1mm; /* 04.12.2026: yükseklik +%15 (46→53 px), tarih panelinin altında */
   display:grid !important; grid-template-columns:1.05fr 1fr 1fr 1fr !important;
   align-items:stretch; gap:4px !important; padding:4px !important;
   background:#fff !important; border:1px solid #D6E0EC !important; border-radius:16px !important;
