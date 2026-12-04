@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.04.12.26-14:01.1712
+  cart-style.css — TKP.04.12.26-14:17.1713
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2342,4 +2342,25 @@ body.cart-sayfa .sayfa { padding-top: 3mm !important; }
 .hesapla-kutu.hesapla-kutu--sepet .hc-grid-2 > .hc-kutu:has(#hpAdet) {
   padding-bottom: 9px !important;
   background: #ffffff !important;
+}
+
+
+/* =========================================================================
+   04.12.2026 (8) — Abdullah isteği:
+   a) Sepet sayfasında varsayılan "SEPET HESAP" paneli KALDIRILDI (üstteki turuncu şerit sayfayı zaten gösteriyor).
+      Yalnız bu varsayılan durum gizlenir; bir işlem türü (Numune/Teklif/Proforma/Sipariş) seçilince çıkan
+      işlem etiketi (.cart-islem-hareket-host) AYNEN görünür — cart-render.js cartIslemEtiketiGuncelle() değişmedi.
+   b) Günün döviz kuru paneli inceltildi: YALNIZ iç boşluklar azaltıldı (üst/alt padding, kalın alt çizgi);
+      yazı boyları ve kutu genişlikleri aynı.
+   ========================================================================= */
+body.cart-sayfa .ub-sayfa-etiket.cart-islem-etiketi,
+body.cart-sayfa #rotaSeridi.cart-islem-etiketi { display: none !important; }
+
+body.cart-sayfa #hpKurRozetBtn.kur-ust-satir,
+body.cart-sayfa #hpKurRozetBtn .dv-sabit,
+body.cart-sayfa #hpKurRozetBtn .dv-kart { height: auto !important; min-height: 0 !important; } /* eski sabit 43.7px yükseklik kalktı */
+body.cart-sayfa #dovizSabitPanel .dv-kart { border-bottom-width: 2px !important; }
+body.cart-sayfa #dovizSabitPanel .dv-mobil-baslik { padding-top: 2px !important; padding-bottom: 2px !important; }
+body.cart-sayfa #dovizSabitPanel .dv-kutu {
+  padding-top: 2px !important; padding-bottom: 2px !important; border-bottom: 0 !important;
 }
