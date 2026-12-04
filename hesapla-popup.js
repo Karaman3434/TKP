@@ -1,5 +1,5 @@
 /*
-  hesapla-popup.js — TKP.04.12.26-01:43.1709
+  hesapla-popup.js — TKP.04.12.26-18:16.1717
   =======================================
   GÜNCELLENDİ (02.11.2026, Abdullah onayı — mockup onaylandı: "Ok tmm
   kodlayalım"): cart.html'de alttaki "Kapat" ve "SEPETE EKLE" butonları
@@ -70,6 +70,8 @@ var HesaplaPopup = (function(){
     document.getElementById("hpKurDeger").textContent = CartData.fmt(kur) + (kurOverride!=null ? " ✏️" : "");
     // 08.11.2026: cart.html'de kur satırı sayfanın en üstüne taşındı — ipucu
     // yazısı pencere açıkken "değiştirmek için", kapalıyken "günün kurları için".
+    var mini = document.getElementById("hpKurPopupDeger");
+    if(mini) mini.textContent = CartData.fmt(kur) + (kurOverride!=null ? " ✏️" : "");
     var ipucu = document.getElementById("hpKurIpucu");
     if(ipucu) ipucu.textContent = hpPencereAcikMi() ? "— değiştirmek için dokun" : "— günün kurları için dokun";
   }
@@ -461,10 +463,13 @@ var HesaplaPopup = (function(){
     document.getElementById("hpKurRozetBtn").onkeydown = function(ev){
       if(ev && (ev.key === "Enter" || ev.key === " ")){ ev.preventDefault(); this.click(); }
     };
+    // 04.12.2026: Hesapla penceresindeki küçük kur kutusu → aynı seçim ekranı (pencere açıkken).
+    var hpKurMiniBtn = document.getElementById("hpKurPopupBtn");
+    if(hpKurMiniBtn) hpKurMiniBtn.onclick = function(ev){ if(ev) ev.stopPropagation(); document.getElementById("hpKurRozetBtn").onclick(); };
     document.getElementById("hpKurRozetBtn").onclick = function(){
       // 08.11.2026: cart.html'de satır sayfanın en üstünde. Pencere KAPALIYKEN
       // (bu işleme özel kur anlamsız) günün kurları kartını açar.
-      if(this.classList.contains("kur-ust-satir") && !hpPencereAcikMi()){
+      if((this.classList.contains("kur-ust-satir") || this.classList.contains("tp-kur-slot")) && !hpPencereAcikMi()){
         if(typeof KurPanel !== "undefined") KurPanel.ac();
         return;
       }

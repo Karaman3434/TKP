@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.04.12.26-14:41.1714
+  cart-style.css — TKP.04.12.26-18:16.1717
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -1498,8 +1498,6 @@ body.cart-sayfa .cart-tarih-paneli {
 body.cart-sayfa .cart-tarih-takvim,
 body.cart-sayfa .cart-tarih-saat-ikon { font-size:16px !important; }
 
-/* İşlem etiketi ile üst kur alanı arasında en az 3mm nefes alanı. */
-body.cart-sayfa #hpKurRozetBtn { margin-top:3mm !important; }
 
 /* Geçmiş alımları penceresi: sağ/sol kenara bağlı değil, ekranın tam ortasında. */
 body.cart-sayfa .cart-gecmis-popover:not([hidden]) {
@@ -2055,7 +2053,6 @@ body.cart-sayfa .cart-gecmis-popover > .tip-secim-kutu.mg-kutu{padding:0!importa
    4) SEPETE EKLE: prim panelinin altında tek satır büyük turuncu panel, sepet simgesi sağ uçta.
    5) Altta ürünün katalog resmi (#hpUrunResim).
    ========================================================================= */
-body.cart-sayfa #hpKurRozetBtn { margin-top: 1mm !important; }
 body.cart-sayfa #rotaSeridi.cart-islem-etiketi { margin-bottom: 0 !important; }
 
 .hesapla-kutu.hesapla-kutu--sepet {
@@ -2247,20 +2244,6 @@ body.cart-sayfa #rotaSeridi.cart-islem-etiketi { margin-bottom: 0 !important; }
   font-size: 40.7px !important; line-height: .95 !important; height: 40px !important; margin: 0 !important;
 }
 
-body.cart-sayfa #hpKurRozetBtn.kur-ust-satir { min-height: 0 !important; height: 43.7px !important; }
-body.cart-sayfa #hpKurRozetBtn .dv-sabit,
-body.cart-sayfa #hpKurRozetBtn .dv-kart { height: 43.7px !important; min-height: 0 !important; }
-body.cart-sayfa #hpKurRozetBtn .dv-mobil-baslik {
-  font-size: 9.5px !important; line-height: 1.12 !important;
-  padding: 2px 6px !important; height: 100% !important; box-sizing: border-box; align-items: center;
-}
-body.cart-sayfa #hpKurRozetBtn .dv-mobil-baslik .dv-logo { font-size: 10.5px !important; }
-body.cart-sayfa #hpKurRozetBtn .dv-mobil-baslik span { white-space: nowrap; }
-body.cart-sayfa #hpKurRozetBtn .dv-btn { width: 16px !important; height: 16px !important; font-size: 9px !important; min-width: 0 !important; padding: 0 !important; }
-body.cart-sayfa #hpKurRozetBtn .dv-kutu { height: 100% !important; gap: 0 !important; }
-body.cart-sayfa #hpKurRozetBtn .dv-kod { font-size: 9.5px !important; }
-body.cart-sayfa #hpKurRozetBtn .dv-bayrak { font-size: 12px !important; }
-body.cart-sayfa #hpKurRozetBtn .dv-kur { font-size: 16px !important; line-height: 1.05 !important; }
 
 
 /* =========================================================================
@@ -2356,16 +2339,6 @@ body.cart-sayfa .sayfa { padding-top: 3mm !important; }
 body.cart-sayfa .ub-sayfa-etiket.cart-islem-etiketi,
 body.cart-sayfa #rotaSeridi.cart-islem-etiketi { display: none !important; }
 
-body.cart-sayfa #hpKurRozetBtn.kur-ust-satir,
-body.cart-sayfa #hpKurRozetBtn .dv-sabit,
-body.cart-sayfa #hpKurRozetBtn .dv-kart { height: auto !important; min-height: 0 !important; } /* eski sabit 43.7px yükseklik kalktı */
-body.cart-sayfa #dovizSabitPanel .dv-kart { border-bottom-width: 2px !important; }
-body.cart-sayfa #dovizSabitPanel .dv-mobil-baslik { padding-top: 2px !important; padding-bottom: 2px !important; }
-body.cart-sayfa #dovizSabitPanel .dv-kutu {
-  padding-top: 2px !important; padding-bottom: 2px !important; border-bottom: 0 !important;
-}
-
-
 /* =========================================================================
    04.12.2026 (9) — Abdullah onayı (mockup, ölçülü): Hesapla penceresi dikey boşlukları
    • Ürün adı paneli ile altındaki Liste/Adet paneli arası = 4 mm
@@ -2375,3 +2348,19 @@ body.cart-sayfa #dovizSabitPanel .dv-kutu {
 .hesapla-kutu.hesapla-kutu--sepet .hp-baslik-satir { margin-bottom: 4mm !important; }
 .hesapla-kutu.hesapla-kutu--sepet .hc-grid-2 { margin-bottom: 2mm !important; }
 .hesapla-kutu.hesapla-kutu--sepet .hp-prim { margin-top: 0 !important; margin-bottom: 2mm !important; }
+
+
+/* =========================================================================
+   04.12.2026 (10) — Abdullah onayı (mockup): Tarih+saat+kur tek mavi panel (tarih-panel-ortak.css), arama kutusunun hemen
+   altında. Eski ayrı "Günün Döviz Kurları" paneli ve eski tarih paneli kalktı.
+   Hesapla penceresi: başlık satırının sağ üstünde, işleme özel kur için küçük "kur" kutusu.
+   ========================================================================= */
+body.cart-sayfa #cartTarihPaneli { margin-top: 1mm !important; margin-bottom: 1mm !important; }
+.hesapla-kutu.hesapla-kutu--sepet .hp-baslik-satir { position: relative; }
+.hesapla-kutu.hesapla-kutu--sepet .hp-kur-mini {
+  position: absolute; bottom: 3px; right: 4px; z-index: 2;  /* kod satırının sağ ucu: ürün adıyla çakışmaz */
+  display: inline-flex; align-items: center; gap: 3px; margin: 0;
+  padding: 2px 7px; border: 1.5px solid #174b86; border-radius: 9px;
+  background: #fff; color: #0B315F; font: 800 12px/1.1 inherit; font-family: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}

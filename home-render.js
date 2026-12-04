@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.09.11.26-23:57.1533
+  home-render.js — TKP.04.12.26-18:16.1717
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -27,6 +27,8 @@ function hataGoster(mesaj){
 // #asTarihAyYil (ay adı + yıl, BÜYÜK HARF, örn. "EKİM 2026").
 function tarihiGuncelle(){
   try{
+    // 04.12.2026: mavi tarih+saat paneli tek yerden dolar (tarih-panel-ortak.js).
+    if(typeof TarihPanel !== "undefined"){ TarihPanel.guncelle(); return; }
     var gunSayiEl = document.getElementById("asTarihGunSayi");
     var gunEl = document.getElementById("asTarihGun");
     var ayYilEl = document.getElementById("asTarihAyYil");

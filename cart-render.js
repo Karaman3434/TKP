@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.03.12.26-14:02.1692
+  cart-render.js — TKP.04.12.26-18:16.1717
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -67,12 +67,12 @@ function cartIslemEtiketiGuncelle(){
   if(secilenTipBelli && typeof HareketTablo !== "undefined" && HareketTablo.islemHareketHtml){
     el.className = "cart-islem-hareket-host";
     el.innerHTML = HareketTablo.islemHareketHtml(secilenTip, new Date());
-    if(eskiTarih) eskiTarih.hidden = true;
+    if(eskiTarih) eskiTarih.classList.add("tp-panel--tarihsiz");   // 04.12.2026: tarih bölümü gizlenir, kur kutuları kalır
   } else {
     el.className = "ub-sayfa-etiket cart-islem-etiketi";
     el.textContent = "SEPET HESAP";
     el.removeAttribute("data-tip");
-    if(eskiTarih) eskiTarih.hidden = false;
+    if(eskiTarih) eskiTarih.classList.remove("tp-panel--tarihsiz");
   }
 }
 function cartTarihSaatGuncelle(){

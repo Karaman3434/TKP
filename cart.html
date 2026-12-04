@@ -35,7 +35,8 @@
 <link rel="stylesheet" href="calc-style.css?v=WG.011126.1022.1262">
 <link rel="stylesheet" href="belge-style.css?v=TKP.03.12.26-14:32.1694">
 <link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
-<link rel="stylesheet" href="cart-style.css?v=TKP.04.12.26-14:41.1714">
+<link rel="stylesheet" href="tarih-panel-ortak.css?v=TKP.04.12.26-18:16.1717">
+<link rel="stylesheet" href="cart-style.css?v=TKP.04.12.26-18:16.1717">
 <link rel="stylesheet" href="detail-style.css?v=TKP.11.11.26-15:39.1570">
 <!-- YENİ (12.10.2026, Abdullah onayı) — Belge Önizleme'de onaylanan açık
      gri zemin + türe-özel rozet renk tasarımı Sepet tablosuna taşındı.
@@ -72,11 +73,6 @@
   </div>
 </div>
 <!-- 15.11.2026: Sepet'e özel ikinci rota paneli (#rotaPaneli) KALDIRILDI — rota, tüm sayfalarda ortak olan üst bardaki panelden (ust-bar-davranis.js) gelir. Altta yalnız sayfa etiketi var. -->
-<!-- KUR SATIRI (08.11.2026, Abdullah onayı): Hesapla penceresinin içinden buraya,
-     sabit üst şeridin en altına (arama kutusunun üstüne) taşındı. Aynı ID'ler —
-     hesapla-popup.js aynen çalışır. Pencere açıkken: bu işleme özel kur seçimi;
-     kapalıyken: günün kurları kartı (KurPanel). -->
-<div class="kur-ust-satir" id="hpKurRozetBtn" role="button" tabindex="0" aria-label="Günün döviz kurları, ayrıntıları aç"><div class="dv-sabit" id="dovizSabitPanel"></div><span class="kur-sr-only" id="hpKurIpucu" aria-live="polite">Günün kurları için dokunun</span></div>
 </div>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — Abdullah'ın isteğiyle, mockup
      onaylandı: "Okey tamam kodlayalım") — çekmece menü artık SADECE Ana
@@ -149,14 +145,16 @@
   <!-- 15.11.2026 (Abdullah isteği) PANEL SIRASI: 1) Günün döviz kurları (üst sabit alan) 2) Ürün arama
        [3 mm boşluk] 3) SEPET HESAP etiketi 4) Tarih-saat 5) Müşteri cari 6) Ürün bilgisi tablosu.
        Panel araları 1 mm (arama ile SEPET HESAP arası 3 mm) — bkz. cart-style.css sonu. -->
-  <div class="ub-sayfa-etiket cart-islem-etiketi" id="rotaSeridi">SEPET HESAP</div>
-  <div class="cart-tarih-paneli" id="cartTarihPaneli" aria-label="İşlem tarihi ve saati">
-    <span class="cart-tarih-takvim" aria-hidden="true">▣</span>
-    <strong>Tarih: <span id="cartTarihMetni"></span></strong>
-    <span class="cart-tarih-ayrac" aria-hidden="true"></span>
-    <span class="cart-tarih-saat-ikon" aria-hidden="true">◷</span>
-    <strong id="cartSaatMetni"></strong>
+  <!-- TARİH + SAAT + KUR PANELİ (04.12.2026, Abdullah onayı — mockup): arama kutusunun hemen altında tek mavi panel.
+       Eski ayrı "Tarih/Saat" paneli ve üstteki "Günün Döviz Kurları" paneli kalktı. #hpKurRozetBtn/#dovizSabitPanel/#hpKurIpucu
+       kimlikleri aynen (hesapla-popup.js + kur-panel.js çalışır). İşlem türü seçilince tarih bölümü gizlenir, kur kutuları kalır. -->
+  <div class="tp-panel" id="cartTarihPaneli" aria-label="Tarih, saat ve günün döviz kurları">
+    <span class="tp-gun-sayi">-</span>
+    <span class="tp-ayirac" aria-hidden="true"></span>
+    <div class="tp-metin"><span class="tp-gun-adi">-</span><span class="tp-ay-saat">-</span></div>
+    <div class="tp-kur-slot" id="hpKurRozetBtn" role="button" tabindex="0" aria-label="Günün döviz kurları"><div class="dv-sabit" id="dovizSabitPanel"></div><span class="kur-sr-only" id="hpKurIpucu" aria-live="polite">Günün kurları için dokunun</span></div>
   </div>
+  <div class="ub-sayfa-etiket cart-islem-etiketi" id="rotaSeridi">SEPET HESAP</div>
   <div id="cariBilgiAlani"></div>
 
   <div id="uaSonucBolumu">
@@ -227,6 +225,9 @@
   <div class="hesapla-overlay" id="hpOverlay" data-disari-dokun-kapat hidden>
     <div class="hesapla-kutu hesapla-kutu--sepet">
       <div class="hp-baslik-satir">
+        <!-- 04.12.2026 (Abdullah onayı): kur paneli sayfada arama kutusunun altına indiği için, Hesapla penceresi açıkken
+             bu işleme özel kur seçimi buradaki küçük kutudan yapılır (aynı seçim ekranı). -->
+        <button type="button" class="hp-kur-mini" id="hpKurPopupBtn" aria-label="Bu işleme özel döviz kuru">💱 <span id="hpKurPopupDeger">—</span></button>
         <div class="hp-baslik-sol">
           <div class="hesapla-baslik" id="hpUrunAd">Ürün</div>
           <div class="hesapla-kod" id="hpUrunKod"></div>
@@ -473,13 +474,14 @@
   /* 15.11.2026: arama kutusunu tarih panelinin ALTINA taşıyan eski kod kaldırıldı —
      panel sırası artık doğrudan HTML sırasıyla belirleniyor (kur, arama, SEPET HESAP, tarih, müşteri, tablo). */
 });</script>
-<script src="kur-panel.js?v=TKP.21.11.26-21:35.1671"></script>
-<script src="cart-render.js?v=TKP.03.12.26-14:02.1692"></script>
+<script src="kur-panel.js?v=TKP.04.12.26-13:39.1711"></script>
+<script src="tarih-panel-ortak.js?v=TKP.04.12.26-18:16.1717"></script>
+<script src="cart-render.js?v=TKP.04.12.26-18:16.1717"></script>
 <!-- EKLENDİ (03.12.2026, Abdullah onayı): Katalog (PDF) düğmesi — veri + görüntüleyici urun-arama.js'ten ÖNCE yüklenir. -->
 <script src="katalog-data.js?v=TKP.04.12.26-00:52.1705"></script>
 <script src="katalog-goruntuleyici.js?v=TKP.03.12.26-19:50.1700"></script>
 <script src="urun-arama.js?v=TKP.03.12.26-19:50.1700"></script>
-<script src="hesapla-popup.js?v=TKP.04.12.26-01:43.1709"></script>
+<script src="hesapla-popup.js?v=TKP.04.12.26-18:16.1717"></script>
 <!-- yarim-kalan-uyari.js KALDIRILDI (01.11.2026): bugünkü üst-bar birleştirmesiyle
      (#btnMenu -> #btnAsMenuAc) bu dosyanın menü tıklamasını yakalayan kısmı zaten
      kırılmıştı (element bulunamıyordu, confirm() hiç tetiklenmiyordu). Abdullah'ın
