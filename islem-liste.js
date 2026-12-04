@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.21.11.26-21:35.1671
+  islem-liste.js — TKP.04.12.26-23:05.1719
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -312,6 +312,65 @@ var IslemListesi = (function(){
       return aktifFiltreSayisi() > 0 || tarihSecimi() !== "tumu" || !!aramaEl.value.trim();
     }
 
+    function belgeyeGit(k){
+      try{ localStorage.setItem("weiconv2_goruntulenen_belge", JSON.stringify({tip:k.tip, ts:k.ts})); }catch(e){}
+      window.location.href = "belge-onizleme.html";
+    }
+
+    // ---- Müşteri adına dokununca ÜRÜN BİLGİSİ penceresi (04.12.2026, Abdullah onayı — mockup P1) ----
+    // Ortada küçük pencere; Kapat tuşu YOK (dışına dokun / Esc = kapanır). "Ayrıntılar" → belge önizleme sayfası.
+    // Net birim = belge önizlemesiyle aynı kural: kayıtlı iskBirim, yoksa listeFiyat. Veri yazmaz, yalnız okur.
+    function urunPenceresiKapat(){
+      var o = document.getElementById("ilUrunPencere");
+      if(o && o.parentNode) o.parentNode.removeChild(o);
+      document.removeEventListener("keydown", urunPenceresiEsc);
+    }
+    function urunPenceresiEsc(ev){ if(ev.key === "Escape") urunPenceresiKapat(); }
+    function urunPenceresiAc(k){
+      if(!k) return;
+      urunPenceresiKapat();
+      var ci = k.transactionCustomerInfo || {};
+      var kod = ci.musteriKodu || k.musteriId || "";
+      var konum = [ci.ilce, ci.sehir].filter(Boolean).join(" - ") || k.sehir || "";
+      var m = rozetMeta(k);
+      var ust = [kod, konum, (tarihGunAy(k.ts) + " " + m.rozet).trim()].filter(Boolean).map(htmlEsc).join(" · ");
+      var urunler = k.urunler || [];
+      var satirlar = urunler.map(function(u){
+        var net = u.iskBirim !== undefined ? u.iskBirim : (u.listeFiyat || 0);
+        var adet = u.adet || 0;
+        var bedelsiz = u.ozelEtiket === "bedelsiz";
+        return "<div class='il-pop-tr'>"
+          + "<div class='il-pop-u'>"
+          +   (u.berta ? "<div class='il-pop-k1'>" + htmlEsc(u.berta) + "</div>" : "")
+          +   (u.abas ? "<div class='il-pop-k2'>" + htmlEsc(u.abas) + "</div>" : "")
+          +   "<div class='il-pop-n'>" + htmlEsc(u.ad || "") + "</div>"
+          + "</div>"
+          + "<div>" + adet + "</div>"
+          + "<div>" + (bedelsiz ? "—" : fmt(net) + " €") + "</div>"
+          + "<div>" + (bedelsiz ? "<b class='il-pop-bdl'>BEDELSİZ</b>" : fmt(net * adet) + " €") + "</div>"
+          + "</div>";
+      }).join("");
+      var tablo = urunler.length
+        ? "<div class='il-pop-tablo'><div class='il-pop-th'><span>ÜRÜN BİLGİSİ</span><span>ADET</span><span>NET BİRİM</span><span>TOPLAM</span></div>"
+          + "<div class='il-pop-govde'>" + satirlar + "</div></div>"
+        : "<div class='il-pop-bos'>Bu kayıtta ürün bilgisi yok.</div>";
+      var tlMetni = tlHucreHTML(k, opts.tlKdvDahil, opts.tlGosterimEtiketi, opts.tlParaBirimi);
+      var toplam = (k._tutar > 0 && !k._beklemede)
+        ? "<div class='il-pop-toplam'><span>TOPLAM</span><span>" + fmt(k._tutar) + " €" + (tlMetni ? " <em>· " + tlMetni.replace(/<[^>]+>/g, "").replace(/^\(|\)$/g, "") + "</em>" : "") + "</span></div>"
+        : "";
+      var o = document.createElement("div");
+      o.id = "ilUrunPencere"; o.className = "il-pop-dim";
+      o.innerHTML = "<div class='il-pop' role='dialog' aria-modal='true'>"
+        + "<div class='il-pop-ust'><div class='il-pop-baslik'>" + htmlEsc(k.musteri || ci.musteriAdi || "") + "</div><div class='il-pop-alt'>" + ust + "</div></div>"
+        + tablo + toplam
+        + "<button type='button' class='il-pop-btn' id='ilPopAyrinti'>Ayrıntılar ›</button>"
+        + "</div>";
+      o.addEventListener("click", function(ev){ if(ev.target === o) urunPenceresiKapat(); });
+      o.querySelector("#ilPopAyrinti").addEventListener("click", function(){ belgeyeGit(k); });
+      document.body.appendChild(o);
+      document.addEventListener("keydown", urunPenceresiEsc);
+    }
+
     function ciz(){
       try{
         var s = sorguHazirla();
@@ -329,10 +388,18 @@ var IslemListesi = (function(){
           listeEl.innerHTML = gruplaHTML(kayitlar, s.beklemedeToplamaDahil, !!opts.primSatiriGoster, opts.tlKdvDahil, opts.tlGosterimEtiketi, opts.tlParaBirimi, opts.euroTutarRengi, !!opts.hareketleriTutaraYasla);
           listeEl.querySelectorAll(".sr-satir").forEach(function(el){
             el.onclick = function(){
-              var k = kayitlar[parseInt(this.getAttribute("data-i"), 10)];
-              try{ localStorage.setItem("weiconv2_goruntulenen_belge", JSON.stringify({tip:k.tip, ts:k.ts})); }catch(e){}
-              window.location.href = "belge-onizleme.html";
+              belgeyeGit(kayitlar[parseInt(this.getAttribute("data-i"), 10)]);
             };
+            // 04.12.2026 (Abdullah onayı — P1): müşteri adına dokununca küçük pencere (yalnız ÜRÜN BİLGİSİ + "Ayrıntılar").
+            // Satırın geri kalanı eskisi gibi doğrudan belge önizlemesini açar.
+            var ad = el.querySelector(".sr-firma-h");
+            if(ad){
+              ad.style.cursor = "pointer";
+              ad.onclick = function(ev){
+                ev.stopPropagation();
+                urunPenceresiAc(kayitlar[parseInt(el.getAttribute("data-i"), 10)]);
+              };
+            }
           });
         }
         if(panelAcik) panelCiz();
