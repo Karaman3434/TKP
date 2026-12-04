@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.04.12.26-23:42.1721
+  islem-liste.js — TKP.04.12.26-23:55.1722
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -362,7 +362,7 @@ var IslemListesi = (function(){
           else us.appendChild(n.cloneNode(true));
         });
         var ek = document.createElement("style");
-        ek.textContent = ".sr-ok-h{display:none !important;} #islemlerListesi .sr-satir{grid-template-columns:minmax(0,1fr) !important;cursor:default !important;} #islemlerListesi .sr-firma-h{cursor:default !important;} .si-liste-kutu{margin:0 !important;padding:0 !important;} .sr-liste-kutu{margin-bottom:0 !important;} #islemlerListesi{background:transparent;} :host{display:block;}";
+        ek.textContent = ".sr-grup-baslik{justify-content:center !important;text-align:center;} .sr-grup-baslik span:last-child{display:none !important;} .sr-ok-h{display:none !important;} #islemlerListesi .sr-satir{grid-template-columns:minmax(0,1fr) !important;cursor:default !important;} #islemlerListesi .sr-firma-h{cursor:default !important;} .si-liste-kutu{margin:0 !important;padding:0 !important;} .sr-liste-kutu{margin-bottom:0 !important;} #islemlerListesi{background:transparent;} :host{display:block;}";
         us.appendChild(ek);
         var kap = document.createElement("div"); kap.className = "si-liste-kutu";
         kap.innerHTML = "<div id='islemlerListesi'>" + ustHtmlUret(k) + "</div>";
@@ -390,7 +390,11 @@ var IslemListesi = (function(){
       ".il-pop-kap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box;}"
       + ".il-pop{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:6px;box-sizing:border-box;font-family:inherit;}"
       + ".il-pop .belge-kart--urun-cerceveli{margin:0 0 6px;}"
-      + ".il-pop-btn{display:block;width:100%;margin:8px 0 2px;padding:12px;border:0;border-radius:12px;cursor:pointer;background:linear-gradient(#0f4c97,#0a3a78);color:#fff;font-size:16px;font-weight:900;font-family:inherit;-webkit-tap-highlight-color:transparent;}"
+      // 04.12.2026 (Abdullah onayı): genel toplam kutusu içeriğe göre sıkı (alt boşluk yok), Ayrıntılar tuşu tamamen turuncu
+      + ".il-pop .belge-gt-kutu{min-height:0 !important;margin-bottom:0 !important;}"
+      + ".il-pop .belge-gt-satir{padding:3px 6px !important;}"
+      + ".il-pop .belge-gt-prim-ic,.il-pop .belge-gt-kur-ic{padding:4px 6px !important;}"
+      + ".il-pop-btn{display:block;width:100%;margin:8px 0 0 !important;padding:12px;border:0;border-radius:12px;cursor:pointer;background:#e8791d !important;color:#fff;font-size:16px;font-weight:900;font-family:inherit;-webkit-tap-highlight-color:transparent;}"
       + ".il-pop-bos{margin:10px;padding:14px;text-align:center;font-size:13px;font-weight:700;color:#667;border:2px dashed #cfd8e6;border-radius:10px;}";
 
     function ciz(){

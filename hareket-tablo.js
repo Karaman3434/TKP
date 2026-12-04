@@ -1,5 +1,5 @@
 /*
-  hareket-tablo.js — TKP.04.12.26-23:42.1721
+  hareket-tablo.js — TKP.04.12.26-23:55.1722
   (önceki: TKP.03.12.26-20:46.1702)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
