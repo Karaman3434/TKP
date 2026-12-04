@@ -1,5 +1,5 @@
 /*
-  odeme-vade-ui.js — TKP.11.11.26-18:32.1577
+  odeme-vade-ui.js — TKP.04.12.26-11:08.1710
   ===========================================
   ÖDEME · VADE müşteri alanı (10.11.2026, Abdullah onayı — mockup). TEK YERDE:
   Vade Takip sayfasında bir müşteriye dokununca açılan alan VE Cari Bilgi
@@ -88,25 +88,52 @@ var OdemeVadeUI = (function(){
 
   // kilit=true (müşteri sayfasındaki ÖDENMİŞ fatura): rozet ödendi/geri-al yapmaz, satıra dokunup açıklama yazılmaz,
   // açıklama düzeltilemez; yalnızca mevcut açıklama kaydı silinebilir (🗑 Sil). 11.11.2026, Abdullah isteği.
+  // Notun yanına "· vade 14 Kas → 29 Kas": nottan hemen önce yapılan uzatma (kayıt zamanları birbirine yakın)
+  function uzatNotuYazisi(o, z){
+    var u = sonUzatma(o);
+    if(!u || !z || Math.abs((z.ts || 0) - (u.ts || 0)) > 15000) return "";
+    return " · vade " + tarihKisa(new Date(u.eski)) + " → " + tarihKisa(new Date(u.yeni));
+  }
+    // VADE UZATMA kaydı (04.12.2026): faturanın son uzatması (vadeUzatmalar kayıt üzerinde tutulur)
+  function sonUzatma(o){
+    var l = o && o.uzatmalar; return l && l.length ? l[l.length - 1] : null;
+  }
+  // Pencerede seçili gün sayısı için yeni ödeme tarihi yazısı + düğme yazısı (yerinde güncellenir)
+  function uzatOzeti(gun, vadeTs){
+    gun = gun > 0 ? gun : 0;
+    return {yeni: gun ? "Yeni ödeme tarihi: " + tarihUzun(vadeTs + gun * 86400000) : "Gün seç",
+            dugme: gun ? "📅 " + gun + " GÜN UZAT" : "📅 VADEYİ UZAT"};
+  }
+  function uzatBolumuHTML(f, vadeTs){
+    var g = f.uzatGun > 0 ? f.uzatGun : 0, oz = uzatOzeti(g, vadeTs), hazir = [7, 15, 20, 30], ozel = hazir.indexOf(g) === -1 && g > 0;
+    return "<div class='od-bol'><div class='od-et'><span>VADEYİ UZAT</span><em class='od-yeni'>" + oz.yeni + "</em></div>"
+      + "<div class='od-chip-satir'>" + hazir.map(function(x){ return "<button type='button' class='od-chip" + (g === x ? " od-chip--sec" : "") + "' data-gun='" + x + "'>" + x + "</button>"; }).join("")
+      + "<span class='od-chip od-chip--elle" + (ozel ? " od-chip--sec" : "") + "'><input type='text' inputmode='numeric' class='od-gun' maxlength='3' placeholder='gün' value='" + (ozel ? g : "") + "'></span></div>"
+      + "<button type='button' class='od-btn od-btn--uz'" + (g ? "" : " disabled") + ">" + oz.dugme + "</button></div>"
+      + "<div class='od-bol'><button type='button' class='od-btn od-btn--ok'>✓ ÖDENDİ OLARAK İŞARETLE</button></div>";
+  }
+
   function faturaSatiri(o, kilit){
     kilit = !!o.odendi;   // ödenmiş fatura HER yerde kilitli (11.11.2026): yalnız Sil (ödeme kaydını siler, fatura tekrar açılır)
     var nl = faturaNotlari(o), son = nl[0] || null;
     var formAcik = !!(fn && fn.ts === o.ts), duzeltiyor = formAcik && fn.mod === "duzelt", odemePop = formAcik && fn.mod === "odeme";
     var meta = VadeTakipUI.ROZET_META[o.odendi ? "odendi" : o.durum] || VadeTakipUI.ROZET_META.vadesiz;
-    return "<div class='vt-satir" + (son ? " vt-satir--notlu" : "") + (o.odendi ? "" : " fn-tikla") + (kilit ? " vt-satir--kilit" : "") + (odemePop ? " vt-satir--odemepop" : "") + "' data-fts='" + o.ts + "' data-fkod='" + esc(o.kod) + "'>"
+    return "<div class='vt-satir" + (son ? " vt-satir--notlu" : "") + (o.odendi ? "" : " fn-tikla") + (kilit ? " vt-satir--kilit" : "") + (odemePop ? " vt-satir--odemepop" : "") + "' data-fts='" + o.ts + "' data-fkod='" + esc(o.kod) + "' data-fvade='" + (o.vadeTs || 0) + "'>"
       + "<div class='vt-serit' style='background:" + meta.serit + ";'></div>"
       + "<div class='vt-govde'>"
       +   "<div class='vt-ust'><span class='ov-od'>📅 Ödeme " + tarihUzun(o.vadeTs) + "</span>"
+      +     (o.vadeUzatGun > 0 && !o.odendi ? "<span class='uz-etiket'>+" + o.vadeUzatGun + " gün uzatıldı</span>" : "")
       +     (son ? "<span class='fn-ikon' title='Açıklama girilmiş'>💬</span>" : "")
       +     "<span class='vt-rozet" + (o.odendi ? " vt-rozet--odendi" : "") + "' data-ts='" + o.ts + "' data-odendi='" + (o.odendi ? "1" : "0") + "'" + (kilit ? " data-kilit='1'" : "") + " style='background:" + meta.bg + ";color:" + meta.renk + ";'>" + (kilit ? "✓ ÖDENDİ" : rozetYazisi(o)) + "</span></div>"
       +   "<div class='vt-alt'><span class='vt-kod'>" + esc(o.kod) + " · " + tarihUzun(o.kesimTs) + "</span><span class='vt-tutar'>" + VadeTakip.tutarHTML(o.tutar) + "</span></div>"
       +   (((son && !duzeltiyor) || kilit)
-            ? "<div class='fn-not'><span class='fn-not-y'>" + (son ? "“" + esc(notMetni(son)) + "” <small>· " + tarihKisa(new Date(son.ts)) + (son.hatirlatmaTarihi ? " · 🔔 " + tarihKisa(anahtarTs(son.hatirlatmaTarihi)) : "") + (nl.length > 1 ? " · +" + (nl.length - 1) + " önceki" : "") + "</small>" : "") + "</span>"
+            ? "<div class='fn-not'><span class='fn-not-y'>" + (son ? "“" + esc(notMetni(son)) + "” <small>· " + tarihKisa(new Date(son.ts)) + (son.hatirlatmaTarihi ? " · 🔔 " + tarihKisa(anahtarTs(son.hatirlatmaTarihi)) : "") + uzatNotuYazisi(o, son) + (nl.length > 1 ? " · +" + (nl.length - 1) + " önceki" : "") + "</small>" : "") + "</span>"
               + "<span class='fn-dugmeler'>" + ((kilit || !son) ? "" : "<button type='button' class='fn-duzelt' data-kts='" + son.ts + "'>✎ Düzelt</button>")
-              + "<button type='button' class='fn-sil' data-kts='" + (son ? son.ts : 0) + "' aria-label='Sil'>🗑 Sil</button></span></div>"
+              + "<button type='button' class='fn-sil' data-kts='" + (son ? son.ts : 0) + "'" + (uzatNotuYazisi(o, son) ? " data-uz='1'" : "") + " aria-label='Sil'>🗑 Sil</button></span></div>"
             : "")
       +   (odemePop
-            ? "<div class='fn-form fn-pop'><span class='fn-pop-ok'></span><input type='text' class='fn-input' placeholder='Ödeme notu (nakit, havale, mail order…)' autocomplete='off' value='" + esc(fn.metin) + "'>"
+            ? "<div class='fn-form fn-pop'><span class='fn-pop-ok'></span><input type='text' class='fn-input' placeholder='Not (nakit, havale, ek süre isteği…)' autocomplete='off' value='" + esc(fn.metin) + "'>"
+              + uzatBolumuHTML(fn, o.vadeTs)
               + "<button type='button' id='ovFnKaydet' class='fn-kaydet-gizli' hidden aria-label='Kaydet'></button></div>"
             : (formAcik
             ? "<div class='fn-form'><input type='text' class='fn-input' placeholder='Bu fatura için açıklama' autocomplete='off' value='" + esc(fn.metin) + "'>"
@@ -136,13 +163,24 @@ var OdemeVadeUI = (function(){
     try{
       odemePopYerlestir(kok);
       var b = document.getElementById("ovFnKaydet");
-      if(b) b.disabled = !(fn && fn.metin.trim());
+      if(b) b.disabled = !(fn && (fn.mod === "odeme" || fn.metin.trim()));
       if(fn && fn.odak){
         fn.odak = false;
         var inp = kok.querySelector(".fn-input");
         if(inp){ inp.focus(); try{ inp.setSelectionRange(inp.value.length, inp.value.length); }catch(e){} }
       }
     }catch(e){}
+  }
+  // Gün seçimi değişince pencereyi YERİNDE güncelle (yeniden çizmeden → yazılan not / klavye bozulmaz).
+  function uzatPencereGuncelle(kok, elleYaziyor){
+    var pop = kok.querySelector(".fn-pop"); if(!pop || !fn) return;
+    var g = fn.uzatGun > 0 ? fn.uzatGun : 0, oz = uzatOzeti(g, fn.vadeTs), hazir = [7, 15, 20, 30];
+    var y = pop.querySelector(".od-yeni"); if(y) y.textContent = oz.yeni;
+    var d = pop.querySelector(".od-btn--uz"); if(d){ d.textContent = oz.dugme; d.disabled = !g; }
+    Array.prototype.forEach.call(pop.querySelectorAll(".od-chip[data-gun]"), function(c){ c.classList.toggle("od-chip--sec", parseInt(c.getAttribute("data-gun"), 10) === g); });
+    var el = pop.querySelector(".od-chip--elle"), gi = pop.querySelector(".od-gun");
+    if(el){ el.classList.toggle("od-chip--sec", g > 0 && hazir.indexOf(g) === -1); }
+    if(gi && !elleYaziyor && hazir.indexOf(g) !== -1) gi.value = "";
   }
   function fnKapat(){
     if(!fn) return false;
@@ -163,22 +201,27 @@ var OdemeVadeUI = (function(){
     var f = b && b.closest(".fn-form");
     return (f && f.offsetParent) ? b : null;
   }
+  function fnHataGoster(m){ if(typeof hataGoster === "function") hataGoster(m); else alert(m); }
   function fnKaydet(btn){
-    if(!fn || !fn.metin.trim() || btn.disabled) return;
-    var f = fn, metin = notOnEki(f.kod) + f.metin.trim();
+    if(!fn || btn.disabled) return;
+    var f = fn;
+    if(f.mod !== "odeme" && !f.metin.trim()) return;
+    var metin = notOnEki(f.kod) + f.metin.trim();
     btn.disabled = true;
     function bitti(basarili, err){
       btn.disabled = false;
       if(!basarili){
-        var m = "Açıklama kaydedilemedi: " + (err && err.message ? err.message : "bilinmeyen hata");
-        if(typeof hataGoster === "function") hataGoster(m); else alert(m);
+        fnHataGoster("Açıklama kaydedilemedi: " + (err && err.message ? err.message : "bilinmeyen hata"));
         return;
       }
       if(fn === f) fn = null;
+      bellek = {t: 0, h: null, m: {}};
       if(typeof f.tamam === "function") f.tamam();
     }
-    // ÖDEME NOTU (11.11.2026, Abdullah isteği): not fatura numarasıyla kaydedilir, ardından fatura ÖDENDİ olur (kilitlenir).
+    // ÖDENDİ (11.11.2026): not fatura numarasıyla kaydedilir, ardından fatura ÖDENDİ olur (kilitlenir).
+    // 04.12.2026 (Abdullah isteği): not ZORUNLU DEĞİL — boşsa fatura doğrudan ödendi olur.
     if(f.mod === "odeme"){
+      if(!f.metin.trim()){ VadeTakip.odendiToggle(f.ts, true, function(ok2, err2){ bitti(!!ok2, err2); }); return; }
       CustomerData.ziyaretEkle(f.musteriAd, metin, "telefon", null, function(ok, err){
         if(!ok){ bitti(false, err); return; }
         VadeTakip.odendiToggle(f.ts, true, function(ok2, err2){ bitti(!!ok2, err2); });
@@ -189,18 +232,43 @@ var OdemeVadeUI = (function(){
     if(f.mod === "duzelt") CustomerData.ziyaretGuncelle(f.musteriAd, f.kayitTs, {not: metin, hatirlatmaTarihi: f.tarih || null, odemeIsaret: !!f.tarih}, bitti, f.musteriId || undefined);
     else CustomerData.ziyaretEkle(f.musteriAd, metin, "telefon", f.tarih || null, bitti, f.musteriId || undefined, {faturaTs: f.ts, faturaKod: f.kod, odeme: !!f.tarih});
   }
+  // VADE UZAT (04.12.2026, Abdullah onayı): vade seçilen gün kadar ileri atılır + not (yazılmadıysa otomatik) fatura notu olarak kaydolur.
+  function fnUzat(btn){
+    var f = fn, gun = f && f.uzatGun;
+    if(!f || f.mod !== "odeme" || !(gun > 0) || btn.disabled) return;
+    btn.disabled = true;
+    VadeTakip.vadeUzat(f.ts, gun, function(ok, err){
+      if(!ok){ btn.disabled = false; fnHataGoster("Vade uzatılamadı: " + (err && err.message ? err.message : (err || "bilinmeyen hata"))); return; }
+      var metin = notOnEki(f.kod) + (f.metin.trim() || ("Vade " + gun + " gün uzatıldı"));
+      CustomerData.ziyaretEkle(f.musteriAd, metin, "telefon", null, function(ok2, err2){
+        if(!ok2) fnHataGoster("Vade uzatıldı ama not kaydedilemedi: " + (err2 && err2.message ? err2.message : "bilinmeyen hata"));
+        if(fn === f) fn = null;
+        bellek = {t: 0, h: null, m: {}};   // not az önce yazıldı: 80 ms'lik bellek bayat kalmasın
+        if(typeof f.tamam === "function") f.tamam();
+      }, f.musteriId || undefined, {faturaTs: f.ts, faturaKod: f.kod});
+    });
+  }
   // Açıklamayı komple sil (iki dokunuş: ilkinde düğme "Silinsin mi?" olur, 4 sn içinde tekrar dokunulursa silinir).
   // Kilitli (ödenmiş) satırda Sil = ödeme notunu siler VE faturayı tekrar AÇIK yapar.
   function fnSil(btn, c){
     var satir = btn.closest(".vt-satir"), kilitli = !!(satir && satir.classList.contains("vt-satir--kilit"));
     if(!btn._onay){
-      btn._onay = true; btn.textContent = kilitli ? "Ödeme silinsin mi?" : "Silinsin mi?"; btn.classList.add("fn-sil--onay");
+      btn._onay = true; btn.textContent = kilitli ? "Ödeme silinsin mi?" : (btn.getAttribute("data-uz") ? "Uzatma geri alınsın mı?" : "Silinsin mi?"); btn.classList.add("fn-sil--onay");
       setTimeout(function(){ if(btn.isConnected){ btn._onay = false; btn.textContent = "🗑 Sil"; btn.classList.remove("fn-sil--onay"); } }, 4000);
       return;
     }
     btn.disabled = true;
     var kts = parseInt(btn.getAttribute("data-kts"), 10) || 0, fts = satir ? parseInt(satir.getAttribute("data-fts"), 10) : 0;
+    var geriUzat = 0;   // silinen not bir VADE UZATMA notuysa (kayıt zamanı yakın) uzatma da geri alınır
+    try{
+      var oo = (VadeTakip.musteriIcin(c.musteriId, c.musteriAd) || []).filter(function(x){ return x.ts === fts; })[0], uu = oo && sonUzatma(oo);
+      if(uu && !kilitli && kts && Math.abs(kts - (uu.ts || 0)) <= 15000) geriUzat = uu.gun || 0;
+    }catch(e){}
     function sonra(basarili, err){
+      if(basarili && geriUzat && fts){
+        VadeTakip.vadeUzat(fts, -geriUzat, function(b3, e3){ bitis(b3, e3); });
+        return;
+      }
       if(basarili && kilitli && fts){
         VadeTakip.odendiToggle(fts, false, function(b2, e2){ bitis(b2, e2); });
         return;
@@ -235,7 +303,7 @@ var OdemeVadeUI = (function(){
         tarih = (z && z.hatirlatmaTarihi) || "";
         kod = z ? (z.faturaKod || "") : kod;   // müşteri geneli (faturaya bağlanmamış) notta ön ek yok
       }
-      fn = {ts: ts, kod: kod, mod: mod, kayitTs: kayitTs, metin: metin, tarih: tarih,
+      fn = {ts: ts, kod: kod, mod: mod, kayitTs: kayitTs, metin: metin, tarih: tarih, uzatGun: 0, vadeTs: parseInt(satir.getAttribute("data-fvade"), 10) || 0,
             musteriId: c.musteriId, musteriAd: c.musteriAd, yerel: c.yerel, tamam: c.tamam, odak: true};
       if(typeof c.yerel === "function") c.yerel();
     }
@@ -251,6 +319,20 @@ var OdemeVadeUI = (function(){
         }});
         return;
       }
+      // VADE UZATMA penceresi (04.12.2026): hazır gün düğmeleri / ÖDENDİ / UZAT
+      var chip = t.closest && t.closest(".od-chip[data-gun]");
+      if(chip && fn){
+        ev.stopPropagation();
+        var gg = parseInt(chip.getAttribute("data-gun"), 10) || 0;
+        fn.uzatGun = (fn.uzatGun === gg) ? 0 : gg;
+        uzatPencereGuncelle(kok);
+        return;
+      }
+      var uzb = t.closest && t.closest(".od-btn--uz");
+      if(uzb){ ev.stopPropagation(); fnUzat(uzb); return; }
+      var okb = t.closest && t.closest(".od-btn--ok");
+      if(okb){ ev.stopPropagation(); if(fn && fn.mod === "odeme") fnKaydet(okb); return; }
+      if(t.closest && t.closest(".od-chip--elle")) { ev.stopPropagation(); return; }
       // Açık faturanın rozeti: ödeme notu penceresi (kilitli/ödenmiş rozet hiçbir şey yapmaz)
       var roz = t.closest(".vt-rozet");
       if(roz && !t.closest(".fn-form")){
@@ -272,6 +354,13 @@ var OdemeVadeUI = (function(){
       ac(satir, "yeni", null);
     });
     kok.addEventListener("input", function(ev){
+      if(fn && ev.target.classList && ev.target.classList.contains("od-gun")){
+        var temiz = ev.target.value.replace(/\D/g, "").slice(0, 3);
+        if(temiz !== ev.target.value) ev.target.value = temiz;
+        fn.uzatGun = parseInt(temiz, 10) || 0;
+        uzatPencereGuncelle(kok, true);
+        return;
+      }
       if(fn && ev.target.classList && ev.target.classList.contains("fn-input")){ fn.metin = ev.target.value; fnSenkron(kok); }
     });
     kok.addEventListener("keydown", function(ev){

@@ -1,4 +1,4 @@
-/* odeme-vade-style.css — TKP.11.11.26-17:44.1575
+/* odeme-vade-style.css — TKP.04.12.26-11:08.1710
    ÖDEME · VADE müşteri alanı + küçük takvim açılır penceresi (10.11.2026, Abdullah onayı — mockup).
    Arama/giriş kutuları ortak oval-kırmızı dilini (arama-stili.css değişkenleri) kullanır. */
 
@@ -136,3 +136,30 @@
 .vt-tek b { font-weight:800; }
 .vt-tek i { font-style:normal; font-size:12px; font-weight:700; color:#5b6b7f; white-space:nowrap; }
 .ov-ozet .vt-tek b { color:#042c53; font-size:15px; }
+
+
+/* =========================================================================
+   04.12.2026 — VADE UZATMA / DOĞRUDAN ÖDENDİ (Abdullah onayı — mockup): rozete dokununca açılan pencere
+   not + gün seçenekleri + "UZAT" + "ÖDENDİ OLARAK İŞARETLE"; uzatılmış fatura satırında "+N gün uzatıldı" etiketi.
+   ========================================================================= */
+.od-bol { margin: 9px 0 0; padding-top: 9px; border-top: 1px dashed #c9d6ea; }
+.od-et { font-size: 11.5px; font-weight: 800; color: #4a5a6e; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+.od-et em { font-style: normal; color: #e0680a; text-align: right; }
+.od-chip-satir { display: flex; gap: 6px; }
+.od-chip { flex: 1; min-width: 0; height: 34px; border: 1.5px solid #c9d6ea; border-radius: 10px; background: #f3f7ff; color: #0c2f66;
+  font: 800 13.5px/1 inherit; font-family: inherit; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-sizing: border-box; }
+.od-chip--sec { background: #e0680a; border-color: #b9560a; color: #fff; }
+.od-chip--elle { cursor: text; }
+.od-chip input.od-gun { width: 100%; height: 100%; border: 0; background: transparent; text-align: center; font: 800 13.5px/1 inherit; font-family: inherit;
+  color: inherit; outline: 0; padding: 0; min-width: 0; }
+.od-chip--sec input.od-gun::placeholder { color: rgba(255,255,255,.7); }
+.od-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 42px; border: 0; border-radius: 12px;
+  font: 800 15px/1 inherit; font-family: inherit; color: #fff; cursor: pointer; }
+.od-btn--ok { background: linear-gradient(#18a352, #0f7a3d); box-shadow: 0 2px 0 #0a5a2c; }
+.od-btn--uz { background: linear-gradient(#f4801f, #e0680a); box-shadow: 0 2px 0 #b9560a; margin-top: 8px; }
+.od-btn[disabled] { opacity: .45; cursor: default; }
+.od-btn:active:not([disabled]) { transform: translateY(1px); }
+.uz-etiket { font-size: 10.5px; font-weight: 800; color: #e0680a; background: #fff1e3; border-radius: 8px; padding: 2px 6px; white-space: nowrap; }
+
+/* Ödeme penceresi açıkken fatura listesi kırpmasın (pencere artık daha yüksek: gün seçenekleri + düğmeler) */
+.vt-grup.ov-faturalar:has(.vt-satir--odemepop) { overflow: visible !important; }

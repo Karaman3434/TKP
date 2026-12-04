@@ -1,5 +1,6 @@
 /*
-  vade-takip-data.js — TKP.30.11.26-12:49.1673
+  vade-takip-data.js — TKP.04.12.26-11:08.1710
+  (04.12.2026: fatura bazlı VADE UZATMA — kayıtta vadeUzatGun/vadeUzatmalar; vade tarihi = kesim + vade + uzatma)
   (30.11.2026: işleme özel vade — snapshot.ozelKosul.vade varsa vade günü o işlemin snapshot'ından okunur)
   (önceki: TKP.11.11.26-18:32.1577)
   ========================================
@@ -86,7 +87,11 @@ var VadeTakip = (function(){
       oge.gecenGun = Math.round((gunBasi(Date.now()) - kesimBasi) / 86400000);
       return oge;
     }
-    var vadeTs = kesimBasi + vadeGun * 86400000;
+    // 04.12.2026 (Abdullah isteği): müşteri "ek süre" isterse fatura bazlı vade uzatma — kayıttaki vadeUzatGun eklenir.
+    var uzatGun = parseInt(k.vadeUzatGun, 10) || 0;
+    var vadeTs = kesimBasi + (vadeGun + uzatGun) * 86400000;
+    oge.vadeUzatGun = uzatGun;
+    oge.uzatmalar = k.vadeUzatmalar ? (Array.isArray(k.vadeUzatmalar) ? k.vadeUzatmalar : Object.values(k.vadeUzatmalar)) : [];
     var farkGun = Math.round((gunBasi(Date.now()) - vadeTs) / 86400000);
     oge.vadeTs = vadeTs;
     oge.farkGun = farkGun;
@@ -371,7 +376,30 @@ var VadeTakip = (function(){
     }, geriBildir);
   }
 
+  // VADE UZATMA (04.12.2026): ekGun > 0 → vade o kadar gün ileri; ekGun < 0 → son uzatmayı geri al.
+  // Kayıt üzerinde: vadeUzatGun (toplam) + vadeUzatmalar (geçmiş: {ts, gun, eski, yeni}); ayrı depo yok.
+  function vadeUzat(ts, ekGun, geriBildir){
+    var cb = typeof geriBildir === "function" ? geriBildir : function(){};
+    try{
+      var k = (ReportsData.tumSiparisler() || []).filter(function(x){ return x.ts === ts; })[0];
+      if(!k){ cb(false, "Fatura kaydı bulunamadı"); return; }
+      var mevcut = parseInt(k.vadeUzatGun, 10) || 0;
+      var gecmis = k.vadeUzatmalar ? (Array.isArray(k.vadeUzatmalar) ? k.vadeUzatmalar.slice() : Object.values(k.vadeUzatmalar)) : [];
+      var yeni = mevcut + ekGun;
+      if(ekGun > 0){
+        var o = ogeOlustur(k, musteriHaritasiKur().bul(k.musteriId, k.musteri));
+        if(o.vadeTs == null){ cb(false, "Bu faturanın vade günü tanımlı değil"); return; }
+        gecmis.push({ts: Date.now(), gun: ekGun, eski: o.vadeTs, yeni: o.vadeTs + ekGun * 86400000});
+      } else {
+        gecmis.pop();
+        if(yeni < 0) yeni = 0;
+      }
+      ReportsData.kaydiAlanGuncelle("siparis", ts, {vadeUzatGun: yeni || null, vadeUzatmalar: gecmis.length ? gecmis : null}, cb);
+    }catch(e){ cb(false, e); }
+  }
+
   return {
+    vadeUzat: vadeUzat,
     vadeGunSayisi: vadeGunSayisi,
     ozet: ozet,
     grupluListe: grupluListe,
