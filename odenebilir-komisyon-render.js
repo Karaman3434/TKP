@@ -1,5 +1,5 @@
 /*
-  odenebilir-komisyon-render.js — VERSİYON: TKP.14.11.26-22:22.1644
+  odenebilir-komisyon-render.js — VERSİYON: TKP.04.12.26-15:15.1715
   ================================================================
   04.11.2026 (Abdullah onayı — mockup üzerinden) YENİDEN TASARIM:
   1) FOTOĞRAF YÜKLEME / OCR KALDIRILDI (Tesseract, sıkıştırma, 1./2. Fotoğraf).
@@ -95,12 +95,30 @@ var okArsivAnahtar = null;
 function okAcikDonem(){
   try{ return MaasKayitData.acikDonem(); }catch(e){ return null; }
 }
+/* 04.12.2026 (Abdullah onayı): ÖNCEKİ AYDAN DEVREDEN Ay Başı'nın tarihi her zaman yeni ayın 1'i görünür
+   (gerçek okuma tarihi notta: "17.11.2026 okuması"). Eski devir kayıtları (tarih = önceki ayın okuma günü)
+   Firebase'de DEĞİŞMEDEN kalır; yalnız ekranda/denetimde 1'i kullanılır. Prim hesabı tarihe bakmaz. */
+function devirKaydiniHazirla(kayit, anahtar){
+  if(!kayit || !kayit.devir || !anahtar) return kayit;
+  var k = {};
+  for(var a in kayit){ if(Object.prototype.hasOwnProperty.call(kayit, a)) k[a] = kayit[a]; }
+  var birinci = anahtar + "-01";
+  if(!k.kaynakTarih && k.tarih && k.tarih !== birinci) k.kaynakTarih = k.tarih;
+  k.tarih = birinci;
+  return k;
+}
 function okGecerliDonem(){
   try{
     var acik = okAcikDonem();
     var d = KomisyonDonemData.gecerliDonem();
     if(!acik || !d) return null;
-    return d.donemAnahtari === KomisyonDonemData.donemAnahtariUret(acik.ay, acik.yil) ? d : null;
+    var anahtar = KomisyonDonemData.donemAnahtariUret(acik.ay, acik.yil);
+    if(d.donemAnahtari !== anahtar) return null;
+    if(!(d.birinci && d.birinci.devir)) return d;
+    var kopya = {};
+    for(var a in d){ if(Object.prototype.hasOwnProperty.call(d, a)) kopya[a] = d[a]; }
+    kopya.birinci = devirKaydiniHazirla(d.birinci, anahtar);
+    return kopya;
   }catch(e){ return null; }
 }
 
@@ -322,7 +340,8 @@ function acikDonemiCiz(){
     if(devir){
       var oncekiAy = acik.ay === 1 ? 12 : acik.ay - 1;
       basiNot.hidden = false; basiNot.className = "ok-tutar-kutu-not";
-      basiNot.textContent = AY_ADLARI[oncekiAy] + " ayı kapanışından otomatik geldi";
+      basiNot.textContent = AY_ADLARI[oncekiAy] + " ayı kapanışından otomatik geldi"
+        + (basi.kaynakTarih ? " (" + tarihGoster(basi.kaynakTarih) + " okuması)" : "");
     } else if(!basiNot.classList.contains("ok-tutar-kutu-not--hata")){
       basiNot.hidden = true;
     }
@@ -367,7 +386,7 @@ function kapaliDonemiCiz(k){
     if(okArsivAnahtar !== anahtar || okGezinmeOfset === 0) return;
     okArsivVeri = a;
     if(!a) return;
-    var basi = a.birinci || null, sonu = a.ikinci || null;
+    var basi = devirKaydiniHazirla(a.birinci || null, anahtar), sonu = a.ikinci || null;
     girisleriDoldur(basi, sonu, true, true);
     farkKutusunuYaz(basi, sonu, "Bu dönemin ay başı/ay sonu kaydı arşivde yok");
     var ekstra = a.ekstraPrimler ? Object.keys(a.ekstraPrimler).map(function(id){

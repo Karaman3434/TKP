@@ -1,5 +1,5 @@
 /*
-  komisyon-donem-data.js — VERSİYON: TKP.04.11.26-16:22.1471
+  komisyon-donem-data.js — VERSİYON: TKP.04.12.26-15:15.1715
   ==========================================================
   27.09.2026 yeniden tasarım: Ödenebilir Komisyon artık serbest tarihli
   kayıt listesi (eski KomisyonData / odenebilir-komisyon-data.js) yerine,
@@ -68,7 +68,8 @@ var KomisyonDonemData = (function(){
       try{
         if(eski && eski.ikinci && eski.ikinci.tarih){
           var devirTutar = kayitTutar(eski.ikinci);
-          yeni.birinci = {tarih: eski.ikinci.tarih, tutar: devirTutar, aylar: {1: devirTutar}, devir: true, kayitZamani: Date.now()};
+          // 04.12.2026 (Abdullah onayı): devreden Ay Başı'nın tarihi yeni ayın 1'i; gerçek okuma tarihi kaynakTarih'te saklanır.
+          yeni.birinci = {tarih: beklenen + "-01", kaynakTarih: eski.ikinci.tarih, tutar: devirTutar, aylar: {1: devirTutar}, devir: true, kayitZamani: Date.now()};
         }
       }catch(e){ console.error("Komisyon devri hazırlanamadı:", e); }
       firebase.database().ref("odenebilirKomisyonDonem").set(yeni)
