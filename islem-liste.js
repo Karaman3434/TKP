@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.04.12.26-23:23.1720
+  islem-liste.js — TKP.04.12.26-23:42.1721
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -330,6 +330,7 @@ var IslemListesi = (function(){
       "islem-formu-ortak-style.css?v=TKP.03.12.26-15:25.1695",
       "onayli-panel-standardi.css?v=TKP.15.11.26-23:14.1652"
     ];
+    var ustHtmlUret = null;   // listedeki gün şeridi + müşteri satırını tek kayıt için aynı kodla üretir (ciz() doldurur)
     function urunPenceresiKapat(){
       var o = document.getElementById("ilUrunPencere");
       if(o && o.parentNode) o.parentNode.removeChild(o);
@@ -349,8 +350,24 @@ var IslemListesi = (function(){
       var icerik = document.createElement("div");
       icerik.className = "belge-onizleme-sayfa il-pop-kap";
       icerik.style.visibility = "hidden";
-      icerik.innerHTML = "<div class='il-pop' role='dialog' aria-modal='true'>" + govde
+      icerik.innerHTML = "<div class='il-pop' role='dialog' aria-modal='true'><div class='il-pop-ust'></div>" + govde
         + "<button type='button' class='il-pop-btn' id='ilPopAyrinti'>Ayrıntılar ›</button></div>";
+      // ÜST BÖLÜM (04.12.2026, Abdullah onayı — tasarım B): listedeki gün şeridi + müşteri satırı, listeyle AYNI kodla (satirHTML/gruplaHTML)
+      // ve listenin kendi stilleriyle çizilir (ayrı bir Shadow DOM'da, tablo stilleriyle karışmasın diye). Sağdaki ok gizlenir.
+      var ustKok = icerik.querySelector(".il-pop-ust");
+      if(ustHtmlUret && ustKok.attachShadow){
+        var us = ustKok.attachShadow({mode:"open"});
+        Array.prototype.forEach.call(document.querySelectorAll("link[rel=stylesheet],style"), function(n){
+          if(n.tagName === "LINK"){ bekleyen++; var c = n.cloneNode(); c.onload = c.onerror = function(){ if(--bekleyen <= 0) goster(); }; us.appendChild(c); }
+          else us.appendChild(n.cloneNode(true));
+        });
+        var ek = document.createElement("style");
+        ek.textContent = ".sr-ok-h{display:none !important;} #islemlerListesi .sr-satir{grid-template-columns:minmax(0,1fr) !important;cursor:default !important;} #islemlerListesi .sr-firma-h{cursor:default !important;} .si-liste-kutu{margin:0 !important;padding:0 !important;} .sr-liste-kutu{margin-bottom:0 !important;} #islemlerListesi{background:transparent;} :host{display:block;}";
+        us.appendChild(ek);
+        var kap = document.createElement("div"); kap.className = "si-liste-kutu";
+        kap.innerHTML = "<div id='islemlerListesi'>" + ustHtmlUret(k) + "</div>";
+        us.appendChild(kap);
+      }
       function goster(){ icerik.style.visibility = "visible"; }
       var stil = document.createElement("style");
       stil.textContent = ILPOP_KENDI_CSS;
@@ -390,6 +407,8 @@ var IslemListesi = (function(){
           bosEl.hidden = false;
         } else {
           bosEl.hidden = true;
+          var beklemeDahil = s.beklemedeToplamaDahil;
+          ustHtmlUret = function(k){ return gruplaHTML([k], beklemeDahil, !!opts.primSatiriGoster, opts.tlKdvDahil, opts.tlGosterimEtiketi, opts.tlParaBirimi, opts.euroTutarRengi, !!opts.hareketleriTutaraYasla); };
           listeEl.innerHTML = gruplaHTML(kayitlar, s.beklemedeToplamaDahil, !!opts.primSatiriGoster, opts.tlKdvDahil, opts.tlGosterimEtiketi, opts.tlParaBirimi, opts.euroTutarRengi, !!opts.hareketleriTutaraYasla);
           // 04.12.2026 (Abdullah onayı): satırın başka hiçbir yerine dokunmak bir şey açmaz; YALNIZ müşteri adına
           // dokununca ÜRÜN BİLGİSİ penceresi açılır, işlem önizleme sayfası pencerenin "Ayrıntılar" tuşundan açılır.
