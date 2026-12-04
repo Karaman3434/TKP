@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.04.12.26-01:43.1709
+  cart-style.css — TKP.04.12.26-14:01.1712
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2325,3 +2325,21 @@ body.cart-sayfa .sayfa { padding-top: 3mm !important; }
 .hesapla-kutu.hesapla-kutu--sepet .hc-kutu--liste { padding-bottom: 9px !important; }
 .hesapla-kutu.hesapla-kutu--sepet .hc-net-euro { padding-bottom: 10px !important; }
 .hesapla-kutu.hesapla-kutu--sepet .hc-net-euro #hpIskontoluFiyat { padding-left: 24px !important; box-sizing: border-box; }
+
+
+/* =========================================================================
+   04.12.2026 (7) — Abdullah onayı (mockup B):
+   a) Hesapla penceresi ile üstteki kur paneli arasındaki 12 px'lik şerit artık KOYU DEĞİL, BEYAZ
+      (şerit = pencerenin üstündeki margin-top; arkadaki %55 siyah perde koyu gösteriyordu).
+      Pencerenin üst köşeleri düz: şerit + pencere kesintisiz beyaz.
+   b) Adet paneli, Liste Fiyatı paneliyle aynı iç düzen: alttan 9 px boşluk (içerik 4-5 px yukarı) + beyaz zemin.
+   ========================================================================= */
+.hesapla-overlay {
+  background: linear-gradient(#ffffff, #ffffff) top / 100% 12px no-repeat, rgba(0,0,0,0.55);
+}
+.hesapla-kutu,
+.hesapla-kutu.hesapla-kutu--sepet { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-grid-2 > .hc-kutu:has(#hpAdet) {
+  padding-bottom: 9px !important;
+  background: #ffffff !important;
+}

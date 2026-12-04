@@ -1,4 +1,4 @@
-/* tasarim-sistemi.css — TKP.08.11.26-12:34.1504
+/* tasarim-sistemi.css — TKP.04.12.26-14:01.1712
    =====================================================================
    TABLO TASARIMI — TEK KONTROL NOKTASI (02.11.2026, Abdullah onayı)
    Programdaki tüm tabloların renk / çizgi / yazı boyu / iç boşluk değerleri
@@ -432,4 +432,20 @@ body:has(.vt-grup) .vt-ad,
  font-size:14px !important;
  line-height:1.12 !important;
  font-variant-numeric:tabular-nums;
+}
+
+
+/* =====================================================================
+   04.12.2026 (Abdullah onayı — mockup B): PANEL / TABLO ETİKETLERİ HEPSİ BÜYÜK HARF
+   Panel içindeki etiket ve başlık yazıları (Liste Fiyatı, İskonto, Bugün satış, işlem, Fatura Adresi…)
+   tek kuralla büyük harf. Müşteri/ürün adı, kod, adres gibi VERİLER ve EUR/TL gibi birimler değişmez.
+   TEK KONTROL NOKTASI: yeni bir panel etiketi eklenirse sınıfı buraya ekle.
+   ===================================================================== */
+th,
+.hc-kutu-etiket, .hc-turuncu-etiket, .hc-mini-etiket, .hp-prim-etiket, .hp-prim-baslik,
+.as-hedef-ay-etiket, .as-hedef-rozet, .as-prim-etiket, .as-kart-etiket,
+.ht-ozet-bugun, .ht-ozet-oge, .ht-kalan-serit, .as-tak-btn > span,
+.ht-gun-basliklari span,
+.ckp-baslik, .ckp-ekle, .ckp-top, .ckp-top-t, .ckp-aktif {
+  text-transform: uppercase !important;
 }
