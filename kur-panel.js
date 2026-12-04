@@ -1,5 +1,5 @@
 /*
-  kur-panel.js — VERSİYON: TKP.11.11.26-00:01.1559
+  kur-panel.js — VERSİYON: TKP.04.12.26-13:39.1711
   ================================================
   04.11.2026 (Abdullah onayı — mockup, Seçenek B): EUR kuruna dokununca sağ
   kenarda küçük yüzen kartta GÜNÜN DÖVİZ KURLARI (programın kendi tablosu) açılır.
@@ -248,6 +248,8 @@ var KurPanel = (function(){
         "</div>" +
       "</div>";
     alan.querySelector(".dv-btn").onclick = function(ev){ if(ev){ ev.stopPropagation(); } window.open(TCMB_SAYFA, "_blank"); };
+    // 04.12.2026: yeni tasarımda başlık/↗ tuşu görünmüyor; EUR/USD kutularına dokunmak da TCMB sayfasını açar (aynı işlev).
+    Array.prototype.forEach.call(alan.querySelectorAll(".dv-kutu"), function(kt){ kt.style.cursor = "pointer"; kt.onclick = function(ev){ if(ev){ ev.stopPropagation(); } window.open(TCMB_SAYFA, "_blank"); }; });
 
     function ciz(v, onbellektenMi){
       var eur = alan.querySelector("#hpKurDeger");

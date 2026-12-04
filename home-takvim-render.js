@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.03.12.26-17:41.1697
+  home-takvim-render.js — TKP.04.12.26-13:39.1711
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -683,6 +683,8 @@
     // 09.11.2026 (Abdullah onayı): özet şeridi takvimle aynı izne bağlı.
     var ozet = document.getElementById("htOzet");
     if(ozet) ozet.hidden = !izinli;
+    var kalanSerit = document.getElementById("htKalanSerit"); // 04.12.2026: iş günü kaldı bandı şeritle aynı izne bağlı
+    if(kalanSerit) kalanSerit.hidden = !izinli;
     // Tarih paneli DOM'da döviz panelinin hemen altında sabit kalır.
     // Takvim görünürlüğü değişse de tarih paneli yer değiştirmez.
   }

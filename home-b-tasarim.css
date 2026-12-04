@@ -1,0 +1,133 @@
+/*
+  home-b-tasarim.css — TKP.04.12.26-13:39.1711
+  04.12.2026 (Abdullah onayı — mockup B): YALNIZ görünüm. Üç bölüm:
+   1) Tarih + EUR/USD kur tek panel (soldan tarih, sağda iki beyaz kur kutusu)
+   2) Bugün / işlem / sipariş / temas şeridi (çizgi ikonlu, yuvarlak renkli ikon)
+   3) "Ayın bitmesine N iş günü kaldı" — şeridin altında kırmızı çerçeveli bant
+  Diğer her şey (hedef kartı, Bugün satış/prim, takvim, takip butonu, boyutlar) olduğu gibi kalır.
+  Kapsam: yalnız main.as-sayfa (Ana Sayfa). Renkler onaylı paletten.
+*/
+
+/* ---------- 1) TARİH + KUR PANELİ ---------- */
+main.as-sayfa .as-tarih-satir .as-tarih-panel {
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  gap:10px !important;
+  min-height:0 !important; padding:10px 14px !important;
+  border:0 !important; border-radius:18px !important;
+  background:
+    radial-gradient(80% 110% at 105% -5%, rgba(0,200,232,.55), rgba(0,200,232,0) 62%),
+    linear-gradient(155deg,#0879D8 0%,#103F78 48%,#0B315F 100%) !important;
+  box-shadow:0 4px 14px rgba(11,49,95,.22) !important;
+  color:#fff;
+}
+main.as-sayfa .as-tarih-panel .as-tarih-ikon { display:none !important; }
+main.as-sayfa .as-tarih-panel .as-tarih-gun-sayi {
+  flex:0 0 auto; font-size:40px !important; font-weight:800 !important;
+  line-height:1 !important; letter-spacing:-1px !important; color:#fff !important;
+}
+main.as-sayfa .as-tarih-panel .as-tarih-dikey-ayirac {
+  align-self:stretch; width:1px !important; min-height:0 !important; flex:0 0 1px !important;
+  background:rgba(255,255,255,.3) !important; margin:0 0 0 -2px;
+}
+main.as-sayfa .as-tarih-panel .as-tarih-metin-yeni {
+  min-width:0; flex:1 1 auto; display:flex; flex-direction:column; justify-content:center;
+  gap:1px !important; line-height:1.15 !important; margin-left:-2px;
+}
+main.as-sayfa .as-tarih-panel .as-tarih-gun-yeni,
+main.as-sayfa .as-tarih-panel .as-tarih-ayyil {
+  font-size:12.5px !important; font-weight:700 !important; letter-spacing:.3px !important;
+  text-transform:uppercase; white-space:nowrap;
+}
+main.as-sayfa .as-tarih-panel .as-tarih-gun-yeni { color:#00E0FF !important; }
+main.as-sayfa .as-tarih-panel .as-tarih-ayyil { color:#fff !important; }
+
+/* kur kutuları (kur-panel.js aynı kalır; yalnız görünüm) */
+main.as-sayfa #dovizSabitPanel { width:auto !important; flex:0 0 auto; margin:0; }
+main.as-sayfa #dovizSabitPanel .dv-kart {
+  display:block !important; width:auto !important; background:transparent !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important; overflow:visible !important;
+}
+main.as-sayfa #dovizSabitPanel .dv-mobil-baslik { display:none !important; }
+main.as-sayfa #dovizSabitPanel .dv-kurlar { display:flex !important; gap:6px; align-items:center; }
+main.as-sayfa #dovizSabitPanel .dv-kutu {
+  display:flex !important; flex-direction:column !important; align-items:flex-start !important;
+  justify-content:center !important; gap:0 !important;
+  background:#fff !important; border:0 !important; border-left:0 !important; border-radius:10px !important;
+  padding:3px 9px 4px !important; line-height:1.1; min-width:0;
+  box-shadow:0 3px 8px rgba(0,0,0,.2);
+}
+main.as-sayfa #dovizSabitPanel .dv-kod {
+  gap:4px !important; font-size:10px !important; font-weight:700 !important; color:#0879D8 !important;
+}
+main.as-sayfa #dovizSabitPanel .dv-bayrak { font-size:11px !important; filter:none; }
+main.as-sayfa #dovizSabitPanel .dv-kur {
+  font-size:15.5px !important; font-weight:800 !important; letter-spacing:-.3px !important; color:#0B315F !important;
+}
+@media (max-width:400px) {
+  main.as-sayfa .as-tarih-satir .as-tarih-panel { padding:10px 12px !important; gap:6px !important; }
+  main.as-sayfa .as-tarih-panel .as-tarih-gun-sayi { font-size:36px !important; }
+  main.as-sayfa .as-tarih-panel .as-tarih-gun-yeni,
+  main.as-sayfa .as-tarih-panel .as-tarih-ayyil { font-size:11.5px !important; letter-spacing:.1px !important; }
+  main.as-sayfa #dovizSabitPanel .dv-kurlar { gap:5px; }
+  main.as-sayfa #dovizSabitPanel .dv-kutu { padding:3px 7px 4px !important; }
+  main.as-sayfa #dovizSabitPanel .dv-kur { font-size:14.5px !important; letter-spacing:-.4px !important; }
+}
+
+/* ---------- 2) BUGÜN ŞERİDİ ---------- */
+main.as-sayfa .ht-ozet {
+  display:grid !important; grid-template-columns:1.05fr 1fr 1fr 1fr !important;
+  align-items:stretch; gap:4px !important; padding:4px !important;
+  background:#fff !important; border:1px solid #D6E0EC !important; border-radius:16px !important;
+  box-shadow:0 2px 10px rgba(11,49,95,.07) !important;
+  font-size:12.5px !important;
+}
+main.as-sayfa .ht-ozet[hidden] { display:none !important; }
+main.as-sayfa .ht-ozet > * {
+  display:flex !important; align-items:center; justify-content:center; gap:5px !important;
+  border-radius:11px !important; padding:7px 2px !important;
+  font-size:12.5px !important; font-weight:700 !important; color:#0B315F !important;
+  white-space:nowrap; min-width:0;
+  background:transparent !important; border:0 !important;
+}
+main.as-sayfa .ht-ozet .ht-ozet-bugun {
+  background:#0879D8 !important; color:#fff !important;
+  box-shadow:0 3px 8px rgba(8,121,216,.4) !important;
+}
+main.as-sayfa .ht-ozet .ht-ozet-oge { color:#0B315F !important; }
+main.as-sayfa .ht-ozet .ht-ozet-oge i {
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  width:24px; height:24px; margin:0 !important; border-radius:50%;
+  background:#0879D8; color:#fff !important;
+}
+main.as-sayfa .ht-ozet .ht-ozet-oge i svg {
+  width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.2;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+main.as-sayfa .ht-ozet .ht-ozet-oge--siparis i { background:#00C8E8; }
+main.as-sayfa .ht-ozet .ht-ozet-oge--temas i { background:#159B32; }
+@media (max-width:400px) {
+  main.as-sayfa .ht-ozet { grid-template-columns:1.05fr 1fr 1fr 1fr !important; gap:3px !important; padding:4px !important; font-size:12px !important; }
+  main.as-sayfa .ht-ozet > * { gap:3px !important; font-size:12px !important; padding:7px 1px !important; }
+  main.as-sayfa .ht-ozet .ht-ozet-oge i { width:22px; height:22px; }
+  main.as-sayfa .ht-ozet .ht-ozet-oge i svg { width:13px; height:13px; }
+}
+
+/* ---------- 3) İŞ GÜNÜ KALDI BANDI ---------- */
+main.as-sayfa .ht-kalan-serit {
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  height:38px; margin:1mm 0 2mm; border-radius:12px; box-sizing:border-box;
+  background:#fff; border:2px solid #F43F5E; color:#D4143B;
+  font-size:14px; font-weight:800;
+  box-shadow:0 0 0 3px rgba(244,63,94,.18);
+}
+main.as-sayfa .ht-kalan-serit[hidden] { display:none !important; }
+main.as-sayfa .ht-kalan-serit i {
+  width:24px; height:24px; flex:0 0 auto; border-radius:50%;
+  background:#F43F5E; color:#fff; display:flex; align-items:center; justify-content:center;
+}
+main.as-sayfa .ht-kalan-serit i svg {
+  width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.2;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+main.as-sayfa .ht-kalan-serit b { font-size:19px; font-weight:900; line-height:1; font-variant-numeric:tabular-nums; }
+@media (max-width:400px) { main.as-sayfa .ht-kalan-serit { gap:7px; font-size:13.5px; } }
