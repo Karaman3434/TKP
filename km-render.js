@@ -15,16 +15,6 @@ function tarihMetniAyikla(anahtar){
   return p[2] + "." + p[1] + "." + p[0];
 }
 
-function hataGoster(mesaj){
-  console.error(mesaj);
-  if(typeof HataLog !== "undefined") HataLog.kaydet(mesaj);
-  var kutu = document.createElement("div");
-  kutu.textContent = "⚠️ " + mesaj;
-  kutu.style.cssText = "position:fixed;top:8px;left:8px;right:8px;background:#c0392b;color:#fff;padding:10px;border-radius:8px;font-size:13px;z-index:99999;";
-  document.body.appendChild(kutu);
-  setTimeout(function(){ kutu.remove(); }, 8000);
-}
-
 var GUNLER = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
 var AYLAR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 var AYLAR_KISA = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];

@@ -136,7 +136,6 @@ function uaSonuclariCiz(){
     for(var i=0;i<sonuclar.length;i++){
       var idx = sonuclar[i].idx;
       var bilgi = ProductData.urunBilgisi(sonuclar[i].item);
-      var aramaKodu = bilgi.abas || bilgi.berta || bilgi.ad;
       // EKSTRA ürünler weicon.com.tr'de ve AI panelinde karşılığı olmayan, kullanıcının
       // kendi eklediği kayıtlar — o iki davranış bu satırlarda kapalı. Etiket, izni
       // olana düzenle/sil formunu açar; izni olmayana sadece bilgi etiketi görünür.

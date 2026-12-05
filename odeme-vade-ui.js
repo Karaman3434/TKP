@@ -17,15 +17,12 @@ var OdemeVadeUI = (function(){
 
   var AYLAR = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
   var GUN_ADLARI = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
-  var TUR = {ziyaret:"📍 Ziyaret", telefon:"📞 Telefon", mail:"📧 Mail", whatsapp:"💬 WhatsApp"};
 
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-  function fmt(n){ return (n||0).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
   function anahtarTs(a){ var p = String(a).split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
   function tarihKisa(d){ return d.getDate() + " " + AYLAR[d.getMonth()]; }
   function tarihUzun(ts){ var d = new Date(ts); return d.getDate() + " " + AYLAR[d.getMonth()] + " " + d.getFullYear(); }
   function planEtiketi(anahtar){ var d = anahtarTs(anahtar); return GUN_ADLARI[d.getDay()] + " " + tarihKisa(d); }
-  function saat(ts){ var d = new Date(ts); return tarihKisa(d) + " " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
   function anahtar(id, ad){ return id ? "id:" + id : "ad:" + String(ad||"").toLocaleLowerCase("tr-TR").trim(); }
 
   function rozetYazisi(o){

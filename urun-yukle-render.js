@@ -13,17 +13,6 @@
 */
 var secilenUrunler = null;
 
-function tarihiGuncelle(){
-  try{
-    var el = document.getElementById("gunTarihi");
-    if(!el) return;
-    var gunler = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
-    var aylar = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-    var d = new Date();
-    el.textContent = gunler[d.getDay()] + ", " + d.getDate() + " " + aylar[d.getMonth()] + " " + d.getFullYear();
-  }catch(e){}
-}
-
 function sonucGoster(basariMi, mesaj){
   var kutu = document.getElementById("sonucKutu");
   kutu.hidden = false;

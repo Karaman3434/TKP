@@ -30,7 +30,6 @@ var FotoDoldur = (function(){
 
   var overlayHazirMi = false;
   var aktifDolduFn = null;
-  var aktifBaslik = "";
 
   function elOlustur(){
     if(overlayHazirMi) return;

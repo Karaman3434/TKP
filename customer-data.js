@@ -441,7 +441,7 @@ var CustomerData = (function(){
   // ("afyon"/"afyonkarahisar", "i̇zmir"/"izmir" gibi) — seçim kutusunda
   // bunlar YİNELENEN seçenek olarak görünür, bu yüzden burada TC'nin
   // resmi 81 ilinin TEK, düzgün yazılmış (baş harfi büyük) hali AYRI bir
-  // sabit liste olarak tutuluyor. Plaka kodu eşleştirmesi (ilKoduBul)
+  // sabit liste olarak tutuluyor. Plaka kodu eşleştirmesi
   // DEĞİŞMEDİ, bu liste SADECE görüntüleme/seçim için.
   var IL_LISTESI = [
     "Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin",
@@ -492,12 +492,6 @@ var CustomerData = (function(){
     ilKodlariKaydet(tablo);
   }
 
-  function ilKoduBul(sehirMetni){
-    if(!sehirMetni) return "00";
-    var temiz = sehirMetni.trim().toLocaleLowerCase("tr-TR").split("-")[0].split("/")[0].trim();
-    var tablo = ilKodlariYukle();
-    return tablo[temiz] || "00";
-  }
 
   function musteriIdUret(tazeListe, sehir){
     // STANDART (WG.100926.196): artık il koduna bakılmıyor — tüm yeni
@@ -549,58 +543,13 @@ var CustomerData = (function(){
 
   // ---- YAZIM DÜZENİ (WG.240926.611): ticari isim / yetkili ismi otomatik
   // büyük-küçük harf standardı.
-  // KALDIRILDI (29.09.2026, Abdullah'ın bildirdiği hata): adresDurumuYap
-  // artık FATURA/TESLİMAT ADRESİ ve AÇIK ADRES alanlarına UYGULANMIYOR —
-  // "Aşkale - Erzurum" gibi özel isimleri otomatik küçük harfe çeviriyor,
-  // kullanıcının bilerek yazdığı büyük/küçük harfi eziyordu. Adres alanları
-  // artık TAM OLARAK yazıldığı gibi (sadece baştaki/sondaki boşluk
-  // kırpılarak) kaydediliyor. Ticari isim (unvanDurumuYap) ve yetkili ismi
-  // (yetkiliIsimDurumuYap) kuralları DEĞİŞMEDİ, sadece adres etkilenmedi.
-  var ADRES_OZEL_ISIM_EKLERI = ["cad.","cad","caddesi","sok.","sok","sokak","sokağı",
-    "bulvarı","bulvar","blv.","mah.","mah","mahallesi","apt.","apt","apartmanı",
-    "sitesi","sit.","köyü","mevkii"];
-
+  // 05.12.2026 (kod temizliği): artık hiçbir yerden çağrılmayan unvanDurumuYap
+  // (30.10.2026'dan beri) ve adresDurumuYap (29.09.2026'dan beri) kaldırıldı.
+  // Adresler ve ticari isim yazıldığı gibi (sadece baş/son boşluk kırpılarak)
+  // kaydediliyor; yetkili ismi kuralı (yetkiliIsimDurumuYap) DEĞİŞMEDİ.
   function ilkHarfBuyukYap(kelime){
     if(!kelime) return kelime;
     return kelime.charAt(0).toLocaleUpperCase("tr-TR") + kelime.slice(1).toLocaleLowerCase("tr-TR");
-  }
-
-  // ARTIK ÇAĞRILMIYOR (30.10.2026, Abdullah onayı — "ismime dokunulmasın"
-  // turu): ticari isim artık hiçbir yerde bu kuralla EZİLMİYOR (bkz.
-  // yeniMusteriKaydet/musteriGuncelle'deki aynı tarihli
-  // notlar). Fonksiyon silinmedi (zararsız, başka hiçbir yerden
-  // çağrılmıyor) — sadece artık kullanılmıyor.
-  // Sadece ilk kelimenin ilk harfi büyük, devamı küçük (ticari isim kuralı).
-  function unvanDurumuYap(metin){
-    var t = (metin||"").trim();
-    if(!t) return t;
-    var boslukla = t.split(/\s+/);
-    return boslukla.map(function(k, i){ return i===0 ? ilkHarfBuyukYap(k) : k.toLocaleLowerCase("tr-TR"); }).join(" ");
-  }
-
-  // unvanDurumuYap ile aynı + adres son eklerinden önceki (en fazla 2)
-  // kelimeyi "özel isim" sayıp büyük harfle bırakan istisna.
-  function adresDurumuYap(metin){
-    var t = (metin||"").trim();
-    if(!t) return t;
-    var kelimeler = t.split(/\s+/);
-    var sonuc = kelimeler.map(function(k, i){ return i===0 ? ilkHarfBuyukYap(k) : k.toLocaleLowerCase("tr-TR"); });
-    sonuc.forEach(function(k, i){
-      var temiz = k.toLocaleLowerCase("tr-TR").replace(/[.,]/g, "");
-      if(ADRES_OZEL_ISIM_EKLERI.indexOf(temiz) === -1) return;
-      // Ek kelimesinin kendisi de büyük harfle başlar (Cad., Bulvarı gibi).
-      sonuc[i] = ilkHarfBuyukYap(sonuc[i]);
-      // Ekten hemen önceki 1-2 kelimeyi büyült; rakam içeren kelimede dur
-      // (sokak/no numaraları özel isim sayılmaz).
-      for(var geri=1; geri<=2; geri++){
-        var idx = i - geri;
-        if(idx < 0) break;
-        if(/\d/.test(sonuc[idx])) break;
-        if(ADRES_OZEL_ISIM_EKLERI.indexOf(sonuc[idx].toLocaleLowerCase("tr-TR").replace(/[.,]/g,"")) > -1) break;
-        sonuc[idx] = ilkHarfBuyukYap(sonuc[idx]);
-      }
-    });
-    return sonuc.join(" ");
   }
 
   // Yetkili ismi kuralı: ad kısmı(word'ler) ilk harf büyük devamı küçük,

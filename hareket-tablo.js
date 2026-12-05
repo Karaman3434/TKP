@@ -77,13 +77,6 @@ var HareketTablo = (function(){
       + "<span class='islem-hareket-saat'><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg><b>" + saat + "</b></span>"
       + "</div>";
   }
-  // Rakamın altına küçük birim satırı ekler (€ / TL) — sayı ile birim aynı
-  // hücrede iki satıra ayrılır, sütun bu sayede daralabilir (07.09.2026).
-  // KURAL (23.09.2026): 1000 ve üzeri sayılarda otomatik biraz küçük yazılır.
-  function paraHtml(sayiStr, birim){
-    var buyukMu = String(sayiStr).indexOf(".") > -1;
-    return "<span class='belge-para-sayi" + (buyukMu ? " belge-para-sayi--buyuk" : "") + "'>" + sayiStr + "</span><span class='belge-para-birim'>" + birim + "</span>";
-  }
 
   // SAYISAL HÜCRE ÖLÇÜSÜ (30.11.2026, Abdullah onayı): rakam boyutu ve hücre içi üst boşluk
   // TEK YERDEN, satır içi !important ile verilir; sayfa CSS'lerindeki id'li (send/belge/cart)
@@ -136,9 +129,6 @@ var HareketTablo = (function(){
   // bu siparişte bekleyen var" uyarısıdır. Bu fonksiyon send-render.js
   // (WhatsApp/e-posta) tarafından da kullanıldığı için metin MÜŞTERİYE
   // UYGUN kalmalı — iç kısa kod/ürün adı/adet detayı asla eklenmez.
-  function bakiyeNotuGerekliMi(urunler){
-    return (urunler||[]).some(function(u){ return (u.bakiyeAdet||0) > 0; });
-  }
   function bakiyeNotuHtml(urunler){
     var tamamenYok = 0, kismiBakiye = 0;
     (urunler||[]).forEach(function(u){

@@ -35,16 +35,6 @@
   hepsi zaten "önceki sayfaya dön" mantığında) buraya geri dönüyor.
 */
 
-function hataGoster(mesaj){
-  console.error(mesaj);
-  if(typeof HataLog !== "undefined") HataLog.kaydet(mesaj);
-  var kutu = document.createElement("div");
-  kutu.textContent = "⚠️ " + mesaj;
-  kutu.style.cssText = "position:fixed;top:8px;left:8px;right:8px;background:#c0392b;color:#fff;padding:10px;border-radius:8px;font-size:13px;z-index:99999;";
-  document.body.appendChild(kutu);
-  setTimeout(function(){ kutu.remove(); }, 8000);
-}
-
 function htmlEsc(s){
   return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }
@@ -95,17 +85,6 @@ var DURUM_ETIKET = {
   kacan: {ikon:"❌", ad:"KAÇAN SİPARİŞ", renk:"#c0392b", bg:"#fff4e5"},
   beklemede: {ikon:"⏳", ad:TipEtiket.kisa.stok, renk:"#5b3c1e", bg:"#e9d9c3"}
 };
-
-function tarihiGuncelle(){
-  try{
-    var el = document.getElementById("gunTarihi");
-    if(!el) return;
-    var gunler = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
-    var aylar = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-    var d = new Date();
-    el.textContent = gunler[d.getDay()] + ", " + d.getDate() + " " + aylar[d.getMonth()] + " " + d.getFullYear();
-  }catch(e){ hataGoster("Tarih güncellenemedi: " + e.message); }
-}
 
 function kosulKutusuHtml(ikon, etiket, deger){
   return "<div class='belge-kosul-alan'>"
@@ -179,11 +158,11 @@ function belgeyiCiz(kayit, musteri){
     // GENEL TOPLAM/PRİM toplamları — formül DEĞİŞMEDİ (belgeSatirDegerHesapla
     // eski belgeSatirHtmlVeDeger ile birebir aynı matematiği kullanıyor),
     // sadece satır HTML'i artık ayrı (aşağıda, paylaşılan fonksiyonla).
-    var netEuro = 0, toplamPrim = 0, toplamPrimTl = 0;
+    var netEuro = 0, toplamPrimTl = 0;
     urunler.forEach(function(item){
       var r = belgeSatirDegerHesapla(item, item.adet, kaydinKuru);
       netEuro += r.toplamEuro;
-      if(r.prim > 0){ toplamPrim += r.prim; toplamPrimTl += r.primTl; }
+      if(r.prim > 0){ toplamPrimTl += r.primTl; }
     });
     // TEK ÜRÜN TABLOSU: satır HTML'i artık HareketTablo.urunTablosuHtml ile
     // üretiliyor (Sepet/Gönder ile BİREBİR aynı kaynak) — basit:false,
@@ -1016,9 +995,6 @@ document.addEventListener("DOMContentLoaded", function(){
   function ipTumunuKapat(){ acilirKapat("ilerletSecOverlay"); acilirKapat("cikarSecOverlay"); acilirKapat("islemlerOverlay"); belgeBilgiMenuKapat(); }
   // AÇILIR LİSTE (05.11.2026, Abdullah onayı): "Kapat" tuşu kalktı — dışarı
   // dokununca kapanır. Konum: "i" tuşunun hemen altı, sağa yaslı.
-  function acilirKonumla(menuId){
-    if(typeof IslemPencere !== "undefined") IslemPencere.konumla(document.getElementById(menuId));
-  }
   function acilirKapat(zeminId){
     document.getElementById(zeminId).hidden = true;
     var t = document.getElementById("btnIslemlerAc");
@@ -1039,8 +1015,6 @@ document.addEventListener("DOMContentLoaded", function(){
 
     var z = document.getElementById("islemlerOverlay");
     var p = document.getElementById("ayrintiAcilir");
-    var ilkMenu = document.getElementById("belgeBilgiMenu");
-    var ayrintiBtn = document.getElementById("btnIslemAyrintiBilgi");
     z.hidden = false;
     IslemPencere.hazirla(p, {baslik:"İşlem Ayrıntı", ikon:"belge", serit: ipSerit(), kapat: ipTumunuKapat});
     var t = document.getElementById("btnIslemlerAc");

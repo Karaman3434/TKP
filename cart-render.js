@@ -48,16 +48,6 @@ function iptalBildirimiGoster(){
   setTimeout(function(){ kutu.remove(); }, 2500);
 }
 
-function hataGoster(mesaj){
-  console.error(mesaj);
-  if(typeof HataLog !== "undefined") HataLog.kaydet(mesaj);
-  var kutu = document.createElement("div");
-  kutu.textContent = "⚠️ " + mesaj;
-  kutu.style.cssText = "position:fixed;top:8px;left:8px;right:8px;background:#c0392b;color:#fff;padding:10px;border-radius:8px;font-size:13px;z-index:99999;";
-  document.body.appendChild(kutu);
-  setTimeout(function(){ kutu.remove(); }, 8000);
-}
-
 
 // SEPET ÜST TASARIMI: işlem türü etiketi ve beyaz tarih/saat paneli.
 function cartIslemEtiketiGuncelle(){
@@ -86,17 +76,6 @@ function cartTarihSaatGuncelle(){
   if(secilenTipBelli && hareketAlani && typeof HareketTablo !== "undefined" && HareketTablo.islemHareketHtml){
     hareketAlani.innerHTML = HareketTablo.islemHareketHtml(secilenTip, d);
   }
-}
-
-function tarihiGuncelle(){
-  try{
-    var el = document.getElementById("gunTarihi");
-    if(!el) return;
-    var gunler = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
-    var aylar = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-    var d = new Date();
-    el.textContent = gunler[d.getDay()] + ", " + d.getDate() + " " + aylar[d.getMonth()] + " " + d.getFullYear();
-  }catch(e){ hataGoster("Tarih güncellenemedi: " + e.message); }
 }
 
 function htmlEsc(s){
@@ -607,9 +586,6 @@ function sayfayiCiz(){
     // Gerçek SP/FT/PF/NM kodu ancak Gönder'de kaydet() çağrılınca
     // (send-data.js) üretiliyor — burada henüz yok, bu yüzden "(taslak)"
     // ibaresiyle BUGÜNÜN tarih/saatini gösteriyoruz.
-    var simdiKod = new Date();
-    var kodTarihMetni = String(simdiKod.getDate()).padStart(2,"0") + "." + String(simdiKod.getMonth()+1).padStart(2,"0") + "." + simdiKod.getFullYear()
-      + " " + String(simdiKod.getHours()).padStart(2,"0") + ":" + String(simdiKod.getMinutes()).padStart(2,"0");
 
     // TASARIM EŞİTLİĞİ (15.10.2026, Abdullah'ın bildirdiği hata): HESAPLANACAK
     // grubu HESAPLANDI ile aynı tasarıma (kod/tarih şeridi + tür rozeti)

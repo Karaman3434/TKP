@@ -73,32 +73,11 @@ var VadeTakipUI = (function(){
     return "<div class='vt-grup-baslik' style='color:" + renk + ";'>" + baslik + " — " + adet + " fatura</div>";
   }
 
-  // Bir kök element içindeki tüm .vt-rozet'lere TEK SEFER tıklama
-  // dinleyicisi bağlar (event delegation). Dokununca iyimser (optimistic)
-  // olarak rozeti değiştirir, arka planda kaydeder; başarısız olursa geri
-  // alır ve hata gösterir. Başarılı olunca yenidenCizFn() çağrılır (liste
-  // gruplarının değişmesi gerekebilir — örn. ödenen bir kayıt "gecti"
-  // grubundan kalkar).
   function baglaRozetler(kokEl, yenidenCizFn){
-    kokEl.addEventListener("click", function(ev){
-      var rozet = ev.target.closest(".vt-rozet");
-      if(!rozet || !kokEl.contains(rozet)) return;
-      // 11.11.2026: rozetle doğrudan ödendi/geri al KALDIRILDI. Açık faturanın rozeti ödeme NOTU penceresini açar
-      // (odeme-vade-ui.js faturaNotBagla), ödenmiş fatura kilitlidir. Bu bağlayıcı geriye uyumluluk için duruyor.
-      return;
-      var ts = parseInt(rozet.getAttribute("data-ts"), 10);
-      var suankiOdendi = rozet.getAttribute("data-odendi") === "1";
-      var yeni = !suankiOdendi;
-      rozet.style.opacity = "0.5";
-      VadeTakip.odendiToggle(ts, yeni, function(basarili, err){
-        if(!basarili){
-          rozet.style.opacity = "1";
-          if(typeof hataGoster === "function") hataGoster("Ödeme durumu güncellenemedi: " + (err && err.message ? err.message : "bilinmeyen hata"));
-          return;
-        }
-        if(typeof yenidenCizFn === "function") yenidenCizFn();
-      });
-    });
+    // 11.11.2026: rozetle doğrudan ödendi/geri al KALDIRILDI. Açık faturanın rozeti ödeme NOTU penceresini açar
+    // (odeme-vade-ui.js faturaNotBagla), ödenmiş fatura kilitlidir. Bu fonksiyon yalnızca geriye uyumluluk
+    // için (detail-render.js, odeme-vade-ui.js çağırıyor) boş olarak duruyor.
+    // 05.12.2026 (kod temizliği): "return;" sonrasındaki hiç çalışmayan eski kod kaldırıldı.
   }
 
   return { satirHTML: satirHTML, grupBasligiHTML: grupBasligiHTML, baglaRozetler: baglaRozetler, ROZET_META: ROZET_META, GRUP_BASLIK: GRUP_BASLIK };
