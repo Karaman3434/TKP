@@ -185,12 +185,6 @@ var MusteriPencere = (function(){
     if(/bize|bizden|ücretsiz|ucretsiz|satıcı|gönderici|firma/.test(v)) return "BIZ";
     return null;
   }
-  function konumMetni(m){
-    try{
-      if(typeof CustomerData !== "undefined" && CustomerData.konumMetni) return CustomerData.konumMetni(m) || "";
-    }catch(e){}
-    return m && m.sehir ? m.sehir : "";
-  }
   // Çubukta görünecek metinler. Okunamayan eski serbest metin (ör. "A.Ö") olduğu gibi gösterilir; boşsa "—".
   function kosulDegerleri(m){
     m = m || {};

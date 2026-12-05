@@ -23,16 +23,6 @@
   kullanıyor).
 */
 
-function hataGoster(mesaj){
-  console.error(mesaj);
-  if(typeof HataLog !== "undefined") HataLog.kaydet(mesaj);
-  var kutu = document.createElement("div");
-  kutu.textContent = "⚠️ " + mesaj;
-  kutu.style.cssText = "position:fixed;top:8px;left:8px;right:8px;background:#c0392b;color:#fff;padding:10px;border-radius:8px;font-size:13px;z-index:99999;";
-  document.body.appendChild(kutu);
-  setTimeout(function(){ kutu.remove(); }, 8000);
-}
-
 // Açık Teklif Uyarısı (22.09.2026) için küçük yardımcılar.
 function fmt(n){ return (n||0).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 var TIP_ETIKET_B = TipEtiket.kisa; // 08.11.2026: tek kaynak (tip-etiketleri.js)
@@ -247,11 +237,6 @@ function ckIk(ad){ return (typeof IkonSvg !== "undefined") ? IkonSvg.svg(ad) : "
 function ckDuzenlenebilirMi(){ return !akistanGeldiMi && !sepettenAcildiMi; }
 function ckNotDuzenlenebilirMi(){ return !akistanGeldiMi; }
 
-function ckKonum(m){
-  var k = "";
-  try{ k = CustomerData.konumMetni(m) || ""; }catch(e){}
-  return String(k).replace(/\s*\/\s*/g, " - ").toLocaleUpperCase("tr-TR");
-}
 
 // Müşteri kartı + VADE/FATURA/KARGO kutuları
 function ckUstCiz(m){
@@ -262,7 +247,6 @@ function ckUstCiz(m){
     return "<div class='ckp-kt ckp-kt--" + sinif + "'><span class='ckp-kt-ik'>" + ckIk(ik) + "</span><span class='ckp-kt-ayrac'></span>"
       + "<span class='ckp-kt-metin'><span class='ckp-kt-et'>" + et + "</span><span class='ckp-kt-de" + (String(de).length > 8 ? " ckp-kt-de--uzun" : "") + "'>" + escapeText(de) + "</span></span></div>";
   }
-  var konum = ckKonum(m);
   el.innerHTML =
       (typeof MusteriSeridi !== "undefined" ? MusteriSeridi.kart(m, {tikla: ckDuzenlenebilirMi()}) : "")
     + "<div class='ckp-kosul'>" + kutu("vade", "vade", "VADE", d.vade) + kutu("fatura", "fatura", "FATURA", d.fatura) + kutu("kargo", "kargo", "KARGO", d.kargo) + "</div>";
@@ -349,7 +333,6 @@ function ckListeKart(tip, m){
   var liste = kayitlariGetir(m, tip);
   var ad = tip === "teslimat" ? "TESLİMAT ADRESİ" : "YETKİLİ BİLGİSİ";
   var tekil = tip === "teslimat" ? "Adres" : "Yetkili";
-  var detay = ckDurum.detay[tip] ? " ckp-detay" : "";
   if(tip === "teslimat" && secimler.teslimat >= liste.length) secimler.teslimat = 0;
   if(tip === "yetkili"){
     secimler.yetkili = secimler.yetkili.filter(function(ix){ return ix < liste.length; });
@@ -507,17 +490,6 @@ function cariPaneliAc(sekme, form){
 window.addEventListener("error", function(ev){
   hataGoster("HATA: " + ev.message + " (" + (ev.filename||"").split("/").pop() + ":" + ev.lineno + ")");
 });
-
-function tarihiGuncelle(){
-  try{
-    var el = document.getElementById("gunTarihi");
-    if(!el) return;
-    var gunler = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
-    var aylar = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-    var d = new Date();
-    el.textContent = gunler[d.getDay()] + ", " + d.getDate() + " " + aylar[d.getMonth()] + " " + d.getFullYear();
-  }catch(e){}
-}
 
 // STATİK İKONLAR (28.10.2026, Abdullah onayı — "ikon tasarımı" turu):
 // customer-cari-kart.html'deki VADE/FATURA/KARGO özet kutuları ve FATURA
@@ -695,48 +667,12 @@ document.addEventListener("DOMContentLoaded", function(){
   }
 
   // 09.11.2026 (Abdullah isteği): alttaki "Kapat" tuşu kaldırıldı — aynı
-  // işi artık üst bardaki ✕ (btnUstKapat) yapıyor. Mantık AYNEN korundu;
-  // eski <a href> yerine hedef değişkende tutuluyor.
+  // işi artık üst bardaki ✕ (btnUstKapat) yapıyor.
+  // 05.12.2026 (kod temizliği): eski "Kapat hedefi" hesabı (cariKapatHedef /
+  // dönüş rotası) 11.11.2026'dan beri hiçbir yerde kullanılmıyordu — kaldırıldı.
   var cariKapatBtnEl = document.getElementById("btnUstKapat");
-  var cariKapatHedef = "customer-hub.html";
   if(cariKapatBtnEl){
     cariKapatBtnEl.disabled = false;
-    // "İşlem Yap" akışından gelindiyse Kapat eskisi gibi müşteri listesine
-    // döner (hub'a değil) — o akışta hub'ın bir anlamı yok.
-    // DÜZELTME (06.10.2026, Abdullah'ın bildirdiği hata): akistanGeldiMi
-    // bayrağı, belge türü seçilir seçilmez (cart.html'e geçerken, bkz.
-    // siparisAkisinaDevamEt) siliniyor — bu sayfaya GERİ dönüldüğünde
-    // (taze yüklenince) bayrak artık yok diye Kapat yanlışlıkla eski
-    // hub'a dönüyordu. Küçük pencereden girildiyse kalıcı olarak set
-    // edilen "dönüş rotası" bayrağı (customer-render.js
-    // cmDonusRotasiniKaydet) da burada ayrıca kontrol ediliyor.
-    var donusRotasi = null;
-    try{ donusRotasi = localStorage.getItem("weiconv2_musteri_donus_sayfa"); }catch(e){}
-    // YENİ MOD (27.10.2026, Abdullah onayı — "Yeni Rota" turu): "sepetten
-    // açıldı" modunda Kapat her zaman cart.html'e döner — diğer iki özel
-    // durumla (akistanGeldiMi/dönüş rotası) AYNI önceliğe sahip.
-    var kapatSabitHedefliMi = akistanGeldiMi || sepettenAcildiMi || donusRotasi === "customer.html";
-    if(sepettenAcildiMi) cariKapatHedef = cariDonusSayfasi;
-    else if(kapatSabitHedefliMi) cariKapatHedef = "customer.html";
-    // KAPAT "ESKİ/YABANCI SAYFAYA GÖTÜRÜYOR" HATASI DÜZELTMESİ (27.10.2026,
-    // Abdullah'ın bildirdiği hata): HTML'deki sabit varsayılan href
-    // (customer-hub.html) SADECE customer-hub.html'in kendi "🏢 CARİ"
-    // kutucuğundan gelindiğinde doğru — ama Ana Sayfa'daki (veya herhangi
-    // bir sayfadaki) açılır menü > Müşteri mini-arama'dan "Cari" aksiyonuyla
-    // DOĞRUDAN buraya gelindiğinde (bkz. menu-cekmece.js
-    // mcMusteriAksiyonuUygula "cari" case) ne akistanGeldiMi ne de
-    // "dönüş rotası" bayrağı set ediliyor — üstteki iki özel durumdan
-    // hiçbirine girmeyen bu "varsayılan" durumda Kapat, kullanıcının hiç
-    // uğramadığı customer-hub.html'e atıyordu.
-    // Çözüm: cart-render.js'teki "Geri" butonuyla AYNI, zaten kanıtlanmış
-    // kalıp — bu iki özel durum DIŞINDA, gerçek tarayıcı geçmişi varsa
-    // (history.back()) GERÇEKTEN nereden gelindiyse oraya dönülür. Bu hem
-    // customer-hub.html'in kendi CARİ kutucuğu akışını (oraya zaten geri
-    // döner) HEM DE drawer'ın AÇILDIĞI HERHANGİ bir sayfayı (drawer 42
-    // sayfanın hepsinde mevcut) doğru şekilde kapsar. Geçmiş yoksa (örn.
-    // doğrudan URL ile girildiyse) HTML'deki sabit href yedek olarak kalır.
-    // GERİ (08.11.2026): eskiden sabit customer.html'e (müşteri listesi) gidiyordu;
-    // artık Kapat ile AYNI kuralı izler (geldiği yere / popover'a dön).
     // GERİ / KAPAT (11.11.2026): ortak Nav yönetiyor (ust-bar-davranis.js) — açık Ekle/Düzenle formu
     // gibi katmanlar önce kapanır; katman yoksa Geri = yolda bir önceki sayfa, Kapat = Ana Sayfa.
     // Sayfadan çıkarken akış bayrakları eskisi gibi temizlenir.

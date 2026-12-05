@@ -119,7 +119,6 @@ var KosulSecici = (function(){
     var kok = kapsayici.classList && kapsayici.classList.contains("ks-kok") ? kapsayici : kapsayici.querySelector(".ks-kok");
     var sonuc = {vade: undefined, fatura: undefined, kargo: undefined};
     if(!kok) return {degerler: function(){ return {}; }};
-    var d = durum(m);
     var tkay = kok.querySelector(".ks-tkay");
     var tambur = kok.querySelector(".ks-tambur");
     var vadeDeger = parseInt(kok.getAttribute("data-vade"), 10) || 0;

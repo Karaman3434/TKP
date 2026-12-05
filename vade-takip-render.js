@@ -1,25 +1,4 @@
 /* vade-takip-render.js — TKP.11.11.26-16:29.1574 */
-function hataGoster(mesaj){
-  console.error(mesaj);
-  if(typeof HataLog !== "undefined") HataLog.kaydet(mesaj);
-  var kutu = document.createElement("div");
-  kutu.textContent = "⚠️ " + mesaj;
-  kutu.style.cssText = "position:fixed;top:8px;left:8px;right:8px;background:#c0392b;color:#fff;padding:10px;border-radius:8px;font-size:13px;z-index:99999;";
-  document.body.appendChild(kutu);
-  setTimeout(function(){ kutu.remove(); }, 8000);
-}
-
-function tarihiGuncelle(){
-  try{
-    var el = document.getElementById("gunTarihi");
-    if(!el) return;
-    var gunler = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
-    var aylar = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-    var d = new Date();
-    el.textContent = gunler[d.getDay()] + ", " + d.getDate() + " " + aylar[d.getMonth()] + " " + d.getFullYear();
-  }catch(e){}
-}
-
 // MÜŞTERİ-BAZLI LİSTE (10.11.2026, Abdullah onayı — mockup): her müşteri tek satır;
 // dokununca altında ortak "Ödeme · Vade" alanı (odeme-vade-ui.js) açılır.
 var GRUP_BASLIK = {
@@ -41,7 +20,6 @@ function planRozeti(m){
   if(m.planFark === 0) return {yazi:"🔔 BUGÜN ↗", bg:"#e6efff", renk:"#1257c7"};
   if(m.planFark > 0)   return {yazi:"PLAN GEÇTİ · " + m.planFark + " GÜN ↗", bg:"#fbe4e1", renk:"#c0392b"};
   var d = OdemeVadeUI.anahtarTs(m.plan.tarih);
-  var gunler = ["PAZ","PZT","SAL","ÇAR","PER","CUM","CMT"];
   var gunAd = ["PAZAR","PAZARTESİ","SALI","ÇARŞAMBA","PERŞEMBE","CUMA","CUMARTESİ"][d.getDay()];
   return {yazi: d.getDate() + " " + OdemeVadeUI.tarihKisa(d).split(" ")[1].toLocaleUpperCase("tr-TR") + " " + gunAd + " ↗", bg:"#e6efff", renk:"#1257c7"};
 }

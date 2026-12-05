@@ -25,8 +25,6 @@ var ProductData = (function(){
   var ekstraKatalog = [];
   var sepet = [];
   var katalogDinleyicileri = [];
-  var katalogDinleyiciBagli = false;
-  var dbRef = null;
 
   try{
     var kayitliSepet = localStorage.getItem(SEPET_KEY);
@@ -41,7 +39,6 @@ var ProductData = (function(){
     try{
       if(!firebase.apps.length){ firebase.initializeApp(ISTAKIP_FIREBASE_CONFIG); }
       var db = firebase.database();
-      dbRef = db;
 
       try{
         var local = localStorage.getItem(STORAGE_KEY);

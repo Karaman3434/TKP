@@ -27,16 +27,6 @@
   gösterir, altındaki "✓ Gönder" ile devam eder.
 */
 
-function hataGoster(mesaj){
-  console.error(mesaj);
-  if(typeof HataLog !== "undefined") HataLog.kaydet(mesaj);
-  var kutu = document.createElement("div");
-  kutu.textContent = "⚠️ " + mesaj;
-  kutu.style.cssText = "position:fixed;top:8px;left:8px;right:8px;background:#c0392b;color:#fff;padding:10px;border-radius:8px;font-size:13px;z-index:99999;";
-  document.body.appendChild(kutu);
-  setTimeout(function(){ kutu.remove(); }, 8000);
-}
-
 // BİLGİ BALONU (07.10.2026, Abdullah'ın isteğiyle) — "Konu panoya
 // kopyalandı" güvenlik ağı eskiden sessizce çalışıyordu, kullanıcı bunun
 // farkında olmuyordu. Mail Gönder'e her basıldığında kısa süreliğine
@@ -114,17 +104,6 @@ function mailNotunuKaydet(){
     try{var b=JSON.parse(localStorage.getItem("weiconv2_son_kaydedilen_belge")||"null");if(b&&b.kayit){b.kayit.mailNot=metin||null;localStorage.setItem("weiconv2_son_kaydedilen_belge",JSON.stringify(b));}}catch(e){}
     mailNotPaneliniKapat(); bilgiGoster(metin?"İşlem notu kaydedildi":"İşlem notu kaldırıldı");
   });
-}
-
-function tarihiGuncelle(){
-  try{
-    var el = document.getElementById("gunTarihi");
-    if(!el) return;
-    var gunler = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
-    var aylar = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-    var d = new Date();
-    el.textContent = gunler[d.getDay()] + ", " + d.getDate() + " " + aylar[d.getMonth()] + " " + d.getFullYear();
-  }catch(e){ hataGoster("Tarih güncellenemedi: " + e.message); }
 }
 
 function htmlEsc(s){
@@ -396,7 +375,6 @@ document.addEventListener("keydown", function(ev){
 
 function tamOnizlemeHtmlOlustur(musteri, sepet, tip, kur, kdv, kanal, kod){
   var basit = kanal === "whatsapp";
-  var tarihStrOnizleme = tarihSaatStr();
   var vade = vadeGosterimMetni(musteri.vade);
   var faturaTuru = musteri.fatura || "";
   var kargo = musteri.kargo || "";
@@ -409,7 +387,6 @@ function tamOnizlemeHtmlOlustur(musteri, sepet, tip, kur, kdv, kanal, kod){
   try{ yetkiliSecim = JSON.parse(localStorage.getItem("weiconv2_secili_iletisim")||"{}"); }catch(e){}
   var seciliYetkili = CustomerData.seciliYetkilileriCoz({iletisimler: yetkililer}, yetkiliSecim)[0] || yetkililer[0];
   var seciliYetkiliDizi = seciliYetkililerDizisi(yetkililer, yetkiliSecim, seciliYetkili);
-  var yetkiliBilgiHtml = seciliYetkili ? HareketTablo.yetkiliSatiriHtml(seciliYetkili.isim, seciliYetkili.telefon, seciliYetkili.eposta) : "";
   var tToplamEuro = 0;
   (sepet||[]).forEach(function(u){ var h = CartData.hesapla(u, kur, kdv); if(h && h.toplamEuro!=null) tToplamEuro += h.toplamEuro; });
 
@@ -580,7 +557,6 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
   try{ yetkiliSecim = JSON.parse(localStorage.getItem("weiconv2_secili_iletisim")||"{}"); }catch(e){}
   var seciliYetkili = CustomerData.seciliYetkilileriCoz({iletisimler: yetkililer}, yetkiliSecim)[0] || yetkililer[0];
   var seciliYetkiliDizi = seciliYetkililerDizisi(yetkililer, yetkiliSecim, seciliYetkili);
-  var yetkiliBilgiHtml = seciliYetkili ? HareketTablo.yetkiliSatiriHtml(seciliYetkili.isim, seciliYetkili.telefon, seciliYetkili.eposta) : "";
 
   // Giden görselde dahili işlem kısa kodu (FT001... gibi) GÖSTERİLMEZ —
   // sadece tarih. HATA DÜZELTME (20.10.2026, Abdullah'ın bildirdiği hata —

@@ -35,24 +35,8 @@
   Yıl seçici YOK (bilerek) — sayfa her zaman BU YILI gösterir.
 */
 
-function hataGoster(mesaj){
-  console.error(mesaj);
-  if(typeof HataLog !== "undefined") HataLog.kaydet(mesaj);
-  var kutu = document.createElement("div");
-  kutu.textContent = "⚠️ " + mesaj;
-  kutu.style.cssText = "position:fixed;top:8px;left:8px;right:8px;background:#c0392b;color:#fff;padding:10px;border-radius:8px;font-size:13px;z-index:99999;";
-  document.body.appendChild(kutu);
-  setTimeout(function(){ kutu.remove(); }, 8000);
-}
-
 var GUNLER_KO = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
 var AYLAR_KO = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-
-function tarihiGuncelle(){
-  var el = document.getElementById("gunTarihi");
-  var d = new Date();
-  if(el) el.textContent = GUNLER_KO[d.getDay()] + ", " + d.getDate() + " " + AYLAR_KO[d.getMonth()] + " " + d.getFullYear();
-}
 
 function koPad2(n){ return ("0"+n).slice(-2); }
 function koBuYil(){ return String(new Date().getFullYear()); }

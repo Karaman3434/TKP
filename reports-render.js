@@ -7,27 +7,6 @@
   İşlemler listesi de artık bu sayfada yok (son-islemler.html'de).
 */
 
-function hataGoster(mesaj){
-  console.error(mesaj);
-  if(typeof HataLog !== "undefined") HataLog.kaydet(mesaj);
-  var kutu = document.createElement("div");
-  kutu.textContent = "⚠️ " + mesaj;
-  kutu.style.cssText = "position:fixed;top:8px;left:8px;right:8px;background:#c0392b;color:#fff;padding:10px;border-radius:8px;font-size:13px;z-index:99999;";
-  document.body.appendChild(kutu);
-  setTimeout(function(){ kutu.remove(); }, 8000);
-}
-
-function tarihiGuncelle(){
-  try{
-    var el = document.getElementById("gunTarihi");
-    if(!el) return;
-    var gunler = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
-    var aylar = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-    var d = new Date();
-    el.textContent = gunler[d.getDay()] + ", " + d.getDate() + " " + aylar[d.getMonth()] + " " + d.getFullYear();
-  }catch(e){ hataGoster("Tarih güncellenemedi: " + e.message); }
-}
-
 function fmt(n){
   return (n||0).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2});
 }
@@ -42,9 +21,9 @@ function ayinaGit(ayVerisi){
 function istatistikleriCiz(){
   try{
     var ozet = ReportsData.aylikPrimOzeti12();
-    var genelToplam=0, genelToplamTl=0, genelPrim=0, genelPrimTl=0;
+    var genelToplam=0, genelPrim=0, genelPrimTl=0;
     document.getElementById("istAylikListe").innerHTML = ozet.aylar.map(function(a, i){
-      genelToplam += a.toplam; genelToplamTl += a.toplamTl; genelPrim += a.prim; genelPrimTl += a.primTl;
+      genelToplam += a.toplam; genelPrim += a.prim; genelPrimTl += a.primTl;
       var mevcutAySinifi = i===0 ? " aylik-ozet-satir--mevcut-ay" : "";
       return "<tr class='" + mevcutAySinifi.trim() + "'>"
         + "<td class='aylik-ozet-ay-hucre'>" + a.ayAd + " " + a.yil + "</td>"
