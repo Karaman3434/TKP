@@ -482,7 +482,12 @@ function cariPaneliAc(sekme, form){
       ckSeritYaz(m);
       anaSayfayiRenderEt();
     },
-    onKapat: function(){ if(btn) btn.classList.remove("ub-bilgi-secili"); }
+    onKapat: function(){ if(btn) btn.classList.remove("ub-bilgi-secili"); },
+    // 05.12.2026: müşteri silindi → kart artık yok; müşteri listesine dön (replace: Geri ile silinen karta dönülmez).
+    onSilindi: function(){
+      try{ localStorage.removeItem("weiconv2_islem_yap_akisi"); }catch(e){}
+      setTimeout(function(){ window.location.replace("customer.html"); }, 900);
+    }
   });
   if(btn) btn.classList.add("ub-bilgi-secili");
 }

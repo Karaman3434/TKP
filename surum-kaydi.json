@@ -23,6 +23,19 @@
   },
   "history": [
     {
+      "id": "TKP.05.12.26-22:00.1727",
+      "timestamp": "2026-12-05T22:00:00+03:00",
+      "dateTime": "05.12.2026",
+      "title": "Cari Düzenle: yöneticiye özel 'Müşteriyi Sil'",
+      "summary": "Cari Kart › BİM › Cari sekmesinin altına, yalnız yönetici (kısıtlanmamış) hesaplarda görünen 'Müşteriyi Sil' eklendi. Onay kutusu silinecek numune/teklif/proforma/sipariş sayılarını gösterir. Onaylanınca yetki Firebase'den tekrar doğrulanır; önce müşterinin işlem geçmişi, sonra müşteri kaydı silinir ve müşteri listesine dönülür. İşlem akışı ve sepet/gönder'den açılan panelde görünmez.",
+      "changedFiles": [
+        "cari-panel.js",
+        "cari-kart-render.js",
+        "customer-cari-kart.html",
+        "surum-kaydi.json"
+      ]
+    },
+    {
       "id": "TKP.05.12.26-21:30.1726",
       "timestamp": "2026-12-05T21:30:00+03:00",
       "dateTime": "05.12.2026",
