@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.04.12.26-18:16.1717
+  cart-style.css — TKP.05.12.26-23:50.1729
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -1625,7 +1625,6 @@ body.cart-sayfa .sayfa { padding-top: 1mm !important; }
 body.cart-sayfa #uaAramaBolumu { margin: 0 !important; }
 body.cart-sayfa #uaAramaBolumu .yeni-arama-satiri { margin-bottom: 0 !important; }
 body.cart-sayfa #rotaSeridi.cart-islem-etiketi { margin: 3mm 8px 1mm !important; }
-body.cart-sayfa #cartTarihPaneli { margin-top: 1mm !important; margin-bottom: 1mm !important; }
 
 body.cart-sayfa #cariBilgiAlani .musteri-serit:not(.musteri-serit--asili) { margin-top: 0 !important; margin-bottom: 1mm !important; }
 
@@ -1645,7 +1644,6 @@ body.cart-sayfa #rotaSeridi.cart-islem-etiketi[data-tip="siparis"]  { color: #35
 body.cart-sayfa #rotaSeridi.cart-islem-etiketi[data-tip="teklif"]   { color: #0e6b34 !important; }
 body.cart-sayfa #rotaSeridi.cart-islem-etiketi[data-tip="proforma"] { color: #8e44ad !important; }
 body.cart-sayfa #rotaSeridi.cart-islem-etiketi[data-tip="numune"]   { color: #b7601f !important; }
-body.cart-sayfa #cartTarihPaneli { margin-bottom: 3.78px !important; }
 
 /* WHATSAPP MÜŞTERİSİZ GÖRSELİ — send-style.css'teki onaylı başlıkla aynı
    tipografi ve tarih-saat şeridi. Yalnızca #musterisizOnizlemeTablo alanı. */
@@ -2355,7 +2353,6 @@ body.cart-sayfa #rotaSeridi.cart-islem-etiketi { display: none !important; }
    altında. Eski ayrı "Günün Döviz Kurları" paneli ve eski tarih paneli kalktı.
    Hesapla penceresi: başlık satırının sağ üstünde, işleme özel kur için küçük "kur" kutusu.
    ========================================================================= */
-body.cart-sayfa #cartTarihPaneli { margin-top: 1mm !important; margin-bottom: 1mm !important; }
 .hesapla-kutu.hesapla-kutu--sepet .hp-baslik-satir { position: relative; }
 .hesapla-kutu.hesapla-kutu--sepet .hp-kur-mini {
   position: absolute; bottom: 3px; right: 4px; z-index: 2;  /* kod satırının sağ ucu: ürün adıyla çakışmaz */
@@ -2363,4 +2360,28 @@ body.cart-sayfa #cartTarihPaneli { margin-top: 1mm !important; margin-bottom: 1m
   padding: 2px 7px; border: 1.5px solid #174b86; border-radius: 9px;
   background: #fff; color: #0B315F; font: 800 12px/1.1 inherit; font-family: inherit; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================================================
+   05.12.2026 — Abdullah isteği: mavi tarih+saat+kur paneli kaldırıldı.
+   EUR/USD kur kutuları (aynı tasarım, tarih-panel-ortak.css .kur-yuvasi) arama
+   kutusunun SAĞ İÇİNDE; yazı kutuların altına girmesin diye sağ iç boşluk açıldı.
+   ========================================================================= */
+body.cart-sayfa #uaAramaBolumu .arama-kutusu { position: relative !important; }
+body.cart-sayfa #uaAramaBolumu .arama-kutusu .kur-yuvasi {
+  position: absolute !important;
+  top: 50% !important;
+  right: 6px !important;
+  transform: translateY(-50%) !important;
+  z-index: 2;
+  display: flex !important;
+  align-items: center !important;
+  cursor: pointer;
+}
+body.cart-sayfa #uaAramaBolumu .arama-kutusu .kur-yuvasi:focus-visible {
+  outline: 3px solid #f4c542; outline-offset: 2px; border-radius: 10px;
+}
+body.cart-sayfa #uaAramaBolumu .arama-kutusu:has(.kur-yuvasi) #searchInput {
+  padding-right: var(--kur-yuva-gen, 145px) !important;
 }

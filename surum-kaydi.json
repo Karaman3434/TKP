@@ -23,6 +23,22 @@
   },
   "history": [
     {
+      "id": "TKP.05.12.26-23:50.1729",
+      "timestamp": "2026-12-05T23:50:00+03:00",
+      "dateTime": "05.12.2026",
+      "title": "Sepet: kur kutuları arama kutusunun içinde",
+      "summary": "Ürün Bul / Hesapla / Sepet sayfasındaki mavi tarih+saat+kur paneli kaldırıldı. Günün EUR/USD kur kutuları aynı tasarımla 'Ürün ara' kutusunun sağ içine taşındı; dokununca yine günün kurları açılır. Yazılan arama metni kutuların altına girmez.",
+      "changedFiles": [
+        "cart.html",
+        "cart-style.css",
+        "tarih-panel-ortak.css",
+        "home.html",
+        "calc.html",
+        "send.html",
+        "surum-kaydi.json"
+      ]
+    },
+    {
       "id": "TKP.05.12.26-23:00.1728",
       "timestamp": "2026-12-05T23:00:00+03:00",
       "dateTime": "05.12.2026",

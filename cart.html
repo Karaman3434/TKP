@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.04.12.26-01:43.1709 — cart.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.05.12.26-23:50.1729 — cart.html -->
 <!--
   27.10.2026 PERFORMANS KAZANIMI: html2canvas'ın bu sayfada en baştan
   yüklenen statik <script> etiketi kaldırıldı — artık cart-render.js'teki
@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="calc-style.css?v=WG.011126.1022.1262">
 <link rel="stylesheet" href="belge-style.css?v=TKP.03.12.26-14:32.1694">
 <link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
-<link rel="stylesheet" href="tarih-panel-ortak.css?v=TKP.04.12.26-18:16.1717">
-<link rel="stylesheet" href="cart-style.css?v=TKP.04.12.26-18:16.1717">
+<link rel="stylesheet" href="tarih-panel-ortak.css?v=TKP.05.12.26-23:50.1729">
+<link rel="stylesheet" href="cart-style.css?v=TKP.05.12.26-23:50.1729">
 <link rel="stylesheet" href="detail-style.css?v=TKP.11.11.26-15:39.1570">
 <!-- YENİ (12.10.2026, Abdullah onayı) — Belge Önizleme'de onaylanan açık
      gri zemin + türe-özel rozet renk tasarımı Sepet tablosuna taşındı.
@@ -101,6 +101,7 @@
       <div class="arama-kutusu">
         <input type="text" id="searchInput" placeholder="Ürün ara" autocomplete="off">
         <span class="arama-ikon">🔍</span>
+        <div class="tp-kur-slot kur-yuvasi" id="hpKurRozetBtn" role="button" tabindex="0" aria-label="Günün döviz kurları"><div class="dv-sabit" id="dovizSabitPanel"></div><span class="kur-sr-only" id="hpKurIpucu" aria-live="polite">Günün kurları için dokunun</span></div>
       </div>
       <button class="mini-aksiyon-btn mini-aksiyon-btn--hit" id="btnHitUrunler" type="button">
         <span class="mini-aksiyon-ust-etiket">HİT</span>
@@ -145,15 +146,8 @@
   <!-- 15.11.2026 (Abdullah isteği) PANEL SIRASI: 1) Günün döviz kurları (üst sabit alan) 2) Ürün arama
        [3 mm boşluk] 3) SEPET HESAP etiketi 4) Tarih-saat 5) Müşteri cari 6) Ürün bilgisi tablosu.
        Panel araları 1 mm (arama ile SEPET HESAP arası 3 mm) — bkz. cart-style.css sonu. -->
-  <!-- TARİH + SAAT + KUR PANELİ (04.12.2026, Abdullah onayı — mockup): arama kutusunun hemen altında tek mavi panel.
-       Eski ayrı "Tarih/Saat" paneli ve üstteki "Günün Döviz Kurları" paneli kalktı. #hpKurRozetBtn/#dovizSabitPanel/#hpKurIpucu
-       kimlikleri aynen (hesapla-popup.js + kur-panel.js çalışır). İşlem türü seçilince tarih bölümü gizlenir, kur kutuları kalır. -->
-  <div class="tp-panel" id="cartTarihPaneli" aria-label="Tarih, saat ve günün döviz kurları">
-    <span class="tp-gun-sayi">-</span>
-    <span class="tp-ayirac" aria-hidden="true"></span>
-    <div class="tp-metin"><span class="tp-gun-adi">-</span><span class="tp-ay-saat">-</span></div>
-    <div class="tp-kur-slot" id="hpKurRozetBtn" role="button" tabindex="0" aria-label="Günün döviz kurları"><div class="dv-sabit" id="dovizSabitPanel"></div><span class="kur-sr-only" id="hpKurIpucu" aria-live="polite">Günün kurları için dokunun</span></div>
-  </div>
+  <!-- 05.12.2026 (Abdullah isteği): mavi tarih+saat+kur paneli kaldırıldı; EUR/USD kur kutuları
+       aynı tasarımla arama kutusunun sağ içine taşındı (#hpKurRozetBtn/#dovizSabitPanel/#hpKurIpucu aynen). -->
   <div class="ub-sayfa-etiket cart-islem-etiketi" id="rotaSeridi">SEPET HESAP</div>
   <div id="cariBilgiAlani"></div>
 
@@ -475,7 +469,6 @@
      panel sırası artık doğrudan HTML sırasıyla belirleniyor (kur, arama, SEPET HESAP, tarih, müşteri, tablo). */
 });</script>
 <script src="kur-panel.js?v=TKP.04.12.26-13:39.1711"></script>
-<script src="tarih-panel-ortak.js?v=TKP.04.12.26-18:16.1717"></script>
 <script src="ortak-yardimci.js?v=TKP.05.12.26-21:00.1725"></script>
 <script src="cart-render.js?v=TKP.05.12.26-21:00.1725"></script>
 <!-- EKLENDİ (03.12.2026, Abdullah onayı): Katalog (PDF) düğmesi — veri + görüntüleyici urun-arama.js'ten ÖNCE yüklenir. -->
