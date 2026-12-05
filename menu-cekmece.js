@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.04.12.26-00:52.1705
+// menu-cekmece.js — TKP.05.12.26-20:39.1724
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -424,7 +424,7 @@ function mcMiniSonucKonumla(input){
 var mcKatalogSozu = null;
 function mcKatalogYukle(){
   if(mcKatalogSozu) return mcKatalogSozu;
-  var D = "TKP.04.12.26-00:52.1705";
+  var D = "TKP.05.12.26-20:39.1724";
   mcKatalogSozu = new Promise(function(coz){
     if(typeof KatalogData !== "undefined" && typeof KatalogGoruntuleyici !== "undefined"){ coz(); return; }
     if(!document.getElementById("katalogGoruntuleyiciCss")){
