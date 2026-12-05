@@ -1,5 +1,5 @@
 /*
-  menu-cekmece-style.css — TKP.03.12.26-01:22.1681
+  menu-cekmece-style.css — TKP.05.12.26-20:07.1723
   ============================================================================
   "Menü her sayfada" (23.10.2026, Abdullah'ın isteğiyle — mockup onaylandı).
   Bu dosya SADECE net-yeni sınıfları içerir:
@@ -952,13 +952,15 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 .mm-ara--urun .mm-ara-sol{background:#e3edfb; border-right-color:#9fb8e6; color:#1257c7;}
 .mm-ara--urun .mm-ara-sol svg{stroke:#0b3d91;}
 .mm-ara--urun .mm-ara-sol.mm-acik{background:#cfe0f8;}
-.mm-ara--urun .mm-ara-input{color:#0b3d91;}
+.mm-ara--urun .mm-ara-input{color:#0b3d91; background:#eaf2ff;}
+.mm-ara--urun{background:#eaf2ff;} /* 05.12.2026 (Abdullah onayı): çok açık mavi zemin */
 .mm-ara--urun .mm-ara-git{background:#1257c7;}
 .mm-ara--musteri{border-color:#169a4c;}
 .mm-ara--musteri .mm-ara-sol{background:#e3f6ea; border-right-color:#9bd3b0; color:#0f7a3a;}
 .mm-ara--musteri .mm-ara-sol svg{stroke:#0f7a3a;}
 .mm-ara--musteri .mm-ara-sol.mm-acik{background:#cdeedb;}
-.mm-ara--musteri .mm-ara-input{color:#0f5e2e;}
+.mm-ara--musteri .mm-ara-input{color:#0f5e2e; background:#e9f8ee;}
+.mm-ara--musteri{background:#e9f8ee;} /* 05.12.2026 (Abdullah onayı): çok açık yeşil zemin */
 .mm-ara--musteri .mm-ara-git{background:#169a4c;}
 
 .as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--urun,
