@@ -1,5 +1,5 @@
 /*
-  cari-panel.js — TKP.02.12.26-23:53.1678
+  cari-panel.js — TKP.05.12.26-22:00.1727
   =======================================
   ORTAK CARİ PANELİ — yan yana 5 sekme: Cari · Fatura Adresi · Teslimat (kırmızı) · Yetkili · Not.
   Cari ile ilgili TÜM düzenleme (cari bilgi, fatura adresi, teslimat adresi, yetkili, not) buradan yapılır; Cari Kart
@@ -8,6 +8,11 @@
     • Müşteri Bul hızlı penceresi — arama satırının altındaki pencerenin içine: CariPanel.baglan(kapsayici, {...})
   KAYDET: panelde alttaki kaydet tuşu YOK; üst bardaki mor Kaydet tuşu bu paneldeki gizli düğmeyi tetikler
   (ust-bar-eylem.js → CariPanel.kaydetDugmesi()). Düğme yalnız Cari sekmesinde ya da bir kayıt formu açıkken aktiftir.
+  MÜŞTERİYİ SİL (05.12.2026, Abdullah onayı): Cari sekmesinin altında, YALNIZ yönetici hesaplarda
+  (window.ISTAKIP_IZINLER === null) ve düzenleme serbestken görünür. Onay kutusu silinecek işlem
+  sayılarını gösterir. Onaylanınca önce kısıtlı olmadığı Firebase'den TEKRAR doğrulanır, sonra
+  müşterinin Numune/Teklif/Proforma/Sipariş geçmişi (CustomerData.arsivVeGorevleriTemizle), en son
+  müşteri kaydı (CustomerData.musteriSil) silinir. Bitince opts.onSilindi() çağrılır.
   KISIT (opts.kisit): null = hepsi düzenlenir; "notSadece" = yalnız Not düzenlenir (işlem sırasında Cari Kart);
   "salt" = hiçbir şey düzenlenmez. (Eski kısıtlar aynen korunur — izin gevşetilmez.)
 */
@@ -83,6 +88,16 @@ var CariPanel = (function(){
     + ".cp-silsor{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;font-weight:800;color:#c8202a}"
     + ".cp-silsor .cp-chip{margin-left:0}"
     + ".cp-silsor span{flex:1}"
+    + ".cp-msil{margin-top:14px;height:38px;width:100%;border:1.5px solid #e6a0a5;border-radius:10px;background:#fff;color:#c8202a;font-family:inherit;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;touch-action:manipulation}"
+    + ".cp-msil svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
+    + ".cp-msilkutu{margin-top:14px;border:1.5px solid #c8202a;border-radius:10px;background:#fdeeee;padding:10px 12px;color:#7a1016;font-size:12.5px;line-height:1.45}"
+    + ".cp-msilkutu b{color:#c8202a}"
+    + ".cp-msilkutu ul{margin:6px 0 6px 18px;padding:0}"
+    + ".cp-msilbtn{display:flex;gap:8px;margin-top:8px}"
+    + ".cp-msilbtn button{flex:1;height:38px;border-radius:9px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation}"
+    + ".cp-msilevet{background:#c8202a;border:1.5px solid #9d1820;color:#fff}"
+    + ".cp-msilevet:disabled{opacity:.55}"
+    + ".cp-msilvazgec{background:#fff;border:1.5px solid #9fb1c9;color:#073B70}"
     + ".cp-ekle{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:40px;border:1.5px dashed #3569b8;border-radius:10px;background:#fff;color:#3569b8;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation}"
     + ".cp-ekle svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}"
     + ".cp-limit{font-size:12px;font-weight:700;color:#8793a6;text-align:center;padding:6px 0}"
@@ -146,6 +161,23 @@ var CariPanel = (function(){
     if(k === "salt") return false;
     if(k === "notSadece") return tip === "not";
     return true;
+  }
+  // Kısıtlanmamış (yönetici) hesap mı? auth.js çözene kadar undefined → false (düğme görünmez).
+  function yoneticiMi(){ return window.ISTAKIP_IZINLER === null; }
+  // Silinecek işlem sayıları — CustomerData.arsivVeGorevleriTemizle ile AYNI eşleştirme kuralı
+  // (id varsa kesin id, yoksa tam isim).
+  function islemSayilari(m){
+    var say = {numune:0, teklif:0, proforma:0, siparis:0};
+    try{
+      if(typeof ReportsData === "undefined" || !ReportsData.sonIslemler) return null;
+      var adNormal = (m.ad || "").toLocaleLowerCase("tr-TR").trim();
+      ReportsData.sonIslemler().forEach(function(k){
+        var ayni = (m.id && k.musteriId) ? k.musteriId === m.id
+          : ((k.musteriAd !== undefined ? (k.musteriAd || "") : (k.musteri || "")).toLocaleLowerCase("tr-TR").trim() === adNormal);
+        if(ayni && say[k.tip] !== undefined) say[k.tip]++;
+      });
+    }catch(e){ return null; }
+    return say;
   }
   function toast(msg){
     if(!toastEl){ toastEl = document.createElement("div"); toastEl.className = "cp-toast"; document.body.appendChild(toastEl); }
@@ -262,7 +294,22 @@ var CariPanel = (function(){
     }
     if(aktif.opts.islemAyrinti !== false) h += "<button type='button' class='cp-islem' data-islem='ayrinti'>" + svg("list") + "İşlem Ayrıntı ›</button>";
     if(duz) h += "<div class='cp-kaydetnot'>Kaydet: üstteki mor Kaydet tuşu</div>";
+    if(duz && yoneticiMi()) h += musteriSilHtml(m);
     return h;
+  }
+
+  function musteriSilHtml(m){
+    if(!aktif.musteriSilOnay) return "<button type='button' class='cp-msil' data-islem='musteri-sil'>" + svg("trash") + "Müşteriyi Sil</button>";
+    var s = islemSayilari(m);
+    var liste = s
+      ? "<ul><li>" + s.numune + " numune</li><li>" + s.teklif + " teklif</li><li>" + s.proforma + " proforma</li><li>" + s.siparis + " sipariş</li></ul>"
+      : "<ul><li>bu müşteriye ait tüm numune, teklif, proforma ve sipariş kayıtları</li></ul>";
+    return "<div class='cp-msilkutu'><b>⚠️ Bu işlem GERİ ALINAMAZ.</b><br>"
+      + "<b>" + esc(m.ad || "") + "</b> müşterisi ve şu kayıtları kalıcı olarak silinecek:" + liste
+      + "Satış ve prim raporları buna göre azalır."
+      + "<div class='cp-msilbtn'><button type='button' class='cp-msilvazgec' data-islem='musteri-sil-vazgec'>Vazgeç</button>"
+      + "<button type='button' class='cp-msilevet' data-islem='musteri-sil-evet'" + (aktif.kaydediyor ? " disabled" : "") + ">"
+      + (aktif.kaydediyor ? "Siliniyor…" : "Evet, kalıcı olarak sil") + "</button></div></div>";
   }
 
   function render(){
@@ -288,7 +335,7 @@ var CariPanel = (function(){
       if(aktif.tip === "icinde"){ aktif.sekme = null; aktif.form = null; aktif.silOnay = null; render(); }
       return;
     }
-    aktif.sekme = k; aktif.form = null; aktif.silOnay = null;
+    aktif.sekme = k; aktif.form = null; aktif.silOnay = null; aktif.musteriSilOnay = false;
     render();
   }
 
@@ -338,6 +385,14 @@ var CariPanel = (function(){
       sil(tip, i);
     } else if(islem === "foto"){
       fotoDoldur();
+    } else if(islem === "musteri-sil"){
+      if(!yoneticiMi()) return;
+      aktif.musteriSilOnay = true; render();
+    } else if(islem === "musteri-sil-vazgec"){
+      if(aktif.kaydediyor) return;
+      aktif.musteriSilOnay = false; render();
+    } else if(islem === "musteri-sil-evet"){
+      musteriyiSil();
     }
   }
 
@@ -365,6 +420,36 @@ var CariPanel = (function(){
       if(m.notlar && m.notlar.length) CustomerData.notSil(ad, i, cb, id);
       else CustomerData.musteriNotSil(ad, cb, id);
     }
+  }
+
+  // Sıra bilinçli: önce geçmiş işlemler, SONRA müşteri kaydı. Geçmiş silinemezse müşteri hiç silinmez
+  // (yarım silmede "hayalet" işlem kalmasın); müşteri kaydı silinemezse tekrar denenebilir.
+  function musteriyiSil(){
+    var m = musteriGuncel();
+    if(!m || !aktif || aktif.kaydediyor || !yoneticiMi() || !duzenlenebilir("cari")) return;
+    var a = aktif, ad = m.ad, id = m.id || null;
+    a.kaydediyor = true; kaydetDurumu(); render();
+    function hata(mesaj){
+      if(aktif !== a) return;
+      a.kaydediyor = false; kaydetDurumu(); render();
+      toast(mesaj);
+    }
+    var user = null;
+    try{ user = firebase.auth().currentUser; }catch(e){}
+    if(!user){ hata("Silinemedi: oturum bulunamadı."); return; }
+    firebase.database().ref("kisitliKullanicilar/" + user.uid).once("value").then(function(snap){
+      if(snap.exists()){ hata("Müşteri silme yetkin yok."); return; }
+      CustomerData.arsivVeGorevleriTemizle(ad, id, function(ok, err){
+        if(!ok){ hata("Geçmiş işlemler silinemedi, müşteri silinmedi: " + (err && err.message ? err.message : "bilinmeyen hata")); return; }
+        CustomerData.musteriSil(ad, function(ok2, err2){
+          if(!ok2){ hata("Geçmiş silindi ama müşteri kaydı silinemedi, tekrar dene: " + (err2 && err2.message ? err2.message : "bilinmeyen hata")); return; }
+          var opts = a.opts;
+          if(aktif === a) kapat(true);
+          toast("Müşteri silindi.");
+          if(typeof opts.onSilindi === "function"){ try{ opts.onSilindi(); }catch(e){} }
+        }, id);
+      });
+    }).catch(function(err){ hata("Yetki doğrulanamadı: " + (err && err.message ? err.message : "bağlantı hatası")); });
   }
 
   function deger(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
@@ -441,7 +526,7 @@ var CariPanel = (function(){
     try{
       CustomerData.listeDegistiginde(function(){
         // Kullanıcı yazarken ya da form açıkken ekran yenilenmez (yazılanlar kaybolmasın).
-        if(!aktif || aktif.form || aktif.silOnay !== null || aktif.kaydediyor || aktif.kirli) return;
+        if(!aktif || aktif.form || aktif.silOnay !== null || aktif.musteriSilOnay || aktif.kaydediyor || aktif.kirli) return;
         var m = musteriGuncel();
         if(m){ aktif.id = m.id || aktif.id; aktif.ad = m.ad; }
         render();
@@ -453,7 +538,7 @@ var CariPanel = (function(){
     stilEkle(); kaydetDugmesiKur(); dinleyiciKur();
     var m = opts.musteri || {};
     aktif = {kok:null, govde:kapsayici, id:m.id || null, ad:m.ad || null, sekme:(opts.sekme === undefined ? "cari" : opts.sekme),
-             form:(opts.form || null), silOnay:null, kirli:false, kaydediyor:false, opts:opts, kosul:null, tip:tip};   // opts.form: {eylem:"ekle"} → panel doğrudan Ekle formuyla açılır (Cari Kart '+ Ekle' tuşları)
+             form:(opts.form || null), silOnay:null, musteriSilOnay:false, kirli:false, kaydediyor:false, opts:opts, kosul:null, tip:tip};   // opts.form: {eylem:"ekle"} → panel doğrudan Ekle formuyla açılır (Cari Kart '+ Ekle' tuşları)
     kapsayici.addEventListener("click", tiklama);
     kapsayici.addEventListener("input", function(){ if(aktif) aktif.kirli = true; });
     render();
