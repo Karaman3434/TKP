@@ -1,5 +1,5 @@
 /*
-  ust-bar-davranis.js — TKP.03.12.26-15:25.1695 (YENİDEN YAZILDI, 11.11.2026)
+  ust-bar-davranis.js — TKP.05.12.26-23:00.1728 (YENİDEN YAZILDI, 11.11.2026; B2 üst bar 05.12.2026)
   ===========================================================================
   GERİ (‹) ve KAPAT (✕) için TEK, ORTAK davranış — TÜM sayfalarda aynı (Abdullah'ın
   11.11.2026 isteği + 3 onay: Kapat boşken Ana Sayfa / sistem Geri = ‹ / Geri geldiğin yol).
@@ -414,6 +414,13 @@
       link.href="ust-islem-cubugu.css?v=TKP.03.12.26-15:25.1695";
       document.head.appendChild(link);
       if((window.location.pathname.split("/").pop() || "index.html") !== "home.html"){
+        // 05.12.2026 — B2 kompakt üst bar (Ana Sayfa hariç)
+        var b2=document.createElement("link");
+        b2.rel="stylesheet";
+        b2.href="ust-bar-b2.css?v=TKP.05.12.26-23:00.1728";
+        document.head.appendChild(b2);
+      }
+      if((window.location.pathname.split("/").pop() || "index.html") !== "home.html"){
         var eylemScript=document.createElement("script");
         eylemScript.src="ust-bar-eylem.js?v=TKP.21.11.26-21:35.1671";
         document.body.appendChild(eylemScript);
@@ -421,6 +428,144 @@
       duzenle(bar);
       var gozlem=new MutationObserver(function(){duzenle(bar);});
       gozlem.observe(bar,{childList:true,subtree:true});
+    }
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",baslat,{once:true});
+    else baslat();
+  }catch(e){}
+})();
+
+
+/* ÜST BAR B2 — TURUNCU ROTA KUTUSU (05.12.2026, Abdullah onayı)
+   Menü · Geri · [rota kutusu] · Beklet · Kapat. Kutuda üstte geçilen duraklar,
+   altta bu sayfanın adı. Dokununca "GELDİĞİN YOL" listesi açılır; önceki
+   duraklar bağlantıdır. Bilgi kaynağı mevcut rota şeridi (rota-takip.js ya da
+   yukarıdaki ortak ROTA kodu); şerit yoksa oturumdaki rota yığını. Eski şerit
+   ust-bar-b2.css ile gizlenir. Ana Sayfa'da çalışmaz. */
+(function(){
+  try{
+    var dosya=(location.pathname.split("/").pop()||"index.html");
+    if(dosya==="home.html" || dosya==="index.html") return;
+    var ANAHTAR="weiconv2_rota_yigin";
+
+    function temizEtiket(s){
+      s=String(s||"").trim();
+      var m=s.match(/^(\S+)\s+(.+)$/);
+      if(m && !/[A-Za-zÇĞİIÖŞÜçğıiöşü0-9]/.test(m[1])) s=m[2].trim();
+      s=s.replace(/^[‹«<\s]+|[›»>\s]+$/g,"");
+      if(s==="Müşteri Bul") s="Müşteri Ara";
+      return s;
+    }
+    function sayfaAdi(){
+      return temizEtiket(document.title.replace(/^İş Takip\s*[—-]\s*/i,"")) || dosya.replace(/\.html$/,"");
+    }
+    function duraklar(){
+      var panel=document.querySelector(".ub-bar .rota-panel") || document.querySelector(".rota-panel");
+      if(panel){
+        var ogeler=panel.querySelectorAll(".rota-panel-durak");
+        if(ogeler.length){
+          return Array.prototype.map.call(ogeler,function(o){
+            return {etiket:temizEtiket(o.textContent), href:o.tagName==="A" ? o.getAttribute("href") : ""};
+          });
+        }
+      }
+      var y=[];
+      try{
+        var a=JSON.parse(sessionStorage.getItem(ANAHTAR)||"[]");
+        if(Array.isArray(a)) y=a.filter(function(x){return x && x.href && x.etiket;});
+      }catch(e){}
+      var idx=-1;
+      for(var i=0;i<y.length;i++){ if(String(y[i].href).split("?")[0]===dosya){ idx=i; break; } }
+      if(idx>=0) y=y.slice(0,idx+1);
+      else { if(!y.length) y.push({href:"home.html",etiket:"Ana Sayfa"}); y.push({href:dosya,etiket:sayfaAdi()}); }
+      return y.map(function(d,i){
+        return {etiket:temizEtiket(d.etiket), href:i===y.length-1 ? "" : d.href};
+      });
+    }
+    function svgOk(){
+      return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    }
+
+    var kutu, hap, yolEl, adEl, liste, sonImza="";
+    function listeKapat(){
+      if(!liste || liste.hidden) return;
+      liste.hidden=true; hap.setAttribute("aria-expanded","false");
+    }
+    function listeAc(){
+      liste.hidden=false; hap.setAttribute("aria-expanded","true");
+    }
+    function olustur(grup){
+      kutu=document.createElement("div");
+      kutu.className="ub-b2-hap-kutu";
+      hap=document.createElement("button");
+      hap.type="button";
+      hap.className="ub-b2-hap";
+      hap.setAttribute("aria-haspopup","true");
+      hap.setAttribute("aria-expanded","false");
+      var metin=document.createElement("span"); metin.className="ub-b2-hap-metin";
+      yolEl=document.createElement("span"); yolEl.className="ub-b2-hap-yol";
+      adEl=document.createElement("span"); adEl.className="ub-b2-hap-ad";
+      metin.appendChild(yolEl); metin.appendChild(adEl);
+      var ok=document.createElement("span"); ok.className="ub-b2-hap-ok"; ok.innerHTML=svgOk();
+      hap.appendChild(metin); hap.appendChild(ok);
+      kutu.appendChild(hap);
+      liste=document.createElement("div");
+      liste.className="ub-b2-rota-liste";
+      liste.id="ubB2RotaListe";
+      liste.hidden=true;
+      hap.setAttribute("aria-controls",liste.id);
+      grup.appendChild(kutu);
+      grup.appendChild(liste);
+      hap.addEventListener("click",function(e){
+        e.stopPropagation();
+        if(liste.hidden) listeAc(); else listeKapat();
+      });
+      document.addEventListener("click",function(e){
+        if(liste.hidden) return;
+        if(!liste.contains(e.target) && !kutu.contains(e.target)) listeKapat();
+      });
+      document.addEventListener("keydown",function(e){ if(e.key==="Escape") listeKapat(); });
+    }
+    function ciz(){
+      var d=duraklar();
+      var imza=JSON.stringify(d);
+      if(imza===sonImza) return;
+      sonImza=imza;
+      var son=d[d.length-1];
+      var onceki=d.slice(0,-1).map(function(x){return x.etiket;});
+      // Üst satırda en yakın iki durak; daha eskiler "…" ile kısaltılır (tamamı listede).
+      var kisa=onceki.length>2 ? ["…"].concat(onceki.slice(-2)) : onceki;
+      yolEl.textContent=kisa.length ? kisa.join(" › ")+" ›" : "";
+      adEl.textContent=son ? son.etiket : sayfaAdi();
+      hap.setAttribute("aria-label","Bulunduğunuz sayfa: "+adEl.textContent+(onceki.length?". Geldiğiniz yol: "+onceki.join(", "):"")+". Yolu göstermek için dokunun.");
+      liste.replaceChildren();
+      var bas=document.createElement("div"); bas.className="ub-b2-rota-baslik"; bas.textContent="GELDİĞİN YOL";
+      liste.appendChild(bas);
+      d.forEach(function(x,i){
+        var aktif=i===d.length-1;
+        var satir=document.createElement(aktif || !x.href ? "div" : "a");
+        satir.className="ub-b2-rota-durak"+(aktif?" ub-b2-rota-durak--aktif":"");
+        if(aktif) satir.setAttribute("aria-current","page");
+        else if(x.href) satir.href=x.href;
+        var no=document.createElement("span"); no.className="ub-b2-rota-no"; no.textContent=String(i+1);
+        var ad=document.createElement("span"); ad.className="ub-b2-rota-ad"; ad.textContent=x.etiket;
+        var git=document.createElement("span"); git.className="ub-b2-rota-git"; git.textContent=aktif ? "BURADASIN" : (x.href ? "git ›" : "");
+        satir.appendChild(no); satir.appendChild(ad); satir.appendChild(git);
+        liste.appendChild(satir);
+      });
+    }
+    function baslat(){
+      var bar=document.querySelector(".ub-bar");
+      var grup=bar && bar.querySelector(".ub-grup");
+      if(!grup || bar.querySelector(".ub-logo")) return;
+      olustur(grup);
+      ciz();
+      var bekleyen=0;
+      var gozlem=new MutationObserver(function(){
+        if(bekleyen) return;
+        bekleyen=setTimeout(function(){ bekleyen=0; ciz(); },50);
+      });
+      gozlem.observe(document.body,{childList:true,subtree:true,characterData:true});
+      window.addEventListener("pageshow",function(){ sonImza=""; ciz(); listeKapat(); });
     }
     if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",baslat,{once:true});
     else baslat();

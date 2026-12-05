@@ -1,0 +1,234 @@
+/* İŞ TAKİP — ÜST BAR B2 "KOMPAKT" (05.12.2026, Abdullah onayı)
+   Ana Sayfa hariç tüm sayfalar. ust-islem-cubugu.css'ten SONRA yüklenir
+   (ust-bar-davranis.js ekler) ve onun görünümünü geçersiz kılar.
+   1. sıra: Menü · Geri · [turuncu rota kutusu] · Beklet · Kapat — yazısız ikon tuşlar.
+   2. sıra: yalnız AKTİF işlem tuşları (BİM / Kaydet / Gönder), eşit genişlikte,
+            ikon + yazı tuşun içinde. Aktif işlem tuşu yoksa 2. sıra hiç görünmez.
+   Yalnız görünüm: tuş id'leri, tıklama işlevleri, disabled mantığı değişmedi. */
+
+/* ---- Grup: çerçevesiz, iki sıraya kırılabilir ---- */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup{
+  position:relative!important;
+  display:flex!important;
+  flex-flow:row wrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:0 5px!important;
+  width:100%!important;
+  max-width:100%!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+/* 1. sıra ile 2. sıra arasındaki satır kırılması */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup::after{
+  content:""!important;
+  display:block!important;
+  order:6!important;
+  flex:0 0 100%!important;
+  width:100%!important;
+  height:0!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup:not(:has(.ub-btn--bilgi:not(:disabled):not([hidden]), .ub-btn--kaydet:not(:disabled):not([hidden]), .ub-btn--gonder:not(:disabled):not([hidden])))::after{
+  display:none!important;
+}
+
+/* ---- Tuş kutuları: sıra ---- */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu.ub-tus-kutu.ub-tus-kutu{
+  position:relative!important;
+  margin:0!important;
+  gap:0!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--menu){order:1!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--geri){order:2!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup > .ub-b2-hap-kutu{order:3!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--bekle){order:4!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--kapat){order:5!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--bilgi){order:7!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--kaydet){order:8!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--gonder){order:9!important;}
+
+/* ---- 1. sıra: yazısız ikon tuşlar (42×42) ---- */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--menu),
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--geri),
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--bekle),
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--kapat){
+  flex:0 0 42px!important;
+  width:42px!important;
+  min-width:42px!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn-etiket{display:none!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn{
+  width:100%!important;
+  height:42px!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:0!important;
+  border-radius:11px!important;
+  color:#fff!important;
+  box-shadow:0 3px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.3)!important;
+  filter:none!important;
+  opacity:1!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn:active:not(:disabled){
+  transform:translateY(2px)!important;
+  box-shadow:0 1px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--menu{background:linear-gradient(#1d4e8f,#0a2f63)!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--geri{background:linear-gradient(#4b8df5,#1f5fd6)!important;font-size:30px!important;line-height:1!important;padding-bottom:4px!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle{background:linear-gradient(#33d07a,#16a755)!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle.ub-btn--bekle-dolu:not(:disabled){background:linear-gradient(#9a63f5,#6d28d9)!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kapat{background:linear-gradient(#e0414a,#b3121c)!important;font-size:19px!important;line-height:1!important;}
+/* Pasif üst tuşlar: soluk gri zemin, gri ikon */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--geri:disabled,
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle:disabled,
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kapat:disabled{
+  background:#eef1f5!important;
+  color:#c0c7d2!important;
+  box-shadow:none!important;
+  cursor:not-allowed!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle:disabled .ub-bekle-cizgiler span{background:#c0c7d2!important;}
+
+/* ---- Turuncu rota kutusu ---- */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup > .ub-b2-hap-kutu{
+  flex:1 1 0!important;
+  min-width:0!important;
+  position:static!important;
+}
+.ub-b2-hap{
+  display:flex!important;
+  align-items:center!important;
+  gap:4px!important;
+  width:100%!important;
+  height:42px!important;
+  margin:0!important;
+  padding:0 6px 0 10px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-radius:11px!important;
+  background:linear-gradient(#f08a2a,#d8650a)!important;
+  color:#fff!important;
+  box-shadow:0 3px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.3)!important;
+  font-family:inherit!important;
+  text-align:left!important;
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.ub-b2-hap[aria-expanded="true"]{outline:3px solid #073B70!important;outline-offset:1px!important;}
+.ub-b2-hap:focus-visible{outline:3px solid #073B70!important;outline-offset:1px!important;}
+.ub-b2-hap-metin{flex:1 1 auto;min-width:0;line-height:1.1;}
+.ub-b2-hap-yol,
+.ub-b2-hap-ad{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ub-b2-hap-yol{font-size:9.5px;font-weight:700;opacity:.9;}
+.ub-b2-hap-yol:empty{display:none;}
+.ub-b2-hap-ad{font-size:14px;font-weight:900;}
+.ub-b2-hap-ok{flex:0 0 auto;display:flex;opacity:.95;transition:transform .15s;}
+.ub-b2-hap[aria-expanded="true"] .ub-b2-hap-ok{transform:rotate(180deg);}
+
+/* Açılır liste: GELDİĞİN YOL */
+.ub-b2-rota-liste{
+  position:absolute!important;
+  top:52px!important;
+  left:52px!important;
+  right:52px!important;
+  z-index:10000!important;
+  background:#fff!important;
+  border:1.5px solid #e0730f!important;
+  border-radius:12px!important;
+  box-shadow:0 10px 28px rgba(7,59,112,.22)!important;
+  overflow:hidden!important;
+  max-height:70vh;
+  overflow-y:auto!important;
+  text-align:left!important;
+}
+.ub-b2-rota-liste[hidden]{display:none!important;}
+.ub-b2-rota-baslik{font-size:10.5px;font-weight:900;color:#8a95a8;letter-spacing:.5px;padding:8px 12px 2px;}
+.ub-b2-rota-durak{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  padding:10px 12px!important;margin:0!important;
+  border-top:1px solid #eef1f5!important;
+  color:#1b2533!important;text-decoration:none!important;
+  font-size:13.5px!important;font-weight:700!important;
+  background:#fff!important;
+}
+.ub-b2-rota-baslik + .ub-b2-rota-durak{border-top:0!important;}
+a.ub-b2-rota-durak:active{background:#f3f6fb!important;}
+.ub-b2-rota-no{
+  flex:0 0 22px;width:22px;height:22px;border-radius:50%;
+  background:#e8eff9;color:#073B70;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;
+}
+.ub-b2-rota-ad{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ub-b2-rota-git{flex:0 0 auto;font-size:11px;font-weight:800;color:#8a95a8;}
+.ub-b2-rota-durak--aktif{background:#fff4e8!important;color:#b45a00!important;font-weight:900!important;}
+.ub-b2-rota-durak--aktif .ub-b2-rota-no{background:#e0730f;color:#fff;}
+.ub-b2-rota-durak--aktif .ub-b2-rota-git{color:#b45a00;}
+
+/* Eski turuncu rota şeridi: bilgisi turuncu kutuya taşındı */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-sayfa-etiket.rota-panel,
+html body:not(:has(.as-sayfa)) #belgeRotaPaneli{display:none!important;}
+
+/* ---- 2. sıra: yalnız aktif işlem tuşları, eşit genişlik ---- */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--bilgi),
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--kaydet),
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--gonder){
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu.ub-tus-kutu.ub-tus-kutu:has(> .ub-btn--bilgi, > .ub-btn--kaydet, > .ub-btn--gonder){
+  margin-top:7px!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--bilgi:disabled),
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--kaydet:disabled),
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--gonder:disabled),
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn[hidden]){
+  display:none!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bilgi,
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kaydet,
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder{
+  gap:7px!important;
+  font-size:14px!important;
+  font-weight:900!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bilgi{
+  background:linear-gradient(#2f7de6,#0b4fb8)!important;
+  font-size:20px!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kaydet{background:linear-gradient(#8b5cf6,#6331d1)!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder{background:linear-gradient(#16b8b0,#0a8a84)!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bilgi svg,
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kaydet svg,
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder svg{width:19px!important;height:19px!important;flex:0 0 auto!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bilgi::after,
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kaydet::after,
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder::after{
+  font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+  white-space:nowrap!important;
+  color:#fff!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bilgi::after{content:"BİM"!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kaydet::after{content:"Kaydet"!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder::after{content:"Gönder"!important;}
+
+/* Açık paneli gösteren seçili işlem tuşu (BİM / İletişim) */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-bilgi-secili,
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-eylem-secili{
+  outline:3px solid #073B70!important;
+  outline-offset:1px!important;
+}

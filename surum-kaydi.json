@@ -23,6 +23,19 @@
   },
   "history": [
     {
+      "id": "TKP.05.12.26-23:00.1728",
+      "timestamp": "2026-12-05T23:00:00+03:00",
+      "dateTime": "05.12.2026",
+      "title": "Üst bar yenilendi: B2 kompakt düzen",
+      "summary": "Ana Sayfa dışındaki tüm sayfalarda üst bar iki sıraya ayrıldı. 1. sıra: Menü, Geri, turuncu rota kutusu, Beklet, Kapat (yazısız ikon tuşlar; pasif tuşlar soluk gri). Rota kutusunda üstte geçilen son duraklar, altta bulunulan sayfanın adı yazar; dokununca 'GELDİĞİN YOL' listesi açılır ve önceki duraklara buradan gidilir. Eski turuncu rota şeridi (Belge Önizleme'deki dahil) bu kutuya taşındı. 2. sıra yalnız o an kullanılabilen BİM / Kaydet / Gönder tuşlarını eşit genişlikte, yazısı tuşun içinde gösterir; aktif işlem tuşu yoksa 2. sıra hiç görünmez. Tuş işlevleri, id'leri ve rozetleri değişmedi.",
+      "changedFiles": [
+        "ust-bar-b2.css",
+        "ust-bar-davranis.js",
+        "40 sayfa (.html: ust-bar-davranis.js sürümü)",
+        "surum-kaydi.json"
+      ]
+    },
+    {
       "id": "TKP.05.12.26-22:00.1727",
       "timestamp": "2026-12-05T22:00:00+03:00",
       "dateTime": "05.12.2026",
