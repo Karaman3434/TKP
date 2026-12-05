@@ -23,6 +23,38 @@
   },
   "history": [
     {
+      "id": "TKP.05.12.26-21:30.1726",
+      "timestamp": "2026-12-05T21:30:00+03:00",
+      "dateTime": "05.12.2026",
+      "title": "Kod temizliği 2: kullanılmayan sayfalar, dosyalar ve notlar kaldırıldı",
+      "summary": "Menüden bağlantısı olmayan ajanda, görevler, şehir plaka kodları ve yazı boyutu rehberi sayfaları ile yalnızca onların kullandığı JS/CSS silindi. Bağlı olmayan AI Ürün Asistanı (ai-urun-asistani.js) ve kurulum notu, açık izinli database.rules-basit.json, kullanılmayan görseller, PDF kopyası, eski zip, paket notları ve _backups klasörü kaldırıldı.",
+      "changedFiles": [
+        "2026 2192026 pdf - Kopya (2)_260921_103215.pdf",
+        "DEGISIKLIKLER.txt",
+        "FIREBASE-FONKSIYON-KURULUMU.txt",
+        "OKU.txt",
+        "README-GITHUB.txt",
+        "YUKLEME_NOTU.txt",
+        "_backups/2026-08-27/pre-fix-007/product-data.js",
+        "ai-urun-asistani.js",
+        "ajanda-render.js",
+        "ajanda.html",
+        "anasayfa-urun-banner.jpg",
+        "database.rules-basit.json",
+        "gonderim-arkaplan.jpg",
+        "gorevler-render.js",
+        "gorevler.html",
+        "mockup9.png",
+        "sehir-plaka-kodlari-render.js",
+        "sehir-plaka-kodlari.html",
+        "sehir-plaka-style.css",
+        "weicon-logo-temiz.png",
+        "weicon-v2-anasayfa.zip",
+        "yazi_boyutu_rehberi.html",
+        "surum-kaydi.json"
+      ]
+    },
+    {
       "id": "TKP.05.12.26-21:00.1725",
       "timestamp": "2026-12-05T21:00:00+03:00",
       "dateTime": "05.12.2026",
