@@ -1,4 +1,4 @@
-/* belge-urun-kart.css — TKP.06.12.26-14:48.1737
+/* belge-urun-kart.css — TKP.06.12.26-17:12.1739
    =====================================================================================================
    ÜRÜN TABLOSU "B" — HER ÜRÜN İKİ SATIRLI KART (06.12.2026, Abdullah onayı — birleşik form taslağı)
    1. satır: lacivert yuvarlak sıra no + ürün adı; altında BERTA · ABAS kodları.
@@ -7,31 +7,31 @@
    "Sadece Tablo" kopyası buna bağlı. Görünüm yalnız burada.
    NEDEN @layer: eski tablo stilleri (belge-style.css, send-style.css, cart-tablo-style-v2.css …) yüzlerce !important
    ve id'li seçici içeriyor. Katman içindeki !important, katmansız !important'ı her zaman yener → hepsini tek tek
-   silmeden kart görünümü kesin uygulanır. WhatsApp'ın sade tablosu (belge-urun-tablo--basit) ETKİLENMEZ.
+   silmeden kart görünümü kesin uygulanır. 06.12.2026: WhatsApp'ın sade tablosu (belge-urun-tablo--basit) da aynı kart: ADET | NET € | TOPLAM €.
    ===================================================================================================== */
 @layer urunKart {
-  .belge-urun-tablo:not(.belge-urun-tablo--basit){
+  .belge-urun-tablo{
     display:block !important; width:100% !important; min-width:0 !important; max-width:100% !important;
     table-layout:auto !important; border-collapse:separate !important; border-spacing:0 !important;
     border:2px solid #073B70 !important; border-radius:12px !important; overflow:hidden !important; background:#fff !important;
     box-sizing:border-box !important; margin:0 !important;
   }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) colgroup,
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) thead{ display:none !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody{ display:block !important; width:100% !important; }
+  .belge-urun-tablo colgroup,
+  .belge-urun-tablo thead{ display:none !important; }
+  .belge-urun-tablo tbody{ display:block !important; width:100% !important; }
 
   /* --- satır = kart --- */
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody tr{
+  .belge-urun-tablo tbody tr{
     display:flex !important; flex-wrap:wrap !important; align-items:flex-start !important; gap:0 3px !important;
     width:100% !important; height:auto !important; box-sizing:border-box !important;
     padding:6px 5px 6px !important; border:0 !important; border-bottom:1px solid #d6e0ea !important; background:#fff !important;
     position:relative !important;
   }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody tr:last-child{ border-bottom:0 !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody tr:nth-child(even){ background:#f3f7fc !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody tr.hareket-satir--sari{ background:#fff8dc !important; }
+  .belge-urun-tablo tbody tr:last-child{ border-bottom:0 !important; }
+  .belge-urun-tablo tbody tr:nth-child(even){ background:#f3f7fc !important; }
+  .belge-urun-tablo tbody tr.hareket-satir--sari{ background:#fff8dc !important; }
 
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td{
+  .belge-urun-tablo tbody td{
     display:block !important; box-sizing:border-box !important; width:auto !important; min-width:0 !important; max-width:none !important;
     height:auto !important; min-height:0 !important; padding:0 !important; margin:0 !important; border:0 !important; border-radius:0 !important;
     background:transparent !important; vertical-align:top !important; text-align:center !important; position:relative !important;
@@ -39,95 +39,97 @@
   }
 
   /* sıra no: lacivert yuvarlak */
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-sira{
+  .belge-urun-tablo tbody td.belge-td-sira{
     flex:0 0 17px !important; width:17px !important; height:17px !important; margin:2px 6px 0 0 !important; border-radius:50% !important;
     background:#073B70 !important; color:#fff !important; font-size:10px !important; font-weight:800 !important; line-height:17px !important;
     padding:0 !important; overflow:hidden !important;
   }
   /* ürün hücresi: ad üstte, kodlar altta (tam satır) */
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-urun{
+  .belge-urun-tablo tbody td.belge-td-urun{
     flex:1 1 calc(100% - 26px) !important; display:flex !important; flex-direction:column !important; align-items:flex-start !important;
     text-align:left !important; margin:0 0 4px !important;
   }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) .belge-td-urun-ad{
+  .belge-urun-tablo .belge-td-urun-ad{
     order:1 !important; display:block !important; text-align:left !important; font-size:14.5px !important; font-weight:700 !important;
     line-height:1.2 !important; color:#14243a !important; margin:0 !important; padding:0 !important; white-space:normal !important;
   }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) .belge-td-urun-kod{
+  .belge-urun-tablo .belge-td-urun-kod{
     order:2 !important; display:flex !important; flex-direction:row !important; flex-wrap:wrap !important; align-items:baseline !important; gap:0 5px !important; width:auto !important; max-width:100% !important;
     justify-content:flex-start !important; text-align:left !important; margin:1px 0 0 !important; padding:0 !important; background:none !important;
   }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) .belge-td-urun-kod .kod-blok{
+  .belge-urun-tablo .belge-td-urun-kod .kod-blok{
     display:inline-block !important; flex:none !important; width:auto !important; min-width:0 !important; max-width:none !important; font-size:10.5px !important; font-weight:800 !important; line-height:1.2 !important;
     background:none !important; border:0 !important; padding:0 !important; margin:0 !important; white-space:nowrap !important;
   }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) .belge-td-urun-kod .kod-blok--b{ color:#1769d2 !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) .belge-td-urun-kod .kod-blok--a{ color:#c4161f !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) .belge-td-urun-kod .kod-harf{ display:none !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) .belge-td-urun-kod .kod-blok--b::before{ content:"BERTA " !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) .belge-td-urun-kod .kod-blok--a::before{ content:"· ABAS " !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) .belge-td-urun-kod .kod-ayrac{ display:none !important; }
+  .belge-urun-tablo .belge-td-urun-kod .kod-blok--b{ color:#1769d2 !important; }
+  .belge-urun-tablo .belge-td-urun-kod .kod-blok--a{ color:#c4161f !important; }
+  .belge-urun-tablo .belge-td-urun-kod .kod-harf{ display:none !important; }
+  .belge-urun-tablo .belge-td-urun-kod .kod-blok--b::before{ content:"BERTA " !important; }
+  .belge-urun-tablo .belge-td-urun-kod .kod-blok--a::before{ content:"· ABAS " !important; }
+  .belge-urun-tablo .belge-td-urun-kod .kod-ayrac{ display:none !important; }
 
   /* --- kutucuklar (2. satır) --- */
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-rakam-hucre,
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-toplam,
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-prim,
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-bdl-iptal{
+  .belge-urun-tablo tbody td.belge-rakam-hucre,
+  .belge-urun-tablo tbody td.belge-td-toplam,
+  .belge-urun-tablo tbody td.belge-td-prim,
+  .belge-urun-tablo tbody td.belge-td-bdl-iptal{
     flex:1 1 0 !important; min-width:0 !important; align-self:stretch !important;
     background:#fff !important; border:1px solid #cbd7e4 !important; border-radius:7px !important; padding:3px 1px 4px !important;
     color:#14243a !important; --rakam-boyut:15.5px !important;
   }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-adet{ flex-grow:.65 !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-isk{ flex-grow:.85 !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-toplam{ flex-grow:1.45 !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-prim{ flex-grow:.8 !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-isk:not(.belge-td-bdl-iptal){ background:#ed394b !important; border-color:#ed394b !important; color:#fff !important; --rakam-boyut:13px !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-net:not(.belge-td-bdl-iptal){ background:#07883e !important; border-color:#07883e !important; color:#fff !important; --rakam-boyut:13px !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-toplam{ --rakam-boyut:16.5px !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-toplam .belge-birim-deger{ color:#073B70 !important; font-weight:900 !important; }
+  .belge-urun-tablo tbody td.belge-td-adet{ flex-grow:.65 !important; }
+  .belge-urun-tablo tbody td.belge-td-isk{ flex-grow:.85 !important; }
+  .belge-urun-tablo tbody td.belge-td-toplam{ flex-grow:1.45 !important; }
+  .belge-urun-tablo tbody td.belge-td-prim{ flex-grow:.8 !important; }
+  .belge-urun-tablo tbody td.belge-td-isk:not(.belge-td-bdl-iptal){ background:#ed394b !important; border-color:#ed394b !important; color:#fff !important; --rakam-boyut:13px !important; }
+  .belge-urun-tablo tbody td.belge-td-net:not(.belge-td-bdl-iptal){ background:#07883e !important; border-color:#07883e !important; color:#fff !important; --rakam-boyut:13px !important; }
+  .belge-urun-tablo tbody td.belge-td-toplam{ --rakam-boyut:16.5px !important; }
+  .belge-urun-tablo tbody td.belge-td-toplam .belge-birim-deger{ color:#073B70 !important; font-weight:900 !important; }
   /* binlik ayraçlı uzun sayılar (1.142,80 / 12.342,72) kutuya sığsın */
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:has(.belge-para-sayi--buyuk){ --rakam-boyut:12.5px !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-toplam:has(.belge-para-sayi--buyuk){ --rakam-boyut:13.5px !important; }
+  .belge-urun-tablo tbody td:has(.belge-para-sayi--buyuk){ --rakam-boyut:12.5px !important; }
+  .belge-urun-tablo tbody td.belge-td-toplam:has(.belge-para-sayi--buyuk){ --rakam-boyut:13.5px !important; }
 
   /* kutucuk etiketi */
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) .bk-et{
+  .belge-urun-tablo .bk-et{
     display:block !important; font-size:9px !important; font-weight:800 !important; line-height:1.15 !important; letter-spacing:.3px !important;
     color:#5b6b7e !important; white-space:nowrap !important; overflow:hidden !important; margin:0 0 1px !important;
   }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) td.belge-td-isk:not(.belge-td-bdl-iptal) .bk-et,
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) td.belge-td-net:not(.belge-td-bdl-iptal) .bk-et{ color:#fff !important; opacity:.92 !important; }
+  .belge-urun-tablo td.belge-td-isk:not(.belge-td-bdl-iptal) .bk-et,
+  .belge-urun-tablo td.belge-td-net:not(.belge-td-bdl-iptal) .bk-et{ color:#fff !important; opacity:.92 !important; }
 
   /* değer: birim yazısı ve dekoratif çizgi yok (birim etikette) */
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td .belge-mail-rakam-stack,
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td .belge-birim-hucresi,
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td .rozet-net,
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td .belge-isk-metin,
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td .belge-td-prim-tek{
+  .belge-urun-tablo tbody td .belge-mail-rakam-stack,
+  .belge-urun-tablo tbody td .belge-birim-hucresi,
+  .belge-urun-tablo tbody td .rozet-net,
+  .belge-urun-tablo tbody td .belge-isk-metin,
+  .belge-urun-tablo tbody td .belge-td-prim-tek{
     display:block !important; background:transparent !important; border:0 !important; border-radius:0 !important;
     padding:0 !important; margin:0 !important; min-height:0 !important; height:auto !important; width:auto !important; box-shadow:none !important;
+    color:inherit !important;
   }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td .belge-birim-deger{
+  .belge-urun-tablo tbody td .belge-birim-deger{
     display:block !important; font-weight:800 !important; line-height:1.15 !important; letter-spacing:-.3px !important;
     white-space:nowrap !important; overflow:hidden !important; color:inherit !important; font-variant-numeric:tabular-nums !important;
   }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-isk .belge-birim-deger::before{ content:"%"; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td .belge-birim-cizgi,
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td .belge-birim-etiket{ display:none !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td .belge-net-tl{
+  .belge-urun-tablo tbody td.belge-td-isk .belge-birim-deger::before{ content:"%"; }
+  .belge-urun-tablo tbody td .belge-birim-cizgi,
+  .belge-urun-tablo tbody td .belge-birim-etiket{ display:none !important; }
+  .belge-urun-tablo tbody td .belge-net-tl{
     display:block !important; font-size:8.5px !important; font-weight:700 !important; line-height:1.1 !important; margin:1px 0 0 !important;
     color:#fff !important; opacity:.95 !important; white-space:nowrap !important; background:none !important; padding:0 !important; border:0 !important;
   }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) .belge-bdl-yazi{ display:block !important; font-size:11px !important; font-weight:900 !important; color:#c8202a !important; white-space:nowrap !important; overflow:hidden !important; text-overflow:clip !important; letter-spacing:-.3px !important; }
-  .belge-urun-tablo:not(.belge-urun-tablo--basit) td.belge-td-prim .belge-bdl-yazi{ font-size:8.5px !important; padding-top:3px !important; }
+  .belge-urun-tablo .belge-bdl-yazi{ display:block !important; font-size:11px !important; font-weight:900 !important; color:#c8202a !important; white-space:nowrap !important; overflow:hidden !important; text-overflow:clip !important; letter-spacing:-.3px !important; }
+  .belge-urun-tablo tbody td.belge-td-toplam:has(.belge-bdl-yazi)::after{ content:none !important; display:none !important; }
+  .belge-urun-tablo td.belge-td-prim .belge-bdl-yazi{ font-size:8.5px !important; padding-top:3px !important; }
   /* dar telefon (S22 = 360px): kutucuklar daralır, sayılar biraz küçülür (PNG 600px sabit, etkilenmez) */
   @media (max-width:380px){
-    .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-rakam-hucre,
-    .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-prim{ --rakam-boyut:14px !important; }
-    .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-isk:not(.belge-td-bdl-iptal),
-    .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-net:not(.belge-td-bdl-iptal){ --rakam-boyut:11.5px !important; }
-    .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-toplam{ --rakam-boyut:15px !important; }
-    .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:has(.belge-para-sayi--buyuk){ --rakam-boyut:11px !important; }
-    .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td.belge-td-toplam:has(.belge-para-sayi--buyuk){ --rakam-boyut:12px !important; }
-    .belge-urun-tablo:not(.belge-urun-tablo--basit) .bk-et{ font-size:8.5px !important; letter-spacing:0 !important; }
+    .belge-urun-tablo tbody td.belge-rakam-hucre,
+    .belge-urun-tablo tbody td.belge-td-prim{ --rakam-boyut:14px !important; }
+    .belge-urun-tablo tbody td.belge-td-isk:not(.belge-td-bdl-iptal),
+    .belge-urun-tablo tbody td.belge-td-net:not(.belge-td-bdl-iptal){ --rakam-boyut:11.5px !important; }
+    .belge-urun-tablo tbody td.belge-td-toplam{ --rakam-boyut:15px !important; }
+    .belge-urun-tablo tbody td:has(.belge-para-sayi--buyuk){ --rakam-boyut:11px !important; }
+    .belge-urun-tablo tbody td.belge-td-toplam:has(.belge-para-sayi--buyuk){ --rakam-boyut:12px !important; }
+    .belge-urun-tablo .bk-et{ font-size:8.5px !important; letter-spacing:0 !important; }
   }
 }
