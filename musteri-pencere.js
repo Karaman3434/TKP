@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.06.12.26-12:32.1731 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.07.12.26-01:08.1760 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -316,7 +316,7 @@ var MusteriPencere = (function(){
     {ad:"fatura",   et:"Fatura ve Ödeme Takip",  ik:"fatura",   renk:"yesil"},
     {ad:"urun",     et:"Ürün Geçmişi",           ik:"urun"},
     {ad:"bekleyen", et:"Bekleyen Ürünler",       ik:"bekleyen"},
-    {ad:"ziyaret",  et:"Ziyaret ve Ödeme Takip", ik:"takvim",   bos:true}
+    {ad:"ziyaret",  et:"", ik:"takvim",   bos:true}   // 07.12.2026: etiketsiz boş tuş (eskiden "Ziyaret ve Ödeme Takip")
   ];
   // opt: {rozetler:{temas,fatura,gecmis,urun,bekleyen}, aksiyon(ad), kapandi()}
   function ac(musteri, opt){
@@ -334,7 +334,8 @@ var MusteriPencere = (function(){
       + "<div class='mp-izgara'>" + MENU_KUTULARI.map(function(o){
           var n = o.bos ? 0 : (roz[o.ad] || 0);
           return "<button type='button' class='mp-tus" + (o.renk ? " mp-tus--" + o.renk : "") + "' data-aksiyon='" + o.ad + "'" + (o.bos ? " data-bos='1'" : "") + ">"
-            + sv(ikYol(o.ik)) + "<span class='mp-tus-et'>" + esc(o.et) + "</span>"
+            // 07.12.2026 (Abdullah isteği): boştaki tuşta (bos) etiket ve ikon YOK — kafa karıştırıyordu
+            + (o.bos ? "" : sv(ikYol(o.ik)) + "<span class='mp-tus-et'>" + esc(o.et) + "</span>")
             + (n > 0 ? "<span class='mp-rozet'>" + n + "</span>" : "") + "</button>";
         }).join("") + "</div>";
     kokKur(k, opt.kapandi);

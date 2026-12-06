@@ -3,27 +3,37 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-01:01.1759",
-    "timestamp": "2026-12-07T01:01:00+03:00",
+    "id": "TKP.07.12.26-01:08.1760",
+    "timestamp": "2026-12-07T01:08:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Ürün Geçmişi ve müşteri İşlem Geçmişi yeni tasarım",
-    "summary": "Müşteri Ürün Geçmişi kart listesi oldu (kaç kez alındı, kodlar, son tarih/tür, son net fiyat ve iskonto). Ürüne dokununca ortak ÜRÜN BİLGİSİ penceresi o ürünün satışlarıyla açılır (tarih · tür satırları, PRİM ve GENEL TOPLAM, 'Bu ürünü hesapla'); satıra dokununca o işlemin ÜRÜN BİLGİSİ penceresi açılır. Alttaki Kapat tuşu kaldırıldı, üst bardaki ✕ kullanılır. Müşteri İşlem Geçmişi sayfası Son İşlemler ile aynı liste tasarımına geçti (müşteri kartı, gün şeritleri, filtre, işlem etiketine dokununca ÜRÜN BİLGİSİ). Pencere içine dokununca pencerenin kapanması düzeltildi; dar ekranda GENEL TOPLAM taşması giderildi.",
+    "title": "Müşteri Fatura ve Ödeme Takip yeni tasarım; boştaki tuşun etiketi kaldırıldı",
+    "summary": "Müşteri Fatura ve Ödeme Takip sayfası Ürün Geçmişi / İşlem Geçmişi ile aynı yeni tasarıma geçti: üstte müşteri kartı, 'FATURA VE ÖDEME TAKİP · N fatura' başlığı, lacivert özet kartı (açık fatura sayısı, KDV dahil açık bakiye EURO ve ≈ TL, vade günü, gecikmiş sayısı), KDV/kur notu, renkli durum şeritleri ve kart biçiminde fatura satırları. Ödeme notu, vade uzatma, ödendi işaretleme, açıklama ve Sil aynen çalışır. Müşteri İşlemleri penceresinde işlevi olmayan 'Ziyaret ve Ödeme Takip' tuşunun etiketi ve ikonu kaldırıldı (boş tuş).",
     "changedFiles": [
       "customer-detail.html",
       "detail-render.js",
       "detail-style.css",
-      "gecmis.html",
-      "gecmis-render.js",
-      "gecmis-style.css",
-      "islem-liste.js",
-      "islem-liste-style.css",
-      "reports-data.js"
+      "odeme-vade-ui.js",
+      "musteri-pencere.js"
     ],
-    "version": "TKP.07.12.26-01:01.1759",
+    "version": "TKP.07.12.26-01:08.1760",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-01:08.1760",
+      "timestamp": "2026-12-07T01:08:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Müşteri Fatura ve Ödeme Takip yeni tasarım; boştaki tuşun etiketi kaldırıldı",
+      "summary": "Müşteri Fatura ve Ödeme Takip sayfası Ürün Geçmişi / İşlem Geçmişi ile aynı yeni tasarıma geçti: üstte müşteri kartı, 'FATURA VE ÖDEME TAKİP · N fatura' başlığı, lacivert özet kartı (açık fatura sayısı, KDV dahil açık bakiye EURO ve ≈ TL, vade günü, gecikmiş sayısı), KDV/kur notu, renkli durum şeritleri ve kart biçiminde fatura satırları. Ödeme notu, vade uzatma, ödendi işaretleme, açıklama ve Sil aynen çalışır. Müşteri İşlemleri penceresinde işlevi olmayan 'Ziyaret ve Ödeme Takip' tuşunun etiketi ve ikonu kaldırıldı (boş tuş).",
+      "changedFiles": [
+        "customer-detail.html",
+        "detail-render.js",
+        "detail-style.css",
+        "odeme-vade-ui.js",
+        "musteri-pencere.js"
+      ]
+    },
     {
       "id": "TKP.07.12.26-01:01.1759",
       "timestamp": "2026-12-07T01:01:00+03:00",
