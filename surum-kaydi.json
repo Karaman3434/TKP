@@ -23,6 +23,21 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-12:42.1732",
+      "timestamp": "2026-12-06T12:42:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Sepet: kur kutuları arama izni olmayana da görünür",
+      "summary": "Ürün arama izni olmayan kullanıcıda Ürün Bul Sepet Hesapla sayfasındaki arama kutusu ve HİT/EKSTRA tuşları yine gizli, ama günün EUR/USD kur kutuları artık görünüyor (sağa hizalı, aynı tasarım).",
+      "changedFiles": [
+        "calc.html",
+        "cart-style.css",
+        "cart.html",
+        "send.html",
+        "surum-kaydi.json",
+        "urun-arama.js"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-12:32.1731",
       "timestamp": "2026-12-06T12:32:00+03:00",
       "dateTime": "06.12.2026",
