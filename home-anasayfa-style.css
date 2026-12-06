@@ -1013,3 +1013,8 @@ body:has(.as-sayfa) .app-ust-sabit .ub-logo img {
 .as-sayfa .as-hedef-cizgi { border-color:rgba(255,255,255,.28) !important; }
 .as-sayfa .as-kart--satis { background:#0b315e !important; }
 .as-sayfa .as-kart--prim { background:#00bd55 !important; }
+
+/* 06.12.2026 — Abdullah isteği: "Ziyaret ve Ödeme Takip" listesi açılır pencere değil; başlığın altında
+   hep açık ve sabit (home-takip-buton.js). Başlık dokunulabilir değil, yalnız etiket. */
+.as-tak-pop { position: static !important; margin-top: 4px; box-shadow: none !important; z-index: auto; }
+.as-tak-btn { cursor: default; pointer-events: none; }
