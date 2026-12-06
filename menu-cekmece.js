@@ -131,7 +131,8 @@ var MC_OGELER = [
   { anahtarlar: ["islemGecmisi"], tur: "tus", ikon: "son", etiket: "Son İşlemler", href: "son-islemler.html" },
   { anahtarlar: ["markaKarsilastirma"], tur: "tus", ikon: "kars", etiket: "Karşılaştırma Tablosu", href: "marka-karsilastirma.html" },
   { anahtarlar: ["raporlar", "satisListesi", "hareketler", "ziyaret", "takipGerekenler"], tur: "tus", ikon: "rap", etiket: "Raporlar", altMenu: "raporlar" },
-  { anahtarlar: ["vadeTakip"], tur: "tus", ikon: "odeme", etiket: "Ödeme Takip", href: "vade-takip.html" },
+  // 06.12.2026 (Abdullah isteği): "Ödeme Takip" tuşu menüden kalktı (Ana Sayfa > Ziyaret ve Ödeme Takip'ten açılıyor);
+  // Araç KM geniş kart yerine onun yerine, 3'lü ızgarada tuş olarak (son kayıt altında küçük satır).
   { anahtarlar: ["kmTakip"], tur: "km", etiket: "Araç KM", altMenu: "arackm", aracKmDurum: true },
   { anahtarlar: ["maasHesaplama", "netMaasHesaplama", "avansTakibi", "odenebilirKomisyon"], tur: "tus", ikon: "kisisel", etiket: "Kişisel", altMenu: "kisisel" }
 ];
@@ -1202,15 +1203,14 @@ function mcTusHtml(o, ekSinif, ekIc){
 }
 
 function mcKmKartiHtml(o){
+  // 06.12.2026: KM artık ızgarada tuş — üstte "KM", altında etiket, en altta son kayıt (tarih · km).
   var acik = mcIzinliMi(o.anahtarlar);
   var d = (acik && mcAracKmDurumMetni) ? mcAracKmDurumMetni : null;
-  var durum = d
-    ? "<span class='mm-km-d'><span class='mm-km-y'>Son Kayıt: " + mcHtmlEsc(d.tarih) + "</span><span class='mm-km-a'><span>" + mcHtmlEsc(d.tarih) + "</span>" + (d.saat ? "<span>" + mcHtmlEsc(d.saat) + "</span>" : "") + "<span>" + mcHtmlEsc(d.km) + " km</span></span></span>"
-    : "<span class='mm-km-d'></span>";
+  var son = d ? "<small class='mm-tus-km-son'>" + mcHtmlEsc(d.tarih) + " · " + mcHtmlEsc(d.km) + " km</small>" : "";
+  var ic = "<b class='mm-tus-km-e' aria-hidden='true'>KM</b><span>" + o.etiket + "</span>" + son;
   var ok = !acik ? "<em aria-hidden='true'>🔒</em>" : "<em aria-hidden='true'>▾</em>";
-  var ic = "<span class='mm-km-e'>KM</span>" + durum + ok;
-  if(!acik) return "<button type='button' class='mm-km mm-kilitli' tabindex='-1' aria-disabled='true' disabled aria-label='" + o.etiket + "'>" + ic + "</button>";
-  return "<button type='button' class='mm-km' data-alt-menu='" + o.altMenu + "' aria-label='" + o.etiket + "'>" + ic + "</button>";
+  if(!acik) return "<button type='button' class='mm-tus mm-tus--km mm-kilitli' tabindex='-1' aria-disabled='true' disabled aria-label='" + o.etiket + "'>" + ic + ok + "</button>";
+  return "<button type='button' class='mm-tus mm-tus--km' data-alt-menu='" + o.altMenu + "' aria-label='" + o.etiket + "'>" + ic + ok + "</button>";
 }
 
 function mcDrawerListesiOlustur(){
@@ -1221,7 +1221,7 @@ function mcDrawerListesiOlustur(){
       var aramalar = "", tuslar = "", km = "";
       MC_OGELER.forEach(function(o){
         if(o.tur === "arama") aramalar += mcAramaSatiriHtml(o);
-        else if(o.tur === "km") km += mcKmKartiHtml(o);
+        else if(o.tur === "km") tuslar += mcKmKartiHtml(o);   // 06.12.2026: ızgarada, Ödeme Takip'in eski yerinde
         else tuslar += mcTusHtml(o);
       });
       // Ayarlar tuşu (izin kontrolü yok — eski menüdeki gibi herkese açık; kırmızı, okunmamış hata rozetli) mcMenuKur'da

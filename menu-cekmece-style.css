@@ -1002,3 +1002,8 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 .as-drawer-mini-sonuc-panel .mc-isl-tarih{flex:none; color:#64748b; font-weight:700;}
 .as-drawer-mini-sonuc-panel .mc-isl-tutar{flex:none; width:82px; text-align:right; font-weight:800; color:#111827; white-space:nowrap;}
 .as-drawer-mini-sonuc-panel .mc-isl-yok{padding:7px 10px 9px; color:#7a8799; font-size:13px; font-style:italic;}
+
+/* 06.12.2026 — Araç KM, menü ızgarasında tuş (Ödeme Takip'in eski yeri). */
+.mm-tus--km{gap:2px;}
+.mm-tus-km-e{font-size:20px; font-weight:900; line-height:1; letter-spacing:.5px;}
+.mm-tus-km-son{display:block; max-width:100%; font-size:9.5px; font-weight:800; line-height:1.1; background:#188a3c; border-radius:6px; padding:1px 5px; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
