@@ -97,10 +97,85 @@ function mkSonucKartiHtml(sonuc){
 
   return '<div class="mk-sonuc-karti">'
     + '<div class="mk-weicon-etiket">WEICON KARŞILIĞI</div>'
-    + '<div class="mk-weicon-adi">' + htmlEsc(satir.weicon) + '</div>'
+    + (mkIzin("sepetWebAc")
+        ? '<button type="button" class="mk-weicon-adi mk-web-ac" data-ara="' + htmlEsc(satir.weicon) + '" title="WEICON sayfasında aç">' + htmlEsc(satir.weicon) + ' <span class="mk-web-ok" aria-hidden="true">↗</span></button>'
+        : '<div class="mk-weicon-adi">' + htmlEsc(satir.weicon) + '</div>')
     + '<div class="mk-eslesen-satir">' + eslesmeYazisi + '</div>'
+    + mkBoylarHtml(satir.weicon)
     + '<div class="mk-marka-listesi">' + digerMarkalar + '</div>'
     + '</div>';
+}
+
+// ===== EKLENDİ (06.12.2026, Abdullah isteği): WEICON ürününün fiyat listesindeki
+// boyları — her satırda solda katalog sayfa etiketi (📖 s.N, Ürün Bul'daki tasarım),
+// dokununca WEICON sayfası açılan ürün adı, liste fiyatı ve HESAPLA. HESAPLA ürünü
+// Sepet sayfasına taşır; orada Hesapla penceresi o ürünün liste fiyatıyla açılır,
+// GÖNDER → WhatsApp/Mail PNG ürün bilgisi tablosu mevcut akışla gönderilir.
+var mkBoyListesi = []; // son çizimdeki boylar (data-i ile erişilir)
+
+function mkIzin(anahtar){
+  try{ return (typeof izinVarMi !== "function") || izinVarMi(anahtar); }catch(e){ return true; }
+}
+function mkTumUrunler(){
+  if(typeof ProductData === "undefined" || typeof ProductData.ara !== "function") return [];
+  return ProductData.ara("").map(function(s){ return ProductData.urunBilgisi(s.item); })
+    .filter(function(b){ return b && b.ad && !b.ekstra; });
+}
+function mkKatalogHazir(){
+  return mkIzin("sepetKatalogAc") && typeof KatalogData !== "undefined" && typeof KatalogGoruntuleyici !== "undefined" && KatalogData.hazirMi();
+}
+function mkBoylarHtml(weiconAdi){
+  if(typeof MkUrunEslestir === "undefined") return "";
+  var tum = mkTumUrunler();
+  if(!tum.length) return '<div class="mk-boy-bos">Fiyat listesi yükleniyor…</div>';
+  var boylar = MkUrunEslestir.bul(weiconAdi, tum);
+  if(!boylar.length) return '<div class="mk-boy-bos">Bu ürün fiyat listesinde bulunamadı.</div>';
+  var katalog = mkKatalogHazir(), web = mkIzin("sepetWebAc"), hesapla = mkIzin("sepetHesaplaAc");
+  return '<div class="mk-boy-baslik">FİYAT LİSTESİ · ' + boylar.length + ' ürün</div><div class="mk-boy-listesi">'
+    + boylar.map(function(b){
+        var i = mkBoyListesi.push(b) - 1;
+        var kat = "";
+        if(katalog){
+          var e = null;
+          try{ e = KatalogData.eslestir({ad:b.ad, berta:b.berta, abas:b.abas}); }catch(err){ e = null; }
+          if(e && e.sayfalar && e.sayfalar.length){
+            kat = '<button type="button" class="kat-ac-btn mk-kat-btn' + (e.yontem === "ABAS" ? "" : " kat-ac-btn--isim") + '" data-i="' + i + '" title="Katalog sayfasını aç" aria-label="Katalog sayfa ' + e.sayfalar[0] + ' — aç">📖 s.' + e.sayfalar[0] + '</button>';
+          }
+        }
+        if(!kat) kat = '<span class="mk-kat-yok" title="Katalogda bulunamadı">—</span>';
+        return '<div class="mk-boy-satir">'
+          + '<div class="mk-boy-sol">' + kat + '</div>'
+          + '<div class="mk-boy-orta' + (web ? ' mk-boy-web' : '') + '" data-i="' + i + '"' + (web ? ' role="button" tabindex="0" title="WEICON sayfasında aç"' : '') + '>'
+          +   '<div class="mk-boy-kod">' + htmlEsc(b.abas ? "A " + b.abas : (b.berta ? "B " + b.berta : "")) + '</div>'
+          +   '<div class="mk-boy-adi">' + htmlEsc(b.ad) + '</div>'
+          + '</div>'
+          + '<div class="mk-boy-sag"><span class="mk-boy-fiyat">' + (b.fiyat || 0).toFixed(2) + ' €</span>'
+          + (hesapla && (b.abas || b.berta) ? '<button type="button" class="btn-hesapla-ac mk-hesapla" data-i="' + i + '">HESAPLA</button>' : '')
+          + '</div></div>';
+      }).join("")
+    + '</div>';
+}
+function mkWebAc(arama){
+  window.open("https://www.weicon.com.tr/search?search=" + encodeURIComponent(arama), "_blank");
+}
+function mkListeTiklandi(ev){
+  try{
+    var el = ev.target.closest(".mk-kat-btn, .mk-hesapla, .mk-boy-web, .mk-web-ac");
+    if(!el) return;
+    if(el.classList.contains("mk-web-ac")){
+      // Sitede Türkçe adlar/ABAS kodu arandığı için, eşleşen ilk boyun kodu kullanılır (yoksa ad)
+      var ad = el.getAttribute("data-ara"), ilk = (typeof MkUrunEslestir !== "undefined") ? MkUrunEslestir.bul(ad, mkTumUrunler())[0] : null;
+      mkWebAc(ilk ? (ilk.abas || ilk.berta || ilk.ad) : ad); return;
+    }
+    var b = mkBoyListesi[parseInt(el.getAttribute("data-i"), 10)];
+    if(!b) return;
+    if(el.classList.contains("mk-kat-btn")){ KatalogGoruntuleyici.ac({ad:b.ad, berta:b.berta, abas:b.abas}); return; }
+    if(el.classList.contains("mk-boy-web")){ mkWebAc(b.abas || b.berta || b.ad); return; }
+    if(el.classList.contains("mk-hesapla")){
+      // Sepet sayfasının mevcut "?ac=hesapla&kod=" girişi (urun-arama.js) Hesapla penceresini açar
+      window.location.href = "cart.html?ac=hesapla&kod=" + encodeURIComponent(b.abas || b.berta);
+    }
+  }catch(e){ hataGoster("İşlem yapılamadı: " + e.message); }
 }
 
 function mkSonuclariCiz(){
@@ -147,6 +222,7 @@ function mkSonuclariCiz(){
     bosSonuc.hidden = true;
     sayacEl.hidden = false;
     sayacEl.textContent = sonuclar.length + " sonuç bulundu";
+    mkBoyListesi = [];
     liste.innerHTML = sonuclar.map(mkSonucKartiHtml).join("");
   }catch(e){ hataGoster("Karşılaştırma sonuçları çizilemedi: " + e.message); }
 }
@@ -156,5 +232,12 @@ document.addEventListener("DOMContentLoaded", function(){
     tarihiGuncelle();
     mkVeriYukle();
     document.getElementById("searchInput").addEventListener("input", mkSonuclariCiz);
+    document.getElementById("mkSonucListesi").addEventListener("click", mkListeTiklandi);
+    document.getElementById("mkSonucListesi").addEventListener("keydown", function(e){ if(e.key === "Enter" && e.target.classList.contains("mk-boy-web")) mkListeTiklandi(e); });
+    // Fiyat listesi / katalog dizini sonradan yüklenince boylar yeniden çizilir
+    var cizZamanlayici = null;
+    var yenidenCiz = function(){ clearTimeout(cizZamanlayici); cizZamanlayici = setTimeout(mkSonuclariCiz, 150); };
+    if(typeof ProductData !== "undefined") ProductData.katalogDegistiginde(yenidenCiz);
+    if(typeof KatalogData !== "undefined" && KatalogData.hazirOlunca) KatalogData.hazirOlunca(yenidenCiz);
   }catch(e){ hataGoster("Sayfa başlatılamadı: " + e.message); }
 });
