@@ -340,3 +340,7 @@
   #islemlerListesi .sr-grup-baslik span.sr-gun-top { flex-direction:column !important; align-items:flex-end !important; gap:1px !important; }
   #islemlerListesi .sr-grup-baslik .sr-gun-tl { font-size:10.5px; line-height:1.1; }
 }
+/* 06.12.2026: ürün bilgisi penceresi işlem etiketi kutusundan açılır */
+#islemlerListesi .sr-kart .sr-tur { cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .08s, filter .08s; }
+#islemlerListesi .sr-kart .sr-tur:active { transform:scale(.95); filter:brightness(.92); }
+#islemlerListesi .sr-kart .sr-firma-h { cursor:default !important; }
