@@ -23,6 +23,17 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-20:37.1746",
+      "timestamp": "2026-12-06T20:37:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Son İşlemler listesi yeni tasarımda (Tasarım A)",
+      "summary": "Son İşlemler, Satışlarım, Ay Detay ve Kaçan Satışlar listeleri yeni kart tasarımına geçti: solda büyük renkli işlem türü kutusu (SİP mavi, F.TEK yeşil, P.FAT turuncu, NUM mor-pembe, KAÇTI kırmızı); sağda müşteri ve konum, altında EURO (mavi) | TL (kırmızı, işlemin kendi kuruyla) | PRİM (yeşil) kutucukları; en altta tek satır ROTA (aşamalar, REVİZE, bekleyen bakiye, WhatsApp/Mail). Gün şeridinde işlem sayısı ve günün TL toplamı. Müşteri adına dokununca ürün penceresi aynen açılır.",
+      "changedFiles": [
+        "islem-liste.js",
+        "islem-liste-style.css"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-18:25.1745",
       "timestamp": "2026-12-06T18:25:00+03:00",
       "dateTime": "06.12.2026",
