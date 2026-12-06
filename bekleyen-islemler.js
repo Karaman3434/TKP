@@ -337,6 +337,11 @@ var BekleyenIslemler = (function(){
     "avans-takibi.html": "bekletAvans",
     "odenebilir-komisyon.html": "bekletKomisyon",
     "bildirimler.html": "bekletBildirimler",
+    // 06.12.2026: auth.js'te izne bağlanan sayfalar (izin denetimi)
+    "bakiye-urunler.html": "bekletRaporlar",
+    "kacan-satislar.html": "bekletRaporlar",
+    "avans-toplam.html": "bekletAvans",
+    "yillik-km-odeme.html": "bekletKm",
     "home.html": "bekletAnaSayfa",
     // EKLENDİ (23.10.2026, Abdullah'ın isteğiyle) — "Marka Karşılaştırma".
     "marka-karsilastirma.html": "bekletMarkaKarsilastirma"

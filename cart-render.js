@@ -86,7 +86,12 @@ function htmlEsc(s){
 // olmayan (Abdullah'ın kendi) oturumlarda izinVarMi hiç tanımlamaz/her
 // zaman true döner — bkz. auth.js SEPET_ALT_IZIN_ANAHTARLARI.
 function crIzinVarMi(anahtar){
-  try{ return (typeof izinVarMi !== "function") || izinVarMi(anahtar); }
+  try{
+    // 06.12.2026: Kaydet/Gönder ancak "İşlem kaydedebilsin" kayıt yetkisi de açıksa görünür —
+    // yetki kapalıyken veritabanı kaydı zaten reddediyordu (düğme çalışmıyor gibi görünüyordu).
+    if(anahtar === "sepetGonder" && typeof sayfaIzniVarMi === "function" && !sayfaIzniVarMi("islemKaydet")) return false;
+    return (typeof izinVarMi !== "function") || izinVarMi(anahtar);
+  }
   catch(e){ return true; }
 }
 

@@ -128,9 +128,9 @@ var MC_OGELER = [
   //   "Marka Karşılaştırma" etiketi Abdullah'ın tasarımındaki gibi "Karşılaştırma Tablosu" oldu (href aynı).
   { anahtarlar: ["sepet"], tur: "arama", ikon: "urun", etiket: "Ürün", yer: "Ürün Arama Motoru…", altMenu: "urun", miniArama: "urun", miniAramaIzin: "sepetAramaGoster" },
   { anahtarlar: ["musteriBul"], tur: "arama", ikon: "musteri", etiket: "Müşteri", yer: "Müşteri Arama Motoru…", altMenu: "musteri", miniArama: "musteri" },
-  { anahtarlar: ["islemGecmisi"], tur: "tus", ikon: "son", etiket: "Son İşlemler", href: "son-islemler.html" },
+  { anahtarlar: ["islemGecmisi", "hareketler"], tur: "tus", ikon: "son", etiket: "Son İşlemler", href: "son-islemler.html" },
   { anahtarlar: ["markaKarsilastirma"], tur: "tus", ikon: "kars", etiket: "Karşılaştırma Tablosu", href: "marka-karsilastirma.html" },
-  { anahtarlar: ["raporlar", "satisListesi", "hareketler", "ziyaret", "takipGerekenler"], tur: "tus", ikon: "rap", etiket: "Raporlar", altMenu: "raporlar" },
+  { anahtarlar: ["raporlar", "takipGerekenler"], tur: "tus", ikon: "rap", etiket: "Raporlar", altMenu: "raporlar" },
   // 06.12.2026 (Abdullah isteği): "Ödeme Takip" tuşu menüden kalktı (Ana Sayfa > Ziyaret ve Ödeme Takip'ten açılıyor);
   // Araç KM geniş kart yerine onun yerine, 3'lü ızgarada tuş olarak (son kayıt altında küçük satır).
   { anahtarlar: ["kmTakip"], tur: "km", etiket: "Araç KM", altMenu: "arackm", aracKmDurum: true },
@@ -145,16 +145,16 @@ var DRAWER_ALT_MENULERI = {
   raporlar: {
     baslik: "Raporlar",
     ogeler: [
-      {ikon:"📊", etiket:"İstatistikler", href:"reports.html"},
-      {ikon:"⚠️", etiket:"Takip Gerekenler", href:"takip-gerekenler.html"},
-      {ikon:"📦", etiket: TipEtiket.kisa.stok + " ve " + TipEtiket.kisa.bakiye, href:"bakiye-urunler.html"}
+      {ikon:"📊", etiket:"İstatistikler", href:"reports.html", izin:"raporlar"},
+      {ikon:"⚠️", etiket:"Takip Gerekenler", href:"takip-gerekenler.html", izin:"takipGerekenler"},
+      {ikon:"📦", etiket: TipEtiket.kisa.stok + " ve " + TipEtiket.kisa.bakiye, href:"bakiye-urunler.html", izin:"raporlar"}
     ]
   },
   musteri: {
     baslik: "Müşteri",
     ogeler: [
       {ikon:"📋", etiket:"Tüm Müşterileri Gör", href:"customer.html"},
-      {ikon:"➕", etiket:"Yeni Müşteri Ekle", href:"customer-add.html", sinif:"as-drawer-altmenu-oge--yesil"}
+      {ikon:"➕", etiket:"Yeni Müşteri Ekle", href:"customer-add.html", sinif:"as-drawer-altmenu-oge--yesil", izin:"musteriKaydet"}
     ]
   },
   // EKLENDİ (26.10.2026, Abdullah onayı — mockup üzerinden): "Ürün Bul"
@@ -167,8 +167,8 @@ var DRAWER_ALT_MENULERI = {
     baslik: "Ürün",
     ogeler: [
       {ikon:"🔍", etiket:"Ürün Bul", href:"cart.html"},
-      {ikon:"🔥", etiket:"Hit Ürünler", href:"cart.html?ac=hit"},
-      {ikon:"➕", etiket:"Ekstra Ürün Ekle", href:"cart.html?ac=yeniurun", sinif:"as-drawer-altmenu-oge--yesil"}
+      {ikon:"🔥", etiket:"Hit Ürünler", href:"cart.html?ac=hit", ince:"sepetHitGoster"},
+      {ikon:"➕", etiket:"Ekstra Ürün Ekle", href:"cart.html?ac=yeniurun", sinif:"as-drawer-altmenu-oge--yesil", ince:"sepetYeniUrunGoster"}
     ]
   },
   // DEĞİŞİKLİK (02.11.2026, Abdullah onayı — mockup üzerinden): "Kişisel"
@@ -349,7 +349,7 @@ function mcMusteriModulunuYukle(hazirOlunca){
   if(mcMusteriModulYukleniyor) return;
   mcMusteriModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "customer-data.js?v=TKP.03.12.26-12:29.1687";
+  s.src = "customer-data.js?v=TKP.07.12.26-00:31.1758";
   s.onload = function(){
     mcMusteriDinleyiciyiBagla();
     mcMusteriModulBekleyenler.forEach(function(fn){ fn(); });
@@ -1036,7 +1036,8 @@ function altMenuAc(anahtar, tetikleyiciEl){
 
     var panel = document.getElementById("asDrawerAltMenu");
     document.getElementById("asDrawerAltMenuListe").innerHTML = tanim.ogeler.filter(function(o){
-      return !o.izin || mcIzinliMi([o.izin]);
+      // izin = sayfa/kayıt anahtar(lar)ı (true gerekir); ince = sayfa içi ince ayar (kapalı değilse açık)
+      return (!o.izin || mcIzinliMi([].concat(o.izin))) && (!o.ince || window.izinVarMi(o.ince));
     }).map(function(o){
       return "<a class='mm-pop-oge" + (o.sinif ? " " + o.sinif : "") + "' href='" + o.href + "'>"
         + "<span class='mm-pop-ikon' aria-hidden='true'>" + o.ikon + "</span>"
@@ -1170,9 +1171,12 @@ function mcMenuKur(){
 // yönlendirme" katmanı), tabindex=-1 + aria-disabled + (düğmelerde)
 // disabled ile ek güvenlik (HİT/YENİ hatasının dersi: tek bir görsel
 // işarete güvenmek yerine birden fazla savunma katmanı).
+// 06.12.2026 (izin denetimi): sayfa anahtarları auth.js'teki gibi SADECE true ise açık sayılır
+// (eskiden izinVarMi tanımsızı da açık sayıyordu; menü açık gösterip sayfa kullanıcıyı geri atıyordu).
 function mcIzinliMi(anahtarlar){
+  var f = (typeof window.sayfaIzniVarMi === "function") ? window.sayfaIzniVarMi : window.izinVarMi;
   for(var i=0; i<anahtarlar.length; i++){
-    if(window.izinVarMi(anahtarlar[i])) return true;
+    if(f(anahtarlar[i])) return true;
   }
   return false;
 }
@@ -1250,9 +1254,19 @@ function mcDrawerListesiOlustur(){
         };
       });
     }
+    // 06.12.2026 (izin denetimi): Ayarlar (menu.html) hiçbir izne bağlı değil — kısıtlı hesabı
+    // sayfa geri atıyordu. Kısıtlı hesapta kilitli gösterilir; yöneticide değişiklik yok.
+    var ayarEl = document.querySelector("#asDrawerListe a.mm-tus--kirmizi[href='menu.html'], #asDrawerListe .mm-tus--kirmizi[data-ayar]");
+    if(ayarEl && window.ISTAKIP_IZINLER){
+      ayarEl.classList.add("mm-kilitli");
+      ayarEl.setAttribute("data-ayar", "1");
+      ayarEl.setAttribute("tabindex", "-1");
+      ayarEl.setAttribute("aria-disabled", "true");
+      ayarEl.removeAttribute("href");
+    }
     var anaSayfaEl = document.getElementById("asDrawerAnaSayfa");
     if(anaSayfaEl){
-      var anaAcik = window.izinVarMi(MC_ANASAYFA_ANAHTAR);
+      var anaAcik = mcIzinliMi([MC_ANASAYFA_ANAHTAR]);
       if(anaAcik){
         anaSayfaEl.classList.remove("mm-kilitli");
         anaSayfaEl.removeAttribute("tabindex");
