@@ -3,20 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.06.12.26-22:48.1755",
-    "timestamp": "2026-12-06T22:48:00+03:00",
+    "id": "TKP.06.12.26-23:02.1756",
+    "timestamp": "2026-12-06T23:02:00+03:00",
     "dateTime": "06.12.2026",
-    "title": "Ana sayfa ajandası: ay etiketi",
-    "summary": "Ana sayfa takviminin üst kenarında görüntülenen ayın etiketi (ör. ARALIK 2026). Bu ayda lacivert; başka aya kaydırılınca turuncu olur ve sağ kenarda 'BUGÜN ›' hapı çıkar, dokununca bu aya döner.",
+    "title": "Fatura Vade Takip: yeni satır tasarımı",
+    "summary": "Fatura Vade Takip listesi işlem listesindeki Tasarım A'ya uyarlandı: solda büyük renkli durum kutusu (112 GÜN GECİKTİ / BUGÜN / 3 GÜN KALDI / ödeme planı tarihi), müşteri adı + konum, EURO (KDV dahil) | TL | FATURA kutucukları, altta son temas hapı ve plan notu. Grup başlıkları dolu renkli şerit; müşteri sayısı ve grup toplamı (€).",
     "changedFiles": [
-      "home-takvim-render.js",
-      "home-takvim-style.css"
+      "vade-takip-render.js",
+      "vade-takip-style.css"
     ],
-    "version": "TKP.06.12.26-22:48.1755",
+    "version": "TKP.06.12.26-23:02.1756",
     "date": "2026-12-06",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.06.12.26-23:02.1756",
+      "timestamp": "2026-12-06T23:02:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Fatura Vade Takip: yeni satır tasarımı",
+      "summary": "Fatura Vade Takip listesi işlem listesindeki Tasarım A'ya uyarlandı: solda büyük renkli durum kutusu (112 GÜN GECİKTİ / BUGÜN / 3 GÜN KALDI / ödeme planı tarihi), müşteri adı + konum, EURO (KDV dahil) | TL | FATURA kutucukları, altta son temas hapı ve plan notu. Grup başlıkları dolu renkli şerit; müşteri sayısı ve grup toplamı (€).",
+      "changedFiles": [
+        "vade-takip-render.js",
+        "vade-takip-style.css"
+      ]
+    },
     {
       "id": "TKP.06.12.26-22:48.1755",
       "timestamp": "2026-12-06T22:48:00+03:00",
