@@ -4,7 +4,8 @@
    1. sıra: Menü · Geri · [turuncu rota kutusu] · Beklet · Kapat — yazısız ikon tuşlar.
    2. sıra: yalnız AKTİF işlem tuşları (BİM / Kaydet / Gönder), eşit genişlikte,
             ikon + yazı tuşun içinde. Aktif işlem tuşu yoksa 2. sıra hiç görünmez.
-   Yalnız görünüm: tuş id'leri, tıklama işlevleri, disabled mantığı değişmedi. */
+   Yalnız görünüm: tuş id'leri, tıklama işlevleri, disabled mantığı değişmedi.
+   06.12.2026 (Abdullah): tüm tuşlar ve turuncu kutu %20 daha yüksek (42 → 50px); turuncu kutu %20 daha dar. */
 
 /* ---- Grup: çerçevesiz, iki sıraya kırılabilir ---- */
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup{
@@ -12,7 +13,7 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup{
   display:flex!important;
   flex-flow:row wrap!important;
   align-items:center!important;
-  justify-content:flex-start!important;
+  justify-content:space-between!important;
   gap:0 5px!important;
   width:100%!important;
   max-width:100%!important;
@@ -63,7 +64,7 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--kapa
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn-etiket{display:none!important;}
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn{
   width:100%!important;
-  height:42px!important;
+  height:50px!important;
   min-height:0!important;
   padding:0!important;
   margin:0!important;
@@ -99,7 +100,8 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle:disabled .ub-bekl
 
 /* ---- Turuncu rota kutusu ---- */
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup > .ub-b2-hap-kutu{
-  flex:1 1 0!important;
+  /* 06.12.2026 (Abdullah): turuncu kutu %20 daha dar — kalan boşluk tuşlar arasına eşit dağılır (space-between) */
+  flex:0 1 calc((100% - 188px) * .8)!important;
   min-width:0!important;
   position:static!important;
 }
@@ -108,7 +110,7 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup > .ub-b2-hap-kutu{
   align-items:center!important;
   gap:4px!important;
   width:100%!important;
-  height:42px!important;
+  height:50px!important;
   margin:0!important;
   padding:0 6px 0 10px!important;
   box-sizing:border-box!important;
@@ -136,7 +138,7 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup > .ub-b2-hap-kutu{
 /* Açılır liste: GELDİĞİN YOL */
 .ub-b2-rota-liste{
   position:absolute!important;
-  top:52px!important;
+  top:60px!important;
   left:52px!important;
   right:52px!important;
   z-index:10000!important;
