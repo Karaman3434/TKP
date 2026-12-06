@@ -85,8 +85,37 @@
       ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
       ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
       "$cihazId": {
-        ".read": "auth != null",
-        ".write": "auth != null"
+        ".read": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || data.child('sonKullaniciUid').val() === auth.uid || !data.child('sonKullaniciUid').exists() || data.child('engelli').val() === true || data.child('onayDurumu').val() !== 'onayli')",
+        ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+        "sonGorulme": {
+          ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || ((!root.child('cihazlar').child($cihazId).child('sonKullaniciUid').exists() || root.child('cihazlar').child($cihazId).child('sonKullaniciUid').val() === auth.uid) && (root.child('cihazlar').child($cihazId).child('onayDurumu').val() === 'onayli' || data.exists())))"
+        },
+        "sonKullaniciUid": {
+          ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || ((!root.child('cihazlar').child($cihazId).child('sonKullaniciUid').exists() || root.child('cihazlar').child($cihazId).child('sonKullaniciUid').val() === auth.uid) && newData.val() === auth.uid))"
+        },
+        "sonGirisHesabiUid": {
+          ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || ((!root.child('cihazlar').child($cihazId).child('sonKullaniciUid').exists() || root.child('cihazlar').child($cihazId).child('sonKullaniciUid').val() === auth.uid) && newData.val() === auth.uid))"
+        },
+        "sonGirisHesabi": {
+          ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || ((!root.child('cihazlar').child($cihazId).child('sonKullaniciUid').exists() || root.child('cihazlar').child($cihazId).child('sonKullaniciUid').val() === auth.uid) && newData.isString()))"
+        },
+        "ad": {
+          ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || ((!root.child('cihazlar').child($cihazId).child('sonKullaniciUid').exists() || root.child('cihazlar').child($cihazId).child('sonKullaniciUid').val() === auth.uid) && newData.isString() && !newData.val().matches(/^ *samsung +s22 *$/i)))"
+        },
+        "kullaniciAdi": {
+          ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || ((!root.child('cihazlar').child($cihazId).child('sonKullaniciUid').exists() || root.child('cihazlar').child($cihazId).child('sonKullaniciUid').val() === auth.uid) && newData.isString()))"
+        },
+        "onayDurumu": {
+          ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || ((!root.child('cihazlar').child($cihazId).child('sonKullaniciUid').exists() || root.child('cihazlar').child($cihazId).child('sonKullaniciUid').val() === auth.uid) && newData.val() === 'bekliyor' && data.val() !== 'onayli'))"
+        },
+        "ilkGorulme": {
+          ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || ((!root.child('cihazlar').child($cihazId).child('sonKullaniciUid').exists() || root.child('cihazlar').child($cihazId).child('sonKullaniciUid').val() === auth.uid) && !data.exists()))"
+        },
+        "kullaniciAdiGecmisi": {
+          "$kayit": {
+            ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || ((!root.child('cihazlar').child($cihazId).child('sonKullaniciUid').exists() || root.child('cihazlar').child($cihazId).child('sonKullaniciUid').val() === auth.uid) && !data.exists()))"
+          }
+        }
       }
     },
     "cihazPin": {
