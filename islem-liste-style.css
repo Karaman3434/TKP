@@ -304,6 +304,7 @@
 #islemlerListesi .sr-kart .sr-kv--tl { color:#c8202a; }
 #islemlerListesi .sr-kart .sr-kv--prim { color:#0a7a37; }
 #islemlerListesi .sr-kart .sr-kv b.sr-kv-yok { color:#c0c7d2 !important; }
+#islemlerListesi .sr-kart .sr-kv b.sr-prim-yok { color:#d42a2a !important; font-weight:900; }   /* 06.12.2026: primsiz satış = kırmızı çarpı */
 #islemlerListesi .sr-kart .sr-kv b.sr-kv-yazi { font-size:12px; color:#b45a00; }
 #islemlerListesi .sr-kart .sr-rota-satir {
   display:flex; align-items:center; gap:4px; white-space:nowrap; overflow:hidden; min-width:0;

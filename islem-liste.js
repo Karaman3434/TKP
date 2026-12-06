@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.06.12.26-20:52.1748
+  islem-liste.js — TKP.06.12.26-21:35.1749
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -188,7 +188,7 @@ var IslemListesi = (function(){
       +   "<div class='sr-kutular'>"
       +     "<div class='sr-kv sr-kv--eur'><span>EURO</span><div class='sr-tutar-h'>" + euro + "</div></div>"
       +     "<div class='sr-kv sr-kv--tl'><span>TL</span>" + (tl > 0 ? "<b>" + Math.round(tl).toLocaleString("tr-TR") + " TL</b>" : "<b class='sr-kv-yok'>—</b>") + "</div>"
-      +     (primSatiriGoster ? "<div class='sr-kv sr-kv--prim'><span>PRİM</span>" + (prim > 0 ? "<b>" + prim.toLocaleString("tr-TR") + " TL</b>" : "<b class='sr-kv-yok'>—</b>") + "</div>" : "")
+      +     (primSatiriGoster ? "<div class='sr-kv sr-kv--prim'><span>PRİM</span>" + (prim > 0 ? "<b>" + prim.toLocaleString("tr-TR") + " TL</b>" : "<b class='sr-kv-yok sr-prim-yok' aria-label='Prim yok'>✕</b>") + "</div>" : "")
       +   "</div>"
       +   yeniRotaHTML(k)
       + "</div>"
