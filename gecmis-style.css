@@ -98,3 +98,9 @@
 
 /* SON ÖDEME ETİKETİ (10.11.2026, Abdullah onayı): satırın ikinci satırı, tam genişlik. */
 #gecmisListesi .sr-satir--tekmusteri .ov-etiket { grid-column: 1 / -1; justify-self: start; margin-top: -1px; }
+
+/* 07.12.2026: müşteri İşlem Geçmişi ortak işlem listesine geçti (islem-liste.js). Yukarıdaki çip stilleri bakiye-urunler.html'de hâlâ kullanılıyor. */
+.gc-sayfa { padding: 8px 8px 24px !important; display: flex; flex-direction: column; gap: 8px; }
+.gc-sayfa > * { margin: 0 !important; }
+.gc-musteri:empty { display: none; }
+.gc-sayfa .si-liste-kutu { margin-top: 8px; }

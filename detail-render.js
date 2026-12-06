@@ -1,5 +1,5 @@
 /*
-  detail-render.js — TKP.11.11.26-15:39.1570
+  detail-render.js — TKP.07.12.26-01:01.1759
   ================
   Seçili müşterinin bilgilerini, sipariş geçmişini (ReportsData.sonIslemler
   üzerinden filtrelenmiş) ve ziyaret geçmişini gösterir.
@@ -84,9 +84,6 @@ function detayGeriDon(){
     window.location.href = "home.html";
   }catch(e){ window.location.href = "home.html"; }
 }
-function detayKapatAnaSayfa(){
-  window.location.href = "home.html";
-}
 
 function tilelariBagla(){
   // Geri (‹): menu-cekmece.js'in genel "geldiğin yere dön" dinleyicisinden ÖNCE devreye girer.
@@ -111,12 +108,7 @@ function tilelariBagla(){
   };
 
   document.getElementById("tileUrunGecmisi").onclick = urunGecmisiniAc;
-  document.getElementById("btnUrunGecmisiKapat").onclick = function(){ document.getElementById("urunGecmisiOverlay").hidden = true; detayKapatAnaSayfa(); };
-  document.getElementById("btnUrunGecmisiGeri").onclick = function(){
-    document.getElementById("urunGecmisiDetay").hidden = true;
-    document.getElementById("urunGecmisiListesi").hidden = false;
-    document.getElementById("urunGecmisiBaslik").textContent = "📦 Ürün Geçmişi";
-  };
+  // 07.12.2026: Ürün Geçmişi'nin alttaki Kapat ve "Ürün Listesine Dön" tuşları kalktı — üst bar ✕ (data-nav-sayfa).
 
   document.getElementById("tileFaturaTakip").onclick = function(){
     if(typeof OdemeVadeUI !== "undefined") OdemeVadeUI.fnIptal();
@@ -194,6 +186,84 @@ function faturaTakipCiz(){
   }catch(e){ hataGoster("Fatura Takip listesi çizilemedi: " + e.message); }
 }
 
+// ===== ÜRÜN GEÇMİŞİ (07.12.2026, Abdullah onayı — yeni tasarım) =====
+// Liste: Tasarım A kartı. Ürüne dokununca ortak ÜRÜN BİLGİSİ penceresi (IslemListesi.pencereGoster) şu
+// SAYFAYA ÖZEL kurallarla açılır: her satır bu ürünün BİR SATIŞI (ad yerine "tarih · tür"), kodlar üstteki
+// ürün kartında; satıra dokununca o işlemin kendi ÜRÜN BİLGİSİ penceresi (Son İşlemler'deki) açılır;
+// altta "Bu ürünü hesapla" Sepet'te Hesapla penceresini bu ürünle açar.
+var UG_TIP_UZUN = {siparis:"SİPARİŞ", teklif:"TEKLİF", proforma:"PROFORMA", numune:"NUMUNE"};
+var ugGruplar = [];
+function ugTarihKisa(t){ return (t||"").split(" ").slice(0,3).join(" "); }
+function ugKartHtml(g, i){
+  var son = g.kayitlar[0] || {};
+  var kod = [son.berta ? "B " + htmlEsc(son.berta) : "", son.abas ? "A " + htmlEsc(son.abas) : ""].filter(Boolean).join(" · ");
+  var tip = TIP_ETIKET[son.tip] || "";
+  return "<div class='ug-kart' role='button' tabindex='0' data-urun-i='" + i + "'>"
+    + "<div class='ug-kutu'><b>" + g.kayitlar.length + "</b><i>KEZ</i></div>"
+    + "<div class='ug-orta'><div class='ug-ad'>" + htmlEsc(g.ad) + "</div>"
+    +   (kod ? "<div class='ug-kod'>" + kod + "</div>" : "")
+    +   "<div class='ug-son'>SON: " + htmlEsc(ugTarihKisa(son.tarih)) + (tip ? " <u>(" + htmlEsc(tip) + ")</u>" : "") + "</div></div>"
+    + "<div class='ug-sag'><span class='ug-alt'>SON NET</span><span class='ug-net'>" + fmtG(son.netFiyat) + " €</span>"
+    +   ((son.iskonto||0) > 0 ? "<span class='ug-isk'>%" + son.iskonto + "</span>" : "") + "</div>"
+    + "</div>";
+}
+function ugArsivKaydi(r){
+  try{ return ReportsData.sonIslemler().find(function(k){ return k.ts === r.ts && k.tip === r.tip; }) || null; }catch(e){ return null; }
+}
+function ugPencereAc(g){
+  if(typeof IslemListesi === "undefined" || !IslemListesi.pencereGoster || typeof HareketTablo === "undefined"){
+    hataGoster("Ürün bilgisi penceresi yüklenemedi."); return;
+  }
+  var son = g.kayitlar[0] || {};
+  var sonKur = 0;
+  g.kayitlar.some(function(r){ if(r.kur){ sonKur = r.kur; return true; } return false; });
+  if(!sonKur) sonKur = parseFloat(localStorage.getItem("weicon_kur")) || 0;
+  var satirlar = g.kayitlar.map(function(r){
+    return { ad: ugTarihKisa(r.tarih) + " · " + (UG_TIP_UZUN[r.tip] || TIP_ETIKET[r.tip] || ""), berta: "", abas: "",
+      adet: r.adet, listeFiyat: r.listeFiyat, iskonto: r.iskonto, iskBirim: r.netFiyat, dipFiyat: r.dipFiyat || 0,
+      ozelEtiket: r.ozelEtiket || "", _kur: r.kur || sonKur };
+  });
+  var toplamEuro = 0, primTl = 0;
+  satirlar.forEach(function(u){
+    var h = HareketTablo.kayitSatirDeger(u, u.adet, u._kur);
+    toplamEuro += h.toplamEuro; if(h.prim > 0) primTl += h.primTl;
+  });
+  var musteri = CustomerData.musteriBul(seciliMusteriAdi) || {ad: seciliMusteriAdi};
+  var kod = [son.berta ? "B " + htmlEsc(son.berta) : "", son.abas ? "A " + htmlEsc(son.abas) : ""].filter(Boolean).join(" · ");
+  var govde = "<div class='ugp-kart'><div class='ugp-kutu'><b>" + g.kayitlar.length + "</b><i>KEZ</i></div>"
+    + "<div class='ugp-ad'>" + htmlEsc(g.ad) + "<small>" + (kod ? kod + " · " : "") + htmlEsc(musteri.ad || "") + "</small></div></div>"
+    + "<div class='belge-kart belge-kart--urun-cerceveli'>"
+    + HareketTablo.urunTablosuHtml(satirlar, function(u){ return HareketTablo.kayitSatirDeger(u, u.adet, u._kur); }, "", false, false, sonKur, null, false)
+    + "</div>"
+    // Satırlar farklı kurlu işlemlerden geldiği için "Bu işlem kuru" kutusu gösterilmez (≈ TL son kurla)
+    + HareketTablo.genelToplamHtml({ genelToplam: toplamEuro, kur: sonKur, kurPanelGizli: true, primTl: primTl > 0 ? primTl : null })
+    + "<div class='ugp-not'>Satıra dokununca o işlemin ÜRÜN BİLGİSİ penceresi açılır</div>";
+  var ekCss = ".ugp-kart{display:flex;gap:8px;align-items:center;background:#0d2f63;color:#fff;border-radius:12px;padding:10px 12px;margin:0 0 6px;}"
+    + ".ugp-kutu{flex:0 0 52px;height:44px;border-radius:9px;background:#8e44ad;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;}"
+    + ".ugp-kutu b{font-size:20px;}.ugp-kutu i{font-style:normal;font-size:9px;margin-top:2px;letter-spacing:.4px;}"
+    + ".ugp-ad{font-weight:900;font-size:15px;min-width:0;}.ugp-ad small{display:block;font-size:11px;opacity:.8;margin-top:2px;font-weight:700;}"
+    + ".il-pop .belge-urun-tablo tbody tr{cursor:pointer;}"
+    + ".ugp-not{font-size:11px;font-weight:800;color:#5a6676;text-align:center;margin:6px 0 0;}";
+  var butonlar = [];
+  var izinVar = (typeof izinVarMi !== "function") || (izinVarMi("sepetHesaplaAc") && (typeof sayfaIzniVarMi !== "function" || sayfaIzniVarMi("sepet")));
+  if(izinVar && (son.abas || son.berta)){
+    butonlar.push({metin: "Bu ürünü hesapla ›", fn: function(){ window.location.href = "cart.html?ac=hesapla&kod=" + encodeURIComponent(son.abas || son.berta); }});
+  }
+  IslemListesi.pencereGoster({
+    govde: govde, ekCss: ekCss, butonlar: butonlar,
+    bagla: function(kok){
+      // Satır başlığı tarih · tür; boş "B - · A -" kod satırı kaldırılır (kod üstteki kartta)
+      Array.prototype.forEach.call(kok.querySelectorAll(".belge-td-urun-kod"), function(el){ el.parentNode.removeChild(el); });
+      Array.prototype.forEach.call(kok.querySelectorAll(".belge-urun-tablo tbody tr"), function(tr, i){
+        tr.addEventListener("click", function(){
+          var k = ugArsivKaydi(g.kayitlar[i]);
+          if(k) IslemListesi.urunPenceresiAc(k); else hataGoster("Bu işlem kaydı bulunamadı.");
+        });
+      });
+    }
+  });
+}
+
 function urunGecmisiniAc(){
   try{
     if(typeof ReportsData === "undefined" || typeof ReportsData.musteriUrunGecmisi !== "function"){
@@ -201,42 +271,21 @@ function urunGecmisiniAc(){
       return;
     }
     var musteri = CustomerData.musteriBul(seciliMusteriAdi);
-    var gruplar = ReportsData.musteriUrunGecmisi(seciliMusteriAdi, musteri ? musteri.id : null);
+    ugGruplar = ReportsData.musteriUrunGecmisi(seciliMusteriAdi, musteri ? musteri.id : null);
     var listesiEl = document.getElementById("urunGecmisiListesi");
-    var detayEl = document.getElementById("urunGecmisiDetay");
-    var baslikEl = document.getElementById("urunGecmisiBaslik");
+    document.getElementById("badgeUrunGecmisi").textContent = ugGruplar.length;
+    document.getElementById("urunGecmisiSayi").textContent = ugGruplar.length + " ürün";
+    var kartEl = document.getElementById("urunGecmisiMusteriKart");
+    if(kartEl && typeof MusteriSeridi !== "undefined" && MusteriSeridi.kart) kartEl.innerHTML = MusteriSeridi.kart(musteri || {ad: seciliMusteriAdi}, {});
 
-    detayEl.hidden = true;
-    listesiEl.hidden = false;
-    baslikEl.textContent = "📦 Ürün Geçmişi";
-    document.getElementById("badgeUrunGecmisi").textContent = gruplar.length;
-
-    if(gruplar.length === 0){
-      listesiEl.innerHTML = "<p style='text-align:center;color:#44494f;padding:16px 0;'>Bu müşteriye henüz sipariş/teklif olarak girilmiş bir ürün yok.</p>";
+    if(ugGruplar.length === 0){
+      listesiEl.innerHTML = "<div class='ug-bos'>Bu müşteriye henüz sipariş/teklif olarak girilmiş bir ürün yok.</div>";
     } else {
-      listesiEl.innerHTML = gruplar.map(function(g, i){
-        return "<div class='satir-tiklanabilir' data-urun-i='" + i + "' style='background:#f4f7fb;border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;'>"
-          + "<span style='font-size:12px;font-weight:800;color:#111;'>" + htmlEsc(g.ad) + "</span>"
-          + "<span style='font-size:10px;color:#8e44ad;font-weight:800;'>" + g.kayitlar.length + " kez ›</span>"
-          + "</div>";
-      }).join("");
+      listesiEl.innerHTML = ugGruplar.map(ugKartHtml).join("");
       listesiEl.querySelectorAll("[data-urun-i]").forEach(function(el){
-        el.onclick = function(){
-          var g = gruplar[parseInt(this.getAttribute("data-urun-i"),10)];
-          baslikEl.textContent = "📦 " + g.ad;
-          document.getElementById("urunGecmisiTabloGovde").innerHTML = g.kayitlar.map(function(k){
-            var tipEtiket = TIP_ETIKET[k.tip] || "";
-            return "<tr>"
-              + "<td>" + htmlEsc((k.tarih||"").split(" ").slice(0,2).join(" ")) + (tipEtiket ? " <span style='color:#8e44ad;font-weight:700;'>(" + tipEtiket + ")</span>" : "") + "</td>"
-              + "<td>" + (k.adet||0) + "</td>"
-              + "<td>" + fmtG(k.listeFiyat) + " EURO</td>"
-              + "<td><span class='rozet-isk'>%" + k.iskonto + "</span></td>"
-              + "<td><span class='rozet-net'>" + fmtG(k.netFiyat) + " EURO</span></td>"
-              + "</tr>";
-          }).join("");
-          listesiEl.hidden = true;
-          detayEl.hidden = false;
-        };
+        var ac = function(){ ugPencereAc(ugGruplar[parseInt(el.getAttribute("data-urun-i"), 10)]); };
+        el.onclick = ac;
+        el.onkeydown = function(ev){ if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); ac(); } };
       });
     }
     document.getElementById("urunGecmisiOverlay").hidden = false;
@@ -285,8 +334,7 @@ document.addEventListener("DOMContentLoaded", function(){
   ReportsData.arsivDegistiginde(function(){
     try{
       var overlay = document.getElementById("urunGecmisiOverlay");
-      var detayEl = document.getElementById("urunGecmisiDetay");
-      if(overlay && !overlay.hidden && detayEl && detayEl.hidden) urunGecmisiniAc();
+      if(overlay && !overlay.hidden && !document.getElementById("ilUrunPencere")) urunGecmisiniAc();
     }catch(e){}
   });
   // Firebase müşteri listesi sayfa tam yüklenmeden önce gelmiş olabilir —

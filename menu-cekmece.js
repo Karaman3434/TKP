@@ -337,7 +337,7 @@ function mcRaporModulunuYukle(hazirOlunca){
     liste.forEach(function(fn){ try{ fn(); }catch(e){} });
   }
   var s = document.createElement("script");
-  s.src = "reports-data.js?v=TKP.21.11.26-21:35.1671";
+  s.src = "reports-data.js?v=TKP.07.12.26-01:01.1759";
   s.onload = bitir;
   s.onerror = bitir;
   document.body.appendChild(s);

@@ -26,9 +26,12 @@
 <link rel="stylesheet" href="home-style.css?v=TKP.01.11.26-22:45.1344">
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
-<link rel="stylesheet" href="detail-style.css?v=TKP.11.11.26-15:39.1570">
+<link rel="stylesheet" href="detail-style.css?v=TKP.07.12.26-01:01.1759">
 <link rel="stylesheet" href="reports-style.css?v=TKP.21.11.26-21:35.1671">
-<link rel="stylesheet" href="gecmis-style.css?v=TKP.10.11.26-09:30.1537">
+<link rel="stylesheet" href="islem-liste-style.css?v=TKP.07.12.26-01:01.1759">
+<link rel="stylesheet" href="islem-tablosu.css?v=TKP.23.11.26-COMPACT-HEADERS-01">
+<link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
+<link rel="stylesheet" href="gecmis-style.css?v=TKP.07.12.26-01:01.1759">
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.06.12.26-13:49.1734">
 <link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.06.12.26-13:58.1735">
@@ -60,35 +63,20 @@
 <!-- Menü paneli (üstten açılan) — HTML'i menu-cekmece.js (mcMenuKur) üretir; sayfalarda kopya YOK (tek kaynak). -->
 
 
-<div class="islemler-musteri-serit">
-  <div class="islemler-musteri-ad" id="gecmisMusteriAd">—</div>
-  <div class="gecmis-musteri-sayac" id="gecmisMusteriSayac"></div>
-</div>
+<!-- YENİDEN TASARLANDI (07.12.2026, Abdullah: "müşteri işlem geçmişi sayfasını da aynı şekilde"):
+     üstte ortak müşteri kartı, altında Son İşlemler'deki ORTAK işlem listesi (islem-liste.js, Tasarım A)
+     bu müşteriye sabitlenmiş halde. Soldaki işlem etiketine dokununca ortak ÜRÜN BİLGİSİ penceresi açılır;
+     tür/tarih/stok bekleyen filtreleri liste çubuğundaki filtre penceresinde. -->
+<main class="sayfa gc-sayfa">
 
-<main class="sayfa">
+  <div id="gecmisMusteriKart" class="gc-musteri"></div>
 
   <div class="isim-uyusmazlik-kutu" id="isimUyusmazlikKutu" hidden>
     <p id="isimUyusmazlikMetin"></p>
     <button class="isim-uyusmazlik-duzelt-btn" id="btnIsimUyusmazlikDuzelt">✓ İsimleri Eşitle</button>
   </div>
 
-  <div class="gecmis-filtre-satiri" id="gecmisFiltreSatiri">
-    <button class="gecmis-filtre-cip gecmis-filtre-cip--aktif" data-tip="">Tümü</button>
-    <button class="gecmis-filtre-cip" data-tip="siparis" style="--cip-renk:#003a70;" data-tip-kisa="siparis">SİP</button>
-    <button class="gecmis-filtre-cip" data-tip="teklif" style="--cip-renk:#28a745;" data-tip-kisa="teklif">F.TEK</button>
-    <button class="gecmis-filtre-cip" data-tip="numune" style="--cip-renk:#c2185b;" data-tip-kisa="numune">NUM</button>
-    <button class="gecmis-filtre-cip" data-tip="proforma" style="--cip-renk:#e8690a;" data-tip-kisa="proforma">P.FAT</button>
-    <button class="gecmis-filtre-cip" data-tip="beklemede" style="--cip-renk:#a9743b;">⏳ Stok Bekliyor</button>
-    <div id="tarihFiltreYeri"></div>
-  </div>
-
-  <label class="gecmis-beklemede-satir">
-    <input type="checkbox" id="gecmisBeklemedeToggle">
-    <span>⏳ <span data-tip-kisa="stok">B.STK</span> tutarını toplama dahil et</span>
-  </label>
-
-  <div id="gecmisListesi"></div>
-  <p class="bos-mesaj" id="gecmisBos" hidden>Bu müşteriye ait kayıt yok.</p>
+  <div id="islemListesiYeri"></div>
 
 </main>
 
@@ -103,7 +91,7 @@
 <script src="cihaz-isim-zorunlu.js?v=TKP.01.11.26-22:45.1346"></script>
 <script src="ust-bar-davranis.js?v=TKP.06.12.26-18:25.1745"></script>
 <script src="customer-data.js?v=TKP.07.12.26-00:31.1758"></script>
-<script src="reports-data.js?v=TKP.06.12.26-11:00.1730"></script>
+<script src="reports-data.js?v=TKP.07.12.26-01:01.1759"></script>
 <script src="reports-safety-fix.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="vade-takip-data.js?v=TKP.04.12.26-11:08.1710"></script>
 <script src="vade-takip-ui.js?v=TKP.11.11.26-16:29.1574"></script>
@@ -114,7 +102,11 @@
 <script src="yil-secici.js?v=TKP.06.12.26-11:00.1730"></script>
 <script src="tarih-filtre.js?v=TKP.06.12.26-11:00.1730"></script>
 <script src="ortak-yardimci.js?v=TKP.07.12.26-00:31.1758"></script>
-<script src="gecmis-render.js?v=TKP.05.12.26-21:00.1725"></script>
+<script src="ikon-svg.js?v=TKP.06.12.26-17:19.1740"></script>
+<script src="musteri-serit.js?v=TKP.06.12.26-13:01.1733"></script>
+<script src="hareket-tablo.js?v=TKP.06.12.26-17:12.1739"></script>
+<script src="islem-liste.js?v=TKP.07.12.26-01:01.1759"></script>
+<script src="gecmis-render.js?v=TKP.07.12.26-01:01.1759"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet" bu sayfada açık olan müşteriyi hatırlasın diye özelleştirildi. -->
 <script>
   window.BEKLEYEN_ISLEM_AYAR = {

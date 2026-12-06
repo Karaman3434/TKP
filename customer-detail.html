@@ -43,7 +43,8 @@
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
 <link rel="stylesheet" href="customer-style.css?v=TKP.08.11.26-13:14.1505">
-<link rel="stylesheet" href="detail-style.css?v=TKP.11.11.26-15:39.1570">
+<link rel="stylesheet" href="islem-liste-style.css?v=TKP.07.12.26-01:01.1759">
+<link rel="stylesheet" href="detail-style.css?v=TKP.07.12.26-01:01.1759">
 <link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
 <link rel="stylesheet" href="send-style.css?v=TKP.06.12.26-12:32.1731">
 <link rel="stylesheet" href="belge-style.css?v=TKP.06.12.26-12:32.1731">
@@ -144,20 +145,15 @@
 
   </div><!-- /islemlerGizliTetik -->
 
-  <!-- ÜRÜN GEÇMİŞİ — önce ürün listesi, bir ürüne dokununca o ürünün
-       tarih tarih liste fiyatı/iskonto/net fiyat tablosu. -->
-  <div class="tip-secim-overlay" id="urunGecmisiOverlay" hidden>
-    <div class="tip-secim-kutu" style="max-height:80vh; overflow-y:auto;">
-      <div class="tip-secim-baslik" id="urunGecmisiBaslik">📦 Ürün Geçmişi</div>
+  <!-- ÜRÜN GEÇMİŞİ — YENİDEN TASARLANDI (07.12.2026, Abdullah onayı): üstte müşteri kartı, ürünler Tasarım A kartı
+       (solda kaç kez satıldığı, ürün adı + kodlar + son satış, sağda son net fiyat/iskonto). Ürüne dokununca ortak
+       ÜRÜN BİLGİSİ penceresi (islem-liste.js pencereGoster) bu ürünün satışlarıyla açılır. Alttaki Kapat ve
+       "Ürün Listesine Dön" kalktı: pencere üst bardaki ✕ ile kapanır (data-nav-sayfa — Fatura Takip ile aynı). -->
+  <div class="tip-secim-overlay" id="urunGecmisiOverlay" data-nav-sayfa hidden>
+    <div class="tip-secim-kutu ug-sayfa">
+      <div id="urunGecmisiMusteriKart" class="ug-musteri"></div>
+      <div class="ug-baslik"><b id="urunGecmisiBaslik">📦 ÜRÜN GEÇMİŞİ</b><span id="urunGecmisiSayi"></span></div>
       <div id="urunGecmisiListesi"></div>
-      <div id="urunGecmisiDetay" hidden>
-        <button class="ck-duzenle-btn" id="btnUrunGecmisiGeri" style="width:100%; margin-bottom:10px;">‹ Ürün Listesine Dön</button>
-        <div class="data-table-container"><table class="belge-urun-tablo" style="font-size:10px;">
-          <thead><tr><th style='width:25%;'>TARİH</th><th style='width:15%;'>ADET</th><th style='width:18%;'>LİSTE</th><th style='width:20%;'>İSK</th><th style='width:22%;'>NET<span class='belge-net-alt'>BİRİM FİYAT</span></th></tr></thead>
-          <tbody id="urunGecmisiTabloGovde"></tbody>
-        </table></div>
-      </div>
-      <button class="tip-secim-vazgec-btn" id="btnUrunGecmisiKapat">Kapat</button>
     </div>
   </div>
 
@@ -186,7 +182,7 @@
 <script src="customer-data.js?v=TKP.07.12.26-00:31.1758"></script>
 <script src="ikon-svg.js?v=TKP.06.12.26-17:19.1740"></script>
 <script src="musteri-serit.js?v=TKP.06.12.26-13:01.1733"></script>
-<script src="reports-data.js?v=TKP.06.12.26-11:00.1730"></script>
+<script src="reports-data.js?v=TKP.07.12.26-01:01.1759"></script>
 <script src="reports-safety-fix.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="vade-takip-data.js?v=TKP.04.12.26-11:08.1710"></script>
 <script src="vade-takip-ui.js?v=TKP.11.11.26-16:29.1574"></script>
@@ -197,7 +193,9 @@
 <script src="rota-takip.js?v=TKP.21.11.26-21:35.1671"></script>
 <script>document.addEventListener("DOMContentLoaded", function(){ var acEt = new URLSearchParams(window.location.search).get("ac"); RotaTakip.kaydet("customer-detail.html", acEt === "fatura" ? "📄 Fatura ve Ödeme Takip" : acEt === "urun" ? "📦 Ürün Geçmişi" : "📋 İşlemler"); RotaTakip.ciz("rotaSeridi"); });</script>
 <script src="ortak-yardimci.js?v=TKP.07.12.26-00:31.1758"></script>
-<script src="detail-render.js?v=TKP.05.12.26-21:00.1725"></script>
+<script src="hareket-tablo.js?v=TKP.06.12.26-17:12.1739"></script>
+<script src="islem-liste.js?v=TKP.07.12.26-01:01.1759"></script>
+<script src="detail-render.js?v=TKP.07.12.26-01:01.1759"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet" bu sayfada açık olan müşteriyi hatırlasın diye özelleştirildi. -->
 <script>
   window.BEKLEYEN_ISLEM_AYAR = {

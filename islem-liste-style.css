@@ -348,3 +348,8 @@
 #islemlerListesi .sr-kart .sr-tur { cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .08s, filter .08s; }
 #islemlerListesi .sr-kart .sr-tur:active { transform:scale(.95); filter:brightness(.92); }
 #islemlerListesi .sr-kart .sr-firma-h { cursor:default !important; }
+
+/* 07.12.2026: müşteri İşlem Geçmişi (musteriSabit) — arama kutusu yerine başlık + işlem sayısı */
+.il-sabit-baslik{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 4px 0 6px;font-size:13px;letter-spacing:.3px;color:#0d3d8c}
+.il-sabit-baslik b{font-weight:900}
+.il-sabit-baslik span{background:#0d3d8c;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}

@@ -1,5 +1,5 @@
 /*
-  reports-data.js — TKP.06.12.26-11:00.1730
+  reports-data.js — TKP.07.12.26-01:01.1759
   ===============
   TEK görevi: arşiv kayıtlarını ("arsiv/numune|teklif|proforma|siparis") ve
   görevleri ("gorevler") Firebase'den okumak/yazmak. Eski uygulamayla AYNI
@@ -161,6 +161,7 @@ var ReportsData = (function(){
           netFiyat: u.iskBirim!=null?u.iskBirim:(u.listeFiyat||0),
           adet: u.adet||0,
           berta: u.berta||"", abas: u.abas||"", // 10.11.2026: İşlem Geçmişi tablosunda kod gösterimi için
+          dipFiyat: u.dipFiyat||0, kur: k.kur||0, ozelEtiket: u.ozelEtiket||"", // 07.12.2026: Ürün Geçmişi ÜRÜN BİLGİSİ penceresinde prim/TL
           adHam: u.ad || ""
         });
       });
