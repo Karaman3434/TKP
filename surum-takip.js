@@ -3,9 +3,9 @@
    Firebase'e ve diğer uygulama işlevlerine dokunmaz. */
 (function(){
   "use strict";
-  var KAYIT_URL = "surum-kaydi.json?v=TKP.17.11.26-13:31.1658";
+  var KAYIT_URL = "surum-kaydi.json?v=TKP.06.12.26-22:07.1751";
   var CSS_URL = "surum-takip.css?v=TKP.17.11.26-13:31.1658";
-  var YEDEK_SURUM = "TKP.17.11.26-13:31.1658";
+  var YEDEK_SURUM = "TKP.06.12.26-22:07.1751";
   var veri = null;
   var overlay = null;
 
@@ -23,6 +23,14 @@
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     parent.appendChild(a);
+  }
+  // 06.12.2026: "current" alanı güncellenmeyi unutulsa bile menüde HER ZAMAN en yeni
+  // sürüm görünsün — current ve history içinden sıra numarası (sondaki .NNNN) en büyük kayıt seçilir.
+  function siraNo(k){ var m = /\.(\d+)$/.exec(k && k.id || ""); return m ? parseInt(m[1],10) : -1; }
+  function enYeniKayit(json){
+    var en = json && json.current || null;
+    (json && Array.isArray(json.history) ? json.history : []).forEach(function(k){ if(k && k.id && siraNo(k) > siraNo(en)) en = k; });
+    return en;
   }
   function tarihYazi(kayit){
     return kayit && (kayit.dateTime || kayit.timestamp) || "Tarih kaydı yok";
@@ -89,10 +97,12 @@
     if(!veri){
       govde.appendChild(eleman("p","ist-surum-yuklenemedi","Sürüm geçmişi şu anda yüklenemedi. İnternet bağlantısını kontrol edip tekrar deneyin."));
     }else{
-      if(veri.current) kartEkle(govde, veri.current, true);
+      var guncel = enYeniKayit(veri);
+      if(guncel) kartEkle(govde, guncel, true);
       govde.appendChild(eleman("h3","ist-surum-liste-baslik","Önceki güncellemeler"));
-      if(Array.isArray(veri.history) && veri.history.length){
-        veri.history.forEach(function(k){ kartEkle(govde,k,false); });
+      var onceki = Array.isArray(veri.history) ? veri.history.filter(function(k){ return !guncel || k.id !== guncel.id; }) : [];
+      if(onceki.length){
+        onceki.forEach(function(k){ kartEkle(govde,k,false); });
       }else{
         govde.appendChild(eleman("p","ist-surum-yuklenemedi","Henüz önceki sürüm kaydı bulunmuyor."));
       }
@@ -115,7 +125,8 @@
     etiket.addEventListener("keydown",function(ev){
       if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); ac(); }
     });
-    metin(etiket, "İŞ TAKİP • " + (veri && veri.current && veri.current.id || YEDEK_SURUM) + "  ›");
+    var g = veri && enYeniKayit(veri);
+    metin(etiket, "İŞ TAKİP • " + (g && g.id || YEDEK_SURUM) + "  ›");
   }
   function cssYukle(){
     if(document.querySelector('link[data-ist-surum-css="1"]')) return;
@@ -134,8 +145,9 @@
         if(!json || !json.current || !json.current.id) throw new Error("Sürüm kaydı biçimi geçersiz");
         veri = json;
         var etiket = document.getElementById("versiyonEtiketi");
-        if(etiket) metin(etiket, "İŞ TAKİP • " + json.current.id + "  ›");
-        if(window.APP_VERSION !== undefined) window.APP_VERSION = json.current.id;
+        var g = enYeniKayit(json);
+        if(etiket) metin(etiket, "İŞ TAKİP • " + g.id + "  ›");
+        if(window.APP_VERSION !== undefined) window.APP_VERSION = g.id;
       })
       .catch(function(err){
         console.warn("Sürüm geçmişi yüklenemedi:",err);

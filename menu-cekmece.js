@@ -1440,7 +1440,7 @@ window.addEventListener("istakipAuthHazir", function(ev){
 (function(){
   try{
     var s = document.createElement("script");
-    s.src = "surum-takip.js?v=TKP.17.11.26-13:31.1658";
+    s.src = "surum-takip.js?v=TKP.06.12.26-22:07.1751";
     s.async = true;
     document.head.appendChild(s);
   }catch(e){ console.warn("Sürüm geçmişi bileşeni yüklenemedi:", e); }
