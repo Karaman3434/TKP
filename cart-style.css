@@ -1829,24 +1829,38 @@ body.cart-sayfa #musterisizGonderOverlay .tip-siparis{color:#1747a5;background:#
 body.cart-sayfa #musterisizGonderOverlay .tip-teklif{color:#087a35;background:#e7f8ec;}
 body.cart-sayfa #musterisizGonderOverlay .tip-proforma{color:#c46a08;background:#fff2df;}
 body.cart-sayfa #musterisizGonderOverlay .tip-numune{color:#b51c70;background:#fff0f7;}
-/* 06.12.2026 (Abdullah isteği) — İŞLEM HAREKET popup'ı program tasarımında (Müşteri İşlemleri / cari kart ile aynı dil):
-   lacivert başlık; her tür beyaz satır = renkli kare ikon (ikon-svg.js) + BÜYÜK HARF tam ad (tür seçicisinde kısa kod yok — tip-etiketleri.js kuralı).
+/* 06.12.2026 (Abdullah isteği) — İŞLEM HAREKET popup'ı program tasarımında, YATAY (programdaki diğer pencereler gibi
+   kenardan kenara; Gönder tuşunun altından başlar). Lacivert başlık şeridi (ikon + ad + ✕); altında 2×2 ızgara:
+   her tür beyaz kutu = renkli kare ikon (ikon-svg.js) + BÜYÜK HARF tam ad (tür seçicisinde kısa kod yok — tip-etiketleri.js).
    Renkler: Sipariş mavi, Fiyat Teklifi yeşil, Proforma turuncu, Numune mor-pembe. */
-body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-popup{gap:6px !important;padding:10px 9px 9px !important;border:2px solid #073B70 !important;border-radius:16px !important;}
-body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ok{border-top-width:2px !important;border-left-width:2px !important;border-color:#073B70 !important;}
-body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-baslik{min-height:38px;margin:0 0 2px;border-radius:10px;background:#073B70;font-size:clamp(15px,4vw,18px);font-weight:900;letter-spacing:.6px;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-popup{
+  left:0 !important;right:0 !important;width:auto !important;min-width:0 !important;max-width:none !important;
+  max-height:calc(100dvh - 110px);gap:0 !important;padding:0 0 10px !important;
+  border:0 !important;border-top:0 !important;border-bottom:3px solid #073B70 !important;border-radius:0 !important;overflow:visible;
+  box-shadow:0 10px 24px rgba(0,0,0,.25) !important;
+}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ok{top:-9px;width:18px;height:18px;background:#073B70;border:0 !important;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-baslik{
+  position:relative;z-index:3;justify-content:flex-start;gap:10px;min-height:46px;margin:0 0 10px;padding:0 6px 0 14px;border-radius:0;
+  background:#073B70;font-size:16px;font-weight:800;letter-spacing:.3px;
+}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-baslik-ikon{flex:none;width:22px;height:22px;color:#fff;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-baslik-ad{flex:1;min-width:0;text-align:left;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-kapat{flex:none;width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:#fff;font-family:inherit;font-size:22px;font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-kapat:active{background:rgba(255,255,255,.16);}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-izgara{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px;}
 body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-secim{
-  grid-template-columns:34px minmax(0,1fr) !important;justify-items:start;gap:9px;min-height:48px;padding:6px 8px 6px 6px;
-  border:1.5px solid #cbd7e4;border-radius:11px;background:#fff !important;color:#14243a !important;
-  font-size:clamp(13.5px,3.6vw,15.5px);font-weight:850;text-align:left;box-shadow:0 1px 2px rgba(7,59,112,.08);
+  grid-template-columns:34px minmax(0,1fr) !important;justify-items:start;gap:9px;min-height:56px;padding:6px 8px 6px 7px;
+  border:1.5px solid #cbd7e4;border-radius:12px;background:#fff !important;color:#14243a !important;
+  font-size:clamp(13px,3.6vw,15.5px);font-weight:850;text-align:left;box-shadow:0 1px 2px rgba(7,59,112,.08);
 }
 body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ikon{width:34px;height:34px;box-sizing:border-box;padding:7px;border-radius:9px;background:var(--mh-renk);color:#fff;font-size:0;}
 body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ikon svg{stroke-width:2.2;}
 body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ad{min-width:0;line-height:1.15;color:#14243a;}
-body.cart-sayfa #musterisizGonderOverlay .tip-siparis{--mh-renk:#1257c7;--mh-zemin:#e3edfc;}
-body.cart-sayfa #musterisizGonderOverlay .tip-teklif{--mh-renk:#169a4c;--mh-zemin:#e2f6ea;}
-body.cart-sayfa #musterisizGonderOverlay .tip-proforma{--mh-renk:#e8820c;--mh-zemin:#fdefdc;}
-body.cart-sayfa #musterisizGonderOverlay .tip-numune{--mh-renk:#b51c70;--mh-zemin:#fbe4f0;}
+body.cart-sayfa #musterisizGonderOverlay .tip-siparis{--mh-renk:#1257c7;}
+body.cart-sayfa #musterisizGonderOverlay .tip-teklif{--mh-renk:#169a4c;}
+body.cart-sayfa #musterisizGonderOverlay .tip-proforma{--mh-renk:#e8820c;}
+body.cart-sayfa #musterisizGonderOverlay .tip-numune{--mh-renk:#b51c70;}
 body.cart-sayfa #musterisizOnizlemeTablo.musterisiz-gorsel-kaynak{
   position:fixed !important;
   left:-10000px !important;
@@ -1863,16 +1877,13 @@ body.cart-sayfa #musterisizOnizlemeTablo.musterisiz-gorsel-kaynak{
   z-index:-1 !important;
 }
 @media (max-width:380px){
-  body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-popup{
-    min-width:0;
-    width:52vw !important;
-    min-width:200px !important;
-    max-width:288px !important;
-  }
+  /* 06.12.2026: popup artık kenardan kenara (yatay) — dar ekranda da tam genişlik; eski 52vw/288px sınırı kaldırıldı. */
   body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-secim{
-    grid-template-columns:34px minmax(0,1fr);
-    font-size:14px;
+    grid-template-columns:30px minmax(0,1fr) !important;
+    gap:7px;
+    font-size:13.5px;
   }
+  body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ikon{width:30px;height:30px;padding:6px;}
 }
 
 /* 23.11.2026 — Sepet Hesapla cari şeridi: müşteri kodu kırmızı, %20 daha küçük,

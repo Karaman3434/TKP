@@ -1123,18 +1123,17 @@ function musterisizHareketPopupKonumla(){
   var popup = document.getElementById("musterisizHareketPopup");
   var gonder = document.querySelector(".ub-btn--gonder");
   if(!overlay || !popup) return;
+  // 06.12.2026 (Abdullah: "programdaki tüm popuplar yatay"): diğer pencereler gibi kenardan kenara; Gönder tuşunun hemen
+  // altından başlar, balon oku Gönder'in ortasını gösterir.
   var ekranGenisligi = document.documentElement.clientWidth || window.innerWidth;
-  // 16.11.2026: Abdullah isteğiyle popup genişliği önceki ölçüden %20 küçültüldü.
-  var genislik = Math.min(Math.max(ekranGenisligi * 0.52, 200), 288);
-  popup.style.width = genislik + "px";
-  var sol = 8, ust = 150, okSol = genislik - 58;
+  var ust = 96, okSol = ekranGenisligi - 60;
   if(gonder){
     var r = gonder.getBoundingClientRect();
-    sol = Math.max(8, Math.min(r.left + r.width/2 - genislik/2, ekranGenisligi - genislik - 8));
-    ust = Math.min(r.bottom + 12, window.innerHeight - 270);
-    okSol = Math.max(24, Math.min(r.left + r.width/2 - sol - 14, genislik - 48));
+    ust = r.bottom + 10;
+    okSol = Math.max(24, Math.min(r.left + r.width/2 - 11, ekranGenisligi - 34));
   }
-  popup.style.left = sol + "px";
+  popup.style.left = "0px";
+  popup.style.width = "";
   popup.style.top = Math.max(8, ust) + "px";
   popup.style.setProperty("--hareket-ok-sol", okSol + "px");
 }
@@ -1344,6 +1343,8 @@ document.addEventListener("DOMContentLoaded", function(){
       hareketOverlay.querySelectorAll("[data-ikon]").forEach(function(s){ s.innerHTML = IkonSvg.svg(s.getAttribute("data-ikon")); });
     }
     if(typeof TipEtiket !== "undefined" && TipEtiket.uygula) TipEtiket.uygula(hareketOverlay);
+    var hareketKapat = document.getElementById("musterisizHareketKapat");
+    if(hareketKapat) hareketKapat.addEventListener("click", function(){ hareketOverlay.hidden = true; });
     hareketOverlay.querySelectorAll("[data-islem-tipi]").forEach(function(btn){
       btn.addEventListener("click", function(){
         musterisizHareketSec(this.getAttribute("data-islem-tipi"));
