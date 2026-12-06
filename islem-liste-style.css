@@ -258,3 +258,85 @@
 /* 04.12.2026: Ürün Bilgisi penceresi artık Shadow DOM içinde çizilir; stili islem-liste.js içinde (ILPOP_KENDI_CSS) ve Belge Önizleme stil dosyalarındadır.
    Dış katman: koyu arka plan. */
 .il-pop-dim { position:fixed; inset:0; z-index:100000; background:rgba(8,20,45,.58); }
+
+/* =====================================================================================================
+   SATIR TASARIMI A (06.12.2026, Abdullah onayı — "Tasarım A, kutucuklu")
+   Solda büyük renkli tür kutusu; sağda müşteri (+ küçük konum), EURO (mavi) | TL (kırmızı) | PRİM (yeşil) kutucukları,
+   altta tek satır ROTA. Her işlem ayrı beyaz kart. Son İşlemler / Satış Listesi / Ay Detay / Kaçan Satışlar ortak.
+   ===================================================================================================== */
+#islemlerListesi .sr-liste-kutu { display:flex; flex-direction:column; gap:6px; background:transparent !important; }
+#islemlerListesi .sr-satir.sr-kart {
+  display:flex !important; gap:9px; align-items:stretch; min-height:0;
+  padding:8px !important; margin:0 !important; cursor:default;
+  background:#fff !important; border:0 !important; border-radius:11px !important;
+  box-shadow:0 1px 2px rgba(7,59,112,.12), 0 0 0 1px #e3e9f1;
+}
+#islemlerListesi .sr-satir.sr-kart.sr-satir--beklemede { background:#fdf8ef !important; }
+#islemlerListesi .sr-kart .sr-tur {
+  flex:0 0 52px; border-radius:9px; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-weight:900; font-size:13px; line-height:1.1; text-align:center; letter-spacing:.2px;
+}
+#islemlerListesi .sr-kart .sr-tur small { font-size:8.5px; font-weight:700; opacity:.92; margin-top:2px; letter-spacing:0; }
+#islemlerListesi .sr-kart .sr-govde { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
+#islemlerListesi .sr-kart .sr-ad-satir { display:flex; align-items:baseline; gap:6px; min-width:0; white-space:nowrap; }
+#islemlerListesi .sr-kart .sr-firma-h {
+  flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-size:14.5px !important; font-weight:800 !important; color:#14243a !important; line-height:1.2;
+}
+#islemlerListesi .sr-kart .sr-firma-h .mk-kod,
+#islemlerListesi .sr-kart .sr-firma-h b { color:#c8202a !important; font-weight:900 !important; }
+#islemlerListesi .sr-kart .sr-konum-h {
+  flex:0 10 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-size:11px !important; font-weight:600; color:#8a95a8 !important;
+}
+#islemlerListesi .sr-kart .sr-kutular { display:flex; gap:4px; }
+#islemlerListesi .sr-kart .sr-kv {
+  flex:1 1 0; min-width:0; border:1px solid #cbd7e4; border-radius:7px; padding:2px 3px 3px; text-align:center; background:#fff;
+}
+#islemlerListesi .sr-kart .sr-kv--eur { flex-grow:1.15; }
+#islemlerListesi .sr-kart .sr-kv > span { display:block; font-size:8.5px; font-weight:900; letter-spacing:.3px; line-height:1.2; opacity:.8; }
+#islemlerListesi .sr-kart .sr-kv b,
+#islemlerListesi .sr-kart .sr-kv .sr-tutar-h b {
+  display:block; font-size:14.5px; font-weight:900; line-height:1.2; white-space:nowrap; overflow:hidden; letter-spacing:-.2px;
+}
+#islemlerListesi .sr-kart .sr-tutar-h { color:inherit !important; }
+#islemlerListesi .sr-kart .sr-kv--eur { color:#0b4fb8; }
+#islemlerListesi .sr-kart .sr-kv--tl { color:#c8202a; }
+#islemlerListesi .sr-kart .sr-kv--prim { color:#0a7a37; }
+#islemlerListesi .sr-kart .sr-kv b.sr-kv-yok { color:#c0c7d2 !important; }
+#islemlerListesi .sr-kart .sr-kv b.sr-kv-yazi { font-size:12px; color:#b45a00; }
+#islemlerListesi .sr-kart .sr-rota-satir {
+  display:flex; align-items:center; gap:4px; white-space:nowrap; overflow:hidden; min-width:0;
+  font-size:10.5px; font-weight:800; color:#5b6b7e;
+}
+#islemlerListesi .sr-kart .sr-rota-et { font-size:9px; font-weight:900; color:#8a95a8; letter-spacing:.4px; margin-right:2px; }
+#islemlerListesi .sr-kart .sr-rh { flex:none; border-radius:999px; padding:1px 7px; font-weight:900; font-size:10px; line-height:1.5; }
+#islemlerListesi .sr-kart .sr-rh--kacan { color:#a32d2d; background:#fdecea; }
+#islemlerListesi .sr-kart .sr-rh--rvz { color:#b45a00; background:#fff1d6; }
+#islemlerListesi .sr-kart .sr-rh--bak { color:#7a4a00; background:#fff6df; }
+#islemlerListesi .sr-kart .sr-ro { flex:none; color:#9aa6b6; }
+#islemlerListesi .sr-kart .sr-kanal { display:inline-flex; align-items:center; gap:3px; font-weight:700; color:#5b6b7e; }
+#islemlerListesi .sr-kart .sr-kanal i {
+  font-style:normal; display:inline-flex; width:14px; height:14px; border-radius:4px; color:#fff;
+  font-size:9px; font-weight:900; align-items:center; justify-content:center;
+}
+/* gün şeridi: işlem sayısı + günün TL toplamı */
+#islemlerListesi .sr-grup-baslik { margin:10px 0 6px !important; }
+#islemlerListesi .sr-grup-baslik .sr-gun-say { font-size:11px; font-weight:700; opacity:.8; margin-left:6px; }
+#islemlerListesi .sr-grup-baslik span.sr-gun-top { height:auto !important; line-height:1.2 !important; gap:8px; align-items:baseline !important; }
+#islemlerListesi .sr-grup-baslik .sr-gun-tl { font-size:11.5px; font-weight:800; color:#ffb3b8; }
+@media (max-width:380px){
+  #islemlerListesi .sr-kart .sr-tur { flex-basis:46px; font-size:12px; }
+  #islemlerListesi .sr-kart .sr-kv b,
+  #islemlerListesi .sr-kart .sr-kv .sr-tutar-h b { font-size:13px; }
+  #islemlerListesi .sr-kart .sr-firma-h { font-size:13.5px !important; }
+}
+#islemlerListesi .sr-kart .sr-kv .sr-tutar-h {
+  display:block !important; width:auto !important; min-width:0 !important; margin:0 !important; padding:0 !important;
+  text-align:center !important; justify-content:center !important; font-size:inherit !important; background:none !important;
+}
+#islemlerListesi .sr-grup-baslik > span { white-space:nowrap; }
+@media (max-width:400px){
+  #islemlerListesi .sr-grup-baslik span.sr-gun-top { flex-direction:column !important; align-items:flex-end !important; gap:1px !important; }
+  #islemlerListesi .sr-grup-baslik .sr-gun-tl { font-size:10.5px; line-height:1.1; }
+}

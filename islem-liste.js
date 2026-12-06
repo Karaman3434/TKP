@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.06.12.26-11:00.1730
+  islem-liste.js — TKP.06.12.26-20:42.1747
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -47,14 +47,6 @@
 var IslemListesi = (function(){
 
   // ---- Satır görünümü (Son İşlemler tasarımı — standart) ----------------
-  var TIP_META = {
-    siparis:  {rozet:TipEtiket.kisa.siparis,    rozetBg:"#a8c5e1", rozetRenk:"#0c447c", serit:"#185fa5"},
-    teklif:   {rozet:TipEtiket.kisa.teklif,    rozetBg:"#aadebb", rozetRenk:"#0c5b4b", serit:"#28a745"},
-    proforma: {rozet:TipEtiket.kisa.proforma,    rozetBg:"#f8bf92", rozetRenk:"#7e3a06", serit:"#e8690a"},
-    numune:   {rozet:TipEtiket.kisa.numune,    rozetBg:"#eba7c0", rozetRenk:"#790e3d", serit:"#c2185b"}
-  };
-  var RVZ_META = {rozet:"RVZ", rozetBg:"#e6c3a2", rozetRenk:"#714309", serit:"#b7601f"};
-  var KACAN_META = {rozet:"KAÇTI", rozetBg:"#fdecea", rozetRenk:"#a32d2d", serit:"#c0392b"};
   var KANAL_HARF = {mail:"M", whatsapp:"W"};
   var KANAL_RENK = {mail:"#185fa5", whatsapp:"#128C7E"};
   var GUNLER = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
@@ -95,43 +87,6 @@ var IslemListesi = (function(){
     var d = new Date(ts);
     return String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0") + "." + d.getFullYear() + " • " + GUNLER[d.getDay()];
   }
-  function rozetMeta(k){
-    if(k.durum === "kacan") return KACAN_META;
-    if(k.revizeZamani) return RVZ_META;
-    return TIP_META[k.tip] || TIP_META.siparis;
-  }
-  function kanalHarfHTML(kanal){
-    if(!kanal || !KANAL_HARF[kanal]) return "";
-    return "<span class='sr-kanal-harf' style='color:" + KANAL_RENK[kanal] + ";'>" + KANAL_HARF[kanal] + "</span>";
-  }
-  function tutarHucreHTML(k){
-    if(k._beklemede) return "<span class='sr-durum-ek sr-durum-ek--beklemede'>⏳ " + TipEtiket.kisa.stok + "</span>";
-    // BAKİYELİ SİPARİŞ (08.11.2026, Abdullah): sevk edilen/faturalanan kısım SATIŞTIR —
-    // tutar normal görünür; "bu siparişte bekleyen de var" bilgisi tutarın önünde
-    // küçük "📦 B.BAK" ibaresiyle verilir (eskiden tutarın yerine geçiyordu, satış
-    // yokmuş gibi görünüyordu).
-    var bakiyeIbaresi = k._bakiye ? "<span class='sr-durum-ek sr-durum-ek--bakiye' title='Bu siparişte bekleyen bakiye var'>📦 " + TipEtiket.kisa.bakiye + "</span>" : "";
-    // "İşlem tutarı bulunmayan satırlara tutar uydurma." (referans talimatı)
-    if(k._tutar > 0) return bakiyeIbaresi + fmt(k._tutar) + " €";
-    return bakiyeIbaresi || "<span class='sr-tutar-yok'>—</span>";
-  }
-  // Belge önizlemesiyle birebir prim hesabı: her ürün satırının primi,
-  // kaydedilmiş belge kuru ile ayrı ayrı TL'ye çevrilip yuvarlanır; sonra toplanır.
-  function primSatiriHTML(k){
-    if(!k || k.tip !== "siparis" || k._beklemede) return "";
-    var kur = Number(k._kur || k.kur || 0);
-    if(!(kur > 0)) return "";
-    var primTl = (k.urunler||[]).reduce(function(toplam,u){
-      var adet = u.adet || 0;
-      var netBirim = u.iskBirim !== undefined ? u.iskBirim : (u.listeFiyat || 0);
-      var mk = netBirim - (u.dipFiyat || 0);
-      var prim = ((u.iskonto || 0) > 60) ? 0 : mk * adet * 0.22;
-      var satirPrimTl = Math.round(prim * kur);
-      return toplam + (satirPrimTl > 0 ? satirPrimTl : 0);
-    },0);
-    if(!(primTl > 0)) return "";
-    return "<div class='sr-prim-satir'><span class='sr-prim-etiket'>PRİM</span><span class='sr-prim-tutar'>" + primTl.toLocaleString("tr-TR") + " TL</span></div>";
-  }
   // ---- SATIR TASARIMI v3 (03.11.2026, Abdullah onayı — mockup "iki satır,
   // rota toplama bitişik"): 1. satır "MÜŞTERİ - İlçe / İL" (tek satır, alt
   // satıra inmez), 2. satır sağa yaslı İŞLEM ROTASI + tutar: her aşama
@@ -150,25 +105,6 @@ var IslemListesi = (function(){
     if(p.length >= 2 && AY_NO[p[1]]) return ikiHane(parseInt(p[0],10)) + "." + ikiHane(AY_NO[p[1]]);
     return "";
   }
-  function asamaKutusuHTML(tip, durumMeta, revizeSayisi){
-    var m = durumMeta || TIP_META[tip] || TIP_META.siparis;
-    var kutuStil = "background:" + m.rozetBg + ";color:" + m.rozetRenk + ";";
-    if(revizeSayisi > 0){
-      return "<span class='sr-kd sr-kd--rvz' style='" + kutuStil + "'><i>" + m.rozet + "</i><i class='sr-kd-r'>R" + (revizeSayisi > 1 ? revizeSayisi : "") + "</i></span>";
-    }
-    return "<span class='sr-kd' style='" + kutuStil + "'>" + m.rozet + "</span>";
-  }
-  function rotaHTML(k){
-    var parcalar = [];
-    (k.rota || []).forEach(function(r){
-      if(!r || !TIP_META[r.tip]) return;
-      parcalar.push("<span class='sr-as'><small>" + tarihGunAy(r.tarih) + "</small>" + asamaKutusuHTML(r.tip, null, 0) + "</span>");
-    });
-    var kacanMi = k.durum === "kacan";
-    var revizeSayisi = (!kacanMi && k.revizeZamani) ? Math.max(1, (k.revizeGecmisi || []).length) : 0;
-    parcalar.push("<span class='sr-as sr-as--son'><small>" + tarihGunAy(k.ts) + "</small>" + asamaKutusuHTML(k.tip, kacanMi ? KACAN_META : null, revizeSayisi) + "</span>");
-    return parcalar.join("<span class='sr-ay'>&#8250;</span>");
-  }
   // TL KARŞILIĞI (04.11.2026, Abdullah onayı — "Euro toplamın üst satırına
   // kırmızı TL"): 1. satırın sağında, Euro toplamın hemen üstünde. Kur =
   // kaydın KENDİ kuru (k._kur; revize edilmişse revize anındaki kur, kuru
@@ -183,45 +119,92 @@ var IslemListesi = (function(){
     var v = parseFloat(k.kdv);
     return isNaN(v) ? 20 : v;
   }
-  function tlHucreHTML(k, kdvDahilGoster, ozelEtiket, ozelParaBirimi){
-    if(k._beklemede || !(k._tutar > 0) || !(k._tl > 0)) return "";
-    // _tl, kaydın kendi kuru ile hesaplanan KDV hariç net TL karşılığıdır.
-    var tutarTl = kdvDahilGoster === false ? k._tl : k._tl * (1 + kdvOrani(k) / 100);
-    var etiketsizOzelGosterim = ozelEtiket === false;
-    var etiket = etiketsizOzelGosterim ? "" : (ozelEtiket || (kdvDahilGoster === false ? "KDV'SİZ" : "KDV'Lİ"));
-    var paraBirimi = ozelParaBirimi || "₺";
-    var sayiVeBirim = Math.round(tutarTl).toLocaleString("tr-TR") + " " + paraBirimi;
-    var icerik = etiketsizOzelGosterim
-      ? sayiVeBirim
-      : (ozelEtiket ? etiket + " " + sayiVeBirim : sayiVeBirim + " <small class='sr-tl-kdv-et'>" + etiket + "</small>");
-    return "<span class='sr-tl-kdv'>" + (etiketsizOzelGosterim ? icerik : "(" + icerik + ")") + "</span>";
+  // ---- SATIR TASARIMI A (06.12.2026, Abdullah onayı — "Tasarım A, kutucuklu"):
+  //   solda BÜYÜK renkli tür kutusu (SİP / F.TEK / P.FAT / NUM, kaçan: KAÇTI), sağda 1. satır müşteri (+ küçük konum),
+  //   2. satır kutucuklar EURO (mavi) | TL (kırmızı, işlemin kendi kuruyla) | PRİM (yeşil), 3. satır ROTA:
+  //   aşamalar (tarih + kod) › … + REVİZE + B.BAK + gönderim kanalı (WhatsApp / Mail).
+  //   Sınıflar korunur: .sr-satir (data-i) ve .sr-firma-h (dokununca ürün penceresi), .sr-tutar-h (eski stil kancaları).
+  var YENI_TUR = {
+    siparis:  {k:TipEtiket.kisa.siparis,  ad:"Sipariş",  renk:"#1257c7", zemin:"#e3edfc"},
+    teklif:   {k:TipEtiket.kisa.teklif,   ad:"Teklif",   renk:"#169a4c", zemin:"#e2f6ea"},
+    proforma: {k:TipEtiket.kisa.proforma, ad:"Proforma", renk:"#e8820c", zemin:"#fdefdc"},
+    numune:   {k:TipEtiket.kisa.numune,   ad:"Numune",   renk:"#b51c70", zemin:"#fbe4f0"}
+  };
+  var KANAL_AD = {whatsapp:"WhatsApp", mail:"Mail"};
+  function primTlHesapla(k){
+    if(!k || k.tip !== "siparis" || k._beklemede) return 0;
+    var kur = Number(k._kur || k.kur || 0);
+    if(!(kur > 0)) return 0;
+    return (k.urunler||[]).reduce(function(toplam,u){
+      var adet = u.adet || 0;
+      var netBirim = u.iskBirim !== undefined ? u.iskBirim : (u.listeFiyat || 0);
+      var mk = netBirim - (u.dipFiyat || 0);
+      var prim = ((u.iskonto || 0) > 60) ? 0 : mk * adet * 0.22;
+      var satirPrimTl = Math.round(prim * kur);
+      return toplam + (satirPrimTl > 0 ? satirPrimTl : 0);
+    },0);
   }
-  function satirHTML(k, i, primSatiriGoster, kdvDahilGoster, tlGosterimEtiketi, tlParaBirimi, euroTutarRengi, hareketleriTutaraYasla){
-    var m = rozetMeta(k);
-    return "<div class='sr-satir" + (k._beklemede ? " sr-satir--beklemede" : "") + "' data-i='" + i + "' style='border-left-color:" + m.serit + ";'>"
-      + "<div class='sr-ust'>"
-      +   "<div class='sr-firma-h'>" + (k.transactionCustomerInfo && k.transactionCustomerInfo.musteriAdi ? ((k.transactionCustomerInfo.musteriKodu||k.musteriId) ? "<b class='mk-kod' style='color:#c0392b;font-weight:700;'>" + htmlEsc(k.transactionCustomerInfo.musteriKodu||k.musteriId) + "</b> - " : "") + htmlEsc(k.transactionCustomerInfo.musteriAdi) : (typeof CustomerData !== "undefined" && CustomerData.kodAdHtml ? CustomerData.kodAdHtml(k.musteriId, k.musteri) : htmlEsc(k.musteri||""))) + "</div>"
-      +   "<div class='sr-konum-h'>" + htmlEsc(k.transactionCustomerInfo ? [k.transactionCustomerInfo.ilce,k.transactionCustomerInfo.sehir].filter(Boolean).join(" / ") : (k.sehir||"")) + "</div>"
+  function tlDeger(k, kdvDahilGoster){
+    if(k._beklemede || !(k._tutar > 0) || !(k._tl > 0)) return 0;
+    return kdvDahilGoster === false ? k._tl : k._tl * (1 + kdvOrani(k) / 100);
+  }
+  function rotaHapHTML(tip, tarih){
+    var m = YENI_TUR[tip] || YENI_TUR.siparis;
+    return "<span class='sr-rh' style='color:" + m.renk + ";background:" + m.zemin + ";'>" + htmlEsc(m.k) + (tarih ? " " + tarih : "") + "</span>";
+  }
+  function yeniRotaHTML(k){
+    var p = [];
+    (k.rota || []).forEach(function(r){ if(r && YENI_TUR[r.tip]) p.push(rotaHapHTML(r.tip, tarihGunAy(r.tarih))); });
+    var kacanMi = k.durum === "kacan";
+    p.push(kacanMi ? "<span class='sr-rh sr-rh--kacan'>KAÇTI " + tarihGunAy(k.ts) + "</span>" : rotaHapHTML(k.tip, tarihGunAy(k.ts)));
+    var h = p.join("<span class='sr-ro'>&#8250;</span>");
+    if(!kacanMi && k.revizeZamani){
+      var rs = Math.max(1, (k.revizeGecmisi || []).length);
+      h += "<span class='sr-rh sr-rh--rvz'>REVİZE" + (rs > 1 ? " " + rs : "") + "</span>";
+    }
+    if(k._bakiye) h += "<span class='sr-rh sr-rh--bak' title='Bu siparişte bekleyen bakiye var'>📦 " + TipEtiket.kisa.bakiye + "</span>";
+    if(k.kanal && KANAL_HARF[k.kanal]){
+      h += "<span class='sr-ro'>·</span><span class='sr-kanal'><i style='background:" + KANAL_RENK[k.kanal] + ";'>" + KANAL_HARF[k.kanal] + "</i>" + KANAL_AD[k.kanal] + "</span>";
+    }
+    return "<div class='sr-rota-satir'><span class='sr-rota-et'>ROTA</span>" + h + "</div>";
+  }
+  function satirHTML(k, i, primSatiriGoster, kdvDahilGoster){
+    var kacanMi = k.durum === "kacan";
+    var m = YENI_TUR[k.tip] || YENI_TUR.siparis;
+    var kutuRenk = kacanMi ? "#c0392b" : m.renk;
+    var musteri = k.transactionCustomerInfo && k.transactionCustomerInfo.musteriAdi
+      ? ((k.transactionCustomerInfo.musteriKodu||k.musteriId) ? "<b class='mk-kod'>" + htmlEsc(k.transactionCustomerInfo.musteriKodu||k.musteriId) + "</b> " : "") + htmlEsc(k.transactionCustomerInfo.musteriAdi)
+      : (typeof CustomerData !== "undefined" && CustomerData.kodAdHtml ? CustomerData.kodAdHtml(k.musteriId, k.musteri) : htmlEsc(k.musteri||""));
+    var konum = k.transactionCustomerInfo ? [k.transactionCustomerInfo.ilce,k.transactionCustomerInfo.sehir].filter(Boolean).join(" / ") : (k.sehir||"");
+    var euro;
+    if(k._beklemede) euro = "<b class='sr-kv-yazi'>⏳ " + TipEtiket.kisa.stok + "</b>";
+    else euro = k._tutar > 0 ? "<b>" + fmt(k._tutar) + " €</b>" : "<b class='sr-kv-yok'>—</b>";
+    var tl = tlDeger(k, kdvDahilGoster);
+    var prim = primTlHesapla(k);
+    return "<div class='sr-satir sr-kart" + (k._beklemede ? " sr-satir--beklemede" : "") + (kacanMi ? " sr-kart--kacan" : "") + "' data-i='" + i + "'>"
+      + "<div class='sr-tur' style='background:" + kutuRenk + ";'>" + (kacanMi ? "KAÇTI<small>" + htmlEsc(m.k) + "</small>" : htmlEsc(m.k) + "<small>" + m.ad + "</small>") + "</div>"
+      + "<div class='sr-govde'>"
+      +   "<div class='sr-ad-satir'><span class='sr-firma-h'>" + musteri + "</span>" + (konum ? "<span class='sr-konum-h'>" + htmlEsc(konum) + "</span>" : "") + "</div>"
+      +   "<div class='sr-kutular'>"
+      +     "<div class='sr-kv sr-kv--eur'><span>EURO</span><div class='sr-tutar-h'>" + euro + "</div></div>"
+      +     "<div class='sr-kv sr-kv--tl'><span>TL</span>" + (tl > 0 ? "<b>" + Math.round(tl).toLocaleString("tr-TR") + " TL</b>" : "<b class='sr-kv-yok'>—</b>") + "</div>"
+      +     (primSatiriGoster ? "<div class='sr-kv sr-kv--prim'><span>PRİM</span>" + (prim > 0 ? "<b>" + prim.toLocaleString("tr-TR") + " TL</b>" : "<b class='sr-kv-yok'>—</b>") + "</div>" : "")
+      +   "</div>"
+      +   yeniRotaHTML(k)
       + "</div>"
-      + "<div class='sr-alt'" + (hareketleriTutaraYasla ? " data-hareket-tutara-yasla='1'" : "") + ">"
-      +   (hareketleriTutaraYasla
-          ? "<div class='sr-hareket-grup'>" + kanalHarfHTML(k.kanal) + (primSatiriGoster ? primSatiriHTML(k) : "") + "<div class='sr-rota'>" + rotaHTML(k) + "</div></div>"
-          : (primSatiriGoster ? primSatiriHTML(k) : "") + "<div class='sr-rota'>" + rotaHTML(k) + "</div>")
-      +   "<div class='sr-tm'>" + (hareketleriTutaraYasla ? "" : kanalHarfHTML(k.kanal)) + "<div class='sr-tutar-h'" + (euroTutarRengi ? " style='color:" + euroTutarRengi + ";'" : "") + ">" + tutarHucreHTML(k) + "</div>" + tlHucreHTML(k, kdvDahilGoster, tlGosterimEtiketi, tlParaBirimi) + "</div>"
-      + "</div>"
-      + "<div class='sr-ok-h'>&#8250;</div>"
       + "</div>";
   }
-  function gruplaHTML(kayitlar, toplamaBeklemedeDahil, primSatiriGoster, kdvDahilGoster, tlGosterimEtiketi, tlParaBirimi, euroTutarRengi, hareketleriTutaraYasla){
+  function gruplaHTML(kayitlar, toplamaBeklemedeDahil, primSatiriGoster, kdvDahilGoster){
     var gruplar = [], harita = {};
     kayitlar.forEach(function(k, i){
       var a = gunAnahtari(k.ts);
       if(!harita[a]){ harita[a] = {ts:k.ts, satirlar:[], toplam:0}; gruplar.push(harita[a]); }
-      harita[a].satirlar.push(satirHTML(k, i, primSatiriGoster, kdvDahilGoster, tlGosterimEtiketi, tlParaBirimi, euroTutarRengi, hareketleriTutaraYasla));
-      if(!k._beklemede || toplamaBeklemedeDahil) harita[a].toplam += k._tutar;
+      harita[a].satirlar.push(satirHTML(k, i, primSatiriGoster, kdvDahilGoster));
+      if(!k._beklemede || toplamaBeklemedeDahil){ harita[a].toplam += k._tutar; harita[a].tl = (harita[a].tl||0) + tlDeger(k, kdvDahilGoster); }
     });
     return gruplar.map(function(g){
-      return "<div class='sr-grup-baslik'><span>" + gunBasligi(g.ts) + "</span><span>" + fmt(g.toplam) + " €</span></div>"
+      // 06.12.2026 (Tasarım A): gün şeridinde işlem sayısı ve günün TL toplamı (her işlem kendi kuruyla)
+      return "<div class='sr-grup-baslik'><span>" + gunBasligi(g.ts) + "<small class='sr-gun-say'>" + g.satirlar.length + " işlem</small></span><span class='sr-gun-top'>" + fmt(g.toplam) + " €" + (g.tl > 0 ? "<small class='sr-gun-tl'>" + Math.round(g.tl).toLocaleString("tr-TR") + " TL</small>" : "") + "</span></div>"
         + "<div class='sr-liste-kutu'>" + g.satirlar.join("") + "</div>";
     }).join("");
   }
@@ -363,7 +346,9 @@ var IslemListesi = (function(){
           else us.appendChild(n.cloneNode(true));
         });
         var ek = document.createElement("style");
-        ek.textContent = ".sr-grup-baslik{justify-content:center !important;text-align:center;} .sr-grup-baslik span:last-child{display:none !important;} .sr-ok-h{display:none !important;} #islemlerListesi .sr-satir{grid-template-columns:minmax(0,1fr) !important;cursor:default !important;} #islemlerListesi .sr-firma-h{cursor:default !important;} .si-liste-kutu{margin:0 !important;padding:0 !important;} .sr-liste-kutu{margin-bottom:0 !important;} #islemlerListesi{background:transparent;} :host{display:block;}";
+        // 06.12.2026 (Abdullah): pencerede tutarlar zaten ürün tablosunda/GENEL TOPLAM'da var → üst kartta yalnız tür kutusu,
+        // müşteri, rota (aşama + tarih) ve gün şeridinde tarih; EURO/TL/PRİM kutucukları ve "n işlem" gizli.
+        ek.textContent = "#islemlerListesi .sr-kart .sr-kutular{display:none !important;} .sr-gun-say{display:none !important;} #islemlerListesi .sr-kart .sr-tur{flex-basis:56px !important;min-height:44px;} #islemlerListesi .sr-kart .sr-govde{justify-content:center;gap:5px !important;} .sr-grup-baslik{justify-content:center !important;text-align:center;} .sr-grup-baslik span:last-child{display:none !important;} .sr-ok-h{display:none !important;} #islemlerListesi .sr-satir{grid-template-columns:minmax(0,1fr) !important;cursor:default !important;} #islemlerListesi .sr-firma-h{cursor:default !important;} .si-liste-kutu{margin:0 !important;padding:0 !important;} .sr-liste-kutu{margin-bottom:0 !important;} #islemlerListesi{background:transparent;} :host{display:block;}";
         us.appendChild(ek);
         var kap = document.createElement("div"); kap.className = "si-liste-kutu";
         kap.innerHTML = "<div id='islemlerListesi'>" + ustHtmlUret(k) + "</div>";
@@ -413,8 +398,8 @@ var IslemListesi = (function(){
         } else {
           bosEl.hidden = true;
           var beklemeDahil = s.beklemedeToplamaDahil;
-          ustHtmlUret = function(k){ return gruplaHTML([k], beklemeDahil, !!opts.primSatiriGoster, opts.tlKdvDahil, opts.tlGosterimEtiketi, opts.tlParaBirimi, opts.euroTutarRengi, !!opts.hareketleriTutaraYasla); };
-          listeEl.innerHTML = gruplaHTML(kayitlar, s.beklemedeToplamaDahil, !!opts.primSatiriGoster, opts.tlKdvDahil, opts.tlGosterimEtiketi, opts.tlParaBirimi, opts.euroTutarRengi, !!opts.hareketleriTutaraYasla);
+          ustHtmlUret = function(k){ return gruplaHTML([k], beklemeDahil, !!opts.primSatiriGoster, opts.tlKdvDahil); };
+          listeEl.innerHTML = gruplaHTML(kayitlar, s.beklemedeToplamaDahil, !!opts.primSatiriGoster, opts.tlKdvDahil);
           // 04.12.2026 (Abdullah onayı): satırın başka hiçbir yerine dokunmak bir şey açmaz; YALNIZ müşteri adına
           // dokununca ÜRÜN BİLGİSİ penceresi açılır, işlem önizleme sayfası pencerenin "Ayrıntılar" tuşundan açılır.
           listeEl.querySelectorAll(".sr-satir").forEach(function(el){
