@@ -23,6 +23,31 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-17:22.1741",
+      "timestamp": "2026-12-06T17:22:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "İŞLEM HAREKET penceresi yatay",
+      "summary": "Sepet > Gönder > İŞLEM HAREKET penceresi programdaki diğer pencereler gibi yatay (kenardan kenara) oldu: Gönder tuşunun hemen altından açılır, lacivert başlık şeridinde ikon + İŞLEM HAREKET + ✕ kapat; Sipariş / Fiyat Teklifi / Proforma Fatura / Numune 2×2 ızgarada.",
+      "changedFiles": [
+        "cart.html",
+        "cart-render.js",
+        "cart-style.css"
+      ]
+    },
+    {
+      "id": "TKP.06.12.26-17:19.1740",
+      "timestamp": "2026-12-06T17:19:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Sepet İŞLEM HAREKET penceresi program tasarımında",
+      "summary": "Ürün Bul / Hesapla / Sepet sayfasındaki Gönder > İŞLEM HAREKET penceresi program tasarımına uyarlandı: lacivert başlık; Sipariş (mavi), Fiyat Teklifi (yeşil), Proforma Fatura (turuncu), Numune (mor-pembe) beyaz satırlar halinde, solda renkli kare ikon (ortak ikon setinden), yanında büyük harf tam ad. Seçim ve gönderim aynen çalışır.",
+      "changedFiles": [
+        "cart.html",
+        "cart-render.js",
+        "cart-style.css",
+        "ikon-svg.js"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-17:12.1739",
       "timestamp": "2026-12-06T17:12:00+03:00",
       "dateTime": "06.12.2026",

@@ -66,6 +66,8 @@ var IkonSvg = (function(){
     cop: "<path d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6'/>",
     kapat: "<path d='M5 5l14 14M19 5L5 19'/>",
     tik: "<path d='M5 12.5l4.5 4.5L19 7'/>",
+    // 06.12.2026 (Sepet > İŞLEM HAREKET popup'ı): sipariş (alışveriş sepeti)
+    sepet: "<path d='M2.5 3.5h2.6l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6'/><circle cx='9.5' cy='20' r='1.5'/><circle cx='17.5' cy='20' r='1.5'/>",
     numune: "<path d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3'/>",
     gonder: "<path d='M12 16V4'/><path d='M7 9l5-5 5 5'/><path d='M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3'/>"
   };

@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="belge-urun-kart.css?v=TKP.06.12.26-17:12.1739">
 <link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
 <link rel="stylesheet" href="tarih-panel-ortak.css?v=TKP.05.12.26-23:50.1729">
-<link rel="stylesheet" href="cart-style.css?v=TKP.06.12.26-12:42.1732">
+<link rel="stylesheet" href="cart-style.css?v=TKP.06.12.26-17:22.1741">
 <link rel="stylesheet" href="detail-style.css?v=TKP.11.11.26-15:39.1570">
 <!-- YENİ (12.10.2026, Abdullah onayı) — Belge Önizleme'de onaylanan açık
      gri zemin + türe-özel rozet renk tasarımı Sepet tablosuna taşındı.
@@ -389,23 +389,25 @@
   <div class="tip-secim-overlay musterisiz-hareket-overlay" id="musterisizGonderOverlay" hidden>
     <div class="musterisiz-hareket-popup" id="musterisizHareketPopup" role="dialog" aria-modal="true" aria-label="İşlem Hareket">
       <div class="musterisiz-hareket-ok" aria-hidden="true"></div>
-      <div class="musterisiz-hareket-baslik">İŞLEM HAREKET</div>
+      <div class="musterisiz-hareket-baslik"><span class="musterisiz-hareket-baslik-ikon" data-ikon="ilerlet" aria-hidden="true"></span><span class="musterisiz-hareket-baslik-ad">İŞLEM HAREKET</span><button type="button" class="musterisiz-hareket-kapat" id="musterisizHareketKapat" aria-label="Kapat">✕</button></div>
+      <div class="musterisiz-hareket-izgara">
       <button type="button" class="musterisiz-hareket-secim tip-siparis" data-islem-tipi="siparis">
-        <span class="musterisiz-hareket-ikon" aria-hidden="true">🛒</span>
-        <span>SİPARİŞ</span>
+        <span class="musterisiz-hareket-ikon" data-ikon="sepet" aria-hidden="true"></span>
+        <span class="musterisiz-hareket-ad" data-tip-tam="siparis">SİPARİŞ</span>
       </button>
       <button type="button" class="musterisiz-hareket-secim tip-teklif" data-islem-tipi="teklif">
-        <span class="musterisiz-hareket-ikon" aria-hidden="true">▤</span>
-        <span>FİYAT TEKLİFİ</span>
+        <span class="musterisiz-hareket-ikon" data-ikon="belge" aria-hidden="true"></span>
+        <span class="musterisiz-hareket-ad" data-tip-tam="teklif">FİYAT TEKLİFİ</span>
       </button>
       <button type="button" class="musterisiz-hareket-secim tip-proforma" data-islem-tipi="proforma">
-        <span class="musterisiz-hareket-ikon" aria-hidden="true">📄</span>
-        <span>PROFORMA FATURA</span>
+        <span class="musterisiz-hareket-ikon" data-ikon="fatura" aria-hidden="true"></span>
+        <span class="musterisiz-hareket-ad" data-tip-tam="proforma">PROFORMA FATURA</span>
       </button>
       <button type="button" class="musterisiz-hareket-secim tip-numune" data-islem-tipi="numune">
-        <span class="musterisiz-hareket-ikon" aria-hidden="true">□</span>
-        <span>NUMUNE</span>
+        <span class="musterisiz-hareket-ikon" data-ikon="numune" aria-hidden="true"></span>
+        <span class="musterisiz-hareket-ad" data-tip-tam="numune">NUMUNE</span>
       </button>
+      </div>
     </div>
   </div>
   <div id="musterisizOnizlemeTablo" class="musterisiz-gorsel-kaynak" aria-hidden="true"></div>
@@ -451,7 +453,7 @@
 <script src="ust-bar-davranis.js?v=TKP.05.12.26-23:00.1728"></script>
 <script src="ust-bar-eylem.js?v=TKP.02.12.26-07:58.1676"></script>
 <script src="ayarlar-sync.js?v=WG.271026.2238.1132"></script>
-<script src="ikon-svg.js?v=TKP.03.12.26-00:47.1680"></script>
+<script src="ikon-svg.js?v=TKP.06.12.26-17:19.1740"></script>
 <script src="hareket-tablo.js?v=TKP.06.12.26-17:12.1739"></script>
 <script src="cart-data.js?v=TKP.03.11.26-18:20.1457"></script>
 <script src="product-data.js?v=TKP.21.11.26-21:35.1671"></script>
@@ -471,7 +473,7 @@
 });</script>
 <script src="kur-panel.js?v=TKP.04.12.26-13:39.1711"></script>
 <script src="ortak-yardimci.js?v=TKP.05.12.26-21:00.1725"></script>
-<script src="cart-render.js?v=TKP.05.12.26-21:00.1725"></script>
+<script src="cart-render.js?v=TKP.06.12.26-17:22.1741"></script>
 <!-- EKLENDİ (03.12.2026, Abdullah onayı): Katalog (PDF) düğmesi — veri + görüntüleyici urun-arama.js'ten ÖNCE yüklenir. -->
 <script src="katalog-data.js?v=TKP.04.12.26-00:52.1705"></script>
 <script src="katalog-goruntuleyici.js?v=TKP.03.12.26-19:50.1700"></script>
@@ -496,6 +498,6 @@
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.21.11.26-21:35.1671"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.06.12.26-17:12.1739"></script>
+<script src="menu-cekmece.js?v=TKP.06.12.26-17:19.1740"></script>
 </body>
 </html>
