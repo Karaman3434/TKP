@@ -1,4 +1,4 @@
-/* cari-blok-style.css — TKP.06.12.26-12:32.1731
+/* cari-blok-style.css — TKP.06.12.26-14:43.1736
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
@@ -62,3 +62,56 @@
 .belge-musteri-govde > .ms-kart{margin:0 0 3.78px}
 .belge-musteri-govde > :last-child{margin-bottom:0}
 .ms-kart + .cb-kosul{margin-top:3.78px}
+
+/* =====================================================================================================
+   06.12.2026 — Abdullah onayı (birleşik form taslağı, "Öneri 2"): KOMPAKT CARİ.
+   VADE/FATURA/KARGO kutuları ince (ayraç çizgisi yok). Fatura / Teslimat / Yetkili / Not tek kartta (.cb-tek)
+   satır satır; etiket yazının başında renkli kapsül (cb-bas float), yazı tüm genişliği kullanır. Kopyala ve
+   Gönder'in "Değiştir" tuşu satırın sağ üstünde. Teslimat satırı açık kırmızı, Not satırı açık sarı zemin.
+   ===================================================================================================== */
+.cb-kosul{gap:5px;grid-template-columns:1fr 1.05fr 1fr}
+.cb-kt{gap:6px;padding:3px 8px;border-width:1px;border-radius:9px}
+.cb-kt-ay{display:none}
+.cb-kt-ik{width:18px;height:18px}
+.cb-kt-et{font-size:9px;opacity:.92}
+.cb-kt-de{font-size:13.5px;line-height:1.1;white-space:normal;overflow:visible;text-overflow:clip;padding-bottom:0;margin-bottom:0}
+
+.cb-tek{border:1.5px solid #0b4fb8;border-radius:12px;background:#fff;overflow:hidden;margin:0 0 3.78px;box-sizing:border-box}
+.belge-musteri-govde > .cb-tek:last-child{margin-bottom:0}
+.cb-tek > .cb-kart{position:relative;display:flow-root;margin:0;border:0;border-top:1px solid #e1e8f1;border-radius:0;background:#fff;padding:6px 9px 7px}
+.cb-tek > .cb-kart:first-child{border-top:0}
+.cb-tek > .cb-kart--teslimat{background:#fff6f6}
+.cb-tek > .cb-kart--not{background:#fffbe8}
+.cb-tek > .cb-kart:has(.cb-kopya){padding-right:40px}
+.cb-tek > .cb-kart:has(.gs-degistir-tus){padding-right:96px}
+.cb-tek > .cb-kart:has(.cb-kopya):has(.gs-degistir-tus){padding-right:128px}
+/* etiket kapsülü */
+.cb-tek .cb-bas{float:left;display:inline-flex;align-items:center;gap:3px;margin:1px 6px 0 0;padding:1px 6px 1px 4px;border-radius:6px;background:#e3edfc}
+.cb-tek .cb-bas--teslimat{background:#fde3e3}
+.cb-tek .cb-bas--not{background:#fbefc4}
+.cb-tek .cb-bas-ik{width:14px;height:14px}
+.cb-tek .cb-bas--not .cb-bas-ik{color:#9a6a00}
+.cb-tek .cb-bas-ad{flex:none;font-size:10px;font-weight:900;letter-spacing:.2px;line-height:1.5;color:#0b4fb8}
+.cb-tek .cb-bas--teslimat .cb-bas-ad{color:#c8202a}
+.cb-tek .cb-bas--not .cb-bas-ad{color:#9a6a00}
+.cb-tek .cb-pil{display:none}
+/* sağ üst tuşlar */
+.cb-tek .cb-kopya{position:absolute;right:7px;top:6px;width:26px;height:26px;padding:5px;border-width:1px;border-radius:7px}
+.cb-tek .cb-bas .gs-degistir-tus{position:absolute;right:7px;top:5px;margin:0}
+.cb-tek .cb-kart:has(.cb-kopya) .cb-bas .gs-degistir-tus{right:39px}
+/* içerik: etiketin yanından akar */
+.cb-tek .cb-govde,.cb-tek .cb-govde--liste{display:block;padding:0}
+.cb-tek .cb-adres{font-size:14px;font-weight:600;line-height:1.35;color:#14243a}
+.cb-tek .cb-ilce-il{font-weight:800}
+.cb-tek .cb-iletisim{clear:left;margin-top:3px;font-size:12.5px;gap:3px 10px;color:#33475f}
+.cb-tek .cb-iletisim-parca + .cb-iletisim-parca{padding-left:0;border-left:0}
+.cb-tek .cb-iletisim-ik{width:13px;height:13px;color:#0b4fb8}
+.cb-tek .cb-yk{display:block;padding:0;font-size:13px}
+.cb-tek .cb-yk + .cb-yk{border-top:1px dashed #d6e0ea;margin-top:5px;padding-top:5px}
+.cb-tek .cb-yk-ik{display:none}
+.cb-tek .cb-no{display:inline-flex;width:17px;height:17px;font-size:10px;margin-right:4px;vertical-align:1px}
+.cb-tek .cb-yk-ad{font-size:14px;font-weight:800;color:#14243a}
+.cb-tek .cb-yk-ilet{clear:left;display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:3px;padding-left:0;border-left:0;font-size:12.5px;color:#33475f}
+.cb-tek .cb-not-metin{font-size:13.5px;font-weight:600;line-height:1.35;color:#3a2f00}
+.cb-tek .cb-not-metin + .cb-not-metin{clear:left}
+.cb-tek .gs-secim-liste{clear:both;margin-top:6px}

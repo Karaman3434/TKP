@@ -442,8 +442,9 @@ var HareketTablo = (function(){
     // ayrılarak ekleniyor — "...No:12, Kahramankazan / Ankara". İl boşsa
     // (eski kayıtlarda henüz girilmemişse) eskisi gibi sadece şehir basılır.
     var sehirEk = "";
-    if(musteri.sehir) sehirEk += ", " + htmlEsc(musteri.sehir);
-    if(musteri.il) sehirEk += (musteri.sehir ? " / " : ", ") + htmlEsc(musteri.il);
+    // 06.12.2026 (Abdullah onayı — birleşik form taslağı): ilçe-il fatura adresinin sonunda KALIN ve "İLÇE - İL" biçiminde.
+    var ilceIl = [musteri.sehir, musteri.il].filter(function(x){ return x && String(x).trim(); }).map(function(x){ return String(x).trim().toLocaleUpperCase("tr-TR"); }).join(" - ");
+    if(ilceIl) sehirEk = ", <b class='cb-ilce-il'>" + htmlEsc(ilceIl) + "</b>";
     // TEK MÜŞTERİ İSMİ TASARIMI (15.10.2026, Abdullah'ın bildirdiği hata):
     // burada eskiden kendi başına çıplak "• İsim" satırı (.ck-isim-satir)
     // üretiliyordu — Cari Bilgi/Sepet'te kullanılan kutulu (kod+isim+ilçe/il)
@@ -486,17 +487,17 @@ var HareketTablo = (function(){
         + (eposta ? "<span class='cb-iletisim-parca'>" + ik("mail", "cb-iletisim-ik") + htmlEsc(eposta) + "</span>" : "") + "</div>";
     }
     var faturaMetin = faturaAdr ? htmlEsc(faturaAdr) + sehirEk : "<span class='belge-adres-bos'>Girilmemiş</span>";
-    var kartlar = "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA ADRESİ", faturaAdr ? kopyaTusu() : "")
+    var kartlar = "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA", faturaAdr ? kopyaTusu() : "")
       + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + faturaMetin + "</div>" + iletisim + "</div></section>";
     if(teslimatAdr || !teslimatBossaGizle){
-      kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", (teslimatAdr && String(teslimatAdr).trim()) ? kopyaTusu() : "")
+      kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT", (teslimatAdr && String(teslimatAdr).trim()) ? kopyaTusu() : "")
         + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + (teslimatAdr ? htmlEsc(teslimatAdr) : "<span class='belge-adres-bos'>Girilmemiş</span>") + "</div></div></section>";
     }
     var yetkililer = yetkiliListesi || [];
     if(yetkililer.length){
       var coklu = yetkililer.length > 1;
       kartlar += "<section class='cb-kart cb-kart--yetkili'>"
-        + bas("yetkili", "kisi", "YETKİLİ BİLGİSİ", coklu ? "<span class='cb-pil'>Toplam " + yetkililer.length + " Yetkili</span>" : "")
+        + bas("yetkili", "kisi", "YETKİLİ", coklu ? "<span class='cb-pil'>Toplam " + yetkililer.length + " Yetkili</span>" : "")
         + "<div class='cb-govde cb-govde--liste'>" + yetkililer.map(function(k, i){
             return "<div class='cb-yk'>" + (coklu ? "<span class='cb-no" + (i === 0 ? " cb-no--ana" : "") + "'>" + (i + 1) + "</span>" : "") + ik("kisi", "cb-yk-ik")
               + "<span class='cb-yk-ad'>" + htmlEsc(k.isim || "-") + "</span>"
@@ -515,7 +516,10 @@ var HareketTablo = (function(){
       kartlar += "<section class='cb-kart cb-kart--not'>" + bas("not", "not", "NOT", "")
         + "<div class='cb-govde'>" + notListesi.map(function(n){ return "<div class='cb-not-metin'>" + htmlEsc(n.metin || "") + "</div>"; }).join("") + "</div></section>";
     }
-    return html + kartlar;
+    // 06.12.2026 (Abdullah onayı — "Öneri 2"): Fatura / Teslimat / Yetkili / Not AYRI kutular yerine TEK kartta satır satır;
+    // etiket yazının başında renkli kapsül (cari-blok-style.css .cb-tek). Bölüm sınıfları (cb-kart/cb-bas/cb-govde) aynen
+    // korunur: Gönder'in "Değiştir" tuşu ve kopyala tuşu bunlara bağlı.
+    return html + (kartlar ? "<div class='cb-tek'>" + kartlar + "</div>" : "");
   }
 
   // Adres kartındaki kopyala tuşu (yalnız ekran; Mail/PNG'de basılmaz). Tek dinleyici — tüm sayfalar için.
