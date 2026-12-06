@@ -674,6 +674,40 @@ function html2canvasYukle(hazirOlunca){
   s.onerror = function(){ h2cBekleyenler.forEach(function(fn){ fn(); }); h2cBekleyenler = []; };
   document.head.appendChild(s);
 }
+// 06.12.2026 (Abdullah: "alt ve üst boşluk aynı ölçü"): WhatsApp görselinde görünen boşluk üstte ve altta TAM hedef px olsun.
+// İçerideki ilk/son panelin kendi kenar payı (ör. GENEL TOPLAM kutusunun 1mm alt margin'i) ölçülüp padding'den düşülür.
+function gorselBoslukEsitle(el, hedef){
+  try{
+    el.style.setProperty("padding-top", hedef + "px", "important");
+    el.style.setProperty("padding-bottom", hedef + "px", "important");
+    var A = el.getBoundingClientRect(), ust = Infinity, alt = -Infinity;
+    el.querySelectorAll("*").forEach(function(e){
+      var R = e.getBoundingClientRect();
+      if(R.height > 0 && R.width > 0){ if(R.top < ust) ust = R.top; if(R.bottom > alt) alt = R.bottom; }
+    });
+    if(ust === Infinity) return;
+    var fazlaUst = (ust - A.top) - hedef, fazlaAlt = (A.bottom - alt) - hedef;
+    if(fazlaUst > 0.5) el.style.setProperty("padding-top", Math.max(0, hedef - fazlaUst) + "px", "important");
+    if(fazlaAlt > 0.5) el.style.setProperty("padding-bottom", Math.max(0, hedef - fazlaAlt) + "px", "important");
+  }catch(e){}
+}
+// Klonda içeriği verilen tuval yüksekliği içinde dikey ortalar (üst ve alt boşluk birebir eşit).
+function gorselDikeyOrtala(el, tuvalY){
+  try{
+    el.style.setProperty("padding-top", "0px", "important");
+    el.style.setProperty("padding-bottom", "0px", "important");
+    var A = el.getBoundingClientRect(), ust = Infinity, alt = -Infinity;
+    el.querySelectorAll("*").forEach(function(e){
+      var R = e.getBoundingClientRect();
+      if(R.height > 0 && R.width > 0){ if(R.top < ust) ust = R.top; if(R.bottom > alt) alt = R.bottom; }
+    });
+    if(ust === Infinity) return;
+    var icerik = alt - ust, ustFazla = ust - A.top, altFazla = A.bottom - alt;
+    var bosluk = Math.max(0, (tuvalY - icerik) / 2);
+    el.style.setProperty("padding-top", Math.max(0, bosluk - ustFazla) + "px", "important");
+    el.style.setProperty("padding-bottom", Math.max(0, bosluk - altFazla) + "px", "important");
+  }catch(e){}
+}
 function belgeGorseliniOlustur(kanal, callback){
   try{
     html2canvasYukle(function(){
@@ -715,6 +749,16 @@ function belgeGorseliniOlustur(kanal, callback){
         // kesik duruyordu — üst ve alta küçük boşluk (yanlar aynı, 1px).
         if(kanal === "whatsapp"){ yakalama.style.boxSizing = "border-box"; yakalama.style.padding = "8px 4px"; }
         document.body.appendChild(yakalama);
+        if(kanal === "whatsapp"){
+          // 06.12.2026: html2canvas tuval boyunu BU kopyadan alır — klondaki iç sıfırlamalar burada da yapılır ki ölçü aynı olsun
+          // (yoksa alt kenar 1-2px kırpılıyordu); sonra üst = alt = 8px.
+          [".mail-giden-yeni-form-tasarim", "#mailOnizlemeTablo"].forEach(function(s){
+            var e = yakalama.querySelector(s); if(e){ e.style.width="100%"; e.style.maxWidth="none"; e.style.margin="0"; e.style.padding="0"; e.style.boxSizing="border-box"; }
+          });
+          var tb = yakalama.querySelector("table.belge-urun-tablo--giden");
+          if(tb){ tb.style.width="100%"; tb.style.maxWidth="100%"; tb.style.margin="0"; tb.style.boxSizing="border-box"; }
+          gorselBoslukEsitle(yakalama, 8);
+        }
 
         function yakalamayiTemizle(){
           if(yakalama.parentNode) yakalama.parentNode.removeChild(yakalama);
@@ -723,6 +767,9 @@ function belgeGorseliniOlustur(kanal, callback){
         setTimeout(function(){
           var yakalamaGenislik = Math.max(yakalama.scrollWidth, yakalama.offsetWidth, 320);
           var yakalamaYukseklik = Math.max(yakalama.scrollHeight, yakalama.offsetHeight, 1);
+          // 06.12.2026: tuval yüksekliği burada sabitlenir, ama klon ~1px farklı çıkabiliyor (alt kenar kırpılıyor / fazla boşluk
+          // kalıyordu) → onclone'da içerik tuvalin içinde dikey ORTALANIR: üst boşluk = alt boşluk (≈ 8px).
+          if(kanal === "whatsapp") yakalamaYukseklik = Math.round(yakalama.getBoundingClientRect().height) + 2;
           html2canvas(yakalama, {
             backgroundColor:"#ffffff",
             scale:2,
@@ -750,6 +797,7 @@ function belgeGorseliniOlustur(kanal, callback){
                 if(inner){inner.style.width="100%";inner.style.maxWidth="none";inner.style.margin="0";inner.style.padding="0";inner.style.boxSizing="border-box";}
                 var table = clonedArea.querySelector("table.belge-urun-tablo--giden");
                 if(table){table.style.width="100%";table.style.maxWidth="100%";table.style.margin="0";table.style.boxSizing="border-box";}
+                if(kanal === "whatsapp") gorselDikeyOrtala(clonedArea, yakalamaYukseklik);   // 06.12.2026: üst boşluk = alt boşluk
               }
             }
           }).then(function(canvas){
