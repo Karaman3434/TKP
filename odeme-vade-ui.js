@@ -1,5 +1,5 @@
 /*
-  odeme-vade-ui.js — TKP.04.12.26-11:08.1710
+  odeme-vade-ui.js — TKP.07.12.26-01:08.1760
   ===========================================
   ÖDEME · VADE müşteri alanı (10.11.2026, Abdullah onayı — mockup). TEK YERDE:
   Vade Takip sayfasında bir müşteriye dokununca açılan alan VE Cari Bilgi
@@ -475,22 +475,35 @@ var OdemeVadeUI = (function(){
   // MÜŞTERİ FATURA VE ÖDEME TAKİP SAYFASI (11.11.2026, Abdullah onayı — mockup): genel Fatura Vade Takip listesiyle
   // AYNI düzen — KDV notu şeridi, "N açık fatura · M gecikmiş + toplam" özeti, durum bölümleri (renkli başlık +
   // fatura sayısı) ve her bölümde aynı fatura satırları. Vade günü tanımsız müşteride "" döner (çağıran eski listeye düşer).
+  // 07.12.2026 (Abdullah isteği — yeni tasarım): üstte lacivert ÖZET KARTI (açık fatura sayısı kutusu, açık bakiye
+  // KDV dahil EURO + ≈ TL, vade günü ve gecikmiş çipleri), altında KDV/kur notu; durum bölümleri renkli şerit,
+  // faturalar ayrı kartlar. Satırların kendisi ve davranışları (ödeme notu, açıklama, Sil) aynı faturaSatiri.
   function musteriSayfasiHTML(ogeler, vadeGun){
     var vadeli = ogeler.filter(function(o){ return o.durum !== "vadesiz"; });
     if(!vadeli.length) return "";
     var acik = vadeli.filter(function(o){ return !o.odendi; });
     var gecikmis = acik.filter(function(o){ return o.durum === "gecti"; }).length;
     var toplam = acik.reduce(function(s,o){ return s + o.tutar; }, 0);
+    var kdvliToplam = VadeTakip.kdvli(toplam), kur = VadeTakip.kurDegeri();
+    function f2(v){ return (v||0).toLocaleString("tr-TR", {minimumFractionDigits:2, maximumFractionDigits:2}); }
     var B = VadeTakipUI.GRUP_BASLIK;
-    var h = "<div class='vt-kdv-not' style='margin:2px 4px 8px;padding:6px 10px;font-size:12.5px;font-weight:700;color:#4a5a6e;text-align:center;background:#eef3f9;border-radius:10px;'>"
-      + (vadeGun != null ? "Vade " + vadeGun + " gün · " : "") + esc(VadeTakip.kdvNotu()) + "</div>";
-    h += "<div class='ov-ozet' style='margin:0 4px 6px;'><span>" + acik.length + " açık fatura" + (gecikmis ? " · <b>" + gecikmis + " gecikmiş</b>" : "") + "</span><em>" + VadeTakip.tutarSatirHTML(toplam) + "</em></div>";
+    var h = "<div class='ft-ozet'>"
+      + "<div class='ft-ozet-kutu" + (gecikmis ? " ft-ozet-kutu--gecti" : (acik.length ? "" : " ft-ozet-kutu--temiz")) + "'><b>" + acik.length + "</b><i>AÇIK<br>FATURA</i></div>"
+      + "<div class='ft-ozet-orta'><span class='ft-ozet-et'>AÇIK BAKİYE <small>· KDV dahil</small></span>"
+      +   "<b class='ft-ozet-euro'>" + f2(kdvliToplam) + " EURO</b>"
+      +   (kur ? "<span class='ft-ozet-tl'>≈ " + Math.round(kdvliToplam * kur).toLocaleString("tr-TR") + " TL</span>" : "") + "</div>"
+      + "<div class='ft-ozet-sag'>"
+      +   (vadeGun != null ? "<span class='ft-cip'>VADE " + vadeGun + " GÜN</span>" : "")
+      +   (gecikmis ? "<span class='ft-cip ft-cip--gecti'>" + gecikmis + " GECİKMİŞ</span>" : "")
+      + "</div></div>";
+    h += "<div class='ft-not'>" + esc(VadeTakip.kdvNotu()) + "</div>";
     ["gecti","bugun","yaklasiyor","var","odendi"].forEach(function(id){
       var liste = id === "odendi" ? vadeli.filter(function(o){ return o.odendi; }) : acik.filter(function(o){ return o.durum === id; });
       if(!liste.length) return;
       var b = B[id];
-      h += "<div class='vt-grup-baslik vt-grup-baslik--m' style='color:" + b.renk + ";'><span>" + b.yazi + (b.not ? " <small>· " + b.not + "</small>" : "") + "</span><span class='vt-say'>" + liste.length + " fatura</span></div>";
-      h += faturaListesiHTML(liste, id === "odendi").replace("vt-grup ov-faturalar", "vt-grup vt-grup--m ov-faturalar");
+      var yazi = String(b.yazi).replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, "");
+      h += "<div class='ft-grup ft-grup--" + id + "'><span>" + esc(yazi) + (b.not ? " <small>· " + esc(b.not) + "</small>" : "") + "</span><span class='ft-grup-say'>" + liste.length + " fatura</span></div>";
+      h += faturaListesiHTML(liste, id === "odendi").replace("vt-grup ov-faturalar", "vt-grup vt-grup--m ov-faturalar ft-liste");
     });
     return h;
   }

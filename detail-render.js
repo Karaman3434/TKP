@@ -1,5 +1,5 @@
 /*
-  detail-render.js — TKP.07.12.26-01:01.1759
+  detail-render.js — TKP.07.12.26-01:08.1760
   ================
   Seçili müşterinin bilgilerini, sipariş geçmişini (ReportsData.sonIslemler
   üzerinden filtrelenmiş) ve ziyaret geçmişini gösterir.
@@ -163,9 +163,14 @@ function faturaTakipCiz(){
     var musteri = CustomerData.musteriBul(seciliMusteriAdi);
     var kok = document.getElementById("ftListe");
     var bosEl = document.getElementById("ftBos");
+    var kartEl = document.getElementById("ftMusteriKart");
+    var sayiEl = document.getElementById("ftSayi");
+    if(kartEl && typeof MusteriSeridi !== "undefined" && MusteriSeridi.kart) kartEl.innerHTML = MusteriSeridi.kart(musteri || {ad: seciliMusteriAdi}, {});
+    if(sayiEl) sayiEl.hidden = true;
     if(!musteri){ kok.innerHTML = ""; bosEl.hidden = false; return; }
 
     var ogeler = VadeTakip.musteriIcin(musteri.id, musteri.ad);
+    if(sayiEl && ogeler.length){ sayiEl.textContent = ogeler.length + " fatura"; sayiEl.hidden = false; }
     if(!ogeler.length){
       kok.innerHTML = "";
       bosEl.hidden = false;
