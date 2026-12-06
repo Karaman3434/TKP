@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.06.12.26-20:42.1747
+  islem-liste.js — TKP.06.12.26-20:52.1748
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -348,7 +348,7 @@ var IslemListesi = (function(){
         var ek = document.createElement("style");
         // 06.12.2026 (Abdullah): pencerede tutarlar zaten ürün tablosunda/GENEL TOPLAM'da var → üst kartta yalnız tür kutusu,
         // müşteri, rota (aşama + tarih) ve gün şeridinde tarih; EURO/TL/PRİM kutucukları ve "n işlem" gizli.
-        ek.textContent = "#islemlerListesi .sr-kart .sr-kutular{display:none !important;} .sr-gun-say{display:none !important;} #islemlerListesi .sr-kart .sr-tur{flex-basis:56px !important;min-height:44px;} #islemlerListesi .sr-kart .sr-govde{justify-content:center;gap:5px !important;} .sr-grup-baslik{justify-content:center !important;text-align:center;} .sr-grup-baslik span:last-child{display:none !important;} .sr-ok-h{display:none !important;} #islemlerListesi .sr-satir{grid-template-columns:minmax(0,1fr) !important;cursor:default !important;} #islemlerListesi .sr-firma-h{cursor:default !important;} .si-liste-kutu{margin:0 !important;padding:0 !important;} .sr-liste-kutu{margin-bottom:0 !important;} #islemlerListesi{background:transparent;} :host{display:block;}";
+        ek.textContent = "#islemlerListesi .sr-kart .sr-kutular{display:none !important;} .sr-gun-say{display:none !important;} #islemlerListesi .sr-kart .sr-tur{flex-basis:56px !important;min-height:44px;} #islemlerListesi .sr-kart .sr-govde{justify-content:center;gap:5px !important;} .sr-grup-baslik{justify-content:center !important;text-align:center;} .sr-grup-baslik span:last-child{display:none !important;} .sr-ok-h{display:none !important;} #islemlerListesi .sr-satir{grid-template-columns:minmax(0,1fr) !important;cursor:default !important;} #islemlerListesi .sr-firma-h{cursor:default !important;} #islemlerListesi .sr-kart .sr-tur{cursor:default !important;} .si-liste-kutu{margin:0 !important;padding:0 !important;} .sr-liste-kutu{margin-bottom:0 !important;} #islemlerListesi{background:transparent;} :host{display:block;}";
         us.appendChild(ek);
         var kap = document.createElement("div"); kap.className = "si-liste-kutu";
         kap.innerHTML = "<div id='islemlerListesi'>" + ustHtmlUret(k) + "</div>";
@@ -400,13 +400,17 @@ var IslemListesi = (function(){
           var beklemeDahil = s.beklemedeToplamaDahil;
           ustHtmlUret = function(k){ return gruplaHTML([k], beklemeDahil, !!opts.primSatiriGoster, opts.tlKdvDahil); };
           listeEl.innerHTML = gruplaHTML(kayitlar, s.beklemedeToplamaDahil, !!opts.primSatiriGoster, opts.tlKdvDahil);
-          // 04.12.2026 (Abdullah onayı): satırın başka hiçbir yerine dokunmak bir şey açmaz; YALNIZ müşteri adına
-          // dokununca ÜRÜN BİLGİSİ penceresi açılır, işlem önizleme sayfası pencerenin "Ayrıntılar" tuşundan açılır.
+          // 04.12.2026 (Abdullah onayı): satırın başka hiçbir yerine dokunmak bir şey açmaz; işlem önizleme sayfası
+          // pencerenin "Ayrıntılar" tuşundan açılır.
+          // 06.12.2026 (Abdullah): ÜRÜN BİLGİSİ penceresi artık müşteri adına DEĞİL, soldaki işlem etiketi kutusuna dokununca açılır.
           listeEl.querySelectorAll(".sr-satir").forEach(function(el){
             el.onclick = null;
-            var ad = el.querySelector(".sr-firma-h");
+            var ad = el.querySelector(".sr-tur");
             if(ad){
-              ad.style.cursor = "pointer";
+              ad.setAttribute("role", "button");
+              ad.setAttribute("tabindex", "0");
+              ad.setAttribute("aria-label", "İşlem ön izlemesini aç");
+              ad.onkeydown = function(ev){ if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); ad.onclick(ev); } };
               ad.onclick = function(ev){
                 ev.stopPropagation();
                 urunPenceresiAc(kayitlar[parseInt(el.getAttribute("data-i"), 10)]);

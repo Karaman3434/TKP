@@ -23,6 +23,17 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-20:52.1748",
+      "timestamp": "2026-12-06T20:52:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "İşlem ön izleme penceresi işlem etiketinden açılır",
+      "summary": "Son İşlemler, Satışlarım, Ay Detay ve Kaçan Satışlar listelerinde ürün bilgisi (işlem ön izleme) penceresi artık müşteri adına dokununca açılmıyor; soldaki büyük renkli işlem etiketi kutusuna (SİP / F.TEK / P.FAT / NUM) dokununca açılıyor. Kutuya basınca hafif basılma efekti var.",
+      "changedFiles": [
+        "islem-liste.js",
+        "islem-liste-style.css"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-20:42.1747",
       "timestamp": "2026-12-06T20:42:00+03:00",
       "dateTime": "06.12.2026",
