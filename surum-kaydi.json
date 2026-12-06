@@ -23,6 +23,17 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-15:09.1738",
+      "timestamp": "2026-12-06T15:09:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Müşteri İşlemleri penceresi yeni cari tasarımında",
+      "summary": "Müşteri İşlemleri / Cari Kart penceresi yeni cari tablo tasarımına geçti: VADE / FATURA / KARGO koşulları beyaz zemin üzerinde renkli kutucuklar (mavi / yeşil / turuncu, ikon + etiket + değer); Fatura Adresi, Teslimat Adresi ve Yetkili satırları tek kart içinde, sol tarafta renkli etiket (FATURA / TESLİMAT / YETKİLİ), teslimat satırı açık kırmızı zeminli. Seçiciler, onay kutuları, açılır adres listeleri ve İŞLEM SEÇ aynen çalışır.",
+      "changedFiles": [
+        "musteri-pencere.js",
+        "menu-cekmece.js"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-14:48.1737",
       "timestamp": "2026-12-06T14:48:00+03:00",
       "dateTime": "06.12.2026",

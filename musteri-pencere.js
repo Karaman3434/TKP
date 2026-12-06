@@ -141,6 +141,31 @@ var MusteriPencere = (function(){
     + ".mp-tipler[hidden]{display:none}"
     + ".mp-tip{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:2px solid;border-radius:12px;padding:4px 8px;font-family:inherit;font-weight:800;font-size:14.5px;line-height:1.15;text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
     + ".mp-tip:active{opacity:.8}"
+    // 06.12.2026 — YENİ CARİ TASARIMI (Abdullah: aynı işi yapan bilgi tabloları aynı tasarım; bkz. cari-blok-style.css .cb-kt/.cb-tek):
+    // koşul kutuları beyaz zeminde renkli (vade mavi, fatura yeşil, kargo turuncu); adres/yetkili satırları TEK kartta, etiket kapsül.
+    + ".mp-kosul{grid-template-columns:1fr 1.05fr 1fr;gap:5px;padding:0 8px 2px;background:#fff;border-top:0}"
+    + ".mp-kb{flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;border:1px solid;border-radius:9px;padding:3px 8px;color:#fff;background:#1257c7;border-color:#0b3d91}"
+    + ".mp-kb[data-kb=fatura]{background:#169a4c;border-color:#0f7a3a}.mp-kb[data-kb=kargo]{background:#e8820c;border-color:#b8650a}"
+    + ".mp-kb-et{flex-direction:column;align-items:flex-start;gap:0;font-size:9px;font-weight:800;color:#fff;opacity:.92;letter-spacing:.3px;line-height:1.1}"
+    + ".mp-kb-et svg{display:none}"
+    + ".mp-kb-ik{flex:none;width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
+    + ".mp-kb-m{display:flex;flex-direction:column;min-width:0;align-items:flex-start}"
+    + ".mp-kb-de{font-size:13.5px;line-height:1.1;white-space:normal;overflow:visible;text-overflow:clip;text-align:left}"
+    + ".mp-kb--acik{outline:3px solid #f4c542;outline-offset:1px;color:#fff}"
+    + ".mp-kb--acik.mp-kb[data-kb=vade]{background:#1257c7}.mp-kb--acik.mp-kb[data-kb=fatura]{background:#169a4c}.mp-kb--acik.mp-kb[data-kb=kargo]{background:#e8820c}"
+    + ".mp-kb--acik .mp-kb-et{color:#fff}"
+    + ".mp-kosul + .mp-govde{padding-top:5px}"
+    + ".mp-tek{border:1.5px solid #0b4fb8;border-radius:12px;background:#fff;overflow:hidden;margin:0 0 8px}"
+    + ".mp-tek .mp-satir{margin:0;min-height:44px;border:0;border-top:1px solid #e1e8f1;border-radius:0;padding:6px 8px;gap:8px;background:#fff}"
+    + ".mp-tek .mp-satir:first-child{border-top:0}"
+    + ".mp-tek .mp-satir[data-satir=teslimat]{background:#fff6f6}"
+    + ".mp-tek .mp-satir--acik{background:#eef4fd}"
+    + ".mp-tek .mp-satir-met{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.35}"
+    + ".mp-tek .mp-satir-et{display:inline-flex;align-items:center;gap:3px;vertical-align:1px;padding:1px 6px 1px 4px;border-radius:6px;background:#e3edfc;color:#0b4fb8;font-size:10px;font-weight:900;letter-spacing:.2px;line-height:1.5}"
+    + ".mp-tek .mp-satir-et svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}"
+    + ".mp-tek .mp-satir-et--teslimat{background:#fde3e3;color:#c8202a}"
+    + ".mp-tek .mp-satir-oz{display:inline;font-size:14px;font-weight:600;color:#14243a;white-space:normal}"
+    + ".mp-tek .mp-liste{margin:0;padding:2px 8px 6px 42px;border-left:0;border-top:1px dashed #d6e0ea;background:#fbfdff}"
     // Cari Kart sayfası içinde (kabuk statik)
     + ".mp-win--sayfa{height:auto;overflow:visible}"   // Cari Kart: içerik kadar uzar, sayfa kayar
     + ".mp-win--sayfa .mp-govde{overflow:visible;flex:none}"
@@ -199,13 +224,15 @@ var MusteriPencere = (function(){
   function kosulBar(d, opt){
     var salt = !!(opt && opt.salt);
     function kb(ad, et, ikon, de){
+      // 06.12.2026: yeni cari tasarımı — ikon solda, etiket üstte küçük, değer altta (cari-blok-style.css .cb-kt ile aynı düzen).
       return "<button type='button' class='mp-kb' data-kb='" + ad + "'" + (salt ? " disabled" : "") + ">"
-        + "<span class='mp-kb-et'>" + sv(ikYol(ikon)) + et + "</span><span class='mp-kb-de'>" + esc(de) + "</span></button>";
+        + "<svg class='mp-kb-ik' viewBox='0 0 24 24' aria-hidden='true'>" + ikYol(ikon) + "</svg>"
+        + "<span class='mp-kb-m'><span class='mp-kb-et'>" + et + "</span><span class='mp-kb-de'>" + esc(de) + "</span></span></button>";
     }
     return "<div class='mp-kosul'>"
-      + kb("vade", "VADE", "gecmis", d.vade)
+      + kb("vade", "VADE", "vade", d.vade)
       + kb("fatura", "FATURA", "fatura", d.fatura)
-      + kb("kargo", "KARGO", "teslimat", d.kargo)
+      + kb("kargo", "KARGO", "kargo", d.kargo)
       + "</div>";
   }
 
@@ -344,11 +371,11 @@ var MusteriPencere = (function(){
     var kosulEl = win.querySelector(".mp-kosul");
 
     var BOLUM = {
-      fatura:   {et:"FATURA ADRESİ",   ik:"fatura",   kirmizi:false, kare:false, liste:fat, sabit:true,
+      fatura:   {et:"FATURA ADRESİ", kisa:"FATURA", ik:"fatura",   kirmizi:false, kare:false, liste:fat, sabit:true,
                  ana:function(x){ return x.adres || x.etiket || "(adres yok)"; }, alt:function(x){ return x.adres ? (x.etiket || "") : ""; }},
-      teslimat: {et:"TESLİMAT ADRESİ", ik:"teslimat", kirmizi:true,  kare:true,  liste:tes, sabit:false,
+      teslimat: {et:"TESLİMAT ADRESİ", kisa:"TESLİMAT", ik:"teslimat", kirmizi:true,  kare:true,  liste:tes, sabit:false,
                  ana:function(x){ return x.etiket || "Teslimat Adresi"; }, alt:function(x){ return x.adres || ""; }},
-      yetkili:  {et:"YETKİLİ KİŞİ",    ik:"kisi",     kirmizi:true,  kare:true,  liste:yet, sabit:true,
+      yetkili:  {et:"YETKİLİ KİŞİ", kisa:"YETKİLİ", ik:"kisi",     kirmizi:true,  kare:true,  liste:yet, sabit:true,
                  ana:function(x){ return x.isim || "(isimsiz)"; }, alt:function(x){ return x.gorev || ""; }}
     };
     var SIRA = ["fatura", "teslimat", "yetkili"];
@@ -367,8 +394,9 @@ var MusteriPencere = (function(){
       var kutu = "<button type='button' class='mp-kutu" + (secili ? " mp-kutu--on" : "") + (b.sabit ? " mp-kutu--kilit" : "") + "' data-kutu='" + a + "' aria-label='" + esc(b.et) + "'" + (b.sabit ? " tabindex='-1'" : "") + "></button>";
       return "<div class='mp-satir" + (acikSatir === a ? " mp-satir--acik" : "") + "' data-satir='" + a + "'>"
         + kutu
-        + "<svg class='mp-satir-ik" + (b.kirmizi ? " mp-satir-ik--kirmizi" : "") + "' viewBox='0 0 24 24' aria-hidden='true'>" + ikYol(b.ik) + "</svg>"
-        + "<button type='button' class='mp-satir-met' data-ac='" + a + "'><span class='mp-satir-et'>" + b.et + "</span><span class='mp-satir-oz'>" + esc(ozet(a)) + "</span></button>"
+        // 06.12.2026 (Abdullah: "programda aynı işi yapan bilgi tabloları aynı tasarım"): yeni cari kart gibi — etiket yazının başında
+        // renkli kapsül (ikon + kısa ad), yazı yanından akar, en çok 2 satır.
+        + "<button type='button' class='mp-satir-met' data-ac='" + a + "'><span class='mp-satir-et mp-satir-et--" + a + "'>" + sv(ikYol(b.ik)) + b.kisa + "</span> <span class='mp-satir-oz'>" + esc(ozet(a)) + "</span></button>"
         + (coklu ? "<svg class='mp-satir-ok' viewBox='0 0 24 24' aria-hidden='true' data-ac='" + a + "'>" + ikYol("sag") + "</svg>" : "<span style='width:20px;flex:none'></span>")
         + "</div>"
         + (acikSatir === a && coklu ? listeHtml(a) : "");
@@ -396,7 +424,7 @@ var MusteriPencere = (function(){
         return (typeof TipEtiket !== "undefined" && TipEtiket.uzun) ? TipEtiket.uzun[t.tip] : ({numune:"Numune", teklif:"Fiyat Teklifi", proforma:"Proforma Fatura", siparis:"Sipariş"}[t.tip] || t.tip);
       };
       var govdeHtml = alanlar.length
-        ? alanlar.map(satirHtml).join("")
+        ? "<div class='mp-tek'>" + alanlar.map(satirHtml).join("") + "</div>"
         : "<div class='mp-not'>Kayıtlı ek adres veya yetkili bilgisi bulunmuyor.</div>";
       govde.innerHTML = govdeHtml
         + "<button type='button' class='mp-islem" + (tiplerAcik ? " mp-islem--acik" : "") + "' id='mpIslemSec'>İŞLEM SEÇ " + sv(ikYol("asagi")) + "</button>"
