@@ -57,12 +57,16 @@ function uaIzinVarMi(anahtar){
 // hesaba katar, yoksa izin kapalı olsa bile odaklanınca düğme geri gelirdi.
 var UA_HIT_IZIN_VAR = true;
 var UA_YENI_IZIN_VAR = true;
+var UA_ARAMA_IZIN_VAR = true;
 
 function uaIzinleriUygula(){
   try{
     var aramaBolumu = document.getElementById("uaAramaBolumu");
     var aramaIzniVar = uaIzinVarMi("sepetAramaGoster");
-    if(aramaBolumu) aramaBolumu.hidden = !aramaIzniVar;
+    // 06.12.2026 (Abdullah onayı "Kur Göster"): arama izni yoksa bölüm gizlenmez; ürün arama kutusu ve HİT/EKSTRA
+    // gizlenir, kutunun içindeki günün EUR/USD kur kutuları herkese görünür (cart-style.css .ua-arama-izinsiz).
+    if(aramaBolumu){ aramaBolumu.hidden = false; aramaBolumu.classList.toggle("ua-arama-izinsiz", !aramaIzniVar); }
+    UA_ARAMA_IZIN_VAR = aramaIzniVar;
     // 04.11.2026: arama bölümü iki parçaya bölündü (müşteri paneli araya girdi).
     var sonucBolumu = document.getElementById("uaSonucBolumu");
     if(sonucBolumu) sonucBolumu.hidden = !aramaIzniVar;
@@ -80,8 +84,8 @@ function uaAramaSatiriDurumunuGuncelle(odaklandiMi){
   try{
     var input = document.getElementById("searchInput");
     var gizle = odaklandiMi || input.value.trim().length > 0;
-    document.getElementById("btnHitUrunler").hidden = gizle || !UA_HIT_IZIN_VAR;
-    document.getElementById("btnYeniUrunAc").hidden = gizle || !UA_YENI_IZIN_VAR;
+    document.getElementById("btnHitUrunler").hidden = gizle || !UA_HIT_IZIN_VAR || !UA_ARAMA_IZIN_VAR;
+    document.getElementById("btnYeniUrunAc").hidden = gizle || !UA_YENI_IZIN_VAR || !UA_ARAMA_IZIN_VAR;
   }catch(e){}
 }
 

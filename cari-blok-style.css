@@ -1,4 +1,4 @@
-/* cari-blok-style.css — TKP.03.12.26-15:25.1695
+/* cari-blok-style.css — TKP.06.12.26-12:32.1731
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
@@ -55,7 +55,7 @@
 .mail-giden-yeni-form-tasarim .ms-kart-m{flex:0 1 auto;max-width:100%;text-align:center}
 .mail-giden-yeni-form-tasarim .ms-kart-ad{text-align:center}
 .mail-giden-yeni-form-tasarim .ms-kart-konum{justify-content:center}
-.mail-giden-yeni-form-tasarim .ms-kart-ok{position:absolute;right:10px;top:50%;margin-top:-10px}
+.mail-giden-yeni-form-tasarim .ms-kart-ok{position:absolute;right:10px;top:50%;margin-top:-9px}
 
 /* STANDART PANEL ARALIĞI (03.12.2026, Abdullah onayı — mockup 19): lacivert müşteri şeridi / vade-fatura-kargo / adres / yetkili / not
    panelleri arası hep 1 mm (3,78px); son panelin alt boşluğu yok (dıştaki sıradaki panel kendi standart aralığını koyar). */

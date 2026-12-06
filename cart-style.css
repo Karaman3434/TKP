@@ -2385,3 +2385,17 @@ body.cart-sayfa #uaAramaBolumu .arama-kutusu .kur-yuvasi:focus-visible {
 body.cart-sayfa #uaAramaBolumu .arama-kutusu:has(.kur-yuvasi) #searchInput {
   padding-right: var(--kur-yuva-gen, 145px) !important;
 }
+
+/* 06.12.2026 — Abdullah onayı "Kur Göster": ürün arama izni olmayan kullanıcıda arama kutusu ve
+   HİT/EKSTRA görünmez, günün EUR/USD kur kutuları yine görünür (urun-arama.js uaIzinleriUygula). */
+body.cart-sayfa #uaAramaBolumu.ua-arama-izinsiz #searchInput,
+body.cart-sayfa #uaAramaBolumu.ua-arama-izinsiz .arama-ikon,
+body.cart-sayfa #uaAramaBolumu.ua-arama-izinsiz .mini-aksiyon-btn { display: none !important; }
+body.cart-sayfa #uaAramaBolumu.ua-arama-izinsiz .arama-kutusu {
+  display: flex !important; justify-content: flex-end !important; align-items: center !important;
+  flex: 1 1 auto !important; background: none !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 !important; min-height: 0 !important;
+}
+body.cart-sayfa #uaAramaBolumu.ua-arama-izinsiz .arama-kutusu .kur-yuvasi {
+  position: static !important; transform: none !important;
+}

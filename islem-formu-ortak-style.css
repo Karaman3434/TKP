@@ -76,7 +76,7 @@
   border-color: var(--islem-formu-ayrac) !important;
 }
 .belge-onizleme-sayfa .belge-urun-tablo tbody td:nth-child(5) .belge-isk-metin {
-  background: #EF454D !important;
+  background: var(--urun-isk-bg,#ed394b) !important;
   color: var(--islem-formu-beyaz) !important;
 }
 .belge-onizleme-sayfa .belge-urun-tablo tbody td:nth-child(6) .rozet-net {
@@ -286,7 +286,7 @@ body.gonder-sayfa .mail-not-giden-metin { min-width:0!important;overflow-wrap:an
 body.gonder-sayfa .belge-urun-tablo thead th { height:var(--islem-formu-tablo-baslik-yukseklik);box-sizing:border-box;background:var(--islem-formu-mavi)!important;color:var(--islem-formu-beyaz)!important;border-color:var(--islem-formu-mavi)!important; }
 body.gonder-sayfa .belge-urun-tablo tbody tr { min-height:var(--islem-formu-tablo-satir-yukseklik); }
 body.gonder-sayfa .belge-urun-tablo tbody td { box-sizing:border-box;border-color:var(--islem-formu-ayrac)!important; }
-body.gonder-sayfa .belge-urun-tablo tbody td:nth-child(5) .belge-isk-metin { background:#EF454D!important;color:var(--islem-formu-beyaz)!important; }
+body.gonder-sayfa .belge-urun-tablo tbody td:nth-child(5) .belge-isk-metin { background:var(--urun-isk-bg,#ed394b)!important;color:var(--islem-formu-beyaz)!important; }
 body.gonder-sayfa .belge-urun-tablo tbody td:nth-child(6) .rozet-net { background:#07843D!important;color:var(--islem-formu-beyaz)!important; }
 body.gonder-sayfa .belge-gt-kutu { min-height:var(--islem-formu-toplam-yukseklik);box-sizing:border-box;background:var(--islem-formu-mavi)!important;border-color:var(--islem-formu-mavi)!important; }
 body.gonder-sayfa .belge-gt-prim-ic { background:var(--islem-formu-yesil)!important;color:var(--islem-formu-beyaz)!important;box-sizing:border-box; }

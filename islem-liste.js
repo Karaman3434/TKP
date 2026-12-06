@@ -323,11 +323,11 @@ var IslemListesi = (function(){
     // ve Belge Önizleme'nin tablo stil dosyalarını kendi içine alır.
     var POP_CSS = [
       "tasarim-sistemi.css?v=TKP.04.12.26-14:01.1712",
-      "belge-style.css?v=TKP.03.12.26-14:32.1694",
+      "belge-style.css?v=TKP.06.12.26-12:32.1731",
       "islem-tablosu.css?v=TKP.27.11.26-COMMON-TABLE-01",
-      "belge-onizleme-style-v2.css?v=TKP.25.11.26-CARI-REF-02",
+      "belge-onizleme-style-v2.css?v=TKP.06.12.26-12:32.1731CARI-REF-02",
       "belge-sayisal-hucre-ortak.css?v=TKP.03.12.26-00:30.1679",
-      "islem-formu-ortak-style.css?v=TKP.03.12.26-15:25.1695",
+      "islem-formu-ortak-style.css?v=TKP.06.12.26-12:32.1731",
       "onayli-panel-standardi.css?v=TKP.15.11.26-23:14.1652"
     ];
     var ustHtmlUret = null;   // listedeki gün şeridi + müşteri satırını tek kayıt için aynı kodla üretir (ciz() doldurur)

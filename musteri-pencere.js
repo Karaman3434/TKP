@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.02.12.26-23:53.1678 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.06.12.26-12:32.1731 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -213,10 +213,10 @@ var MusteriPencere = (function(){
   function seritHtml(m, opt){
     opt = opt || {};
     if(typeof MusteriSeridi === "undefined" || !MusteriSeridi.kart) return "";
-    return MusteriSeridi.kart(m, {el: !!opt.seritTikla, ok: !!opt.seritTikla, tikla: !!opt.seritTikla});
+    return MusteriSeridi.kart(m, {tikla: !!opt.seritTikla});
   }
   // opt: {baslik, ikon, musteri, x: fn, sayfa: bool, seritSiz: bool (kendi müşteri kartını çizen sayfalar için)}  →  {win, govde, serit}
-  function kabuk(opt){   // opt.seritTikla: fn → şeride dokununca çağrılır (el + › gösterilir)
+  function kabuk(opt){   // opt.seritTikla: fn → şeride dokununca çağrılır (› tüm şeritlerde ortak)
     stilEkle();
     var m = opt.musteri || {};
     var win = document.createElement("div");

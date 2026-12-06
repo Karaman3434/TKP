@@ -1,5 +1,5 @@
 /*
-  belge-onizleme-style-v2.css — TKP.10.11.26-12:17.1544
+  belge-onizleme-style-v2.css — TKP.06.12.26-12:32.1731
   ===================================================
   AŞAMA: "Belge Önizleme" ekranı yeniden tasarımı (11.10.2026).
 
@@ -968,7 +968,7 @@
   border-color: #cbd7e4 !important;
 }
 .belge-onizleme-sayfa .belge-urun-tablo tbody td:nth-child(5) .belge-isk-metin {
-  background: #ef454d !important;
+  background: var(--urun-isk-bg,#ed394b) !important;
   color: #fff !important;
   border-radius: 10px;
 }
