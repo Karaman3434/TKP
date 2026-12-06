@@ -1,4 +1,4 @@
-/* vade-takip-render.js — TKP.11.11.26-16:29.1574 */
+/* vade-takip-render.js — TKP.06.12.26-23:02.1756 */
 // MÜŞTERİ-BAZLI LİSTE (10.11.2026, Abdullah onayı — mockup): her müşteri tek satır;
 // dokununca altında ortak "Ödeme · Vade" alanı (odeme-vade-ui.js) açılır.
 var GRUP_BASLIK = {
@@ -29,18 +29,50 @@ function durumRozeti(m){
   return {yazi: yazi, bg: meta.bg, renk: meta.renk};
 }
 
+// SATIR TASARIMI A (06.12.2026, Abdullah isteği — "yeni tasarıma uyarla"): işlem listesindeki gibi
+// solda büyük renkli DURUM kutusu (112 GÜN / GECİKTİ), ortada müşteri adı + konum, altında
+// EURO (KDV dahil) | TL | FATURA kutucukları, en altta son temas / ödeme planı notu.
+var KUTU_RENK = {plan:"#1257c7", gecti:"#c8202a", bugun:"#d96a0b", yaklasiyor:"#b8900a", "var":"#0f7a3d"};
+var AY_KISA = ["OCA","ŞUB","MAR","NİS","MAY","HAZ","TEM","AĞU","EYL","EKİ","KAS","ARA"];
+function durumKutusu(m, grupId){
+  if(grupId === "plan"){
+    if(m.planFark === 0) return {b:"BUGÜN", k:"PLAN"};
+    if(m.planFark > 0)   return {b:m.planFark + " GÜN", k:"PLAN GEÇTİ"};
+    var d = OdemeVadeUI.anahtarTs(m.plan.tarih);
+    return {b:d.getDate() + " " + AY_KISA[d.getMonth()], k:"ÖDEME PLANI"};
+  }
+  if(m.durum === "gecti") return {b:m.maxFark + " GÜN", k:"GECİKTİ"};
+  if(m.durum === "bugun") return {b:"BUGÜN", k:"VADE"};
+  return {b:(-m.maxFark) + " GÜN", k:"KALDI"};
+}
+function konumYazi(m){
+  try{
+    if(typeof CustomerData === "undefined") return "";
+    var r = m.musteriId && CustomerData.musteriIdIleBul ? CustomerData.musteriIdIleBul(m.musteriId) : null;
+    if(!r && CustomerData.musteriBul) r = CustomerData.musteriBul(m.musteri);
+    return r && CustomerData.konumMetni ? String(CustomerData.konumMetni(r) || "").replace(/\s*\/\s*/g, " - ") : "";
+  }catch(e){ return ""; }
+}
 function musteriSatiri(m, grupId){
-  var rz = grupId === "plan" ? planRozeti(m) : durumRozeti(m);
-  var tem = m.sonTemasTs ? " · son temas " + OdemeVadeUI.tarihKisa(new Date(m.sonTemasTs)) : "";
+  var dk = durumKutusu(m, grupId);
   var acik = acikMusteri === m.anahtar;
-  var h = "<div class='vt-satir vt-musteri" + (acik ? " vt-musteri--acik" : "") + "' data-m='" + esc(m.anahtar) + "'>"
-    + "<div class='vt-serit' style='background:" + SERIT[grupId] + ";'></div>"
-    + "<div class='vt-govde'>"
-    +   "<div class='vt-ust'><span class='vt-ad'>" + (m.musteriId ? "<b>" + esc(m.musteriId) + "</b> - " : "") + esc(m.musteri) + "</span>"
-    +     "<span class='vt-rozet vt-rozet--m' style='background:" + rz.bg + ";color:" + rz.renk + ";'>" + rz.yazi + "</span></div>"
-    +   "<div class='vt-alt'><span class='vt-kod'>" + m.kayitlar.length + " fatura" + tem + "</span><span class='vt-tutar'>" + VadeTakip.tutarHTML(m.toplam) + "</span></div>";
-  if(grupId === "plan" && m.plan && m.plan.not) h += "<div class='vt-plan-not'>" + (m.plan.kod ? "<b>" + esc(m.plan.kod) + "</b> · " : "") + "“" + esc(m.plan.not) + "”</div>";
-  h += "</div></div>";
+  var euro = VadeTakip.kdvli(m.toplam), kur = VadeTakip.kurDegeri();
+  var konum = konumYazi(m);
+  var alt = [];
+  if(m.sonTemasTs) alt.push("<span class='vt-a-hap'>SON TEMAS " + esc(OdemeVadeUI.tarihKisa(new Date(m.sonTemasTs))) + "</span>");
+  else alt.push("<span class='vt-a-hap vt-a-hap--yok'>TEMAS YOK</span>");
+  if(grupId === "plan" && m.plan && m.plan.not) alt.push("<span class='vt-a-not'>" + (m.plan.kod ? "<b>" + esc(m.plan.kod) + "</b> · " : "") + "“" + esc(m.plan.not) + "”</span>");
+  var h = "<div class='vt-satir vt-musteri vt-a-kart" + (acik ? " vt-musteri--acik" : "") + "' data-m='" + esc(m.anahtar) + "'>"
+    + "<div class='vt-a-durum' style='background:" + KUTU_RENK[grupId] + ";'><b>" + dk.b + "</b><small>" + dk.k + "</small></div>"
+    + "<div class='vt-a-govde'>"
+    +   "<div class='vt-a-ad'><span class='vt-a-firma'>" + (m.musteriId ? "<i>" + esc(m.musteriId) + "</i> " : "") + esc(m.musteri) + "</span>" + (konum ? "<span class='vt-a-konum'>" + esc(konum) + "</span>" : "") + "</div>"
+    +   "<div class='vt-a-kutular'>"
+    +     "<div class='vt-a-kv vt-a-kv--eur'><span>EURO · KDV DAHİL</span><b>" + fmtTutar(euro) + " €</b></div>"
+    +     "<div class='vt-a-kv vt-a-kv--tl'><span>TL</span><b>" + (kur ? Math.round(euro * kur).toLocaleString("tr-TR") + " TL" : "—") + "</b></div>"
+    +     "<div class='vt-a-kv vt-a-kv--fat'><span>FATURA</span><b>" + m.kayitlar.length + "</b></div>"
+    +   "</div>"
+    +   "<div class='vt-a-alt'>" + alt.join("") + "</div>"
+    + "</div></div>";
   if(acik) h += "<div class='vt-acilan' data-alan='" + esc(m.anahtar) + "'></div>";
   return h;
 }
@@ -67,10 +99,12 @@ function listeyiCiz(){
     }
     bos.hidden = true;
 
-    var html = "<div class='vt-kdv-not' style='margin:2px 4px 8px;padding:6px 10px;font-size:12.5px;font-weight:700;color:#4a5a6e;text-align:center;background:#eef3f9;border-radius:10px;'>" + esc(VadeTakip.kdvNotu()) + "</div>";
+    var html = "<div class='vt-kdv-not'>" + esc(VadeTakip.kdvNotu()) + "</div>";
     gruplar.forEach(function(g){
       var b = GRUP_BASLIK[g.id];
-      html += "<div class='vt-grup-baslik vt-grup-baslik--m' style='color:" + b.renk + ";'><span>" + b.yazi + (b.not ? " <small>· " + b.not + "</small>" : "") + "</span><span class='vt-say'>" + g.musteriler.length + " müşteri</span></div>";
+      var top = g.musteriler.reduce(function(t, m){ return t + VadeTakip.kdvli(m.toplam); }, 0);
+      // 06.12.2026: grup başlığı işlem listesindeki gün şeridi gibi dolu renkli şerit (emoji yok): ad + müşteri sayısı, sağda grup toplamı
+      html += "<div class='vt-a-baslik' style='background:" + KUTU_RENK[g.id] + ";'><span>" + esc(String(b.yazi).replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, "")) + "<small>" + g.musteriler.length + " müşteri</small></span><span class='vt-a-baslik-top'>" + fmtTutar(top) + " €</span></div>";
       html += "<div class='vt-grup vt-grup--m'>";
       g.musteriler.forEach(function(m){ html += musteriSatiri(m, g.id); });
       html += "</div>";
