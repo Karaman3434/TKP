@@ -915,16 +915,21 @@ var IZIN_TANIMLARI = [
     { anahtar: "sepetAramaGoster", etiket: "🔍 Arama kutusu ve ürün listesini görebilsin" },
     { anahtar: "sepetWebAc", etiket: "🌐 Ürüne dokununca WEICON sayfasını açabilsin" },
     { anahtar: "sepetHesaplaAc", etiket: "🧮 \"H\" — Hızlı Hesapla penceresini açabilsin" },
-    { anahtar: "sepetSec", etiket: "➕ \"SEÇ\" — ürünü Hesaplanacak'a ekleyebilsin" },
     { anahtar: "sepetAiAc", etiket: "🤖 Ürüne uzun basınca AI Ürün Asistanı panelini açabilsin" },
     { anahtar: "sepetKatalogAc", etiket: "📖 Katalog düğmesiyle PDF katalog sayfasını açabilsin" },
-    { anahtar: "sepetHesaplandiGoster", etiket: "🟢 Hesaplandı listesini görebilsin" },
     { anahtar: "sepetGonder", etiket: "✓ Kaydet / 📋 Formu Görüntüle yapabilsin" },
     // EKLENDİ (22.10.2026, Abdullah'ın isteğiyle) — "Hit Ürünler", "Yeni
     // Ürün Ekle" ve bu sayfadaki "Beklet" düğmesi ayrı ayrı kısıtlanabilsin.
     { anahtar: "sepetHitGoster", etiket: "🔥 \"HİT\" — Hit Ürünler listesini açabilsin" },
     { anahtar: "sepetYeniUrunGoster", etiket: "➕ \"EKSTRA\" — Ekstra ürün ekleyebilsin, düzenleyebilsin, silebilsin" },
     { anahtar: "sepetBekletGoster", etiket: "📥 Bu sayfada \"Beklet\" düğmesini görebilsin" }
+  ]},
+  // EKLENDİ (06.12.2026, Abdullah: "kısıtla ve aç seçeneği olsun, panelden karar veririm"):
+  // kısıtlı hesabın veritabanına YAZMA yetkileri. Varsayılan KAPALI; açılmadıkça
+  // database.rules.json yazmayı reddeder (arsiv + gunlukKodSayaci / musteriler).
+  { grup: "✍️ Kayıt Yetkileri", yetki: true, sayfalar: [
+    { anahtar: "islemKaydet", etiket: "💾 Teklif / proforma / sipariş / numune kaydedebilsin (Gönder ve Kaydet)" },
+    { anahtar: "musteriKaydet", etiket: "👤 Müşteri ekleyebilsin, düzenleyebilsin ve temas girebilsin" }
   ]},
   { grup: "Müşteri", sayfalar: [
     { anahtar: "musteriBul", etiket: "🔍 Müşteri Bul" },
@@ -1047,7 +1052,7 @@ function ceGrupHtml(uid, izinler, aktifMi){
 function ceAcikSayfaSayisi(izinler){
   var sayac = 0;
   IZIN_TANIMLARI.forEach(function(grup){
-    if(grup.varsayilanAcik) return;
+    if(grup.varsayilanAcik || grup.yetki) return;
     grup.sayfalar.forEach(function(sayfa){ if(izinler[sayfa.anahtar] === true) sayac++; });
   });
   return sayac;

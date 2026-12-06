@@ -11,6 +11,10 @@
 
 // Ekranın üstünde 8 saniyelik kırmızı hata kutusu gösterir ve HataLog'a yazar.
 function hataGoster(mesaj){
+  // 06.12.2026 (izin denetimi): veritabanı yazma reddi kullanıcıya anlaşılır söylensin.
+  if(/permission[_ ]denied/i.test(String(mesaj)) && window.ISTAKIP_IZINLER){
+    mesaj = String(mesaj) + " — Bu hesabın bu işlem için yetkisi yok. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kayıt Yetkileri bölümünden açabilir.";
+  }
   console.error(mesaj);
   if(typeof HataLog !== "undefined") HataLog.kaydet(mesaj);
   var kutu = document.createElement("div");
@@ -18,6 +22,17 @@ function hataGoster(mesaj){
   kutu.style.cssText = "position:fixed;top:8px;left:8px;right:8px;background:#c0392b;color:#fff;padding:10px;border-radius:8px;font-size:13px;z-index:99999;";
   document.body.appendChild(kutu);
   setTimeout(function(){ kutu.remove(); }, 8000);
+}
+
+// EKLENDİ (06.12.2026, izin denetimi): kısıtlı hesapta bir KAYIT YETKİSİ (islemKaydet /
+// musteriKaydet) kapalıysa uyarı gösterip true döner — çağıran işlemi başlatmaz.
+// Yönetici (kısıtsız) hesapta ve izinler henüz çözülmemişken her zaman false.
+function kayitYetkisiYok(anahtar, isAdi){
+  try{
+    if(typeof sayfaIzniVarMi !== "function" || sayfaIzniVarMi(anahtar)) return false;
+    hataGoster((isAdi || "Bu işlem") + " için yetkiniz yok. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kayıt Yetkileri bölümünden açabilir.");
+    return true;
+  }catch(e){ return false; }
 }
 
 // #gunTarihi öğesine bugünün tarihini yazar: "Cuma, 5 Aralık 2026".

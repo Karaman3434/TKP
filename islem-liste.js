@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.06.12.26-22:03.1750
+  islem-liste.js — TKP.07.12.26-01:01.1759
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -43,6 +43,8 @@
     baslangicPrimli  : true ise liste açılışta sadece primli siparişlerle başlar (ana sayfa "<Ay> primi" dokunuşu)
     bosMesaj         : hiç kayıt yokken yazı
     musteriId / musteriAd : bir müşterinin kayıtlarıyla başlat (İşlem Geçmişi için)
+    musteriSabit     : true ise müşteri filtresi KALICIDIR (müşteri İşlem Geçmişi sayfası, 07.12.2026):
+                       "Müşteri ara" kutusu ve pencerede müşteri hapı gösterilmez, "Temizle" müşteriyi silmez
 */
 var IslemListesi = (function(){
 
@@ -223,6 +225,117 @@ var IslemListesi = (function(){
     }).join("");
   }
 
+  // ---- ORTAK ÜRÜN BİLGİSİ PENCERESİ (04.12.2026, Abdullah onayı; 07.12.2026 modül seviyesine taşındı) ----
+  // İçerik: Belge Önizleme'deki ORTAK ürün tablosu + GENEL TOPLAM kutusu (HareketTablo) ve alt tuş(lar).
+  // Kapat tuşu yok (dışına dokun / Esc / üst bar ✕). Stiller sayfayı etkilemesin diye pencere Shadow DOM içinde
+  // çizilir ve Belge Önizleme'nin tablo stil dosyalarını kendi içine alır.
+  // Başka sayfalar IslemListesi.pencereGoster({...}) ile AYNI pencereyi kendi içeriğiyle açabilir
+  // (ör. müşteri Ürün Geçmişi: bir ürünün satışları), IslemListesi.urunPenceresiAc(k) ile bir işlemin penceresini.
+  function belgeyeGit(k){
+    try{ localStorage.setItem("weiconv2_goruntulenen_belge", JSON.stringify({tip:k.tip, ts:k.ts})); }catch(e){}
+    window.location.href = "belge-onizleme.html";
+  }
+  var POP_CSS = [
+    "tasarim-sistemi.css?v=TKP.04.12.26-14:01.1712",
+    "belge-style.css?v=TKP.06.12.26-12:32.1731",
+    "islem-tablosu.css?v=TKP.27.11.26-COMMON-TABLE-01",
+    "belge-onizleme-style-v2.css?v=TKP.06.12.26-12:32.1731CARI-REF-02",
+    "belge-sayisal-hucre-ortak.css?v=TKP.03.12.26-00:30.1679",
+    "belge-urun-kart.css?v=TKP.06.12.26-17:12.1739",
+    "islem-formu-ortak-style.css?v=TKP.06.12.26-12:32.1731",
+    "onayli-panel-standardi.css?v=TKP.15.11.26-23:14.1652"
+  ];
+  var ustHtmlUret = null;   // listedeki gün şeridi + müşteri satırını tek kayıt için aynı kodla üretir (ciz() doldurur)
+  var pencereKatmanEklendi = false;
+  function urunPenceresiKapat(){
+    var o = document.getElementById("ilUrunPencere");
+    if(o && o.parentNode){ o.parentNode.removeChild(o); return true; }
+    return false;
+  }
+  function urunPenceresiEsc(ev){ if(ev.key === "Escape"){ urunPenceresiKapat(); document.removeEventListener("keydown", urunPenceresiEsc); } }
+  // o: { ustHtml: (ops.) listedeki satır görünümüyle üst kart (liste stilleriyle ayrı gölgede çizilir),
+  //      govde: pencere gövdesi HTML (tablo + genel toplam), ekCss: (ops.) bu pencereye özel stil,
+  //      butonlar: [{metin, fn}] (turuncu, alt alta), bagla: (ops.) function(icerikKoku) — satır dokunuşları vb. }
+  function pencereGoster(o){
+    urunPenceresiKapat();
+    if(!pencereKatmanEklendi && window.Nav && Nav.kapaticiEkle){ Nav.kapaticiEkle(urunPenceresiKapat); pencereKatmanEklendi = true; }
+    var dis = document.createElement("div");
+    dis.id = "ilUrunPencere"; dis.className = "il-pop-dim";
+    var kok = dis.attachShadow ? dis.attachShadow({mode:"open"}) : dis;
+    var bekleyen = POP_CSS.length;
+    var icerik = document.createElement("div");
+    icerik.className = "belge-onizleme-sayfa il-pop-kap";
+    icerik.style.visibility = "hidden";
+    icerik.innerHTML = "<div class='il-pop' role='dialog' aria-modal='true'><div class='il-pop-ust'></div>" + (o.govde || "")
+      + (o.butonlar || []).map(function(b, i){ return "<button type='button' class='il-pop-btn' data-pop-btn='" + i + "'>" + b.metin + "</button>"; }).join("")
+      + "</div>";
+    var ustKok = icerik.querySelector(".il-pop-ust");
+    if(o.ustHtml && ustKok.attachShadow){
+      var us = ustKok.attachShadow({mode:"open"});
+      Array.prototype.forEach.call(document.querySelectorAll("link[rel=stylesheet],style"), function(n){
+        if(n.tagName === "LINK"){ bekleyen++; var c = n.cloneNode(); c.onload = c.onerror = function(){ if(--bekleyen <= 0) goster(); }; us.appendChild(c); }
+        else us.appendChild(n.cloneNode(true));
+      });
+      var ek = document.createElement("style");
+      // 06.12.2026 (Abdullah): pencerede tutarlar zaten ürün tablosunda/GENEL TOPLAM'da var → üst kartta yalnız tür kutusu,
+      // müşteri, rota (aşama + tarih) ve gün şeridinde tarih; EURO/TL/PRİM kutucukları ve "n işlem" gizli.
+      ek.textContent = "#islemlerListesi .sr-kart .sr-kutular{display:none !important;} .sr-gun-say{display:none !important;} #islemlerListesi .sr-kart .sr-tur{flex-basis:56px !important;min-height:44px;} #islemlerListesi .sr-kart .sr-govde{justify-content:center;gap:5px !important;} .sr-grup-baslik{justify-content:center !important;text-align:center;} .sr-grup-baslik span:last-child{display:none !important;} .sr-ok-h{display:none !important;} #islemlerListesi .sr-satir{grid-template-columns:minmax(0,1fr) !important;cursor:default !important;} #islemlerListesi .sr-firma-h{cursor:default !important;} #islemlerListesi .sr-kart .sr-tur{cursor:default !important;} .si-liste-kutu{margin:0 !important;padding:0 !important;} .sr-liste-kutu{margin-bottom:0 !important;} #islemlerListesi{background:transparent;} :host{display:block;}";
+      us.appendChild(ek);
+      var kap = document.createElement("div"); kap.className = "si-liste-kutu";
+      kap.innerHTML = "<div id='islemlerListesi'>" + o.ustHtml + "</div>";
+      us.appendChild(kap);
+    }
+    function goster(){ icerik.style.visibility = "visible"; }
+    var stil = document.createElement("style");
+    stil.textContent = ILPOP_KENDI_CSS + (o.ekCss || "");
+    kok.appendChild(stil);
+    POP_CSS.forEach(function(h){
+      var l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = h;
+      l.onload = l.onerror = function(){ if(--bekleyen <= 0) goster(); };
+      kok.appendChild(l);
+    });
+    setTimeout(goster, 1500);
+    kok.appendChild(icerik);
+    // Dışına dokununca kapanma yalnız tam ekran kapta (icerik) yakalanır: gölge DOM içindeki her dokunuş
+    // dış kutuya "hedef = dis" diye ulaştığı için dis'te dinlemek, satırdan açılan YENİ pencereyi de kapatıyordu.
+    icerik.addEventListener("click", function(ev){ if(ev.target === icerik) urunPenceresiKapat(); });
+    Array.prototype.forEach.call(icerik.querySelectorAll("[data-pop-btn]"), function(btn){
+      btn.addEventListener("click", function(){ var b = o.butonlar[parseInt(btn.getAttribute("data-pop-btn"), 10)]; if(b && b.fn) b.fn(); });
+    });
+    if(typeof o.bagla === "function"){ try{ o.bagla(icerik); }catch(e){} }
+    document.body.appendChild(dis);
+    document.removeEventListener("keydown", urunPenceresiEsc);
+    document.addEventListener("keydown", urunPenceresiEsc);
+    return icerik;
+  }
+  // Bir işlemin (arşiv kaydı) ÜRÜN BİLGİSİ penceresi — Son İşlemler'de soldaki işlem etiketine dokununca açılan.
+  function urunPenceresiAc(k){
+    if(!k) return;
+    var uret = ustHtmlUret || function(x){ return gruplaHTML([x], false, true, false); };
+    pencereGoster({
+      ustHtml: uret(k),
+      govde: (k.urunler && k.urunler.length && typeof HareketTablo !== "undefined")
+        ? HareketTablo.kayitliUrunBlokHtml(k)
+        : "<div class='il-pop-bos'>Bu kayıtta ürün bilgisi yok.</div>",
+      butonlar: [{metin: "Ayrıntılar ›", fn: function(){ belgeyeGit(k); }}]
+    });
+  }
+  var ILPOP_KENDI_CSS =
+    ".il-pop-kap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box;}"
+    + ".il-pop{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:6px;box-sizing:border-box;font-family:inherit;}"
+    + ".il-pop .belge-kart--urun-cerceveli{margin:0 0 6px;}"
+    // 04.12.2026 (Abdullah onayı): genel toplam kutusu içeriğe göre sıkı (alt boşluk yok), Ayrıntılar tuşu tamamen turuncu
+    + ".il-pop .belge-gt-kutu{min-height:0 !important;margin-bottom:0 !important;}"
+    + ".il-pop .belge-gt-satir{padding:3px 6px !important;}"
+    + ".il-pop .belge-gt-prim-ic,.il-pop .belge-gt-kur-ic{padding:4px 6px !important;}"
+    + ".il-pop-btn{display:block;width:100%;margin:8px 0 0 !important;padding:12px;border:0;border-radius:12px;cursor:pointer;background:#e8791d !important;color:#fff;font-size:16px;font-weight:900;font-family:inherit;-webkit-tap-highlight-color:transparent;}"
+    // 07.12.2026: dar ekranda (≤380px) GENEL TOPLAM tutarları kutudan taşmasın
+    + "@media (max-width:380px){.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-euro2{font-size:16px !important;}.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-tl2,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-kdv2{font-size:11.5px !important;}"
+    + ".il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-etiket2{font-size:10px !important;}.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-kur-deger,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-prim-deger{font-size:11px !important;}.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-kur-etiket,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-prim-etiket{font-size:9px !important;}"
+    + ".il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-satir,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-grup2{gap:4px !important;}.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-prim-ic,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-kur-ic{padding:4px 5px !important;}}"
+    + ".il-pop-bos{margin:10px;padding:14px;text-align:center;font-size:13px;font-weight:700;color:#667;border:2px dashed #cfd8e6;border-radius:10px;}";
+
   var FILTRE_IKONU = "<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 5h18l-7 8.5V20l-4-2v-4.5z'/></svg>";
 
   function baslat(opts){
@@ -250,7 +363,8 @@ var IslemListesi = (function(){
     // ---- Çubuk + pencere + liste iskeleti --------------------------------
     kok.innerHTML =
       "<div class='islem-filtre-satiri il-filtre-satiri' id='ilFiltreSatiri'>"
-      + "<input type='text' id='islemAra' placeholder='Müşteri ara' autocomplete='off'>"
+      + "<input type='text' id='islemAra' placeholder='Müşteri ara' autocomplete='off'" + (opts.musteriSabit ? " hidden" : "") + ">"
+      + (opts.musteriSabit ? "<div class='il-sabit-baslik'><b>İŞLEM GEÇMİŞİ</b><span id='ilSabitSayi'></span></div>" : "")
       + (opts.tarihKilitli ? "" : "<div id='tarihFiltreYeri' hidden></div>")   // 11.11.2026: ayrı Tarih düğmesi YOK — tarih seçimi Filtre penceresinde
       + "<button type='button' class='il-f-btn' id='ilFiltreBtn' aria-label='Filtreler' aria-expanded='false'>" + FILTRE_IKONU + "<b class='il-f-rozet' id='ilFiltreRozet' hidden></b></button>"
       + "</div>"
@@ -299,7 +413,7 @@ var IslemListesi = (function(){
       if(tarihKontrol && taban.tarihBas == null && tarihSecimi() !== "tumu") n++;
       if(!taban.tip && durum.tip) n++;
       if(!taban.durum && durum.durum) n++;
-      if(durum.musteriId || durum.musteriAd) n++;
+      if(!opts.musteriSabit && (durum.musteriId || durum.musteriAd)) n++;
       if(durum.kanal) n++;
       if(durum.primli) n++;
       if(durum.siralama !== "yeni") n++;
@@ -309,99 +423,14 @@ var IslemListesi = (function(){
       return aktifFiltreSayisi() > 0 || tarihSecimi() !== "tumu" || !!aramaEl.value.trim();
     }
 
-    function belgeyeGit(k){
-      try{ localStorage.setItem("weiconv2_goruntulenen_belge", JSON.stringify({tip:k.tip, ts:k.ts})); }catch(e){}
-      window.location.href = "belge-onizleme.html";
-    }
-
-    // ---- Müşteri adına dokununca ÜRÜN BİLGİSİ penceresi (04.12.2026, Abdullah onayı) ----
-    // İçerik: Belge Önizleme'deki ORTAK ürün tablosu + GENEL TOPLAM kutusu (HareketTablo.kayitliUrunBlokHtml) ve "Ayrıntılar".
-    // Kapat tuşu yok (dışına dokun / Esc). Stiller liste sayfasını etkilemesin diye pencere bir Shadow DOM içinde çizilir
-    // ve Belge Önizleme'nin tablo stil dosyalarını kendi içine alır.
-    var POP_CSS = [
-      "tasarim-sistemi.css?v=TKP.04.12.26-14:01.1712",
-      "belge-style.css?v=TKP.06.12.26-12:32.1731",
-      "islem-tablosu.css?v=TKP.27.11.26-COMMON-TABLE-01",
-      "belge-onizleme-style-v2.css?v=TKP.06.12.26-12:32.1731CARI-REF-02",
-      "belge-sayisal-hucre-ortak.css?v=TKP.03.12.26-00:30.1679",
-      "belge-urun-kart.css?v=TKP.06.12.26-17:12.1739",
-      "islem-formu-ortak-style.css?v=TKP.06.12.26-12:32.1731",
-      "onayli-panel-standardi.css?v=TKP.15.11.26-23:14.1652"
-    ];
-    var ustHtmlUret = null;   // listedeki gün şeridi + müşteri satırını tek kayıt için aynı kodla üretir (ciz() doldurur)
-    function urunPenceresiKapat(){
-      var o = document.getElementById("ilUrunPencere");
-      if(o && o.parentNode) o.parentNode.removeChild(o);
-      document.removeEventListener("keydown", urunPenceresiEsc);
-    }
-    function urunPenceresiEsc(ev){ if(ev.key === "Escape") urunPenceresiKapat(); }
-    function urunPenceresiAc(k){
-      if(!k) return;
-      urunPenceresiKapat();
-      var govde = (k.urunler && k.urunler.length && typeof HareketTablo !== "undefined")
-        ? HareketTablo.kayitliUrunBlokHtml(k)
-        : "<div class='il-pop-bos'>Bu kayıtta ürün bilgisi yok.</div>";
-      var o = document.createElement("div");
-      o.id = "ilUrunPencere"; o.className = "il-pop-dim";
-      var kok = o.attachShadow ? o.attachShadow({mode:"open"}) : o;
-      var bekleyen = POP_CSS.length;
-      var icerik = document.createElement("div");
-      icerik.className = "belge-onizleme-sayfa il-pop-kap";
-      icerik.style.visibility = "hidden";
-      icerik.innerHTML = "<div class='il-pop' role='dialog' aria-modal='true'><div class='il-pop-ust'></div>" + govde
-        + "<button type='button' class='il-pop-btn' id='ilPopAyrinti'>Ayrıntılar ›</button></div>";
-      // ÜST BÖLÜM (04.12.2026, Abdullah onayı — tasarım B): listedeki gün şeridi + müşteri satırı, listeyle AYNI kodla (satirHTML/gruplaHTML)
-      // ve listenin kendi stilleriyle çizilir (ayrı bir Shadow DOM'da, tablo stilleriyle karışmasın diye). Sağdaki ok gizlenir.
-      var ustKok = icerik.querySelector(".il-pop-ust");
-      if(ustHtmlUret && ustKok.attachShadow){
-        var us = ustKok.attachShadow({mode:"open"});
-        Array.prototype.forEach.call(document.querySelectorAll("link[rel=stylesheet],style"), function(n){
-          if(n.tagName === "LINK"){ bekleyen++; var c = n.cloneNode(); c.onload = c.onerror = function(){ if(--bekleyen <= 0) goster(); }; us.appendChild(c); }
-          else us.appendChild(n.cloneNode(true));
-        });
-        var ek = document.createElement("style");
-        // 06.12.2026 (Abdullah): pencerede tutarlar zaten ürün tablosunda/GENEL TOPLAM'da var → üst kartta yalnız tür kutusu,
-        // müşteri, rota (aşama + tarih) ve gün şeridinde tarih; EURO/TL/PRİM kutucukları ve "n işlem" gizli.
-        ek.textContent = "#islemlerListesi .sr-kart .sr-kutular{display:none !important;} .sr-gun-say{display:none !important;} #islemlerListesi .sr-kart .sr-tur{flex-basis:56px !important;min-height:44px;} #islemlerListesi .sr-kart .sr-govde{justify-content:center;gap:5px !important;} .sr-grup-baslik{justify-content:center !important;text-align:center;} .sr-grup-baslik span:last-child{display:none !important;} .sr-ok-h{display:none !important;} #islemlerListesi .sr-satir{grid-template-columns:minmax(0,1fr) !important;cursor:default !important;} #islemlerListesi .sr-firma-h{cursor:default !important;} #islemlerListesi .sr-kart .sr-tur{cursor:default !important;} .si-liste-kutu{margin:0 !important;padding:0 !important;} .sr-liste-kutu{margin-bottom:0 !important;} #islemlerListesi{background:transparent;} :host{display:block;}";
-        us.appendChild(ek);
-        var kap = document.createElement("div"); kap.className = "si-liste-kutu";
-        kap.innerHTML = "<div id='islemlerListesi'>" + ustHtmlUret(k) + "</div>";
-        us.appendChild(kap);
-      }
-      function goster(){ icerik.style.visibility = "visible"; }
-      var stil = document.createElement("style");
-      stil.textContent = ILPOP_KENDI_CSS;
-      kok.appendChild(stil);
-      POP_CSS.forEach(function(h){
-        var l = document.createElement("link");
-        l.rel = "stylesheet"; l.href = h;
-        l.onload = l.onerror = function(){ if(--bekleyen <= 0) goster(); };
-        kok.appendChild(l);
-      });
-      setTimeout(goster, 1500);
-      kok.appendChild(icerik);
-      o.addEventListener("click", function(ev){ if(ev.target === o) urunPenceresiKapat(); });
-      icerik.addEventListener("click", function(ev){ if(ev.target === icerik) urunPenceresiKapat(); });
-      icerik.querySelector("#ilPopAyrinti").addEventListener("click", function(){ belgeyeGit(k); });
-      document.body.appendChild(o);
-      document.addEventListener("keydown", urunPenceresiEsc);
-    }
-    var ILPOP_KENDI_CSS =
-      ".il-pop-kap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box;}"
-      + ".il-pop{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:6px;box-sizing:border-box;font-family:inherit;}"
-      + ".il-pop .belge-kart--urun-cerceveli{margin:0 0 6px;}"
-      // 04.12.2026 (Abdullah onayı): genel toplam kutusu içeriğe göre sıkı (alt boşluk yok), Ayrıntılar tuşu tamamen turuncu
-      + ".il-pop .belge-gt-kutu{min-height:0 !important;margin-bottom:0 !important;}"
-      + ".il-pop .belge-gt-satir{padding:3px 6px !important;}"
-      + ".il-pop .belge-gt-prim-ic,.il-pop .belge-gt-kur-ic{padding:4px 6px !important;}"
-      + ".il-pop-btn{display:block;width:100%;margin:8px 0 0 !important;padding:12px;border:0;border-radius:12px;cursor:pointer;background:#e8791d !important;color:#fff;font-size:16px;font-weight:900;font-family:inherit;-webkit-tap-highlight-color:transparent;}"
-      + ".il-pop-bos{margin:10px;padding:14px;text-align:center;font-size:13px;font-weight:700;color:#667;border:2px dashed #cfd8e6;border-radius:10px;}";
-
+    // 07.12.2026: ÜRÜN BİLGİSİ penceresi modül seviyesine taşındı (başka sayfalar da açabilsin — bkz. pencereGoster).
     function ciz(){
       try{
         var s = sorguHazirla();
         sonSonuc = ReportsData.islemSorgula(s);
         var kayitlar = sonSonuc.kayitlar;
+        var sabitSayiEl = opts.musteriSabit ? document.getElementById("ilSabitSayi") : null;
+        if(sabitSayiEl) sabitSayiEl.textContent = sonSonuc.ozet.eslesen + " işlem";
         var n = aktifFiltreSayisi();
         rozetEl.hidden = n === 0; rozetEl.textContent = n;
         btnEl.classList.toggle("il-f-btn--aktif", n > 0);
@@ -500,7 +529,7 @@ var IslemListesi = (function(){
       if(opts.primFiltresi){
         h += "<h5>PRİM</h5><div class='il-r'><button type='button' class='il-c" + (durum.primli ? " il-c--on" : "") + "' data-act='primli'>Primli satışlar</button></div>";
       }
-      if(durum.musteriId || durum.musteriAd){
+      if(!opts.musteriSabit && (durum.musteriId || durum.musteriAd)){
         h += "<h5>MÜŞTERİ</h5><div class='il-r'><span class='il-pill'>👤 " + (typeof CustomerData !== "undefined" && CustomerData.kodAdHtml && durum.musteriAd ? CustomerData.kodAdHtml(durum.musteriId, durum.musteriAd) : htmlEsc(durum.musteriAd || "Seçili müşteri")) + "<button type='button' data-act='musteri-kaldir' aria-label='Müşteri filtresini kaldır'>✕</button></span></div>";
       }
       if(opts.siralama){
@@ -542,7 +571,8 @@ var IslemListesi = (function(){
     }
     function temizle(){
       durum.tip = taban.tip || ""; durum.durum = taban.durum || "";
-      durum.musteriId = ""; durum.musteriAd = ""; durum.kanal = ""; durum.siralama = "yeni"; durum.primli = false;
+      if(!opts.musteriSabit){ durum.musteriId = ""; durum.musteriAd = ""; }
+      durum.kanal = ""; durum.siralama = "yeni"; durum.primli = false;
       aramaEl.value = "";
       if(tarihKontrol && taban.tarihBas == null) tarihKontrol.sec("tumu");
       ozelBas = ""; ozelBit = "";
@@ -605,5 +635,5 @@ var IslemListesi = (function(){
     return { yenile: ciz, durum: durum, hazirUygula: function(id){ hazirUygula(id); ciz(); } };
   }
 
-  return { baslat: baslat, HAZIR: HAZIR };
+  return { baslat: baslat, HAZIR: HAZIR, pencereGoster: pencereGoster, urunPenceresiAc: urunPenceresiAc, pencereKapat: urunPenceresiKapat };
 })();

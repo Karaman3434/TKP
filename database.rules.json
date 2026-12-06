@@ -3,16 +3,20 @@
     ".read": false,
     ".write": false,
     "musteriler": {
-      ".read": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('musteriBul').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('sepet').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('urunBul').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('islemGecmisi').val() === true)",
-      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()"
+      ".read": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('musteriBul').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('sepet').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('urunBul').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('islemGecmisi').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('musteriKaydet').val() === true)",
+      ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('musteriKaydet').val() === true)"
     },
     "arsiv": {
-      ".read": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('raporlar').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('satisListesi').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('hareketler').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('islemGecmisi').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('urunBul').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('ziyaret').val() === true)",
-      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()"
+      ".read": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('raporlar').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('satisListesi').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('hareketler').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('islemGecmisi').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('urunBul').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('ziyaret').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('islemKaydet').val() === true)",
+      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      "$tip": {
+        ".read": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('islemKaydet').val() === true)",
+        ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('islemKaydet').val() === true)"
+      }
     },
     "gunlukKodSayaci": {
-      ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
-      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()"
+      ".read": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('islemKaydet').val() === true)",
+      ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('islemKaydet').val() === true)"
     },
     "ajanda": {
       ".read": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('ziyaret').val() === true)",
@@ -80,6 +84,10 @@
     "urunler": {
       ".read": "auth != null",
       ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('sepet').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('urunBul').val() === true)"
+    },
+    "ekstraUrunler": {
+      ".read": "auth != null",
+      ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || (root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('sepet').val() === true && root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('sepetYeniUrunGoster').val() !== false))"
     },
     "cihazlar": {
       ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",

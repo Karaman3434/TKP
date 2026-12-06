@@ -271,7 +271,8 @@
     "reports.html": "raporlar",
     "satis-listesi.html": "satisListesi",
     "hareketler.html": "hareketler",
-    "son-islemler.html": "hareketler",
+    // 06.12.2026: menüdeki "Son İşlemler" tuşu İşlem Geçmişi iznine bağlı — ikisinden biri yeter.
+    "son-islemler.html": ["hareketler", "islemGecmisi"],
     "ziyaret.html": "ziyaret",
     "takip-gerekenler.html": "takipGerekenler",
     "vade-takip.html": "vadeTakip",
@@ -287,7 +288,13 @@
     "home.html": "anaSayfa",
     // EKLENDİ (23.10.2026, Abdullah'ın isteğiyle) — "Marka Karşılaştırma"
     // (rakip ürün -> WEICON karşılığı arama sayfası).
-    "marka-karsilastirma.html": "markaKarsilastirma"
+    "marka-karsilastirma.html": "markaKarsilastirma",
+    // EKLENDİ (06.12.2026, izin denetimi): bu sayfalar hiçbir izne bağlı değildi;
+    // eşleşmesi olmayan sayfa kısıtlı hesabı ilk izinli sayfaya geri atıyordu.
+    "bakiye-urunler.html": ["raporlar", "musteriBul"],
+    "kacan-satislar.html": "raporlar",
+    "avans-toplam.html": "avansTakibi",
+    "yillik-km-odeme.html": "kmTakip"
   };
   // Hiçbir izin eşleşmediğinde yönlendirilecek ilk uygun sayfayı bulmak için
   // taranan sıra (anahtar -> o izne ait varsayılan sayfa).
@@ -323,6 +330,14 @@
   window.izinVarMi = function(anahtar){
     var iz = window.ISTAKIP_IZINLER;
     return !iz || iz[anahtar] !== false;
+  };
+  // EKLENDİ (06.12.2026, izin denetimi): SAYFA ve KAYIT YETKİSİ anahtarları için.
+  // izinVarMi tanımsız anahtarı "açık" sayar (ince ayarlar için doğru); ama
+  // sayfa erişimi (kisitliSayfaKontrolu) ve veritabanı kuralları SADECE true'yu
+  // kabul eder. Menü bu farktan dolayı açamayacağı sayfaları açık gösteriyordu.
+  window.sayfaIzniVarMi = function(anahtar){
+    var iz = window.ISTAKIP_IZINLER;
+    return !iz || iz[anahtar] === true;
   };
 
   function kisitliSayfaKontrolu(user, cb){
@@ -364,8 +379,8 @@
 
       function izinKontroluneDevamEt(veri){
         var izinler = veri.izinler || {};
-        var gerekliAnahtar = SAYFA_IZIN_ANAHTARI[dosyaAdi];
-        if(gerekliAnahtar && izinler[gerekliAnahtar] === true){ window.ISTAKIP_IZINLER = izinler; cb(true); return; }
+        var gerekliAnahtar = [].concat(SAYFA_IZIN_ANAHTARI[dosyaAdi] || []);
+        if(gerekliAnahtar.some(function(k){ return izinler[k] === true; })){ window.ISTAKIP_IZINLER = izinler; cb(true); return; }
         // İzinsiz — izinli ilk sayfaya sessizce yönlendir, hiçbiri yoksa çıkış yap.
         var hedefAnahtar = null;
         for(var i=0; i<SAYFA_IZIN_SIRASI.length; i++){

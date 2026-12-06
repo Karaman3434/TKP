@@ -222,6 +222,14 @@ var CustomerData = (function(){
   function guvenliYaz(mutateFn, geriBildir){
     var cb = typeof geriBildir === "function" ? geriBildir : function(){};
     if(typeof mutateFn !== "function"){ cb(false, new Error("Geçersiz müşteri güncelleme işlemi.")); return; }
+    // 06.12.2026 (izin denetimi): kısıtlı hesapta "Müşteri ekleyebilsin…" kayıt yetkisi kapalıysa
+    // veritabanı yazmayı zaten reddeder — boşuna denemeden anlaşılır hata döner.
+    try{
+      if(typeof sayfaIzniVarMi === "function" && !sayfaIzniVarMi("musteriKaydet")){
+        cb(false, new Error("Müşteri kaydı için yetkiniz yok (Yönetici: Cihazlar ve Kullanıcılar › Kayıt Yetkileri)."));
+        return;
+      }
+    }catch(e){}
     try{
       var db = firebase.database();
       var ref = db.ref("musteriler");

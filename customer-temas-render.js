@@ -118,6 +118,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
   // "➕ Temas Gir": tür seç → not yaz → kaydet.
   document.getElementById("btnTemasGir").onclick = function(){
+    if(typeof kayitYetkisiYok === "function" && kayitYetkisiYok("musteriKaydet", "Temas girmek")) return;
     document.getElementById("temasTurOverlay").hidden = false;
   };
   document.getElementById("btnTemasTurVazgec").onclick = function(){

@@ -98,6 +98,7 @@ document.addEventListener("DOMContentLoaded", function(){
   };
 
   document.getElementById("btnYeniMusteriKaydet").onclick = function(){
+    if(typeof kayitYetkisiYok === "function" && kayitYetkisiYok("musteriKaydet", "Müşteri kaydetmek")) return;
     var bilgi = {
       kod: (document.getElementById("yeniMusteriKod")||{}).textContent,
       ad: document.getElementById("yeniMusteriAdi").value,

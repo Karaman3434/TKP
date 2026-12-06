@@ -3,22 +3,65 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.06.12.26-23:16.1757",
-    "timestamp": "2026-12-06T23:16:00+03:00",
-    "dateTime": "06.12.2026",
-    "title": "Marka Karşılaştırma: fiyat listesi boyları, katalog sayfası, HESAPLA",
-    "summary": "Karşılaştırma kartındaki WEICON ürün adı dokununca WEICON sitesinde ürünü açar. Kartta ürünün fiyat listesindeki tüm boyları satır satır listelenir: solda katalog sayfa etiketi (📖 s.N), dokununca WEICON sayfası açılan ürün adı + ABAS kodu, liste fiyatı ve HESAPLA. HESAPLA Sepet sayfasına geçip Hesapla penceresini o ürünün liste fiyatıyla açar; oradan sepete ekleyip GÖNDER ile WhatsApp/Mail PNG ürün bilgisi tablosu gönderilir. Almanca karşılaştırma adları Türkçe fiyat listesi adlarıyla mk-urun-eslestir.js ile eşleştirilir (196 üründen 186'sı).",
+    "id": "TKP.07.12.26-01:01.1759",
+    "timestamp": "2026-12-07T01:01:00+03:00",
+    "dateTime": "07.12.2026",
+    "title": "Ürün Geçmişi ve müşteri İşlem Geçmişi yeni tasarım",
+    "summary": "Müşteri Ürün Geçmişi kart listesi oldu (kaç kez alındı, kodlar, son tarih/tür, son net fiyat ve iskonto). Ürüne dokununca ortak ÜRÜN BİLGİSİ penceresi o ürünün satışlarıyla açılır (tarih · tür satırları, PRİM ve GENEL TOPLAM, 'Bu ürünü hesapla'); satıra dokununca o işlemin ÜRÜN BİLGİSİ penceresi açılır. Alttaki Kapat tuşu kaldırıldı, üst bardaki ✕ kullanılır. Müşteri İşlem Geçmişi sayfası Son İşlemler ile aynı liste tasarımına geçti (müşteri kartı, gün şeritleri, filtre, işlem etiketine dokununca ÜRÜN BİLGİSİ). Pencere içine dokununca pencerenin kapanması düzeltildi; dar ekranda GENEL TOPLAM taşması giderildi.",
     "changedFiles": [
-      "marka-karsilastirma.html",
-      "marka-karsilastirma-render.js",
-      "marka-karsilastirma-style.css",
-      "mk-urun-eslestir.js"
+      "customer-detail.html",
+      "detail-render.js",
+      "detail-style.css",
+      "gecmis.html",
+      "gecmis-render.js",
+      "gecmis-style.css",
+      "islem-liste.js",
+      "islem-liste-style.css",
+      "reports-data.js"
     ],
-    "version": "TKP.06.12.26-23:16.1757",
-    "date": "2026-12-06",
+    "version": "TKP.07.12.26-01:01.1759",
+    "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-01:01.1759",
+      "timestamp": "2026-12-07T01:01:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Ürün Geçmişi ve müşteri İşlem Geçmişi yeni tasarım",
+      "summary": "Müşteri Ürün Geçmişi kart listesi oldu (kaç kez alındı, kodlar, son tarih/tür, son net fiyat ve iskonto). Ürüne dokununca ortak ÜRÜN BİLGİSİ penceresi o ürünün satışlarıyla açılır (tarih · tür satırları, PRİM ve GENEL TOPLAM, 'Bu ürünü hesapla'); satıra dokununca o işlemin ÜRÜN BİLGİSİ penceresi açılır. Alttaki Kapat tuşu kaldırıldı, üst bardaki ✕ kullanılır. Müşteri İşlem Geçmişi sayfası Son İşlemler ile aynı liste tasarımına geçti (müşteri kartı, gün şeritleri, filtre, işlem etiketine dokununca ÜRÜN BİLGİSİ). Pencere içine dokununca pencerenin kapanması düzeltildi; dar ekranda GENEL TOPLAM taşması giderildi.",
+      "changedFiles": [
+        "customer-detail.html",
+        "detail-render.js",
+        "detail-style.css",
+        "gecmis.html",
+        "gecmis-render.js",
+        "gecmis-style.css",
+        "islem-liste.js",
+        "islem-liste-style.css",
+        "reports-data.js"
+      ]
+    },
+    {
+      "id": "TKP.07.12.26-00:31.1758",
+      "timestamp": "2026-12-07T00:31:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Çalışan izinleri: kayıt yetkileri ve menü/sayfa uyumu",
+      "summary": "Yönetici paneline 'Kayıt Yetkileri' bölümü eklendi: 'Teklif/proforma/sipariş/numune kaydedebilsin' ve 'Müşteri ekleyebilsin, düzenleyebilsin ve temas girebilsin'. Veritabanı kuralları bu kutulara göre çalışan hesabına yazma izni verir (varsayılan kapalı). Ekstra ürünler kuralı eklendi. Menü artık çalışanın açamayacağı sayfaları kilitli gösteriyor (Son İşlemler, Raporlar, KM, Kişisel, Ayarlar, Hit/Ekstra, Yeni Müşteri). İzne bağlı olmayan Stok/Bakiye, Kaçan Satışlar, Avans Toplam, Yıllık KM Ödeme sayfaları ilgili izne bağlandı. Çalışmayan 'SEÇ' ve 'Hesaplandı listesi' kutuları ile kullanılmayan calisan-erisim-render.js kaldırıldı. Yetki reddinde anlaşılır uyarı gösteriliyor.",
+      "changedFiles": [
+        "auth.js",
+        "bekleyen-islemler.js",
+        "cart-render.js",
+        "cihaz-kullanici-render.js",
+        "customer-add-render.js",
+        "customer-data.js",
+        "customer-temas-render.js",
+        "menu-cekmece.js",
+        "ortak-yardimci.js",
+        "database.rules.json",
+        "calisan-erisim-render.js (silindi)"
+      ]
+    },
     {
       "id": "TKP.06.12.26-23:16.1757",
       "timestamp": "2026-12-06T23:16:00+03:00",
