@@ -23,6 +23,17 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-22:03.1750",
+      "timestamp": "2026-12-06T22:03:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "İşlem listesi: kırmızı çarpı sadece primsiz siparişte, teklif/proformada olası prim",
+      "summary": "PRİM kutusu: siparişte prim yoksa kırmızı ✕; teklif ve proformada siparişe dönerse alınacak OLASI PRİM gri, kesik çerçeveyle gösterilir; numune, kaçan ve beklemede satırlarda gri çizgi.",
+      "changedFiles": [
+        "islem-liste.js",
+        "islem-liste-style.css"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-21:35.1749",
       "timestamp": "2026-12-06T21:35:00+03:00",
       "dateTime": "06.12.2026",

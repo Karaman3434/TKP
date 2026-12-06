@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.06.12.26-21:35.1749
+  islem-liste.js — TKP.06.12.26-22:03.1750
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -131,8 +131,10 @@ var IslemListesi = (function(){
     numune:   {k:TipEtiket.kisa.numune,   ad:"Numune",   renk:"#b51c70", zemin:"#fbe4f0"}
   };
   var KANAL_AD = {whatsapp:"WhatsApp", mail:"Mail"};
-  function primTlHesapla(k){
-    if(!k || k.tip !== "siparis" || k._beklemede) return 0;
+  // olasi=true: teklif/proforma için siparişe dönerse alınacak OLASI prim (06.12.2026)
+  function primTlHesapla(k, olasi){
+    if(!k || k._beklemede) return 0;
+    if(olasi ? (k.tip !== "teklif" && k.tip !== "proforma") : k.tip !== "siparis") return 0;
     var kur = Number(k._kur || k.kur || 0);
     if(!(kur > 0)) return 0;
     return (k.urunler||[]).reduce(function(toplam,u){
@@ -143,6 +145,18 @@ var IslemListesi = (function(){
       var satirPrimTl = Math.round(prim * kur);
       return toplam + (satirPrimTl > 0 ? satirPrimTl : 0);
     },0);
+  }
+  // PRİM KUTUSU (06.12.2026, Abdullah onayı — öneri 1+2):
+  //  Sipariş: prim varsa yeşil tutar, yoksa kırmızı ✕ (bu satışta prim yok).
+  //  Teklif/Proforma (kaçmamış): siparişe dönerse alınacak OLASI prim, gri.
+  //  Diğerleri (numune, kaçan, beklemede): gri çizgi.
+  function primKutusuHTML(k, prim, kacanMi){
+    if(k.tip === "siparis" && !k._beklemede)
+      return "<div class='sr-kv sr-kv--prim'><span>PRİM</span>" + (prim > 0 ? "<b>" + prim.toLocaleString("tr-TR") + " TL</b>" : "<b class='sr-kv-yok sr-prim-yok' aria-label='Prim yok'>✕</b>") + "</div>";
+    var olasi = kacanMi ? 0 : primTlHesapla(k, true);
+    if(olasi > 0)
+      return "<div class='sr-kv sr-kv--prim sr-kv--olasi'><span>OLASI PRİM</span><b>" + olasi.toLocaleString("tr-TR") + " TL</b></div>";
+    return "<div class='sr-kv sr-kv--prim'><span>PRİM</span><b class='sr-kv-yok'>—</b></div>";
   }
   function tlDeger(k, kdvDahilGoster){
     if(k._beklemede || !(k._tutar > 0) || !(k._tl > 0)) return 0;
@@ -188,7 +202,7 @@ var IslemListesi = (function(){
       +   "<div class='sr-kutular'>"
       +     "<div class='sr-kv sr-kv--eur'><span>EURO</span><div class='sr-tutar-h'>" + euro + "</div></div>"
       +     "<div class='sr-kv sr-kv--tl'><span>TL</span>" + (tl > 0 ? "<b>" + Math.round(tl).toLocaleString("tr-TR") + " TL</b>" : "<b class='sr-kv-yok'>—</b>") + "</div>"
-      +     (primSatiriGoster ? "<div class='sr-kv sr-kv--prim'><span>PRİM</span>" + (prim > 0 ? "<b>" + prim.toLocaleString("tr-TR") + " TL</b>" : "<b class='sr-kv-yok sr-prim-yok' aria-label='Prim yok'>✕</b>") + "</div>" : "")
+      +     (primSatiriGoster ? primKutusuHTML(k, prim, kacanMi) : "")
       +   "</div>"
       +   yeniRotaHTML(k)
       + "</div>"
