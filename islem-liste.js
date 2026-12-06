@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.06.12.26-20:37.1746
+  islem-liste.js — TKP.06.12.26-20:42.1747
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -346,7 +346,9 @@ var IslemListesi = (function(){
           else us.appendChild(n.cloneNode(true));
         });
         var ek = document.createElement("style");
-        ek.textContent = ".sr-grup-baslik{justify-content:center !important;text-align:center;} .sr-grup-baslik span:last-child{display:none !important;} .sr-ok-h{display:none !important;} #islemlerListesi .sr-satir{grid-template-columns:minmax(0,1fr) !important;cursor:default !important;} #islemlerListesi .sr-firma-h{cursor:default !important;} .si-liste-kutu{margin:0 !important;padding:0 !important;} .sr-liste-kutu{margin-bottom:0 !important;} #islemlerListesi{background:transparent;} :host{display:block;}";
+        // 06.12.2026 (Abdullah): pencerede tutarlar zaten ürün tablosunda/GENEL TOPLAM'da var → üst kartta yalnız tür kutusu,
+        // müşteri, rota (aşama + tarih) ve gün şeridinde tarih; EURO/TL/PRİM kutucukları ve "n işlem" gizli.
+        ek.textContent = "#islemlerListesi .sr-kart .sr-kutular{display:none !important;} .sr-gun-say{display:none !important;} #islemlerListesi .sr-kart .sr-tur{flex-basis:56px !important;min-height:44px;} #islemlerListesi .sr-kart .sr-govde{justify-content:center;gap:5px !important;} .sr-grup-baslik{justify-content:center !important;text-align:center;} .sr-grup-baslik span:last-child{display:none !important;} .sr-ok-h{display:none !important;} #islemlerListesi .sr-satir{grid-template-columns:minmax(0,1fr) !important;cursor:default !important;} #islemlerListesi .sr-firma-h{cursor:default !important;} .si-liste-kutu{margin:0 !important;padding:0 !important;} .sr-liste-kutu{margin-bottom:0 !important;} #islemlerListesi{background:transparent;} :host{display:block;}";
         us.appendChild(ek);
         var kap = document.createElement("div"); kap.className = "si-liste-kutu";
         kap.innerHTML = "<div id='islemlerListesi'>" + ustHtmlUret(k) + "</div>";

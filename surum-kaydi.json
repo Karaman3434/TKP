@@ -23,6 +23,16 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-20:42.1747",
+      "timestamp": "2026-12-06T20:42:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "İşlem ön izleme penceresi: üst kart sade",
+      "summary": "Listede müşteri adına dokununca açılan işlem ön izleme penceresinde üst kart artık yalnız işlem türü kutusu, müşteri adı, rota ve işlem tarihini gösterir; EURO / TL / PRİM kutucukları gizlendi (tutarlar zaten ürün tablosunda ve GENEL TOPLAM'da). Ürün bilgisi tablosu değişmedi.",
+      "changedFiles": [
+        "islem-liste.js"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-20:37.1746",
       "timestamp": "2026-12-06T20:37:00+03:00",
       "dateTime": "06.12.2026",
