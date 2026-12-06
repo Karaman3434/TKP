@@ -1,5 +1,5 @@
 /*
-  yillik-km-odeme-render.js — TKP.15.11.26-09:56.1647
+  yillik-km-odeme-render.js — TKP.06.12.26-11:00.1730
   ==========================
   Araç KM alt menüsündeki "Yıllık KM Ödeme" (03.10.2026, Abdullah'ın
   isteğiyle; 03.10.2026 içinde birkaç kez güncellendi):
@@ -32,7 +32,8 @@
   Üstte TAM GENİŞLİK bir KM özet kartı (Toplam Özel KM / Şirket KM Hakkı /
   Ücretlendirilecek KM) ve altında 3'lü pano (Toplam Tutar / Toplam Ödenen /
   Kalan Ödeme).
-  Yıl seçici YOK (bilerek) — sayfa her zaman BU YILI gösterir.
+  06.12.2026 (yıl geçişi): üstte YIL SEÇİCİ var (varsayılan bu yıl; yıllar
+  kendiliğinden oluşur). Bu yılın çarpanı/hakkı boşsa önceki yıldan devralınır.
 */
 
 var GUNLER_KO = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
@@ -40,6 +41,54 @@ var AYLAR_KO = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağu
 
 function koPad2(n){ return ("0"+n).slice(-2); }
 function koBuYil(){ return String(new Date().getFullYear()); }
+
+// YIL SEÇİCİ (06.12.2026, yıl geçişi): sayfa artık yalnız bu yılı değil,
+// seçilen yılı gösterir (varsayılan bu yıl). Yıllar kendiliğinden oluşur
+// (yil-secici.js + KmData.kayitliYillar) — Ocak'ta geçen yılın tablosu
+// kaybolmaz, yeni yıl kendiliğinden eklenir. Seçim oturumda hatırlanır.
+var KO_YIL_ANAHTARI = "weiconv2_km_odeme_yil";
+function koSeciliYil(){
+  try{
+    var v = sessionStorage.getItem(KO_YIL_ANAHTARI);
+    if(v && /^\d{4}$/.test(v)) return v;
+  }catch(e){}
+  return koBuYil();
+}
+function koYilSeciciCiz(){
+  YilSecici.ciz(document.getElementById("koYilSecici"), {
+    yillar: YilSecici.yillar(KmData.kayitliYillar()),
+    secili: parseInt(koSeciliYil(), 10),
+    degisti: function(y){
+      try{
+        if(String(y) === koBuYil()) sessionStorage.removeItem(KO_YIL_ANAHTARI);
+        else sessionStorage.setItem(KO_YIL_ANAHTARI, String(y));
+      }catch(e){}
+      koYilSeciciCiz();
+      koCarpaniGuncelle();
+      koHakkiGuncelle();
+      tabloyuCiz();
+    }
+  });
+}
+
+// YENİ YIL DEVRİ (06.12.2026): bu yılın KM Çarpanı / Şirket KM Hakkı henüz
+// girilmemişse, en son girilmiş yılın değeri bu yıla KENDİLİĞİNDEN kaydedilir
+// (yılbaşında tablo 0 TL ile başlamasın). Değişirse sayfadan güncellenir.
+// Yalnız Firebase verisi geldikten sonra (dinleyici içinde) ve yılda bir kez çalışır.
+var koDevirYapildi = {};
+function koYeniYilDevri(tur){
+  var yil = koBuYil(); // devir yalnız İÇİNDE BULUNULAN yıl için (seçili yıl değil)
+  if(koDevirYapildi[tur + yil]) return;
+  var mevcut = tur === "carpan" ? KmData.carpanOku(yil) : KmData.hakkiOku(yil);
+  if(mevcut !== ""){ koDevirYapildi[tur + yil] = true; return; }
+  var onceki = tur === "carpan" ? KmData.oncekiCarpan(yil) : KmData.oncekiHakki(yil);
+  if(!onceki) return;
+  koDevirYapildi[tur + yil] = true;
+  var kaydet = tur === "carpan" ? KmData.carpanKaydet : KmData.hakkiKaydet;
+  kaydet(yil, onceki.deger, function(ok, err){
+    if(!ok){ koDevirYapildi[tur + yil] = false; console.error("Yeni yıl devri yapılamadı:", err); }
+  });
+}
 
 // TL tutarı gösterimi (03.10.2026 isteği): "1.234,56 TL" — binlik nokta,
 // ondalık virgül, her zaman 2 hane. Uygulamanın geri kalanındaki TL
@@ -72,7 +121,7 @@ function koSayiParse(metin){
 var KO_SAYISAL_ALANLAR = { odeme: true, ozelKm: true, tutar: true };
 
 function koCarpaniGuncelle(){
-  var yil = koBuYil();
+  var yil = koSeciliYil();
   document.getElementById("koCarpanEtiket").textContent = "📐 " + yil + " KM Çarpanı";
   var input = document.getElementById("koCarpanInput");
   // Kullanıcı o an yazıyorsa (odakta) üzerine yazıp imleci sıçratma.
@@ -84,7 +133,7 @@ function koCarpaniGuncelle(){
 
 // Şirket KM Hakkı — KM Çarpanı ile AYNI desen.
 function koHakkiGuncelle(){
-  var yil = koBuYil();
+  var yil = koSeciliYil();
   document.getElementById("koHakEtiket").textContent = "🎯 " + yil + " Şirket KM Hakkı";
   var input = document.getElementById("koHakInput");
   if(document.activeElement !== input){
@@ -145,7 +194,7 @@ function koYilHesapla(yil, carpan, hakki){
 
 function tabloyuCiz(){
   try{
-    var yil = koBuYil();
+    var yil = koSeciliYil();
     document.getElementById("koTabloBaslik").textContent = yil + " — Aylık Ödeme Tablosu";
     var carpan = parseFloat(KmData.carpanOku(yil)) || 0;
     var hakki = parseFloat(KmData.hakkiOku(yil)) || 0;
@@ -220,7 +269,7 @@ function excelAktar(){
       hataGoster("Excel kütüphanesi yüklenemedi, internet bağlantınızı kontrol edin.");
       return;
     }
-    var yil = koBuYil();
+    var yil = koSeciliYil();
     var carpan = parseFloat(KmData.carpanOku(yil)) || 0;
     var hakki = parseFloat(KmData.hakkiOku(yil)) || 0;
     var sonuc = koYilHesapla(yil, carpan, hakki);
@@ -291,7 +340,7 @@ document.addEventListener("DOMContentLoaded", function(){
   // yazılı/kayıtlı değer olduğu gibi kalır.
   document.getElementById("btnKoCarpanKaydet").addEventListener("click", function(){
     var btn = this;
-    var yil = koBuYil();
+    var yil = koSeciliYil();
     var input = document.getElementById("koCarpanInput");
     var deger = input.value.trim();
     if(deger === ""){ koCarpaniGuncelle(); return; } // boş bırakılırsa dokunma
@@ -310,7 +359,7 @@ document.addEventListener("DOMContentLoaded", function(){
   // Şirket KM Hakkı — KM Çarpanı ile AYNI desen: SADECE tuşla kaydedilir.
   document.getElementById("btnKoHakKaydet").addEventListener("click", function(){
     var btn = this;
-    var yil = koBuYil();
+    var yil = koSeciliYil();
     var input = document.getElementById("koHakInput");
     var deger = input.value.trim();
     if(deger === ""){ koHakkiGuncelle(); return; } // boş bırakılırsa dokunma
@@ -326,16 +375,21 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   });
 
+  koYilSeciciCiz();
   koCarpaniGuncelle();
   koHakkiGuncelle();
   tabloyuCiz();
-  KmData.degistiginde(tabloyuCiz);
-  KmData.odemeDegistiginde(tabloyuCiz);
+  KmData.degistiginde(function(){ koYilSeciciCiz(); tabloyuCiz(); });
+  KmData.odemeDegistiginde(function(){ koYilSeciciCiz(); tabloyuCiz(); });
   KmData.carpanDegistiginde(function(){
+    koYeniYilDevri("carpan");
+    koYilSeciciCiz();
     koCarpaniGuncelle();
     tabloyuCiz();
   });
   KmData.hakkiDegistiginde(function(){
+    koYeniYilDevri("hakki");
+    koYilSeciciCiz();
     koHakkiGuncelle();
     tabloyuCiz();
   });

@@ -285,6 +285,29 @@ var KmData = (function(){
     return Object.keys(aySeti).sort().reverse();
   }
 
+  // YIL GEÇİŞİ (06.12.2026): verilerde geçen tüm yıllar (sayı) — KM kayıtları,
+  // ödemeler, çarpan ve şirket hakkı. Yıllık KM Ödeme yıl seçicisi bunları
+  // bugünün yılıyla birleştirir (yil-secici.js); yeni yıl kendiliğinden eklenir.
+  function kayitliYillar(){
+    var set = {};
+    function ekle(anahtar){ var y = parseInt(String(anahtar).slice(0,4), 10); if(y) set[y] = true; }
+    Object.keys(kayitlar).forEach(ekle);
+    Object.keys(odemeler).forEach(ekle);
+    Object.keys(carpanlar).forEach(ekle);
+    Object.keys(hakkilar).forEach(ekle);
+    return Object.keys(set).map(Number);
+  }
+  // Verilen yıldan ÖNCEKİ en yakın yılın kayıtlı değeri (yoksa ""): yeni yılın
+  // çarpanı / hakkı boşsa önceki yıldan devralmak için.
+  function oncekiYilDegeri(tablo, yil){
+    var yillar = Object.keys(tablo).map(Number).filter(function(y){
+      return y < yil && tablo[y] != null && tablo[y] !== "";
+    }).sort(function(a, b){ return b - a; });
+    return yillar.length ? {yil: yillar[0], deger: tablo[yillar[0]]} : null;
+  }
+  function oncekiCarpan(yil){ return oncekiYilDegeri(carpanlar, parseInt(yil, 10)); }
+  function oncekiHakki(yil){ return oncekiYilDegeri(hakkilar, parseInt(yil, 10)); }
+
   function ayAdiUret(yilAy){
     var AYLAR2 = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
     var parca = yilAy.split("-");
@@ -426,6 +449,9 @@ var KmData = (function(){
     ayinKayitlari: ayinKayitlari,
     yilinKayitlari: yilinKayitlari,
     kayitliAylar: kayitliAylar,
+    kayitliYillar: kayitliYillar,
+    oncekiCarpan: oncekiCarpan,
+    oncekiHakki: oncekiHakki,
     ayAdiUret: ayAdiUret,
     ayarlarOku: ayarlarOku,
     ayarlarKaydet: ayarlarKaydet,
