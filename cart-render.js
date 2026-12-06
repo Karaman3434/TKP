@@ -1235,6 +1235,40 @@ function html2canvasYukle(hazirOlunca){
 // paylaşım menüsüne açılır. navigator.share desteklenmiyorsa görsel indirilir
 // ve kullanıcı WhatsApp/Mail'e elle ekler (aynı yedek yöntem send-render.js'de
 // de kullanılıyor).
+// 06.12.2026 (Abdullah: "alt ve üst boşluk aynı ölçü"): WhatsApp görselinde görünen boşluk üstte ve altta TAM hedef px olsun.
+// İçerideki ilk/son panelin kendi kenar payı (ör. GENEL TOPLAM kutusunun 1mm alt margin'i) ölçülüp padding'den düşülür.
+function gorselBoslukEsitle(el, hedef){
+  try{
+    el.style.setProperty("padding-top", hedef + "px", "important");
+    el.style.setProperty("padding-bottom", hedef + "px", "important");
+    var A = el.getBoundingClientRect(), ust = Infinity, alt = -Infinity;
+    el.querySelectorAll("*").forEach(function(e){
+      var R = e.getBoundingClientRect();
+      if(R.height > 0 && R.width > 0){ if(R.top < ust) ust = R.top; if(R.bottom > alt) alt = R.bottom; }
+    });
+    if(ust === Infinity) return;
+    var fazlaUst = (ust - A.top) - hedef, fazlaAlt = (A.bottom - alt) - hedef;
+    if(fazlaUst > 0.5) el.style.setProperty("padding-top", Math.max(0, hedef - fazlaUst) + "px", "important");
+    if(fazlaAlt > 0.5) el.style.setProperty("padding-bottom", Math.max(0, hedef - fazlaAlt) + "px", "important");
+  }catch(e){}
+}
+// Klonda içeriği verilen tuval yüksekliği içinde dikey ortalar (üst ve alt boşluk birebir eşit).
+function gorselDikeyOrtala(el, tuvalY){
+  try{
+    el.style.setProperty("padding-top", "0px", "important");
+    el.style.setProperty("padding-bottom", "0px", "important");
+    var A = el.getBoundingClientRect(), ust = Infinity, alt = -Infinity;
+    el.querySelectorAll("*").forEach(function(e){
+      var R = e.getBoundingClientRect();
+      if(R.height > 0 && R.width > 0){ if(R.top < ust) ust = R.top; if(R.bottom > alt) alt = R.bottom; }
+    });
+    if(ust === Infinity) return;
+    var icerik = alt - ust, ustFazla = ust - A.top, altFazla = A.bottom - alt;
+    var bosluk = Math.max(0, (tuvalY - icerik) / 2);
+    el.style.setProperty("padding-top", Math.max(0, bosluk - ustFazla) + "px", "important");
+    el.style.setProperty("padding-bottom", Math.max(0, bosluk - altFazla) + "px", "important");
+  }catch(e){}
+}
 function musterisizTabloGonder(kanal){
   try{
     html2canvasYukle(function(){
@@ -1261,9 +1295,26 @@ function musterisizTabloGonder(kanal){
       }
       // 03.12.2026 (Abdullah isteği): WhatsApp görselinde üst ve alt panel kenarda kesik duruyordu — yakalama sırasında üst/alta 8px boşluk.
       var oncekiPadding = alan.style.padding, oncekiBoxSizing = alan.style.boxSizing, oncekiYukseklik = alan.style.height;
-      if(kanal === "whatsapp"){ alan.style.boxSizing = "border-box"; alan.style.padding = "8px 0"; alan.style.height = "auto"; }
-      function yakalamaBoslugunuGeriAl(){ alan.style.padding = oncekiPadding; alan.style.boxSizing = oncekiBoxSizing; alan.style.height = oncekiYukseklik; }
-      html2canvas(alan, {backgroundColor:"#ffffff", scale:2}).then(function(canvas){
+      // 06.12.2026 DÜZELTME: cart-style.css'teki ".musterisiz-gorsel-kaynak{padding:0 !important}" bu satır içi boşluğu eziyordu
+      // (görsel yine çizgiden kesiliyordu) — artık "important" ile yazılır; üst/alt 8px, yanlar 4px (çerçeve kenara yapışmasın).
+      if(kanal === "whatsapp"){
+        alan.style.setProperty("box-sizing", "border-box", "important");
+        alan.style.setProperty("padding", "8px 4px", "important");
+        alan.style.setProperty("height", "auto", "important");
+        gorselBoslukEsitle(alan, 8);
+      }
+      function yakalamaBoslugunuGeriAl(){
+        alan.style.removeProperty("padding"); alan.style.removeProperty("padding-top"); alan.style.removeProperty("padding-bottom"); alan.style.removeProperty("box-sizing"); alan.style.removeProperty("height");
+        alan.style.padding = oncekiPadding; alan.style.boxSizing = oncekiBoxSizing; alan.style.height = oncekiYukseklik;
+      }
+      var h2cAyar = {backgroundColor:"#ffffff", scale:2};
+      if(kanal === "whatsapp"){
+        // 06.12.2026: tuval yüksekliği sabitlenir, klonda içerik dikey ortalanır → üst boşluk = alt boşluk (≈ 8px)
+        var tuvalY = Math.round(alan.getBoundingClientRect().height) + 3;
+        h2cAyar.height = tuvalY;
+        h2cAyar.onclone = function(d){ var k = d.getElementById("musterisizOnizlemeTablo"); if(k) gorselDikeyOrtala(k, tuvalY); };
+      }
+      html2canvas(alan, h2cAyar).then(function(canvas){
         yakalamaBoslugunuGeriAl();
         canvas.toBlob(function(blob){
           if(!blob){ hataGoster("Görsel oluşturulamadı."); return; }
