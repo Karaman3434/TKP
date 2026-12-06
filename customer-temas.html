@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.03.12.26-17:41.1697 — customer-temas.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.06.12.26-22:42.1754 — customer-temas.html -->
 <!--
   İŞ TAKİP — TEMAS (Temas Geçmişi) — ayrı sayfa (WG.100926.196)
   ===================================================================
@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
 <link rel="stylesheet" href="customer-style.css?v=TKP.08.11.26-13:14.1505">
 <link rel="stylesheet" href="detail-style.css?v=TKP.11.11.26-15:39.1570">
+<link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
+<link rel="stylesheet" href="customer-temas-style.css?v=TKP.06.12.26-22:42.1754">
 <!-- YENİ (06.10.2026, Abdullah'ın isteğiyle) — SADECE bu sayfada: iPad/tablet
      genişliğinde (>640px) içerik artık home.html'deki kuralla AYNI şekilde
      kenardan kenara — genel "body{max-width:640px}" burada geçersiz
@@ -59,17 +61,15 @@
 <!-- Menü paneli (üstten açılan) — HTML'i menu-cekmece.js (mcMenuKur) üretir; sayfalarda kopya YOK (tek kaynak). -->
 
 
-<div class="islemler-musteri-serit">
-  <div class="islemler-musteri-ad" id="temasMusteriAd">—</div>
-</div>
+<!-- 06.12.2026 (Abdullah isteği — "yeni tasarım"): eski lacivert isim şeridi yerine Cari Kart'taki müşteri kartı;
+     alttaki "Kapat" tuşu kaldırıldı — üst bardaki ✕ kullanılır. -->
+<main class="sayfa tm-sayfa">
 
-<main class="sayfa">
-
-  <button type="button" class="temas-gir-btn" id="btnTemasGir">➕ Temas Gir</button>
-  <div id="detayZiyaretListesi"></div>
-  <p class="bos-mesaj" id="detayZiyaretBos" hidden>Temas kaydı yok.</p>
-
-  <a class="temas-kapat-buton" id="temasKapatBtn" href="home.html" data-popover-geri>Kapat</a>
+  <div id="temasMusteriKart" class="tm-musteri"></div>
+  <button type="button" class="tm-gir" id="btnTemasGir"><span class="tm-gir-ik" data-ikon="arti"></span>TEMAS GİR</button>
+  <div class="tm-baslik" id="temasBaslik" hidden><span>TEMAS GEÇMİŞİ</span><small id="temasSayi"></small></div>
+  <div id="detayZiyaretListesi" class="tm-liste"></div>
+  <div class="tm-bos" id="detayZiyaretBos" hidden><span class="tm-bos-ik" data-ikon="temas"></span><b>Henüz temas kaydı yok</b><small>Ziyaret, telefon, mail veya WhatsApp görüşmesini "Temas Gir" ile ekleyin.</small></div>
 
   <div class="tip-secim-overlay" id="temasTurOverlay" hidden>
     <div class="tip-secim-kutu">
@@ -119,7 +119,9 @@
 <script src="rota-takip.js?v=TKP.21.11.26-21:35.1671"></script>
 <script>document.addEventListener("DOMContentLoaded", function(){ RotaTakip.kaydet("customer-temas.html", "📍 Temas"); RotaTakip.ciz("rotaSeridi"); });</script>
 <script src="ortak-yardimci.js?v=TKP.05.12.26-21:00.1725"></script>
-<script src="customer-temas-render.js?v=TKP.05.12.26-21:00.1725"></script>
+<script src="ikon-svg.js?v=TKP.06.12.26-17:19.1740"></script>
+<script src="musteri-serit.js?v=TKP.06.12.26-13:01.1733"></script>
+<script src="customer-temas-render.js?v=TKP.06.12.26-22:42.1754"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet" bu sayfada açık olan müşteriyi hatırlasın diye özelleştirildi. -->
 <script>
   window.BEKLEYEN_ISLEM_AYAR = {

@@ -1,5 +1,5 @@
 /*
-  customer-temas-render.js — TKP.09.11.26-18:48.1530
+  customer-temas-render.js — TKP.06.12.26-22:42.1754
   customer-temas-render.js
   ========================
   Seçili müşterinin Temas Geçmişi — "➕ Temas Gir" (tür seç: Ziyaret/
@@ -13,11 +13,25 @@ function htmlEsc(s){
 }
 
 var TUR_META = {
-  ziyaret:  {etiket:"ZİYARET",  ikon:"📍"},
-  telefon:  {etiket:"TELEFON",  ikon:"📞"},
-  mail:     {etiket:"MAIL",     ikon:"✉️"},
-  whatsapp: {etiket:"WHATSAPP", ikon:"💬"}
+  ziyaret:  {etiket:"ZİYARET",  ikon:"📍", svg:"pin",     renk:"#6a1b9a"},
+  telefon:  {etiket:"TELEFON",  ikon:"📞", svg:"telefon", renk:"#1257c7"},
+  mail:     {etiket:"MAIL",     ikon:"✉️", svg:"mail",    renk:"#e8820c"},
+  whatsapp: {etiket:"WHATSAPP", ikon:"💬", svg:"temas",   renk:"#169a4c"}
 };
+var GUN_ADLARI = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+function tmIkon(ad){ return (typeof IkonSvg !== "undefined" && IkonSvg.svg) ? IkonSvg.svg(ad) : ""; }
+// "bugün / dün / 5 gün önce" — temasın ne kadar eski olduğu tek bakışta
+function tmGecen(ts){
+  var b = new Date(); b.setHours(0,0,0,0);
+  var d = new Date(ts); d.setHours(0,0,0,0);
+  var g = Math.round((b - d) / 86400000);
+  if(g <= 0) return "bugün";
+  if(g === 1) return "dün";
+  return g + " gün önce";
+}
+function tmIkonlariDoldur(kok){
+  (kok || document).querySelectorAll("[data-ikon]").forEach(function(el){ if(!el.firstChild) el.innerHTML = tmIkon(el.getAttribute("data-ikon")); });
+}
 
 var seciliMusteriAdi = null;
 var seciliMusteriId = null;
@@ -31,25 +45,27 @@ function ziyaretGecmisiniCiz(musteri){
     var kapsayici = document.getElementById("detayZiyaretListesi");
     var bos = document.getElementById("detayZiyaretBos");
 
+    var baslik = document.getElementById("temasBaslik");
     if(liste.length === 0){
       kapsayici.innerHTML = "";
       bos.hidden = false;
+      if(baslik) baslik.hidden = true;
       return;
     }
     bos.hidden = true;
+    if(baslik){ baslik.hidden = false; document.getElementById("temasSayi").textContent = liste.length + " kayıt"; }
+    // 06.12.2026 (yeni tasarım): solda büyük renkli tür kutusu (işlem listesindeki gibi), sağda tarih + not, çöp kutusu.
     kapsayici.innerHTML = liste.map(function(z){
       var d = new Date(z.ts);
       var tarihStr = ("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear();
       var tur = TUR_META[z.tur] || TUR_META.ziyaret;
-      return "<div class='gecmis-karti'>"
-        + "<div class='gecmis-karti-ust'>"
-        + "<span class='temas-rozet temas-rozet--" + (z.tur||"ziyaret") + "'>" + tur.ikon + " " + tur.etiket + "</span>"
-        + "<span class='gecmis-karti-sag'>"
-        + "<span class='gecmis-tarih'>" + tarihStr + "</span>"
-        + "<button type='button' class='gecmis-sil-btn' data-ts='" + z.ts + "' aria-label='Temas kaydını sil'>🗑️</button>"
-        + "</span>"
+      return "<div class='tm-kart'>"
+        + "<div class='tm-tur' style='background:" + tur.renk + ";'><span class='tm-tur-ik'>" + tmIkon(tur.svg) + "</span><span class='tm-tur-ad'>" + tur.etiket + "</span></div>"
+        + "<div class='tm-govde'>"
+        +   "<div class='tm-ust'><span class='tm-tarih'>" + tarihStr + " <i>" + GUN_ADLARI[d.getDay()] + "</i></span><span class='tm-gecen'>" + tmGecen(z.ts) + "</span></div>"
+        +   (z.not ? "<div class='tm-not'>" + htmlEsc(z.not) + "</div>" : "<div class='tm-not tm-not--yok'>Not yazılmamış</div>")
         + "</div>"
-        + (z.not ? "<div class='gecmis-not'>" + htmlEsc(z.not) + "</div>" : "")
+        + "<button type='button' class='gecmis-sil-btn tm-sil' data-ts='" + z.ts + "' aria-label='Temas kaydını sil'>" + tmIkon("cop") + "</button>"
         + "</div>";
     }).join("");
 
@@ -77,7 +93,15 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   seciliMusteriAdi = secili.ad;
   seciliMusteriId = secili.id || null;
-  document.getElementById("temasMusteriAd").innerHTML = CustomerData.kodAdHtml(secili.id, secili.ad);  // KOD - İsim (09.11.2026)
+  // 06.12.2026 (yeni tasarım): Cari Kart'taki müşteri kartı
+  var kartEl = document.getElementById("temasMusteriKart");
+  if(kartEl) kartEl.innerHTML = (typeof MusteriSeridi !== "undefined" && MusteriSeridi.kart)
+    ? MusteriSeridi.kart(secili, {})
+    : "<div class='tm-musteri-yedek'>" + CustomerData.kodAdHtml(secili.id, secili.ad) + "</div>";
+  tmIkonlariDoldur(document.querySelector(".tm-sayfa"));
+  // Alttaki "Kapat" tuşu kaldırıldı (06.12.2026) — üst bardaki ✕ açılır (Nav: açık pencere varsa önce onu kapatır, yoksa Ana Sayfa).
+  var ustKapatEl = document.getElementById("btnUstKapat");
+  if(ustKapatEl) ustKapatEl.disabled = false;
   ziyaretGecmisiniCiz(secili);
 
   // DÖNÜŞ ROTASI (06.10.2026, Abdullah'ın isteğiyle — "kesin kural"):
@@ -88,9 +112,7 @@ document.addEventListener("DOMContentLoaded", function(){
   try{
     if(localStorage.getItem("weiconv2_musteri_donus_sayfa") === "customer.html"){
       var temasGeriEl = document.querySelector(".ub-btn--geri, .nav-btn--geri");
-      var temasKapatEl = document.getElementById("temasKapatBtn");
       if(temasGeriEl){ temasGeriEl.setAttribute("href", "customer.html"); temasGeriEl.removeAttribute("data-popover-geri"); }
-      if(temasKapatEl){ temasKapatEl.setAttribute("href", "customer.html"); temasKapatEl.removeAttribute("data-popover-geri"); }
     }
   }catch(e){}
 
@@ -151,6 +173,8 @@ document.addEventListener("DOMContentLoaded", function(){
   CustomerData.listeDegistiginde(function(){
     var tazeMusteri = seciliMusteriId ? CustomerData.musteriIdIleBul(seciliMusteriId) : CustomerData.musteriBul(seciliMusteriAdi);
     if(!tazeMusteri) return;
+    var kEl = document.getElementById("temasMusteriKart");
+    if(kEl && typeof MusteriSeridi !== "undefined" && MusteriSeridi.kart) kEl.innerHTML = MusteriSeridi.kart(tazeMusteri, {});
     ziyaretGecmisiniCiz(tazeMusteri);
   });
 });
