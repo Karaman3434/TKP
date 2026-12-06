@@ -57,6 +57,7 @@ var AcikBelgeKontrol = (function(){
     cssEkle("detail-style.css?v=TKP.26.11.26-ABK-OVERLAY-01", ".tip-secim-overlay");
     cssEkle("cari-kart-style.css?v=TKP.02.12.26-23:53.1678", ".ck-sil-uyari-notu");
     cssEkle("belge-style.css?v=TKP.06.12.26-12:32.1731", ".belge-urun-tablo");
+    cssEkle("belge-urun-kart.css?v=TKP.06.12.26-14:48.1737");
     cssEkle("belge-sayisal-hucre-ortak.css?v=TKP.03.12.26-00:30.1679");
     if(typeof HareketTablo !== "undefined"){
       kaynaklarHazir = true;
@@ -66,7 +67,7 @@ var AcikBelgeKontrol = (function(){
       return;
     }
     var s = document.createElement("script");
-    s.src = "hareket-tablo.js?v=TKP.03.12.26-20:46.1702";
+    s.src = "hareket-tablo.js?v=TKP.06.12.26-14:48.1737";
     s.onload = function(){
       kaynaklarHazir = true;
       kaynaklarYukleniyor = false;
