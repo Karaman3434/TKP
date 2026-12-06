@@ -23,6 +23,23 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-13:01.1733",
+      "timestamp": "2026-12-06T13:01:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Mail PNG: müşteri ismi dikey çizgiye yaklaştı",
+      "summary": "Mail önizlemesi ve gönderilen PNG'deki müşteri şeridinde isim ve ilçe/il artık ortada değil; ENGOMU-ABBAS kod kutusunun yanındaki dikey çizgiye 2px boşlukla sola dayalı. Program içi şeritler ve WhatsApp görseli değişmedi.",
+      "changedFiles": [
+        "belge-onizleme.html",
+        "cart.html",
+        "customer-cari-kart.html",
+        "customer-detail.html",
+        "customer-hub.html",
+        "musteri-serit.js",
+        "send.html",
+        "surum-kaydi.json"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-12:42.1732",
       "timestamp": "2026-12-06T12:42:00+03:00",
       "dateTime": "06.12.2026",
