@@ -23,6 +23,17 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-21:35.1749",
+      "timestamp": "2026-12-06T21:35:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "İşlem listesi: primsiz satışta PRİM kutusuna kırmızı çarpı",
+      "summary": "Son İşlemler / Satışlarım listelerinde primi olmayan satırlarda PRİM kutusunda gri çizgi yerine kırmızı ✕ işareti gösterilir.",
+      "changedFiles": [
+        "islem-liste.js",
+        "islem-liste-style.css"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-20:52.1748",
       "timestamp": "2026-12-06T20:52:00+03:00",
       "dateTime": "06.12.2026",
