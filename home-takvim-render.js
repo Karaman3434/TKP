@@ -125,12 +125,19 @@
     kapsayici.innerHTML =
       // Onaylı yerleşim: tarih ve satış özetlerinin altında; günlük özet takvimden hemen önce, ayrı şeritte.
       "<div class='ht-takvim-kutu' id='htTakvimKutu'>"
-      +   "<span id='htAyBaslik' class='ht-sr-only' aria-hidden='true'></span>"
+      // 06.12.2026 (Abdullah isteği): kaydırınca hangi ayda olunduğu görünsün — takvimin üst kenarında ay etiketi;
+      // bu ay dışındayken sağ kenarda "BUGÜN" hapı (dokununca bu aya döner).
+      +   "<span id='htAyBaslik' class='ht-ay-etiket' aria-live='polite'></span>"
+      +   "<button type='button' id='htBugunDon' class='ht-bugun-don' hidden>BUGÜN ›</button>"
       +   "<div class='ht-gun-basliklari'><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span class='ht-tatil-baslik'>Cmt</span><span class='ht-tatil-baslik'>Paz</span></div>"
       +   "<div class='ht-grid' id='htGrid'></div>"
       + "</div>";
     grid = document.getElementById("htGrid");
     swipeKur(document.getElementById("htTakvimKutu"));
+    document.getElementById("htBugunDon").onclick = function(){
+      var b = new Date(); yil = b.getFullYear(); ay = b.getMonth();
+      panelKapat(); takvimiCiz();
+    };
     // 08.11.2026 (Abdullah onayı): "Bugün" etiketine dokununca bugünün Not + Ajanda penceresi açılır.
     document.getElementById("htOzetBugun").onclick = function(){
       var b = new Date();
@@ -176,7 +183,11 @@
   function takvimiCiz(){
     try{
       ozetCiz();
-      document.getElementById("htAyBaslik").textContent = AY_ADLARI[ay] + " " + yil;
+      var ayEt = document.getElementById("htAyBaslik");
+      ayEt.textContent = AY_ADLARI[ay].toLocaleUpperCase("tr-TR") + " " + yil;
+      var simdi = new Date(), buAyMi = (simdi.getFullYear() === yil && simdi.getMonth() === ay);
+      ayEt.classList.toggle("ht-ay-etiket--baska", !buAyMi);
+      var bd = document.getElementById("htBugunDon"); if(bd) bd.hidden = buAyMi;
       var temas = temasSayilari();
       var ajanda = ajandaSayilari();
       var ilk = new Date(yil, ay, 1);

@@ -1,4 +1,4 @@
-/* home-takvim-style.css — TKP.03.12.26-17:41.1697
+/* home-takvim-style.css — TKP.06.12.26-22:48.1755
    ANA SAYFA TAKVİMİ (05.11.2026, Abdullah onayı — mockup onaylandı).
    Ürün görselinin yerine geçen aylık takvim + gün temas paneli (yukarı açılır)
    + not defteri penceresi. Tüm sınıflar "ht-" önekli.
@@ -803,3 +803,22 @@
 .ht-mk--not { background: #f2b01e; font-size: 11px; line-height: 1; }
 .ht-defter--aj .ht-mk--not { font-size: 10px; }
 .ht-d-ad--serbest { white-space: nowrap; flex: none; font-weight: 700; }
+
+/* AY ETİKETİ (06.12.2026, Abdullah isteği): takvimin üst kenarına oturan ay hapı.
+   Bu ayda lacivert; başka aya kaydırılınca turuncu + sağ kenarda "BUGÜN ›" hapı. */
+.ht-takvim-kutu { position: relative !important; margin-top: 16px !important; padding-top: 18px !important; }
+.ht-ay-etiket {
+  position: absolute; top: -13px; left: 12px; z-index: 2;
+  background: #0a2f5c; color: #fff; border: 2px solid #fff; border-radius: 99px;
+  padding: 3px 14px; font-size: 14px; font-weight: 900; letter-spacing: .5px; line-height: 1.25;
+  box-shadow: 0 2px 6px rgba(10,47,92,.35); white-space: nowrap;
+}
+.ht-ay-etiket--baska { background: #e8700c; }
+.ht-bugun-don {
+  position: absolute; top: -13px; right: 12px; z-index: 2;
+  background: #fff; color: #0a2f5c; border: 2px solid #0a2f5c; border-radius: 99px;
+  padding: 2px 12px; font-size: 13px; font-weight: 900; line-height: 1.25; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(10,47,92,.25);
+}
+.ht-bugun-don[hidden] { display: none; }
+.ht-bugun-don:active { transform: translateY(1px); }
