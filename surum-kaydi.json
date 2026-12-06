@@ -23,6 +23,28 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-18:25.1745",
+      "timestamp": "2026-12-06T18:25:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Üst bar ikon tuşları yatayda genişledi",
+      "summary": "Menü, Geri, Beklet ve Kapat tuşları yatayda da genişledi: turuncu sayfa kutusu ölçüsünü (eski genişliğin %80'i) korur, kalan genişliği 4 tuş eşit paylaşır — 360px telefonda yaklaşık 47-50px, geniş ekranda yaklaşık 52px (en az 42px). İkinci sıradaki BİM / Kaydet / Gönder zaten satırı eşit paylaşıyor.",
+      "changedFiles": [
+        "ust-bar-b2.css",
+        "ust-bar-davranis.js"
+      ]
+    },
+    {
+      "id": "TKP.06.12.26-18:20.1744",
+      "timestamp": "2026-12-06T18:20:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Üst bar tuşları %20 daha yüksek, turuncu sayfa kutusu %20 daha dar",
+      "summary": "Ana Sayfa dışındaki tüm sayfaların üst barında Menü, Geri, turuncu sayfa kutusu, Beklet, Kapat ve alt sıradaki BİM / Kaydet / Gönder tuşları %20 daha yüksek (42 → 50px). Turuncu sayfa kutusu %20 daha dar; kalan boşluk tuşlar arasına eşit dağıtıldı.",
+      "changedFiles": [
+        "ust-bar-b2.css",
+        "ust-bar-davranis.js"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-18:17.1743",
       "timestamp": "2026-12-06T18:17:00+03:00",
       "dateTime": "06.12.2026",
