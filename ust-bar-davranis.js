@@ -417,7 +417,7 @@
         // 05.12.2026 — B2 kompakt üst bar (Ana Sayfa hariç)
         var b2=document.createElement("link");
         b2.rel="stylesheet";
-        b2.href="ust-bar-b2.css?v=TKP.06.12.26-18:20.1744";
+        b2.href="ust-bar-b2.css?v=TKP.06.12.26-18:25.1745";
         document.head.appendChild(b2);
       }
       if((window.location.pathname.split("/").pop() || "index.html") !== "home.html"){

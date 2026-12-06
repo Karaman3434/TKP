@@ -57,8 +57,10 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--menu
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--geri),
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--bekle),
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--kapat){
-  flex:0 0 42px!important;
-  width:42px!important;
+  /* 06.12.2026 (Abdullah): ikon tuşlar yatayda da genişledi — turuncu kutu ölçüsünü (eski boyun %80'i) korur,
+     kalan genişliği 4 tuş eşit paylaşır (360px telefonda ≈ 50px, 412px'te ≈ 52px; en az 42px). */
+  flex:1 1 0!important;
+  width:auto!important;
   min-width:42px!important;
 }
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn-etiket{display:none!important;}
@@ -101,7 +103,7 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle:disabled .ub-bekl
 /* ---- Turuncu rota kutusu ---- */
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup > .ub-b2-hap-kutu{
   /* 06.12.2026 (Abdullah): turuncu kutu %20 daha dar — kalan boşluk tuşlar arasına eşit dağılır (space-between) */
-  flex:0 1 calc((100% - 188px) * .8)!important;
+  flex:0 0 calc((100% - 188px) * .8)!important;
   min-width:0!important;
   position:static!important;
 }
