@@ -45,6 +45,18 @@ jobs:
             echo "OK JS: $file"
           done
 
+      - name: Sürüm kaydı kontrolü (menüdeki sürüm numarası)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          j = json.loads(pathlib.Path("surum-kaydi.json").read_text(encoding="utf-8"))
+          cur, son = j["current"]["id"], j["history"][0]["id"]
+          if cur != son:
+              print("FAIL: surum-kaydi.json current.id (%s) en yeni kayıtla (%s) aynı değil" % (cur, son))
+              sys.exit(1)
+          print("OK sürüm:", cur)
+          PY
+
       - name: Temel güvenlik regresyon kontrolü
         run: |
           python3 - <<'PY'

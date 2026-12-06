@@ -3,25 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.19.11.26-HAREKET-TUTAR-YANI.1670",
-    "version": "TKP.19.11.26-HAREKET-TUTAR-YANI.1670",
-    "date": "2026-11-19",
-    "title": "Son İşlemler hareket rozetlerini Euro tutarına yaklaştır",
-    "summary": "Son İşlemler satırlarında M kanal logosu, PRİM bilgisi ve işlem hareket kısa kodları Euro tutarının hemen solunda tek grupta gösterilir. Grup ile Euro tutarı arasında dikey ayraç; Euro ile KDV hariç TL tutarı arasında da dikey ayraç bulunur. Yalnızca Son İşlemler sayfasında etkinleştirilir; ortak listeyi kullanan diğer sayfaların mevcut yerleşimi korunur.",
+    "id": "TKP.06.12.26-22:07.1751",
+    "timestamp": "2026-12-06T22:07:00+03:00",
+    "dateTime": "06.12.2026",
+    "title": "Menüdeki sürüm numarası her güncellemede yenilenir",
+    "summary": "Menü çekmecesindeki sürüm etiketi 19.11.2026'dan beri eski sürümde kalıyordu (surum-kaydi.json 'current' alanı güncellenmiyordu). Artık etiket ve sürüm geçmişi penceresi, kayıtlar içinde sıra numarası en büyük (en yeni) sürümü gösterir; 'current' alanı da en yeni kayda eşitlendi ve sağlık kontrolü ikisinin aynı olmasını denetler.",
     "changedFiles": [
-      "islem-liste.js",
-      "islem-liste-style.css",
-      "son-islemler-render.js",
-      "son-islemler.html",
-      "surum-kaydi.json"
+      "surum-takip.js",
+      "menu-cekmece.js",
+      "surum-kaydi.json",
+      ".github/workflows/health-check.yml"
     ],
-    "approval": "Kullanıcı yeni görsel yerleşimi açıkça onayladı ve canlıya kodlama talimatı verdi.",
-    "branch": "fix/son-islemler-hareket-rozetleri-20261119",
-    "deploymentStatus": "GitHub Pages dağıtımı başarılı.",
-    "pullRequest": 69,
-    "mergeCommit": "62457c10ad0af9652e51da98fb4e4520bdd55cca"
+    "version": "TKP.06.12.26-22:07.1751",
+    "date": "2026-12-06",
+    "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.06.12.26-22:07.1751",
+      "timestamp": "2026-12-06T22:07:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Menüdeki sürüm numarası her güncellemede yenilenir",
+      "summary": "Menü çekmecesindeki sürüm etiketi 19.11.2026'dan beri eski sürümde kalıyordu (surum-kaydi.json 'current' alanı güncellenmiyordu). Artık etiket ve sürüm geçmişi penceresi, kayıtlar içinde sıra numarası en büyük (en yeni) sürümü gösterir; 'current' alanı da en yeni kayda eşitlendi ve sağlık kontrolü ikisinin aynı olmasını denetler.",
+      "changedFiles": [
+        "surum-takip.js",
+        "menu-cekmece.js",
+        "surum-kaydi.json",
+        ".github/workflows/health-check.yml"
+      ]
+    },
     {
       "id": "TKP.06.12.26-22:03.1750",
       "timestamp": "2026-12-06T22:03:00+03:00",
