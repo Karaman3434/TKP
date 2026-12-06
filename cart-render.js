@@ -1339,6 +1339,11 @@ document.addEventListener("DOMContentLoaded", function(){
   // bağlaması sayfayiCiz() içinde yapılıyor (bkz. gonderBtnEl).
   var hareketOverlay = document.getElementById("musterisizGonderOverlay");
   if(hareketOverlay){
+    // 06.12.2026: İŞLEM HAREKET popup'ı program tasarımında — ikonlar ikon-svg.js'ten (TEK KAYNAK), ad/kısa kod tip-etiketleri.js'ten.
+    if(typeof IkonSvg !== "undefined"){
+      hareketOverlay.querySelectorAll("[data-ikon]").forEach(function(s){ s.innerHTML = IkonSvg.svg(s.getAttribute("data-ikon")); });
+    }
+    if(typeof TipEtiket !== "undefined" && TipEtiket.uygula) TipEtiket.uygula(hareketOverlay);
     hareketOverlay.querySelectorAll("[data-islem-tipi]").forEach(function(btn){
       btn.addEventListener("click", function(){
         musterisizHareketSec(this.getAttribute("data-islem-tipi"));

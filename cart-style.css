@@ -1829,6 +1829,24 @@ body.cart-sayfa #musterisizGonderOverlay .tip-siparis{color:#1747a5;background:#
 body.cart-sayfa #musterisizGonderOverlay .tip-teklif{color:#087a35;background:#e7f8ec;}
 body.cart-sayfa #musterisizGonderOverlay .tip-proforma{color:#c46a08;background:#fff2df;}
 body.cart-sayfa #musterisizGonderOverlay .tip-numune{color:#b51c70;background:#fff0f7;}
+/* 06.12.2026 (Abdullah isteği) — İŞLEM HAREKET popup'ı program tasarımında (Müşteri İşlemleri / cari kart ile aynı dil):
+   lacivert başlık; her tür beyaz satır = renkli kare ikon (ikon-svg.js) + BÜYÜK HARF tam ad (tür seçicisinde kısa kod yok — tip-etiketleri.js kuralı).
+   Renkler: Sipariş mavi, Fiyat Teklifi yeşil, Proforma turuncu, Numune mor-pembe. */
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-popup{gap:6px !important;padding:10px 9px 9px !important;border:2px solid #073B70 !important;border-radius:16px !important;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ok{border-top-width:2px !important;border-left-width:2px !important;border-color:#073B70 !important;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-baslik{min-height:38px;margin:0 0 2px;border-radius:10px;background:#073B70;font-size:clamp(15px,4vw,18px);font-weight:900;letter-spacing:.6px;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-secim{
+  grid-template-columns:34px minmax(0,1fr) !important;justify-items:start;gap:9px;min-height:48px;padding:6px 8px 6px 6px;
+  border:1.5px solid #cbd7e4;border-radius:11px;background:#fff !important;color:#14243a !important;
+  font-size:clamp(13.5px,3.6vw,15.5px);font-weight:850;text-align:left;box-shadow:0 1px 2px rgba(7,59,112,.08);
+}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ikon{width:34px;height:34px;box-sizing:border-box;padding:7px;border-radius:9px;background:var(--mh-renk);color:#fff;font-size:0;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ikon svg{stroke-width:2.2;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ad{min-width:0;line-height:1.15;color:#14243a;}
+body.cart-sayfa #musterisizGonderOverlay .tip-siparis{--mh-renk:#1257c7;--mh-zemin:#e3edfc;}
+body.cart-sayfa #musterisizGonderOverlay .tip-teklif{--mh-renk:#169a4c;--mh-zemin:#e2f6ea;}
+body.cart-sayfa #musterisizGonderOverlay .tip-proforma{--mh-renk:#e8820c;--mh-zemin:#fdefdc;}
+body.cart-sayfa #musterisizGonderOverlay .tip-numune{--mh-renk:#b51c70;--mh-zemin:#fbe4f0;}
 body.cart-sayfa #musterisizOnizlemeTablo.musterisiz-gorsel-kaynak{
   position:fixed !important;
   left:-10000px !important;
