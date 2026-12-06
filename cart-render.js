@@ -1261,8 +1261,17 @@ function musterisizTabloGonder(kanal){
       }
       // 03.12.2026 (Abdullah isteği): WhatsApp görselinde üst ve alt panel kenarda kesik duruyordu — yakalama sırasında üst/alta 8px boşluk.
       var oncekiPadding = alan.style.padding, oncekiBoxSizing = alan.style.boxSizing, oncekiYukseklik = alan.style.height;
-      if(kanal === "whatsapp"){ alan.style.boxSizing = "border-box"; alan.style.padding = "8px 0"; alan.style.height = "auto"; }
-      function yakalamaBoslugunuGeriAl(){ alan.style.padding = oncekiPadding; alan.style.boxSizing = oncekiBoxSizing; alan.style.height = oncekiYukseklik; }
+      // 06.12.2026 DÜZELTME: cart-style.css'teki ".musterisiz-gorsel-kaynak{padding:0 !important}" bu satır içi boşluğu eziyordu
+      // (görsel yine çizgiden kesiliyordu) — artık "important" ile yazılır; üst/alt 8px, yanlar 4px (çerçeve kenara yapışmasın).
+      if(kanal === "whatsapp"){
+        alan.style.setProperty("box-sizing", "border-box", "important");
+        alan.style.setProperty("padding", "8px 4px", "important");
+        alan.style.setProperty("height", "auto", "important");
+      }
+      function yakalamaBoslugunuGeriAl(){
+        alan.style.removeProperty("padding"); alan.style.removeProperty("box-sizing"); alan.style.removeProperty("height");
+        alan.style.padding = oncekiPadding; alan.style.boxSizing = oncekiBoxSizing; alan.style.height = oncekiYukseklik;
+      }
       html2canvas(alan, {backgroundColor:"#ffffff", scale:2}).then(function(canvas){
         yakalamaBoslugunuGeriAl();
         canvas.toBlob(function(blob){

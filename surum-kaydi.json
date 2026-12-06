@@ -23,6 +23,17 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-18:07.1742",
+      "timestamp": "2026-12-06T18:07:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "WhatsApp PNG kenar boşlukları düzeltildi",
+      "summary": "Sepet'ten (müşterisiz) gönderilen WhatsApp görselinde üstteki işlem etiketi paneli ve alttaki GENEL TOPLAM paneli görselin kenarından kesiliyordu: eklenen boşluk eski bir stil kuralı tarafından eziliyordu. Artık üstte ve altta 8px, yanlarda 4px boşluk kesin uygulanır. Müşterili Gönder ekranındaki WhatsApp görseline de yanlarda 4px boşluk eklendi.",
+      "changedFiles": [
+        "cart-render.js",
+        "send-render.js"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-17:22.1741",
       "timestamp": "2026-12-06T17:22:00+03:00",
       "dateTime": "06.12.2026",

@@ -713,7 +713,7 @@ function belgeGorseliniOlustur(kanal, callback){
         yakalama.style.backgroundColor = "#ffffff";
         // 03.12.2026 (Abdullah isteği): WhatsApp görselinde en üstteki FİYAT TEKLİFİ paneli ve en alttaki GENEL TOPLAM paneli görselin kenarında
         // kesik duruyordu — üst ve alta küçük boşluk (yanlar aynı, 1px).
-        if(kanal === "whatsapp"){ yakalama.style.boxSizing = "border-box"; yakalama.style.padding = "8px 0"; }
+        if(kanal === "whatsapp"){ yakalama.style.boxSizing = "border-box"; yakalama.style.padding = "8px 4px"; }
         document.body.appendChild(yakalama);
 
         function yakalamayiTemizle(){
@@ -742,7 +742,7 @@ function belgeGorseliniOlustur(kanal, callback){
                 clonedArea.style.position = "fixed";
                 clonedArea.style.width = pngEkranGenisligi + "px";
                 clonedArea.style.margin = "0 1px";
-                clonedArea.style.padding = kanal === "whatsapp" ? "8px 0" : "0";   // WhatsApp: üst/alt nefes payı clone'da da korunur
+                clonedArea.style.padding = kanal === "whatsapp" ? "8px 4px" : "0";   // WhatsApp: üst/alt nefes payı clone'da da korunur
                 clonedArea.style.boxSizing = "border-box";
                 var formWrap = clonedArea.querySelector(".mail-giden-yeni-form-tasarim");
                 if(formWrap){formWrap.style.width="100%";formWrap.style.maxWidth="none";formWrap.style.margin="0";formWrap.style.padding="0";formWrap.style.boxSizing="border-box";}
