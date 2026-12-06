@@ -163,12 +163,17 @@ var HareketTablo = (function(){
         ? "<a class='belge-td-urun-ad' href='https://www.weicon.com.tr/search?search=" + encodeURIComponent(u.abas || u.berta || u.ad || "") + "' target='_blank' rel='noopener noreferrer' title='WEİCON ürün sayfasını aç' style='color:inherit;text-decoration:none;cursor:pointer;'>" + htmlEsc(u.ad) + "</a>"
         : "<div class='belge-td-urun-ad'>" + htmlEsc(u.ad) + "</div>";
       var urunHucre = "<td class='belge-td-urun'><div class='belge-td-urun-kod' style='text-align:center;'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span>" + htmlEsc(u.berta||"-") + "</span><span class='kod-ayrac' aria-hidden='true'></span><span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span>" + htmlEsc(u.abas||"-") + "</span>" + "</div>" + urunAdiHtml + "</td>";
+      // 06.12.2026 (Abdullah isteği): WhatsApp görseli de "B" kart tasarımında (belge-urun-kart.css) — müşteriye giden
+      // olduğu için yalnız ADET | NET € (≈ TL) | TOPLAM €; LİSTE/İSK/PRİM yine hiç üretilmez.
       if(basit){
+        var etB = function(t){ return "<span class='bk-et'>" + t + "</span>"; };
+        var bdlB = "<td class='belge-td-net belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + etB("NET €") + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:6px 4px 0;'></span></td>";
         return "<tr class='" + (zeminSinifi||"") + "'>"
+          + "<td class='belge-td-sira'>" + (i+1) + "</td>"
           + urunHucre
-          + "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
-          + (bedelsizMi ? bdlCizgiTd : "<td style='" + RAKAM_HUCRE_STIL + "'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</td>")
-          + "<td class='belge-td-toplam' style='" + (bedelsizMi ? BDL_ORTA_STIL : RAKAM_HUCRE_STIL) + "'>" + toplamHucreIcerik + "</td>"
+          + "<td class='belge-rakam-hucre belge-td-adet'>" + etB("ADET") + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
+          + (bedelsizMi ? bdlB : "<td class='belge-rakam-hucre belge-td-net'>" + etB("NET €") + "<span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</span></td>")
+          + "<td class='belge-td-toplam belge-rakam-hucre'>" + etB("TOPLAM €") + "<span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
           + "</tr>";
       }
       var primHucre;

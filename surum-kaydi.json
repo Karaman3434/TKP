@@ -23,6 +23,17 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-17:12.1739",
+      "timestamp": "2026-12-06T17:12:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "WhatsApp PNG ürün tablosu yeni kart tasarımında",
+      "summary": "WhatsApp'a giden görseldeki ürün tablosu da yeni ürün kartı tasarımına geçti: her ürün iki satırlı kart (sıra no + ürün adı, BERTA · ABAS kodları), altında ADET | NET € (yeşil) | TOPLAM € kutucukları. Müşteriye giden görsel olduğu için LİSTE / İSK / PRİM yine gösterilmez. Mail PNG'de NET değerinin rengi ve BEDELSİZ yazısının üstündeki gri çizgi düzeltildi.",
+      "changedFiles": [
+        "hareket-tablo.js",
+        "belge-urun-kart.css"
+      ]
+    },
+    {
       "id": "TKP.06.12.26-15:09.1738",
       "timestamp": "2026-12-06T15:09:00+03:00",
       "dateTime": "06.12.2026",

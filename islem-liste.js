@@ -327,7 +327,7 @@ var IslemListesi = (function(){
       "islem-tablosu.css?v=TKP.27.11.26-COMMON-TABLE-01",
       "belge-onizleme-style-v2.css?v=TKP.06.12.26-12:32.1731CARI-REF-02",
       "belge-sayisal-hucre-ortak.css?v=TKP.03.12.26-00:30.1679",
-      "belge-urun-kart.css?v=TKP.06.12.26-14:48.1737",
+      "belge-urun-kart.css?v=TKP.06.12.26-17:12.1739",
       "islem-formu-ortak-style.css?v=TKP.06.12.26-12:32.1731",
       "onayli-panel-standardi.css?v=TKP.15.11.26-23:14.1652"
     ];
