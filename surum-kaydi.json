@@ -3,20 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.06.12.26-23:02.1756",
-    "timestamp": "2026-12-06T23:02:00+03:00",
+    "id": "TKP.06.12.26-23:16.1757",
+    "timestamp": "2026-12-06T23:16:00+03:00",
     "dateTime": "06.12.2026",
-    "title": "Fatura Vade Takip: yeni satır tasarımı",
-    "summary": "Fatura Vade Takip listesi işlem listesindeki Tasarım A'ya uyarlandı: solda büyük renkli durum kutusu (112 GÜN GECİKTİ / BUGÜN / 3 GÜN KALDI / ödeme planı tarihi), müşteri adı + konum, EURO (KDV dahil) | TL | FATURA kutucukları, altta son temas hapı ve plan notu. Grup başlıkları dolu renkli şerit; müşteri sayısı ve grup toplamı (€).",
+    "title": "Marka Karşılaştırma: fiyat listesi boyları, katalog sayfası, HESAPLA",
+    "summary": "Karşılaştırma kartındaki WEICON ürün adı dokununca WEICON sitesinde ürünü açar. Kartta ürünün fiyat listesindeki tüm boyları satır satır listelenir: solda katalog sayfa etiketi (📖 s.N), dokununca WEICON sayfası açılan ürün adı + ABAS kodu, liste fiyatı ve HESAPLA. HESAPLA Sepet sayfasına geçip Hesapla penceresini o ürünün liste fiyatıyla açar; oradan sepete ekleyip GÖNDER ile WhatsApp/Mail PNG ürün bilgisi tablosu gönderilir. Almanca karşılaştırma adları Türkçe fiyat listesi adlarıyla mk-urun-eslestir.js ile eşleştirilir (196 üründen 186'sı).",
     "changedFiles": [
-      "vade-takip-render.js",
-      "vade-takip-style.css"
+      "marka-karsilastirma.html",
+      "marka-karsilastirma-render.js",
+      "marka-karsilastirma-style.css",
+      "mk-urun-eslestir.js"
     ],
-    "version": "TKP.06.12.26-23:02.1756",
+    "version": "TKP.06.12.26-23:16.1757",
     "date": "2026-12-06",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.06.12.26-23:16.1757",
+      "timestamp": "2026-12-06T23:16:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Marka Karşılaştırma: fiyat listesi boyları, katalog sayfası, HESAPLA",
+      "summary": "Karşılaştırma kartındaki WEICON ürün adı dokununca WEICON sitesinde ürünü açar. Kartta ürünün fiyat listesindeki tüm boyları satır satır listelenir: solda katalog sayfa etiketi (📖 s.N), dokununca WEICON sayfası açılan ürün adı + ABAS kodu, liste fiyatı ve HESAPLA. HESAPLA Sepet sayfasına geçip Hesapla penceresini o ürünün liste fiyatıyla açar; oradan sepete ekleyip GÖNDER ile WhatsApp/Mail PNG ürün bilgisi tablosu gönderilir. Almanca karşılaştırma adları Türkçe fiyat listesi adlarıyla mk-urun-eslestir.js ile eşleştirilir (196 üründen 186'sı).",
+      "changedFiles": [
+        "marka-karsilastirma.html",
+        "marka-karsilastirma-render.js",
+        "marka-karsilastirma-style.css",
+        "mk-urun-eslestir.js"
+      ]
+    },
     {
       "id": "TKP.06.12.26-23:02.1756",
       "timestamp": "2026-12-06T23:02:00+03:00",
