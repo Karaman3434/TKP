@@ -1,5 +1,5 @@
 /*
-  reports-data.js — TKP.21.11.26-21:35.1671
+  reports-data.js — TKP.06.12.26-11:00.1730
   ===============
   TEK görevi: arşiv kayıtlarını ("arsiv/numune|teklif|proforma|siparis") ve
   görevleri ("gorevler") Firebase'den okumak/yazmak. Eski uygulamayla AYNI
@@ -259,7 +259,10 @@ var ReportsData = (function(){
 
   function ayToplami(ayOfset){
     var now = new Date();
-    var hedefAy = new Date(now.getFullYear(), now.getMonth()-ayOfset, 1);
+    return ayToplamiTarih(new Date(now.getFullYear(), now.getMonth()-ayOfset, 1));
+  }
+  // 06.12.2026 (yıl geçişi): istenen ayın (hedefAy: o ayın herhangi bir günü) toplamları.
+  function ayToplamiTarih(hedefAy){
     var aylar = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
     var ayAd = aylar[hedefAy.getMonth()];
     var yil = hedefAy.getFullYear().toString();
@@ -298,6 +301,26 @@ var ReportsData = (function(){
     var sonuc = [];
     for(var i=0;i<12;i++){ sonuc.push(ayToplami(i)); }
     return {aylar: sonuc, kur: guncelKurYedek()};
+  }
+
+  // 06.12.2026 (yıl geçişi): seçilen YILIN ayları, en yeni ay üstte.
+  // İçinde bulunulan yılda yalnız bugüne kadarki aylar; geçmiş yılda 12 ay.
+  function yilinAylari(yil){
+    yil = parseInt(yil, 10);
+    var now = new Date();
+    var sonAy = (yil === now.getFullYear()) ? now.getMonth() : (yil > now.getFullYear() ? -1 : 11);
+    var sonuc = [];
+    for(var a = sonAy; a >= 0; a--) sonuc.push(ayToplamiTarih(new Date(yil, a, 1)));
+    return {aylar: sonuc, kur: guncelKurYedek()};
+  }
+  // Siparişlerde geçen yıllar (sayı) — yıl seçicinin kendini oluşturması için.
+  function kayitliYillar(){
+    var set = {};
+    tumSiparisler().forEach(function(k){
+      var y = parseInt(String(k.tarih || "").split(" ")[2], 10);
+      if(y) set[y] = true;
+    });
+    return Object.keys(set).map(Number);
   }
 
   function son6Ay(){
@@ -974,6 +997,8 @@ var ReportsData = (function(){
     bekleyendenCikar: bekleyendenCikar,
     yillikOzet: yillikOzet,
     aylikPrimOzeti12: aylikPrimOzeti12,
+    yilinAylari: yilinAylari,
+    kayitliYillar: kayitliYillar,
     enCokSatisYapilanMusteriler: enCokSatisYapilanMusteriler,
     kaydiKacanIsaretle: kaydiKacanIsaretle,
     kacanOzetBuAy: kacanOzetBuAy,

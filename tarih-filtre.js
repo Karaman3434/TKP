@@ -1,5 +1,5 @@
 /*
-  tarih-filtre.js — TKP.11.11.26-17:44.1575
+  tarih-filtre.js — TKP.06.12.26-11:00.1730
   =====================================
   TEK, PAYLAŞILAN tarih filtresi bileşeni (21.10.2026, Abdullah onayı —
   mockup üzerinden onaylandı). Son İşlemler, Müşteri Geçmişi, Satışlarım,
@@ -9,7 +9,7 @@
 
   KULLANIM (her sayfanın kendi render.js dosyasında):
     var tarihFiltreKontrol = TarihFiltre.ekle("tarihFiltreYeri", {
-      varsayilan: "tumu",              // "tumu"|"bugun"|"bu_hafta"|"bu_ay"|"bu_yil"
+      varsayilan: "tumu",              // "tumu"|"bugun"|"bu_hafta"|"bu_ay"|"bu_yil"|"yil:2026"
       degisti: function(){ ... }       // filtre değişince çağrılır — sayfa kendi listesini yeniden çizer
     });
     ...
@@ -39,6 +39,20 @@ var TarihFiltre = (function(){
     var d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
     return isNaN(d.getTime()) ? null : d;
   }
+  // YIL SEÇİMİ (06.12.2026, yıl geçişi): "yil:2026" gibi seçimler. Yıllar
+  // kendiliğinden oluşur (yil-secici.js); dosya yüklenmemişse yalnız bu yıl.
+  function yilListesi(){
+    return (typeof YilSecici !== "undefined") ? YilSecici.yillar() : [new Date().getFullYear()];
+  }
+  function secimYili(secim){
+    var m = /^yil:(\d{4})$/.exec(String(secim || ""));
+    return m ? parseInt(m[1], 10) : null;
+  }
+  function etiket(secim){
+    var y = secimYili(secim);
+    if(y) return String(y);
+    return CIP_ETIKET[secim] || (secim === "ozel" ? "Özel Aralık" : "");
+  }
   function gunBasi(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
   function gunSonu(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999).getTime(); }
 
@@ -66,6 +80,12 @@ var TarihFiltre = (function(){
           return "<button type='button' class='tarih-filtre-cip' data-secim='" + k + "'>" + CIP_ETIKET[k] + "</button>";
         }).join("")
       + "</div>"
+      + "<div class='tarih-filtre-panel-baslik'>Yıl</div>"
+      + "<div class='tarih-filtre-cip-satiri'>"
+      + yilListesi().map(function(y){
+          return "<button type='button' class='tarih-filtre-cip' data-secim='yil:" + y + "'>" + y + "</button>";
+        }).join("")
+      + "</div>"
       + "<div class='tarih-filtre-panel-baslik' style='margin-bottom:6px;'>Özel Aralık</div>"
       + "<div class='tarih-filtre-ozel-satir'>"
       + "<input type='date' class='tarih-filtre-input' data-ozel='bas'>"
@@ -86,6 +106,8 @@ var TarihFiltre = (function(){
       }
       if(state.secim === "bu_ay") return { bas: new Date(simdi.getFullYear(), simdi.getMonth(), 1).getTime(), bit: gunSonu(simdi) };
       if(state.secim === "bu_yil") return { bas: new Date(simdi.getFullYear(), 0, 1).getTime(), bit: gunSonu(simdi) };
+      var yil = secimYili(state.secim);
+      if(yil) return { bas: new Date(yil, 0, 1).getTime(), bit: new Date(yil, 11, 31, 23, 59, 59, 999).getTime() };
       if(state.secim === "ozel" && state.ozelBas && state.ozelBit) return { bas: gunBasi(state.ozelBas), bit: gunSonu(state.ozelBit) };
       return null; // "tumu" — sınır yok
     }
@@ -97,8 +119,7 @@ var TarihFiltre = (function(){
         btn.innerHTML = "📅 Tarih";
       } else {
         btn.className = "tarih-filtre-btn tarih-filtre-btn--aktif";
-        var etiket = state.secim === "ozel" ? "Özel Aralık" : CIP_ETIKET[state.secim];
-        btn.innerHTML = "📅 " + etiket + " <span class='tarih-filtre-btn-x' data-temizle='1'>✕</span>";
+        btn.innerHTML = "📅 " + etiket(state.secim) + " <span class='tarih-filtre-btn-x' data-temizle='1'>✕</span>";
       }
       panel.querySelectorAll(".tarih-filtre-cip").forEach(function(c){
         c.classList.toggle("tarih-filtre-cip--aktif", c.getAttribute("data-secim") === state.secim);
@@ -178,5 +199,5 @@ var TarihFiltre = (function(){
     };
   }
 
-  return { ekle: ekle };
+  return { ekle: ekle, etiket: etiket, yillar: yilListesi };
 })();

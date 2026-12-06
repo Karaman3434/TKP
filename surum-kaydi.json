@@ -23,6 +23,29 @@
   },
   "history": [
     {
+      "id": "TKP.06.12.26-11:00.1730",
+      "timestamp": "2026-12-06T11:00:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Yıl geçişi: yıl seçici ve kendini oluşturan yıl listeleri",
+      "summary": "Program yeni yıla sorunsuz geçsin diye: yıl listeleri artık elle yazılmıyor, 2026'dan bugünün yılına kadar kendiliğinden oluşuyor (yil-secici.js). İstatistikler'e 'Son 12 Ay / 2027 / 2026' yıl seçici eklendi; TOPLAM satırındaki kaymış sütunlar düzeltildi (SATIŞ TL toplamı eklendi). Son İşlemler / Satışlarım / Kaçan Satışlar filtre penceresine ve Müşteri Geçmişi / Bakiyedeki Ürünler tarih penceresine yıl çipleri eklendi. Yıllık KM Ödeme artık yıl seçicili; yeni yılın KM çarpanı ve şirket KM hakkı boşsa önceki yıldan kendiliğinden devralınır. Net Maaş'taki sabit '2026 için sabit' yazısı açık dönemin yılını gösteriyor. Ayrıntılar: YIL-GECISI.md.",
+      "changedFiles": [
+        "yil-secici.js",
+        "tarih-filtre.js",
+        "islem-liste.js",
+        "reports-data.js",
+        "reports-render.js",
+        "reports.html",
+        "km-data.js",
+        "yillik-km-odeme-render.js",
+        "yillik-km-odeme.html",
+        "net-maas-panel.js",
+        "maas-hesaplama.html",
+        "YIL-GECISI.md",
+        "sayfalar (.html: sürüm damgaları)",
+        "surum-kaydi.json"
+      ]
+    },
+    {
       "id": "TKP.05.12.26-23:50.1729",
       "timestamp": "2026-12-05T23:50:00+03:00",
       "dateTime": "05.12.2026",

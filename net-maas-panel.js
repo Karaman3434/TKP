@@ -1,5 +1,5 @@
 /*
-  net-maas-panel.js — VERSİYON: TKP.02.11.26-21:05.1449
+  net-maas-panel.js — VERSİYON: TKP.06.12.26-11:00.1730
   =====================================================
   NET MAAŞ AÇILIR PANELİ (02.11.2026, Abdullah onayı — mockup üzerinden).
   Eski ayrı "Brüt Maaş → Net Maaş" sayfasının (net-maas-hesaplama.html)
@@ -63,6 +63,8 @@ var NetMaasPanel = (function(){
     var acik = MaasKayitData.acikDonem();
     var h = MaasOrtakHesap.hesapla(acik.ay, acik.yil);
     el("nmBrutSabitDeger").textContent = fmtTL(h.brutSabit);
+    // 06.12.2026 (yıl geçişi): eskiden sabit "2026 için sabit" yazıyordu — artık açık dönemin yılı.
+    if(el("nmBrutSabitNot")) el("nmBrutSabitNot").textContent = acik.yil + " için sabit — değiştiğinde Güncelle'ye bas.";
     el("nmMaasKesintiOran").textContent = fmtOran(h.sonuc.brutSabitAylik, h.sonuc.netSabitMaas);
     el("nmNetMaasDeger").textContent = fmtTL(h.sonuc.netSabitMaas);
 

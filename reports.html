@@ -54,14 +54,16 @@
 
 <main class="sayfa">
 
-  <div class="istatistik-bolum-baslik">📅 Aylık Sipariş &amp; Prim Özeti (Son 12 Ay)</div>
+  <div class="istatistik-bolum-baslik" id="istAylikBaslik">📅 Aylık Sipariş &amp; Prim Özeti (Son 12 Ay)</div>
+  <div id="istYilSecici" aria-label="Dönem seçimi"></div>
   <div class="data-table-container">
     <table class="aylik-ozet-tablo">
       <thead><tr><th style='width:16%;'>AY</th><th style='width:21%;'>SATIŞ (EURO)</th><th style='width:24%;'>SATIŞ (TL)</th><th style='width:17%;'>PRİM</th><th style='width:22%;'>TL PRİM</th></tr></thead>
       <tbody id="istAylikListe"></tbody>
       <tfoot><tr class="aylik-ozet-toplam-satir">
-        <td>TOPLAM (12 Ay)</td>
+        <td id="istAylikToplamEtiket">TOPLAM</td>
         <td id="istAylikGenelToplam">-</td>
+        <td id="istAylikGenelToplamTl">-</td>
         <td id="istAylikGenelPrim">-</td>
         <td id="istAylikGenelPrimTl">-</td>
       </tr></tfoot>
@@ -84,12 +86,13 @@
 <script src="ust-bar-davranis.js?v=TKP.05.12.26-23:00.1728"></script>
 <script src="ayarlar-sync.js?v=WG.271026.2238.1132"></script>
 <script src="customer-data.js?v=TKP.03.12.26-12:29.1687"></script>
-<script src="reports-data.js?v=TKP.21.11.26-21:35.1671"></script>
+<script src="reports-data.js?v=TKP.06.12.26-11:00.1730"></script>
 <script src="vade-takip-data.js?v=TKP.04.12.26-11:08.1710"></script>
 <script src="reports-safety-fix.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="hata-log.js?v=WG.271026.2238.1128"></script>
 <script src="ortak-yardimci.js?v=TKP.05.12.26-21:00.1725"></script>
-<script src="reports-render.js?v=TKP.05.12.26-21:00.1725"></script>
+<script src="yil-secici.js?v=TKP.06.12.26-11:00.1730"></script>
+<script src="reports-render.js?v=TKP.06.12.26-11:00.1730"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.21.11.26-21:35.1671"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->

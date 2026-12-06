@@ -1,7 +1,8 @@
 /*
-  reports-render.js — TKP.11.11.26-11:18.1564
+  reports-render.js — TKP.06.12.26-11:00.1730
   =================
-  Sadece Aylık Sipariş & Prim Özeti (son 12 ay) tablosunu çizer. Bir aya
+  Aylık Sipariş & Prim Özeti tablosunu çizer: "Son 12 Ay" ya da seçilen yıl
+  (06.12.2026 yıl seçici; yıllar kendiliğinden oluşur). Bir aya
   dokununca artık aynı sayfada açılmıyor — ay-detay.html'e yönlendirir
   (bkz. ay-detay-render.js). "Bu Ay/Geçen Ay Toplam" kartları ve Son
   İşlemler listesi de artık bu sayfada yok (son-islemler.html'de).
@@ -18,13 +19,43 @@ function ayinaGit(ayVerisi){
   }catch(e){ hataGoster("Ay detayına gidilemedi: " + e.message); }
 }
 
+// YIL SEÇİMİ (06.12.2026, yıl geçişi): "Son 12 Ay" ya da bir yıl (Ocak–Aralık).
+// Yıllar kendiliğinden oluşur (yil-secici.js). Seçim oturumda hatırlanır —
+// ay detayından Geri ile dönünce aynı yıl açık kalır.
+var IST_SECIM_ANAHTARI = "weiconv2_istatistik_yil";
+function istSecimOku(){
+  try{
+    var v = sessionStorage.getItem(IST_SECIM_ANAHTARI);
+    if(v && /^\d{4}$/.test(v)) return parseInt(v, 10);
+  }catch(e){}
+  return "son12";
+}
+function istSecimYaz(secim){
+  try{ sessionStorage.setItem(IST_SECIM_ANAHTARI, String(secim)); }catch(e){}
+}
+
 function istatistikleriCiz(){
   try{
-    var ozet = ReportsData.aylikPrimOzeti12();
+    var secim = istSecimOku();
+    var yillar = YilSecici.yillar(ReportsData.kayitliYillar());
+    if(secim !== "son12" && yillar.indexOf(secim) === -1) secim = "son12";
+    YilSecici.ciz(document.getElementById("istYilSecici"), {
+      secenekler: [{id:"son12", etiket:"Son 12 Ay"}],
+      yillar: yillar,
+      secili: secim,
+      degisti: function(y){ istSecimYaz(y); istatistikleriCiz(); }
+    });
+    var buYil = new Date().getFullYear();
+    var baslikEki = secim === "son12" ? "Son 12 Ay" : (secim === buYil ? secim + " · Ocak'tan bugüne" : String(secim));
+    document.getElementById("istAylikBaslik").textContent = "📅 Aylık Sipariş & Prim Özeti (" + baslikEki + ")";
+    document.getElementById("istAylikToplamEtiket").textContent = "TOPLAM"; // dönem başlıkta yazıyor (dar ekranda kesilmesin)
+    var ozet = secim === "son12" ? ReportsData.aylikPrimOzeti12() : ReportsData.yilinAylari(secim);
+    var genelToplamTl = 0;
     var genelToplam=0, genelPrim=0, genelPrimTl=0;
     document.getElementById("istAylikListe").innerHTML = ozet.aylar.map(function(a, i){
-      genelToplam += a.toplam; genelPrim += a.prim; genelPrimTl += a.primTl;
-      var mevcutAySinifi = i===0 ? " aylik-ozet-satir--mevcut-ay" : "";
+      genelToplam += a.toplam; genelToplamTl += a.toplamTl; genelPrim += a.prim; genelPrimTl += a.primTl;
+      var mevcutMi = a.yil === String(buYil) && a.ayAd === ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"][new Date().getMonth()];
+      var mevcutAySinifi = (mevcutMi && i===0) ? " aylik-ozet-satir--mevcut-ay" : "";
       return "<tr class='" + mevcutAySinifi.trim() + "'>"
         + "<td class='aylik-ozet-ay-hucre'>" + a.ayAd + " " + a.yil + "</td>"
         + "<td>" + fmt(a.toplam) + " EURO</td>"
@@ -33,7 +64,11 @@ function istatistikleriCiz(){
         + "<td class='aylik-ozet-primtl-hucre'>" + fmt(a.primTl) + " ₺</td>"
         + "</tr>";
     }).join("");
+    if(!ozet.aylar.length){
+      document.getElementById("istAylikListe").innerHTML = "<tr><td colspan='5' class='aylik-ozet-bos'>Bu yıl için henüz ay yok.</td></tr>";
+    }
     document.getElementById("istAylikGenelToplam").textContent = fmt(genelToplam) + " EURO";
+    document.getElementById("istAylikGenelToplamTl").textContent = fmt(genelToplamTl) + " ₺";
     document.getElementById("istAylikGenelPrim").textContent = fmt(genelPrim) + " EURO";
     document.getElementById("istAylikGenelPrimTl").textContent = fmt(genelPrimTl) + " ₺";
     var kurNotuEl = document.getElementById("istAylikKurNotu");
@@ -46,7 +81,7 @@ function istatistikleriCiz(){
     }
 
     document.getElementById("istAylikListe").querySelectorAll("tr").forEach(function(tr, i){
-      tr.onclick = function(){ ayinaGit(ozet.aylar[i]); };
+      if(ozet.aylar[i]) tr.onclick = function(){ ayinaGit(ozet.aylar[i]); };
     });
   }catch(e){ hataGoster("İstatistikler çizilemedi: " + e.message); }
 }

@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.04.12.26-23:55.1722
+  islem-liste.js — TKP.06.12.26-11:00.1730
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -440,7 +440,7 @@ var IslemListesi = (function(){
       if(etkinTip) parcalar.push(TIP_ETIKET[etkinTip]);
       if(etkinDurum === "kacan") parcalar.push("Kaçanlar");
       if(etkinDurum === "bekleyen") parcalar.push(TipEtiket.kisa.stok + " ve " + TipEtiket.kisa.bakiye);
-      if(taban.tarihBas == null && !taban.ayAd && tarihSecimi() !== "tumu") parcalar.push(TARIH_ETIKET[tarihSecimi()] || "Özel Aralık");
+      if(taban.tarihBas == null && !taban.ayAd && tarihSecimi() !== "tumu") parcalar.push(TARIH_ETIKET[tarihSecimi()] || TarihFiltre.etiket(tarihSecimi()) || "Özel Aralık");
       if(durum.primli) parcalar.push("Primli satışlar");
       if(durum.kanal) parcalar.push(durum.kanal === "yok" ? "Kanal yok" : (durum.kanal === "mail" ? "Mail" : "WhatsApp"));
       return parcalar.length ? parcalar.join(" · ") : "Tüm işlemler";
@@ -475,6 +475,11 @@ var IslemListesi = (function(){
         h += "<h5>TARİH</h5><div class='il-r'>" + [["bugun","Bugün"],["bu_hafta","Bu Hafta"],["bu_ay","Bu Ay"],["bu_yil","Bu Yıl"],["tumu","Tümü"]].map(function(t){
           return "<button type='button' class='il-c" + (ts === t[0] ? " il-c--on" : "") + "' data-act='tarih' data-v='" + t[0] + "'>" + t[1] + "</button>";
         }).join("") + "</div>"
+          // YIL (06.12.2026, yıl geçişi): yıllar kendiliğinden oluşur — yeni yıla girilince kendisi eklenir.
+          + "<div class='il-r'>" + TarihFiltre.yillar().map(function(y){
+              var v = "yil:" + y;
+              return "<button type='button' class='il-c" + (ts === v ? " il-c--on" : "") + "' data-act='tarih' data-v='" + v + "'>" + y + "</button>";
+            }).join("") + "</div>"
           + "<div class='il-tarih-ozel'><input type='date' class='tarih-filtre-input' data-ozel='bas' value='" + ozelBas + "' aria-label='Başlangıç tarihi'>"
           + "<span>–</span><input type='date' class='tarih-filtre-input' data-ozel='bit' value='" + ozelBit + "' aria-label='Bitiş tarihi'></div>";
       }
