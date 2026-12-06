@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.03.12.26-13:32.1690
+  musteri-serit.js — TKP.06.12.26-12:32.1731
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -50,37 +50,36 @@ var MusteriSeridi = (function(){
   // ================================================================ YENİ MÜŞTERİ ŞERİDİ KARTI (02.12.2026, Abdullah'ın fotoğraflı tasarımı)
   // TEK KAYNAK: lacivert yuvarlak kart — [kırmızı cari kodu] | müşteri adı + konum (pin + "İLÇE - İL").
   // Müşteri İşlemleri, Cari Kart, BİM pencereleri, İşlem sayfaları (Son İşlemler / Belge / Gönder), Sepet bunu kullanır.
-  // opts: koduGizle (Mail/PNG), el (dokun ikonu), ok (›), tikla (kart dokunulabilir: data-ms-tikla), png (html2canvas için satır içi stil gerekmez)
+  // opts: koduGizle (Mail/PNG), ok (› — program şeritlerinde HER ZAMAN var; 06.12.2026 tek tasarım, el ikonu kaldırıldı; koduGizle'de yalnız ok:true ise), tikla (kart dokunulabilir: data-ms-tikla), png (html2canvas için satır içi stil gerekmez)
   function kartStilEkle(){
     if(typeof document === "undefined" || document.getElementById("msKartStil")) return;
     var st = document.createElement("style");
     st.id = "msKartStil";
     st.textContent =
-      ".ms-kart{display:flex;align-items:center;gap:10px;box-sizing:border-box;background:#073B70;border:1.5px solid #052a52;border-radius:14px;padding:9px 10px;color:#fff;font-family:inherit}"
+      ".ms-kart{display:flex;align-items:center;gap:8px;box-sizing:border-box;background:#073B70;border:1px solid #052a52;border-radius:12px;padding:5px 8px 5px 7px;color:#fff;font-family:inherit}"
     + ".ms-kart--tikla{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
     + ".ms-kart--tikla:active{opacity:.88}"
-    + ".ms-kart-kod{flex:none;background:#c8202a;border:1.5px solid #9d1820;border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px;line-height:1.1;letter-spacing:.2px;color:#fff}"
-    + ".ms-kart-ay{flex:none;width:1.5px;align-self:stretch;background:rgba(255,255,255,.55)}"
+    + ".ms-kart-kod{flex:none;background:#c8202a;border:1px solid #9d1820;border-radius:999px;padding:2px 8px;font-weight:800;font-size:12.5px;line-height:1.15;letter-spacing:.2px;color:#fff}"
+    + ".ms-kart-ay{flex:none;width:1px;align-self:stretch;background:rgba(255,255,255,.55)}"
     + ".ms-kart-m{flex:1 1 auto;min-width:0}"
     + ".ms-kart-ust{font-size:10.5px;font-weight:700;letter-spacing:.2px;line-height:1.1;margin-bottom:2px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".ms-kart-ust b{font-weight:800;letter-spacing:.5px}"
     // 03.12.2026 (Abdullah onayı — mockup 15): Engomu-Abbas Kodu. Program şeritlerinde M-kodunun altında küçük "E.A.K <kod>";
     // Mail PNG'sinde (koduGizle) M-kodu yerine, isim başında kırmızı "ENGOMU-ABBAS KODU" kutusu.
-    + ".ms-kart-sol{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px}"
-    + ".ms-kart-eak{background:#c8202a;border:1.5px solid #9d1820;border-radius:999px;padding:2px 9px;font-weight:800;font-size:10px;line-height:1.2;letter-spacing:.4px;color:#fff;white-space:nowrap}"
+    + ".ms-kart-sol{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}"
+    + ".ms-kart-eak{background:#c8202a;border:1px solid #9d1820;border-radius:999px;padding:0 6px;font-weight:800;font-size:8.5px;line-height:1.3;letter-spacing:.4px;color:#fff;white-space:nowrap}"
     // Mail PNG kutusu (Seçenek A, 03.12.2026): 3 satır — ENGOMU-ABBAS / MÜŞTERİ KODU / kod (kod fontu isim fontundan %20 küçük); kutu panelin
     // en başında, dikey çizgiden sonra isim + ilçe/il kalan alanın ortasında. Kod yoksa (ms-kart--eakvar yok) eski ortalı düzen aynen kalır.
-    + ".ms-kart-kod--eak{display:block;padding:3px 9px 4px;border-radius:12px;text-align:center;line-height:1.08;font-size:inherit}"
-    + ".ms-kart-kod--eak i{display:block;font-style:normal;font-size:8px;font-weight:800;letter-spacing:.5px}"
-    + ".ms-kart-kod--eak b{display:block;font-size:13.6px;font-weight:800;letter-spacing:.4px;margin-top:1px;white-space:nowrap}"
+    + ".ms-kart-kod--eak{display:block;padding:2px 8px 3px;border-radius:10px;text-align:center;line-height:1.08;font-size:inherit}"
+    + ".ms-kart-kod--eak i{display:block;font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.5px}"
+    + ".ms-kart-kod--eak b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.4px;margin-top:1px;white-space:nowrap}"
     + ".ms-kart.ms-kart--eakvar,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar{justify-content:flex-start;padding-left:10px;padding-right:34px}"
     + ".ms-kart.ms-kart--eakvar .ms-kart-m,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar .ms-kart-m{flex:1 1 auto;min-width:0;max-width:none;text-align:center}"
-    + ".ms-kart-ad{font-size:17px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
-    + ".ms-kart-konum{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden}"
+    + ".ms-kart-ad{font-size:15.5px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    + ".ms-kart-konum{display:flex;align-items:center;gap:3px;margin-top:1px;font-size:11.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden}"
     + ".ms-kart-konum span{overflow:hidden;text-overflow:ellipsis}"
-    + ".ms-kart-ik{flex:none;display:block;width:14px;height:14px}"
-    + ".ms-kart-el{flex:none;display:block;width:26px;height:26px;opacity:.95}"
-    + ".ms-kart-ok{flex:none;display:block;width:20px;height:20px}";
+    + ".ms-kart-ik{flex:none;display:block;width:13px;height:13px;color:#ff3b46}"
+    + ".ms-kart-ok{flex:none;display:block;width:18px;height:18px;margin-left:-2px}";
     document.head.appendChild(st);
   }
   // ENGOMU-ABBAS KODU — program şeritlerinde (03.12.2026, Abdullah isteği: "her yerde"): işlem kaydından/anlık görüntüden gelen müşteri
@@ -154,7 +153,7 @@ var MusteriSeridi = (function(){
       + "<div class='ms-kart-m'>"
       + "<div class='ms-kart-ad'>" + esc(musteri.ad) + "</div>"
       + (konum ? "<div class='ms-kart-konum'>" + ik("pin", "ms-kart-ik") + "<span>" + esc(konum) + "</span></div>" : "") + "</div>"
-      + (opts.el ? ik("dokun", "ms-kart-el") : "") + (opts.ok ? ik("sag", "ms-kart-ok") : "")
+      + ((opts.koduGizle ? opts.ok : true) ? ik("sag", "ms-kart-ok") : "")
       + "</div>";
   }
 

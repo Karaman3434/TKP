@@ -1,4 +1,4 @@
-/* belge-style.css — TKP.03.12.26-14:32.1694
+/* belge-style.css — TKP.06.12.26-12:32.1731
    GÜNCELLEME (04.11.2026, Abdullah onayı): BEDELSİZ satır — .belge-bdl-yazi
    (kırmızı BEDELSİZ) ve .belge-td-bdl-iptal/.belge-bdl-cizgi (boş hücre + kırmızı çizgi).
    (önceki: TKP.11.11.26-19:45.1581)
@@ -1240,7 +1240,7 @@
    Bu bölüm yalnız renk ve tipografi gibi görünüm anlamlarını tanımlar.
    ================================================================ */
 :root {
-  --urun-isk-bg: #f34b4b;
+  --urun-isk-bg: #ed394b;
   --urun-net-bg: #07852b;
 }
 .belge-urun-tablo thead th:nth-child(5) {
@@ -1388,7 +1388,7 @@
 .cart-sayfa .belge-urun-tablo tbody td:nth-child(5),
 .gonder-sayfa .belge-urun-tablo tbody td:nth-child(5),
 .belge-onizleme-sayfa .belge-urun-tablo tbody td:nth-child(5),
-#belgeGorselAlani .belge-urun-tablo tbody td:nth-child(5){background:#ef454d!important;color:#fff!important;}
+#belgeGorselAlani .belge-urun-tablo tbody td:nth-child(5){background:var(--urun-isk-bg,#ed394b)!important;color:#fff!important;}
 .cart-sayfa .belge-urun-tablo tbody td:nth-child(6),
 .gonder-sayfa .belge-urun-tablo tbody td:nth-child(6),
 .belge-onizleme-sayfa .belge-urun-tablo tbody td:nth-child(6),
@@ -1419,7 +1419,7 @@
 .cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5),
 .gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5),
 .belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5),
-#belgeGorselAlani .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5){background:#ed394b!important;border-radius:0!important;}
+#belgeGorselAlani .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5){background:var(--urun-isk-bg,#ed394b)!important;border-radius:0!important;}
 .cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5) .belge-isk-metin,
 .gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5) .belge-isk-metin,
 .belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5) .belge-isk-metin,
@@ -1459,7 +1459,7 @@
 .cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5),
 .gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5),
 .belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5),
-#belgeGorselAlani .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5){background:#ed394b!important;color:#fff!important;border-radius:0!important;}
+#belgeGorselAlani .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5){background:var(--urun-isk-bg,#ed394b)!important;color:#fff!important;border-radius:0!important;}
 .cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
 .gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
 .belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
@@ -1523,7 +1523,7 @@
   border-bottom: 1px solid #ffffff !important;
 }
 .belge-urun-tablo:not(.belge-urun-tablo--basit) thead th:nth-child(5) {
-  background: var(--urun-isk-bg, #f04444) !important;
+  background: var(--urun-isk-bg,#ed394b) !important;
   border-bottom: 1px solid #ffffff !important;
 }
 .belge-urun-tablo:not(.belge-urun-tablo--basit) thead th:nth-child(6) {
@@ -1579,7 +1579,7 @@
 .belge-urun-tablo tbody td.belge-td-bdl-iptal.belge-bdl-beyaz-hucre {background:#fff!important;background-color:#fff!important;color:#fff!important;background-image:none!important;box-shadow:none!important;}
 .belge-urun-tablo tbody td.belge-td-bdl-iptal.belge-bdl-beyaz-hucre .belge-bdl-cizgi {display:block!important;background:#d62828!important;background-color:#d62828!important;}
 /* Başlık renkleri sabit: yalnızca standart tabloda İSK/NET; basit gönder tablosunda NET. */
-.belge-urun-tablo:not(.belge-urun-tablo--basit) thead th:nth-child(5){background:#f04444!important;color:#fff!important;}
+.belge-urun-tablo:not(.belge-urun-tablo--basit) thead th:nth-child(5){background:var(--urun-isk-bg,#ed394b)!important;color:#fff!important;}
 .belge-urun-tablo:not(.belge-urun-tablo--basit) thead th:nth-child(6){background:#07852b!important;color:#fff!important;}
 .belge-urun-tablo--basit thead th:nth-child(3){background:#07852b!important;color:#fff!important;}
 
