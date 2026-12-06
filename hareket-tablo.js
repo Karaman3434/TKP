@@ -180,16 +180,23 @@ var HareketTablo = (function(){
       else if(u.ozelEtiket === "bedelsiz"){ primHucre = bdlYazi; }
       else if(u.iskonto>60){ primHucre = "<span class='belge-td-prim-tek belge-mail-rakam-stack'><span class='belge-birim-deger' style='" + RAKAM_BOYUT_STIL + "'>Ö.F</span></span>"; }
       else { primHucre = "<span class='belge-td-prim-tek belge-mail-rakam-stack'>" + birimHucresiHtml(Math.round(h.mudurPrimTL).toLocaleString("tr-TR"),"TL") + "</span>"; }
+      // 06.12.2026 (Abdullah onayı — taslak "B"): her ürün iki satırlı kart. DOM aynı <tr>/<td> kalır (Sepet'te satıra dokunma /
+      // kaydırıp silme, PNG ve "Sadece Tablo" kopyası buna bağlı); görünüm belge-urun-kart.css'te. Hücrelerin sınıfı ve
+      // küçük etiketi (.bk-et) burada; satır içi !important stil YOK (yoksa kart stili ezilemez).
+      function et(t){ return "<span class='bk-et'>" + t + "</span>"; }
+      function bdlTd(sinif, t){
+        return "<td class='" + sinif + " belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + et(t) + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:6px 4px 0;'></span></td>";
+      }
       return "<tr class='" + (zeminSinifi||"") + "'>"
         + "<td class='belge-td-sira'>" + (i+1) + "</td>"
         + urunHucre
-        + "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
-        + (bedelsizMi ? bdlCizgiTd + bdlCizgiTd + bdlCizgiTd : (
-            "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + (u.listeFiyat!=null ? birimHucresiHtml(fmt(u.listeFiyat),"EURO") : "-") + "</span></td>"
-          + "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + (iskYuz100 ? "-" : (u.iskonto!=null ? "<span class='belge-isk-metin'>"+birimHucresiHtml(u.iskonto,"%","",true)+"</span>" : "-")) + "</span></td>"
-          + "<td class='belge-rakam-hucre' style='" + RAKAM_HUCRE_STIL + "'><span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</span></td>"))
-        + "<td class='belge-td-toplam belge-rakam-hucre' style='" + (bedelsizMi ? BDL_ORTA_STIL : RAKAM_HUCRE_STIL) + "'><span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
-        + (primGizli ? "" : "<td class='belge-td-prim' style='" + (bedelsizMi ? BDL_ORTA_STIL : RAKAM_HUCRE_STIL) + "'>" + primHucre + "</td>")
+        + "<td class='belge-rakam-hucre belge-td-adet'>" + et("ADET") + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
+        + (bedelsizMi ? bdlTd("belge-td-liste", "LİSTE €") + bdlTd("belge-td-isk", "İSK") + bdlTd("belge-td-net", "NET €") : (
+            "<td class='belge-rakam-hucre belge-td-liste'>" + et("LİSTE €") + "<span class='belge-mail-rakam-stack'>" + (u.listeFiyat!=null ? birimHucresiHtml(fmt(u.listeFiyat),"EURO") : "-") + "</span></td>"
+          + "<td class='belge-rakam-hucre belge-td-isk'>" + et("İSK") + "<span class='belge-mail-rakam-stack'>" + (iskYuz100 ? "-" : (u.iskonto!=null ? "<span class='belge-isk-metin'>"+birimHucresiHtml(u.iskonto,"%","",true)+"</span>" : "-")) + "</span></td>"
+          + "<td class='belge-rakam-hucre belge-td-net'>" + et("NET €") + "<span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</span></td>"))
+        + "<td class='belge-td-toplam belge-rakam-hucre'>" + et("TOPLAM €") + "<span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
+        + (primGizli ? "" : "<td class='belge-td-prim'>" + et("PRİM ₺") + primHucre + "</td>")
         + "</tr>";
     }).join("");
   }
