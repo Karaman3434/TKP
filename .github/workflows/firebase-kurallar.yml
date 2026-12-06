@@ -1,0 +1,58 @@
+name: Firebase Kurallarını Yükle
+
+# 06.12.2026 (Abdullah onayı): database.rules.json main'e her alındığında
+# Realtime Database kuralları "weicon-asist" projesine otomatik yüklenir.
+# Yetki: depo gizli değeri FIREBASE_SERVICE_ACCOUNT (hizmet hesabı JSON'u).
+# Anahtar sadece GitHub'ın şifreli alanında durur; kodda veya sohbette yer almaz.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - database.rules.json
+      - firebase.json
+      - .github/workflows/firebase-kurallar.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-kurallar
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    name: Realtime Database kurallarını yayınla
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FIREBASE_PROJE: weicon-asist
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v5
+
+      - name: Gizli anahtar var mı?
+        env:
+          ANAHTAR: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$ANAHTAR" ]; then
+            echo "::error::FIREBASE_SERVICE_ACCOUNT gizli değeri tanımlı değil. GitHub > Settings > Secrets and variables > Actions altına hizmet hesabı JSON'unu ekleyin."
+            exit 1
+          fi
+
+      - name: Kural dosyası geçerli JSON mu?
+        run: python3 -c "import json; json.load(open('database.rules.json', encoding='utf-8')); print('OK database.rules.json')"
+
+      - name: Google hesabıyla yetkilendir
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Node kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Kuralları yayınla
+        run: npx --yes firebase-tools@13 deploy --only database --project "$FIREBASE_PROJE" --non-interactive

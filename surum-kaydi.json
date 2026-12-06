@@ -3,21 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.06.12.26-22:13.1752",
-    "timestamp": "2026-12-06T22:13:00+03:00",
+    "id": "TKP.06.12.26-22:17.1753",
+    "timestamp": "2026-12-06T22:17:00+03:00",
     "dateTime": "06.12.2026",
-    "title": "Firebase cihaz kuralı: kısıtlı hesap sadece kendi cihazını yönetir",
-    "summary": "database.rules.json cihazlar/{id}: kayıt bütünü, engel (engelli), onay (onayli) ve PIN sadece yöneticide. Kısıtlı hesap yalnızca kendi cihazında giriş/ad/son görülme alanlarını yazabilir; kendini onaylayamaz, engeli kaldıramaz, cihaza 'Samsung S22' adı veremez, başkasının onaylı cihazını okuyamaz. Engelli cihaz herkesçe okunabilir (yeni hesapla girişte de engel çalışır). Sağlık kontrolü yeni yapıya uyarlandı. Kurallar Firebase konsoluna ayrıca yüklenmelidir.",
+    "title": "Firebase kuralları otomatik yüklenir",
+    "summary": "Yeni GitHub iş akışı (firebase-kurallar.yml): database.rules.json main'e alındığında Realtime Database kuralları weicon-asist projesine otomatik yüklenir. Yetki, depo gizli değeri FIREBASE_SERVICE_ACCOUNT ile sağlanır; elle de çalıştırılabilir.",
     "changedFiles": [
-      "database.rules.json",
-      ".github/workflows/health-check.yml",
+      ".github/workflows/firebase-kurallar.yml",
       "surum-kaydi.json"
     ],
-    "version": "TKP.06.12.26-22:13.1752",
+    "version": "TKP.06.12.26-22:17.1753",
     "date": "2026-12-06",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.06.12.26-22:17.1753",
+      "timestamp": "2026-12-06T22:17:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Firebase kuralları otomatik yüklenir",
+      "summary": "Yeni GitHub iş akışı (firebase-kurallar.yml): database.rules.json main'e alındığında Realtime Database kuralları weicon-asist projesine otomatik yüklenir. Yetki, depo gizli değeri FIREBASE_SERVICE_ACCOUNT ile sağlanır; elle de çalıştırılabilir.",
+      "changedFiles": [
+        ".github/workflows/firebase-kurallar.yml",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.06.12.26-22:13.1752",
       "timestamp": "2026-12-06T22:13:00+03:00",
