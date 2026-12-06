@@ -3,21 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.06.12.26-22:42.1754",
-    "timestamp": "2026-12-06T22:42:00+03:00",
+    "id": "TKP.06.12.26-22:48.1755",
+    "timestamp": "2026-12-06T22:48:00+03:00",
     "dateTime": "06.12.2026",
-    "title": "Temas sayfası yeni tasarım",
-    "summary": "Temas sayfası: Cari Kart'taki müşteri kartı, büyük mor TEMAS GİR tuşu, TEMAS GEÇMİŞİ başlığı (kayıt sayısı), her temas solda renkli tür kutusu (Ziyaret/Telefon/Mail/WhatsApp), tarih + gün adı + 'kaç gün önce', not ve çöp kutusu. Alttaki Kapat tuşu kaldırıldı; üst bardaki ✕ kullanılır (açık pencere varsa önce onu kapatır). Boşluklar 8px'e eşitlendi.",
+    "title": "Ana sayfa ajandası: ay etiketi",
+    "summary": "Ana sayfa takviminin üst kenarında görüntülenen ayın etiketi (ör. ARALIK 2026). Bu ayda lacivert; başka aya kaydırılınca turuncu olur ve sağ kenarda 'BUGÜN ›' hapı çıkar, dokununca bu aya döner.",
     "changedFiles": [
-      "customer-temas.html",
-      "customer-temas-render.js",
-      "customer-temas-style.css"
+      "home-takvim-render.js",
+      "home-takvim-style.css"
     ],
-    "version": "TKP.06.12.26-22:42.1754",
+    "version": "TKP.06.12.26-22:48.1755",
     "date": "2026-12-06",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.06.12.26-22:48.1755",
+      "timestamp": "2026-12-06T22:48:00+03:00",
+      "dateTime": "06.12.2026",
+      "title": "Ana sayfa ajandası: ay etiketi",
+      "summary": "Ana sayfa takviminin üst kenarında görüntülenen ayın etiketi (ör. ARALIK 2026). Bu ayda lacivert; başka aya kaydırılınca turuncu olur ve sağ kenarda 'BUGÜN ›' hapı çıkar, dokununca bu aya döner.",
+      "changedFiles": [
+        "home-takvim-render.js",
+        "home-takvim-style.css"
+      ]
+    },
     {
       "id": "TKP.06.12.26-22:42.1754",
       "timestamp": "2026-12-06T22:42:00+03:00",
