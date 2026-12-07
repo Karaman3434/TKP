@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.07.12.26-11:08.1761
+  cart-render.js — TKP.07.12.26-12:01.1763
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1142,8 +1142,22 @@ function musterisizHareketPopupKonumla(){
   popup.style.top = Math.max(8, ust) + "px";
   popup.style.setProperty("--hareket-ok-sol", okSol + "px");
 }
+// 📝 METİN MODU (07.12.2026): açıkken seçilen işlem türüyle WhatsApp görseli yerine düz metin penceresi açılır.
+var musterisizMetinModu = false;
+function musterisizMetinIzni(){ return typeof MetinBelge !== "undefined" && MetinBelge.izinVar(); }
+function musterisizMetinModuCiz(){
+  var b = document.getElementById("musterisizMetinMod");
+  if(!b) return;
+  b.hidden = !musterisizMetinIzni();
+  b.classList.toggle("acik", musterisizMetinModu);
+  b.setAttribute("aria-pressed", musterisizMetinModu ? "true" : "false");
+}
 function musterisizOnizlemeAc(){
-  if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi("whatsapp", true)) return;   // 07.12.2026: panel izni
+  var waIzin = typeof kanalIzniVarMi !== "function" || kanalIzniVarMi("whatsapp");
+  if(!waIzin && !musterisizMetinIzni()){ kanalIzniVarMi("whatsapp", true); return; }   // 07.12.2026: panel izni
+  // WhatsApp kapalı ama Metin açıksa pencere doğrudan Metin modunda açılır
+  musterisizMetinModu = !waIzin;
+  musterisizMetinModuCiz();
   try{
     var kur = aktifKuruOku();
     var kdv = CartData.kdvOku();
@@ -1177,6 +1191,12 @@ function musterisizHareketSec(tip){
   musterisizWhatsappTip = tip;
   var overlay = document.getElementById("musterisizGonderOverlay");
   if(overlay) overlay.hidden = true;
+  if(musterisizMetinModu && musterisizMetinIzni()){
+    var kur = aktifKuruOku(), kdv = CartData.kdvOku();
+    MetinBelge.ac({tip: tip, tarih: new Date(), musteri: null, cari: null, urunler: CartData.liste(), kur: kur, kdv: kdv,
+      hesapla: function(u){ return CartData.hesapla(u, kur, kdv); }});
+    return;
+  }
   musterisizWhatsappGonder();
 }
 // SEPETİ SIFIRLA (13.10.2026, Abdullah'ın isteğiyle; DÜZELTME 13.10.2026
@@ -1401,6 +1421,13 @@ document.addEventListener("DOMContentLoaded", function(){
       hareketOverlay.querySelectorAll("[data-ikon]").forEach(function(s){ s.innerHTML = IkonSvg.svg(s.getAttribute("data-ikon")); });
     }
     if(typeof TipEtiket !== "undefined" && TipEtiket.uygula) TipEtiket.uygula(hareketOverlay);
+    var metinModBtn = document.getElementById("musterisizMetinMod");
+    if(metinModBtn) metinModBtn.onclick = function(ev){
+      ev.stopPropagation();
+      var waIzin = typeof kanalIzniVarMi !== "function" || kanalIzniVarMi("whatsapp");
+      musterisizMetinModu = waIzin ? !musterisizMetinModu : true;
+      musterisizMetinModuCiz();
+    };
     var hareketKapat = document.getElementById("musterisizHareketKapat");
     if(hareketKapat) hareketKapat.addEventListener("click", function(){ hareketOverlay.hidden = true; });
     hareketOverlay.querySelectorAll("[data-islem-tipi]").forEach(function(btn){

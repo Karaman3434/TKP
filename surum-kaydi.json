@@ -3,23 +3,46 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-11:17.1762",
-    "timestamp": "2026-12-07T11:17:00+03:00",
+    "id": "TKP.07.12.26-12:08.1764",
+    "timestamp": "2026-12-07T12:08:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Kısıtlı kullanıcılar yeni arayüze yönlendirilir; eski Hızlı Hesapla ve Ürün Bul sayfaları emekli",
-    "summary": "Ana Sayfa izni olmayan kısıtlı hesap girişte eski bağımsız Hızlı Hesapla (calc.html) sayfasına düşüyordu. Artık yönlendirme sırası Ana Sayfa ile başlar; Hızlı Hesapla ve Ürün Bul izinleri yeni Ürün Bul / Hesapla / Sepet sayfasını açar ve menüdeki Ürün satırını gösterir. calc.html ve product.html açılırsa yeni sayfaya yönlendirir. Paneldeki Hızlı Hesapla etiketi güncellendi.",
+    "title": "📝 Metin: seçim tuşları ve kapanış/imza bölümü kaldırıldı",
+    "summary": "Metin penceresindeki Kodlar, Kapanış, TL karşılığı ve İmza tuşları kaldırıldı. Metin ve PDF genel toplam çizgisiyle biter; toplam cümlesi, kapanış cümlesi, Saygılarımızla ve imza yazılmaz. Berta/Abas kodları her zaman yazılır.",
     "changedFiles": [
-      "auth.js",
-      "menu-cekmece.js",
-      "cihaz-kullanici-render.js",
-      "calc.html",
-      "product.html"
+      "metin-belge.js"
     ],
-    "version": "TKP.07.12.26-11:17.1762",
+    "version": "TKP.07.12.26-12:08.1764",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-12:08.1764",
+      "timestamp": "2026-12-07T12:08:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "📝 Metin: seçim tuşları ve kapanış/imza bölümü kaldırıldı",
+      "summary": "Metin penceresindeki Kodlar, Kapanış, TL karşılığı ve İmza tuşları kaldırıldı. Metin ve PDF genel toplam çizgisiyle biter; toplam cümlesi, kapanış cümlesi, Saygılarımızla ve imza yazılmaz. Berta/Abas kodları her zaman yazılır.",
+      "changedFiles": [
+        "metin-belge.js"
+      ]
+    },
+    {
+      "id": "TKP.07.12.26-12:01.1763",
+      "timestamp": "2026-12-07T12:01:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "📝 Metin ile gönderim: sepet/işlem düz metin olarak Kopyala, WhatsApp, Mail ve PDF",
+      "summary": "Gönder sayfasına ve müşterisiz hızlı gönderime 📝 Metin eklendi. Ürünler satır satır düz metin olarak yazılır (kod, adet, liste, iskonto, net, toplam), ardından ara toplam, KDV, genel toplam (≈TL), vade, geçerlilik ve imza gelir. Pencerede Kodlar / Kapanış / TL karşılığı seçimleri ve düzenlenebilir imza vardır; Kopyala, WhatsApp, Mail ve PDF (işlem etiketi, tarih-saat başlıklı A4) ile gönderilir. Cihazlar ve Kullanıcılar › İzinler › Gönderim Kanalları'na 'Metin ile gönderebilsin' izni eklendi (varsayılan açık).",
+      "changedFiles": [
+        "metin-belge.js",
+        "send.html",
+        "send-render.js",
+        "send-style.css",
+        "cart.html",
+        "cart-render.js",
+        "cart-style.css",
+        "cihaz-kullanici-render.js"
+      ]
+    },
     {
       "id": "TKP.07.12.26-11:17.1762",
       "timestamp": "2026-12-07T11:17:00+03:00",

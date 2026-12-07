@@ -773,6 +773,9 @@ body.as-drawer-kilit { overflow: hidden; }
 #iletisimAcilir .iletisim-secenek-btn--pdf .iletisim-secenek-metin {
   color: #2d3540;
 }
+/* 07.12.2026: 📝 Metin tuşu (lacivert — yeni düz metin belgesi) */
+#iletisimAcilir .iletisim-secenek-btn--metin { background: #0d2f63; border: 1.5px solid #0d2f63; }
+#iletisimAcilir .iletisim-secenek-btn--metin .iletisim-secenek-metin { color: #fff; }
 #iletisimAcilir .iletisim-secenek-metin {
   font-family: inherit;
   font-size: 14px;

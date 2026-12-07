@@ -2428,3 +2428,9 @@ body.cart-sayfa #uaAramaBolumu.ua-arama-izinsiz .arama-kutusu {
 body.cart-sayfa #uaAramaBolumu.ua-arama-izinsiz .arama-kutusu .kur-yuvasi {
   position: static !important; transform: none !important;
 }
+
+/* 07.12.2026: müşterisiz hızlı gönderim — 📝 Metin modu düğmesi (açıkken lacivert) */
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-metin-mod{display:block;width:calc(100% - 16px);margin:8px 8px 4px;padding:11px 8px;border:1.5px solid #0d2f63;border-radius:11px;background:#eef3f9;color:#0d2f63;font-weight:900;font-size:14px;font-family:inherit;cursor:pointer;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-metin-mod small{font-weight:700;font-size:11px;opacity:.8;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-metin-mod.acik{background:#0d2f63;color:#fff;}
+body.cart-sayfa #musterisizGonderOverlay .musterisiz-metin-mod[hidden]{display:none;}
