@@ -1,12 +1,13 @@
 /*
-  metin-belge.js — TKP.07.12.26-12:01.1763
+  metin-belge.js — TKP.07.12.26-12:08.1764
   ======================================
   📝 METİN İLE GÖNDERİM (07.12.2026, Abdullah onayı — "B" düzeni + kapanış, akış görseli onaylandı)
 
   Sepetteki / işlemdeki ürünleri TABLO OLMADAN, alt alta düz metin olarak hazırlar:
     başlık (işlem türü · kod · tarih saat) → firma / adres / teslimat / yetkili / vade-fatura-kargo →
     her ürün ayrı blok (ad, Berta/Abas, adet, liste, iskonto, net, toplam) → ara toplam / KDV / genel toplam →
-    kapanış (toplam cümlesi, işlem türüne göre kapanış cümlesi, Saygılarımızla + imza).
+    (07.12.2026 Abdullah: kapanış/imza bölümü ve pencere seçim tuşları — Kodlar, Kapanış, TL, İmza — kaldırıldı;
+     metin genel toplam çizgisiyle biter, kodlar her zaman yazılır.)
   Pencerede metin düzeltilebilir (yalnız o gönderim için). Alt tuşlar: Kopyala · WhatsApp (yazı mesajı) ·
   Mail (konu + gövde dolu) · PDF (onaylanan A4 tasarım: başlıkta yalnız işlem etiketi, sağda tarih + saat).
 
@@ -26,9 +27,6 @@
 */
 var MetinBelge = (function(){
   var TIP = {teklif:"FİYAT TEKLİFİ", siparis:"SİPARİŞ", proforma:"PROFORMA FATURA", numune:"NUMUNE"};
-  var IMZA_ANAHTAR = "weiconv2_metin_imza";
-  var SECIM_ANAHTAR = "weiconv2_metin_secim";
-  var GECERLILIK_GUN = 15;
   var CIZGI = "----------------------------------------";
 
   function izinVar(){ try{ return typeof izinVarMi !== "function" || izinVarMi("metinGonder"); }catch(e){ return true; } }
@@ -42,24 +40,11 @@ var MetinBelge = (function(){
   function tarihSaat(d){ d = d || new Date(); return iki(d.getDate()) + "." + iki(d.getMonth()+1) + "." + d.getFullYear() + " " + iki(d.getHours()) + ":" + iki(d.getMinutes()); }
   function etiket(et){ et = et + "            "; return et.slice(0, 12) + ": "; }   // "Liste fiyatı: " hizası
 
-  function imzaOku(){
-    try{
-      var k = localStorage.getItem(IMZA_ANAHTAR);
-      if(k != null && k.trim()) return k.trim();
-      var ad = (localStorage.getItem("weicon_kullanici_adi") || "").trim();
-      return (ad ? ad + "\n" : "") + "WEICON";
-    }catch(e){ return "WEICON"; }
-  }
-  function secimOku(){
-    var s = {kodlar:true, kapanis:true, tl:false};
-    try{ var k = JSON.parse(localStorage.getItem(SECIM_ANAHTAR) || "null"); if(k) Object.keys(s).forEach(function(a){ if(typeof k[a] === "boolean") s[a] = k[a]; }); }catch(e){}
-    return s;
-  }
-  function secimYaz(s){ try{ localStorage.setItem(SECIM_ANAHTAR, JSON.stringify(s)); }catch(e){} }
-  function vadeGun(v){ var m = /(\d{1,3})/.exec(String(v||"")); return m ? parseInt(m[1], 10) : null; }
+  // 07.12.2026: seçim tuşları kaldırıldı → sabit düzen (kodlar yazılır, satırlarda TL karşılığı yok)
+  function secimOku(){ return {kodlar:true, tl:false}; }
 
   // ---- METİN ÜRETİMİ ----
-  // sec: {kodlar, kapanis, tl}; baslikSatiri: false ise ilk satır (işlem türü · kod · tarih) yazılmaz (PDF başlıkta gösterir)
+  // sec: {kodlar, tl}; baslikSatiri: false ise ilk satır (işlem türü · kod · tarih) yazılmaz (PDF başlıkta gösterir)
   function metinUret(o, sec, baslikSatiri){
     sec = sec || secimOku();
     var s = [];
@@ -110,20 +95,6 @@ var MetinBelge = (function(){
     s.push(("KDV (%" + sayi(kdv) + ")" + "             ").slice(0, 13) + ": " + f2(kdvT) + " €");
     s.push("GENEL TOPLAM : " + f2(genel) + " €" + (kur ? "   (≈ " + f2(genel * kur) + " TL · kur " + f2(kur) + ")" : ""));
     s.push(CIZGI);
-    if(sec.kapanis){
-      s.push("");
-      s.push("Ara toplam " + f2(ara) + " €, KDV (%" + sayi(kdv) + ") " + f2(kdvT) + " €,");
-      s.push("genel toplam " + f2(genel) + " €" + (kur ? " (≈ " + f2(genel * kur) + " TL)" : "") + ".");
-      s.push("");
-      var vg = vadeGun(c.vade);
-      var vadeCumle = vg != null ? "Vade " + vg + " gündür. " : "";
-      if(o.tip === "siparis") s.push(vadeCumle + "Siparişiniz için teşekkür ederiz.");
-      else if(o.tip === "numune") s.push("Numune talebiniz için teşekkür ederiz.");
-      else s.push(vadeCumle + (o.tip === "proforma" ? "Proforma faturamız " : "Teklifimiz ") + GECERLILIK_GUN + " gün geçerlidir.");
-      s.push("");
-      s.push("Saygılarımızla,");
-      s.push(imzaOku());
-    }
     return s.join("\n");
   }
 
@@ -136,13 +107,7 @@ var MetinBelge = (function(){
     + ".mb-kutu i{font-style:normal;font-size:9px;margin-top:3px;letter-spacing:.3px;}"
     + ".mb-bas-yazi{flex:1;min-width:0;}.mb-bas-yazi b{display:block;font-size:14.5px;font-weight:900;}.mb-bas-yazi small{display:block;font-size:11px;font-weight:700;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}"
     + ".mb-x{flex:0 0 34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:18px;font-weight:900;cursor:pointer;}"
-    + ".mb-sec{display:flex;gap:5px;flex-wrap:wrap;}"
-    + ".mb-cip{flex:1 1 auto;min-width:70px;border:1.5px solid #cfdcf3;background:#eef3f9;color:#0d3d8c;border-radius:999px;padding:6px 6px;font-size:12px;font-weight:900;cursor:pointer;font-family:inherit;}"
-    + ".mb-cip.acik{background:#0d3d8c;border-color:#0d3d8c;color:#fff;}"
     + "#mbMetin{flex:1;min-height:240px;height:52vh;width:100%;box-sizing:border-box;resize:none;background:#fbfcfe;border:1.5px solid #d7deea;border-radius:12px;padding:9px;font:12px/1.42 'DejaVu Sans Mono',Menlo,Consolas,monospace;color:#1a2b3c;white-space:pre;overflow:auto;}"
-    + "#mbImzaKutu{display:none;flex-direction:column;gap:5px;background:#fff8e6;border:1.5px solid #f0d58a;border-radius:10px;padding:7px;}"
-    + "#mbImzaKutu.acik{display:flex;}#mbImzaKutu textarea{height:58px;border:1px solid #e0c97a;border-radius:8px;padding:6px;font:13px/1.35 inherit;resize:none;}"
-    + "#mbImzaKutu b{font-size:11.5px;color:#7a5b00;}#mbImzaKutu button{align-self:flex-end;border:0;border-radius:8px;background:#0d3d8c;color:#fff;font-weight:900;padding:7px 14px;font-family:inherit;}"
     + ".mb-not{font-size:11px;font-weight:800;color:#5a6676;text-align:center;}"
     + ".mb-tus{display:grid;grid-template-columns:1fr 1fr;gap:7px;}"
     + ".mb-tus button{height:46px;border:0;border-radius:12px;color:#fff;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;}"
@@ -180,12 +145,6 @@ var MetinBelge = (function(){
       + "<div class='mb-bas'><div class='mb-kutu'>📝<i>METİN</i></div><div class='mb-bas-yazi'><b>" + esc(TIP[o.tip] || "FİYAT BİLGİSİ") + " · METİN</b><small>"
       +   esc(((o.musteri && o.musteri.ad) ? o.musteri.ad + " · " : "") + o.urunler.length + " ürün · " + f2(toplam * (1 + kdv/100)) + " € KDV dahil") + "</small></div>"
       +   "<button type='button' class='mb-x' id='mbKapat' aria-label='Kapat'>✕</button></div>"
-      + "<div class='mb-sec'>"
-      +   "<button type='button' class='mb-cip' data-sec='kodlar'>Kodlar</button>"
-      +   "<button type='button' class='mb-cip' data-sec='kapanis'>Kapanış</button>"
-      +   "<button type='button' class='mb-cip' data-sec='tl'>TL karşılığı</button>"
-      +   "<button type='button' class='mb-cip' id='mbImzaAc'>✎ İmza</button></div>"
-      + "<div id='mbImzaKutu'><b>İmza (Saygılarımızla altına yazılır — bu cihazda saklanır)</b><textarea id='mbImza'></textarea><button type='button' id='mbImzaKaydet'>İmzayı kaydet</button></div>"
       + "<textarea id='mbMetin' spellcheck='false' autocomplete='off'></textarea>"
       + "<div class='mb-not'>Metne dokunup düzeltebilirsin · düzeltme yalnız bu gönderim için</div>"
       + "<div class='mb-tus'>"
@@ -198,24 +157,10 @@ var MetinBelge = (function(){
     var ta = dim.querySelector("#mbMetin");
     function ciz(){
       ta.value = metinUret(o, sec, true);
-      Array.prototype.forEach.call(dim.querySelectorAll("[data-sec]"), function(b){
-        var k = b.getAttribute("data-sec"); b.classList.toggle("acik", !!sec[k]); b.textContent = b.textContent.replace(/ ✓$/, "") + (sec[k] ? " ✓" : "");
-      });
     }
     ciz();
     dim.addEventListener("click", function(ev){ if(ev.target === dim) kapat(); });
     dim.querySelector("#mbKapat").onclick = kapat;
-    Array.prototype.forEach.call(dim.querySelectorAll("[data-sec]"), function(b){
-      b.onclick = function(){ var k = b.getAttribute("data-sec"); sec[k] = !sec[k]; secimYaz(sec); ciz(); };
-    });
-    dim.querySelector("#mbImzaAc").onclick = function(){
-      var k = dim.querySelector("#mbImzaKutu"); k.classList.toggle("acik");
-      if(k.classList.contains("acik")) dim.querySelector("#mbImza").value = imzaOku();
-    };
-    dim.querySelector("#mbImzaKaydet").onclick = function(){
-      try{ localStorage.setItem(IMZA_ANAHTAR, dim.querySelector("#mbImza").value.trim()); }catch(e){}
-      dim.querySelector("#mbImzaKutu").classList.remove("acik"); ciz(); bilgi("İmza kaydedildi");
-    };
     Array.prototype.forEach.call(dim.querySelectorAll("[data-mb]"), function(b){
       b.onclick = function(){
         var is = b.getAttribute("data-mb"), metin = ta.value;
