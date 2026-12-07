@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.07.12.26-12:01.1763
+  send-render.js — TKP.07.12.26-12:15.1765
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1282,7 +1282,7 @@ var VARSAYILAN_OFIS_EPOSTA = "ofis@weicon.com.tr";
 function metinTabanliGonder(kanal, ozelKonu){
   var metin = document.getElementById("gonderMetin").value;
   if(kanal === "whatsapp"){
-    var telefon = document.getElementById("gonderTelefon").value.replace(/[^0-9]/g,"");
+    var telefon = typeof whatsappNumarasi === "function" ? whatsappNumarasi(document.getElementById("gonderTelefon").value) : "";
     var url = telefon ? ("https://wa.me/"+telefon+"?text="+encodeURIComponent(metin)) : ("https://api.whatsapp.com/send?text="+encodeURIComponent(metin));
     window.open(url, "_blank");
   } else {

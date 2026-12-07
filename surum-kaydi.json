@@ -3,19 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-12:08.1764",
-    "timestamp": "2026-12-07T12:08:00+03:00",
+    "id": "TKP.07.12.26-12:15.1765",
+    "timestamp": "2026-12-07T12:15:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "📝 Metin: seçim tuşları ve kapanış/imza bölümü kaldırıldı",
-    "summary": "Metin penceresindeki Kodlar, Kapanış, TL karşılığı ve İmza tuşları kaldırıldı. Metin ve PDF genel toplam çizgisiyle biter; toplam cümlesi, kapanış cümlesi, Saygılarımızla ve imza yazılmaz. Berta/Abas kodları her zaman yazılır.",
+    "title": "WhatsApp: geçersiz telefon numarasında kişi seçimiyle açılır",
+    "summary": "Müşteri kartındaki yetkili telefonu geçersizse (örn. 444 555 666 777 888) WhatsApp 'geçerli bir telefon numarası değil' hatası veriyordu. Artık numara doğrulanır (TR cep/sabit hat veya + / 00 ile yazılmış yabancı numara); geçerli değilse WhatsApp numarasız açılır ve kişi seçilir. Metin gönderimi ve metin tabanlı WhatsApp gönderiminde geçerli.",
     "changedFiles": [
-      "metin-belge.js"
+      "ortak-yardimci.js",
+      "metin-belge.js",
+      "send-render.js"
     ],
-    "version": "TKP.07.12.26-12:08.1764",
+    "version": "TKP.07.12.26-12:15.1765",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-12:15.1765",
+      "timestamp": "2026-12-07T12:15:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "WhatsApp: geçersiz telefon numarasında kişi seçimiyle açılır",
+      "summary": "Müşteri kartındaki yetkili telefonu geçersizse (örn. 444 555 666 777 888) WhatsApp 'geçerli bir telefon numarası değil' hatası veriyordu. Artık numara doğrulanır (TR cep/sabit hat veya + / 00 ile yazılmış yabancı numara); geçerli değilse WhatsApp numarasız açılır ve kişi seçilir. Metin gönderimi ve metin tabanlı WhatsApp gönderiminde geçerli.",
+      "changedFiles": [
+        "ortak-yardimci.js",
+        "metin-belge.js",
+        "send-render.js"
+      ]
+    },
     {
       "id": "TKP.07.12.26-12:08.1764",
       "timestamp": "2026-12-07T12:08:00+03:00",
