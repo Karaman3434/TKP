@@ -1,12 +1,13 @@
 /*
-  urun-secenek.js — TKP.07.12.26-22:30.1778
+  urun-secenek.js — TKP.08.12.26-00:16.1779
   ======================================
   🧩 ÜRÜN SEÇENEK PENCERESİ (07.12.2026, Abdullah onayı — "B tamam, her yerde olsun")
 
   Ürün listesinde ürüne (ad/kod hücresine) dokununca küçük bir pencere açılır:
     🌐 Web Sayfası  — WEICON sitesinde ürün araması (eskiden dokununca doğrudan açılıyordu)
     📖 Katalog      — yüklenen PDF katalogda ürünün sayfası (eskiden satırdaki "📖 s.N" etiketi)
-    📄 TDS          — WEICON İndirme Merkezi › Teknik Veri Belgeleri (Türkçe); ürün adı panoya kopyalanır
+    📄 TDS          — ürünün Türkçe TDS PDF'i doğrudan açılır (tds-listesi.json ile eşleşirse);
+                      eşleşme yoksa WEICON İndirme Merkezi araması açılır, ürün adı panoya kopyalanır
     🤖 AI Asistan   — AI Ürün Asistanı (yalnız AiUrunPanel yüklüyse)
   Böylece listede ürün satırı sade kalır (yalnız fiyat + HESAPLA).
 
@@ -63,6 +64,99 @@ var UrunSecenek = (function(){
     setTimeout(function(){ k.remove(); }, 2600);
   }
 
+  // ─── TDS PDF eşleştirme (07.12.2026, Abdullah onayı) ──────────────────────
+  // tds-listesi.json: Weicon Türkçe TDS belgeleri [ad, PDF no] — ayda bir GitHub görevi
+  // (.github/workflows/tds-topla.yml) günceller. Ürün adı belge adıyla eşleşirse TDS tuşu
+  // PDF'i doğrudan açar; emin eşleşme yoksa eskisi gibi Weicon arama sayfası açılır.
+  // Kural: kodlar ("AN 302-40", "WR", "HB 300") birebir aynı olmalı; belgenin ayırt edici
+  // her kelimesi üründe geçmeli; ürünün fazladan kelimeleri yalnız ambalaj/renk olabilir.
+  var TDS_LISTE_ADRES = "tds-listesi.json?v=TKP.08.12.26-00:16.1779";
+  var TDS_GENEL = /^(weicon|weiconlock|teknik|bilgi|formu|tds|tr|siyanoakrilat|yapistirici|yapistiricisi|epoksi|ms|polimer|poliuretan|yapisal|akrilik|civata|sabitleyici|ve|disli|boru|flans|sizdirmazlik|malzemesi|hidrolik|pnomatik|green|line|icin|sivilar|yaglar|allround|sprey|spreyi|kontakt|contact|seramik|dakikalik)$/;
+  var GURULTU = /^(weicon|weiconlock)$/;
+  // Üründe fazladan olabilecek (belgeyi değiştirmeyen) kelimeler: ambalaj, renk, kısaltma
+  var EKLER = /^(sprey|spreyi|sivi|set|seti|kartus|kartu|presspack|pen|system|firca|fircali|kutu|el|puskurt|yap|yapistirici|yapistiricisi|beyaz|siyah|siy|gri|seffaf|sef|transparan|kirmizi|sari|yesil|mavi|renksiz|kristal|recine|recinesi|tup)$/;
+  // Aynı anlama gelen yazımlar (ürün listesi ↔ Weicon belge adı)
+  var ESANLAM = {cubuklari:"cubugu", jole:"jel", gel:"jel", activator:"aktivator", siyirici:"soyucu", siyiric:"soyucu", stripper:"soyucu",
+    coklu:"multi", pneuma:"pnoma", black:"siyah"};
+  function katla(s){
+    return String(s||"").replace(/İ/g,"i").replace(/I/g,"ı").toLowerCase()
+      .replace(/[çÇ]/g,"c").replace(/ğ/g,"g").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u")
+      .replace(/[âà]/g,"a").replace(/²/g,"2");
+  }
+  // Ad → {kod: [kod parçaları (sayı/büyük harf: "AN","302","40","WR")], kel: [kelimeler]}
+  function parcala(ham, urunMu){
+    var s = String(ham||"").replace(/\([^)]*\)/g," ").replace(/[®™„“”"’'()]/g," ").replace(/_/g," ");
+    s = s.replace(/([A-Za-zÇĞİÖŞÜçğıöşü])(?=\d)/g,"$1 ").replace(/(\d)(?=[A-Za-zÇĞİÖŞÜçğıöşü])/g,"$1 ");   // "HB300" → "HB 300", "310M" → "310 M"
+    s = s.replace(/\bTR TDS\b/,"").replace(/Teknik Bi.*$/,"").replace(/\bTeknik Sıvılar\b|\bYağlar\b/g,"");
+    if(urunMu){
+      var m = /\s\d+(?:[.,]\d+)?\s*(?:ml|ML|Ml|l|L|lt|LT|g|gr|GR|kg|KG|Kg|mm|cm|adet|ad|pcs|oz)(?![A-Za-zÇĞİÖŞÜçğıöşü])/.exec(s);
+      if(m && m.index > 2) s = s.slice(0, m.index);
+      s = s.replace(/\b[A-Z]{2}(\/[A-Z]{2})+\b/g," ");
+      s = s.replace(/plastik[\s-]*(metal|çelik|celik|stahl)/gi," ");
+    }
+    var kod = [], kel = [];
+    s.split(/[\s\-.,+\/&:;]+/).forEach(function(t){
+      if(!t) return;
+      var k = katla(t);
+      k = ESANLAM[k] || k;
+      if(!k) return;
+      var buyuk = t.length <= 5 && t === t.toLocaleUpperCase("tr") && /[A-ZÇĞİÖŞÜ]/.test(t);
+      if(/\d/.test(k) || buyuk) kod.push(k);
+      else kel.push(k);
+    });
+    return {kod: kod, kel: kel};
+  }
+  // v: üründeki kelime, w: belgedeki kelime. Ürün kısaltılmış olabilir ("temizl" → "temizleyici");
+  // belge kelimesi ürünün başıysa en az 5 harf olmalı ("macun" → "macunu"; "sok" ≠ "sokucu")
+  function onekEs(v, w){
+    if(v === w) return true;
+    if(v.length >= 3 && w.indexOf(v) === 0) return true;
+    if(w.length >= 5 && v.indexOf(w) === 0) return true;
+    return false;
+  }
+  function kumeEsit(a, b){ var x = a.slice().sort().join("|"), y = b.slice().sort().join("|"); return x === y; }
+  function tdsBul(liste, urunAd){
+    var p = parcala(urunAd, true);
+    var pk = p.kel.filter(function(w){ return !GURULTU.test(w); });
+    var pkod = p.kod.filter(function(w){ return !GURULTU.test(w); });
+    var en = null, enSkor = -1, esit = false, enAnahtar = "";
+    liste.forEach(function(d){
+      var q = d._p || (d._p = parcala(d[0], false));
+      var dkod = q.kod.filter(function(w){ return !TDS_GENEL.test(w); });
+      // Belgede sayı yoksa üründeki yalın sayılar ambalaj boyudur ("AL-F 25000", "Konveyör Tamir Seti 550", "400 K" kartuş)
+      var pkodB = dkod.some(function(w){ return /\d/.test(w); }) ? pkod : pkod.filter(function(w){ return !/^\d+$/.test(w) && w !== "k"; });
+      if(!kumeEsit(dkod, pkodB)) return;
+      var dk = q.kel.filter(function(w){ return !TDS_GENEL.test(w); });
+      // belgenin ayırt edici her kelimesi üründe olmalı
+      if(!dk.every(function(w){ return pk.some(function(v){ return onekEs(v, w); }); })) return;
+      var es = pk.filter(function(v){ return q.kel.some(function(w){ return onekEs(v, w); }); }).length;
+      if(dk.length === 0 && dkod.length === 0) return;
+      // ürünün belgede geçmeyen kelimeleri yalnız ambalaj/renk/kısaltma olabilir
+      if(!pk.every(function(v){ return EKLER.test(v) || TDS_GENEL.test(v) || q.kel.some(function(w){ return onekEs(v, w); }); })) return;
+      var skor = es * 10 + dk.length * 10 + dkod.length * 5 - (q.kel.length - es);
+      var anahtar = dk.concat(dkod).sort().join(" ");
+      if(skor > enSkor){ en = d; enSkor = skor; esit = false; enAnahtar = anahtar; }
+      else if(skor === enSkor && en && enAnahtar !== anahtar) esit = true;
+    });
+    return (en && !esit) ? en : null;
+  }
+
+  var tds = {liste: null, sablon: "", soz: null};
+  function tdsYukle(){
+    if(tds.soz) return tds.soz;
+    tds.soz = fetch(TDS_LISTE_ADRES, {cache: "no-cache"})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(v){ if(v && v.belgeler && v.pdf){ tds.liste = v.belgeler; tds.sablon = v.pdf; } })
+      .catch(function(){ tds.soz = null; });
+    return tds.soz;
+  }
+  // {ad, url} ya da null (liste yüklenmediyse undefined)
+  function tdsBelgesi(u){
+    if(!tds.liste) return undefined;
+    var d = tdsBul(tds.liste, u.ad);
+    return d ? {ad: d[0].replace(/\s*Teknik Bilgi Formu\s*$/, "").replace(/^TR_TDS_/, "").replace(/_/g, " "), url: tds.sablon.replace("{id}", d[1])} : null;
+  }
+
   function katalogHazir(){ return (typeof KatalogData !== "undefined") && (typeof KatalogGoruntuleyici !== "undefined") && KatalogData.hazirMi && KatalogData.hazirMi(); }
   function katalogEslesme(u){
     if(!katalogHazir()) return null;
@@ -107,9 +201,20 @@ var UrunSecenek = (function(){
       if(e) l.push({k:"katalog", ikon:"📖", ad:"Katalog", alt:"sayfa " + e.sayfalar[0]});
       else if(!katalogHazir() && typeof mcKatalogYukle === "function") l.push({k:"katalog", ikon:"📖", ad:"Katalog", alt:"aranıyor…", bekle:true});
     }
-    if(izin("sepetTdsAc")) l.push({k:"tds", ikon:"📄", ad:"TDS", alt:"teknik veri belgesi"});
+    if(izin("sepetTdsAc")){
+      var b = tdsBelgesi(u);
+      l.push({k:"tds", ikon:"📄", ad:"TDS", alt: b ? "PDF açılır" : (b === null ? "Weicon'da ara" : "teknik veri belgesi")});
+    }
     if(u.aiSatir && izin("sepetAiAc") && typeof AiUrunPanel !== "undefined") l.push({k:"ai", ikon:"🤖", ad:"AI Asistan", alt:"ürün hakkında sor"});
     return l;
+  }
+
+  // Eşleşme yoksa: Weicon indirme merkezinde ürün adıyla arama (ad panoya kopyalanır)
+  function tdsAramaAdresi(u){ return TDS_ADRES + "&search=" + encodeURIComponent(tdsAramaAdi(u.ad)); }
+  function tdsAramaBildir(u){
+    var aramaAdi = tdsAramaAdi(u.ad);
+    kopyala(aramaAdi);
+    bildir("📋 \"" + aramaAdi + "\" kopyalandı — gerekirse arama kutusuna yapıştırın");
   }
 
   function uygula(k, u){
@@ -118,10 +223,23 @@ var UrunSecenek = (function(){
     } else if(k === "katalog"){
       if(typeof KatalogGoruntuleyici !== "undefined") KatalogGoruntuleyici.ac({ad:u.ad, berta:u.berta, abas:u.abas});
     } else if(k === "tds"){
-      var aramaAdi = tdsAramaAdi(u.ad);
-      kopyala(aramaAdi);
-      window.open(TDS_ADRES + "&search=" + encodeURIComponent(aramaAdi), "_blank");
-      bildir("📋 \"" + aramaAdi + "\" kopyalandı — gerekirse arama kutusuna yapıştırın");
+      var b = tdsBelgesi(u);
+      if(b){ window.open(b.url, "_blank"); bildir("📄 " + b.ad + " açılıyor"); return; }
+      if(b === undefined && izin("sepetTdsAc")){
+        // Liste henüz gelmediyse: pencereyi dokunuş anında aç (açılır pencere engeline takılmasın), adresi sonra ver
+        var w = null;
+        try{ w = window.open("about:blank", "_blank"); }catch(e){}
+        tdsYukle().then(function(){
+          var b2 = tdsBelgesi(u);
+          var adres = b2 ? b2.url : tdsAramaAdresi(u);
+          if(w && !w.closed){ try{ w.location.href = adres; }catch(e){ window.open(adres, "_blank"); } }
+          else window.open(adres, "_blank");
+          if(b2) bildir("📄 " + b2.ad + " açılıyor"); else tdsAramaBildir(u);
+        });
+        return;
+      }
+      window.open(tdsAramaAdresi(u), "_blank");
+      tdsAramaBildir(u);
     } else if(k === "ai"){
       if(typeof AiUrunPanel !== "undefined") AiUrunPanel.ac(u.aiSatir, u);
     }
@@ -166,6 +284,14 @@ var UrunSecenek = (function(){
           if(g) g.innerHTML = tuslarHtml(secenekler(u));
         });
       }
+      // TDS listesi ilk açılışta arka planda gelir; gelince TDS tuşunun alt yazısı güncellenir
+      if(!tds.liste && izin("sepetTdsAc")){
+        tdsYukle().then(function(){
+          if(!tds.liste || !acik || acik.dim !== dim) return;
+          var g = dim.querySelector(".us-g");
+          if(g) g.innerHTML = tuslarHtml(secenekler(u));
+        });
+      }
       return true;
     }catch(e){
       if(typeof hataGoster === "function") hataGoster("Ürün penceresi açılamadı: " + e.message);
@@ -181,5 +307,5 @@ var UrunSecenek = (function(){
   navBagla();
   document.addEventListener("DOMContentLoaded", navBagla);
 
-  return {ac: ac, kapat: kapat, tdsAramaAdi: tdsAramaAdi};
+  return {ac: ac, kapat: kapat, tdsAramaAdi: tdsAramaAdi, tdsBul: tdsBul, tdsYukle: tdsYukle, tdsBelgesi: tdsBelgesi};
 })();
