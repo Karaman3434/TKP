@@ -3,20 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-15:47.1769",
-    "timestamp": "2026-12-07T15:47:00+03:00",
+    "id": "TKP.07.12.26-16:06.1770",
+    "timestamp": "2026-12-07T16:06:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Üst şerit: tuşlar %10 daha yüksek, turuncu sayfa kutusu %20 daha dar",
-    "summary": "Üst şeritteki Menü, Geri, Beklet, Kapat, BİM, Gönder tuşları ve turuncu sayfa kutusu %10 daha yüksek (50 → 55px). Turuncu kutu %20 daraldı; açılan yer Menü/Geri/Beklet/Kapat tuşlarına eşit dağıldı (412px telefonda 52 → 61px). Tüm sayfalarda geçerli.",
+    "title": "Üst şerit tuşları: parlak cam + 3D kenar görünümü (2B)",
+    "summary": "Üst şeritteki tuşlar ve turuncu sayfa kutusu daha canlı renkler, yumuşak cam parlaması, ince beyaz kenar ve 3D alt kenarla yenilendi; ikon ve yazılarda hafif gölge. Basınca tuş aşağı iner. Yerleşim, ölçüler ve işlevler değişmedi; pasif tuşlar gri kalır.",
     "changedFiles": [
       "ust-bar-b2.css",
       "ust-bar-davranis.js"
     ],
-    "version": "TKP.07.12.26-15:47.1769",
+    "version": "TKP.07.12.26-16:06.1770",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-16:06.1770",
+      "timestamp": "2026-12-07T16:06:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Üst şerit tuşları: parlak cam + 3D kenar görünümü (2B)",
+      "summary": "Üst şeritteki tuşlar ve turuncu sayfa kutusu daha canlı renkler, yumuşak cam parlaması, ince beyaz kenar ve 3D alt kenarla yenilendi; ikon ve yazılarda hafif gölge. Basınca tuş aşağı iner. Yerleşim, ölçüler ve işlevler değişmedi; pasif tuşlar gri kalır.",
+      "changedFiles": [
+        "ust-bar-b2.css",
+        "ust-bar-davranis.js"
+      ]
+    },
     {
       "id": "TKP.07.12.26-15:47.1769",
       "timestamp": "2026-12-07T15:47:00+03:00",
