@@ -3,20 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-13:28.1766",
-    "timestamp": "2026-12-07T13:28:00+03:00",
+    "id": "TKP.07.12.26-15:27.1767",
+    "timestamp": "2026-12-07T15:27:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Müşterisiz hızlı gönderimde Metin sayfası varsayılan olarak açılır",
-    "summary": "Sepette müşteri seçmeden Gönder'e basıp işlem türü seçildiğinde kullanıcılar doğrudan WhatsApp görseline gidiyordu; Metin modu elle açılması gereken bir düğmeydi. Artık Metin izni olan herkes için varsayılan açık: işlem türü seçilince Metin sayfası (Kopyala / WhatsApp / Mail / PDF) gelir. WhatsApp görseli isteyen düğmeye dokunup moda geçer.",
+    "title": "Metin penceresine 🖼️ WhatsApp Görsel (tablo · PNG) tuşu",
+    "summary": "Metin penceresinden ürün tablosunu PNG görsel olarak WhatsApp'a göndermek için yeni tuş eklendi. Sepet müşterisiz gönderimde ve Gönder sayfasında mevcut görsel akışını çalıştırır. WhatsApp izni kapalı kullanıcıda görünmez.",
     "changedFiles": [
-      "cart-render.js",
-      "cart.html"
+      "metin-belge.js",
+      "send-render.js",
+      "cart-render.js"
     ],
-    "version": "TKP.07.12.26-13:28.1766",
+    "version": "TKP.07.12.26-15:27.1767",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-15:27.1767",
+      "timestamp": "2026-12-07T15:27:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Metin penceresine 🖼️ WhatsApp Görsel (tablo · PNG) tuşu",
+      "summary": "Metin penceresinden ürün tablosunu PNG görsel olarak WhatsApp'a göndermek için yeni tuş eklendi. Sepet müşterisiz gönderimde ve Gönder sayfasında mevcut görsel akışını çalıştırır. WhatsApp izni kapalı kullanıcıda görünmez.",
+      "changedFiles": [
+        "metin-belge.js",
+        "send-render.js",
+        "cart-render.js"
+      ]
+    },
     {
       "id": "TKP.07.12.26-13:28.1766",
       "timestamp": "2026-12-07T13:28:00+03:00",

@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.07.12.26-12:15.1765
+  send-render.js — TKP.07.12.26-15:27.1767
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1144,7 +1144,8 @@ function metinPenceresiAc(){
     hesapla: function(u){ return CartData.hesapla(u, g.kur, g.kdv); },
     telefon: (telEl && telEl.value.trim()) || (y && y.telefon) || "",
     eposta: (epEl && epEl.value.trim()) || (y && y.eposta) || "",
-    mailKonu: (typeof mailKonuOlustur === "function") ? mailKonuOlustur() : ""
+    mailKonu: (typeof mailKonuOlustur === "function") ? mailKonuOlustur() : "",
+    gorselGonder: function(){ whatsappOnizlemeAc(); }   // mevcut PNG tablo akışı
   });
 }
 function gonderTiklandi(kanal, ozelKonu){

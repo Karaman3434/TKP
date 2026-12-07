@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.07.12.26-13:28.1766
+  cart-render.js — TKP.07.12.26-15:27.1767
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1199,7 +1199,8 @@ function musterisizHareketSec(tip){
   if(musterisizMetinModu && musterisizMetinIzni()){
     var kur = aktifKuruOku(), kdv = CartData.kdvOku();
     MetinBelge.ac({tip: tip, tarih: new Date(), musteri: null, cari: null, urunler: CartData.liste(), kur: kur, kdv: kdv,
-      hesapla: function(u){ return CartData.hesapla(u, kur, kdv); }});
+      hesapla: function(u){ return CartData.hesapla(u, kur, kdv); },
+      gorselGonder: function(){ musterisizWhatsappTip = tip; musterisizWhatsappGonder(); }});   // mevcut PNG tablo akışı
     return;
   }
   musterisizWhatsappGonder();
