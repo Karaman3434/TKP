@@ -3,27 +3,43 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-22:30.1778",
-    "timestamp": "2026-12-07T22:30:00+03:00",
-    "dateTime": "07.12.2026",
-    "title": "Ürüne dokununca Web / Katalog / TDS penceresi",
-    "summary": "Ürün listelerinde (Ürün Bul, menü araması, Hesapla, Karşılaştırma Tablosu) ürüne dokununca küçük bir pencere açılır: Web Sayfası, Katalog, TDS (Weicon Türkçe teknik veri belgeleri; ürün adı panoya kopyalanır) ve varsa AI Asistan. Satırdaki katalog etiketi ve AI düğmesi pencereye taşındı. Yönetici panelinde yeni \"TDS\" izni.",
+    "id": "TKP.08.12.26-00:16.1779",
+    "timestamp": "2026-12-08T00:16:00+03:00",
+    "dateTime": "08.12.2026",
+    "title": "TDS tuşu ürünün PDF'ini doğrudan açar",
+    "summary": "Ürün penceresindeki TDS tuşu, ürün Weicon Türkçe TDS listesinde (tds-listesi.json, 346 belge) eşleşirse teknik bilgi formunun PDF'ini doğrudan açar; eşleşme yoksa eskisi gibi Weicon arama sayfası açılır. Liste ayda bir GitHub görevi ile güncellenir.",
     "changedFiles": [
       "urun-secenek.js",
-      "urun-arama.js",
-      "menu-cekmece.js",
-      "calc-render.js",
-      "marka-karsilastirma-render.js",
-      "cihaz-kullanici-render.js",
-      "cart.html",
+      "tds-listesi.json",
+      ".github/workflows/tds-topla.yml",
+      ".github/scripts/tds-ayikla.py",
       "calc.html",
-      "marka-karsilastirma.html"
+      "cart.html",
+      "marka-karsilastirma.html",
+      "menu-cekmece.js"
     ],
-    "version": "TKP.07.12.26-22:30.1778",
-    "date": "2026-12-07",
+    "version": "TKP.08.12.26-00:16.1779",
+    "date": "2026-12-08",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.08.12.26-00:16.1779",
+      "timestamp": "2026-12-08T00:16:00+03:00",
+      "dateTime": "08.12.2026",
+      "title": "TDS tuşu ürünün PDF'ini doğrudan açar",
+      "summary": "Ürün penceresindeki TDS tuşu, ürün Weicon Türkçe TDS listesinde (tds-listesi.json, 346 belge) eşleşirse teknik bilgi formunun PDF'ini doğrudan açar; eşleşme yoksa eskisi gibi Weicon arama sayfası açılır. Liste ayda bir GitHub görevi ile güncellenir.",
+      "changedFiles": [
+        "urun-secenek.js",
+        "tds-listesi.json",
+        ".github/workflows/tds-topla.yml",
+        ".github/scripts/tds-ayikla.py",
+        "calc.html",
+        "cart.html",
+        "marka-karsilastirma.html",
+        "menu-cekmece.js"
+      ]
+    },
     {
       "id": "TKP.07.12.26-22:30.1778",
       "timestamp": "2026-12-07T22:30:00+03:00",
