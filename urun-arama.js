@@ -1,5 +1,5 @@
 /*
-  urun-arama.js — TKP.03.12.26-19:50.1700
+  urun-arama.js — TKP.07.12.26-22:30.1778
   GÜNCELLEME (04.11.2026, Abdullah onayı): arama bölümü ikiye bölündü; müşteri paneli
   arama kutusu ile sonuç listesi arasında (uaIzinleriUygula iki bölümü birden gizler).
   GÜNCELLEME (27.10.2026, Abdullah onayı — mini arama özelliği): aşağıdaki
@@ -136,6 +136,10 @@ function uaSonuclariCiz(){
     // hücresinin kendi dokunuşu (WEICON sayfası) DEĞİŞMEDİ.
     var katalogVarMi = uaIzinVarMi("sepetKatalogAc") && (typeof KatalogData !== "undefined") && (typeof KatalogGoruntuleyici !== "undefined") && KatalogData.hazirMi();
 
+    // 07.12.2026 (Abdullah onayı — "B tamam, her yerde olsun"): ürüne dokununca ÜRÜN SEÇENEK
+    // penceresi (urun-seçenek.js) açılır: 🌐 Web · 📖 Katalog · 📄 TDS · 🤖 AI. Satırdaki
+    // "📖 s.N" etiketi ve 🤖 düğmesi kaldırıldı; satırda yalnız fiyat + HESAPLA kalır.
+    var secenekVarMi = (typeof UrunSecenek !== "undefined") && (webAcVarMi || uaIzinVarMi("sepetKatalogAc") || uaIzinVarMi("sepetTdsAc") || aiVarMi);
     var html = "";
     for(var i=0;i<sonuclar.length;i++){
       var idx = sonuclar[i].idx;
@@ -150,15 +154,13 @@ function uaSonuclariCiz(){
             : "<span class='ek-rozet'>EXT</span>")
         : "";
       html += "<tr>"
-        + "<td class='product-cell" + (webAcVarMi && !ekMi ? " product-cell--tikla" : "") + "' data-idx='" + idx + "'" + (ekMi ? " data-ek-satir='1'" : "") + " title='" + (webAcVarMi && !ekMi ? "dokununca WEICON sayfası açılır" : "") + "'>"
+        + "<td class='product-cell" + (secenekVarMi && !ekMi ? " product-cell--tikla" : "") + "' data-idx='" + idx + "'" + (ekMi ? " data-ek-satir='1'" : "") + " title='" + (secenekVarMi && !ekMi ? "dokununca Web / Katalog / TDS seçenekleri açılır" : "") + "'>"
         + "<div class='tablo-kod'>" + ekRozet + "<span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span> " + htmlEsc(bilgi.berta||"-") + "</span><span class='kod-ayrac' aria-hidden='true'></span><span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span> " + htmlEsc(bilgi.abas||"-") + "</span></div>"
         + "<div class='urun-adi'>" + htmlEsc(bilgi.ad) + "</div>"
-        + uaKatalogDugmesi(bilgi, katalogVarMi, idx)
         + "</td>"
         + "<td class='urun-islem-hucre'><div class='urun-islem-grup'>"
         + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + " €</span>"
         + (hesaplaVarMi ? "<button class='btn-hesapla-ac' data-idx='" + idx + "' title='Hesapla ve Sepete Ekle' aria-label='Hesapla ve Sepete Ekle'>HESAPLA</button>" : "")
-        + (aiVarMi && !ekMi ? "<button class='btn-ai-ac' data-idx='" + idx + "' title='AI Ürün Asistanı' aria-label='AI Ürün Asistanını aç'>🤖</button>" : "")
         + "</div></td>"
         + "</tr>";
     }
@@ -181,13 +183,12 @@ function uaSonuclariCiz(){
 
     // Ürün hücresine dokununca WEICON sayfasını aç (eskiden ayrı 🔗
     // butonuydu — 02.10.2026, Abdullah'ın isteğiyle davranış satıra taşındı).
-    if(webAcVarMi){
+    if(secenekVarMi){
       liste.querySelectorAll(".product-cell--tikla").forEach(function(td){
         td.onclick = function(){
           var realIdx = parseInt(this.getAttribute("data-idx"), 10);
           var bilgi = ProductData.urunBilgisi(sonuclar.find(function(s){return s.idx===realIdx;}).item);
-          var aramaKodu = bilgi.abas || bilgi.berta || bilgi.ad;
-          window.open("https://www.weicon.com.tr/search?search=" + encodeURIComponent(aramaKodu), "_blank");
+          UrunSecenek.ac(Object.assign({}, bilgi, {aiSatir: this.closest("tr")}));
         };
       });
     }
