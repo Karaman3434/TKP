@@ -3,20 +3,50 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-15:47.1769",
-    "timestamp": "2026-12-07T15:47:00+03:00",
+    "id": "TKP.07.12.26-16:44.1772",
+    "timestamp": "2026-12-07T16:44:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Üst şerit: tuşlar %10 daha yüksek, turuncu sayfa kutusu %20 daha dar",
-    "summary": "Üst şeritteki Menü, Geri, Beklet, Kapat, BİM, Gönder tuşları ve turuncu sayfa kutusu %10 daha yüksek (50 → 55px). Turuncu kutu %20 daraldı; açılan yer Menü/Geri/Beklet/Kapat tuşlarına eşit dağıldı (412px telefonda 52 → 61px). Tüm sayfalarda geçerli.",
+    "title": "Ana Sayfa İş Takip logo paneli: beyaz cam + mavi 3D kenar (A)",
+    "summary": "Ana Sayfa İş Takip logo paneli mavi çerçeve yerine beyaz parlak cam ve açık mavi 3D alt kenar görünümüne geçti (seçenek A). Menü tuşu 2B görünümünü korur.",
     "changedFiles": [
-      "ust-bar-b2.css",
-      "ust-bar-davranis.js"
+      "home-anasayfa-style.css"
     ],
-    "version": "TKP.07.12.26-15:47.1769",
+    "version": "TKP.07.12.26-16:44.1772",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-16:44.1772",
+      "timestamp": "2026-12-07T16:44:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Ana Sayfa İş Takip logo paneli: beyaz cam + mavi 3D kenar (A)",
+      "summary": "Ana Sayfa İş Takip logo paneli mavi çerçeve yerine beyaz parlak cam ve açık mavi 3D alt kenar görünümüne geçti (seçenek A). Menü tuşu 2B görünümünü korur.",
+      "changedFiles": [
+        "home-anasayfa-style.css"
+      ]
+    },
+    {
+      "id": "TKP.07.12.26-16:31.1771",
+      "timestamp": "2026-12-07T16:31:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Ana Sayfa üst kısmı: Menü tuşu ve İş Takip logo paneli 2B görünüm",
+      "summary": "Ana Sayfa Menü tuşu diğer sayfalardaki parlak cam + 3D kenar görünümüne geçti; İş Takip logo paneli mavi parlak cam çerçeve ve ortada beyaz logo plakası oldu. Dış beyaz zemin ve ince çerçeveler kaldırıldı. Yerleşim ve işlevler değişmedi.",
+      "changedFiles": [
+        "home-anasayfa-style.css"
+      ]
+    },
+    {
+      "id": "TKP.07.12.26-16:06.1770",
+      "timestamp": "2026-12-07T16:06:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Üst şerit tuşları: parlak cam + 3D kenar görünümü (2B)",
+      "summary": "Üst şeritteki tuşlar ve turuncu sayfa kutusu daha canlı renkler, yumuşak cam parlaması, ince beyaz kenar ve 3D alt kenarla yenilendi; ikon ve yazılarda hafif gölge. Basınca tuş aşağı iner. Yerleşim, ölçüler ve işlevler değişmedi; pasif tuşlar gri kalır.",
+      "changedFiles": [
+        "ust-bar-b2.css",
+        "ust-bar-davranis.js"
+      ]
+    },
     {
       "id": "TKP.07.12.26-15:47.1769",
       "timestamp": "2026-12-07T15:47:00+03:00",
