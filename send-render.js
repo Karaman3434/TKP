@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.07.12.26-12:15.1765
+  send-render.js — TKP.07.12.26-15:33.1768
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1110,17 +1110,26 @@ function gonderimKanaliniKaydet(kanal){
 function kanalTuslariniGuncelle(){
   var mt = document.getElementById("btnUstMetin");
   if(mt) mt.style.display = (typeof MetinBelge !== "undefined" && MetinBelge.izinVar()) ? "" : "none";
+  var iz = function(k){ return typeof izinVarMi !== "function" || izinVarMi(k); };
+  var pd = document.getElementById("btnUstPdf");
+  if(pd) (pd.closest(".iletisim-secenek-pdf-sarmal") || pd).style.display = iz("pdfGonder") ? "" : "none";
   if(typeof kanalIzniVarMi !== "function") return;
   var wa = document.getElementById("btnUstWhatsapp"), mb = document.getElementById("btnUstMail");
-  if(wa) wa.style.display = kanalIzniVarMi("whatsapp") ? "" : "none";
+  if(wa) wa.style.display = (kanalIzniVarMi("whatsapp") && iz("pngGonder")) ? "" : "none";   // WhatsApp tuşu PNG tablo gönderir
   if(mb) (mb.closest(".iletisim-secenek-mail-sarmal") || mb).style.display = kanalIzniVarMi("mail") ? "" : "none";
 }
 // 📝 METİN İLE GÖNDERİM (07.12.2026, Abdullah onayı): Gönder bağlamından (müşteri, cari koşullar, seçili adres
 // ve yetkili, sepet) düz metin belgesi penceresi — bkz. metin-belge.js.
-function metinPenceresiAc(){
-  if(typeof MetinBelge === "undefined"){ hataGoster("Metin modülü yüklenemedi."); return; }
+function metinPenceresiAc(kanal){
+  var o = metinBelgeVerisi();
+  if(!o) return;
+  if(kanal) o.kanal = kanal;   // tek Gönder penceresinden: yalnız seçilen kanalın gönder tuşu
+  MetinBelge.ac(o);
+}
+function metinBelgeVerisi(){
+  if(typeof MetinBelge === "undefined"){ hataGoster("Metin modülü yüklenemedi."); return null; }
   var g = gonderBaglam;
-  if(!g){ hataGoster("Paylaşım içeriği hazır değil."); return; }
+  if(!g){ hataGoster("Paylaşım içeriği hazır değil."); return null; }
   var m = g.musteri || {};
   var yetkililer = m.iletisimler || [];
   var secim = {};
@@ -1131,7 +1140,7 @@ function metinPenceresiAc(){
   var fAdr = adresMetni(seciliAdresler.faturaAdresi);
   var tAdr = adresMetni(seciliAdresler.teslimatAdresi);
   var telEl = document.getElementById("gonderTelefon"), epEl = document.getElementById("gonderEposta");
-  MetinBelge.ac({
+  return {
     tip: g.tip, kod: g.kod || "", tarih: new Date(),
     musteri: {ad: m.ad || "", kod: m.musteriKodu || m.id || ""},
     cari: {
@@ -1145,7 +1154,32 @@ function metinPenceresiAc(){
     telefon: (telEl && telEl.value.trim()) || (y && y.telefon) || "",
     eposta: (epEl && epEl.value.trim()) || (y && y.eposta) || "",
     mailKonu: (typeof mailKonuOlustur === "function") ? mailKonuOlustur() : ""
-  });
+  };
+}
+
+// 📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı): Gönder → ne gönderilsin (PNG Tablo / PDF / Metin / Kopyala)
+// → nereden (WhatsApp / Mail). Seçime göre mevcut akışlar çalışır — bkz. gonder-secim.js.
+function gonderSecimUygula(secim){
+  var kanal = secim.kanal;
+  if(secim.belge === "kopyala"){ var ok = metinBelgeVerisi(); if(ok) MetinBelge.metniKopyala(ok); return; }
+  if(secim.belge === "metin"){ metinPenceresiAc(kanal); return; }
+  if(secim.belge === "png"){ if(kanal === "mail") gonderTiklandi("mail", mailKonuOlustur()); else gonderTiklandi("whatsapp"); return; }
+  if(secim.belge === "pdf") belgePdfGonder(kanal);
+}
+// PDF: Gönder ekranının tablolu PDF'i (teklif-pdf.js, müşteriye giden: müşteri kodu ve prim gizli) paylaş ekranıyla.
+function belgePdfGonder(kanal){
+  if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi(kanal, true)) return;
+  if(!sonKaydedilenBelge || !sonKaydedilenBelge.kayit){ hataGoster("PDF oluşturulamadı: kayıt bulunamadı."); return; }
+  if(typeof TeklifPdf === "undefined" || typeof TeklifPdf.olustur !== "function"){ hataGoster("PDF oluşturulamadı: PDF modülü yüklenemedi. İnternet bağlantını kontrol et."); return; }
+  var konu = mailKonuOlustur();
+  if(kanal === "mail" && navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(konu).then(function(){ bilgiGoster("Mail konusu panoya kopyalandı"); }).catch(function(){});
+  }
+  TeklifPdf.olustur(sonKaydedilenBelge.kayit, sonKaydedilenBelge.musteri, {musteriKoduGizli: true, primGizli: true}).then(function(doc){
+    var ad = (sonKaydedilenBelge.kayit.kod || "Teklif") + ".pdf";
+    gonderimKanaliniKaydet(kanal);
+    GonderSecim.dosyaPaylas(doc.output("blob"), ad, "application/pdf", kanal === "mail" ? konu : "", "", function(paylasildi){ if(paylasildi) basariEkraninaGit(kanal); });
+  }).catch(function(err){ hataGoster("PDF oluşturulamadı: " + (err && err.message ? err.message : "bilinmeyen hata")); });
 }
 function gonderTiklandi(kanal, ozelKonu){
   if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi(kanal, true)) return;   // 07.12.2026: panel izni
@@ -1642,32 +1676,9 @@ document.addEventListener("DOMContentLoaded", function(){
     if(acik("whatsappOnizlemeOverlay")){ document.getElementById("whatsappOnizlemeGonderBtn").click(); return; }
     if(acik("tabloSadeceOverlay") || acik("pdfSecenekPopover")) return;
     if(typeof gonderTiklandi !== "function" || !gonderBaglam){ hataGoster("Paylaşım içeriği hazır değil."); return; }
-    var eski=document.getElementById("gonderKanalSecPopup");if(eski){eski.remove();return;}
-    var mailIzin = typeof kanalIzniVarMi !== "function" || kanalIzniVarMi("mail"), waIzin = typeof kanalIzniVarMi !== "function" || kanalIzniVarMi("whatsapp");
-    var metinIzin = typeof MetinBelge !== "undefined" && MetinBelge.izinVar();
-    if(!mailIzin && !waIzin && !metinIzin){ hataGoster("WhatsApp, mail ve metin ile gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Gönderim Kanalları bölümünden açabilir."); return; }
-    var btn=gonderUstTusu(),r=btn?btn.getBoundingClientRect():{bottom:100,left:10,width:100};
-    var pop=document.createElement("div");pop.id="gonderKanalSecPopup";
-    pop.style.cssText="position:fixed;z-index:100000;left:12px;right:12px;top:"+Math.round(Math.min(r.bottom+10,window.innerHeight-260))+"px;background:#fff;border:2px solid #2c6498;border-radius:14px;padding:12px;box-shadow:0 6px 22px rgba(0,0,0,.24);box-sizing:border-box;font-family:Arial,sans-serif;color:#173a78;";
-    pop.innerHTML="<div style='font-weight:800;font-size:16px;margin:0 0 10px;'>Gönderim kanalını seç</div><div style='display:flex;gap:10px;'><button type='button' id='gonderKanalMail' style='flex:1;padding:14px 10px;border:0;border-radius:10px;background:#1769aa;color:white;font-weight:800;font-size:16px;'>✉ Mail</button><button type='button' id='gonderKanalWhatsApp' style='flex:1;padding:14px 10px;border:0;border-radius:10px;background:#168a49;color:white;font-weight:800;font-size:16px;'>WhatsApp</button></div><button type='button' id='gonderKanalMetin' style='display:block;width:100%;margin-top:10px;padding:14px 10px;border:0;border-radius:10px;background:#0d2f63;color:white;font-weight:800;font-size:16px;'>📝 Metin <small style='font-weight:700;opacity:.8;font-size:12px;'>· düz metin / PDF</small></button><button type='button' id='gonderKanalVazgec' style='display:block;width:100%;margin-top:9px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:#f1f5f9;color:#334155;font-weight:700;'>Vazgeç</button>";
-    document.body.appendChild(pop);
-    if(!mailIzin) document.getElementById("gonderKanalMail").style.display = "none";
-    if(!waIzin) document.getElementById("gonderKanalWhatsApp").style.display = "none";
-    if(!metinIzin) document.getElementById("gonderKanalMetin").style.display = "none";
-    document.getElementById("gonderKanalMetin").onclick = function(){ pop.remove(); metinPenceresiAc(); };
-    document.getElementById("gonderKanalMail").onclick=function(){
-      pop.remove();
-      var alt=document.getElementById("gonderMailAltSecenekPopup");if(alt){alt.remove();return;}
-      var altPop=document.createElement("div");altPop.id="gonderMailAltSecenekPopup";
-      altPop.style.cssText="position:fixed;z-index:100001;left:12px;right:12px;top:"+Math.round(Math.min(r.bottom+10,window.innerHeight-220))+"px;background:#fff;border:2px solid #2c6498;border-radius:14px;padding:12px;box-shadow:0 6px 22px rgba(0,0,0,.24);box-sizing:border-box;font-family:Arial,sans-serif;color:#173a78;";
-      altPop.innerHTML="<div style='font-weight:800;font-size:16px;margin:0 0 10px;'>Mail işlemini seç</div><button type='button' id='gonderMailYeni' style='display:block;width:100%;padding:14px 10px;margin-bottom:8px;border:0;border-radius:10px;background:#1769aa;color:#fff;font-weight:800;font-size:16px;'>✉ Yeni mail gönder</button><button type='button' id='gonderMailZincir' style='display:block;width:100%;padding:14px 10px;border:0;border-radius:10px;background:#168a49;color:#fff;font-weight:800;font-size:16px;'>↩ Zincir mail cevapla</button><button type='button' id='gonderMailAltVazgec' style='display:block;width:100%;margin-top:9px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:#f1f5f9;color:#334155;font-weight:700;'>Vazgeç</button>";
-      document.body.appendChild(altPop);
-      document.getElementById("gonderMailYeni").onclick=function(){altPop.remove();gonderTiklandi("mail",mailKonuOlustur());};
-      document.getElementById("gonderMailZincir").onclick=function(){altPop.remove();zinciriCevaplaKopyala();};
-      document.getElementById("gonderMailAltVazgec").onclick=function(){altPop.remove();};
-    };
-    document.getElementById("gonderKanalWhatsApp").onclick=function(){pop.remove();gonderTiklandi("whatsapp");};
-    document.getElementById("gonderKanalVazgec").onclick=function(){pop.remove();};
+    // 07.12.2026: tek Gönder penceresi (ne gönderilsin → nereden) — bkz. gonder-secim.js
+    if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
+    GonderSecim.ac({tip: gonderBaglam.tip, uygula: gonderSecimUygula});
   };
 
   document.getElementById("mailOnizlemeVazgecBtn").onclick = function(){ document.getElementById("mailOnizlemeOverlay").hidden = true; };

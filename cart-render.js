@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.07.12.26-13:28.1766
+  cart-render.js — TKP.07.12.26-15:33.1768
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1142,27 +1142,11 @@ function musterisizHareketPopupKonumla(){
   popup.style.top = Math.max(8, ust) + "px";
   popup.style.setProperty("--hareket-ok-sol", okSol + "px");
 }
-// 📝 METİN MODU (07.12.2026): açıkken seçilen işlem türüyle WhatsApp görseli yerine düz metin penceresi açılır.
-var musterisizMetinModu = false;
-function musterisizMetinIzni(){ return typeof MetinBelge !== "undefined" && MetinBelge.izinVar(); }
-function musterisizMetinModuCiz(){
-  var b = document.getElementById("musterisizMetinMod");
-  if(!b) return;
-  b.hidden = !musterisizMetinIzni();
-  b.classList.toggle("acik", musterisizMetinModu);
-  b.setAttribute("aria-pressed", musterisizMetinModu ? "true" : "false");
-  b.innerHTML = musterisizMetinModu
-    ? "📝 Metin olarak hazırlanacak ✓ <small>· görsel için dokun</small>"
-    : "🖼️ WhatsApp görseli gönderilecek <small>· metin için dokun</small>";
-}
+// 📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı): müşterisiz Gönder → işlem türü → ne gönderilsin
+// (PNG Tablo / PDF / Metin / Kopyala) → nereden (WhatsApp / Mail). Bkz. gonder-secim.js. Eski İşlem Hareket
+// popup'ı artık açılmaz; PNG yakalaması için tablo alanı (gizli) yine burada hazırlanır.
 function musterisizOnizlemeAc(){
-  var waIzin = typeof kanalIzniVarMi !== "function" || kanalIzniVarMi("whatsapp");
-  if(!waIzin && !musterisizMetinIzni()){ kanalIzniVarMi("whatsapp", true); return; }   // 07.12.2026: panel izni
-  // 07.12.2026 (Abdullah: "kullanıcılar bu sayfayı görebilmeli, direkt WhatsApp'a bağlanıyor"):
-  // Metin izni varsa pencere HER ZAMAN Metin modunda açılır → işlem türü seçilince Metin sayfası gelir.
-  // WhatsApp görseli isteyen "Metin" düğmesine dokunup modu kapatır (WhatsApp izni varsa).
-  musterisizMetinModu = musterisizMetinIzni();
-  musterisizMetinModuCiz();
+  if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
   try{
     var kur = aktifKuruOku();
     var kdv = CartData.kdvOku();
@@ -1183,10 +1167,22 @@ function musterisizOnizlemeAc(){
         primGizli: true,
         genelToplam: toplamlar.toplamEuro
       });
-    var overlay = document.getElementById("musterisizGonderOverlay");
-    overlay.hidden = false;
-    musterisizHareketPopupKonumla();
-  }catch(e){ hataGoster("İşlem hareketi penceresi açılamadı: " + e.message); }
+    GonderSecim.ac({tipSec: true, uygula: musterisizSecimUygula});
+  }catch(e){ hataGoster("Gönder penceresi açılamadı: " + e.message); }
+}
+function musterisizMetinVerisi(tip, kanal){
+  var kur = aktifKuruOku(), kdv = CartData.kdvOku();
+  return {tip: tip, tarih: new Date(), musteri: null, cari: null, urunler: CartData.liste(), kur: kur, kdv: kdv,
+    hesapla: function(u){ return CartData.hesapla(u, kur, kdv); }, kanal: kanal || undefined};
+}
+function musterisizSecimUygula(secim){
+  if(!secim.tip || !TipEtiket.uzun[secim.tip]){ hataGoster("Geçerli bir işlem türü seçin."); return; }
+  musterisizWhatsappTip = secim.tip;
+  if(secim.belge === "png"){ musterisizTabloGonder(secim.kanal === "mail" ? "mail" : "whatsapp"); return; }
+  if(typeof MetinBelge === "undefined"){ hataGoster("Metin modülü yüklenemedi."); return; }
+  if(secim.belge === "kopyala"){ MetinBelge.metniKopyala(musterisizMetinVerisi(secim.tip)); return; }
+  if(secim.belge === "metin"){ MetinBelge.ac(musterisizMetinVerisi(secim.tip, secim.kanal)); return; }
+  if(secim.belge === "pdf") MetinBelge.pdf(musterisizMetinVerisi(secim.tip));   // müşterisizde düz metin PDF (onaylı tasarım)
 }
 function musterisizHareketSec(tip){
   if(!tip || !TipEtiket.uzun[tip]){
@@ -1196,12 +1192,6 @@ function musterisizHareketSec(tip){
   musterisizWhatsappTip = tip;
   var overlay = document.getElementById("musterisizGonderOverlay");
   if(overlay) overlay.hidden = true;
-  if(musterisizMetinModu && musterisizMetinIzni()){
-    var kur = aktifKuruOku(), kdv = CartData.kdvOku();
-    MetinBelge.ac({tip: tip, tarih: new Date(), musteri: null, cari: null, urunler: CartData.liste(), kur: kur, kdv: kdv,
-      hesapla: function(u){ return CartData.hesapla(u, kur, kdv); }});
-    return;
-  }
   musterisizWhatsappGonder();
 }
 // SEPETİ SIFIRLA (13.10.2026, Abdullah'ın isteğiyle; DÜZELTME 13.10.2026
@@ -1309,7 +1299,7 @@ function musterisizTabloGonder(kanal){
         return;
       }
       var alan = document.getElementById("musterisizOnizlemeTablo");
-      if(kanal === "whatsapp"){
+      if(kanal === "whatsapp" || musterisizWhatsappTip){   // 07.12.2026: tek Gönder penceresinde Mail PNG'si de işlem başlıklı
         if(!musterisizWhatsappTip || !TipEtiket.uzun[musterisizWhatsappTip]){
           hataGoster("WhatsApp görselini göndermeden önce İŞLEM HAREKETİ seçin.");
           return;
@@ -1426,13 +1416,6 @@ document.addEventListener("DOMContentLoaded", function(){
       hareketOverlay.querySelectorAll("[data-ikon]").forEach(function(s){ s.innerHTML = IkonSvg.svg(s.getAttribute("data-ikon")); });
     }
     if(typeof TipEtiket !== "undefined" && TipEtiket.uygula) TipEtiket.uygula(hareketOverlay);
-    var metinModBtn = document.getElementById("musterisizMetinMod");
-    if(metinModBtn) metinModBtn.onclick = function(ev){
-      ev.stopPropagation();
-      var waIzin = typeof kanalIzniVarMi !== "function" || kanalIzniVarMi("whatsapp");
-      musterisizMetinModu = waIzin ? !musterisizMetinModu : true;
-      musterisizMetinModuCiz();
-    };
     var hareketKapat = document.getElementById("musterisizHareketKapat");
     if(hareketKapat) hareketKapat.addEventListener("click", function(){ hareketOverlay.hidden = true; });
     hareketOverlay.querySelectorAll("[data-islem-tipi]").forEach(function(btn){

@@ -1,5 +1,5 @@
 /*
-  cihaz-kullanici-render.js — VERSİYON: TKP.07.12.26-12:01.1763
+  cihaz-kullanici-render.js — VERSİYON: TKP.07.12.26-15:33.1768
   ============================================================
   "Cihazlar ve Kullanıcılar" sayfasının TEK render dosyası — eski
   cihazlar-render.js (cihaz listesi/engelleme) ve calisan-erisim-render.js
@@ -929,8 +929,15 @@ var IZIN_TANIMLARI = [
   // gönderim fonksiyonları da reddeder (ortak-yardimci.js kanalIzniVarMi).
   { grup: "📨 Gönderim Kanalları", varsayilanAcik: true, sayfalar: [
     { anahtar: "whatsappGonder", etiket: "🟢 WhatsApp ile gönderebilsin (Gönder sayfası ve müşterisiz hızlı gönder)" },
-    { anahtar: "mailGonder", etiket: "✉️ Mail ile gönderebilsin (yeni mail ve zincir mail cevapla)" },
-    { anahtar: "metinGonder", etiket: "📝 Metin ile gönderebilsin (düz metin: Kopyala / PDF; WhatsApp ve Mail tuşları yukarıdaki izinlere bağlı)" }
+    { anahtar: "mailGonder", etiket: "✉️ Mail ile gönderebilsin (yeni mail ve zincir mail cevapla)" }
+  ]},
+  // EKLENDİ (07.12.2026, Abdullah onayı — tek Gönder penceresi): Gönder'de "ne gönderilsin?" seçenekleri.
+  // Varsayılan AÇIK; kapalı olan seçenek kullanıcının Gönder penceresinde hiç görünmez (bkz. gonder-secim.js).
+  { grup: "📦 Gönderilecek Belge Türleri", varsayilanAcik: true, sayfalar: [
+    { anahtar: "pngGonder", etiket: "🖼️ PNG Tablo (ürün tablosu görseli)" },
+    { anahtar: "pdfGonder", etiket: "📄 PDF (A4 belge)" },
+    { anahtar: "metinGonder", etiket: "📝 Metin (düz yazı mesajı)" },
+    { anahtar: "kopyalaGonder", etiket: "📋 Kopyala (metni panoya kopyalar)" }
   ]},
   // EKLENDİ (06.12.2026, Abdullah: "kısıtla ve aç seçeneği olsun, panelden karar veririm"):
   // kısıtlı hesabın veritabanına YAZMA yetkileri. Varsayılan KAPALI; açılmadıkça

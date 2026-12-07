@@ -1,5 +1,5 @@
 /*
-  metin-belge.js — TKP.07.12.26-12:15.1765
+  metin-belge.js — TKP.07.12.26-15:33.1768
   ======================================
   📝 METİN İLE GÖNDERİM (07.12.2026, Abdullah onayı — "B" düzeni + kapanış, akış görseli onaylandı)
 
@@ -22,7 +22,9 @@
     musteri: {ad, kod} | null (müşterisiz hızlı gönderim: firma satırları yok),
     cari: {adres, teslimat, yetkili:{isim,telefon,eposta}, vade, fatura, kargo} | null,
     urunler: [...], kur, kdv, hesapla: function(u){ return {iskontoluFiyat, toplamEuro}; },
-    telefon, eposta, mailKonu
+    telefon, eposta, mailKonu,
+    kanal: "whatsapp"|"mail"   // (07.12.2026, tek Gönder penceresi) verilirse pencerede yalnız o kanalın gönder tuşu olur:
+                               // metin görünür, düzeltilir, tek tuşla seçilen kanala gider (bkz. gonder-secim.js)
   })
 */
 var MetinBelge = (function(){
@@ -112,6 +114,7 @@ var MetinBelge = (function(){
     + ".mb-tus{display:grid;grid-template-columns:1fr 1fr;gap:7px;}"
     + ".mb-tus button{height:46px;border:0;border-radius:12px;color:#fff;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;}"
     + ".mb-tus button:disabled{opacity:.55;}"
+    + ".mb-tus .mb-tus-tek{grid-column:1/-1;height:52px;font-size:17px;}"
     + "#mbPdfKaynak{position:fixed;left:-10000px;top:0;}"
     + ".mb-a4{width:794px;height:1123px;background:#fff;padding:52px 58px 40px;box-sizing:border-box;position:relative;font-family:Arial,Helvetica,sans-serif;color:#111;}"
     + ".mb-a4-ust{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid #0d2f63;padding-bottom:10px;margin-bottom:18px;}"
@@ -130,7 +133,7 @@ var MetinBelge = (function(){
     return false;
   }
   function ac(o){
-    if(!izinVar()){ uyar("Metin ile gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Gönderim Kanalları bölümünden açabilir."); return; }
+    if(!izinVar()){ uyar("Metin ile gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Gönderilecek Belge Türleri bölümünden açabilir."); return; }
     if(!o || !(o.urunler || []).length){ uyar("Gönderilecek ürün yok."); return; }
     o.tarih = o.tarih || new Date();
     stilEkle(); kapat();
@@ -148,10 +151,12 @@ var MetinBelge = (function(){
       + "<textarea id='mbMetin' spellcheck='false' autocomplete='off'></textarea>"
       + "<div class='mb-not'>Metne dokunup düzeltebilirsin · düzeltme yalnız bu gönderim için</div>"
       + "<div class='mb-tus'>"
-      +   "<button type='button' data-mb='kopyala' style='background:#5a6676'>📋 Kopyala</button>"
-      +   (waVar ? "<button type='button' data-mb='whatsapp' style='background:#168a49'>💬 WhatsApp</button>" : "")
-      +   (mailVar ? "<button type='button' data-mb='mail' style='background:#1769aa'>✉️ Mail</button>" : "")
-      +   "<button type='button' data-mb='pdf' style='background:#e8791d'>📄 PDF</button>"
+      +   (o.kanal === "whatsapp" ? (waVar ? "<button type='button' data-mb='whatsapp' class='mb-tus-tek' style='background:#168a49'>💬 WhatsApp'ta gönder</button>" : "")
+         : o.kanal === "mail" ? (mailVar ? "<button type='button' data-mb='mail' class='mb-tus-tek' style='background:#1769aa'>✉️ Mail ile gönder</button>" : "")
+         : "<button type='button' data-mb='kopyala' style='background:#5a6676'>📋 Kopyala</button>"
+           + (waVar ? "<button type='button' data-mb='whatsapp' style='background:#168a49'>💬 WhatsApp</button>" : "")
+           + (mailVar ? "<button type='button' data-mb='mail' style='background:#1769aa'>✉️ Mail</button>" : "")
+           + "<button type='button' data-mb='pdf' style='background:#e8791d'>📄 PDF</button>")
       + "</div></div>";
     document.body.appendChild(dim);
     var ta = dim.querySelector("#mbMetin");
@@ -265,6 +270,10 @@ var MetinBelge = (function(){
     bilgi("PDF indirildi");
   }
 
-  return {ac: ac, kapat: kapat, metinUret: metinUret, izinVar: izinVar, TIP: TIP};
+  // Tek Gönder penceresi (gonder-secim.js) için: pencere açmadan PDF paylaş / metni kopyala
+  function pdf(o){ pdfGonder(o, metinUret(o, null, true), null); }
+  function metniKopyala(o){ kopyala(metinUret(o, null, true)); }
+
+  return {ac: ac, kapat: kapat, metinUret: metinUret, izinVar: izinVar, pdf: pdf, metniKopyala: metniKopyala, TIP: TIP};
 })();
 if(typeof module !== "undefined") module.exports = MetinBelge;

@@ -3,20 +3,55 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-13:28.1766",
-    "timestamp": "2026-12-07T13:28:00+03:00",
+    "id": "TKP.07.12.26-15:33.1768",
+    "timestamp": "2026-12-07T15:33:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Müşterisiz hızlı gönderimde Metin sayfası varsayılan olarak açılır",
-    "summary": "Sepette müşteri seçmeden Gönder'e basıp işlem türü seçildiğinde kullanıcılar doğrudan WhatsApp görseline gidiyordu; Metin modu elle açılması gereken bir düğmeydi. Artık Metin izni olan herkes için varsayılan açık: işlem türü seçilince Metin sayfası (Kopyala / WhatsApp / Mail / PDF) gelir. WhatsApp görseli isteyen düğmeye dokunup moda geçer.",
+    "title": "📤 Tek Gönder penceresi: ne gönderilsin (PNG Tablo / PDF / Metin / Kopyala) → nereden (WhatsApp / Mail)",
+    "summary": "Gönder'e basınca tek pencere açılır: müşterisiz gönderimde önce işlem türü, sonra ne gönderileceği (PNG Tablo, PDF, Metin, Kopyala) ve nereden (WhatsApp, Mail). PNG ve PDF paylaş ekranıyla, Metin önce görünüp düzeltilerek seçilen kanala gider; Kopyala metni panoya alır. Gönder sayfasında PDF tablolu belge PDF'idir, müşterisiz sepette düz metin PDF. Yönetici paneline 'Gönderilecek Belge Türleri' grubu eklendi (PNG Tablo / PDF / Metin / Kopyala, kişiye göre, varsayılan açık); kapalı seçenek pencerede görünmez. Eski İşlem Hareket popup'ı ve Metin modu düğmesi kaldırıldı.",
     "changedFiles": [
+      "gonder-secim.js",
+      "metin-belge.js",
+      "send.html",
+      "send-render.js",
+      "cart.html",
       "cart-render.js",
-      "cart.html"
+      "cart-style.css",
+      "cihaz-kullanici-render.js"
     ],
-    "version": "TKP.07.12.26-13:28.1766",
+    "version": "TKP.07.12.26-15:33.1768",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-15:33.1768",
+      "timestamp": "2026-12-07T15:33:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "📤 Tek Gönder penceresi: ne gönderilsin (PNG Tablo / PDF / Metin / Kopyala) → nereden (WhatsApp / Mail)",
+      "summary": "Gönder'e basınca tek pencere açılır: müşterisiz gönderimde önce işlem türü, sonra ne gönderileceği (PNG Tablo, PDF, Metin, Kopyala) ve nereden (WhatsApp, Mail). PNG ve PDF paylaş ekranıyla, Metin önce görünüp düzeltilerek seçilen kanala gider; Kopyala metni panoya alır. Gönder sayfasında PDF tablolu belge PDF'idir, müşterisiz sepette düz metin PDF. Yönetici paneline 'Gönderilecek Belge Türleri' grubu eklendi (PNG Tablo / PDF / Metin / Kopyala, kişiye göre, varsayılan açık); kapalı seçenek pencerede görünmez. Eski İşlem Hareket popup'ı ve Metin modu düğmesi kaldırıldı.",
+      "changedFiles": [
+        "gonder-secim.js",
+        "metin-belge.js",
+        "send.html",
+        "send-render.js",
+        "cart.html",
+        "cart-render.js",
+        "cart-style.css",
+        "cihaz-kullanici-render.js"
+      ]
+    },
+    {
+      "id": "TKP.07.12.26-15:27.1767",
+      "timestamp": "2026-12-07T15:27:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Metin penceresine 🖼️ WhatsApp Görsel (tablo · PNG) tuşu",
+      "summary": "Metin penceresinden ürün tablosunu PNG görsel olarak WhatsApp'a göndermek için yeni tuş eklendi. Sepet müşterisiz gönderimde ve Gönder sayfasında mevcut görsel akışını çalıştırır. WhatsApp izni kapalı kullanıcıda görünmez.",
+      "changedFiles": [
+        "metin-belge.js",
+        "send-render.js",
+        "cart-render.js"
+      ]
+    },
     {
       "id": "TKP.07.12.26-13:28.1766",
       "timestamp": "2026-12-07T13:28:00+03:00",
