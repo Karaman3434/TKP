@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.07.12.26-12:01.1763
+  cart-render.js — TKP.07.12.26-13:28.1766
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1151,12 +1151,17 @@ function musterisizMetinModuCiz(){
   b.hidden = !musterisizMetinIzni();
   b.classList.toggle("acik", musterisizMetinModu);
   b.setAttribute("aria-pressed", musterisizMetinModu ? "true" : "false");
+  b.innerHTML = musterisizMetinModu
+    ? "📝 Metin olarak hazırlanacak ✓ <small>· görsel için dokun</small>"
+    : "🖼️ WhatsApp görseli gönderilecek <small>· metin için dokun</small>";
 }
 function musterisizOnizlemeAc(){
   var waIzin = typeof kanalIzniVarMi !== "function" || kanalIzniVarMi("whatsapp");
   if(!waIzin && !musterisizMetinIzni()){ kanalIzniVarMi("whatsapp", true); return; }   // 07.12.2026: panel izni
-  // WhatsApp kapalı ama Metin açıksa pencere doğrudan Metin modunda açılır
-  musterisizMetinModu = !waIzin;
+  // 07.12.2026 (Abdullah: "kullanıcılar bu sayfayı görebilmeli, direkt WhatsApp'a bağlanıyor"):
+  // Metin izni varsa pencere HER ZAMAN Metin modunda açılır → işlem türü seçilince Metin sayfası gelir.
+  // WhatsApp görseli isteyen "Metin" düğmesine dokunup modu kapatır (WhatsApp izni varsa).
+  musterisizMetinModu = musterisizMetinIzni();
   musterisizMetinModuCiz();
   try{
     var kur = aktifKuruOku();
