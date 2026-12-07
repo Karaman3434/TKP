@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.07.12.26-17:32.1773 */
+/* home-anasayfa-style.css — TKP.07.12.26-17:58.1774 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -1036,7 +1036,7 @@ body:has(.as-sayfa) .app-ust-sabit .ub-grup .ub-tus-kutu{
 }
 body:has(.as-sayfa) .app-ust-sabit .ub-btn--menu{
   background:#14358a!important;border:0!important;border-radius:16px!important;
-  box-shadow:none!important;text-shadow:none!important;transition:filter .08s!important;
+  box-shadow:inset 0 0 0 2px #14358a,inset 0 0 0 3.5px rgba(255,255,255,.85)!important;text-shadow:none!important;transition:filter .08s!important;
 }
 body:has(.as-sayfa) .app-ust-sabit .ub-btn--menu:active{filter:brightness(.9)!important;}
 body:has(.as-sayfa) .app-ust-sabit .ub-logo{
