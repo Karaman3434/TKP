@@ -1,5 +1,5 @@
 /*
-  cihaz-kullanici-render.js — VERSİYON: TKP.07.12.26-11:08.1761
+  cihaz-kullanici-render.js — VERSİYON: TKP.07.12.26-11:17.1762
   ============================================================
   "Cihazlar ve Kullanıcılar" sayfasının TEK render dosyası — eski
   cihazlar-render.js (cihaz listesi/engelleme) ve calisan-erisim-render.js
@@ -907,7 +907,7 @@ function czManuelGrupAdKaydetTiklandi(){
    ======================================================================== */
 var IZIN_TANIMLARI = [
   { grup: "Satış İşlemleri", sayfalar: [
-    { anahtar: "hesapla", etiket: "🧮 Hızlı Hesapla (bağımsız, müşterisiz)" },
+    { anahtar: "hesapla", etiket: "🧮 Hızlı Hesapla (Ürün Bul / Hesapla sayfasını açar)" },
     { anahtar: "sepet", etiket: "🛒 Ürün Bul / Hesapla / Sepet (birleşik sayfa)" },
     { anahtar: "gonder", etiket: "📤 Gönder" }
   ]},

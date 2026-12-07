@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.05.12.26-20:39.1724
+// menu-cekmece.js — TKP.07.12.26-11:17.1762
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -126,7 +126,7 @@ var MC_OGELER = [
   //   "arama" = tam genişlik arama satırı (sol ▾ = alt menü), "tus" = 3'lü tuş ızgarası, "km" = KM kartı.
   //   ikon = MC_MENU_IKON anahtarı. İzin kuralları (anahtarlar/miniAramaIzin) AYNEN korundu.
   //   "Marka Karşılaştırma" etiketi Abdullah'ın tasarımındaki gibi "Karşılaştırma Tablosu" oldu (href aynı).
-  { anahtarlar: ["sepet"], tur: "arama", ikon: "urun", etiket: "Ürün", yer: "Ürün Arama Motoru…", altMenu: "urun", miniArama: "urun", miniAramaIzin: "sepetAramaGoster" },
+  { anahtarlar: ["sepet", "hesapla", "urunBul"], tur: "arama", ikon: "urun", etiket: "Ürün", yer: "Ürün Arama Motoru…", altMenu: "urun", miniArama: "urun", miniAramaIzin: "sepetAramaGoster" },
   { anahtarlar: ["musteriBul"], tur: "arama", ikon: "musteri", etiket: "Müşteri", yer: "Müşteri Arama Motoru…", altMenu: "musteri", miniArama: "musteri" },
   { anahtarlar: ["islemGecmisi", "hareketler"], tur: "tus", ikon: "son", etiket: "Son İşlemler", href: "son-islemler.html" },
   { anahtarlar: ["markaKarsilastirma"], tur: "tus", ikon: "kars", etiket: "Karşılaştırma Tablosu", href: "marka-karsilastirma.html" },

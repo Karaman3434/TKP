@@ -3,22 +3,37 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-11:08.1761",
-    "timestamp": "2026-12-07T11:08:00+03:00",
+    "id": "TKP.07.12.26-11:17.1762",
+    "timestamp": "2026-12-07T11:17:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Gönderim kanalları izni: WhatsApp ve mail açılıp kapatılabilir",
-    "summary": "Yönetici paneli (Cihazlar ve Kullanıcılar › İzinler) yeni '📨 Gönderim Kanalları' bölümü: 'WhatsApp ile gönderebilsin' ve 'Mail ile gönderebilsin'. Varsayılan açık. Kapatılan kanalın tuşu Gönder sayfasında gizlenir, kanal seçim penceresinde görünmez; yeni mail, zincir mail cevapla, WhatsApp önizleme/gönder ve müşterisiz hızlı WhatsApp gönderimi uyarı verip durur.",
+    "title": "Kısıtlı kullanıcılar yeni arayüze yönlendirilir; eski Hızlı Hesapla ve Ürün Bul sayfaları emekli",
+    "summary": "Ana Sayfa izni olmayan kısıtlı hesap girişte eski bağımsız Hızlı Hesapla (calc.html) sayfasına düşüyordu. Artık yönlendirme sırası Ana Sayfa ile başlar; Hızlı Hesapla ve Ürün Bul izinleri yeni Ürün Bul / Hesapla / Sepet sayfasını açar ve menüdeki Ürün satırını gösterir. calc.html ve product.html açılırsa yeni sayfaya yönlendirir. Paneldeki Hızlı Hesapla etiketi güncellendi.",
     "changedFiles": [
+      "auth.js",
+      "menu-cekmece.js",
       "cihaz-kullanici-render.js",
-      "ortak-yardimci.js",
-      "send-render.js",
-      "cart-render.js"
+      "calc.html",
+      "product.html"
     ],
-    "version": "TKP.07.12.26-11:08.1761",
+    "version": "TKP.07.12.26-11:17.1762",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-11:17.1762",
+      "timestamp": "2026-12-07T11:17:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Kısıtlı kullanıcılar yeni arayüze yönlendirilir; eski Hızlı Hesapla ve Ürün Bul sayfaları emekli",
+      "summary": "Ana Sayfa izni olmayan kısıtlı hesap girişte eski bağımsız Hızlı Hesapla (calc.html) sayfasına düşüyordu. Artık yönlendirme sırası Ana Sayfa ile başlar; Hızlı Hesapla ve Ürün Bul izinleri yeni Ürün Bul / Hesapla / Sepet sayfasını açar ve menüdeki Ürün satırını gösterir. calc.html ve product.html açılırsa yeni sayfaya yönlendirir. Paneldeki Hızlı Hesapla etiketi güncellendi.",
+      "changedFiles": [
+        "auth.js",
+        "menu-cekmece.js",
+        "cihaz-kullanici-render.js",
+        "calc.html",
+        "product.html"
+      ]
+    },
     {
       "id": "TKP.07.12.26-11:08.1761",
       "timestamp": "2026-12-07T11:08:00+03:00",

@@ -1,5 +1,5 @@
 /*
-  auth.js — TKP.11.11.26-14:20.1566
+  auth.js — TKP.07.12.26-11:17.1762
   =======
   TÜM sayfalar tarafından paylaşılan tek görevi: Firebase oturumunun açık
   olup olmadığını kontrol etmek. Oturum yoksa login.html'e yönlendirir.
@@ -256,7 +256,9 @@
   var SAYFA_IZIN_ANAHTARI = {
     "calc.html": "hesapla",
     "product.html": "urunBul",
-    "cart.html": "sepet",
+    // 07.12.2026 (Abdullah: "kullanıcı hâlâ eski arayüzü kullanıyor"): eski bağımsız Hızlı Hesapla (calc.html)
+    // emekli — Hızlı Hesapla artık yeni Ürün Bul / Hesapla / Sepet sayfasındaki pencere. "hesapla" izni de bu sayfayı açar.
+    "cart.html": ["sepet", "hesapla", "urunBul"],
     "belge-onizleme.html": "sepet",
     "gonderim-basarili.html": "sepet",
     "send.html": "gonder",
@@ -298,12 +300,14 @@
   };
   // Hiçbir izin eşleşmediğinde yönlendirilecek ilk uygun sayfayı bulmak için
   // taranan sıra (anahtar -> o izne ait varsayılan sayfa).
-  var SAYFA_IZIN_SIRASI = ["hesapla","urunBul","sepet","gonder","musteriBul","islemGecmisi",
+  // 07.12.2026: Ana Sayfa (yeni arayüzün girişi) EN BAŞTA — kısıtlı hesap eskiden ilk "hesapla" iznine,
+  // yani eski calc.html'e düşüyordu.
+  var SAYFA_IZIN_SIRASI = ["anaSayfa","sepet","hesapla","urunBul","gonder","musteriBul","islemGecmisi",
     "raporlar","satisListesi","hareketler","ziyaret","takipGerekenler","vadeTakip",
-    "maasHesaplama","avansTakibi","odenebilirKomisyon","anaSayfa","kmTakip","bildirimler",
+    "maasHesaplama","avansTakibi","odenebilirKomisyon","kmTakip","bildirimler",
     "markaKarsilastirma"];
   var SAYFA_IZIN_DOSYA = {
-    hesapla:"calc.html", urunBul:"product.html", sepet:"cart.html", gonder:"send.html",
+    hesapla:"cart.html", urunBul:"cart.html", sepet:"cart.html", gonder:"send.html",
     musteriBul:"customer.html", islemGecmisi:"gecmis.html", raporlar:"raporlar.html",
     satisListesi:"satis-listesi.html", hareketler:"hareketler.html", ziyaret:"ziyaret.html",
     takipGerekenler:"takip-gerekenler.html", vadeTakip:"vade-takip.html",
