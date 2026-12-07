@@ -1,5 +1,5 @@
 /*
-  metin-belge.js — TKP.07.12.26-12:08.1764
+  metin-belge.js — TKP.07.12.26-12:15.1765
   ======================================
   📝 METİN İLE GÖNDERİM (07.12.2026, Abdullah onayı — "B" düzeni + kapanış, akış görseli onaylandı)
 
@@ -184,8 +184,8 @@ var MetinBelge = (function(){
   }
   function whatsappGonder(o, metin){
     if(!kanalVar("whatsapp")){ if(typeof kanalIzniVarMi === "function") kanalIzniVarMi("whatsapp", true); return; }
-    var tel = String(o.telefon || "").replace(/[^0-9]/g, "");
-    if(tel.length === 10) tel = "90" + tel; else if(tel.length === 11 && tel.charAt(0) === "0") tel = "9" + tel;
+    // geçersiz numara → numarasız açılır, WhatsApp kişi seçtirir (ortak-yardimci.js whatsappNumarasi)
+    var tel = typeof whatsappNumarasi === "function" ? whatsappNumarasi(o.telefon) : "";
     var url = tel ? "https://wa.me/" + tel + "?text=" + encodeURIComponent(metin) : "https://api.whatsapp.com/send?text=" + encodeURIComponent(metin);
     window.open(url, "_blank");
   }

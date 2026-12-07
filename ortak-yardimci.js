@@ -1,5 +1,5 @@
 /*
-  ortak-yardimci.js — VERSİYON: TKP.07.12.26-11:08.1761
+  ortak-yardimci.js — VERSİYON: TKP.07.12.26-12:15.1765
   ==============================================================
   Sayfaların ortak kullandığı küçük yardımcı fonksiyonlar — TEK KAYNAK.
 
@@ -64,4 +64,20 @@ function cariSatirHTML(kod, isim, sehir){
     + "<span class='cari-ayrac'> - </span>"
     + "<span class='cari-isim'>" + htmlEsc(isim||"") + "</span>"
     + (sehir ? "<span class='cari-ayrac'> - </span><span class='cari-sehir'>" + htmlEsc(sehir) + "</span>" : "");
+}
+
+// 07.12.2026: WhatsApp (wa.me) için telefon doğrulama. Kartta "444 555 666 777 888" gibi geçersiz/örnek numara
+// varsa WhatsApp "geçerli bir telefon numarası değil" hatası veriyordu. Geçerli değilse "" döner → çağıran
+// numarasız açar (WhatsApp kişi seçtirir). TR: 05xx…/5xx…/905xx… ve sabit hat 90[2-4]…; yabancı: + veya 00 ile 8–15 hane.
+function whatsappNumarasi(ham){
+  var r = String(ham || "").trim();
+  if(!r) return "";
+  var yabanci = /^(\+|00)/.test(r);
+  var d = r.replace(/[^0-9]/g, "");
+  if(/^00/.test(r)) d = d.slice(2);
+  if(d.length === 10 && d.charAt(0) !== "0") d = "90" + d;
+  else if(d.length === 11 && d.charAt(0) === "0") d = "9" + d;
+  if(/^90[2-5]\d{9}$/.test(d)) return d;
+  if(yabanci && d.indexOf("90") !== 0 && d.length >= 8 && d.length <= 15 && !/^(\d)\1+$/.test(d)) return d;
+  return "";
 }
