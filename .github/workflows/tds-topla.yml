@@ -1,0 +1,66 @@
+name: Weicon TDS Sayfalarını Topla
+
+# 07.12.2026 (Abdullah onayı): TDS tuşunun ürünün PDF'ini doğrudan açabilmesi için
+# Weicon Türkçe "Teknik veri sayfası" indirme merkezinin sayfaları okunur.
+# Sitede hiçbir şey değiştirilmez, yalnızca okunur. PDF'ler indirilmez.
+# 1. adım: ham sayfalar geçici "tds-ham" dalına konur (main'e girmez),
+# PDF bağlantı yapısı incelendikten sonra bu dal silinir.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tds-topla.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tds-topla
+  cancel-in-progress: false
+
+jobs:
+  topla:
+    name: TDS sayfalarını oku
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ADRES: "https://www.weicon.com.tr/download-center?filterTypes=technicalDataSheet&filterLanguages=e719361010384f7989a939cac708cbc3"
+      TARAYICI: "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36"
+    steps:
+      - name: Sayfaları indir
+        run: |
+          set -u
+          mkdir -p ham
+          : > ham/gorulen.txt
+          for p in $(seq 1 80); do
+            dosya="ham/sayfa-$(printf '%02d' "$p").html"
+            kod=$(curl -sS -L --max-time 60 -A "$TARAYICI" -H "Accept-Language: tr-TR,tr;q=0.9" \
+                  -o "$dosya" -w "%{http_code}" "$ADRES&p=$p" || echo "000")
+            boy=$(wc -c < "$dosya" 2>/dev/null || echo 0)
+            # Sayfadaki bağlantılardan indirme/pdf/medya olanları ayıkla
+            grep -oiE 'href="[^"]*"' "$dosya" | sed -E 's/^href="//; s/"$//' \
+              | grep -iE 'pdf|download|media|document' | sort -u > "ham/linkler-$(printf '%02d' "$p").txt" || true
+            yeni=$(comm -23 "ham/linkler-$(printf '%02d' "$p").txt" <(sort -u ham/gorulen.txt) | wc -l)
+            echo "sayfa $p: HTTP $kod, $boy bayt, yeni bağlantı $yeni"
+            echo "$p $kod $boy $yeni" >> ham/ozet.txt
+            cat "ham/linkler-$(printf '%02d' "$p").txt" >> ham/gorulen.txt
+            if [ "$kod" != "200" ] || [ "$yeni" -eq 0 ]; then
+              echo "Durdu: sayfa $p"
+              break
+            fi
+            sleep 2
+          done
+          sort -u ham/gorulen.txt -o ham/tum-linkler.txt
+          echo "Toplam benzersiz bağlantı: $(wc -l < ham/tum-linkler.txt)"
+
+      - name: Geçici "tds-ham" dalına kaydet
+        run: |
+          cd ham
+          git init -q -b tds-ham
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "TDS ham sayfaları ($(date -u +%F))"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tds-ham
