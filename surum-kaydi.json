@@ -3,21 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-17:58.1774",
-    "timestamp": "2026-12-07T17:58:00+03:00",
+    "id": "TKP.07.12.26-18:52.1775",
+    "timestamp": "2026-12-07T18:52:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Üst şerit tuşlarına içte beyaz ikinci çizgi (A)",
-    "summary": "Üst şerit tuşları ve turuncu sayfa tuşu ile Ana Sayfa Menü tuşuna, tuş renginde kenarın hemen içinde ince beyaz ikinci çizgi eklendi. Düz tasarım, renkler, ölçüler ve yerleşim değişmedi.",
+    "title": "Üst şerit tuş etiketleri, BİM → Bilgi, Ana Sayfa Menü hizası",
+    "summary": "Menü, Geri, Beklet ve Kapat tuşlarına ikonun altında etiket eklendi (pasifte gri). \"BİM\" tuşunun adı \"Bilgi\" oldu. Ana Sayfa Menü tuşu İş Takip paneline yaklaştı (8px) ve panelle aynı boy (70px) oldu.",
     "changedFiles": [
       "ust-bar-b2.css",
       "home-anasayfa-style.css",
-      "ust-bar-davranis.js"
+      "ust-bar-davranis.js",
+      "customer-add.html"
     ],
-    "version": "TKP.07.12.26-17:58.1774",
+    "version": "TKP.07.12.26-18:52.1775",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-18:52.1775",
+      "timestamp": "2026-12-07T18:52:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Üst şerit tuş etiketleri, BİM → Bilgi, Ana Sayfa Menü hizası",
+      "summary": "Menü, Geri, Beklet ve Kapat tuşlarına ikonun altında etiket eklendi (pasifte gri). \"BİM\" tuşunun adı \"Bilgi\" oldu. Ana Sayfa Menü tuşu İş Takip paneline yaklaştı (8px) ve panelle aynı boy (70px) oldu.",
+      "changedFiles": [
+        "ust-bar-b2.css",
+        "home-anasayfa-style.css",
+        "ust-bar-davranis.js",
+        "customer-add.html"
+      ]
+    },
     {
       "id": "TKP.07.12.26-17:58.1774",
       "timestamp": "2026-12-07T17:58:00+03:00",
