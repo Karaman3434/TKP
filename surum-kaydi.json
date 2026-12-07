@@ -3,26 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-15:33.1768",
-    "timestamp": "2026-12-07T15:33:00+03:00",
+    "id": "TKP.07.12.26-15:47.1769",
+    "timestamp": "2026-12-07T15:47:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "📤 Tek Gönder penceresi: ne gönderilsin (PNG Tablo / PDF / Metin / Kopyala) → nereden (WhatsApp / Mail)",
-    "summary": "Gönder'e basınca tek pencere açılır: müşterisiz gönderimde önce işlem türü, sonra ne gönderileceği (PNG Tablo, PDF, Metin, Kopyala) ve nereden (WhatsApp, Mail). PNG ve PDF paylaş ekranıyla, Metin önce görünüp düzeltilerek seçilen kanala gider; Kopyala metni panoya alır. Gönder sayfasında PDF tablolu belge PDF'idir, müşterisiz sepette düz metin PDF. Yönetici paneline 'Gönderilecek Belge Türleri' grubu eklendi (PNG Tablo / PDF / Metin / Kopyala, kişiye göre, varsayılan açık); kapalı seçenek pencerede görünmez. Eski İşlem Hareket popup'ı ve Metin modu düğmesi kaldırıldı.",
+    "title": "Üst şerit: tuşlar %10 daha yüksek, turuncu sayfa kutusu %20 daha dar",
+    "summary": "Üst şeritteki Menü, Geri, Beklet, Kapat, BİM, Gönder tuşları ve turuncu sayfa kutusu %10 daha yüksek (50 → 55px). Turuncu kutu %20 daraldı; açılan yer Menü/Geri/Beklet/Kapat tuşlarına eşit dağıldı (412px telefonda 52 → 61px). Tüm sayfalarda geçerli.",
     "changedFiles": [
-      "gonder-secim.js",
-      "metin-belge.js",
-      "send.html",
-      "send-render.js",
-      "cart.html",
-      "cart-render.js",
-      "cart-style.css",
-      "cihaz-kullanici-render.js"
+      "ust-bar-b2.css",
+      "ust-bar-davranis.js"
     ],
-    "version": "TKP.07.12.26-15:33.1768",
+    "version": "TKP.07.12.26-15:47.1769",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-15:47.1769",
+      "timestamp": "2026-12-07T15:47:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Üst şerit: tuşlar %10 daha yüksek, turuncu sayfa kutusu %20 daha dar",
+      "summary": "Üst şeritteki Menü, Geri, Beklet, Kapat, BİM, Gönder tuşları ve turuncu sayfa kutusu %10 daha yüksek (50 → 55px). Turuncu kutu %20 daraldı; açılan yer Menü/Geri/Beklet/Kapat tuşlarına eşit dağıldı (412px telefonda 52 → 61px). Tüm sayfalarda geçerli.",
+      "changedFiles": [
+        "ust-bar-b2.css",
+        "ust-bar-davranis.js"
+      ]
+    },
     {
       "id": "TKP.07.12.26-15:33.1768",
       "timestamp": "2026-12-07T15:33:00+03:00",
