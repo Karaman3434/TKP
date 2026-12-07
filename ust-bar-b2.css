@@ -274,3 +274,24 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn:disabled{border-radius:1
 html body:not(:has(.as-sayfa)) main.sayfa{padding-top:12px!important;}
 html body:not(:has(.as-sayfa)) main.sayfa > :first-child{margin-top:0!important;}
 html body:not(:has(.as-sayfa)) main.sayfa > .gonder-kutu:first-child{padding-top:0!important;}
+/* 07.12.2026 — ABDULLAH ONAYI (E1): 1. sıra tuşlarda etiket tuşun İÇİNDE, ikonun altında
+   (Ana Sayfa Menü tuşuyla aynı stil). Pasif tuşta etiket de gri. Tuş boyu/yerleşim aynı. */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn:is(.ub-btn--menu,.ub-btn--geri,.ub-btn--bekle,.ub-btn--kapat){
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;line-height:1!important;padding:0 0 15px!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn:is(.ub-btn--menu,.ub-btn--geri,.ub-btn--bekle,.ub-btn--kapat)::after{
+  display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:8px!important;text-align:center!important;
+  font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif!important;
+  font-size:11.5px!important;font-weight:800!important;line-height:1!important;
+  letter-spacing:.2px!important;color:inherit!important;white-space:nowrap!important;
+}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--menu::after{content:"Menü"!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--geri::after{content:"Geri"!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle::after{content:"Beklet"!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kapat::after{content:"Kapat"!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--geri{font-size:24px!important;padding-bottom:0!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kapat{font-size:17px!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--menu .ub-cizgiler{transform:scale(.85);}
+/* 07.12.2026 — ABDULLAH ONAYI: "BİM" tuşunun adı "Bilgi" */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bilgi::after{content:"Bilgi"!important;}

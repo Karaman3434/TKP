@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.07.12.26-17:58.1774 */
+/* home-anasayfa-style.css — TKP.07.12.26-18:52.1775 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -1044,3 +1044,11 @@ body:has(.as-sayfa) .app-ust-sabit .ub-logo{
   background:#f3f8ff!important;
   box-shadow:none!important;
 }
+
+/* 07.12.2026 — ABDULLAH ONAYI: Ana Sayfa Menü tuşu İş Takip paneline yakın (8px) ve panel ile aynı boy (70px).
+   Kenarlar alttaki tarih paneliyle hizalı. */
+body:has(.as-sayfa) .app-ust-sabit .ub-bar{gap:8px!important;padding:10px 6px 12px!important;}
+body:has(.as-sayfa) .app-ust-sabit .ub-grup{padding:0!important;align-self:stretch!important;}
+body:has(.as-sayfa) .app-ust-sabit .ub-tus-kutu{height:70px!important;flex:0 0 70px!important;}
+body:has(.as-sayfa) .app-ust-sabit #btnAsMenuAc{height:70px!important;width:70px!important;}
+body:has(.as-sayfa) .app-ust-sabit .ub-logo{margin-left:0!important;}
