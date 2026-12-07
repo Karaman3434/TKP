@@ -3,23 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-01:08.1760",
-    "timestamp": "2026-12-07T01:08:00+03:00",
+    "id": "TKP.07.12.26-11:08.1761",
+    "timestamp": "2026-12-07T11:08:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Müşteri Fatura ve Ödeme Takip yeni tasarım; boştaki tuşun etiketi kaldırıldı",
-    "summary": "Müşteri Fatura ve Ödeme Takip sayfası Ürün Geçmişi / İşlem Geçmişi ile aynı yeni tasarıma geçti: üstte müşteri kartı, 'FATURA VE ÖDEME TAKİP · N fatura' başlığı, lacivert özet kartı (açık fatura sayısı, KDV dahil açık bakiye EURO ve ≈ TL, vade günü, gecikmiş sayısı), KDV/kur notu, renkli durum şeritleri ve kart biçiminde fatura satırları. Ödeme notu, vade uzatma, ödendi işaretleme, açıklama ve Sil aynen çalışır. Müşteri İşlemleri penceresinde işlevi olmayan 'Ziyaret ve Ödeme Takip' tuşunun etiketi ve ikonu kaldırıldı (boş tuş).",
+    "title": "Gönderim kanalları izni: WhatsApp ve mail açılıp kapatılabilir",
+    "summary": "Yönetici paneli (Cihazlar ve Kullanıcılar › İzinler) yeni '📨 Gönderim Kanalları' bölümü: 'WhatsApp ile gönderebilsin' ve 'Mail ile gönderebilsin'. Varsayılan açık. Kapatılan kanalın tuşu Gönder sayfasında gizlenir, kanal seçim penceresinde görünmez; yeni mail, zincir mail cevapla, WhatsApp önizleme/gönder ve müşterisiz hızlı WhatsApp gönderimi uyarı verip durur.",
     "changedFiles": [
-      "customer-detail.html",
-      "detail-render.js",
-      "detail-style.css",
-      "odeme-vade-ui.js",
-      "musteri-pencere.js"
+      "cihaz-kullanici-render.js",
+      "ortak-yardimci.js",
+      "send-render.js",
+      "cart-render.js"
     ],
-    "version": "TKP.07.12.26-01:08.1760",
+    "version": "TKP.07.12.26-11:08.1761",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-11:08.1761",
+      "timestamp": "2026-12-07T11:08:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Gönderim kanalları izni: WhatsApp ve mail açılıp kapatılabilir",
+      "summary": "Yönetici paneli (Cihazlar ve Kullanıcılar › İzinler) yeni '📨 Gönderim Kanalları' bölümü: 'WhatsApp ile gönderebilsin' ve 'Mail ile gönderebilsin'. Varsayılan açık. Kapatılan kanalın tuşu Gönder sayfasında gizlenir, kanal seçim penceresinde görünmez; yeni mail, zincir mail cevapla, WhatsApp önizleme/gönder ve müşterisiz hızlı WhatsApp gönderimi uyarı verip durur.",
+      "changedFiles": [
+        "cihaz-kullanici-render.js",
+        "ortak-yardimci.js",
+        "send-render.js",
+        "cart-render.js"
+      ]
+    },
     {
       "id": "TKP.07.12.26-01:08.1760",
       "timestamp": "2026-12-07T01:08:00+03:00",
