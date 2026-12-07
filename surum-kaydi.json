@@ -3,21 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-12:15.1765",
-    "timestamp": "2026-12-07T12:15:00+03:00",
+    "id": "TKP.07.12.26-13:28.1766",
+    "timestamp": "2026-12-07T13:28:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "WhatsApp: geçersiz telefon numarasında kişi seçimiyle açılır",
-    "summary": "Müşteri kartındaki yetkili telefonu geçersizse (örn. 444 555 666 777 888) WhatsApp 'geçerli bir telefon numarası değil' hatası veriyordu. Artık numara doğrulanır (TR cep/sabit hat veya + / 00 ile yazılmış yabancı numara); geçerli değilse WhatsApp numarasız açılır ve kişi seçilir. Metin gönderimi ve metin tabanlı WhatsApp gönderiminde geçerli.",
+    "title": "Müşterisiz hızlı gönderimde Metin sayfası varsayılan olarak açılır",
+    "summary": "Sepette müşteri seçmeden Gönder'e basıp işlem türü seçildiğinde kullanıcılar doğrudan WhatsApp görseline gidiyordu; Metin modu elle açılması gereken bir düğmeydi. Artık Metin izni olan herkes için varsayılan açık: işlem türü seçilince Metin sayfası (Kopyala / WhatsApp / Mail / PDF) gelir. WhatsApp görseli isteyen düğmeye dokunup moda geçer.",
     "changedFiles": [
-      "ortak-yardimci.js",
-      "metin-belge.js",
-      "send-render.js"
+      "cart-render.js",
+      "cart.html"
     ],
-    "version": "TKP.07.12.26-12:15.1765",
+    "version": "TKP.07.12.26-13:28.1766",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-13:28.1766",
+      "timestamp": "2026-12-07T13:28:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Müşterisiz hızlı gönderimde Metin sayfası varsayılan olarak açılır",
+      "summary": "Sepette müşteri seçmeden Gönder'e basıp işlem türü seçildiğinde kullanıcılar doğrudan WhatsApp görseline gidiyordu; Metin modu elle açılması gereken bir düğmeydi. Artık Metin izni olan herkes için varsayılan açık: işlem türü seçilince Metin sayfası (Kopyala / WhatsApp / Mail / PDF) gelir. WhatsApp görseli isteyen düğmeye dokunup moda geçer.",
+      "changedFiles": [
+        "cart-render.js",
+        "cart.html"
+      ]
+    },
     {
       "id": "TKP.07.12.26-12:15.1765",
       "timestamp": "2026-12-07T12:15:00+03:00",
