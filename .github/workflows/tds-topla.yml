@@ -63,6 +63,9 @@ jobs:
           sort -u ham/gorulen.txt -o ham/tum-linkler.txt
           echo "Toplam benzersiz bağlantı: $(wc -l < ham/tum-linkler.txt)"
 
+      - name: Eski geçici "tds-ham" dalını sil
+        run: git push origin --delete tds-ham 2>/dev/null || echo "tds-ham dalı yok."
+
       - name: Listeyi ayıkla
         run: python3 -I .github/scripts/tds-ayikla.py ham tds-listesi.json
 
