@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.07.12.26-16:44.1772 */
+/* home-anasayfa-style.css — TKP.07.12.26-17:58.1774 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -1020,14 +1020,14 @@ body:has(.as-sayfa) .app-ust-sabit .ub-logo img {
 .as-tak-btn { cursor: default; pointer-events: none; }
 
 
-/* ===== 07.12.2026 — ABDULLAH ONAYI: ANA SAYFA ÜST KISMI 2B (seçenek A) =====
-   Diğer sayfalardaki "2B · Cam + 3D kenar" tuşlarıyla aynı dil:
-   - Menü tuşu: lacivert parlak cam + 3D alt kenar, basınca aşağı iner.
-   - İş Takip logo paneli: beyaz parlak cam + açık mavi 3D alt kenar.
-   - Dış beyaz zemin ve ince mavi çerçeveler kaldırıldı.
-   Yerleşim, işlevler ve logo görseli değişmedi. color-mix kullanılmadı (eski iOS). */
+/* ===== 07.12.2026 — ABDULLAH ONAYI: ANA SAYFA ÜST KISMI DÜZ TASARIM =====
+   İlk hâli 2B (cam + 3D kenar, seçenek A) idi; aynı gün 3D kaldırıldı, standart düz tasarım.
+   - Menü tuşu: düz lacivert (diğer sayfalardaki Menü ile aynı renk).
+   - İş Takip logo paneli: düz beyaz-açık mavi zemin, ince mavi kenar; gölge/3D yok.
+   - Dış beyaz zemin ve eski çerçeveler kaldırıldı.
+   - Üst şerit ile altındaki satır arası diğer sayfalarla aynı: 12px. */
 body:has(.as-sayfa) .app-ust-sabit .ub-bar{
-  margin-bottom:8px!important;
+  margin-bottom:0!important;padding-bottom:12px!important;
   background:transparent!important;border:0!important;box-shadow:none!important;
 }
 body:has(.as-sayfa) .app-ust-sabit .ub-grup,
@@ -1035,25 +1035,12 @@ body:has(.as-sayfa) .app-ust-sabit .ub-grup .ub-tus-kutu{
   background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;
 }
 body:has(.as-sayfa) .app-ust-sabit .ub-btn--menu{
-  --u:#3a6fd8;--o:#14358a;--k:#0b2363;
-  background:
-    radial-gradient(130% 75% at 50% -12%,rgba(255,255,255,.62) 0 34%,rgba(255,255,255,.18) 52%,rgba(255,255,255,0) 64%),
-    radial-gradient(70% 45% at 50% 112%,rgba(255,255,255,.38),rgba(255,255,255,0) 70%),
-    linear-gradient(180deg,var(--u),var(--o) 62%,var(--k))!important;
-  border:0!important;border-radius:16px!important;
-  box-shadow:0 5px 0 var(--k),0 9px 14px rgba(10,30,70,.22),inset 0 0 0 1.5px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.18)!important;
-  text-shadow:0 1px 2px rgba(0,0,0,.35)!important;
-  transition:transform .08s,box-shadow .08s!important;
+  background:#14358a!important;border:0!important;border-radius:16px!important;
+  box-shadow:inset 0 0 0 2px #14358a,inset 0 0 0 3.5px rgba(255,255,255,.85)!important;text-shadow:none!important;transition:filter .08s!important;
 }
-body:has(.as-sayfa) .app-ust-sabit .ub-btn--menu .ub-cizgiler span{filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));}
-body:has(.as-sayfa) .app-ust-sabit .ub-btn--menu:active{
-  transform:translateY(3px)!important;
-  box-shadow:0 2px 0 var(--k),0 4px 8px rgba(10,30,70,.18),inset 0 0 0 1.5px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.18)!important;
-}
+body:has(.as-sayfa) .app-ust-sabit .ub-btn--menu:active{filter:brightness(.9)!important;}
 body:has(.as-sayfa) .app-ust-sabit .ub-logo{
-  border:0!important;border-radius:16px!important;
-  background:
-    radial-gradient(130% 70% at 50% -15%,rgba(255,255,255,.95) 0 38%,rgba(255,255,255,0) 66%),
-    linear-gradient(180deg,#ffffff,#e6f0ff 60%,#cfe0fb)!important;
-  box-shadow:0 5px 0 #7fa6e6,0 9px 14px rgba(10,30,70,.18),inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 -3px 6px rgba(30,80,170,.12)!important;
+  border:1.5px solid #a9c6f2!important;border-radius:16px!important;
+  background:#f3f8ff!important;
+  box-shadow:none!important;
 }
