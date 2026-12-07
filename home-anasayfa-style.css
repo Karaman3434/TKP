@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.07.12.26-18:52.1775 */
+/* home-anasayfa-style.css — TKP.07.12.26-21:40.1777 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -1049,6 +1049,15 @@ body:has(.as-sayfa) .app-ust-sabit .ub-logo{
    Kenarlar alttaki tarih paneliyle hizalı. */
 body:has(.as-sayfa) .app-ust-sabit .ub-bar{gap:8px!important;padding:10px 6px 12px!important;}
 body:has(.as-sayfa) .app-ust-sabit .ub-grup{padding:0!important;align-self:stretch!important;}
-body:has(.as-sayfa) .app-ust-sabit .ub-tus-kutu{height:70px!important;flex:0 0 70px!important;}
-body:has(.as-sayfa) .app-ust-sabit #btnAsMenuAc{height:70px!important;width:70px!important;}
+body:has(.as-sayfa) .app-ust-sabit .ub-tus-kutu{height:70px!important;flex:0 0 84px!important;}
+body:has(.as-sayfa) .app-ust-sabit #btnAsMenuAc{height:70px!important;width:84px!important;}
 body:has(.as-sayfa) .app-ust-sabit .ub-logo{margin-left:0!important;}
+
+/* 07.12.2026 — ABDULLAH ONAYI (seçenek B):
+   - Menü tuşu yatayda %20 geniş (70 → 84px); İş Takip paneli kalan yeri doldurur (kenarlar hizalı).
+   - Tarih + kur paneli yüksekliği %20 arttı (40 → 48px).
+   - Yer açmak için: BUGÜN şeridi %10 (53 → 48px), "Ayın bitmesine" şeridi %10 (38 → 34px) kısaldı. */
+html body main.as-sayfa .as-tarih-satir .tp-panel{min-height:48px!important;box-sizing:border-box!important;}
+html body main.as-sayfa .ht-ozet{height:48px!important;padding:3px!important;}
+html body main.as-sayfa .ht-ozet > *{padding-top:4px!important;padding-bottom:4px!important;}
+html body main.as-sayfa .ht-kalan-serit{height:34px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important;}
