@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.04.12.26-18:16.1717
+  cart-render.js — TKP.07.12.26-11:08.1761
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1143,6 +1143,7 @@ function musterisizHareketPopupKonumla(){
   popup.style.setProperty("--hareket-ok-sol", okSol + "px");
 }
 function musterisizOnizlemeAc(){
+  if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi("whatsapp", true)) return;   // 07.12.2026: panel izni
   try{
     var kur = aktifKuruOku();
     var kdv = CartData.kdvOku();
@@ -1275,6 +1276,7 @@ function gorselDikeyOrtala(el, tuvalY){
   }catch(e){}
 }
 function musterisizTabloGonder(kanal){
+  if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi(kanal, true)) return;
   try{
     html2canvasYukle(function(){
       if(typeof html2canvas === "undefined"){

@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.03.12.26-14:23.1693
+  send-render.js — TKP.07.12.26-11:08.1761
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -891,6 +891,7 @@ function sendIslemiKaydet(){
 }
 
 function mailOnizlemeAc(){
+  if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi("mail", true)) return;
   try{
     var g = gonderBaglam;
     var konu = mailKonuOlustur();
@@ -906,6 +907,7 @@ function mailOnizlemeAc(){
 }
 
 function whatsappOnizlemeAc(){
+  if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi("whatsapp", true)) return;
   try{
     var g = gonderBaglam;
     document.getElementById("whatsappOnizlemeAlici").value = document.getElementById("gonderTelefon").value.trim() || "(telefon girilmemiş)";
@@ -1033,6 +1035,7 @@ function mailUygulamasiniAcmayiDene(){
   }catch(e){}
 }
 function zinciriCevaplaKopyala(){
+  if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi("mail", true)) return;
   try{
     html2canvasYukle(function(){
       try{
@@ -1102,7 +1105,16 @@ function gonderimKanaliniKaydet(kanal){
   }catch(e){ console.error("Gönderim kanalı kaydedilemedi:", e); }
 }
 
+// 07.12.2026 (Abdullah isteği): panelde kapatılan kanalın (Gönderim Kanalları izni) tuşu iletişim
+// panelinde gizlenir; izinler sayfa açılışından sonra çözülebildiği için panel her açılışta yeniden bakar.
+function kanalTuslariniGuncelle(){
+  if(typeof kanalIzniVarMi !== "function") return;
+  var wa = document.getElementById("btnUstWhatsapp"), mb = document.getElementById("btnUstMail");
+  if(wa) wa.style.display = kanalIzniVarMi("whatsapp") ? "" : "none";
+  if(mb) (mb.closest(".iletisim-secenek-mail-sarmal") || mb).style.display = kanalIzniVarMi("mail") ? "" : "none";
+}
 function gonderTiklandi(kanal, ozelKonu){
+  if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi(kanal, true)) return;   // 07.12.2026: panel izni
   try{
     gonderimKanaliniKaydet(kanal);
     // Gönderim tetiklenince artık HİÇBİR ŞEY silinmiyor — mail/WhatsApp
@@ -1597,11 +1609,15 @@ document.addEventListener("DOMContentLoaded", function(){
     if(acik("tabloSadeceOverlay") || acik("pdfSecenekPopover")) return;
     if(typeof gonderTiklandi !== "function" || !gonderBaglam){ hataGoster("Paylaşım içeriği hazır değil."); return; }
     var eski=document.getElementById("gonderKanalSecPopup");if(eski){eski.remove();return;}
+    var mailIzin = typeof kanalIzniVarMi !== "function" || kanalIzniVarMi("mail"), waIzin = typeof kanalIzniVarMi !== "function" || kanalIzniVarMi("whatsapp");
+    if(!mailIzin && !waIzin){ hataGoster("WhatsApp ve mail ile gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Gönderim Kanalları bölümünden açabilir."); return; }
     var btn=gonderUstTusu(),r=btn?btn.getBoundingClientRect():{bottom:100,left:10,width:100};
     var pop=document.createElement("div");pop.id="gonderKanalSecPopup";
     pop.style.cssText="position:fixed;z-index:100000;left:12px;right:12px;top:"+Math.round(Math.min(r.bottom+10,window.innerHeight-260))+"px;background:#fff;border:2px solid #2c6498;border-radius:14px;padding:12px;box-shadow:0 6px 22px rgba(0,0,0,.24);box-sizing:border-box;font-family:Arial,sans-serif;color:#173a78;";
     pop.innerHTML="<div style='font-weight:800;font-size:16px;margin:0 0 10px;'>Gönderim kanalını seç</div><div style='display:flex;gap:10px;'><button type='button' id='gonderKanalMail' style='flex:1;padding:14px 10px;border:0;border-radius:10px;background:#1769aa;color:white;font-weight:800;font-size:16px;'>✉ Mail</button><button type='button' id='gonderKanalWhatsApp' style='flex:1;padding:14px 10px;border:0;border-radius:10px;background:#168a49;color:white;font-weight:800;font-size:16px;'>WhatsApp</button></div><button type='button' id='gonderKanalVazgec' style='display:block;width:100%;margin-top:9px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:#f1f5f9;color:#334155;font-weight:700;'>Vazgeç</button>";
     document.body.appendChild(pop);
+    if(!mailIzin) document.getElementById("gonderKanalMail").style.display = "none";
+    if(!waIzin) document.getElementById("gonderKanalWhatsApp").style.display = "none";
     document.getElementById("gonderKanalMail").onclick=function(){
       pop.remove();
       var alt=document.getElementById("gonderMailAltSecenekPopup");if(alt){alt.remove();return;}
@@ -1727,6 +1743,7 @@ document.addEventListener("DOMContentLoaded", function(){
     p.style.setProperty("--ok-sol", Math.max(10, Math.min(w - 22, r.left + r.width / 2 - sol - 6)) + "px");
   }
   function iletisimAcilirAc(){
+    kanalTuslariniGuncelle();
     document.getElementById("iletisimSheetOverlay").hidden = false;
     document.body.classList.add("as-drawer-kilit");
     iletisimPaneliKonumla();
@@ -1834,6 +1851,7 @@ document.addEventListener("DOMContentLoaded", function(){
     }
   });
   document.getElementById("btnUstWhatsapp").onclick = function(){ iletisimSheetiniKapat(); whatsappOnizlemeAc(); };
+  kanalTuslariniGuncelle();
   document.getElementById("btnUstTablo").onclick = function(){ iletisimSheetiniKapat(); tabloSadeceOnizlemeAc(); };
 
   // PDF DÜĞMESİ (19.10.2026, Abdullah onayı — mockup_h) — Mail düğmesiyle

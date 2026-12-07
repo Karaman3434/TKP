@@ -1,5 +1,5 @@
 /*
-  ortak-yardimci.js — VERSİYON: TKP.05.12.26-21:00.1725
+  ortak-yardimci.js — VERSİYON: TKP.07.12.26-11:08.1761
   ==============================================================
   Sayfaların ortak kullandığı küçük yardımcı fonksiyonlar — TEK KAYNAK.
 
@@ -33,6 +33,17 @@ function kayitYetkisiYok(anahtar, isAdi){
     hataGoster((isAdi || "Bu işlem") + " için yetkiniz yok. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kayıt Yetkileri bölümünden açabilir.");
     return true;
   }catch(e){ return false; }
+}
+
+// GÖNDERİM KANALI İZNİ (07.12.2026, Abdullah isteği): yönetici panelindeki "📨 Gönderim Kanalları"
+// kutuları. kanal: "whatsapp" | "mail". Tanımsız = açık (izinVarMi). uyar true ise kapalıyken uyarı gösterir.
+function kanalIzniVarMi(kanal, uyar){
+  try{
+    var anahtar = kanal === "whatsapp" ? "whatsappGonder" : "mailGonder";
+    if(typeof izinVarMi !== "function" || izinVarMi(anahtar)) return true;
+    if(uyar) hataGoster((kanal === "whatsapp" ? "WhatsApp" : "Mail") + " ile gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Gönderim Kanalları bölümünden açabilir.");
+    return false;
+  }catch(e){ return true; }
 }
 
 // #gunTarihi öğesine bugünün tarihini yazar: "Cuma, 5 Aralık 2026".
