@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="belge-urun-kart.css?v=TKP.06.12.26-17:12.1739">
 <link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
 <link rel="stylesheet" href="tarih-panel-ortak.css?v=TKP.05.12.26-23:50.1729">
-<link rel="stylesheet" href="cart-style.css?v=TKP.06.12.26-17:22.1741">
+<link rel="stylesheet" href="cart-style.css?v=TKP.07.12.26-12:01.1763">
 <link rel="stylesheet" href="detail-style.css?v=TKP.07.12.26-01:08.1760">
 <!-- YENİ (12.10.2026, Abdullah onayı) — Belge Önizleme'de onaylanan açık
      gri zemin + türe-özel rozet renk tasarımı Sepet tablosuna taşındı.
@@ -408,6 +408,9 @@
         <span class="musterisiz-hareket-ad" data-tip-tam="numune">NUMUNE</span>
       </button>
       </div>
+      <!-- 📝 METİN (07.12.2026, Abdullah onayı): açıkken seçilen işlem türüyle WhatsApp görseli yerine düz metin
+           penceresi açılır (Kopyala / WhatsApp / Mail / PDF). İzin: metinGonder. Bkz. metin-belge.js -->
+      <button type="button" class="musterisiz-metin-mod" id="musterisizMetinMod" aria-pressed="false">📝 Metin olarak hazırla <small>· önce işlem türünü seç</small></button>
     </div>
   </div>
   <div id="musterisizOnizlemeTablo" class="musterisiz-gorsel-kaynak" aria-hidden="true"></div>
@@ -473,7 +476,8 @@
 });</script>
 <script src="kur-panel.js?v=TKP.04.12.26-13:39.1711"></script>
 <script src="ortak-yardimci.js?v=TKP.07.12.26-11:08.1761"></script>
-<script src="cart-render.js?v=TKP.07.12.26-11:08.1761"></script>
+<script src="metin-belge.js?v=TKP.07.12.26-12:01.1763"></script>
+<script src="cart-render.js?v=TKP.07.12.26-12:01.1763"></script>
 <!-- EKLENDİ (03.12.2026, Abdullah onayı): Katalog (PDF) düğmesi — veri + görüntüleyici urun-arama.js'ten ÖNCE yüklenir. -->
 <script src="katalog-data.js?v=TKP.04.12.26-00:52.1705"></script>
 <script src="katalog-goruntuleyici.js?v=TKP.03.12.26-19:50.1700"></script>

@@ -1,5 +1,5 @@
 /*
-  cihaz-kullanici-render.js — VERSİYON: TKP.07.12.26-11:17.1762
+  cihaz-kullanici-render.js — VERSİYON: TKP.07.12.26-12:01.1763
   ============================================================
   "Cihazlar ve Kullanıcılar" sayfasının TEK render dosyası — eski
   cihazlar-render.js (cihaz listesi/engelleme) ve calisan-erisim-render.js
@@ -929,7 +929,8 @@ var IZIN_TANIMLARI = [
   // gönderim fonksiyonları da reddeder (ortak-yardimci.js kanalIzniVarMi).
   { grup: "📨 Gönderim Kanalları", varsayilanAcik: true, sayfalar: [
     { anahtar: "whatsappGonder", etiket: "🟢 WhatsApp ile gönderebilsin (Gönder sayfası ve müşterisiz hızlı gönder)" },
-    { anahtar: "mailGonder", etiket: "✉️ Mail ile gönderebilsin (yeni mail ve zincir mail cevapla)" }
+    { anahtar: "mailGonder", etiket: "✉️ Mail ile gönderebilsin (yeni mail ve zincir mail cevapla)" },
+    { anahtar: "metinGonder", etiket: "📝 Metin ile gönderebilsin (düz metin: Kopyala / PDF; WhatsApp ve Mail tuşları yukarıdaki izinlere bağlı)" }
   ]},
   // EKLENDİ (06.12.2026, Abdullah: "kısıtla ve aç seçeneği olsun, panelden karar veririm"):
   // kısıtlı hesabın veritabanına YAZMA yetkileri. Varsayılan KAPALI; açılmadıkça
