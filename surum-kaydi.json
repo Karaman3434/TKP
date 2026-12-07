@@ -3,19 +3,29 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-16:31.1771",
-    "timestamp": "2026-12-07T16:31:00+03:00",
+    "id": "TKP.07.12.26-16:44.1772",
+    "timestamp": "2026-12-07T16:44:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Ana Sayfa üst kısmı: Menü tuşu ve İş Takip logo paneli 2B görünüm",
-    "summary": "Ana Sayfa Menü tuşu diğer sayfalardaki parlak cam + 3D kenar görünümüne geçti; İş Takip logo paneli mavi parlak cam çerçeve ve ortada beyaz logo plakası oldu. Dış beyaz zemin ve ince çerçeveler kaldırıldı. Yerleşim ve işlevler değişmedi.",
+    "title": "Ana Sayfa İş Takip logo paneli: beyaz cam + mavi 3D kenar (A)",
+    "summary": "Ana Sayfa İş Takip logo paneli mavi çerçeve yerine beyaz parlak cam ve açık mavi 3D alt kenar görünümüne geçti (seçenek A). Menü tuşu 2B görünümünü korur.",
     "changedFiles": [
       "home-anasayfa-style.css"
     ],
-    "version": "TKP.07.12.26-16:31.1771",
+    "version": "TKP.07.12.26-16:44.1772",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-16:44.1772",
+      "timestamp": "2026-12-07T16:44:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Ana Sayfa İş Takip logo paneli: beyaz cam + mavi 3D kenar (A)",
+      "summary": "Ana Sayfa İş Takip logo paneli mavi çerçeve yerine beyaz parlak cam ve açık mavi 3D alt kenar görünümüne geçti (seçenek A). Menü tuşu 2B görünümünü korur.",
+      "changedFiles": [
+        "home-anasayfa-style.css"
+      ]
+    },
     {
       "id": "TKP.07.12.26-16:31.1771",
       "timestamp": "2026-12-07T16:31:00+03:00",
