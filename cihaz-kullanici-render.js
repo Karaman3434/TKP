@@ -1,5 +1,5 @@
 /*
-  cihaz-kullanici-render.js — VERSİYON: TKP.07.12.26-15:33.1768
+  cihaz-kullanici-render.js — VERSİYON: TKP.07.12.26-22:30.1778
   ============================================================
   "Cihazlar ve Kullanıcılar" sayfasının TEK render dosyası — eski
   cihazlar-render.js (cihaz listesi/engelleme) ve calisan-erisim-render.js
@@ -913,10 +913,12 @@ var IZIN_TANIMLARI = [
   ]},
   { grup: "🛒 Sayfası İçin İnce Ayar", varsayilanAcik: true, sayfalar: [
     { anahtar: "sepetAramaGoster", etiket: "🔍 Arama kutusu ve ürün listesini görebilsin" },
-    { anahtar: "sepetWebAc", etiket: "🌐 Ürüne dokununca WEICON sayfasını açabilsin" },
+    { anahtar: "sepetWebAc", etiket: "🌐 Ürün penceresinde \"Web Sayfası\" ile WEICON sayfasını açabilsin" },
     { anahtar: "sepetHesaplaAc", etiket: "🧮 \"H\" — Hızlı Hesapla penceresini açabilsin" },
     { anahtar: "sepetAiAc", etiket: "🤖 Ürüne uzun basınca AI Ürün Asistanı panelini açabilsin" },
-    { anahtar: "sepetKatalogAc", etiket: "📖 Katalog düğmesiyle PDF katalog sayfasını açabilsin" },
+    { anahtar: "sepetKatalogAc", etiket: "📖 Ürün penceresinde \"Katalog\" ile PDF katalog sayfasını açabilsin" },
+    // EKLENDİ (07.12.2026, Abdullah onayı): ürüne dokununca açılan pencerede TDS (teknik veri belgesi)
+    { anahtar: "sepetTdsAc", etiket: "📄 Ürün penceresinde \"TDS\" ile teknik veri belgesini açabilsin" },
     { anahtar: "sepetGonder", etiket: "✓ Kaydet / 📋 Formu Görüntüle yapabilsin" },
     // EKLENDİ (22.10.2026, Abdullah'ın isteğiyle) — "Hit Ürünler", "Yeni
     // Ürün Ekle" ve bu sayfadaki "Beklet" düğmesi ayrı ayrı kısıtlanabilsin.

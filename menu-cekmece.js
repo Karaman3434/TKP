@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.07.12.26-11:17.1762
+// menu-cekmece.js — TKP.07.12.26-22:30.1778
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -445,6 +445,26 @@ function mcKatalogYukle(){
   });
   return mcKatalogSozu;
 }
+// 07.12.2026: Ürün seçenek penceresi (urun-secenek.js) — her sayfada menü aramasından açılabilsin diye
+// gerekirse dosya burada yüklenir (sayfa kendisi yüklemediyse).
+var mcUrunSecenekSozu = null;
+function mcUrunSecenekYukle(){
+  if(typeof UrunSecenek !== "undefined") return Promise.resolve();
+  if(mcUrunSecenekSozu) return mcUrunSecenekSozu;
+  mcUrunSecenekSozu = new Promise(function(coz){
+    var s = document.createElement("script");
+    s.src = "urun-secenek.js?v=TKP.07.12.26-22:30.1778";
+    s.onload = function(){ coz(); };
+    s.onerror = function(){ mcUrunSecenekSozu = null; coz(); };
+    document.body.appendChild(s);
+  });
+  return mcUrunSecenekSozu;
+}
+function mcUrunSecenekAc(bilgi){
+  mcUrunSecenekYukle().then(function(){
+    if(typeof UrunSecenek !== "undefined") UrunSecenek.ac(bilgi);
+  });
+}
 function mcKatalogDugmesi(bilgi, katVar, idx){
   if(!katVar || bilgi.ekstra) return "";
   var e = null;
@@ -465,6 +485,9 @@ function mcUrunSonuclariniCiz(q, panel, katalogTekrar){
     });
   }
   var hesaplaVarMi = window.izinVarMi("sepetHesaplaAc");
+  // 07.12.2026 (Abdullah onayı): ürüne dokununca ÜRÜN SEÇENEK penceresi (urun-secenek.js):
+  // 🌐 Web · 📖 Katalog · 📄 TDS. Kartlardaki "📖 s.N" etiketi kaldırıldı (pencereye taşındı).
+  var secenekVarMi = webAcVarMi || katIzin || window.izinVarMi("sepetTdsAc") !== false;
   var sonuclar = ProductData.ara(q).slice(0, 8);
   if(sonuclar.length === 0){
     panel.innerHTML = "<p class='as-drawer-mini-bos'>Sonuç bulunamadı.</p>";
@@ -478,10 +501,9 @@ function mcUrunSonuclariniCiz(q, panel, katalogTekrar){
     var idx = sonuclar[i].idx;
     var bilgi = ProductData.urunBilgisi(sonuclar[i].item);
     html += "<div class='mc-kart mc-urun'>"
-      + "<div class='product-cell" + (webAcVarMi ? " product-cell--tikla" : "") + "' data-idx='" + idx + "' title='" + (webAcVarMi ? "dokununca WEICON sayfası açılır" : "") + "'>"
+      + "<div class='product-cell" + (secenekVarMi && !bilgi.ekstra ? " product-cell--tikla" : "") + "' data-idx='" + idx + "' title='" + (secenekVarMi && !bilgi.ekstra ? "dokununca Web / Katalog / TDS seçenekleri açılır" : "") + "'>"
       + "<div class='tablo-kod'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span> " + mcHtmlEsc(bilgi.berta||"-") + "</span> <span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span> " + mcHtmlEsc(bilgi.abas||"-") + "</span></div>"
       + "<div class='urun-adi'>" + mcHtmlEsc(bilgi.ad) + "</div>"
-      + mcKatalogDugmesi(bilgi, katVar, idx)
       + "</div>"
       + "<div class='urun-islem-grup'>"
       + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + " €</span>"
@@ -509,15 +531,13 @@ function mcUrunSonuclariniCiz(q, panel, katalogTekrar){
       };
     });
   }
-  if(webAcVarMi){
+  if(secenekVarMi){
     panel.querySelectorAll(".product-cell--tikla").forEach(function(td){
       td.onclick = function(){
         var realIdx = parseInt(this.getAttribute("data-idx"), 10);
         var s = sonuclar.find(function(sn){ return sn.idx===realIdx; });
         if(!s) return;
-        var bilgi = ProductData.urunBilgisi(s.item);
-        var aramaKodu = bilgi.abas || bilgi.berta || bilgi.ad;
-        window.open("https://www.weicon.com.tr/search?search=" + encodeURIComponent(aramaKodu), "_blank");
+        mcUrunSecenekAc(ProductData.urunBilgisi(s.item));
       };
     });
   }

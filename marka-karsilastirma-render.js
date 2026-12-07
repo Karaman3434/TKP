@@ -130,7 +130,9 @@ function mkBoylarHtml(weiconAdi){
   if(!tum.length) return '<div class="mk-boy-bos">Fiyat listesi yükleniyor…</div>';
   var boylar = MkUrunEslestir.bul(weiconAdi, tum);
   if(!boylar.length) return '<div class="mk-boy-bos">Bu ürün fiyat listesinde bulunamadı.</div>';
-  var katalog = mkKatalogHazir(), web = mkIzin("sepetWebAc"), hesapla = mkIzin("sepetHesaplaAc");
+  var katalog = mkKatalogHazir(), hesapla = mkIzin("sepetHesaplaAc");
+  // 07.12.2026: boya dokununca seçenek penceresi açılır — Web, Katalog veya TDS'den biri açıksa dokunulabilir
+  var web = mkIzin("sepetWebAc") || mkIzin("sepetKatalogAc") || mkIzin("sepetTdsAc");
   return '<div class="mk-boy-baslik">FİYAT LİSTESİ · ' + boylar.length + ' ürün</div><div class="mk-boy-listesi">'
     + boylar.map(function(b){
         var i = mkBoyListesi.push(b) - 1;
@@ -145,7 +147,7 @@ function mkBoylarHtml(weiconAdi){
         if(!kat) kat = '<span class="mk-kat-yok" title="Katalogda bulunamadı">—</span>';
         return '<div class="mk-boy-satir">'
           + '<div class="mk-boy-sol">' + kat + '</div>'
-          + '<div class="mk-boy-orta' + (web ? ' mk-boy-web' : '') + '" data-i="' + i + '"' + (web ? ' role="button" tabindex="0" title="WEICON sayfasında aç"' : '') + '>'
+          + '<div class="mk-boy-orta' + (web ? ' mk-boy-web' : '') + '" data-i="' + i + '"' + (web ? ' role="button" tabindex="0" title="Web / Katalog / TDS seçenekleri"' : '') + '>'
           +   '<div class="mk-boy-kod">' + htmlEsc(b.abas ? "A " + b.abas : (b.berta ? "B " + b.berta : "")) + '</div>'
           +   '<div class="mk-boy-adi">' + htmlEsc(b.ad) + '</div>'
           + '</div>'
@@ -170,7 +172,11 @@ function mkListeTiklandi(ev){
     var b = mkBoyListesi[parseInt(el.getAttribute("data-i"), 10)];
     if(!b) return;
     if(el.classList.contains("mk-kat-btn")){ KatalogGoruntuleyici.ac({ad:b.ad, berta:b.berta, abas:b.abas}); return; }
-    if(el.classList.contains("mk-boy-web")){ mkWebAc(b.abas || b.berta || b.ad); return; }
+    // 07.12.2026 (Abdullah onayı): boya dokununca Web / Katalog / TDS seçenek penceresi (urun-secenek.js)
+    if(el.classList.contains("mk-boy-web")){
+      if(typeof UrunSecenek !== "undefined" && UrunSecenek.ac(b)) return;
+      if(mkIzin("sepetWebAc")) mkWebAc(b.abas || b.berta || b.ad); return;
+    }
     if(el.classList.contains("mk-hesapla")){
       // Sepet sayfasının mevcut "?ac=hesapla&kod=" girişi (urun-arama.js) Hesapla penceresini açar
       window.location.href = "cart.html?ac=hesapla&kod=" + encodeURIComponent(b.abas || b.berta);

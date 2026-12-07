@@ -3,19 +3,45 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-21:40.1777",
-    "timestamp": "2026-12-07T21:40:00+03:00",
+    "id": "TKP.07.12.26-22:30.1778",
+    "timestamp": "2026-12-07T22:30:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Ana Sayfa: Menü tuşu genişledi, tarih paneli yükseldi",
-    "summary": "Ana Sayfa Menü tuşu %20 genişledi (İş Takip paneli kalan yeri doldurur), tarih + kur paneli %20 yükseldi; yer açmak için BUGÜN şeridi ve \"Ayın bitmesine\" şeridi %10 kısaldı.",
+    "title": "Ürüne dokununca Web / Katalog / TDS penceresi",
+    "summary": "Ürün listelerinde (Ürün Bul, menü araması, Hesapla, Karşılaştırma Tablosu) ürüne dokununca küçük bir pencere açılır: Web Sayfası, Katalog, TDS (Weicon Türkçe teknik veri belgeleri; ürün adı panoya kopyalanır) ve varsa AI Asistan. Satırdaki katalog etiketi ve AI düğmesi pencereye taşındı. Yönetici panelinde yeni \"TDS\" izni.",
     "changedFiles": [
-      "home-anasayfa-style.css"
+      "urun-secenek.js",
+      "urun-arama.js",
+      "menu-cekmece.js",
+      "calc-render.js",
+      "marka-karsilastirma-render.js",
+      "cihaz-kullanici-render.js",
+      "cart.html",
+      "calc.html",
+      "marka-karsilastirma.html"
     ],
-    "version": "TKP.07.12.26-21:40.1777",
+    "version": "TKP.07.12.26-22:30.1778",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-22:30.1778",
+      "timestamp": "2026-12-07T22:30:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Ürüne dokununca Web / Katalog / TDS penceresi",
+      "summary": "Ürün listelerinde (Ürün Bul, menü araması, Hesapla, Karşılaştırma Tablosu) ürüne dokununca küçük bir pencere açılır: Web Sayfası, Katalog, TDS (Weicon Türkçe teknik veri belgeleri; ürün adı panoya kopyalanır) ve varsa AI Asistan. Satırdaki katalog etiketi ve AI düğmesi pencereye taşındı. Yönetici panelinde yeni \"TDS\" izni.",
+      "changedFiles": [
+        "urun-secenek.js",
+        "urun-arama.js",
+        "menu-cekmece.js",
+        "calc-render.js",
+        "marka-karsilastirma-render.js",
+        "cihaz-kullanici-render.js",
+        "cart.html",
+        "calc.html",
+        "marka-karsilastirma.html"
+      ]
+    },
     {
       "id": "TKP.07.12.26-21:40.1777",
       "timestamp": "2026-12-07T21:40:00+03:00",

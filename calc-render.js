@@ -47,7 +47,7 @@ function aramaSonuclariniCiz(){
       var idx = s.idx;
       var bilgi = ProductData.urunBilgisi(s.item);
       return "<tr>"
-        + "<td class='product-cell product-cell--tikla' data-idx='" + idx + "' title='dokununca WEICON sayfası açılır'>"
+        + "<td class='product-cell product-cell--tikla' data-idx='" + idx + "' title='dokununca Web / Katalog / TDS seçenekleri açılır'>"
         + "<div class='tablo-kod'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span> " + htmlEsc(bilgi.berta||"-") + "</span><span class='kod-ayrac' aria-hidden='true'></span><span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span> " + htmlEsc(bilgi.abas||"-") + "</span></div>"
         + "<div class='urun-adi'>" + htmlEsc(bilgi.ad) + "</div>"
         + "</td>"
@@ -61,6 +61,8 @@ function aramaSonuclariniCiz(){
     liste.querySelectorAll(".product-cell--tikla").forEach(function(td, i){
       td.onclick = function(){
         var bilgi = ProductData.urunBilgisi(sonuclar[i].item);
+        // 07.12.2026 (Abdullah onayı): Web / Katalog / TDS seçenek penceresi (urun-secenek.js)
+        if(typeof UrunSecenek !== "undefined" && UrunSecenek.ac(bilgi)) return;
         var aramaKodu = bilgi.abas || bilgi.berta || bilgi.ad;
         window.open("https://www.weicon.com.tr/search?search=" + encodeURIComponent(aramaKodu), "_blank");
       };
