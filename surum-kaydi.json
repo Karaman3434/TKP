@@ -3,19 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.07.12.26-16:44.1772",
-    "timestamp": "2026-12-07T16:44:00+03:00",
+    "id": "TKP.07.12.26-17:32.1773",
+    "timestamp": "2026-12-07T17:32:00+03:00",
     "dateTime": "07.12.2026",
-    "title": "Ana Sayfa İş Takip logo paneli: beyaz cam + mavi 3D kenar (A)",
-    "summary": "Ana Sayfa İş Takip logo paneli mavi çerçeve yerine beyaz parlak cam ve açık mavi 3D alt kenar görünümüne geçti (seçenek A). Menü tuşu 2B görünümünü korur.",
+    "title": "Üst şerit tuşları düz tasarım + alt satır boşluğu tüm sayfalarda eşit",
+    "summary": "Üst şerit tuşlarındaki 3D kenar, cam parlaması ve gölgeler kaldırıldı; standart düz tasarım, renkler aynı. Ana Sayfa Menü tuşu ve İş Takip logo paneli de düz oldu. Üst şerit ile altındaki ilk satır arası tüm sayfalarda 12px olarak eşitlendi.",
     "changedFiles": [
-      "home-anasayfa-style.css"
+      "ust-bar-b2.css",
+      "home-anasayfa-style.css",
+      "ust-bar-davranis.js"
     ],
-    "version": "TKP.07.12.26-16:44.1772",
+    "version": "TKP.07.12.26-17:32.1773",
     "date": "2026-12-07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.07.12.26-17:32.1773",
+      "timestamp": "2026-12-07T17:32:00+03:00",
+      "dateTime": "07.12.2026",
+      "title": "Üst şerit tuşları düz tasarım + alt satır boşluğu tüm sayfalarda eşit",
+      "summary": "Üst şerit tuşlarındaki 3D kenar, cam parlaması ve gölgeler kaldırıldı; standart düz tasarım, renkler aynı. Ana Sayfa Menü tuşu ve İş Takip logo paneli de düz oldu. Üst şerit ile altındaki ilk satır arası tüm sayfalarda 12px olarak eşitlendi.",
+      "changedFiles": [
+        "ust-bar-b2.css",
+        "home-anasayfa-style.css",
+        "ust-bar-davranis.js"
+      ]
+    },
     {
       "id": "TKP.07.12.26-16:44.1772",
       "timestamp": "2026-12-07T16:44:00+03:00",
