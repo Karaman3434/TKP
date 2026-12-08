@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.08.12.26-13:56.1786 */
+/* home-anasayfa-style.css — TKP.08.12.26-18:51.1790 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -1080,3 +1080,13 @@ html body main.as-sayfa .as-tarih-satir .tp-panel#asTarihPanel{min-height:58px!i
   #asTarihPanel .tp-gun-sayi{font-size:38px; letter-spacing:-1.5px;}
   #asTarihPanel .tp-gun-adi,#asTarihPanel .tp-ay-saat{font-size:12px; letter-spacing:-.2px;}
 }
+
+/* 08.12.2026 (Abdullah onayı): Ana sayfa panelleri arası dikey boşluklar eşit — 8px. */
+html body:has(.as-sayfa) .app-ust-sabit .ub-bar{padding-bottom:8px!important;}
+html body main.as-sayfa{display:flex!important;flex-direction:column!important;row-gap:8px!important;padding-top:0!important;}
+html body main.as-sayfa > *{margin-top:0!important;margin-bottom:0!important;}
+html body main.as-sayfa > #anaTakvimBlok{padding-bottom:0!important;}
+html body main.as-sayfa > #asTakipBlok{padding-top:0!important;}
+html body main.as-sayfa > #asTarihSatir.as-tarih-satir{margin:0!important;}
+/* Takvim: ay başlığı kutunun üst kenarından 11px taşar; görünen üst kenar da 8px'e oturur */
+html body main.as-sayfa #anaTakvimBlok #htTakvimKutu{margin-top:11px!important;margin-bottom:0!important;}

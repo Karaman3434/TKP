@@ -68,7 +68,7 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu:has(> .ub-btn--kapa
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn-etiket{display:none!important;}
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn{
   width:100%!important;
-  height:55px!important;
+  height:66px!important; /* 08.12.2026: %20 büyütüldü (55→66) */
   min-height:0!important;
   padding:0!important;
   margin:0!important;
@@ -114,7 +114,7 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup > .ub-b2-hap-kutu{
   align-items:center!important;
   gap:4px!important;
   width:100%!important;
-  height:55px!important;
+  height:66px!important;
   margin:0!important;
   padding:0 6px 0 10px!important;
   box-sizing:border-box!important;
