@@ -462,7 +462,7 @@ function mcMiniSonucKonumla(input){
   panel.style.removeProperty("width");
   panel.style.left = "0px";
   panel.style.width = vw + "px";
-  var ust2 = sr.bottom + 6;
+  var ust2 = sr.bottom + 8; // 08.12.2026: menüdeki bütün boşluklar gibi 8px
   panel.style.top = ust2 + "px";
   panel.style.maxHeight = Math.max(140, vh - ust2) + "px";
 }
@@ -1430,6 +1430,8 @@ function asDrawerBagla(){
     // tıklamak da "dışarı" sayılmaz (27.10.2026, aksiyon menüsü eklendi).
     document.addEventListener("click", function(ev){
       if(!mcMiniAramaPanel || mcMiniAramaPanel.hidden) return;
+      // Grup kutusuna dokununca panel yeniden çizilir; dokunulan düğüm DOM'dan çıkmış olur — "dışarı" sayılmaz.
+      if(!ev.target.isConnected) return;
       if(mcMiniAramaPanel.contains(ev.target) || ev.target.closest("[data-mini-arama]") || ev.target.closest(".mm-ara-git") || ev.target.closest("#mcMusteriTipMenu") || ev.target.closest(".ug-kap")) return;
       mcMiniSonucKapat();
     });

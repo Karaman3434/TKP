@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.08.12.26-15:05.1787
+  cart-style.css — TKP.08.12.26-22:11.1791
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2430,3 +2430,6 @@ body.cart-sayfa #uaAramaBolumu.ua-arama-izinsiz .arama-kutusu .kur-yuvasi {
   position: static !important; transform: none !important;
 }
 
+/* 08.12.2026 (Abdullah isteği "boşlukları eşitle"): üst bar → ürün arama 12 → 8px;
+   arama → ÜRÜN GRUBU → sonuçlar arası da 8px (urun-grup.js). */
+html body.cart-sayfa:not(:has(.as-sayfa)) main.sayfa{padding-top:8px!important;}
