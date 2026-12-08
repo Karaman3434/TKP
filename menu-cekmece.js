@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.08.12.26-11:59.1781
+// menu-cekmece.js — TKP.08.12.26-12:49.1783
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -301,7 +301,7 @@ function mcUrunModulunuYukle(hazirOlunca){
   if(mcUrunModulYukleniyor) return;
   mcUrunModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "product-data.js?v=TKP.21.11.26-21:35.1671";
+  s.src = "product-data.js?v=TKP.08.12.26-12:49.1783";
   s.onload = function(){
     mcUrunDinleyiciyiBagla();
     mcUrunModulBekleyenler.forEach(function(fn){ fn(); });

@@ -1,5 +1,5 @@
 /*
-  product-data.js — TKP.04.11.26-12:30.1463
+  product-data.js — TKP.08.12.26-12:49.1783
   ===============
   TEK görevi: ürün kataloğunu Firebase'den çekmek ve sepet (basket)
   durumunu yönetmek. DOM'a dokunmaz.
@@ -89,6 +89,16 @@ var ProductData = (function(){
   // iPad'de görünmüyordu. Artık HataLog üzerinden "Hata Kayıtları"
   // sayfasına da yazılıyor ki "izin sorunu mu, veri gerçekten boş mu,
   // bağlantı mı kesik" ayrımı uygulamanın içinden görülebilsin.
+  // 08.12.2026 (Abdullah şikayeti — Hata Kayıtları'nda her sayfa açılışında aynı 2 satır): katalog durum
+  // notları cihaz başına GÜNDE EN FAZLA 1 KEZ yazılır (anahtar: notun türü). Gerçek okuma hataları her seferinde yazılır.
+  function gundeBirKez(tur){
+    try{
+      var bugun = new Date().toISOString().slice(0, 10), k = "tkp_katalog_tani_" + tur;
+      if(localStorage.getItem(k) === bugun) return false;
+      localStorage.setItem(k, bugun);
+    }catch(e){}
+    return true;
+  }
   function tanilaKaydet(mesaj, ek){
     try{ console.error(mesaj, ek||""); }catch(e){}
     try{ if(typeof HataLog !== "undefined") HataLog.kaydet(mesaj, ek ? String(ek) : null); }catch(e){}
@@ -113,7 +123,7 @@ var ProductData = (function(){
       // Artık "urunler/" ilk okumada boş gelse bile canlı dinleyici
       // DOĞRUDAN kuruluyor; veri az sonra gelirse (bağlantı/senkron
       // gecikmesi) dinleyici kendiliğinden tetiklenip kataloğu günceller.
-      tanilaKaydet("Ürün kataloğu: urunler/ ilk okumada boş geldi, canlı dinleyici yine de kuruluyor.");
+      if(gundeBirKez("bos")) tanilaKaydet("Ürün kataloğu: urunler/ ilk okumada boş geldi, canlı dinleyici yine de kuruluyor.");
       urunlerDinlemeyeBasla(db);
     }).catch(function(err){ tanilaKaydet("Ürün kataloğu: urunler/ kontrol hatası (izin/bağlantı sorunu olabilir).", err && err.message); });
   }
@@ -171,7 +181,8 @@ var ProductData = (function(){
     // tekrar tekrar yazıp log'u şişirmemek için SADECE ilk yüklemede.
     if(!ilkYuklemeLoglandi){
       ilkYuklemeLoglandi = true;
-      tanilaKaydet("Ürün kataloğu yüklendi: " + urunler.length + " ürün.");
+      // Yalnız 0 ürün (sorun belirtisi) kaydedilir, günde bir kez; ürün varsa kayıt gerekmez.
+      if(urunler.length === 0 && gundeBirKez("sifir")) tanilaKaydet("Ürün kataloğu yüklendi: 0 ürün (Firebase urunler/ boş — ürünler yerleşik listeden gösteriliyor).");
     }
     katalogDinleyicileri.forEach(function(fn){ fn(); });
   }

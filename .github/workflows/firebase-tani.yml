@@ -1,0 +1,37 @@
+name: Firebase Tanılama (yalnız okur)
+
+# 08.12.2026 (Abdullah isteği): Hata Kayıtları'nda her sayfada "Ürün kataloğu yüklendi: 0 ürün" görünüyor.
+# Bu görev Firebase'i YALNIZ OKUR (hiçbir şey yazmaz/silmez): urunler/ kaç kayıt, hatalar/ en sık mesajlar.
+# Sonuçlar görevin notlarına yazılır: sayılar ve en sık hata mesajlarının ilk 80 harfi (ürün listesi içeriği yazılmaz).
+# Yetki: depo gizli değeri FIREBASE_SERVICE_ACCOUNT (firebase-kurallar.yml ile aynı).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/firebase-tani.yml
+      - .github/scripts/firebase-tani.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tani:
+    name: Firebase sayımları
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v5
+
+      - name: Google hesabıyla yetkilendir
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Python kütüphanesi
+        run: pip install --quiet google-auth requests
+
+      - name: Say (yalnız okur)
+        run: python3 .github/scripts/firebase-tani.py
