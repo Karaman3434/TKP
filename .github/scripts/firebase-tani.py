@@ -31,7 +31,26 @@ def notu(metin):
     print("::notice::" + metin.replace("\n", " "))
 
 kok = oku("", shallow=True) or {}
-notu("Kök anahtarlar: " + ", ".join(sorted(kok.keys())))
+sayisal = [k for k in kok if k.isdigit()]
+notu("Kök: %d sayısal anahtar (eski ürün kayıtları olabilir), adlı anahtarlar: %s" % (len(sayisal), ", ".join(sorted(k for k in kok if not k.isdigit()))))
+
+# Kökteki sayısal kayıtlar: ürün mü, yerleşik 21.09.2026 listesiyle (urunler-21092026.json) ne kadar örtüşüyor?
+if sayisal:
+    kokUrun = []
+    for k in sorted(sayisal, key=int):
+        v = oku(k)
+        if isinstance(v, dict): kokUrun.append(v)
+    alan = collections.Counter(a for x in kokUrun for a in x.keys())
+    notu("Kök sayısal: %d kayıt okundu, 'urun' alanı olan: %d; alanlar: %s" % (len(kokUrun), sum(1 for x in kokUrun if x.get("urun")), ", ".join("%s(%d)" % kv for kv in alan.most_common(12))))
+    try:
+        yer = json.load(open("urunler-21092026.json", encoding="utf-8"))
+        def kimlik(x): return str(x.get("berta") or x.get("abas") or x.get("urun") or "").strip().lower()
+        yerS = {kimlik(x): x for x in yer if kimlik(x)}
+        ortak = [x for x in kokUrun if kimlik(x) in yerS]
+        fiyatFarkli = sum(1 for x in ortak if str(x.get("fiyat")) != str(yerS[kimlik(x)].get("fiyat")))
+        notu("Kök ↔ yerleşik liste (983): ortak %d, yalnız kökte %d, ortaklardan fiyatı farklı %d" % (len(ortak), len(kokUrun) - len(ortak), fiyatFarkli))
+    except Exception as e:
+        notu("Karşılaştırma yapılamadı: %s" % e)
 
 u = kayitlar(oku("urunler"))
 alanlar = collections.Counter(k for x in u if isinstance(x, dict) for k in x.keys())
