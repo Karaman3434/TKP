@@ -1,5 +1,5 @@
 /*
-  menu-cekmece-style.css — TKP.08.12.26-13:34.1785
+  menu-cekmece-style.css — TKP.08.12.26-13:56.1786
   ============================================================================
   "Menü her sayfada" (23.10.2026, Abdullah'ın isteğiyle — mockup onaylandı).
   Bu dosya SADECE net-yeni sınıfları içerir:
@@ -966,7 +966,7 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
    kalın, %20 büyük (14 → 17 px) ve kırmızı. Aramanın kendisi büyük/küçük harf ve
    Türkçe karakter farkını yok sayar (product-data.js / customer-data.js katla()). */
 /* arama-stili.css input[placeholder*="ara"] kuralı (0,3,2, height:40px !important) bu kutuyu 40 px'e kısıyordu → daha yüksek seçici */
-.mm-ara.mm-ara.mm-ara--urun input.mm-ara-input,.mm-ara.mm-ara.mm-ara--musteri input.mm-ara-input{font-size:17px; height:100% !important; min-height:0 !important; max-height:none !important; align-self:stretch; padding-top:0; padding-bottom:0; font-weight:900; letter-spacing:.2px; text-transform:uppercase; color:#C0392B;}
+.mm-ara.mm-ara.mm-ara--urun input.mm-ara-input,.mm-ara.mm-ara.mm-ara--musteri input.mm-ara-input{font-size:19px; /* 08.12.2026: 17 → 19 (+%10, Abdullah onayı) */ height:100% !important; min-height:0 !important; max-height:none !important; align-self:stretch; padding-top:0; padding-bottom:0; font-weight:900; letter-spacing:.2px; text-transform:uppercase; color:#C0392B;}
 
 .as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--urun,
 .as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--musteri{

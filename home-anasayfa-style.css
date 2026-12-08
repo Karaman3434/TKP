@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.07.12.26-21:40.1777 */
+/* home-anasayfa-style.css — TKP.08.12.26-13:56.1786 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -1061,3 +1061,22 @@ html body main.as-sayfa .as-tarih-satir .tp-panel{min-height:48px!important;box-
 html body main.as-sayfa .ht-ozet{height:48px!important;padding:3px!important;}
 html body main.as-sayfa .ht-ozet > *{padding-top:4px!important;padding-bottom:4px!important;}
 html body main.as-sayfa .ht-kalan-serit{height:34px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important;}
+
+/* 08.12.2026 (Abdullah onayı — mockup): Tarih + kur paneli dikeyde +%20 (48 → 58 px) ve
+   GÜNÜN TARİHİ büyüdü. Döviz kurları (EUR/USD kutuları) aynı boyutta kaldı.
+   Yalnız Ana Sayfa (#asTarihPanel); Ürün Bul / Hesapla'daki aynı panel değişmedi. */
+html body main.as-sayfa .as-tarih-satir .tp-panel#asTarihPanel{min-height:58px!important;}
+#asTarihPanel{padding:5px 11px; gap:9px;}
+#asTarihPanel .tp-gun-sayi{font-size:45px;}
+#asTarihPanel .tp-metin{gap:3px;}
+#asTarihPanel .tp-gun-adi,#asTarihPanel .tp-ay-saat{font-size:14px;}
+@media (max-width:400px){   /* iPhone 13 */
+  #asTarihPanel{padding:5px 8px; gap:6px;}
+  #asTarihPanel .tp-gun-sayi{font-size:40px;}
+  #asTarihPanel .tp-gun-adi,#asTarihPanel .tp-ay-saat{font-size:12.5px; letter-spacing:0;}
+}
+@media (max-width:370px){   /* Galaxy S22 (dar ekran): yazı kurlara binmesin */
+  #asTarihPanel{padding:5px 7px; gap:5px;}
+  #asTarihPanel .tp-gun-sayi{font-size:38px; letter-spacing:-1.5px;}
+  #asTarihPanel .tp-gun-adi,#asTarihPanel .tp-ay-saat{font-size:12px; letter-spacing:-.2px;}
+}
