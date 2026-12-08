@@ -1,5 +1,5 @@
 /*
-  product-data.js — TKP.08.12.26-12:49.1783
+  product-data.js — TKP.08.12.26-13:34.1785
   ===============
   TEK görevi: ürün kataloğunu Firebase'den çekmek ve sepet (basket)
   durumunu yönetmek. DOM'a dokunmaz.
@@ -257,8 +257,17 @@ var ProductData = (function(){
     katalogDinleyicileri.push(fn);
   }
 
+  // 08.12.2026 (Abdullah onayı): Türkçe/İngilizce uyumlu arama — "celik" = "ÇELİK",
+  // "sisli" = "ŞİŞLİ", "weicon" = "WEICON"/"WEİCON". Büyük/küçük harf ve ı/i, ş/s,
+  // ğ/g, ü/u, ö/o, ç/c farkı aramada yok sayılır (hem sorguda hem kayıtta).
+  function katla(s){
+    return String(s==null ? "" : s).toLocaleLowerCase("tr-TR")
+      .replace(/ı/g,"i").replace(/\u0307/g,"").replace(/ş/g,"s").replace(/ğ/g,"g")
+      .replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c");
+  }
+
   function ara(sorgu){
-    var q = (sorgu||"").trim().toLocaleLowerCase("tr-TR");
+    var q = katla((sorgu||"").trim());
     var kelimeler = q.split(/\s+/).filter(function(k){ return k.length>0; });
     var sonuc = [];
     for(var i=0;i<katalog.length;i++){
@@ -270,11 +279,11 @@ var ProductData = (function(){
       function temizKod(deger){
         var kod = (deger===null || deger===undefined ? "" : String(deger)).trim();
         if(!kod || kod.toLocaleLowerCase("tr-TR")==="nan" || kod==="-") return "";
-        return kod.toLocaleLowerCase("tr-TR");
+        return katla(kod);
       }
       var b = temizKod(item.berta!==undefined ? item.berta : item.BERTA);
       var a = temizKod(item.abas!==undefined ? item.abas : item.ABAS);
-      var n = (item.name||item.NAME||item.urun||item.URUN||"").toString().trim().toLocaleLowerCase("tr-TR");
+      var n = katla((item.name||item.NAME||item.urun||item.URUN||"").toString().trim());
       var araMetin = b+" "+a+" "+n;
       if(kelimeler.length===0){ sonuc.push({item:item, idx:i}); continue; }
       var eslesme = true;

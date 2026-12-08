@@ -301,7 +301,7 @@ function mcUrunModulunuYukle(hazirOlunca){
   if(mcUrunModulYukleniyor) return;
   mcUrunModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "product-data.js?v=TKP.08.12.26-12:49.1783";
+  s.src = "product-data.js?v=TKP.08.12.26-13:34.1785";
   s.onload = function(){
     mcUrunDinleyiciyiBagla();
     mcUrunModulBekleyenler.forEach(function(fn){ fn(); });
@@ -349,7 +349,7 @@ function mcMusteriModulunuYukle(hazirOlunca){
   if(mcMusteriModulYukleniyor) return;
   mcMusteriModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "customer-data.js?v=TKP.08.12.26-11:59.1781";
+  s.src = "customer-data.js?v=TKP.08.12.26-13:34.1785";
   s.onload = function(){
     mcMusteriDinleyiciyiBagla();
     mcMusteriModulBekleyenler.forEach(function(fn){ fn(); });
