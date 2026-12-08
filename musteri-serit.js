@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.08.12.26-11:59.1781
+  musteri-serit.js — TKP.08.12.26-12:05.1782
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -69,13 +69,13 @@ var MusteriSeridi = (function(){
     + ".ms-kart-sol{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}"
     + ".ms-kart-eak{background:#c8202a;border:1px solid #9d1820;border-radius:999px;padding:0 6px;font-weight:800;font-size:8.5px;line-height:1.3;letter-spacing:.4px;color:#fff;white-space:nowrap}"
     // Mail PNG kutusu (Seçenek A, 03.12.2026): 3 satır — ENGOMO-ABBAS / MÜŞTERİ KODU / kod (kod fontu isim fontundan %20 küçük); kutu panelin
-    // en başında, dikey çizgiden 5px sonra isim + ilçe/il sola dayalı (06.12.2026). Kod yoksa (ms-kart--eakvar yok) eski ortalı düzen aynen kalır.
+    // en başında, dikey çizgiden 7px sonra isim + ilçe/il sola dayalı (06.12.2026). Kod yoksa (ms-kart--eakvar yok) eski ortalı düzen aynen kalır.
     + ".ms-kart-kod--eak{display:block;padding:2px 8px 3px;border-radius:10px;text-align:center;line-height:1.08;font-size:inherit}"
     + ".ms-kart-kod--eak i{display:block;font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.5px}"
     + ".ms-kart-kod--eak b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.4px;margin-top:1px;white-space:nowrap}"
     + ".ms-kart.ms-kart--eakvar,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar{justify-content:flex-start;padding-left:10px;padding-right:34px}"
-    + ".ms-kart.ms-kart--eakvar .ms-kart-m,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar .ms-kart-m{flex:1 1 auto;min-width:0;max-width:none;text-align:left;margin-left:-3px}"
-    // 06.12.2026 (Abdullah onayı — taslak): Mail PNG'de isim + ilçe/il sola. 08.12.2026 (Abdullah isteği): dikey çizgiye 5px (flex gap 8px − 3px).
+    + ".ms-kart.ms-kart--eakvar .ms-kart-m,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar .ms-kart-m{flex:1 1 auto;min-width:0;max-width:none;text-align:left;margin-left:-1px}"
+    // 06.12.2026 (Abdullah onayı — taslak): Mail PNG'de isim + ilçe/il sola. 08.12.2026 (Abdullah isteği): dikey çizgiye 7px (flex gap 8px − 1px).
     + ".ms-kart.ms-kart--eakvar .ms-kart-ad,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar .ms-kart-ad{text-align:left}"
     + ".ms-kart.ms-kart--eakvar .ms-kart-konum,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar .ms-kart-konum{justify-content:flex-start}"
     + ".ms-kart-ad{font-size:15.5px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
