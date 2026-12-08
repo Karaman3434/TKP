@@ -1,0 +1,64 @@
+name: TDS Resimlerini Çıkar
+
+# 09.12.2026 (Abdullah onayı): Ürün penceresinde TDS resmi gösterilebilsin diye, ürün listesiyle
+# eşleşen Weicon Türkçe TDS PDF'leri indirilir ve ilk sayfadaki ürün fotoğrafı
+# resimler/tds/ABAS_BERTA_urun-adi.webp olarak çıkarılır; resimler/indeks.json güncellenir.
+# Sitede hiçbir şey değiştirilmez; PDF'ler yalnız okunur, depoya kaydedilmez.
+# Sonuç main'e DEĞİL, ayrı bir dala ("dal" girdisi) yazılır: resimler kontrol edilip PR ile alınır.
+# Kontrol için tüm resimlerin küçük hâli "tds-resim-kontrol" çıktısı olarak indirilebilir.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dal:
+        description: "Sonucun yazılacağı dal"
+        required: true
+        default: "tds-resim"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tds-resim
+  cancel-in-progress: false
+
+jobs:
+  cikar:
+    name: TDS resimlerini çıkar
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v5
+
+      - name: Araçları kur
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          python3 -m pip install --quiet pillow
+
+      - name: Ürünleri TDS belgeleriyle eşleştir
+        run: node .github/scripts/tds-eslestir.js urunler-21092026.json tds-listesi.json eslesme.json
+
+      - name: PDF'leri oku, resimleri çıkar
+        run: python3 -I .github/scripts/tds-resim.py eslesme.json tds-listesi.json
+
+      - name: Kontrol sayfasını sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: tds-resim-kontrol
+          path: tds-gecici/kontrol.png
+          retention-days: 14
+
+      - name: Sonucu dala yaz
+        env:
+          DAL: ${{ inputs.dal }}
+        run: |
+          case "$DAL" in main|master|"") echo "Bu dala yazılmaz: $DAL"; exit 1;; esac
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$DAL"
+          git add resimler
+          git commit -m "TDS resimleri çıkarıldı ($(date -u +%F))" || { echo "Değişiklik yok."; exit 0; }
+          git push -f origin "$DAL"
+          echo "Dal: $DAL · $(ls resimler/tds | wc -l) TDS resmi" >> "$GITHUB_STEP_SUMMARY"

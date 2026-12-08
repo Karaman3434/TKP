@@ -1,5 +1,5 @@
 /*
-  urun-secenek.js — TKP.08.12.26-00:16.1779
+  urun-secenek.js — TKP.09.12.26-01:46.1793
   ======================================
   🧩 ÜRÜN SEÇENEK PENCERESİ (07.12.2026, Abdullah onayı — "B tamam, her yerde olsun")
 
@@ -157,6 +157,30 @@ var UrunSecenek = (function(){
     return d ? {ad: d[0].replace(/\s*Teknik Bilgi Formu\s*$/, "").replace(/^TR_TDS_/, "").replace(/_/g, " "), url: tds.sablon.replace("{id}", d[1])} : null;
   }
 
+  // ─── ÜRÜN RESİMLERİ (09.12.2026, Abdullah onayı) ─────────────────────────
+  // resimler/indeks.json: ABAS → {ad, b (Berta), k: katalog resmi, ks: katalog sayfası, t: TDS resmi, ti: TDS no}.
+  // Resimler resimler/katalog/ ve resimler/tds/ klasörlerinde "ABAS_BERTA_ürün-adı.webp" adıyla durur;
+  // katalog PDF'inden ve TDS PDF'lerinden önceden çıkarıldı (bkz. .github/workflows/tds-resim.yml).
+  var RESIM_INDEKS_ADRES = "resimler/indeks.json?v=TKP.09.12.26-01:46.1793";
+  var resim = {ind: null, berta: null, soz: null};
+  function resimYukle(){
+    if(resim.soz) return resim.soz;
+    resim.soz = fetch(RESIM_INDEKS_ADRES)
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(v){
+        resim.ind = (v && v.urunler) || {};
+        resim.berta = {};
+        Object.keys(resim.ind).forEach(function(a){ var b = resim.ind[a].b; if(b) resim.berta[String(b).trim()] = resim.ind[a]; });
+      })
+      .catch(function(){ resim.soz = null; resim.ind = {}; resim.berta = {}; });
+    return resim.soz;
+  }
+  // {k, ks, t} ya da null; indeks henüz yüklenmediyse undefined
+  function urunResmi(u){
+    if(!resim.ind) return undefined;
+    return resim.ind[String(u.abas || "").trim()] || (u.berta ? resim.berta[String(u.berta).trim()] : null) || null;
+  }
+
   function katalogHazir(){ return (typeof KatalogData !== "undefined") && (typeof KatalogGoruntuleyici !== "undefined") && KatalogData.hazirMi && KatalogData.hazirMi(); }
   function katalogEslesme(u){
     if(!katalogHazir()) return null;
@@ -177,7 +201,26 @@ var UrunSecenek = (function(){
     + ".us-b i{font-style:normal;font-size:22px;line-height:1;}"
     + ".us-b small{display:block;font-size:11px;color:#6b7686;font-weight:700;margin-top:2px;}"
     + ".us-b:disabled{opacity:.5;cursor:default;}"
-    + ".us-g .us-b:last-child:nth-child(odd){grid-column:1/-1;}";
+    + ".us-g .us-b:last-child:nth-child(odd){grid-column:1/-1;}"
+    // 09.12.2026 (Abdullah onayı): RESİM PENCERESİ — katalog + TDS resmi yan yana, etiketler resmin üzerinde
+    + ".us-res{position:relative;margin-top:9px;border-radius:12px;overflow:hidden;background:#f2f5fa;border:1.5px solid #d6e0ef;}"
+    + ".us-res-g{display:grid;grid-template-columns:1fr;gap:2px;background:#d6e0ef;}"
+    + ".us-res-g.us-res-2{grid-template-columns:1fr 1fr;}"
+    + ".us-r{position:relative;height:250px;background:#fff;display:flex;align-items:center;justify-content:center;padding:26px 8px 58px;box-sizing:border-box;cursor:pointer;border:0;font-family:inherit;}"
+    + ".us-r img{max-width:100%;max-height:100%;object-fit:contain;display:block;}"
+    + ".us-r-et{position:absolute;top:6px;left:6px;font-size:11px;font-weight:900;color:#fff;border-radius:7px;padding:3px 7px;letter-spacing:.3px;}"
+    + ".us-r--k .us-r-et{background:#1d7a3a;}.us-r--t .us-r-et{background:#1452c8;}"
+    + ".us-r-yok{font-size:13px;font-weight:800;color:#97a1b2;text-align:center;line-height:1.4;}"
+    + ".us-r-yuk{width:28px;height:28px;border:3px solid #cfdcf3;border-top-color:#1452c8;border-radius:50%;animation:usDon .8s linear infinite;}"
+    + "@keyframes usDon{to{transform:rotate(360deg);}}"
+    + ".us-et{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.92) 35%);}"
+    + ".us-e{border:0;border-radius:20px;padding:9px 13px;font-family:inherit;font-size:14px;font-weight:900;color:#fff;display:flex;align-items:center;gap:5px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25);}"
+    + ".us-e i{font-style:normal;font-size:16px;line-height:1;}"
+    + ".us-e--web{background:#0e7c86;}.us-e--katalog{background:#1d7a3a;}.us-e--tds{background:#1452c8;}.us-e--ai{background:#5b4bc4;}"
+    + ".us-e:disabled{opacity:.55;cursor:default;}"
+    + ".us-e:active{transform:translateY(1px);}"
+    + "@media (max-width:370px){.us-r{height:220px;}.us-e{padding:8px 10px;font-size:13px;}}"
+    + "@media (min-width:700px){.us-r{height:320px;}}";
   function stilEkle(){
     if(document.getElementById("usStil")) return;
     var s = document.createElement("style"); s.id = "usStil"; s.textContent = CSS;
@@ -245,10 +288,30 @@ var UrunSecenek = (function(){
     }
   }
 
-  function tuslarHtml(l){
+  function etiketlerHtml(l){
     return l.map(function(s){
-      return "<button type='button' class='us-b' data-k='" + s.k + "'" + (s.bekle ? " disabled" : "") + "><i aria-hidden='true'>" + s.ikon + "</i><span>" + esc(s.ad) + "<small>" + esc(s.alt) + "</small></span></button>";
+      var ad = {web:"WEB", katalog:"KATALOG", tds:"TDS", ai:"AI"}[s.k] || s.ad;
+      return "<button type='button' class='us-e us-e--" + s.k + "' data-k='" + s.k + "'" + (s.bekle ? " disabled" : "") + " title='" + esc(s.ad + " — " + s.alt) + "'><i aria-hidden='true'>" + s.ikon + "</i>" + ad + "</button>";
     }).join("");
+  }
+  // Resim alanı: katalog (sol) + TDS (sağ) resmi; yalnız biri varsa tam genişlik.
+  function resimlerHtml(u){
+    var r = urunResmi(u);
+    if(r === undefined) return "<div class='us-res-g'><div class='us-r'><div class='us-r-yuk' aria-label='Resim yükleniyor'></div></div></div>";
+    var kart = [];
+    if(r && r.k) kart.push("<button type='button' class='us-r us-r--k' data-k='katalog' aria-label='Katalog sayfasını aç'><span class='us-r-et'>📖 KATALOG" + (r.ks ? " · s." + r.ks : "") + "</span><img src='resimler/" + esc(r.k) + "' alt='' loading='eager'></button>");
+    if(r && r.t) kart.push("<button type='button' class='us-r us-r--t' data-k='tds' aria-label='TDS belgesini aç'><span class='us-r-et'>📄 TDS</span><img src='resimler/" + esc(r.t) + "' alt='' loading='eager'></button>");
+    if(!kart.length) kart.push("<div class='us-r' style='height:150px;cursor:default'><div class='us-r-yok'>📷<br>Bu ürünün resmi yok</div></div>");
+    return "<div class='us-res-g" + (kart.length > 1 ? " us-res-2" : "") + "'>" + kart.join("") + "</div>";
+  }
+  function resimAlaniCiz(dim, u){
+    var alan = dim.querySelector(".us-res");
+    if(!alan) return;
+    alan.innerHTML = resimlerHtml(u) + "<div class='us-et'>" + etiketlerHtml(secenekler(u)) + "</div>";
+    // resim dosyası açılamazsa (silinmiş/eksik) o kart "resim yok"a döner
+    alan.querySelectorAll(".us-r img").forEach(function(img){
+      img.onerror = function(){ var k = img.closest(".us-r"); if(k) k.innerHTML = "<div class='us-r-yok'>📷<br>Resim açılamadı</div>"; };
+    });
   }
 
   function ac(u){
@@ -262,36 +325,31 @@ var UrunSecenek = (function(){
       var dim = document.createElement("div");
       dim.id = "usDim";
       var kod = [u.berta ? "B " + u.berta : "", u.abas ? "A " + u.abas : ""].filter(Boolean).join(" · ");
-      dim.innerHTML = "<div id='usPop' role='dialog' aria-modal='true' aria-label='Ürün seçenekleri'>"
+      dim.innerHTML = "<div id='usPop' role='dialog' aria-modal='true' aria-label='Ürün resmi ve seçenekleri'>"
         + "<div class='us-bas'><div class='us-bas-yazi'>" + (kod ? "<div class='us-kod'>" + esc(kod) + "</div>" : "") + "<div class='us-ad'>" + esc(u.ad) + "</div></div>"
         + "<button type='button' class='us-x' aria-label='Kapat'>✕</button></div>"
-        + "<div class='us-g'>" + tuslarHtml(l) + "</div></div>";
+        + "<div class='us-res'></div></div>";
       document.body.appendChild(dim);
       acik = {dim: dim, u: u};
+      resimAlaniCiz(dim, u);
       dim.addEventListener("click", function(e){
         if(e.target === dim || e.target.closest(".us-x")){ kapat(); return; }
-        var b = e.target.closest(".us-b");
+        var b = e.target.closest("[data-k]");
         if(!b || b.disabled) return;
         var k = b.getAttribute("data-k");
+        // Resme dokunmak da etiket gibi çalışır; o seçenek kapalıysa (izin yok / henüz yükleniyor) bir şey yapmaz.
+        if(!secenekler(u).some(function(s){ return s.k === k && !s.bekle; })) return;
         kapat();
         uygula(k, u);
       });
-      // Katalog henüz yüklenmediyse arka planda yükle; hazır olunca (pencere hâlâ açıksa) tuşları yenile
-      if(l.some(function(s){ return s.bekle; })){
-        mcKatalogYukle().then(function(){ return (typeof KatalogData !== "undefined") ? KatalogData.ilkYukleme : null; }).then(function(){
-          if(!acik || acik.dim !== dim) return;
-          var g = dim.querySelector(".us-g");
-          if(g) g.innerHTML = tuslarHtml(secenekler(u));
-        });
+      function yenile(){ if(acik && acik.dim === dim) resimAlaniCiz(dim, u); }
+      if(!resim.ind) resimYukle().then(yenile);
+      // Katalog henüz yüklenmediyse arka planda yükle; hazır olunca (pencere hâlâ açıksa) etiketleri yenile
+      if(l.some(function(s){ return s.bekle; }) && typeof mcKatalogYukle === "function"){
+        mcKatalogYukle().then(function(){ return (typeof KatalogData !== "undefined") ? KatalogData.ilkYukleme : null; }).then(yenile);
       }
-      // TDS listesi ilk açılışta arka planda gelir; gelince TDS tuşunun alt yazısı güncellenir
-      if(!tds.liste && izin("sepetTdsAc")){
-        tdsYukle().then(function(){
-          if(!tds.liste || !acik || acik.dim !== dim) return;
-          var g = dim.querySelector(".us-g");
-          if(g) g.innerHTML = tuslarHtml(secenekler(u));
-        });
-      }
+      // TDS listesi ilk açılışta arka planda gelir
+      if(!tds.liste && izin("sepetTdsAc")) tdsYukle().then(yenile);
       return true;
     }catch(e){
       if(typeof hataGoster === "function") hataGoster("Ürün penceresi açılamadı: " + e.message);
