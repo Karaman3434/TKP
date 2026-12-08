@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.08.12.26-11:59.1781
+  send-render.js — TKP.08.12.26-15:30.1788
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1157,11 +1157,23 @@ function metinBelgeVerisi(){
   };
 }
 
-// 📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı): Gönder → ne gönderilsin (PNG Tablo / PDF / Metin / Kopyala)
-// → nereden (WhatsApp / Mail). Seçime göre mevcut akışlar çalışır — bkz. gonder-secim.js.
+// 📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı): Gönder → ne gönderilsin (PNG Tablo / PDF / Metin)
+// → ne yapılsın (WhatsApp / Mail / Kopyala). Seçime göre mevcut akışlar çalışır — bkz. gonder-secim.js.
 function gonderSecimUygula(secim){
   var kanal = secim.kanal;
-  if(secim.belge === "kopyala"){ var ok = metinBelgeVerisi(); if(ok) MetinBelge.metniKopyala(ok); return; }
+  // 08.12.2026 (Abdullah onayı — Öneri A): Kopyala artık bir yol — Metin → yazı, PNG → tablo görseli panoya.
+  if(secim.kopyala){
+    if(secim.belge === "metin"){ var ok = metinBelgeVerisi(); if(ok) MetinBelge.metniKopyala(ok); return; }
+    if(secim.belge === "png"){
+      GonderSecim.gorseliPanoya(new Promise(function(coz, reddet){
+        belgeGorseliniOlustur("whatsapp", function(canvas){
+          if(!canvas){ reddet(new Error("Görsel oluşturulamadı")); return; }
+          canvas.toBlob(function(blob){ if(blob) coz(blob); else reddet(new Error("Görsel oluşturulamadı")); }, "image/png");
+        });
+      }));
+    }
+    return;
+  }
   if(secim.belge === "metin"){ metinPenceresiAc(kanal); return; }
   if(secim.belge === "png"){ if(kanal === "mail") gonderTiklandi("mail", mailKonuOlustur()); else gonderTiklandi("whatsapp"); return; }
   if(secim.belge === "pdf") belgePdfGonder(kanal);

@@ -3,22 +3,41 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.08.12.26-15:05.1787",
-    "timestamp": "2026-12-08T15:05:00+03:00",
+    "id": "TKP.08.12.26-15:30.1788",
+    "timestamp": "2026-12-08T15:30:00+03:00",
     "dateTime": "08.12.2026",
-    "title": "Sepet: Bilgi tuşu ve geçmiş alım uyarısındaki ünlemler %20 büyüdü",
-    "summary": "Ürün Bul / Hesapla / Sepet sayfasında Bilgi tuşundaki kırmızı '!' rozeti 22 → 26 px, Geçmiş Alımlar'daki 'Sepetteki ürünü bu müşteri daha önce almış' uyarısının '!' işareti 26 → 31 px.",
+    "title": "Gönder penceresi: Kopyala, WhatsApp ve Mail'in yanına taşındı; PNG tablo panoya kopyalanabiliyor",
+    "summary": "Gönder penceresinde üstte 'Ne gönderilsin?' (PNG Tablo / PDF / Metin), altta 'Ne yapılsın?' (WhatsApp / Mail / Kopyala). PNG + Kopyala tablo görselini panoya kopyalar; Metin + Kopyala yazıyı kopyalar; PDF seçiliyken Kopyala kapalı.",
     "changedFiles": [
-      "cart-style.css",
-      "calc.html",
+      "cart-render.js",
+      "cihaz-kullanici-render.js",
+      "gonder-secim.js",
+      "send-render.js",
       "cart.html",
+      "cihaz-kullanici.html",
       "send.html"
     ],
-    "version": "TKP.08.12.26-15:05.1787",
+    "version": "TKP.08.12.26-15:30.1788",
     "date": "2026-12-08",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.08.12.26-15:30.1788",
+      "timestamp": "2026-12-08T15:30:00+03:00",
+      "dateTime": "08.12.2026",
+      "title": "Gönder penceresi: Kopyala, WhatsApp ve Mail'in yanına taşındı; PNG tablo panoya kopyalanabiliyor",
+      "summary": "Gönder penceresinde üstte 'Ne gönderilsin?' (PNG Tablo / PDF / Metin), altta 'Ne yapılsın?' (WhatsApp / Mail / Kopyala). PNG + Kopyala tablo görselini panoya kopyalar; Metin + Kopyala yazıyı kopyalar; PDF seçiliyken Kopyala kapalı.",
+      "changedFiles": [
+        "cart-render.js",
+        "cihaz-kullanici-render.js",
+        "gonder-secim.js",
+        "send-render.js",
+        "cart.html",
+        "cihaz-kullanici.html",
+        "send.html"
+      ]
+    },
     {
       "id": "TKP.08.12.26-15:05.1787",
       "timestamp": "2026-12-08T15:05:00+03:00",

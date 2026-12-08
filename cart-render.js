@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.08.12.26-12:49.1783
+  cart-render.js — TKP.08.12.26-15:30.1788
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1178,9 +1178,14 @@ function musterisizMetinVerisi(tip, kanal){
 function musterisizSecimUygula(secim){
   if(!secim.tip || !TipEtiket.uzun[secim.tip]){ hataGoster("Geçerli bir işlem türü seçin."); return; }
   musterisizWhatsappTip = secim.tip;
+  // 08.12.2026 (Abdullah onayı — Öneri A): PNG + Kopyala → tablo görseli panoya (paylaşım açılmaz, sepet silinmez).
+  if(secim.belge === "png" && secim.kopyala){
+    GonderSecim.gorseliPanoya(new Promise(function(coz, reddet){ musterisizTabloGonder("whatsapp", {blobAl: coz, hata: reddet}); }));
+    return;
+  }
   if(secim.belge === "png"){ musterisizTabloGonder(secim.kanal === "mail" ? "mail" : "whatsapp"); return; }
   if(typeof MetinBelge === "undefined"){ hataGoster("Metin modülü yüklenemedi."); return; }
-  if(secim.belge === "kopyala"){ MetinBelge.metniKopyala(musterisizMetinVerisi(secim.tip)); return; }
+  if(secim.kopyala){ MetinBelge.metniKopyala(musterisizMetinVerisi(secim.tip)); return; }
   if(secim.belge === "metin"){ MetinBelge.ac(musterisizMetinVerisi(secim.tip, secim.kanal)); return; }
   if(secim.belge === "pdf") MetinBelge.pdf(musterisizMetinVerisi(secim.tip));   // müşterisizde düz metin PDF (onaylı tasarım)
 }
@@ -1290,18 +1295,20 @@ function gorselDikeyOrtala(el, tuvalY){
     el.style.setProperty("padding-bottom", Math.max(0, bosluk - altFazla) + "px", "important");
   }catch(e){}
 }
-function musterisizTabloGonder(kanal){
-  if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi(kanal, true)) return;
+// kopya (08.12.2026): {blobAl, hata} verilirse görsel paylaşılmaz; Blob blobAl'a verilir (Kopyala yolu).
+function musterisizTabloGonder(kanal, kopya){
+  if(!kopya && typeof kanalIzniVarMi === "function" && !kanalIzniVarMi(kanal, true)) return;
+  function vazgec(m){ if(kopya && kopya.hata) kopya.hata(new Error(m)); else hataGoster(m); }
   try{
     html2canvasYukle(function(){
       if(typeof html2canvas === "undefined"){
-        hataGoster("Görsel oluşturulamadı — sayfayı yenileyip tekrar dene.");
+        vazgec("Görsel oluşturulamadı — sayfayı yenileyip tekrar dene.");
         return;
       }
       var alan = document.getElementById("musterisizOnizlemeTablo");
       if(kanal === "whatsapp" || musterisizWhatsappTip){   // 07.12.2026: tek Gönder penceresinde Mail PNG'si de işlem başlıklı
         if(!musterisizWhatsappTip || !TipEtiket.uzun[musterisizWhatsappTip]){
-          hataGoster("WhatsApp görselini göndermeden önce İŞLEM HAREKETİ seçin.");
+          vazgec("WhatsApp görselini göndermeden önce İŞLEM HAREKETİ seçin.");
           return;
         }
         var kur = aktifKuruOku();
@@ -1339,7 +1346,8 @@ function musterisizTabloGonder(kanal){
       html2canvas(alan, h2cAyar).then(function(canvas){
         yakalamaBoslugunuGeriAl();
         canvas.toBlob(function(blob){
-          if(!blob){ hataGoster("Görsel oluşturulamadı."); return; }
+          if(!blob){ vazgec("Görsel oluşturulamadı."); return; }
+          if(kopya && kopya.blobAl){ kopya.blobAl(blob); return; }
           var dosya = new File([blob], "WEICON_Fiyat_Bilgisi.png", {type:"image/png"});
           // WHATSAPP GÖNDERİMİ (16.11.2026): Tablo görseliyle birlikte
           // kısa açıklama da paylaşım metni/caption olarak gönderilir.
@@ -1370,9 +1378,9 @@ function musterisizTabloGonder(kanal){
             musterisizSepetiSifirla();
           }
         }, "image/png");
-      }).catch(function(){ yakalamaBoslugunuGeriAl(); hataGoster("Görsel oluşturulamadı."); });
+      }).catch(function(){ yakalamaBoslugunuGeriAl(); vazgec("Görsel oluşturulamadı."); });
     });
-  }catch(e){ hataGoster("Tablo gönderimi başarısız: " + e.message); }
+  }catch(e){ vazgec("Tablo gönderimi başarısız: " + e.message); }
 }
 
 window.addEventListener("error", function(ev){

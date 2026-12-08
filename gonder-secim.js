@@ -1,14 +1,17 @@
 /*
-  gonder-secim.js — TKP.07.12.26-15:33.1768
+  gonder-secim.js — TKP.08.12.26-15:30.1788
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
   Gönder'e basınca tek pencere açılır:
     (müşterisiz gönderimde) İŞLEM TÜRÜ: Sipariş / Fiyat Teklifi / Proforma / Numune
-    1 · NE GÖNDERİLSİN?  🖼️ PNG Tablo · 📄 PDF · 📝 Metin · 📋 Kopyala
-    2 · NEREDEN?         💬 WhatsApp · ✉️ Mail
-  Kopyala seçilince 2. adım yok (metin panoya kopyalanır). Diğerlerinde kanal tuşuna basınca sistem ilerler.
-  Ne olacağı sayfaya aittir: GonderSecim.ac({..., uygula: function(secim){ secim.tip, secim.belge, secim.kanal }}).
+    1 · NE GÖNDERİLSİN?  🖼️ PNG Tablo · 📄 PDF · 📝 Metin
+    2 · NE YAPILSIN?     💬 WhatsApp · ✉️ Mail · 📋 Kopyala
+  08.12.2026 (Abdullah onayı — "Öneri A"): Kopyala artık belge türü DEĞİL, WhatsApp/Mail'in yanında
+  üçüncü yol. PNG + Kopyala → tablo GÖRSELİ panoya; Metin + Kopyala → yazı panoya; PDF + Kopyala kapalı
+  (telefonlar PDF dosyasını panoya alamıyor). Tuşa basınca sistem ilerler.
+  Ne olacağı sayfaya aittir: GonderSecim.ac({..., uygula: function(secim){ secim.tip, secim.belge, secim.kanal, secim.kopyala }}).
+  secim.kopyala === true ise secim.kanal null'dır. Görseli panoya almak için: GonderSecim.gorseliPanoya(blobSozu).
 
   İZİNLER (Yönetici paneli › Cihazlar ve Kullanıcılar › İzinler — kişiye göre, varsayılan açık):
     📨 Gönderim Kanalları       : whatsappGonder, mailGonder
@@ -19,8 +22,7 @@ var GonderSecim = (function(){
   var BELGELER = [
     {k:"png",     izin:"pngGonder",     ikon:"🖼️", ad:"PNG Tablo", alt:"ürün tablosu görseli"},
     {k:"pdf",     izin:"pdfGonder",     ikon:"📄", ad:"PDF",       alt:"A4 belge"},
-    {k:"metin",   izin:"metinGonder",   ikon:"📝", ad:"Metin",     alt:"düz yazı mesajı"},
-    {k:"kopyala", izin:"kopyalaGonder", ikon:"📋", ad:"Kopyala",   alt:"panoya kopyalar"}
+    {k:"metin",   izin:"metinGonder",   ikon:"📝", ad:"Metin",     alt:"düz yazı mesajı"}
   ];
   var TIPLER = [["siparis","SİPARİŞ"],["teklif","FİYAT TEKLİFİ"],["proforma","PROFORMA"],["numune","NUMUNE"]];
   var SON_BELGE = "weiconv2_gonder_son_belge";
@@ -30,11 +32,12 @@ var GonderSecim = (function(){
   function uyar(m){ if(typeof hataGoster === "function") hataGoster(m); else alert(m); }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
-  // Kullanıcının görebileceği seçenekler (belge türü izni + en az bir kanal; Kopyala kanalsız)
+  // Kullanıcının görebileceği seçenekler (belge türü izni + en az bir yol: WhatsApp / Mail / Kopyala;
+  // PDF kopyalanamaz → PDF için WhatsApp ya da Mail gerekir). Kopyala izni: kopyalaGonder (eski ad korunur).
   function secenekler(){
-    var wa = kanalIzin("whatsapp"), mail = kanalIzin("mail");
-    var belgeler = BELGELER.filter(function(b){ return izin(b.izin) && (b.k === "kopyala" || wa || mail); });
-    return {belgeler: belgeler, wa: wa, mail: mail};
+    var wa = kanalIzin("whatsapp"), mail = kanalIzin("mail"), kp = izin("kopyalaGonder");
+    var belgeler = BELGELER.filter(function(b){ return izin(b.izin) && (wa || mail || (kp && b.k !== "pdf")); });
+    return {belgeler: belgeler, wa: wa, mail: mail, kp: kp};
   }
   function herhangiVarMi(){ return secenekler().belgeler.length > 0; }
 
@@ -51,8 +54,13 @@ var GonderSecim = (function(){
     + ".gs-b small{display:block;font-size:10.5px;color:#6b7686;font-weight:700;}"
     + ".gs-b.sec{border-color:#0d2f63;background:#0d2f63;color:#fff;}.gs-b.sec small{color:#cfe0ff;}"
     + ".gs-tip .gs-b{font-size:12px;padding:7px 4px;justify-content:center;text-align:center;min-height:46px;}"
-    + ".gs-k{display:grid;grid-template-columns:1fr 1fr;gap:7px;}"
+    + ".gs-g{grid-template-columns:repeat(var(--gs-n,3),1fr);}"
+    + ".gs-g .gs-b{padding:9px 6px;}"
+    + ".gs-k{display:grid;grid-template-columns:repeat(var(--gs-n,3),1fr);gap:7px;}"
     + ".gs-k button{height:52px;border:0;border-radius:12px;color:#fff;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;}"
+    + ".gs-k button{padding:0 4px;white-space:nowrap;}"
+    + "@media (max-width:400px){.gs-k button{font-size:14.5px;}.gs-g .gs-b{font-size:13.5px;gap:5px;}}"
+    + "@media (max-width:370px){.gs-k button{font-size:13.5px;}}"
     + ".gs-k button:disabled{opacity:.38;cursor:default;}"
     + ".gs-k button:only-child{grid-column:1/-1;}"
     + ".gs-not{font-size:11.5px;color:#5a6676;margin:8px 4px 2px;line-height:1.35;}";
@@ -79,20 +87,22 @@ var GonderSecim = (function(){
     if(!kapaticiEklendi && window.Nav && Nav.kapaticiEkle){ Nav.kapaticiEkle(kapat); kapaticiEklendi = true; }
     var tip = o.tipSec ? "" : (o.tip || "");
     var belge = "";
-    try{ var son = localStorage.getItem(SON_BELGE); if(s.belgeler.some(function(b){ return b.k === son && b.k !== "kopyala"; })) belge = son; }catch(e){}
-    if(!belge && s.belgeler.length === 1 && s.belgeler[0].k !== "kopyala") belge = s.belgeler[0].k;
+    try{ var son = localStorage.getItem(SON_BELGE); if(s.belgeler.some(function(b){ return b.k === son; })) belge = son; }catch(e){}
+    if(!belge && s.belgeler.length === 1) belge = s.belgeler[0].k;
+    var yolSayisi = (s.wa ? 1 : 0) + (s.mail ? 1 : 0) + (s.kp ? 1 : 0);
 
     var dim = document.createElement("div"); dim.id = "gsDim";
     dim.innerHTML = "<div id='gsPop' role='dialog' aria-modal='true' aria-label='Gönder'>"
       + "<div class='gs-bas'><span>📤 GÖNDER</span><button type='button' class='gs-x' id='gsKapat' aria-label='Kapat'>✕</button></div>"
       + (o.tipSec ? "<div class='gs-adim'>İŞLEM TÜRÜ</div><div class='gs-tip'>"
           + TIPLER.map(function(t){ return "<button type='button' class='gs-b' data-gs-tip='" + t[0] + "'>" + t[1] + "</button>"; }).join("") + "</div>" : "")
-      + "<div class='gs-adim'>" + (o.tipSec ? "1 · " : "") + "NE GÖNDERİLSİN?</div><div class='gs-g'>"
+      + "<div class='gs-adim'>" + (o.tipSec ? "1 · " : "") + "NE GÖNDERİLSİN?</div><div class='gs-g' style='--gs-n:" + Math.max(1, s.belgeler.length) + "'>"
       +   s.belgeler.map(function(b){ return "<button type='button' class='gs-b' data-gs-belge='" + b.k + "'>" + b.ikon + "<span>" + esc(b.ad) + "<small>" + esc(b.alt) + "</small></span></button>"; }).join("")
       + "</div>"
-      + ((s.wa || s.mail) ? "<div class='gs-adim'>" + (o.tipSec ? "2 · " : "") + "NEREDEN?</div><div class='gs-k'>"
+      + (yolSayisi ? "<div class='gs-adim'>" + (o.tipSec ? "2 · " : "") + "NE YAPILSIN?</div><div class='gs-k' style='--gs-n:" + yolSayisi + "'>"
           + (s.wa ? "<button type='button' data-gs-kanal='whatsapp' style='background:#168a49'>💬 WhatsApp</button>" : "")
           + (s.mail ? "<button type='button' data-gs-kanal='mail' style='background:#1769aa'>✉️ Mail</button>" : "")
+          + (s.kp ? "<button type='button' data-gs-kanal='kopyala' style='background:#5b4bc4'>📋 Kopyala</button>" : "")
           + "</div>" : "")
       + "<div class='gs-not' id='gsNot'></div>"
       + "</div>";
@@ -101,18 +111,23 @@ var GonderSecim = (function(){
     function ciz(){
       Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-tip]"), function(b){ b.classList.toggle("sec", b.getAttribute("data-gs-tip") === tip); });
       Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-belge]"), function(b){ b.classList.toggle("sec", b.getAttribute("data-gs-belge") === belge); });
-      Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-kanal]"), function(b){ b.disabled = !belge || belge === "kopyala"; });
+      Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-kanal]"), function(b){
+        b.disabled = !belge || (b.getAttribute("data-gs-kanal") === "kopyala" && belge === "pdf");
+      });
       var not = dim.querySelector("#gsNot");
       not.textContent = (o.tipSec && !tip) ? "Önce işlem türünü seç."
-        : !belge ? "Ne gönderileceğini seç, sonra WhatsApp veya Mail'e dokun."
-        : (belge === "png" || belge === "pdf") ? "Dosya, telefonun paylaş ekranıyla gönderilir (orada WhatsApp / Mail'i seç)."
-        : "Metin önce görünür; düzeltip gönderebilirsin.";
+        : !belge ? "Ne gönderileceğini seç, sonra WhatsApp, Mail" + (s.kp ? " veya Kopyala" : "") + "'ya dokun."
+        : belge === "pdf" ? "PDF, telefonun paylaş ekranıyla gönderilir (orada WhatsApp / Mail'i seç)." + (s.kp ? " PDF panoya kopyalanamaz." : "")
+        : belge === "png" ? "Görsel, paylaş ekranıyla gönderilir." + (s.kp ? " 📋 Kopyala: tablonun görseli panoya kopyalanır, istediğin yere yapıştır." : "")
+        : "Metin önce görünür; düzeltip gönderebilirsin." + (s.kp ? " 📋 Kopyala: yazı panoya kopyalanır." : "");
     }
     function uygula(kanal){
       if(o.tipSec && !tip){ uyar("Önce işlem türünü seç."); return; }
       if(!belge){ uyar("Ne gönderileceğini seç."); return; }
-      try{ if(belge !== "kopyala") localStorage.setItem(SON_BELGE, belge); }catch(e){}
-      var secim = {tip: tip || o.tip || "", belge: belge, kanal: kanal || null};
+      var kopya = kanal === "kopyala";
+      if(kopya && belge === "pdf"){ uyar("PDF panoya kopyalanamaz — WhatsApp veya Mail ile gönder."); return; }
+      try{ localStorage.setItem(SON_BELGE, belge); }catch(e){}
+      var secim = {tip: tip || o.tip || "", belge: belge, kanal: kopya ? null : (kanal || null), kopyala: kopya};
       kapat();
       if(typeof o.uygula === "function") o.uygula(secim);
     }
@@ -123,10 +138,7 @@ var GonderSecim = (function(){
       b.onclick = function(){ tip = b.getAttribute("data-gs-tip"); ciz(); };
     });
     Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-belge]"), function(b){
-      b.onclick = function(){
-        belge = b.getAttribute("data-gs-belge"); ciz();
-        if(belge === "kopyala") uygula(null);   // Kopyala: 2. adım yok
-      };
+      b.onclick = function(){ belge = b.getAttribute("data-gs-belge"); ciz(); };
     });
     Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-kanal]"), function(b){
       b.onclick = function(){ uygula(b.getAttribute("data-gs-kanal")); };
@@ -154,6 +166,31 @@ var GonderSecim = (function(){
     if(bitti) bitti(false);
   }
 
-  return {ac: ac, kapat: kapat, herhangiVarMi: herhangiVarMi, dosyaPaylas: dosyaPaylas, BELGELER: BELGELER};
+  // 08.12.2026: PNG tablo görselini panoya kopyalar. blobSozu: görselin Blob'unu veren Promise.
+  // iPhone/iPad Safari panoya yazmayı yalnız dokunuşun içinde kabul eder; görsel ise sonradan hazırlanır →
+  // ClipboardItem'a Blob yerine Promise verilir ve write() dokunuş anında çağrılır (Android Chrome da destekler).
+  // Promise kabul etmeyen eski tarayıcıda görsel hazır olunca yeniden denenir.
+  function gorseliPanoya(blobSozu, bitti){
+    if(!navigator.clipboard || !navigator.clipboard.write || typeof window.ClipboardItem === "undefined"){
+      uyar("Bu cihaz görseli panoya kopyalamayı desteklemiyor — WhatsApp veya Mail ile gönderebilirsin.");
+      blobSozu.catch(function(){});
+      return;
+    }
+    if(typeof bilgiGoster === "function") bilgiGoster("⏳ Tablo görseli hazırlanıyor…");
+    var yaz;
+    try{ yaz = navigator.clipboard.write([new ClipboardItem({"image/png": blobSozu})]); }
+    catch(e){ yaz = Promise.reject(e); }
+    yaz.catch(function(){
+      return blobSozu.then(function(blob){ return navigator.clipboard.write([new ClipboardItem({"image/png": blob})]); });
+    }).then(function(){
+      if(typeof bilgiGoster === "function") bilgiGoster("✓ Tablo görseli kopyalandı — WhatsApp / Mail'e yapıştırabilirsin");
+      if(bitti) bitti(true);
+    }).catch(function(err){
+      uyar("Görsel kopyalanamadı: " + (err && err.message ? err.message : "izin verilmedi") + ". WhatsApp veya Mail ile gönderebilirsin.");
+      if(bitti) bitti(false);
+    });
+  }
+
+  return {ac: ac, kapat: kapat, herhangiVarMi: herhangiVarMi, dosyaPaylas: dosyaPaylas, gorseliPanoya: gorseliPanoya, BELGELER: BELGELER};
 })();
 if(typeof module !== "undefined") module.exports = GonderSecim;
