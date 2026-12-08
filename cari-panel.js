@@ -1,5 +1,5 @@
 /*
-  cari-panel.js — TKP.05.12.26-22:00.1727
+  cari-panel.js — TKP.08.12.26-11:49.1780
   =======================================
   ORTAK CARİ PANELİ — yan yana 5 sekme: Cari · Fatura Adresi · Teslimat (kırmızı) · Yetkili · Not.
   Cari ile ilgili TÜM düzenleme (cari bilgi, fatura adresi, teslimat adresi, yetkili, not) buradan yapılır; Cari Kart
@@ -296,7 +296,9 @@ var CariPanel = (function(){
     // götürüyordu; Temas / Ürün Bul / İşlem Geçmişi / Görevlerim zaten Müşteri Bul penceresinde doğrudan var (tekrar).
     if(aktif.opts.islemAyrinti === true) h += "<button type='button' class='cp-islem' data-islem='ayrinti'>" + svg("list") + "İşlem Ayrıntı ›</button>";
     if(duz) h += "<div class='cp-kaydetnot'>Kaydet: üstteki mor Kaydet tuşu</div>";
-    if(duz && yoneticiMi()) h += musteriSilHtml(m);
+    // 08.12.2026 (Abdullah onayı, "B"): Cari Kart'ta "Müşteriyi Sil" tuşu Bilgi menüsüne taşındı — panelin altında
+    // yalnız onay kutusu görünür (Bilgi › Müşteriyi Sil ile açılınca). Müşteri Bul penceresinde (icinde) tuş yerinde kalır.
+    if(duz && yoneticiMi() && (aktif.tip !== "ust" || aktif.musteriSilOnay)) h += musteriSilHtml(m);
     return h;
   }
 
@@ -392,6 +394,8 @@ var CariPanel = (function(){
       aktif.musteriSilOnay = true; render();
     } else if(islem === "musteri-sil-vazgec"){
       if(aktif.kaydediyor) return;
+      // Bilgi › Müşteriyi Sil ile açıldıysa Vazgeç paneli de kapatır
+      if(aktif.tip === "ust" && aktif.opts.musteriSil){ kapat(); return; }
       aktif.musteriSilOnay = false; render();
     } else if(islem === "musteri-sil-evet"){
       musteriyiSil();
@@ -540,7 +544,7 @@ var CariPanel = (function(){
     stilEkle(); kaydetDugmesiKur(); dinleyiciKur();
     var m = opts.musteri || {};
     aktif = {kok:null, govde:kapsayici, id:m.id || null, ad:m.ad || null, sekme:(opts.sekme === undefined ? "cari" : opts.sekme),
-             form:(opts.form || null), silOnay:null, musteriSilOnay:false, kirli:false, kaydediyor:false, opts:opts, kosul:null, tip:tip};   // opts.form: {eylem:"ekle"} → panel doğrudan Ekle formuyla açılır (Cari Kart '+ Ekle' tuşları)
+             form:(opts.form || null), silOnay:null, musteriSilOnay:!!(opts.musteriSil && yoneticiMi()), kirli:false, kaydediyor:false, opts:opts, kosul:null, tip:tip};   // opts.form: {eylem:"ekle"} → panel doğrudan Ekle formuyla açılır (Cari Kart '+ Ekle' tuşları)
     kapsayici.addEventListener("click", tiklama);
     kapsayici.addEventListener("input", function(){ if(aktif) aktif.kirli = true; });
     render();
@@ -565,6 +569,9 @@ var CariPanel = (function(){
     var govde = kok.querySelector(".cp-govde");
     baslat(govde, opts, "ust");
     aktif.kok = kok;
+    if(aktif.musteriSilOnay){   // Bilgi › Müşteriyi Sil: onay kutusunu göster
+      setTimeout(function(){ var k = kok.querySelector(".cp-msilkutu"); if(k && k.scrollIntoView) k.scrollIntoView({block:"center"}); }, 30);
+    }
     kok.querySelector(".cp-perde").addEventListener("click", function(){ kapat(); });
     kok.querySelector(".cp-x").addEventListener("click", function(){ kapat(); });
     return true;
@@ -597,6 +604,7 @@ var CariPanel = (function(){
   }
 
   return {
+    yoneticiMi: yoneticiMi,
     ac: ac, baglan: baglan, kapat: kapat,
     acikMi: function(){ return !!aktif; },
     kaydetDugmesi: function(){ return kaydetBtn; },
