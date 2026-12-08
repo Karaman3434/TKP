@@ -1,5 +1,5 @@
 /*
-  acik-belge-kontrol.js — TKP.03.12.26-20:46.1702 (YENİ DOSYA, 27.10.2026)
+  acik-belge-kontrol.js — TKP.08.12.26-11:59.1781 (YENİ DOSYA, 27.10.2026)
   (önceki: TKP.16.11.26-13:58.1654) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
   ============================================================
   ROTA DEĞİŞİKLİĞİ (Abdullah onayı): "İşlem Yap" → tip seç akışı artık
@@ -54,7 +54,7 @@ var AcikBelgeKontrol = (function(){
     bekleyenler.push(hazirOlunca);
     if(kaynaklarYukleniyor) return;
     kaynaklarYukleniyor = true;
-    cssEkle("detail-style.css?v=TKP.07.12.26-01:08.1760", ".tip-secim-overlay");
+    cssEkle("detail-style.css?v=TKP.08.12.26-11:59.1781", ".tip-secim-overlay");
     cssEkle("cari-kart-style.css?v=TKP.02.12.26-23:53.1678", ".ck-sil-uyari-notu");
     cssEkle("belge-style.css?v=TKP.06.12.26-12:32.1731", ".belge-urun-tablo");
     cssEkle("belge-urun-kart.css?v=TKP.06.12.26-17:12.1739");
