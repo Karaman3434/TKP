@@ -1,0 +1,45 @@
+name: Firebase Oku (yalnız okur)
+
+# 08.12.2026 (Abdullah isteği): Claude'un Firebase'i kontrol edebilmesi için genel OKUMA görevi.
+# Firebase'e HİÇBİR ŞEY YAZMAZ, SİLMEZ. Yalnız elle / API ile başlatılır (workflow_dispatch).
+# Ürün ve hata bölümlerinde içerik gösterilir; müşteri, maaş vb. kişisel bölümlerde
+# yalnız kayıt sayısı ve alan adları yazılır (içerik yazılmaz).
+# Yetki: depo gizli değeri FIREBASE_SERVICE_ACCOUNT (firebase-kurallar.yml ile aynı).
+
+on:
+  workflow_dispatch:
+    inputs:
+      yol:
+        description: "Okunacak Firebase yolu (ör. urunler, ekstraUrunler, hatalar, 12). Boş = kök."
+        required: false
+        default: ""
+      ara:
+        description: "İsteğe bağlı: ürün bölümünde aranacak metin (ad / Berta / ABAS kodu)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  oku:
+    name: Firebase oku
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v5
+
+      - name: Google hesabıyla yetkilendir
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Python kütüphanesi
+        run: pip install --quiet google-auth
+
+      - name: Oku (yalnız okur)
+        env:
+          YOL: ${{ inputs.yol }}
+          ARA: ${{ inputs.ara }}
+        run: python3 .github/scripts/firebase-oku.py
