@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.08.12.26-11:59.1781
+  customer-data.js — TKP.08.12.26-13:34.1785
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -66,17 +66,26 @@ var CustomerData = (function(){
 
   function listeDegistiginde(fn){ dinleyiciler.push(fn); }
 
+  // 08.12.2026 (Abdullah onayı): Türkçe/İngilizce uyumlu arama — "celik" = "ÇELİK",
+  // "sisli" = "ŞİŞLİ", "weicon" = "WEICON"/"WEİCON". Büyük/küçük harf ve ı/i, ş/s,
+  // ğ/g, ü/u, ö/o, ç/c farkı aramada yok sayılır (hem sorguda hem kayıtta).
+  function katla(s){
+    return String(s==null ? "" : s).toLocaleLowerCase("tr-TR")
+      .replace(/ı/g,"i").replace(/\u0307/g,"").replace(/ş/g,"s").replace(/ğ/g,"g")
+      .replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c");
+  }
+
   function ara(sorgu){
-    var q = (sorgu||"").trim().toLocaleLowerCase("tr-TR");
+    var q = katla((sorgu||"").trim());
     if(!q) return liste;
     // Hızlı arama: karakter uzunluğu sınırı yoktur. Cari kodu (id),
     // firma adı ve şehir aynı arama havuzunda aranır. Birden fazla
     // kelime/harf-rakam parçası girilirse tüm parçalar eşleşmelidir.
     var kelimeler = q.split(/\s+/).filter(function(k){ return k.length>0; });
     return liste.filter(function(m){
-      var ad = (m.ad||"").toString().toLocaleLowerCase("tr-TR");
-      var sehir = (m.sehir||"").toString().toLocaleLowerCase("tr-TR");
-      var cariKod = (m.id||"").toString().toLocaleLowerCase("tr-TR");
+      var ad = katla(m.ad);
+      var sehir = katla(m.sehir);
+      var cariKod = katla(m.id);
       var araMetin = cariKod+" "+ad+" "+sehir;
       for(var i=0;i<kelimeler.length;i++){
         if(araMetin.indexOf(kelimeler[i])<0) return false;
