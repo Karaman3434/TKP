@@ -1,5 +1,5 @@
 /*
-  menu-cekmece-style.css — TKP.08.12.26-13:56.1786
+  menu-cekmece-style.css — TKP.08.12.26-22:11.1791
   ============================================================================
   "Menü her sayfada" (23.10.2026, Abdullah'ın isteğiyle — mockup onaylandı).
   Bu dosya SADECE net-yeni sınıfları içerir:
@@ -879,7 +879,7 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 .mm-ev svg{width:22px; height:22px; stroke:#073B70; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
 
 /* Arama satırı: [ikon ▾ | kutu | 🔍] */
-.mm-ara{display:flex; height:53px; /* 08.12.2026: 44 → 48 → 53 (+%10, Abdullah onayı) */ border:1.5px solid #3569b8; border-radius:11px; overflow:hidden; margin-bottom:7px; background:#fff;}
+.mm-ara{display:flex; height:53px; /* 08.12.2026: 44 → 48 → 53 (+%10, Abdullah onayı) */ border:1.5px solid #3569b8; border-radius:11px; overflow:hidden; margin-bottom:8px; /* 08.12.2026: 7 → 8, menüde bütün boşluklar 8px */ background:#fff;}
 .mm-ara-sol{width:54px; flex:none; display:flex; align-items:center; justify-content:center; gap:2px; border:0; border-right:1.5px solid #cfd8e6; background:#f0f5fc; padding:0; cursor:pointer; color:#3569b8;}
 .mm-ara-sol svg{width:22px; height:22px; stroke:#073B70; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
 .mm-ara-sol u{text-decoration:none; font-size:12px; font-weight:800;}
@@ -891,7 +891,7 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 .mm-ara-git svg{width:22px; height:22px; stroke:#fff; fill:none; stroke-width:2.4; stroke-linecap:round;}
 
 /* Tuş ızgarası */
-.mm-izgara{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:9px;}
+.mm-izgara{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px;} /* 08.12.2026: 7/9 → 8 */
 .mm-dc{display:contents;}
 .mm-tus{height:66px; border:0; border-radius:12px; background:#0a56a8; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; font-family:inherit; font-size:12px; font-weight:800; text-align:center; line-height:1.1; position:relative; text-decoration:none; padding:0 4px; cursor:pointer; -webkit-tap-highlight-color:transparent;}
 .mm-tus svg{width:24px; height:24px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none;}
