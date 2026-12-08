@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.03.12.26-12:53.1688
+  cari-kart-render.js — TKP.08.12.26-11:49.1780
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -468,14 +468,50 @@ function toastGoster(msg){
 // Teslimat Adresi, Yetkili ve Not düzenlemeleri üst bardaki BİM tuşundan açılan sekmeli panelde (cari-panel.js);
 // eski alttan açılan form/seçici/silme pencereleri kaldırıldı.
 
+// BİLGİ MENÜSÜ (08.12.2026, Abdullah onayı "B"): Bilgi tuşunun hemen altında (12px boşluk) iki seçenek.
+var bilgiMenuEl = null;
+function bilgiMenuKapat(){
+  if(!bilgiMenuEl) return false;
+  try{ bilgiMenuEl.remove(); }catch(e){}
+  bilgiMenuEl = null;
+  var b = document.getElementById("btnCariBilgiMenu");
+  if(b && !(typeof CariPanel !== "undefined" && CariPanel.acikMi())) b.classList.remove("ub-bilgi-secili");
+  return true;
+}
+function bilgiMenuAc(btn){
+  bilgiMenuKapat();
+  var r = btn.getBoundingClientRect();
+  var d = document.createElement("div");
+  d.id = "ckBilgiMenu";
+  d.style.cssText = "position:fixed;left:0;right:0;bottom:0;top:" + Math.round(r.bottom) + "px;z-index:9000;background:rgba(10,25,50,.5);";
+  var tus = function(k, ik, ad, alt, renk, zemin, cizgi){
+    return "<button type='button' data-k='" + k + "' style='display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:6px 12px;border-radius:11px;border:1.5px solid " + cizgi + ";background:" + zemin + ";color:" + renk + ";font-family:inherit;font-weight:900;font-size:15px;text-align:left;cursor:pointer;touch-action:manipulation'>"
+      + "<span style='font-size:20px;line-height:1' aria-hidden='true'>" + ik + "</span><span>" + ad + "<small style='display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:1px'>" + alt + "</small></span></button>";
+  };
+  d.innerHTML = "<div role='menu' style='position:absolute;top:12px;left:" + Math.round(r.left) + "px;width:" + Math.round(Math.max(r.width, 230)) + "px;max-width:calc(100% - " + Math.round(r.left) + "px - 8px);box-sizing:border-box;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:8px;display:flex;flex-direction:column;gap:7px'>"
+    + tus("duzenle", "✏️", "Cari Düzenle", "cari, adres, yetkili, not", "#073B70", "#f3f8ff", "#a9c6f2")
+    + tus("sil", "🗑️", "Müşteriyi Sil", "yalnız yönetici · onay sorulur", "#c8202a", "#fff5f5", "#e6a0a5")
+    + "</div>";
+  d.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-k]") : null;
+    var k = b ? b.getAttribute("data-k") : null;
+    bilgiMenuKapat();
+    if(k === "duzenle") cariPaneliAc("cari");
+    else if(k === "sil") cariPaneliAc("cari", null, true);
+  });
+  document.body.appendChild(d);
+  bilgiMenuEl = d;
+  btn.classList.add("ub-bilgi-secili");
+}
+
 // BİM paneli (cari-panel.js). İşlem akışındaki eski kısıtlar aynen korunur: "İşlem Yap" akışında hiçbir şey
 // düzenlenmez ("salt"); sepet/gönder'den açıldıysa yalnız Not düzenlenir ("notSadece").
-function cariPaneliAc(sekme, form){
+function cariPaneliAc(sekme, form, musteriSil){
   if(typeof CariPanel === "undefined" || !musteriVerisi) return;
   var kisit = akistanGeldiMi ? "salt" : (sepettenAcildiMi ? "notSadece" : null);
   var btn = document.getElementById("btnCariBilgiMenu");
   CariPanel.ac({
-    musteri: musteriVerisi, sekme: sekme || "cari", form: form || null, kisit: kisit,
+    musteri: musteriVerisi, sekme: sekme || "cari", form: form || null, kisit: kisit, musteriSil: !!musteriSil,
     onDegisti: function(m){
       if(!m) return;
       musteriVerisi = m; seciliMusteriAdi = m.ad;
@@ -541,10 +577,14 @@ document.addEventListener("DOMContentLoaded", function(){
 
   // BİM TUŞU (01.12.2026, Abdullah onayı): üst barın altında sekmeli Cari paneli açar/kapatır (Cari · Fatura Adresi ·
   // Teslimat · Yetkili · Not). Dışına dokunmak kapatır. "İşlem Ayrıntı" artık panelin Cari sekmesinde.
+  // 08.12.2026 (Abdullah onayı, "B"): yönetici hesabında (ve düzenleme serbestken) Bilgi önce küçük bir menü açar:
+  // ✏️ Cari Düzenle · 🗑️ Müşteriyi Sil. Diğer hesaplarda tek seçenek olduğundan panel doğrudan açılır.
   if(bimBtn){
     bimBtn.onclick = function(){
+      if(bilgiMenuKapat()) return;
       if(typeof CariPanel !== "undefined" && CariPanel.acikMi()){ CariPanel.kapat(); return; }
-      cariPaneliAc("cari");
+      var silebilir = !akistanGeldiMi && !sepettenAcildiMi && typeof CariPanel !== "undefined" && CariPanel.yoneticiMi && CariPanel.yoneticiMi();
+      if(silebilir) bilgiMenuAc(bimBtn); else cariPaneliAc("cari");
     };
   }
 
@@ -683,6 +723,7 @@ document.addEventListener("DOMContentLoaded", function(){
     // Sayfadan çıkarken akış bayrakları eskisi gibi temizlenir.
     if(window.Nav){
       Nav.kapaticiEkle(function(){
+        if(bilgiMenuKapat()) return true;
         if(typeof CariPanel !== "undefined" && CariPanel.acikMi()){ CariPanel.kapat(); return true; }
         return false;
       });
