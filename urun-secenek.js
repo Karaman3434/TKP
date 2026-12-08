@@ -1,5 +1,5 @@
 /*
-  urun-secenek.js — TKP.09.12.26-02:01.1794
+  urun-secenek.js — TKP.09.12.26-02:07.1795
   ======================================
   🧩 ÜRÜN SEÇENEK PENCERESİ (07.12.2026, Abdullah onayı — "B tamam, her yerde olsun")
 
@@ -206,18 +206,15 @@ var UrunSecenek = (function(){
     // 09.12.2026 (Abdullah onayı): RESİM PENCERESİ — katalog + TDS resmi yan yana, etiketler resmin üzerinde
     + ".us-res{position:relative;margin-top:9px;border-radius:12px;overflow:hidden;background:#f2f5fa;border:1.5px solid #d6e0ef;}"
     + ".us-res-g{display:grid;grid-template-columns:1fr;gap:2px;background:#d6e0ef;}"
-    + ".us-res-g.us-res-2{grid-template-columns:1fr 1fr;}"
-    + ".us-res-g.us-res-3 .us-r:first-child{grid-column:1 / -1;height:200px;padding-bottom:8px;}.us-res-g.us-res-3 .us-r:not(:first-child){height:170px;padding-bottom:58px;}"
-    + ".us-r{position:relative;height:250px;background:#fff;display:flex;align-items:center;justify-content:center;padding:26px 8px 58px;box-sizing:border-box;cursor:pointer;border:0;font-family:inherit;}"
+    + ".us-r{position:relative;height:250px;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px 8px 62px;box-sizing:border-box;cursor:pointer;border:0;font-family:inherit;}"
     + ".us-r img{max-width:100%;max-height:100%;object-fit:contain;display:block;}"
-    + ".us-r-et{position:absolute;top:6px;left:6px;font-size:11px;font-weight:900;color:#fff;border-radius:7px;padding:3px 7px;letter-spacing:.3px;}"
-    + ".us-r--w .us-r-et{background:#0e7c86;}.us-r--k .us-r-et{background:#1d7a3a;}.us-r--t .us-r-et{background:#1452c8;}"
     + ".us-r-yok{font-size:13px;font-weight:800;color:#97a1b2;text-align:center;line-height:1.4;}"
     + ".us-r-yuk{width:28px;height:28px;border:3px solid #cfdcf3;border-top-color:#1452c8;border-radius:50%;animation:usDon .8s linear infinite;}"
     + "@keyframes usDon{to{transform:rotate(360deg);}}"
     + ".us-et{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.92) 35%);}"
     + ".us-e{border:0;border-radius:20px;padding:9px 13px;font-family:inherit;font-size:14px;font-weight:900;color:#fff;display:flex;align-items:center;gap:5px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25);}"
     + ".us-e i{font-style:normal;font-size:16px;line-height:1;}"
+    + ".us-e-y{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05;}.us-e-y small{font-size:11px;font-weight:800;opacity:.9;margin-top:1px;}"
     + ".us-e--web{background:#0e7c86;}.us-e--katalog{background:#1d7a3a;}.us-e--tds{background:#1452c8;}.us-e--ai{background:#5b4bc4;}"
     + ".us-e:disabled{opacity:.55;cursor:default;}"
     + ".us-e:active{transform:translateY(1px);}"
@@ -243,7 +240,7 @@ var UrunSecenek = (function(){
     if(izin("sepetWebAc")) l.push({k:"web", ikon:"🌐", ad:"Web Sayfası", alt:"weicon.com.tr"});
     if(izin("sepetKatalogAc")){
       var e = katalogEslesme(u);
-      if(e) l.push({k:"katalog", ikon:"📖", ad:"Katalog", alt:"sayfa " + e.sayfalar[0]});
+      if(e) l.push({k:"katalog", ikon:"📖", ad:"Katalog", alt:"sayfa " + e.sayfalar[0], sayfa:e.sayfalar[0]});
       else if(!katalogHazir() && typeof mcKatalogYukle === "function") l.push({k:"katalog", ikon:"📖", ad:"Katalog", alt:"aranıyor…", bekle:true});
     }
     if(izin("sepetTdsAc")){
@@ -293,19 +290,28 @@ var UrunSecenek = (function(){
   function etiketlerHtml(l){
     return l.map(function(s){
       var ad = {web:"WEB", katalog:"KATALOG", tds:"TDS", ai:"AI"}[s.k] || s.ad;
-      return "<button type='button' class='us-e us-e--" + s.k + "' data-k='" + s.k + "'" + (s.bekle ? " disabled" : "") + " title='" + esc(s.ad + " — " + s.alt) + "'><i aria-hidden='true'>" + s.ikon + "</i>" + ad + "</button>";
+      return "<button type='button' class='us-e us-e--" + s.k + "' data-k='" + s.k + "'" + (s.bekle ? " disabled" : "") + " title='" + esc(s.ad + " — " + s.alt) + "'><i aria-hidden='true'>" + s.ikon + "</i>"
+        + (s.sayfa ? "<span class='us-e-y'>" + ad + "<small>S-" + esc(s.sayfa) + "</small></span>" : ad) + "</button>";
     }).join("");
   }
-  // Resim alanı: katalog (sol) + TDS (sağ) resmi; yalnız biri varsa tam genişlik.
+  // Resim alanı: TEK resim — ürünü en iyi anlatan seçilir (Abdullah isteği, 09.12.2026):
+  //  1) WEB: weicon.com.tr'nin resmi ürün fotoğrafı (ürün numarası birebir doğrulanmış)
+  //  2) KATALOG: katalogdan kesilen ürün/ambalaj resmi (elle ayıklanmış)
+  //  3) TDS: teknik bilgi formunun ilk sayfasındaki ürün fotoğrafı
+  // Resme dokununca resmin geldiği sistem açılır; WEB · KATALOG · TDS etiketleri resmin üzerindedir.
+  function enIyiResim(r){
+    if(!r) return null;
+    if(r.w) return {yol:r.w, k:"web", et:"Web sayfasını aç"};
+    if(r.k) return {yol:r.k, k:"katalog", et:"Katalog sayfasını aç"};
+    if(r.t) return {yol:r.t, k:"tds", et:"TDS belgesini aç"};
+    return null;
+  }
   function resimlerHtml(u){
     var r = urunResmi(u);
     if(r === undefined) return "<div class='us-res-g'><div class='us-r'><div class='us-r-yuk' aria-label='Resim yükleniyor'></div></div></div>";
-    var kart = [];
-    if(r && r.w) kart.push("<button type='button' class='us-r us-r--w' data-k='web' aria-label='Web sayfasını aç'><span class='us-r-et'>🌐 WEB</span><img src='resimler/" + esc(r.w) + "' alt='' loading='eager'></button>");
-    if(r && r.k) kart.push("<button type='button' class='us-r us-r--k' data-k='katalog' aria-label='Katalog sayfasını aç'><span class='us-r-et'>📖 KATALOG" + (r.ks ? " · s." + r.ks : "") + "</span><img src='resimler/" + esc(r.k) + "' alt='' loading='eager'></button>");
-    if(r && r.t) kart.push("<button type='button' class='us-r us-r--t' data-k='tds' aria-label='TDS belgesini aç'><span class='us-r-et'>📄 TDS</span><img src='resimler/" + esc(r.t) + "' alt='' loading='eager'></button>");
-    if(!kart.length) kart.push("<div class='us-r' style='height:150px;cursor:default'><div class='us-r-yok'>📷<br>Bu ürünün resmi yok</div></div>");
-    return "<div class='us-res-g" + (kart.length > 1 ? " us-res-2" : "") + (kart.length > 2 ? " us-res-3" : "") + "'>" + kart.join("") + "</div>";
+    var e = enIyiResim(r);
+    if(!e) return "<div class='us-res-g'><div class='us-r' style='height:150px;cursor:default'><div class='us-r-yok'>📷<br>Bu ürünün resmi yok</div></div></div>";
+    return "<div class='us-res-g'><button type='button' class='us-r' data-k='" + e.k + "' aria-label='" + e.et + "'><img src='resimler/" + esc(e.yol) + "' alt='' loading='eager'></button></div>";
   }
   // Web resmi olmayan ürün açılınca Firebase'e istek bırakılır; gece çalışan iş (web-resim.yml)
   // resmi weicon.com.tr'den ürün numarasıyla bulup resimler/web/ klasörüne ekler.

@@ -3,26 +3,29 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.09.12.26-02:01.1794",
-    "timestamp": "2026-12-09T02:01:00+03:00",
+    "id": "TKP.09.12.26-02:07.1795",
+    "timestamp": "2026-12-09T02:07:00+03:00",
     "dateTime": "09.12.2026",
-    "title": "Ürün resimleri: yanlış/boş katalog resimleri çıkarıldı; web resmi (gece otomatik) eklendi",
-    "summary": "Katalogdan çıkan 727 resimden boş çerçeve ve uygulama/alakasız fotoğraf olan 221 resim silindi (506 doğru resim kaldı). Ürün penceresine 🌐 WEB resmi kartı eklendi (WEB · KATALOG · TDS üçü birden olabilir). Web resmi olmayan ürün açılınca Firebase resimIstek bölümüne istek bırakılır; her gece web-resim.yml iş akışı resmi weicon.com.tr'den ürün numarasıyla bulup resimler/web/ klasörüne ABAS_BERTA_ürün-adı adıyla ekler. Toplu arama elle çalıştırılır ve ayrı dala yazılır.",
+    "title": "Ürün penceresinde tek resim: ürünü en iyi anlatan resim seçilir",
+    "summary": "Ürün penceresi artık tek resim gösterir: sırasıyla web (weicon.com.tr resmi ürün fotoğrafı, ürün numarası doğrulanmış), katalog, TDS resmi. Resme dokununca resmin geldiği sistem açılır. WEB · KATALOG · TDS etiketleri resmin üzerindedir; KATALOG etiketinin altında sayfa numarası (S-97 gibi) yazar.",
     "changedFiles": [
-      "urun-secenek.js",
-      "resimler/indeks.json",
-      "resimler/katalog/",
-      "database.rules.json",
-      ".github/workflows/web-resim.yml",
-      ".github/scripts/web-resim.py",
-      ".github/scripts/resim-istek.py",
-      ".github/scripts/tds-resim.py"
+      "urun-secenek.js"
     ],
-    "version": "TKP.09.12.26-02:01.1794",
+    "version": "TKP.09.12.26-02:07.1795",
     "date": "09.12.2026",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.09.12.26-02:07.1795",
+      "timestamp": "2026-12-09T02:07:00+03:00",
+      "dateTime": "09.12.2026",
+      "title": "Ürün penceresinde tek resim: ürünü en iyi anlatan resim seçilir",
+      "summary": "Ürün penceresi artık tek resim gösterir: sırasıyla web (weicon.com.tr resmi ürün fotoğrafı, ürün numarası doğrulanmış), katalog, TDS resmi. Resme dokununca resmin geldiği sistem açılır. WEB · KATALOG · TDS etiketleri resmin üzerindedir; KATALOG etiketinin altında sayfa numarası (S-97 gibi) yazar.",
+      "changedFiles": [
+        "urun-secenek.js"
+      ]
+    },
     {
       "id": "TKP.09.12.26-02:01.1794",
       "timestamp": "2026-12-09T02:01:00+03:00",

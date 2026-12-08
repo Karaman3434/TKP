@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.09.12.26-02:01.1794
+// menu-cekmece.js — TKP.09.12.26-02:07.1795
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.09.12.26-02:01.1794";
+  var D = "TKP.09.12.26-02:07.1795";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -503,7 +503,7 @@ function mcUrunSecenekYukle(){
   if(mcUrunSecenekSozu) return mcUrunSecenekSozu;
   mcUrunSecenekSozu = new Promise(function(coz){
     var s = document.createElement("script");
-    s.src = "urun-secenek.js?v=TKP.09.12.26-02:01.1794";
+    s.src = "urun-secenek.js?v=TKP.09.12.26-02:07.1795";
     s.onload = function(){ coz(); };
     s.onerror = function(){ mcUrunSecenekSozu = null; coz(); };
     document.body.appendChild(s);
