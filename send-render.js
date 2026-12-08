@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.07.12.26-15:33.1768
+  send-render.js — TKP.08.12.26-11:59.1781
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -273,16 +273,16 @@ function whatsappGidenTarihSaatHtml(tarihMetni){
 }
 
 // ============================================================================
-// MAİL İÇİN İSTEĞE BAĞLI "ENGOMU-ABBAS KODU" (03.12.2026, Abdullah onayı — mockup 10/11, Seçenek A)
+// MAİL İÇİN İSTEĞE BAĞLI "ENGOMO-ABBAS KODU" (03.12.2026, Abdullah onayı — mockup 10/11, Seçenek A)
 // Şirket sistemindeki müşteri kodu. SADECE Mail önizlemesinde elle girilir; girilirse YALNIZ mail PNG'sinde müşteri
 // isminin üst satırında küçük/beyaz basılır. Müşteri kaydına, Cari Karta, Firebase'e veya başka hiçbir yere YAZILMAZ,
 // programın başka yerinde kullanılmaz. Aynı işlemde Cari Kart'a gidip dönülürse kaybolmasın diye sadece bu sekmenin
 // geçici belleğinde (sessionStorage), işlem koduna bağlı tutulur — başka işleme/müşteriye geçmez.
 // ============================================================================
-// ENGOMU-ABBAS KODU (03.12.2026, Abdullah onayı — mockup 15, Seçenek 1-4)
+// ENGOMO-ABBAS KODU (03.12.2026, Abdullah onayı — mockup 15, Seçenek 1-4)
 // Şirket sistemindeki müşteri kodu. Girileceği TEK YER bu Gönder / Mail önizleme paneli: kodu yaz → "Ekle". Eklenen kod
 // müşterinin kaydına (engomuKod) bir kez yazılır; sonraki işlemlerde panel dolu gelir. Şeritlerde M-kodunun altında küçük
-// "E.A.K <kod>" kutusu, Mail PNG'sinde ise müşteri isminin başında kırmızı "ENGOMU-ABBAS KODU" kutusu olarak görünür.
+// "E.A.K <kod>" kutusu, Mail PNG'sinde ise müşteri isminin başında kırmızı "ENGOMO-ABBAS KODU" kutusu olarak görünür.
 // WhatsApp'a girmez. Filtre/sıralama/rota hiçbir yerde bu kodu kullanmaz — cari kodu (M-0061) aynen kalır.
 // ============================================================================
 var mailEngomuEklenen = null;      // bu sayfada "Ekle" ile eklenen değer; null = müşteri kaydındaki geçerli
@@ -305,7 +305,7 @@ function mailEngomuKodunuOku(){
 function mailEngomuPaneliHtml(){
   // Aynı panel hem ana Gönder önizlemesinde hem Mail önizleme penceresinde olabilir → id kullanılmaz, sınıfla bulunur.
   var d = mailEngomuKodunuOku();
-  return "<div class='eak-panel'><label class='eak-etiket'>ENGOMU-ABBAS KODU:"
+  return "<div class='eak-panel'><label class='eak-etiket'>ENGOMO-ABBAS KODU:"
     + "<input type='text' class='eak-giris' maxlength='30' autocomplete='off' autocapitalize='characters' spellcheck='false' value=\"" + htmlEsc(d).replace(/"/g, "&quot;") + "\"></label>"
     + "<button type='button' class='eak-ekle'" + " disabled>" + (d ? "\u2713 Eklendi" : "Ekle") + "</button></div>";
 }
@@ -343,7 +343,7 @@ function mailEngomuEkle(v){
   var m = mailEngomuMusteri();
   try{
     CustomerData.musteriEngomuKodKaydet(m.ad, v, function(ok, err){
-      if(!ok){ try{ hataGoster("Engomu-Abbas Kodu müşteriye kaydedilemedi: " + (err && err.message ? err.message : err)); }catch(e){} }
+      if(!ok){ try{ hataGoster("Engomo-Abbas Kodu müşteriye kaydedilemedi: " + (err && err.message ? err.message : err)); }catch(e){} }
     }, m.id);
   }catch(e){}
 }
@@ -590,7 +590,7 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
       + whatsappGidenTarihSaatHtml(tarihStr)
       + "</div></div>"
       // 03.12.2026 (Abdullah onayı): müşteri seçiliyse tarih/saat panelinin ALTINDA, tablonun üstünde müşteri ismi paneli.
-      // Yalnız ad + ilçe/il: M-kodu ve Engomu-Abbas kodu WhatsApp'a girmez (koduGizle=true, açık kod verilmiyor).
+      // Yalnız ad + ilçe/il: M-kodu ve Engomo-Abbas kodu WhatsApp'a girmez (koduGizle=true, açık kod verilmiyor).
       // Müşterisiz hızlı gönderim (cart.html) bu fonksiyonu kullanmaz, orada panel hiç olmaz.
       + ((musteri && musteri.ad && typeof MusteriSeridi !== "undefined")
           ? "<div class='whatsapp-giden-musteri'>" + MusteriSeridi.html(musteri, {koduGizle: true, ustKod: ""}) + "</div>" : "");
