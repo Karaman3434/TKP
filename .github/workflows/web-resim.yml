@@ -46,7 +46,7 @@ jobs:
       - name: Kaynak kodu al
         uses: actions/checkout@v5
         with:
-          ref: main
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.ref }}
 
       - name: Dal kontrolü
         run: |
@@ -71,7 +71,7 @@ jobs:
 
       - name: Web'den resimleri al
         if: env.ADET != '0'
-        run: python3 -I .github/scripts/web-resim.py web-gecici/aranacak.json web-gecici/sonuc.json
+        run: python3 .github/scripts/web-resim.py web-gecici/aranacak.json web-gecici/sonuc.json
 
       - name: Kontrol dosyalarını sakla
         if: env.ADET != '0'
