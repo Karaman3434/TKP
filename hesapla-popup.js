@@ -1,5 +1,5 @@
 /*
-  hesapla-popup.js — TKP.04.12.26-18:16.1717
+  hesapla-popup.js — TKP.08.12.26-22:27.1792
   =======================================
   GÜNCELLENDİ (02.11.2026, Abdullah onayı — mockup onaylandı: "Ok tmm
   kodlayalım"): cart.html'de alttaki "Kapat" ve "SEPETE EKLE" butonları
@@ -304,7 +304,7 @@ var HesaplaPopup = (function(){
     try{
       duzenlenenIdx = (duzenleIdx===undefined) ? null : duzenleIdx;
       kurOverride = null;
-      seciliUrunBilgi = {ad:urun.ad, berta:urun.berta, abas:urun.abas};
+      seciliUrunBilgi = {ad:urun.ad, berta:urun.berta, abas:urun.abas, ekstra:!!urun.ekstra};
 
       document.getElementById("hpUrunAd").textContent = urun.ad;
       // Berta/Abas kodları kendi renginde (ürün tablosundaki gibi — renkler cart-style.css'te,
@@ -407,19 +407,24 @@ var HesaplaPopup = (function(){
     var kapatBtn = document.getElementById("hpBtnKapat");
     if(kapatBtn) kapatBtn.onclick = kapat;
     document.getElementById("hpBtnListeyeEkle").onclick = listeyeEkleTiklandi;
-    // ÜRÜN WEB SAYFASI (17.11.2026, Abdullah onayı): hesaplama penceresindeki
-    // ürün adına dokunulduğunda aynı ürünün WEİCON web araması yeni sekmede açılır.
-    var hpUrunAdEl = document.getElementById("hpUrunAd");
-    if(hpUrunAdEl){
-      hpUrunAdEl.style.cursor = "pointer";
-      hpUrunAdEl.title = "WEİCON ürün sayfasını açmak için dokunun";
-      hpUrunAdEl.addEventListener("click", function(){
-        if(!seciliUrunBilgi) return;
-        var aramaKodu = seciliUrunBilgi.abas || seciliUrunBilgi.berta || seciliUrunBilgi.ad;
-        if(!aramaKodu) return;
-        window.open("https://www.weicon.com.tr/search?search=" + encodeURIComponent(aramaKodu), "_blank");
-      });
+    // ÜRÜN SEÇENEK PENCERESİ (08.12.2026, Abdullah isteği): ürün adına (veya kod satırına) dokununca
+    // listelerdeki ortak pencere açılır: 🌐 Web · 📖 Katalog · 📄 TDS (urun-secenek.js).
+    // Pencere yüklü değilse ya da hiçbir seçenek izinli değilse eskisi gibi WEİCON web araması açılır.
+    // (17.11.2026'dan beri: ad → doğrudan WEİCON web araması.)
+    function urunSecenekAc(){
+      if(!seciliUrunBilgi || seciliUrunBilgi.ekstra) return;
+      if(typeof UrunSecenek !== "undefined" && UrunSecenek.ac(Object.assign({}, seciliUrunBilgi))) return;
+      var aramaKodu = seciliUrunBilgi.abas || seciliUrunBilgi.berta || seciliUrunBilgi.ad;
+      if(!aramaKodu) return;
+      window.open("https://www.weicon.com.tr/search?search=" + encodeURIComponent(aramaKodu), "_blank");
     }
+    ["hpUrunAd","hpUrunKod"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(!el) return;
+      el.style.cursor = "pointer";
+      el.title = "Web · Katalog · TDS seçenekleri için dokunun";
+      el.addEventListener("click", urunSecenekAc);
+    });
     // 08.11.2026: kur satırı artık sayfada hep görünür — açılışta ve kur
     // Firebase'den/ayarlardan güncellenince değeri yaz.
     try{ kurDegeriniGoster(); }catch(e){}
