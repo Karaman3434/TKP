@@ -1,5 +1,5 @@
 /*
-  urun-arama.js — TKP.07.12.26-22:30.1778
+  urun-arama.js — TKP.08.12.26-22:11.1791
   GÜNCELLEME (04.11.2026, Abdullah onayı): arama bölümü ikiye bölündü; müşteri paneli
   arama kutusu ile sonuç listesi arasında (uaIzinleriUygula iki bölümü birden gizler).
   GÜNCELLEME (27.10.2026, Abdullah onayı — mini arama özelliği): aşağıdaki
@@ -70,6 +70,8 @@ function uaIzinleriUygula(){
     // 04.11.2026: arama bölümü iki parçaya bölündü (müşteri paneli araya girdi).
     var sonucBolumu = document.getElementById("uaSonucBolumu");
     if(sonucBolumu) sonucBolumu.hidden = !aramaIzniVar;
+    var ugKap = document.getElementById("uaUrunGrup");
+    if(ugKap) ugKap.hidden = !aramaIzniVar;
     UA_HIT_IZIN_VAR = uaIzinVarMi("sepetHitGoster");
     UA_YENI_IZIN_VAR = uaIzinVarMi("sepetYeniUrunGoster");
     uaAramaSatiriDurumunuGuncelle(document.activeElement === document.getElementById("searchInput"));
@@ -106,14 +108,18 @@ function uaSonuclariCiz(){
     var bos = document.getElementById("bosMesaj");
     uaAramaSatiriDurumunuGuncelle(document.activeElement === document.getElementById("searchInput"));
 
-    if(q.trim().length === 0){
+    // 08.12.2026 (Abdullah onayı — "B"): ÜRÜN GRUBU seçiliyse kutu boşken de grubun ürünleri listelenir.
+    var grupSecili = (typeof UrunGrup !== "undefined") && UrunGrup.secili();
+    if(q.trim().length === 0 && !grupSecili){
       liste.innerHTML = "";
       alan.hidden = true;
       bos.hidden = true;
       return;
     }
 
-    var sonuclar = ProductData.ara(q).slice(0, 30);
+    var sonuclar = ProductData.ara(q);
+    if(grupSecili) sonuclar = UrunGrup.suz(sonuclar);
+    sonuclar = sonuclar.slice(0, grupSecili ? 200 : 30);
     if(sonuclar.length === 0){
       liste.innerHTML = "";
       alan.hidden = true;
@@ -438,6 +444,11 @@ function uaEkstraSilTiklandi(){
 
 document.addEventListener("DOMContentLoaded", function(){
   document.getElementById("searchInput").addEventListener("input", uaSonuclariCiz);
+  if(typeof UrunGrup !== "undefined"){
+    UrunGrup.kutuKur(document.getElementById("uaUrunGrup"));
+    UrunGrup.degistiginde(function(){ uaSonuclariCiz(); });
+    ProductData.katalogDegistiginde(function(){ UrunGrup.yenile(); });
+  }
   document.getElementById("searchInput").addEventListener("focus", function(){ uaAramaSatiriDurumunuGuncelle(true); });
   document.getElementById("searchInput").addEventListener("blur", function(){ uaAramaSatiriDurumunuGuncelle(false); });
 

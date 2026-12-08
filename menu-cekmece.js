@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.08.12.26-18:51.1790
+// menu-cekmece.js — TKP.08.12.26-22:11.1791
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.08.12.26-18:51.1790";
+  var D = "TKP.08.12.26-22:11.1791";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -265,6 +265,8 @@ function mcUrunDinleyiciyiBagla(){
   if(mcUrunDinleyiciBagliMi) return;
   mcUrunDinleyiciBagliMi = true;
   ProductData.katalogDegistiginde(function(){ mcMiniAramaYenidenCiz("urun"); });
+  // Ürün grubu sayıları veri gelince güncellenir (urun-grup.js).
+  ProductData.katalogDegistiginde(function(){ if(typeof UrunGrup !== "undefined") UrunGrup.yenile(); });
 }
 function mcMusteriDinleyiciyiBagla(){
   if(mcMusteriDinleyiciBagliMi) return;
@@ -277,7 +279,7 @@ function mcMusteriDinleyiciyiBagla(){
 function mcMiniAramaYenidenCiz(tur){
   if(!mcMiniAramaAktifInput || !mcMiniAramaPanel || mcMiniAramaPanel.hidden) return;
   if(mcMiniAramaAktifInput.getAttribute("data-mini-arama") !== tur) return;
-  if(mcMiniAramaAktifInput.value.trim().length === 0) return;
+  if(!mcAramaDoluMu(mcMiniAramaAktifInput)) return;
   // Hızlı pencere (aksiyon) açıkken arka planda veri değişse bile üzerine
   // YAZILMAZ — kullanıcı o an bir müşterinin işlem menüsüne bakıyor olabilir.
   if(tur === "musteri" && mcMusteriAksiyonGosteriliyorMu) return;
@@ -363,6 +365,52 @@ function mcMusteriModulunuYukle(hazirOlunca){
   document.body.appendChild(s);
 }
 
+// 08.12.2026: ürün kutusunda grup seçiliyse kutu boşken de liste açılır.
+function mcAramaDoluMu(inp){
+  if(!inp) return false;
+  if(inp.value.trim().length > 0) return true;
+  return inp.getAttribute("data-mini-arama") === "urun" && typeof UrunGrup !== "undefined" && !!UrunGrup.secili();
+}
+var mcUrunGrupYukleniyor = false;
+function mcUrunGrupKur(){
+  var kap = document.getElementById("mcUrunGrup");
+  if(!kap) return;
+  if(typeof UrunGrup === "undefined"){
+    if(mcUrunGrupYukleniyor) return;
+    mcUrunGrupYukleniyor = true;
+    var s = document.createElement("script");
+    s.src = "urun-grup.js?v=TKP.08.12.26-22:11.1791";
+    s.onload = function(){ mcUrunGrupYukleniyor = false; mcUrunGrupKur(); };
+    s.onerror = function(){ mcUrunGrupYukleniyor = false; kap.hidden = true; };
+    document.body.appendChild(s);
+    return;
+  }
+  if(kap.getAttribute("data-ug-kurulu")) return;
+  kap.setAttribute("data-ug-kurulu", "1");
+  UrunGrup.kutuKur(kap, {
+    acilinca: function(){ mcMiniSonucKapat(); },
+    veriGerek: function(cb){ mcUrunModulunuYukle(cb); }
+  });
+  if(!mcUrunGrupDinleyiciVar){
+    mcUrunGrupDinleyiciVar = true;
+    UrunGrup.degistiginde(mcUrunGrupDegisti);
+  }
+}
+var mcUrunGrupDinleyiciVar = false;
+// Grup değişince: kutu doluysa ya da grup seçiliyse sonuç penceresi grup panelinin altında açılır; ikisi de boşsa kapanır.
+function mcUrunGrupDegisti(){
+  var inp = document.querySelector("#asDrawerListe .mm-ara--urun .mm-ara-input");
+  if(!inp || inp.disabled) return;
+  if(!mcAramaDoluMu(inp)){ if(mcMiniAramaAktifInput === inp) mcMiniSonucKapat(); return; }
+  mcUrunModulunuYukle(function(){
+    var panel = mcMiniSonucPaneliOlustur();
+    mcMiniAramaAktifInput = inp;
+    panel.hidden = false;
+    mcUrunSonuclariniCiz(inp.value, panel);
+    mcMiniSonucKonumla(inp);
+  });
+}
+
 function mcMiniSonucPaneliOlustur(){
   if(mcMiniAramaPanel) return mcMiniAramaPanel;
   var panel = document.createElement("div");
@@ -391,6 +439,8 @@ function mcMiniSonucKapat(){
 function mcMiniSonucKonumla(input){
   var panel = mcMiniAramaPanel; if(!panel || !input) return;
   var satir = (input.closest && input.closest(".mm-ara")) || input;
+  var ugAlt = satir.nextElementSibling;
+  if(ugAlt && ugAlt.classList && ugAlt.classList.contains("ug-kap") && ugAlt.offsetHeight) satir = ugAlt;
   var sr = satir.getBoundingClientRect();
   var vw = window.innerWidth, vh = window.innerHeight;
   var aksiyon = panel.classList.contains("as-drawer-mini-sonuc-panel--aksiyon");
@@ -488,9 +538,13 @@ function mcUrunSonuclariniCiz(q, panel, katalogTekrar){
   // 07.12.2026 (Abdullah onayı): ürüne dokununca ÜRÜN SEÇENEK penceresi (urun-secenek.js):
   // 🌐 Web · 📖 Katalog · 📄 TDS. Kartlardaki "📖 s.N" etiketi kaldırıldı (pencereye taşındı).
   var secenekVarMi = webAcVarMi || katIzin || window.izinVarMi("sepetTdsAc") !== false;
-  var sonuclar = ProductData.ara(q).slice(0, 8);
+  var grupSecili = (typeof UrunGrup !== "undefined") && UrunGrup.secili();
+  var sonuclar = ProductData.ara(q);
+  if(grupSecili) sonuclar = UrunGrup.suz(sonuclar);
+  // Grup seçiliyse grubun tamamı (en çok 200) listelenir; değilse eskisi gibi ilk 8.
+  sonuclar = sonuclar.slice(0, grupSecili ? 200 : 8);
   if(sonuclar.length === 0){
-    panel.innerHTML = "<p class='as-drawer-mini-bos'>Sonuç bulunamadı.</p>";
+    panel.innerHTML = "<p class='as-drawer-mini-bos'>" + (grupSecili ? "Bu grupta sonuç bulunamadı." : "Sonuç bulunamadı.") + "</p>";
     return;
   }
   panel.classList.remove("as-drawer-mini-sonuc-panel--musteri");
@@ -1013,14 +1067,14 @@ function mcMiniAramaBagla(inp){
 
   function calistir(){
     var q = inp.value;
-    if(q.trim().length === 0){
+    if(!mcAramaDoluMu(inp)){
       if(mcMiniAramaAktifInput === inp) mcMiniSonucKapat();
       return;
     }
     modulHazirOlunca(function(){
       // Modül yüklenene kadar kullanıcı kutuyu boşaltmış/başka kutuya
       // geçmiş olabilir — geç gelen sonucu yanlış kutu için göstermeyelim.
-      if(document.activeElement !== inp || inp.value.trim().length === 0) return;
+      if(document.activeElement !== inp || !mcAramaDoluMu(inp)) return;
       var panel = mcMiniSonucPaneliOlustur();
       mcMiniAramaAktifInput = inp;
       panel.hidden = false;
@@ -1032,7 +1086,7 @@ function mcMiniAramaBagla(inp){
 
   inp.addEventListener("input", calistir);
   inp.addEventListener("focus", function(){
-    if(inp.value.trim().length > 0) calistir();
+    if(mcAramaDoluMu(inp)) calistir();
   });
 }
 
@@ -1212,7 +1266,9 @@ function mcAramaSatiriHtml(o){
     : "<span class='mm-ara-sol'>" + mcSvg(o.ikon) + "<u>🔒</u></span>";
   var inp = "<input type='search' class='mm-ara-input' " + (aramaAcik ? "data-mini-arama='" + o.miniArama + "' " : "disabled ") + "placeholder='" + o.yer + "' autocomplete='off' aria-label='" + o.etiket + " ara'>";
   var git = "<button type='button' class='mm-ara-git'" + (aramaAcik ? "" : " disabled") + " aria-label='" + o.etiket + " ara'>" + mcSvg("ara") + "</button>";
-  return "<div class='mm-ara" + (o.miniArama ? " mm-ara--" + o.miniArama : "") + (acik ? "" : " mm-kilitli") + "'>" + sol + inp + git + "</div>";
+  return "<div class='mm-ara" + (o.miniArama ? " mm-ara--" + o.miniArama : "") + (acik ? "" : " mm-kilitli") + "'>" + sol + inp + git + "</div>"
+    // 08.12.2026 (Abdullah onayı — "B"): ürün arama kutusunun altında ÜRÜN GRUBU paneli (urun-grup.js).
+    + (o.miniArama === "urun" && aramaAcik ? "<div class='ug-kap' id='mcUrunGrup'></div>" : "");
 }
 
 // TUŞ: tek tuş; altMenu varsa ▾ + açılır liste, href varsa doğrudan sayfa; izin yoksa soluk + 🔒 (href/altMenu YOK).
@@ -1263,6 +1319,7 @@ function mcDrawerListesiOlustur(){
         };
       });
       liste.querySelectorAll("[data-mini-arama]").forEach(mcMiniAramaBagla);
+      mcUrunGrupKur();
       // Arama tuşu (🔍): kutuya odaklanır ve yazılı olanı arar; boşsa sadece odaklanır.
       liste.querySelectorAll(".mm-ara-git").forEach(function(b){
         b.onclick = function(ev){
@@ -1373,7 +1430,7 @@ function asDrawerBagla(){
     // tıklamak da "dışarı" sayılmaz (27.10.2026, aksiyon menüsü eklendi).
     document.addEventListener("click", function(ev){
       if(!mcMiniAramaPanel || mcMiniAramaPanel.hidden) return;
-      if(mcMiniAramaPanel.contains(ev.target) || ev.target.closest("[data-mini-arama]") || ev.target.closest(".mm-ara-git") || ev.target.closest("#mcMusteriTipMenu")) return;
+      if(mcMiniAramaPanel.contains(ev.target) || ev.target.closest("[data-mini-arama]") || ev.target.closest(".mm-ara-git") || ev.target.closest("#mcMusteriTipMenu") || ev.target.closest(".ug-kap")) return;
       mcMiniSonucKapat();
     });
     var btnCikis = document.getElementById("btnAsCikis");
