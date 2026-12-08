@@ -1,4 +1,4 @@
-/* belge-urun-kart.css — TKP.06.12.26-17:12.1739
+/* belge-urun-kart.css — TKP.08.12.26-16:07.1789
    =====================================================================================================
    ÜRÜN TABLOSU "B" — HER ÜRÜN İKİ SATIRLI KART (06.12.2026, Abdullah onayı — birleşik form taslağı)
    1. satır: lacivert yuvarlak sıra no + ürün adı; altında BERTA · ABAS kodları.
@@ -118,7 +118,9 @@
     display:block !important; font-size:8.5px !important; font-weight:700 !important; line-height:1.1 !important; margin:1px 0 0 !important;
     color:#fff !important; opacity:.95 !important; white-space:nowrap !important; background:none !important; padding:0 !important; border:0 !important;
   }
-  .belge-urun-tablo .belge-bdl-yazi{ display:block !important; font-size:11px !important; font-weight:900 !important; color:#c8202a !important; white-space:nowrap !important; overflow:hidden !important; text-overflow:clip !important; letter-spacing:-.3px !important; }
+  /* 08.12.2026 (Abdullah bildirimi): iPad'de BEDELSİZ yazısının alt yarısı kesik görünüyordu — "normal" satır yüksekliği +
+     overflow:hidden, Safari'nin yazı ölçüsünde harfin altını kırpıyordu. Artık sabit satır yüksekliği, alt boşluk ve taşma serbest. */
+  .belge-urun-tablo .belge-bdl-yazi{ display:block !important; font-size:11px !important; font-weight:900 !important; color:#c8202a !important; white-space:nowrap !important; overflow:visible !important; text-overflow:clip !important; letter-spacing:-.3px !important; line-height:1.3 !important; padding:0 0 1px !important; height:auto !important; transform:none !important; }
   .belge-urun-tablo tbody td.belge-td-toplam:has(.belge-bdl-yazi)::after{ content:none !important; display:none !important; }
   .belge-urun-tablo td.belge-td-prim .belge-bdl-yazi{ font-size:8.5px !important; padding-top:3px !important; }
   /* dar telefon (S22 = 360px): kutucuklar daralır, sayılar biraz küçülür (PNG 600px sabit, etkilenmez) */
