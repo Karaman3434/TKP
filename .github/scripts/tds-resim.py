@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tds-resim.py — TKP.09.12.26-01:46.1793
+"""tds-resim.py — TKP.09.12.26-02:01.1794
 09.12.2026 (Abdullah onayı): TDS PDF'lerinin ilk sayfasındaki ürün fotoğrafını çıkarıp
 resimler/tds/ABAS_BERTA_urun-adi.webp olarak kaydeder ve resimler/indeks.json'a yazar
 (t = resim yolu, ti = TDS belge no). Sitede hiçbir şey değiştirilmez; PDF'ler yalnız okunur
@@ -130,7 +130,7 @@ def main():
         k["t"] = ad; k["ti"] = e["ti"]
         adet += 1
     # resmi kalmayan kayıtları temizle
-    for a in [a for a, k in ur.items() if not k.get("k") and not k.get("t")]:
+    for a in [a for a, k in ur.items() if not k.get("k") and not k.get("t") and not k.get("w")]:
         del ur[a]
     json.dump(ind, open(ind_yol, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"TDS resmi kaydedilen ürün: {adet}")

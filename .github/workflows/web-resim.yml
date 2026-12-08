@@ -1,0 +1,112 @@
+name: Web Resimlerini Al
+
+# 09.12.2026 (Abdullah onayı): Ürün resimleri weicon.com.tr'den ürün numarasıyla bulunur ve
+# resimler/web/ABAS_BERTA_urun-adi.webp olarak kaydedilir; resimler/indeks.json güncellenir.
+# Ürün sayfası aranan ürün numarasını içermiyorsa resim alınmaz (yanlış resim girmesin).
+#
+# İki çalışma şekli:
+#  • Her gece (02:13 İstanbul): cihazda resmi olmayan ürüne dokunulunca Firebase'e yazılan
+#    resimIstek kayıtları okunur; bulunan resimler YALNIZ resimler/ klasörüne main'e yazılır,
+#    bulunan istekler silinir (Firebase'de başka hiçbir bölüme dokunulmaz).
+#  • Elle (workflow_dispatch): islem=hepsi → web resmi olmayan tüm ürünler aranır, sonuç
+#    kontrol için ayrı dala yazılır (main'e değil); PR ile alınır.
+
+on:
+  schedule:
+    - cron: "13 23 * * *"
+  workflow_dispatch:
+    inputs:
+      islem:
+        description: "istek = Firebase'deki resim istekleri, hepsi = web resmi olmayan tüm ürünler"
+        required: true
+        default: "hepsi"
+      dal:
+        description: "Sonucun yazılacağı dal (hepsi için main olamaz)"
+        required: true
+        default: "web-resim"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: web-resim
+  cancel-in-progress: false
+
+jobs:
+  al:
+    name: Web resimlerini al
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ISLEM: ${{ inputs.islem || 'istek' }}
+      DAL: ${{ inputs.dal || 'main' }}
+      SIKI: ${{ github.event_name == 'schedule' && '1' || '0' }}
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Dal kontrolü
+        run: |
+          case "$ISLEM" in istek|hepsi) ;; *) echo "Bilinmeyen işlem: $ISLEM"; exit 1;; esac
+          if [ "$ISLEM" = "hepsi" ]; then case "$DAL" in main|master|"") echo "Toplu arama main'e yazılmaz"; exit 1;; esac; fi
+
+      - name: Google hesabıyla yetkilendir
+        if: env.ISLEM == 'istek'
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Araçları kur
+        run: python3 -m pip install --quiet pillow google-auth
+
+      - name: Aranacak ürünler
+        run: |
+          mkdir -p web-gecici
+          if [ "$ISLEM" = "istek" ]; then python3 .github/scripts/resim-istek.py oku web-gecici/aranacak.json
+          else python3 .github/scripts/resim-istek.py hepsi web-gecici/aranacak.json; fi
+          echo "ADET=$(python3 -c 'import json;print(len(json.load(open("web-gecici/aranacak.json"))))')" >> "$GITHUB_ENV"
+
+      - name: Web'den resimleri al
+        if: env.ADET != '0'
+        run: python3 -I .github/scripts/web-resim.py web-gecici/aranacak.json web-gecici/sonuc.json
+
+      - name: Kontrol dosyalarını sakla
+        if: env.ADET != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-resim-kontrol
+          path: |
+            web-gecici/kontrol.png
+            web-gecici/sonuc.json
+            web-gecici/ornek-*.html
+          retention-days: 14
+
+      - name: Sonucu yaz
+        if: env.ADET != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$DAL" != "main" ]; then git checkout -B "$DAL"; fi
+          git add resimler
+          git commit -m "Web resimleri alındı ($ISLEM, $(date -u +%F))" || { echo "Değişiklik yok."; echo "YAZILDI=0" >> "$GITHUB_ENV"; exit 0; }
+          if [ "$DAL" = "main" ]; then
+            git pull --rebase -q origin main && git push origin HEAD:main
+          else
+            git push -f origin "$DAL"
+          fi
+          echo "YAZILDI=1" >> "$GITHUB_ENV"
+          echo "Dal: $DAL · $(ls resimler/web | wc -l) web resmi" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Bulunan istekleri sil
+        if: env.ISLEM == 'istek' && env.ADET != '0'
+        run: python3 .github/scripts/resim-istek.py temizle web-gecici/sonuc.json
+
+      - name: Siteyi yeniden yayınla
+        if: env.DAL == 'main' && env.YAZILDI == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null && echo "Yayın isteği gönderildi"

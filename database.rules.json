@@ -161,6 +161,13 @@
           ".write": "auth != null && auth.uid === $uid"
         }
       }
+    },
+    "resimIstek": {
+      ".read": false,
+      "$abas": {
+        ".write": "auth != null && $abas.matches(/^[0-9A-Za-z-]{4,20}$/)",
+        ".validate": "newData.hasChildren(['z']) && newData.child('z').isNumber() && (!newData.child('ad').exists() || (newData.child('ad').isString() && newData.child('ad').val().length <= 160)) && (!newData.child('b').exists() || (newData.child('b').isString() && newData.child('b').val().length <= 30))"
+      }
     }
   }
 }

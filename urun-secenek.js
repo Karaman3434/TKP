@@ -1,5 +1,5 @@
 /*
-  urun-secenek.js — TKP.09.12.26-01:46.1793
+  urun-secenek.js — TKP.09.12.26-02:01.1794
   ======================================
   🧩 ÜRÜN SEÇENEK PENCERESİ (07.12.2026, Abdullah onayı — "B tamam, her yerde olsun")
 
@@ -161,11 +161,12 @@ var UrunSecenek = (function(){
   // resimler/indeks.json: ABAS → {ad, b (Berta), k: katalog resmi, ks: katalog sayfası, t: TDS resmi, ti: TDS no}.
   // Resimler resimler/katalog/ ve resimler/tds/ klasörlerinde "ABAS_BERTA_ürün-adı.webp" adıyla durur;
   // katalog PDF'inden ve TDS PDF'lerinden önceden çıkarıldı (bkz. .github/workflows/tds-resim.yml).
-  var RESIM_INDEKS_ADRES = "resimler/indeks.json?v=TKP.09.12.26-01:46.1793";
+  // Gece çalışan iş (web-resim.yml) indeksi güncelleyebildiği için sürüm damgası yerine her açılışta tazelik sorulur
+  var RESIM_INDEKS_ADRES = "resimler/indeks.json";
   var resim = {ind: null, berta: null, soz: null};
   function resimYukle(){
     if(resim.soz) return resim.soz;
-    resim.soz = fetch(RESIM_INDEKS_ADRES)
+    resim.soz = fetch(RESIM_INDEKS_ADRES, {cache: "no-cache"})
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(v){
         resim.ind = (v && v.urunler) || {};
@@ -206,10 +207,11 @@ var UrunSecenek = (function(){
     + ".us-res{position:relative;margin-top:9px;border-radius:12px;overflow:hidden;background:#f2f5fa;border:1.5px solid #d6e0ef;}"
     + ".us-res-g{display:grid;grid-template-columns:1fr;gap:2px;background:#d6e0ef;}"
     + ".us-res-g.us-res-2{grid-template-columns:1fr 1fr;}"
+    + ".us-res-g.us-res-3 .us-r:first-child{grid-column:1 / -1;height:200px;padding-bottom:8px;}.us-res-g.us-res-3 .us-r:not(:first-child){height:170px;padding-bottom:58px;}"
     + ".us-r{position:relative;height:250px;background:#fff;display:flex;align-items:center;justify-content:center;padding:26px 8px 58px;box-sizing:border-box;cursor:pointer;border:0;font-family:inherit;}"
     + ".us-r img{max-width:100%;max-height:100%;object-fit:contain;display:block;}"
     + ".us-r-et{position:absolute;top:6px;left:6px;font-size:11px;font-weight:900;color:#fff;border-radius:7px;padding:3px 7px;letter-spacing:.3px;}"
-    + ".us-r--k .us-r-et{background:#1d7a3a;}.us-r--t .us-r-et{background:#1452c8;}"
+    + ".us-r--w .us-r-et{background:#0e7c86;}.us-r--k .us-r-et{background:#1d7a3a;}.us-r--t .us-r-et{background:#1452c8;}"
     + ".us-r-yok{font-size:13px;font-weight:800;color:#97a1b2;text-align:center;line-height:1.4;}"
     + ".us-r-yuk{width:28px;height:28px;border:3px solid #cfdcf3;border-top-color:#1452c8;border-radius:50%;animation:usDon .8s linear infinite;}"
     + "@keyframes usDon{to{transform:rotate(360deg);}}"
@@ -299,14 +301,29 @@ var UrunSecenek = (function(){
     var r = urunResmi(u);
     if(r === undefined) return "<div class='us-res-g'><div class='us-r'><div class='us-r-yuk' aria-label='Resim yükleniyor'></div></div></div>";
     var kart = [];
+    if(r && r.w) kart.push("<button type='button' class='us-r us-r--w' data-k='web' aria-label='Web sayfasını aç'><span class='us-r-et'>🌐 WEB</span><img src='resimler/" + esc(r.w) + "' alt='' loading='eager'></button>");
     if(r && r.k) kart.push("<button type='button' class='us-r us-r--k' data-k='katalog' aria-label='Katalog sayfasını aç'><span class='us-r-et'>📖 KATALOG" + (r.ks ? " · s." + r.ks : "") + "</span><img src='resimler/" + esc(r.k) + "' alt='' loading='eager'></button>");
     if(r && r.t) kart.push("<button type='button' class='us-r us-r--t' data-k='tds' aria-label='TDS belgesini aç'><span class='us-r-et'>📄 TDS</span><img src='resimler/" + esc(r.t) + "' alt='' loading='eager'></button>");
     if(!kart.length) kart.push("<div class='us-r' style='height:150px;cursor:default'><div class='us-r-yok'>📷<br>Bu ürünün resmi yok</div></div>");
-    return "<div class='us-res-g" + (kart.length > 1 ? " us-res-2" : "") + "'>" + kart.join("") + "</div>";
+    return "<div class='us-res-g" + (kart.length > 1 ? " us-res-2" : "") + (kart.length > 2 ? " us-res-3" : "") + "'>" + kart.join("") + "</div>";
+  }
+  // Web resmi olmayan ürün açılınca Firebase'e istek bırakılır; gece çalışan iş (web-resim.yml)
+  // resmi weicon.com.tr'den ürün numarasıyla bulup resimler/web/ klasörüne ekler.
+  var istenen = {};
+  function resimIste(u, r){
+    try{
+      var a = String(u.abas || "").trim();
+      if(!a || !/^[0-9A-Za-z-]{4,20}$/.test(a) || istenen[a] || (r && r.w)) return;
+      if(typeof firebase === "undefined" || !firebase.database) return;
+      istenen[a] = 1;
+      firebase.database().ref("resimIstek/" + a).update({z: Date.now(), b: String(u.berta || "").slice(0, 30), ad: String(u.ad || "").slice(0, 160)}).catch(function(){});
+    }catch(e){}
   }
   function resimAlaniCiz(dim, u){
     var alan = dim.querySelector(".us-res");
     if(!alan) return;
+    var r = urunResmi(u);
+    if(r !== undefined) resimIste(u, r);
     alan.innerHTML = resimlerHtml(u) + "<div class='us-et'>" + etiketlerHtml(secenekler(u)) + "</div>";
     // resim dosyası açılamazsa (silinmiş/eksik) o kart "resim yok"a döner
     alan.querySelectorAll(".us-r img").forEach(function(img){
