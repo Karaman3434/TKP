@@ -1,5 +1,5 @@
 /*
-  ortak-yardimci.js — VERSİYON: TKP.07.12.26-12:15.1765
+  ortak-yardimci.js — VERSİYON: TKP.08.12.26-12:49.1783
   ==============================================================
   Sayfaların ortak kullandığı küçük yardımcı fonksiyonlar — TEK KAYNAK.
 
@@ -22,6 +22,16 @@ function hataGoster(mesaj){
   kutu.style.cssText = "position:fixed;top:8px;left:8px;right:8px;background:#c0392b;color:#fff;padding:10px;border-radius:8px;font-size:13px;z-index:99999;";
   document.body.appendChild(kutu);
   setTimeout(function(){ kutu.remove(); }, 8000);
+}
+
+// 08.12.2026: KULLANICI UYARISI — hataGoster ile aynı kırmızı kutu, ama Hata Kayıtları'na YAZILMAZ
+// (ör. "önce müşteri seçin" gibi yönlendirmeler hata değildir; listeyi doldurmasın).
+function uyariGoster(mesaj){
+  var kutu = document.createElement("div");
+  kutu.textContent = "⚠️ " + mesaj;
+  kutu.style.cssText = "position:fixed;top:8px;left:8px;right:8px;background:#c0392b;color:#fff;padding:10px;border-radius:8px;font-size:13px;z-index:99999;";
+  document.body.appendChild(kutu);
+  setTimeout(function(){ kutu.remove(); }, 5000);
 }
 
 // EKLENDİ (06.12.2026, izin denetimi): kısıtlı hesapta bir KAYIT YETKİSİ (islemKaydet /

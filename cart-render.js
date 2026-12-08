@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.07.12.26-15:33.1768
+  cart-render.js — TKP.08.12.26-12:49.1783
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1391,7 +1391,7 @@ document.addEventListener("DOMContentLoaded", function(){
   var bilgiBtn = document.getElementById("btnCartBilgi");
   if(bilgiBtn) bilgiBtn.addEventListener("click", function(){
     if(!CustomerData.seciliyiOku()){
-      hataGoster("Geçmiş ürün alımlarını görmek için önce müşteri seçin.");
+      (typeof uyariGoster === "function" ? uyariGoster : hataGoster)("Geçmiş ürün alımlarını görmek için önce müşteri seçin.");   // uyarı — Hata Kayıtları'na yazılmaz
       return;
     }
     var ov = document.getElementById("musteriGecmisOverlay");
