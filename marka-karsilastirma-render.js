@@ -152,7 +152,7 @@ function mkBoylarHtml(weiconAdi){
           +   '<div class="mk-boy-adi">' + htmlEsc(b.ad) + '</div>'
           + '</div>'
           + '<div class="mk-boy-sag"><span class="mk-boy-fiyat">' + (b.fiyat || 0).toFixed(2) + ' €</span>'
-          + (hesapla && (b.abas || b.berta) ? '<button type="button" class="btn-hesapla-ac mk-hesapla" data-i="' + i + '">HESAPLA</button>' : '')
+          + (hesapla && (b.abas || b.berta) ? '<button type="button" class="btn-hesapla-ac mk-hesapla" data-i="' + i + '" aria-label="Seç ve Hesapla">SEÇ VE<br>HESAPLA</button>' : '')
           + '</div></div>';
       }).join("")
     + '</div>';

@@ -1,5 +1,5 @@
 /*
-  urun-arama.js — TKP.08.12.26-22:11.1791
+  urun-arama.js — TKP.09.12.26-02:14.1796
   GÜNCELLEME (04.11.2026, Abdullah onayı): arama bölümü ikiye bölündü; müşteri paneli
   arama kutusu ile sonuç listesi arasında (uaIzinleriUygula iki bölümü birden gizler).
   GÜNCELLEME (27.10.2026, Abdullah onayı — mini arama özelliği): aşağıdaki
@@ -166,7 +166,7 @@ function uaSonuclariCiz(){
         + "</td>"
         + "<td class='urun-islem-hucre'><div class='urun-islem-grup'>"
         + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + " €</span>"
-        + (hesaplaVarMi ? "<button class='btn-hesapla-ac' data-idx='" + idx + "' title='Hesapla ve Sepete Ekle' aria-label='Hesapla ve Sepete Ekle'>HESAPLA</button>" : "")
+        + (hesaplaVarMi ? "<button class='btn-hesapla-ac' data-idx='" + idx + "' title='Seç ve Hesapla' aria-label='Seç ve Hesapla'>SEÇ VE<br>HESAPLA</button>" : "")
         + "</div></td>"
         + "</tr>";
     }

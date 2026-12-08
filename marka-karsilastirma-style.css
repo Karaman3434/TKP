@@ -104,7 +104,8 @@ button.mk-weicon-adi.mk-web-ac{display:block;width:100%;text-align:left;backgrou
 .mk-boy-adi{font-size:12.5px;font-weight:800;color:#1a2b3c;line-height:1.25;word-break:break-word}
 .mk-boy-sag{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .mk-boy-fiyat{font-size:13px;font-weight:900;color:#1a2b3c;white-space:nowrap}
-.mk-boy-sag .btn-hesapla-ac{width:70px;height:30px;border:0;border-radius:7px;font-size:11.5px;font-weight:900;line-height:1;cursor:pointer;padding:0;background:#1a2b3c;color:#fff;font-family:inherit}
+/* 09.12.2026 (Abdullah onayı, B tasarımı): "SEÇ VE / HESAPLA" — yeşil zemin, beyaz, büyük harf, iki satır */
+.mk-boy-sag .btn-hesapla-ac{width:84px;height:44px;border:0;border-radius:9px;font-size:14.5px;font-weight:900;letter-spacing:-.3px;line-height:1.05;white-space:normal;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0;background:#1e8a3c;color:#fff;box-shadow:0 2px 0 #13612a;font-family:inherit}
 .mk-boy-sag .btn-hesapla-ac:active{opacity:.6}
 .mk-boy-bos{font-size:12px;font-weight:700;color:#9aa5b1;background:#f5f8fc;border:1px dashed #d7deea;border-radius:8px;padding:8px 10px;margin-bottom:10px}
 @media (max-width:370px){.mk-boy-sol{width:56px}.mk-boy-adi{font-size:12px}}
