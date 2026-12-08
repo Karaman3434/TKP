@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.05.12.26-23:50.1729
+  cart-style.css — TKP.08.12.26-15:05.1787
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2036,7 +2036,8 @@ body.cart-sayfa .cart-gecmis-popover > .tip-secim-kutu{
 /* ===== 03.12.2026 — Abdullah onayı (mockup 4/10): Sepet müşteri şeridi, İ "!" rozeti, GEÇMİŞ ALIMLAR penceresi ===== */
 #cariBilgiAlani .cart-cari-kart{margin:6px 0 4px}
 #cariBilgiAlani .cart-cari-kart .ms-kart{margin:0}
-.ub-rozet{position:absolute;top:-7px;right:-5px;min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#d7202c;border:2px solid #fff;color:#fff;font-size:14px;font-weight:900;line-height:18px;text-align:center;pointer-events:none;z-index:2}
+/* 08.12.2026: Bilgi tuşu "!" rozeti +%20 (22 → 26 px, Abdullah isteği) */
+.ub-rozet{position:absolute;top:-9px;right:-7px;min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#d7202c;border:2px solid #fff;color:#fff;font-size:17px;font-weight:900;line-height:22px;text-align:center;pointer-events:none;z-index:2}
 .ub-rozet[hidden]{display:none!important}
 
 body.cart-sayfa .cart-gecmis-popover > .tip-secim-kutu.mg-kutu{padding:0!important;border:0!important;border-bottom:2px solid #052a52!important;border-radius:0!important;background:#fff!important;overflow-y:auto!important;overflow-x:hidden!important;box-shadow:0 10px 24px rgba(0,0,0,.3)!important}
@@ -2049,7 +2050,7 @@ body.cart-sayfa .cart-gecmis-popover > .tip-secim-kutu.mg-kutu{padding:0!importa
 #mgSerit .ms-kart{margin:0 0 8px}
 .mg-uyari{display:flex;align-items:center;gap:8px;background:#fff3c4;border:1.5px solid #e2b400;border-radius:12px;padding:8px 10px;margin:0 0 8px;font-size:15px;font-weight:700;color:#3a2f00}
 .mg-uyari[hidden]{display:none!important}
-.mg-uyari-ik{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#d7202c;color:#fff;font-weight:900;font-size:16px}
+.mg-uyari-ik{flex:none;display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:50%;background:#d7202c;color:#fff;font-weight:900;font-size:19px} /* 08.12.2026: +%20 (26 → 31 px, Abdullah isteği) */
 .mg-kart{border:1.5px solid #1257c7;border-radius:12px;background:#fff;margin:0 0 8px;overflow:hidden;cursor:pointer;touch-action:manipulation}
 .mg-kart:active{opacity:.9}
 .mg-kart--sepette{border-color:#169a4c}
