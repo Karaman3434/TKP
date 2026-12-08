@@ -3,19 +3,39 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.09.12.26-02:07.1795",
-    "timestamp": "2026-12-09T02:07:00+03:00",
+    "id": "TKP.09.12.26-02:14.1796",
+    "timestamp": "2026-12-09T02:14:00+03:00",
     "dateTime": "09.12.2026",
-    "title": "Ürün penceresinde tek resim: ürünü en iyi anlatan resim seçilir",
-    "summary": "Ürün penceresi artık tek resim gösterir: sırasıyla web (weicon.com.tr resmi ürün fotoğrafı, ürün numarası doğrulanmış), katalog, TDS resmi. Resme dokununca resmin geldiği sistem açılır. WEB · KATALOG · TDS etiketleri resmin üzerindedir; KATALOG etiketinin altında sayfa numarası (S-97 gibi) yazar.",
+    "title": "Ürün listesinde yeşil \"SEÇ VE HESAPLA\" düğmesi",
+    "summary": "Ürün listelerindeki HESAPLA düğmesi B tasarımıyla değişti: yeşil zemin, beyaz ve büyük harf (11,5→14,5), iki satır \"SEÇ VE / HESAPLA\", 84×44 boyut. Ürün Bul / Sepet Hesap, menü ürün araması ve marka karşılaştırma listelerinde aynı.",
     "changedFiles": [
-      "urun-secenek.js"
+      "product-style.css",
+      "menu-cekmece-style.css",
+      "marka-karsilastirma-style.css",
+      "urun-arama.js",
+      "menu-cekmece.js",
+      "marka-karsilastirma-render.js"
     ],
-    "version": "TKP.09.12.26-02:07.1795",
+    "version": "TKP.09.12.26-02:14.1796",
     "date": "09.12.2026",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.09.12.26-02:14.1796",
+      "timestamp": "2026-12-09T02:14:00+03:00",
+      "dateTime": "09.12.2026",
+      "title": "Ürün listesinde yeşil \"SEÇ VE HESAPLA\" düğmesi",
+      "summary": "Ürün listelerindeki HESAPLA düğmesi B tasarımıyla değişti: yeşil zemin, beyaz ve büyük harf (11,5→14,5), iki satır \"SEÇ VE / HESAPLA\", 84×44 boyut. Ürün Bul / Sepet Hesap, menü ürün araması ve marka karşılaştırma listelerinde aynı.",
+      "changedFiles": [
+        "product-style.css",
+        "menu-cekmece-style.css",
+        "marka-karsilastirma-style.css",
+        "urun-arama.js",
+        "menu-cekmece.js",
+        "marka-karsilastirma-render.js"
+      ]
+    },
     {
       "id": "TKP.09.12.26-02:07.1795",
       "timestamp": "2026-12-09T02:07:00+03:00",

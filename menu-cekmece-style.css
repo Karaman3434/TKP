@@ -1,5 +1,5 @@
 /*
-  menu-cekmece-style.css — TKP.08.12.26-22:11.1791
+  menu-cekmece-style.css — TKP.09.12.26-02:14.1796
   ============================================================================
   "Menü her sayfada" (23.10.2026, Abdullah'ın isteğiyle — mockup onaylandı).
   Bu dosya SADECE net-yeni sınıfları içerir:
@@ -183,7 +183,8 @@
 .as-drawer-mini-sonuc-panel .urun-islem-hucre { white-space: nowrap; }
 .as-drawer-mini-sonuc-panel .urun-islem-grup { display: flex; align-items: center; gap: 2px; }
 .as-drawer-mini-sonuc-panel .urun-fiyat-yazi { display: inline-block; width: 80px; text-align: right; font-size: 19.44px; letter-spacing: -1px; font-weight: 700; color: #c0392b; margin-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; }
-.as-drawer-mini-sonuc-panel .btn-hesapla-ac { width: 70px; height: 30.24px; border: none; border-radius: 7px; font-size: 11.5px; font-weight: 900; letter-spacing: -.2px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; background: #1a2b3c; color: #ffffff; }
+/* 09.12.2026 (Abdullah onayı, B tasarımı): "SEÇ VE / HESAPLA" — yeşil zemin, beyaz, büyük harf, iki satır */
+.as-drawer-mini-sonuc-panel .btn-hesapla-ac { width:84px; height:44px; border:0; border-radius:9px; font-size:14.5px; font-weight:900; letter-spacing:-.3px; line-height:1.05; white-space:normal; text-align:center; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; background:#1e8a3c; color:#fff; box-shadow:0 2px 0 #13612a; font-family:inherit; }
 .as-drawer-mini-sonuc-panel .data-table td { padding: 4.8px 3px; }
 .as-drawer-mini-sonuc-panel .btn-hesapla-ac:active { opacity: .6; }
 .as-drawer-mini-sonuc-panel .btn-hesapla-ac:active { opacity: .6; }
