@@ -17,7 +17,7 @@
   color: #ffffff;
   margin-bottom: 12px;
 }
-.veri-buton--yesil { background: #f0fdfa; border: 1.5px solid #0e6b58;}
+.veri-buton--yesil { background: #f0fdfa; border: 1.5px solid #0e6b58; color: #0e6b58;}  /* 08.12.2026: açık zeminde beyaz yazı okunmuyordu */
 .veri-buton--gri { background: #6c7a8a; border: 1.5px solid #56626e;}
 
 .veri-uyari {
