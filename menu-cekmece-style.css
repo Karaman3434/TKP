@@ -879,7 +879,7 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 .mm-ev svg{width:22px; height:22px; stroke:#073B70; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
 
 /* Arama satırı: [ikon ▾ | kutu | 🔍] */
-.mm-ara{display:flex; height:44px; border:1.5px solid #3569b8; border-radius:11px; overflow:hidden; margin-bottom:7px; background:#fff;}
+.mm-ara{display:flex; height:48px; /* 08.12.2026: 44 → 48 (+%10, Abdullah isteği) */ border:1.5px solid #3569b8; border-radius:11px; overflow:hidden; margin-bottom:7px; background:#fff;}
 .mm-ara-sol{width:54px; flex:none; display:flex; align-items:center; justify-content:center; gap:2px; border:0; border-right:1.5px solid #cfd8e6; background:#f0f5fc; padding:0; cursor:pointer; color:#3569b8;}
 .mm-ara-sol svg{width:22px; height:22px; stroke:#073B70; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
 .mm-ara-sol u{text-decoration:none; font-size:12px; font-weight:800;}

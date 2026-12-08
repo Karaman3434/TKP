@@ -50,7 +50,7 @@ var CariPanel = (function(){
     st.textContent =
       ".cp-kok{position:fixed;left:0;right:0;bottom:0;z-index:1900}"
     + ".cp-perde{position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(10,25,50,.5)}"
-    + ".cp-pop{position:absolute;left:0;right:0;top:0;max-height:100%;overflow-y:auto;background:#fff;border-bottom:3px solid #073B70;box-shadow:0 8px 22px rgba(0,0,0,.3);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}"
+    + ".cp-pop{position:absolute;left:0;right:0;top:12px;max-height:calc(100% - 12px);overflow-y:auto;background:#fff;border-bottom:3px solid #073B70;box-shadow:0 8px 22px rgba(0,0,0,.3);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}"
     + ".cp-govde{padding:9px 10px 10px}"
     + ".cp-sek{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:9px}"
     + ".cp-sekme{height:58px;border-radius:11px;background:#e8eff9;border:1.5px solid #b8c9df;color:#3569b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:inherit;font-size:10.5px;font-weight:800;text-align:center;line-height:1.05;padding:0 2px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-width:0}"
@@ -292,7 +292,9 @@ var CariPanel = (function(){
         + (konum ? "<div class='cp-inp' style='display:flex;align-items:center;background:#f6f8fb'>" + esc(konum) + "</div>" : "")
         + KosulSecici.html(m, {salt:true});
     }
-    if(aktif.opts.islemAyrinti !== false) h += "<button type='button' class='cp-islem' data-islem='ayrinti'>" + svg("list") + "İşlem Ayrıntı ›</button>";
+    // 08.12.2026 (Abdullah isteği): "İşlem Ayrıntı ›" kaldırıldı — eski Müşteri İşlemler sayfasına (customer-detail.html)
+    // götürüyordu; Temas / Ürün Bul / İşlem Geçmişi / Görevlerim zaten Müşteri Bul penceresinde doğrudan var (tekrar).
+    if(aktif.opts.islemAyrinti === true) h += "<button type='button' class='cp-islem' data-islem='ayrinti'>" + svg("list") + "İşlem Ayrıntı ›</button>";
     if(duz) h += "<div class='cp-kaydetnot'>Kaydet: üstteki mor Kaydet tuşu</div>";
     if(duz && yoneticiMi()) h += musteriSilHtml(m);
     return h;
