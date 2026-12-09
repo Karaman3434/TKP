@@ -24,6 +24,10 @@ on:
         description: "Sonucun yazılacağı dal (hepsi için main olamaz)"
         required: true
         default: "web-resim"
+      adet:
+        description: "Deneme için en fazla bu kadar ürün ara (0 = hepsi)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -71,7 +75,10 @@ jobs:
 
       - name: Web'den resimleri al
         if: env.ADET != '0'
-        run: python3 .github/scripts/web-resim.py web-gecici/aranacak.json web-gecici/sonuc.json
+        env:
+          SURE_DK: "70"
+          SINIR: ${{ inputs.adet || '0' }}
+        run: python3 -u .github/scripts/web-resim.py web-gecici/aranacak.json web-gecici/sonuc.json
 
       - name: Kontrol dosyalarını sakla
         if: env.ADET != '0'

@@ -21,6 +21,10 @@ TARAYICI = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Geck
 os.makedirs(GECICI, exist_ok=True)
 os.makedirs(f"{KOK}/web", exist_ok=True)
 ornek = [0]
+ardisik_hata = [0]   # art arda alınamayan sayfa sayısı (site erişimi kesilirse erken dur)
+BASLA = time.time()
+SURE_SN = int(os.environ.get("SURE_DK", "70")) * 60   # bu süre dolunca bulunanlar kaydedilip durulur
+SINIR = int(os.environ.get("SINIR", "0") or 0)          # 0 = hepsi
 
 def slug(s):
     s = str(s).replace("İ", "I").replace("ı", "i")
@@ -29,15 +33,18 @@ def slug(s):
     return re.sub(r"[^A-Za-z0-9]+", "-", s).strip("-")[:60].strip("-")
 
 def al(url, ikili=False):
-    for deneme in range(3):
+    hata = None
+    for deneme in range(2):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": TARAYICI, "Accept-Language": "tr-TR,tr;q=0.9"})
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 veri = r.read()
+                ardisik_hata[0] = 0
                 return (veri if ikili else veri.decode("utf-8", "replace")), r.geturl()
         except Exception as e:
             hata = e
-            time.sleep(2 + deneme * 3)
+            time.sleep(2)
+    ardisik_hata[0] += 1
     print(f"  alınamadı: {url} ({hata})")
     return None, url
 
@@ -143,8 +150,29 @@ def main():
     ind = json.load(open(ind_yol, encoding="utf-8")) if os.path.exists(ind_yol) else {"surum": 1, "urunler": {}}
     ur = ind.setdefault("urunler", {})
     bulunan, bulunamayan, yeni = [], [], []
+    if SINIR:
+        urunler = urunler[:SINIR]
     print(f"{len(urunler)} ürün aranacak")
+    # bağlantı denemesi: site hiç açılmıyorsa saatlerce beklemeden dur
+    deneme, son = al(f"{SITE}/search?search=10150020")
+    print(f"Bağlantı denemesi: {'açıldı, ' + str(len(deneme)) + ' karakter, ' + son if deneme else 'AÇILMADI'}")
+    if deneme:
+        ornekle("baglanti", deneme)
+    else:
+        json.dump({"bulunan": [], "bulunamayan": [], "hata": "site açılmadı"}, open(SONUC, "w", encoding="utf-8"))
+        Image.new("RGB", (10, 10), "white").save(f"{GECICI}/kontrol.png")
+        sys.exit(0)
+    def kaydet_indeks():
+        json.dump(ind, open(ind_yol, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for i, u in enumerate(urunler, 1):
+        if time.time() - BASLA > SURE_SN:
+            print(f"Süre doldu: {i - 1} ürün arandı, kalanlar sonraki çalıştırmada aranır")
+            break
+        if ardisik_hata[0] >= 15:
+            print("Site art arda 15 kez yanıt vermedi; durduruldu")
+            break
+        if i % 25 == 0:
+            kaydet_indeks()
         abas = str(u.get("abas") or "").strip()
         if not abas:
             continue
@@ -161,7 +189,7 @@ def main():
         else:
             bulunamayan.append(abas)
             print(f"[{i}] {abas} {u.get('ad')}: bulunamadı")
-    json.dump(ind, open(ind_yol, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    kaydet_indeks()
     json.dump({"bulunan": bulunan, "bulunamayan": bulunamayan}, open(SONUC, "w", encoding="utf-8"))
     print(f"Web resmi bulunan: {len(bulunan)} / {len(urunler)}")
     # kontrol sayfası
