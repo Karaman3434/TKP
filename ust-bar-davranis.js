@@ -417,12 +417,12 @@
         // 05.12.2026 — B2 kompakt üst bar (Ana Sayfa hariç)
         var b2=document.createElement("link");
         b2.rel="stylesheet";
-        b2.href="ust-bar-b2.css?v=TKP.08.12.26-18:51.1790";
+        b2.href="ust-bar-b2.css?v=TKP.09.12.26-11:35.1800";
         document.head.appendChild(b2);
       }
       if((window.location.pathname.split("/").pop() || "index.html") !== "home.html"){
         var eylemScript=document.createElement("script");
-        eylemScript.src="ust-bar-eylem.js?v=TKP.21.11.26-21:35.1671";
+        eylemScript.src="ust-bar-eylem.js?v=TKP.09.12.26-11:35.1800";
         document.body.appendChild(eylemScript);
       }
       duzenle(bar);

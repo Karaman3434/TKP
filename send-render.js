@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.09.12.26-11:00.1799
+  send-render.js — TKP.09.12.26-11:35.1800
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1175,10 +1175,10 @@ function gonderSecimUygula(secim){
     return;
   }
   if(secim.belge === "metin"){ metinPenceresiAc(kanal); return; }
-  // 09.12.2026 (Abdullah: "Mail'e dokununca önce Mail önizleme sayfası açılmalı — daha önce de böyleydi"):
-  // PNG + Mail → Mail Önizleme (konu, metin, işlem formu); mail uygulaması oradaki "Gönder" ile açılır
-  // (bkz. mailOnizlemeGonderBtn → gonderTiklandi("mail", konu)). 26.10.2026 "önce önizleme" kuralıyla aynı.
-  if(secim.belge === "png"){ if(kanal === "mail") mailOnizlemeAc(); else gonderTiklandi("whatsapp"); return; }
+  // 09.12.2026 (Abdullah onayı — "yeni rota"): bu sayfa artık belgenin ÖNİZLEMESİ (Sepet'te "Önizleme" ile
+  // açılır); Gönder penceresi yalnız WhatsApp / Mail sorar. Mail → konu + mesaj otomatik, mail uygulaması
+  // doğrudan açılır (ayrı Mail Önizleme adımı yok — belge zaten bu sayfada görüldü).
+  if(secim.belge === "png"){ if(kanal === "mail") gonderTiklandi("mail", mailKonuOlustur()); else gonderTiklandi("whatsapp"); return; }
   if(secim.belge === "pdf") belgePdfGonder(kanal);
 }
 // PDF: Gönder ekranının tablolu PDF'i (teklif-pdf.js, müşteriye giden: müşteri kodu ve prim gizli) paylaş ekranıyla.
@@ -1693,7 +1693,8 @@ document.addEventListener("DOMContentLoaded", function(){
     if(typeof gonderTiklandi !== "function" || !gonderBaglam){ hataGoster("Paylaşım içeriği hazır değil."); return; }
     // 07.12.2026: tek Gönder penceresi (ne gönderilsin → nereden) — bkz. gonder-secim.js
     if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
-    GonderSecim.ac({tip: gonderBaglam.tip, uygula: gonderSecimUygula});
+    // 09.12.2026 (Abdullah onayı): yalnız WhatsApp / Mail — belge PNG tablo, işlem türü müşteri seçerken belli.
+    GonderSecim.ac({tip: gonderBaglam.tip, sadeceKanal: true, uygula: gonderSecimUygula});
   };
 
   document.getElementById("mailOnizlemeVazgecBtn").onclick = function(){ document.getElementById("mailOnizlemeOverlay").hidden = true; };

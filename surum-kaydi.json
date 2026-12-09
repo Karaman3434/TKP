@@ -3,20 +3,41 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.09.12.26-11:00.1799",
-    "timestamp": "2026-12-09T11:00:00+03:00",
+    "id": "TKP.09.12.26-11:35.1800",
+    "timestamp": "2026-12-09T11:35:00+03:00",
     "dateTime": "09.12.2026",
-    "title": "Gönder › Mail önce Mail Önizleme sayfasını açar",
-    "summary": "Gönder penceresinde belge ve işlem türü seçilip Mail'e dokununca sistem paylaşım ekranı yerine önce Mail Önizleme (konu, mesaj, işlem formu) açılır; mail uygulaması üst bardaki Gönder ile açılır. Üst bar yüksekliği değişince popup konumu yeniden ölçülür (Konu kutusu artık üst barın altında kalmaz).",
+    "title": "Sepet: Önizleme → Gönder rotası",
+    "summary": "Ürün Bul/Sepet Hesap'ta üstteki tuş artık ÖNİZLEME: müşteri seçiliyse belge önizlemesi (Gönder sayfası), değilse müşterisiz önizleme sayfası açılır; önizlemede tuş GÖNDER olur. Gönder penceresi yalnız WhatsApp / Mail sorar (belge PNG tablo; PDF/Metin/Kopyala kalktı). Müşterisizde işlem türü yine seçilir, Fiyat Teklifi hazır seçili gelir. Mail, Gönder sayfasından doğrudan mail uygulamasını açar.",
     "changedFiles": [
+      "cart-render.js",
+      "cart-style.css",
+      "cart.html",
+      "gonder-secim.js",
       "send-render.js",
-      "ust-sabit-olcum.js"
+      "ust-bar-b2.css",
+      "ust-bar-eylem.js"
     ],
-    "version": "TKP.09.12.26-11:00.1799",
+    "version": "TKP.09.12.26-11:35.1800",
     "date": "09.12.2026",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.09.12.26-11:35.1800",
+      "timestamp": "2026-12-09T11:35:00+03:00",
+      "dateTime": "09.12.2026",
+      "title": "Sepet: Önizleme → Gönder rotası",
+      "summary": "Ürün Bul/Sepet Hesap'ta üstteki tuş artık ÖNİZLEME: müşteri seçiliyse belge önizlemesi (Gönder sayfası), değilse müşterisiz önizleme sayfası açılır; önizlemede tuş GÖNDER olur. Gönder penceresi yalnız WhatsApp / Mail sorar (belge PNG tablo; PDF/Metin/Kopyala kalktı). Müşterisizde işlem türü yine seçilir, Fiyat Teklifi hazır seçili gelir. Mail, Gönder sayfasından doğrudan mail uygulamasını açar.",
+      "changedFiles": [
+        "cart-render.js",
+        "cart-style.css",
+        "cart.html",
+        "gonder-secim.js",
+        "send-render.js",
+        "ust-bar-b2.css",
+        "ust-bar-eylem.js"
+      ]
+    },
     {
       "id": "TKP.09.12.26-11:00.1799",
       "timestamp": "2026-12-09T11:00:00+03:00",
