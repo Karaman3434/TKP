@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="home-style.css?v=TKP.01.11.26-22:45.1344">
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
-<link rel="stylesheet" href="km-style.css?v=TKP.15.11.26-09:56.1647">
+<link rel="stylesheet" href="km-style.css?v=TKP.09.12.26-09:48.1798">
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.08.12.26-18:51.1790">
 <link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.09.12.26-02:14.1796">
@@ -67,10 +67,11 @@
         <div class="km-toplam-kutu-etiket">İŞ KM</div>
         <div class="km-toplam-kutu-deger" id="kmGunlukAyToplamIs">0 km</div>
       </div>
-      <div class="km-toplam-kutu km-toplam-kutu--ozel">
+      <!-- 09.12.2026 (Abdullah isteği): ÖZEL KM kutusuna dokununca Yıllık KM Ödeme sayfası açılır -->
+      <a class="km-toplam-kutu km-toplam-kutu--ozel km-toplam-kutu--git" href="yillik-km-odeme.html" aria-label="Özel KM — Yıllık KM Ödeme sayfasını aç">
         <div class="km-toplam-kutu-etiket">ÖZEL KM</div>
         <div class="km-toplam-kutu-deger" id="kmGunlukAyToplamOzel">0 km</div>
-      </div>
+      </a>
     </section>
 
     <div class="hesap-alan">
@@ -163,6 +164,6 @@
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.07.12.26-00:31.1758"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.09.12.26-02:14.1796"></script>
+<script src="menu-cekmece.js?v=TKP.09.12.26-09:48.1798"></script>
 </body>
 </html>
