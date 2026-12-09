@@ -3,20 +3,29 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.09.12.26-12:35.1801",
-    "timestamp": "2026-12-09T12:35:00+03:00",
+    "id": "TKP.09.12.26-12:43.1802",
+    "timestamp": "2026-12-09T12:43:00+03:00",
     "dateTime": "09.12.2026",
-    "title": "Açılır menüler yeni tasarımda (A · Kare tuşlar)",
-    "summary": "Ana Sayfa arama kutularının (Ürün / Müşteri) ve Menü'deki Raporlar, Araç KM, Kişisel açılır pencereleri yeni tasarımda: kenardan kenara, lacivert başlık şeridi ve ✕, seçenekler yan yana büyük simgeli kare tuşlar. iPad'de en çok 560px, menü içeriğiyle hizalı.",
+    "title": "Fotoğraftan doldur: anlaşılır hata mesajı",
+    "summary": "Fotoğraftan cari okuma başarısız olunca \"Failed to fetch\" gibi teknik İngilizce hata yerine anlaşılır Türkçe mesaj: sunucuya ulaşılamadı / sunucu hizmet veremiyor (hata kodu) / internet yok / oturum doğrulanamadı.",
     "changedFiles": [
-      "menu-cekmece.js",
-      "menu-cekmece-style.css"
+      "foto-doldur.js"
     ],
-    "version": "TKP.09.12.26-12:35.1801",
+    "version": "TKP.09.12.26-12:43.1802",
     "date": "09.12.2026",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.09.12.26-12:43.1802",
+      "timestamp": "2026-12-09T12:43:00+03:00",
+      "dateTime": "09.12.2026",
+      "title": "Fotoğraftan doldur: anlaşılır hata mesajı",
+      "summary": "Fotoğraftan cari okuma başarısız olunca \"Failed to fetch\" gibi teknik İngilizce hata yerine anlaşılır Türkçe mesaj: sunucuya ulaşılamadı / sunucu hizmet veremiyor (hata kodu) / internet yok / oturum doğrulanamadı.",
+      "changedFiles": [
+        "foto-doldur.js"
+      ]
+    },
     {
       "id": "TKP.09.12.26-12:35.1801",
       "timestamp": "2026-12-09T12:35:00+03:00",
