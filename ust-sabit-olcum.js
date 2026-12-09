@@ -86,4 +86,20 @@
     window.addEventListener("istakipAuthHazir", hazirlik);
     window.addEventListener("storage", function(ev){ if(ev.key === "weicon_kur") headerKuruGuncelle(); });
   }catch(e){}
+  // 09.12.2026: üst şeridin yüksekliği SAYFA AÇIKKEN de değişebilir (örn. Mail
+  // Önizleme açılınca üst bar eylem satırı — Bilgi/Kaydet/Gönder — belirir).
+  // Eski ölçüm sadece yükleme/resize'da yapıldığı için popup'ın üst kısmı
+  // (Konu kutusu) şeridin altında kalıyordu. Şerit boyu değişince yeniden ölç.
+  try{
+    if(typeof ResizeObserver === "function"){
+      var izle = function(){
+        var el = document.querySelector(".app-ust-sabit");
+        if(!el || el.__ustOlcumIzleniyor) return;
+        el.__ustOlcumIzleniyor = true;
+        new ResizeObserver(olc).observe(el);
+      };
+      document.addEventListener("DOMContentLoaded", izle);
+      window.addEventListener("load", izle);
+    }
+  }catch(e){}
 })();

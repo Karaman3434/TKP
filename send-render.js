@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.08.12.26-15:30.1788
+  send-render.js — TKP.09.12.26-11:00.1799
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1175,7 +1175,10 @@ function gonderSecimUygula(secim){
     return;
   }
   if(secim.belge === "metin"){ metinPenceresiAc(kanal); return; }
-  if(secim.belge === "png"){ if(kanal === "mail") gonderTiklandi("mail", mailKonuOlustur()); else gonderTiklandi("whatsapp"); return; }
+  // 09.12.2026 (Abdullah: "Mail'e dokununca önce Mail önizleme sayfası açılmalı — daha önce de böyleydi"):
+  // PNG + Mail → Mail Önizleme (konu, metin, işlem formu); mail uygulaması oradaki "Gönder" ile açılır
+  // (bkz. mailOnizlemeGonderBtn → gonderTiklandi("mail", konu)). 26.10.2026 "önce önizleme" kuralıyla aynı.
+  if(secim.belge === "png"){ if(kanal === "mail") mailOnizlemeAc(); else gonderTiklandi("whatsapp"); return; }
   if(secim.belge === "pdf") belgePdfGonder(kanal);
 }
 // PDF: Gönder ekranının tablolu PDF'i (teklif-pdf.js, müşteriye giden: müşteri kodu ve prim gizli) paylaş ekranıyla.
