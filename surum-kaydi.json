@@ -3,30 +3,37 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "1804",
-    "timestamp": "2026-12-10T00:21:00+03:00",
-    "dateTime": "10.12.2026 00:21",
-    "title": "İşlem türü Önizleme'de · Ürün Geçmişi'nden sepete · çizili eski fiyat",
-    "summary": "İşlem Yap'taki tür seçimi kalktı (İŞLEME BAŞLA ile direkt Sepet; açık teklif/proforma/numune varsa uyarı). Sepet'te ÖNİZLEME'ye basınca 2×2 kare tuşlu işlem türü penceresi açılır (son kullanılan tür rozetli); Gönder yalnız WhatsApp/Mail sorar. Önizlemede 'Türü değiştir' etiketi kaydı aynı numarayla yeni türe taşır. Ürün Geçmişi'nde kutucukla seçilen ürünler son iskonto ve adetle, güncel liste fiyatından sepete eklenir; liste değiştiyse eski liste ve eski net çizili gösterilir.",
+    "id": "1805",
+    "timestamp": "2026-12-10T00:38:00+03:00",
+    "dateTime": "10.12.2026 00:38",
+    "title": "Gönder sayfasında Kaydet tuşu · Türü değiştir etiketi kaldırıldı",
+    "summary": "Gönder (önizleme) sayfasında Bilgi ile Gönder arasında Kaydet tuşu her zaman görünür; göndermeden işlemi bitirip Ana Sayfa'ya döner. Önizlemedeki 'Türü değiştir' etiketi kaldırıldı — tür, Geri ile Sepet'e dönüp Önizleme'de yeniden seçilerek değiştirilir (kayıt aynı numarayla taşınır).",
     "changedFiles": [
-      "acik-belge-kontrol.js",
-      "cari-kart-render.js",
+      "ust-bar-eylem.js",
+      "send-render.js",
       "cart-render.js",
       "cart-style.css",
-      "cart.html",
-      "customer-detail.html",
-      "detail-render.js",
-      "detail-style.css",
-      "gonder-secim.js",
-      "musteri-pencere.js",
-      "send-data.js",
-      "send-render.js"
+      "gonder-secim.js"
     ],
-    "version": "TKP.10.12.26-00:21.1804",
-    "date": "10.12.2026 00:21",
+    "version": "TKP.10.12.26-00:38.1805",
+    "date": "10.12.2026 00:38",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "1805",
+      "timestamp": "2026-12-10T00:38:00+03:00",
+      "dateTime": "10.12.2026 00:38",
+      "title": "Gönder sayfasında Kaydet tuşu · Türü değiştir etiketi kaldırıldı",
+      "summary": "Gönder (önizleme) sayfasında Bilgi ile Gönder arasında Kaydet tuşu her zaman görünür; göndermeden işlemi bitirip Ana Sayfa'ya döner. Önizlemedeki 'Türü değiştir' etiketi kaldırıldı — tür, Geri ile Sepet'e dönüp Önizleme'de yeniden seçilerek değiştirilir (kayıt aynı numarayla taşınır).",
+      "changedFiles": [
+        "ust-bar-eylem.js",
+        "send-render.js",
+        "cart-render.js",
+        "cart-style.css",
+        "gonder-secim.js"
+      ]
+    },
     {
       "id": "1804",
       "timestamp": "2026-12-10T00:21:00+03:00",

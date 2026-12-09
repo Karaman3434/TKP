@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.10.12.26-00:21.1804
+  cart-render.js — TKP.10.12.26-00:38.1805
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1341,27 +1341,11 @@ function musterisizOnizlemeAc(){
   try{
     if(!TipEtiket.uzun[musterisizWhatsappTip]) musterisizWhatsappTip = "teklif";
     musterisizGorselCiz(musterisizWhatsappTip);
-    musterisizTurDegistirBagla();
     var mesaj = document.getElementById("musterisizOnizlemeMesaj");
     if(mesaj) mesaj.textContent = musterisizTabloMesajiOlustur();
     var o = document.getElementById("musterisizOnizlemeSayfa");
     o.classList.add("acik"); o.setAttribute("aria-hidden", "false"); o.scrollTop = 0;
   }catch(e){ hataGoster("Önizleme açılamadı: " + e.message); }
-}
-// Önizleme başlığındaki "Türü değiştir ▾" etiketi (görselin dışında durur, PNG'ye girmez).
-function musterisizTurDegistirBagla(){
-  var sayfa = document.getElementById("musterisizOnizlemeSayfa");
-  if(!sayfa) return;
-  var btn = document.getElementById("musterisizTurDegistir");
-  if(!btn){
-    btn = document.createElement("button");
-    btn.type = "button"; btn.id = "musterisizTurDegistir"; btn.className = "onizleme-tur-degistir";
-    btn.textContent = "Türü değiştir ▾";
-    sayfa.insertBefore(btn, sayfa.firstChild);
-  }
-  btn.onclick = function(){
-    islemTuruSorVeDevamEt(null, function(tip){ musterisizGorselCiz(tip); });
-  };
 }
 function musterisizGonderPenceresiAc(){
   if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }

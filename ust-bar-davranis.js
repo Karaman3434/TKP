@@ -422,7 +422,7 @@
       }
       if((window.location.pathname.split("/").pop() || "index.html") !== "home.html"){
         var eylemScript=document.createElement("script");
-        eylemScript.src="ust-bar-eylem.js?v=TKP.09.12.26-11:35.1800";
+        eylemScript.src="ust-bar-eylem.js?v=TKP.10.12.26-00:38.1805";
         document.body.appendChild(eylemScript);
       }
       duzenle(bar);

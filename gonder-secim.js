@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.10.12.26-00:21.1804
+  gonder-secim.js — TKP.10.12.26-00:38.1805
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -189,7 +189,7 @@ var GonderSecim = (function(){
             + (t[0] === o.sonKullanilan ? "<span class='gs-rozet'>SON KULLANILAN</span>" : "")
             + "<em>" + TUR_IKON[t[0]] + "</em>" + t[1] + "</button>";
         }).join("") + "</div>"
-      + "<div class='gs-not'>Bir türe dokununca önizleme o türle açılır. Önizlemede başlıktaki tür etiketine dokunarak değiştirebilirsin.</div>"
+      + "<div class='gs-not'>Bir türe dokununca önizleme o türle açılır. Değiştirmek için Geri ile Sepet'e dönüp Önizleme'ye yeniden bas.</div>"
       + "</div>";
     document.body.appendChild(dim);
     dim.addEventListener("click", function(ev){ if(ev.target === dim) kapat(); });
