@@ -1,5 +1,5 @@
 /*
-  ust-bar-eylem.js — TKP.09.12.26-11:35.1800
+  ust-bar-eylem.js — TKP.10.12.26-00:38.1805
   ==========================================
   Üst barın (.ub-bar) SONUNDAKİ sayfa eylem tuşları: Kaydet (mor) ve Gönder
   (turkuaz) — Menü/Geri/Beklet/Kapat ile aynı ölçüde (Abdullah onayı,
@@ -54,7 +54,9 @@
       // 24.11.2026 — Gönder sayfasında BİM işlem notu eklemek/düzenlemek için daima aktif.
       { tur:"bilgi", aktifMi:function(){ return !!(sonKaydedilenBelge && sonKaydedilenBelge.kayit); },
         tikla:function(){ if(typeof sendSayfasiBimNotAc === "function") sendSayfasiBimNotAc(); } },
-      { tur:"kaydet", aktifMi:function(){ var o=document.getElementById("mailOnizlemeOverlay"); return typeof sendIslemiKaydet === "function" && !!(sonKaydedilenBelge && sonKaydedilenBelge.kayit) && !!(o && !o.hidden); },
+      // 10.12.2026 (Abdullah'ın isteği): Kaydet, Bilgi ile Gönder arasında DAİMA görünür (eskiden yalnız mail önizlemesi
+      // açıkken). Belge önizlemede zaten arşivde — Kaydet göndermeden işlemi bitirir, Ana Sayfa'ya döner.
+      { tur:"kaydet", aktifMi:function(){ return typeof sendIslemiKaydet === "function" && !!(sonKaydedilenBelge && sonKaydedilenBelge.kayit); },
         tikla:function(){ sendIslemiKaydet(); } },
       { tur:"gonder",
         aktifMi:function(){ return typeof ustGonderTiklandi === "function"; },
