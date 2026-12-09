@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""web-resim.py — TKP.09.12.26-02:01.1794
+"""web-resim.py — TKP.09.12.26-04:26.1797
 09.12.2026 (Abdullah onayı): Ürünün resmini weicon.com.tr'den ürün numarasıyla bulur ve
 resimler/web/ABAS_BERTA_urun-adi.webp olarak kaydeder; resimler/indeks.json'a w alanını yazar.
 Sitede hiçbir şey değiştirilmez; sayfalar yalnız okunur.

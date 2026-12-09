@@ -3,24 +3,41 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.09.12.26-02:14.1796",
-    "timestamp": "2026-12-09T02:14:00+03:00",
+    "id": "TKP.09.12.26-04:26.1797",
+    "timestamp": "2026-12-09T04:26:00+03:00",
     "dateTime": "09.12.2026",
-    "title": "Ürün listesinde yeşil \"SEÇ VE HESAPLA\" düğmesi",
-    "summary": "Ürün listelerindeki HESAPLA düğmesi B tasarımıyla değişti: yeşil zemin, beyaz ve büyük harf (11,5→14,5), iki satır \"SEÇ VE / HESAPLA\", 84×44 boyut. Ürün Bul / Sepet Hesap, menü ürün araması ve marka karşılaştırma listelerinde aynı.",
+    "title": "Ürün resimleri: 649 web + 548 TDS resmi eklendi",
+    "summary": "weicon.com.tr'den ürün numarasıyla doğrulanmış 649 resmi ürün fotoğrafı (resimler/web/) ve TDS belgelerinden 548 ürün fotoğrafı (resimler/tds/; grafik, QR kodu ve logo olanlar çıkarıldı) eklendi. 975 ürünün 865'inin resmi var: 649 web, 108 katalog, 109 TDS resmi gösterilir. Web resim iş akışı düzeltildi (Pillow, bağlantı denemesi, süre sınırı, 6 paralel arama).",
     "changedFiles": [
-      "product-style.css",
-      "menu-cekmece-style.css",
-      "marka-karsilastirma-style.css",
-      "urun-arama.js",
-      "menu-cekmece.js",
-      "marka-karsilastirma-render.js"
+      "resimler/web/",
+      "resimler/tds/",
+      "resimler/indeks.json",
+      ".github/workflows/web-resim.yml",
+      ".github/workflows/tds-resim.yml",
+      ".github/scripts/web-resim.py",
+      ".github/scripts/tds-resim.py"
     ],
-    "version": "TKP.09.12.26-02:14.1796",
+    "version": "TKP.09.12.26-04:26.1797",
     "date": "09.12.2026",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.09.12.26-04:26.1797",
+      "timestamp": "2026-12-09T04:26:00+03:00",
+      "dateTime": "09.12.2026",
+      "title": "Ürün resimleri: 649 web + 548 TDS resmi eklendi",
+      "summary": "weicon.com.tr'den ürün numarasıyla doğrulanmış 649 resmi ürün fotoğrafı (resimler/web/) ve TDS belgelerinden 548 ürün fotoğrafı (resimler/tds/; grafik, QR kodu ve logo olanlar çıkarıldı) eklendi. 975 ürünün 865'inin resmi var: 649 web, 108 katalog, 109 TDS resmi gösterilir. Web resim iş akışı düzeltildi (Pillow, bağlantı denemesi, süre sınırı, 6 paralel arama).",
+      "changedFiles": [
+        "resimler/web/",
+        "resimler/tds/",
+        "resimler/indeks.json",
+        ".github/workflows/web-resim.yml",
+        ".github/workflows/tds-resim.yml",
+        ".github/scripts/web-resim.py",
+        ".github/scripts/tds-resim.py"
+      ]
+    },
     {
       "id": "TKP.09.12.26-02:14.1796",
       "timestamp": "2026-12-09T02:14:00+03:00",

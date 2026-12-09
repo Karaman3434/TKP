@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tds-resim.py — TKP.09.12.26-02:01.1794
+"""tds-resim.py — TKP.09.12.26-04:26.1797
 09.12.2026 (Abdullah onayı): TDS PDF'lerinin ilk sayfasındaki ürün fotoğrafını çıkarıp
 resimler/tds/ABAS_BERTA_urun-adi.webp olarak kaydeder ve resimler/indeks.json'a yazar
 (t = resim yolu, ti = TDS belge no). Sitede hiçbir şey değiştirilmez; PDF'ler yalnız okunur
