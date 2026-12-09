@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.09.12.26-11:35.1800
+  gonder-secim.js — TKP.10.12.26-00:21.1804
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -22,6 +22,11 @@
   GÖNDER olur; Gönder penceresi artık SADECE "nereden" sorar → GonderSecim.ac({sadeceKanal:true, ...}):
   belge her zaman PNG tablo, PDF/Metin/Kopyala görünmez; yalnız WhatsApp / Mail. Müşterisizde işlem türü
   yine sorulur (tipSec) ama tipVarsayilan ile hazır seçili gelir (Fiyat Teklifi); değişince tipDegisti(tip).
+
+  09.12.2026 (Abdullah onayı — "işlem türü Önizleme'de" taslağı): işlem türü artık rotanın başında değil,
+  ÖNİZLEME tuşuna basınca sorulur → GonderSecim.turSec({tipler, varsayilan, sonKullanilan, sec(tip)}).
+  Kare tuşlara (2×2) dokununca pencere kapanır ve sec(tip) çağrılır (ayrı onay tuşu yok).
+  Gönder penceresi müşterili ve müşterisiz her iki durumda da yalnız WhatsApp / Mail sorar.
 */
 var GonderSecim = (function(){
   var BELGELER = [
@@ -68,7 +73,13 @@ var GonderSecim = (function(){
     + "@media (max-width:370px){.gs-k button{font-size:13.5px;}}"
     + ".gs-k button:disabled{opacity:.38;cursor:default;}"
     + ".gs-k button:only-child{grid-column:1/-1;}"
-    + ".gs-not{font-size:11.5px;color:#5a6676;margin:8px 4px 2px;line-height:1.35;}";
+    + ".gs-not{font-size:11.5px;color:#5a6676;margin:8px 4px 2px;line-height:1.35;}"
+    + ".gs-tur{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}"
+    + ".gs-tur .gs-b{position:relative;flex-direction:column;justify-content:center;text-align:center;gap:4px;min-height:84px;font-size:16px;border-radius:14px;}"
+    + ".gs-tur .gs-b em{font-style:normal;font-size:26px;line-height:1;}"
+    + ".gs-tur .gs-b:only-child{grid-column:1/-1;}"
+    + ".gs-rozet{position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9.5px;font-weight:900;background:#f2b33d;color:#3a2700;border-radius:8px;padding:1px 6px;letter-spacing:.2px;}"
+    + "@media (min-width:600px){.gs-tur{grid-template-columns:repeat(4,1fr);}}";
   function stilEkle(){
     if(document.getElementById("gsStil")) return;
     var st = document.createElement("style"); st.id = "gsStil"; st.textContent = CSS; document.head.appendChild(st);
@@ -160,6 +171,38 @@ var GonderSecim = (function(){
     });
   }
 
+  // İŞLEM TÜRÜ PENCERESİ (Önizleme'ye basınca). o: {tipler:[...] (yoksa dördü), varsayilan, sonKullanilan,
+  // baslik, sec: function(tip)}. Kapatılırsa (✕ / dışarı dokunma) sec çağrılmaz.
+  var TUR_IKON = {siparis:"📦", teklif:"💬", proforma:"🧾", numune:"🧪"};
+  function turSec(o){
+    o = o || {};
+    var izinli = TIPLER.filter(function(t){ return !o.tipler || o.tipler.indexOf(t[0]) !== -1; });
+    if(!izinli.length) return;
+    kapat(); stilEkle();
+    if(!kapaticiEklendi && window.Nav && Nav.kapaticiEkle){ Nav.kapaticiEkle(kapat); kapaticiEklendi = true; }
+    var dim = document.createElement("div"); dim.id = "gsDim";
+    dim.innerHTML = "<div id='gsPop' role='dialog' aria-modal='true' aria-label='İşlem türü'>"
+      + "<div class='gs-bas'><span>" + esc(o.baslik || "👁 ÖNİZLEME") + "</span><button type='button' class='gs-x' id='gsKapat' aria-label='Kapat'>✕</button></div>"
+      + "<div class='gs-adim'>BU İŞLEM NE OLARAK HAZIRLANSIN?</div>"
+      + "<div class='gs-tur'>" + izinli.map(function(t){
+          return "<button type='button' class='gs-b" + (t[0] === o.varsayilan ? " sec" : "") + "' data-gs-tur='" + t[0] + "'>"
+            + (t[0] === o.sonKullanilan ? "<span class='gs-rozet'>SON KULLANILAN</span>" : "")
+            + "<em>" + TUR_IKON[t[0]] + "</em>" + t[1] + "</button>";
+        }).join("") + "</div>"
+      + "<div class='gs-not'>Bir türe dokununca önizleme o türle açılır. Önizlemede başlıktaki tür etiketine dokunarak değiştirebilirsin.</div>"
+      + "</div>";
+    document.body.appendChild(dim);
+    dim.addEventListener("click", function(ev){ if(ev.target === dim) kapat(); });
+    dim.querySelector("#gsKapat").onclick = kapat;
+    Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-tur]"), function(b){
+      b.onclick = function(){
+        var tip = b.getAttribute("data-gs-tur");
+        kapat();
+        if(typeof o.sec === "function") o.sec(tip);
+      };
+    });
+  }
+
   // Dosyayı (PNG/PDF) paylaş ekranıyla gönderir; paylaşım yoksa indirir.
   function dosyaPaylas(blob, ad, tur, baslik, metin, bitti){
     try{
@@ -206,6 +249,6 @@ var GonderSecim = (function(){
     });
   }
 
-  return {ac: ac, kapat: kapat, herhangiVarMi: herhangiVarMi, dosyaPaylas: dosyaPaylas, gorseliPanoya: gorseliPanoya, BELGELER: BELGELER};
+  return {ac: ac, turSec: turSec, kapat: kapat, herhangiVarMi: herhangiVarMi, dosyaPaylas: dosyaPaylas, gorseliPanoya: gorseliPanoya, BELGELER: BELGELER};
 })();
 if(typeof module !== "undefined") module.exports = GonderSecim;

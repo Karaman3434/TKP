@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.07.12.26-01:08.1760 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.10.12.26-00:21.1804 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -9,6 +9,7 @@
     2) İŞLEM YAP           MusteriPencere.islemAc(musteri, tipSecilince, {kapandi})   (IslemPopup.ac aynı şey)
          Vade · Fatura · Kargo açılır seçiciler, Fatura Adresi / Teslimat Adresi / Yetkili Kişi satırları,
          İŞLEM SEÇ → altında 2×2 tip düğmeleri (Numune · Fiyat Teklifi · Proforma Fatura · Sipariş).
+         09.12.2026: yerine tek "İŞLEME BAŞLA ›" tuşu — tür Sepet'te ÖNİZLEME'de seçilir (tipSecilince(null)).
     3) CARİ KART           customer-cari-kart.html bu kabuğu MusteriPencere.kabuk() ile kullanır; İŞLEM SEÇ YOK.
          Vade/Fatura/Kargo yalnız görüntülenir (müşteri oluşturulurken seçilir, sonra BİM > Cari'den değişir).
 
@@ -428,12 +429,9 @@ var MusteriPencere = (function(){
         ? "<div class='mp-tek'>" + alanlar.map(satirHtml).join("") + "</div>"
         : "<div class='mp-not'>Kayıtlı ek adres veya yetkili bilgisi bulunmuyor.</div>";
       govde.innerHTML = govdeHtml
-        + "<button type='button' class='mp-islem" + (tiplerAcik ? " mp-islem--acik" : "") + "' id='mpIslemSec'>İŞLEM SEÇ " + sv(ikYol("asagi")) + "</button>"
-        + "<div class='mp-tipler' id='mpTipler'" + (tiplerAcik ? "" : " hidden") + ">"
-        + TIPLER.map(function(t){
-            return "<button type='button' class='mp-tip' data-tip='" + t.tip + "' style='color:" + t.renk + ";background:" + t.zemin + ";border-color:" + t.renk + "'><span>" + t.ikon + "</span><span>" + esc(tipAd(t)) + "</span></button>";
-          }).join("")
-        + "</div>";
+        // 09.12.2026 (Abdullah onayı — "işlem türü Önizleme'de"): İŞLEM SEÇ + 2×2 tür ızgarası kalktı; tür artık
+        // Sepet'te ÖNİZLEME'ye basınca sorulur. Bu tuş doğrudan Sepet'e geçer (tipSecilince(null)).
+        + "<button type='button' class='mp-islem' id='mpIslemBasla'>İŞLEME BAŞLA " + sv(ikYol("sag")) + "</button>";
       govde.scrollTop = ust;
     }
 
@@ -556,6 +554,7 @@ var MusteriPencere = (function(){
         govdeCiz();
         return;
       }
+      if(t.closest && t.closest("#mpIslemBasla")){ tipSec(null); return; }
       if(t.closest && t.closest("#mpIslemSec")){
         tiplerAcik = !tiplerAcik;
         govdeCiz();

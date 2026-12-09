@@ -1,6 +1,6 @@
 /*
-  acik-belge-kontrol.js — TKP.08.12.26-16:07.1789 (YENİ DOSYA, 27.10.2026)
-  (önceki: TKP.08.12.26-16:07.1789) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
+  acik-belge-kontrol.js — TKP.10.12.26-00:21.1804 (YENİ DOSYA, 27.10.2026)
+  (önceki: TKP.10.12.26-00:21.1804) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
   ============================================================
   ROTA DEĞİŞİKLİĞİ (Abdullah onayı): "İşlem Yap" → tip seç akışı artık
   Cari Kart'a UĞRAMADAN direkt cart.html'e (Ürün Bul/Sepet) gidiyor. Bu
@@ -54,7 +54,7 @@ var AcikBelgeKontrol = (function(){
     bekleyenler.push(hazirOlunca);
     if(kaynaklarYukleniyor) return;
     kaynaklarYukleniyor = true;
-    cssEkle("detail-style.css?v=TKP.08.12.26-12:05.1782", ".tip-secim-overlay");
+    cssEkle("detail-style.css?v=TKP.10.12.26-00:21.1804", ".tip-secim-overlay");
     cssEkle("cari-kart-style.css?v=TKP.02.12.26-23:53.1678", ".ck-sil-uyari-notu");
     cssEkle("belge-style.css?v=TKP.06.12.26-12:32.1731", ".belge-urun-tablo");
     cssEkle("belge-urun-kart.css?v=TKP.08.12.26-16:07.1789");
@@ -216,7 +216,7 @@ var AcikBelgeKontrol = (function(){
   // (revizeBaslat sepeti zaten kendi belgesiyle doldurur).
   function sepetiYeniIslemIcinTemizle(){
     try{
-      ["weiconv2_ilerlet_kaynak","weiconv2_sepet_baslangic_zamani","weiconv2_hesapla_duzenle_idx"].forEach(function(k){
+      ["weiconv2_ilerlet_kaynak","weiconv2_sepet_baslangic_zamani","weiconv2_hesapla_duzenle_idx","weiconv2_son_kaydedilen_belge"].forEach(function(k){
         try{ localStorage.removeItem(k); }catch(e){}
       });
       localStorage.setItem("weiconv2_sepet", "[]");
@@ -258,15 +258,20 @@ var AcikBelgeKontrol = (function(){
       return;
     }
     sepetiYeniIslemIcinTemizle();
-    localStorage.setItem("weiconv2_onceden_secilen_tip", tip);
+    // 09.12.2026: tür artık Sepet'te ÖNİZLEME'de seçiliyor — İşlem Yap'tan tür gelmez (null); eski seçim kalmasın.
+    if(tip) localStorage.setItem("weiconv2_onceden_secilen_tip", tip);
+    else localStorage.removeItem("weiconv2_onceden_secilen_tip");
     // cart-render.js bağlantı kontrolü bu bayrakla müşteri seçimini korur.
     localStorage.setItem("weiconv2_sepet_musteri_baglantisi", "1");
     window.location.href = "cart.html";
   }
 
   // musteri: {ad, id, sehir, ...} — en az "ad" dolu olmalı.
+  // 09.12.2026 (Abdullah onayı — "işlem türü Önizleme'de"): İşlem Yap artık türsüz gelir (tip = null). Açık
+  // teklif/proforma/numune kontrolü, tür sorulmadığı için İşlem Yap'ta HER ZAMAN yapılır (eskiden yalnız Sipariş seçilince):
+  // "Bu belgeyi kullan" → belge siparişe ilerletilir; "Hayır" → boş sepetle yeni işlem.
   function tipSeciminiBaslat(musteri, tip){
-    if(tip !== "siparis" || typeof ReportsData === "undefined" || !musteri || !musteri.ad){
+    if((tip && tip !== "siparis") || typeof ReportsData === "undefined" || !musteri || !musteri.ad){
       sepeteDevamEt(tip, musteri);
       return;
     }
@@ -279,6 +284,8 @@ var AcikBelgeKontrol = (function(){
     }
     kaynaklariYukle(function(){
       uyariGoster(musteri, acikBelge, function(){ sepeteDevamEt(tip, musteri); });
+      var yeniBtn = document.getElementById("abkYeniBtn");
+      if(yeniBtn) yeniBtn.textContent = tip ? "Hayır, bambaşka bir sipariş oluşturuyorum" : "Hayır, yeni bir işlem oluşturuyorum";
     });
   }
 

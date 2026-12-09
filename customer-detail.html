@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.08.12.26-12:49.1783 — customer-detail.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.10.12.26-00:21.1804 — customer-detail.html -->
 <!--
   İŞ TAKİP — MÜŞTERİ KARTI / İŞLEMLER v4
   ==============================================
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
 <link rel="stylesheet" href="customer-style.css?v=TKP.08.11.26-13:14.1505">
 <link rel="stylesheet" href="islem-liste-style.css?v=TKP.07.12.26-01:01.1759">
-<link rel="stylesheet" href="detail-style.css?v=TKP.08.12.26-12:05.1782">
+<link rel="stylesheet" href="detail-style.css?v=TKP.10.12.26-00:21.1804">
 <link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
 <link rel="stylesheet" href="send-style.css?v=TKP.08.12.26-11:59.1781">
 <link rel="stylesheet" href="belge-style.css?v=TKP.06.12.26-12:32.1731">
@@ -154,6 +154,8 @@
       <div id="urunGecmisiMusteriKart" class="ug-musteri"></div>
       <div class="ug-baslik"><b id="urunGecmisiBaslik">📦 ÜRÜN GEÇMİŞİ</b><span id="urunGecmisiSayi"></span></div>
       <div id="urunGecmisiListesi"></div>
+      <!-- 09.12.2026 (Abdullah onayı — taslak 1): kutucukla seçilen ürünler son iskonto + son adetle sepete eklenir -->
+      <div class="ug-alt-bar" id="ugAltBar" hidden><button type="button" class="ug-sepete-ekle" id="ugSepeteEkle"></button></div>
     </div>
   </div>
 
@@ -198,7 +200,7 @@
 <script src="ortak-yardimci.js?v=TKP.08.12.26-12:49.1783"></script>
 <script src="hareket-tablo.js?v=TKP.06.12.26-17:12.1739"></script>
 <script src="islem-liste.js?v=TKP.08.12.26-16:07.1789"></script>
-<script src="detail-render.js?v=TKP.07.12.26-01:08.1760"></script>
+<script src="detail-render.js?v=TKP.10.12.26-00:21.1804"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet" bu sayfada açık olan müşteriyi hatırlasın diye özelleştirildi. -->
 <script>
   window.BEKLEYEN_ISLEM_AYAR = {
@@ -210,6 +212,6 @@
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.07.12.26-00:31.1758"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.09.12.26-12:55.1803"></script>
+<script src="menu-cekmece.js?v=TKP.10.12.26-00:21.1804"></script>
 </body>
 </html>

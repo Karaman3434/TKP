@@ -1,4 +1,4 @@
-/* detail-style.css — TKP.08.12.26-12:05.1782 */
+/* detail-style.css — TKP.10.12.26-00:21.1804 */
 /* detail-style.css — eski uygulamanın "musteriKartModal" (İŞLEMLER)
    ekranıyla BİREBİR aynı: ortalı başlık şeridi, navy müşteri adı şeridi,
    tek satır özet, 4 büyük eylem kutucuğu, alt Sil/Kapat. */
@@ -808,3 +808,16 @@
 #faturaTakipOverlay .ft-liste .vt-kod { font-size: 11px; font-weight: 700; color: #7a8696; }
 #faturaTakipOverlay .ft-liste .vt-tutar { font-weight: 800; }
 @media (max-width: 370px){ .ft-ozet-kutu { flex-basis: 50px; } .ft-ozet-euro { font-size: 16px; } .ft-grup { font-size: 12px; padding: 6px 10px; } }
+
+/* ÜRÜN GEÇMİŞİ → SEPETE EKLE (09.12.2026, Abdullah onayı — taslak 1): kartın solunda seçme kutusu, altta sabit yeşil tuş. */
+.ug-cb { flex: 0 0 34px; align-self: center; width: 34px; height: 34px; margin: 0 -2px 0 -2px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ug-cb span { width: 26px; height: 26px; border-radius: 8px; border: 2.5px solid #9fb0c8; background: #fff; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 17px; font-weight: 900; box-sizing: border-box; }
+.ug-kart--secili { border-color: #13a84a; background: #effbf3; }
+.ug-kart--secili .ug-cb span { background: #13a84a; border-color: #13a84a; }
+.ug-cb:disabled span { border-style: dashed; opacity: .45; }
+.ug-kart--kodsuz { opacity: .6; }
+.ug-alt-bar { position: sticky; bottom: 0; margin: 4px -8px -24px; padding: 10px 8px 16px; background: linear-gradient(rgba(255,255,255,0), #fff 30%); z-index: 2; }
+.ug-alt-bar[hidden] { display: none; }
+.ug-sepete-ekle { width: 100%; min-height: 56px; border: 0; border-radius: 16px; background: #13a84a; color: #fff; font-family: inherit; font-size: 17px; font-weight: 900; box-shadow: 0 6px 16px rgba(19,168,74,.35); cursor: pointer; }
+.ug-sepete-ekle:active { opacity: .85; }
+@media (min-width: 700px){ .ug-cb { flex-basis: 44px; width: 44px; height: 44px; } .ug-cb span { width: 32px; height: 32px; font-size: 20px; } .ug-alt-bar { margin: 4px -12px -28px; padding: 12px 12px 20px; } }
