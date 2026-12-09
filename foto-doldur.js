@@ -1,5 +1,5 @@
 /*
-  foto-doldur.js — TKP.17.11.26-01:38.1655
+  foto-doldur.js — TKP.09.12.26-12:43.1802
   =====================================
   "📷 Fotoğraf/Ekran Görüntüsünden Doldur" — TEK KAYNAK paylaşılan modül
   (15.10.2026, Abdullah'ın isteğiyle, eski tek-dosyalık v1 uygulamadaki
@@ -149,8 +149,26 @@ var FotoDoldur = (function(){
       if(aktifDolduFn) aktifDolduFn(veri || {});
     })
     .catch(function(err){
-      tamamlaHata("Okunamadı: " + err.message + " — bilgileri elle girebilirsiniz.");
+      tamamlaHata(anlasilirHata(err));
     });
+  }
+
+  // 09.12.2026 (Abdullah isteği): teknik İngilizce hata ("Failed to fetch") yerine anlaşılır Türkçe mesaj.
+  // Tarayıcılar sunucuya ulaşamayınca farklı yazar: Chrome "Failed to fetch", Safari "Load failed",
+  // Firefox "NetworkError…". Sunucu çalışmıyorsa (500/503) yanıtta izin başlığı olmadığı için de aynı hata gelir.
+  function anlasilirHata(err){
+    var m = (err && err.message) || "";
+    var son = " Bilgileri elle girebilirsiniz.";
+    if(typeof navigator !== "undefined" && navigator.onLine === false)
+      return "İnternet bağlantısı yok. Bağlantıyı kontrol edip tekrar deneyin." + son;
+    if(/failed to fetch|load failed|networkerror|network request failed/i.test(m))
+      return "Fotoğraf okuma sunucusuna ulaşılamadı — sunucu şu an çalışmıyor olabilir. Biraz sonra tekrar deneyin; sorun sürerse yöneticiye bildirin." + son;
+    var kod = /Sunucu hatası \((\d+)\)/.exec(m);
+    if(kod && +kod[1] >= 500)
+      return "Fotoğraf okuma sunucusu şu an hizmet veremiyor (hata " + kod[1] + "). Biraz sonra tekrar deneyin." + son;
+    if(kod && (kod[1] === "401" || kod[1] === "403"))
+      return "Oturum doğrulanamadı. Sayfayı yenileyip tekrar deneyin." + son;
+    return "Fotoğraf okunamadı: " + m + "." + son;
   }
 
   function tamamlaHata(mesaj){
