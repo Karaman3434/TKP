@@ -1,4 +1,4 @@
-/* km-style.css — TKP.15.11.26-09:56.1647 */
+/* km-style.css — TKP.09.12.26-09:48.1798 */
 /* km-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -333,6 +333,11 @@
 .km-toplam-kutu--ozel-dolu { background: #8e44ad; color: #fff; }
 .km-toplam-kutu--is { background: #eaf2fc; border: 1.5px solid #003a70; color: #003a70; }
 .km-toplam-kutu--ozel { background: #f6f0fd; border: 1.5px solid #8e44ad; color: #8e44ad; }
+/* 09.12.2026 (Abdullah isteği): ÖZEL KM kutusu Yıllık KM Ödeme sayfasına bağlantı (km.html, km-kayitlar.html) */
+a.km-toplam-kutu--git { display: block; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a.km-toplam-kutu--git.km-toplam-kutu--ozel-dolu { color: #fff; }
+a.km-toplam-kutu--git.km-toplam-kutu--ozel { color: #8e44ad; }
+a.km-toplam-kutu--git:active { opacity: .7; }
 
 /* KM KAYITLARI sayfası (km-kayitlar.html) — YILLIK/AYLIK TOPLAM panoları
    arası boşluk azaltıldı, panoların kendi yüksekliği %10 küçültüldü
