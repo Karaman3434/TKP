@@ -36,6 +36,7 @@ def al(url, ikili=False):
     hata = None
     for deneme in range(2):
         try:
+            url = urllib.parse.quote(url, safe=":/?&=%#+,;@~!$'()*")   # resim adlarında boşluk olabiliyor
             req = urllib.request.Request(url, headers={"User-Agent": TARAYICI, "Accept-Language": "tr-TR,tr;q=0.9"})
             with urllib.request.urlopen(req, timeout=20) as r:
                 veri = r.read()
@@ -102,7 +103,7 @@ def bul(u):
         sayfalar = [(metin, son)] if urun_sayfasi_mi(metin) else []
         for link in ([] if sayfalar else aday_linkler(metin)):
             d, s2 = al(link)
-            time.sleep(0.4)
+            time.sleep(0.3)
             if d:
                 ornekle("urun", d)
                 sayfalar.append((d, s2))
@@ -164,31 +165,40 @@ def main():
         sys.exit(0)
     def kaydet_indeks():
         json.dump(ind, open(ind_yol, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    for i, u in enumerate(urunler, 1):
-        if time.time() - BASLA > SURE_SN:
-            print(f"Süre doldu: {i - 1} ürün arandı, kalanlar sonraki çalıştırmada aranır")
-            break
-        if ardisik_hata[0] >= 15:
-            print("Site art arda 15 kez yanıt vermedi; durduruldu")
-            break
-        if i % 25 == 0:
-            kaydet_indeks()
+    # 6 paralel kol: site yorulmasın diye her kol istekler arasında kısa bekler
+    import concurrent.futures, threading
+    kilit = threading.Lock()
+    def isle(iu):
+        i, u = iu
         abas = str(u.get("abas") or "").strip()
-        if not abas:
-            continue
+        if not abas or time.time() - BASLA > SURE_SN or ardisik_hata[0] >= 15:
+            return i, u, abas, None, False
         r, sayfa = bul(u)
         ad = f"web/{abas}_{slug(u.get('berta') or '')}_{slug(u.get('ad') or '')}.webp"
-        if r and resmi_kaydet(r, f"{KOK}/{ad}"):
-            eski = (ur.get(abas) or {}).get("w")
-            if eski and eski != ad and os.path.exists(f"{KOK}/{eski}"):
-                os.remove(f"{KOK}/{eski}")
-            k = ur.setdefault(abas, {"ad": u.get("ad"), "b": u.get("berta")})
-            k["w"] = ad
-            bulunan.append(abas); yeni.append(ad)
-            print(f"[{i}] {abas} {u.get('ad')}: bulundu")
-        else:
-            bulunamayan.append(abas)
-            print(f"[{i}] {abas} {u.get('ad')}: bulunamadı")
+        ok = bool(r) and resmi_kaydet(r, f"{KOK}/{ad}")
+        return i, u, abas, ad, ok
+    atlanan = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as h:
+        for n, (i, u, abas, ad, ok) in enumerate(h.map(isle, enumerate(urunler, 1)), 1):
+            if ad is None:
+                if abas: atlanan += 1
+                continue
+            with kilit:
+                if ok:
+                    eski = (ur.get(abas) or {}).get("w")
+                    if eski and eski != ad and os.path.exists(f"{KOK}/{eski}"):
+                        os.remove(f"{KOK}/{eski}")
+                    k = ur.setdefault(abas, {"ad": u.get("ad"), "b": u.get("berta")})
+                    k["w"] = ad
+                    bulunan.append(abas); yeni.append(ad)
+                    print(f"[{i}] {abas} {u.get('ad')}: bulundu")
+                else:
+                    bulunamayan.append(abas)
+                    print(f"[{i}] {abas} {u.get('ad')}: bulunamadı")
+                if n % 25 == 0:
+                    kaydet_indeks()
+    if atlanan:
+        print(f"Süre doldu ya da site yanıt vermedi: {atlanan} ürün aranmadı, sonraki çalıştırmada aranır")
     kaydet_indeks()
     json.dump({"bulunan": bulunan, "bulunamayan": bulunamayan}, open(SONUC, "w", encoding="utf-8"))
     print(f"Web resmi bulunan: {len(bulunan)} / {len(urunler)}")
