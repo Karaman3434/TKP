@@ -3,19 +3,43 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.09.12.26-12:43.1802",
-    "timestamp": "2026-12-09T12:43:00+03:00",
+    "id": "TKP.09.12.26-12:55.1803",
+    "timestamp": "2026-12-09T12:55:00+03:00",
     "dateTime": "09.12.2026",
-    "title": "Fotoğraftan doldur: anlaşılır hata mesajı",
-    "summary": "Fotoğraftan cari okuma başarısız olunca \"Failed to fetch\" gibi teknik İngilizce hata yerine anlaşılır Türkçe mesaj: sunucuya ulaşılamadı / sunucu hizmet veremiyor (hata kodu) / internet yok / oturum doğrulanamadı.",
+    "title": "kartOku bulut fonksiyonu depoya eklendi (sıfırdan)",
+    "summary": "Fotoğraftan cari okuma fonksiyonu kartOku sıfırdan yazıldı: functions/ (Firebase Functions 2. nesil, Node.js 22, OpenAI, Firebase oturum kontrolü, Türkçe hata mesajları, 10 test). Elle başlatılan yükleme görevi: Actions › kartOku yükle. Henüz yüklenmedi — ödeme hesabı, OPENAI_API_KEY ve hizmet hesabı yetkileri gerekli (functions/README.md).",
     "changedFiles": [
-      "foto-doldur.js"
+      "functions/index.js",
+      "functions/kart-oku.js",
+      "functions/package.json",
+      "functions/package-lock.json",
+      "functions/README.md",
+      "functions/test/",
+      "firebase.json",
+      ".github/workflows/kartoku-yukle.yml"
     ],
-    "version": "TKP.09.12.26-12:43.1802",
+    "version": "TKP.09.12.26-12:55.1803",
     "date": "09.12.2026",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.09.12.26-12:55.1803",
+      "timestamp": "2026-12-09T12:55:00+03:00",
+      "dateTime": "09.12.2026",
+      "title": "kartOku bulut fonksiyonu depoya eklendi (sıfırdan)",
+      "summary": "Fotoğraftan cari okuma fonksiyonu kartOku sıfırdan yazıldı: functions/ (Firebase Functions 2. nesil, Node.js 22, OpenAI, Firebase oturum kontrolü, Türkçe hata mesajları, 10 test). Elle başlatılan yükleme görevi: Actions › kartOku yükle. Henüz yüklenmedi — ödeme hesabı, OPENAI_API_KEY ve hizmet hesabı yetkileri gerekli (functions/README.md).",
+      "changedFiles": [
+        "functions/index.js",
+        "functions/kart-oku.js",
+        "functions/package.json",
+        "functions/package-lock.json",
+        "functions/README.md",
+        "functions/test/",
+        "firebase.json",
+        ".github/workflows/kartoku-yukle.yml"
+      ]
+    },
     {
       "id": "TKP.09.12.26-12:43.1802",
       "timestamp": "2026-12-09T12:43:00+03:00",
