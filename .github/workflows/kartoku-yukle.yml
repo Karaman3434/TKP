@@ -1,0 +1,70 @@
+name: kartOku yükle
+
+# 09.12.2026 (Abdullah onayı — "B yolu"): functions/ klasöründeki kartOku bulut fonksiyonunu
+# weicon-asist projesine yükler. YALNIZ ELLE başlatılır (Actions › kartOku yükle › Run workflow).
+# Gereken GitHub gizli değerleri: FIREBASE_SERVICE_ACCOUNT, OPENAI_API_KEY (ayrıntı: functions/README.md).
+# Anahtarlar yalnız GitHub'ın şifreli alanında ve Google Secret Manager'da durur; kodda/günlükte yer almaz.
+
+on:
+  workflow_dispatch:
+    inputs:
+      eskiyiSil:
+        description: "Eski (1. nesil) kartOku'yu önce sil — yalnız yükleme '1st Gen' hatası verirse işaretleyin"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kartoku-yukle
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FIREBASE_PROJE: weicon-asist
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Gizli değerler tanımlı mı?
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          OK: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          [ -n "$SA" ] || { echo "::error::FIREBASE_SERVICE_ACCOUNT tanımlı değil."; exit 1; }
+          [ -n "$OK" ] || { echo "::error::OPENAI_API_KEY tanımlı değil. GitHub › Settings › Secrets and variables › Actions altına ekleyin."; exit 1; }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Bağımlılıklar ve testler
+        working-directory: functions
+        run: npm ci --no-audit --no-fund && npm test
+
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: OpenAI anahtarını Secret Manager'a aktar
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: printf '%s' "$OPENAI_API_KEY" | npx --yes firebase-tools@14 functions:secrets:set OPENAI_API_KEY --data-file=- --project "$FIREBASE_PROJE" --non-interactive --force
+
+      - name: Eski kartOku'yu sil (isteğe bağlı)
+        if: ${{ inputs.eskiyiSil }}
+        run: npx --yes firebase-tools@14 functions:delete kartOku --region europe-west1 --project "$FIREBASE_PROJE" --non-interactive --force
+
+      - name: kartOku'yu yükle
+        run: npx --yes firebase-tools@14 deploy --only functions:kartOku --project "$FIREBASE_PROJE" --non-interactive --force
+
+      - name: Yanıt veriyor mu?
+        run: |
+          sleep 20
+          K=$(curl -s -o /dev/null -w "%{http_code}" -X OPTIONS -H "Origin: https://karaman3434.github.io" -H "Access-Control-Request-Method: POST" https://europe-west1-weicon-asist.cloudfunctions.net/kartOku)
+          P=$(curl -s -o /dev/null -w "%{http_code}" -X POST -H "Origin: https://karaman3434.github.io" -H "Content-Type: application/json" -d '{}' https://europe-west1-weicon-asist.cloudfunctions.net/kartOku)
+          echo "::notice::OPTIONS=$K (beklenen 204), oturumsuz POST=$P (beklenen 401)"
+          [ "$K" = "204" ] && [ "$P" = "401" ] && echo "::notice::kartOku yanıt veriyor." || { echo "::error::kartOku beklenen yanıtı vermedi."; exit 1; }
