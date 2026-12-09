@@ -3,21 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.09.12.26-09:48.1798",
-    "timestamp": "2026-12-09T09:48:00+03:00",
+    "id": "TKP.09.12.26-11:00.1799",
+    "timestamp": "2026-12-09T11:00:00+03:00",
     "dateTime": "09.12.2026",
-    "title": "KM Takibi ve KM Kayıtları: ÖZEL KM kutusu Yıllık KM Ödeme sayfasını açar",
-    "summary": "KM Takibi (aylık) ve KM Kayıtları (yıllık + aylık) sayfalarındaki ÖZEL KM kutusuna dokununca Yıllık KM Ödeme sayfası açılır. Görünüm değişmedi.",
+    "title": "Gönder › Mail önce Mail Önizleme sayfasını açar",
+    "summary": "Gönder penceresinde belge ve işlem türü seçilip Mail'e dokununca sistem paylaşım ekranı yerine önce Mail Önizleme (konu, mesaj, işlem formu) açılır; mail uygulaması üst bardaki Gönder ile açılır. Üst bar yüksekliği değişince popup konumu yeniden ölçülür (Konu kutusu artık üst barın altında kalmaz).",
     "changedFiles": [
-      "km.html",
-      "km-kayitlar.html",
-      "km-style.css"
+      "send-render.js",
+      "ust-sabit-olcum.js"
     ],
-    "version": "TKP.09.12.26-09:48.1798",
+    "version": "TKP.09.12.26-11:00.1799",
     "date": "09.12.2026",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.09.12.26-11:00.1799",
+      "timestamp": "2026-12-09T11:00:00+03:00",
+      "dateTime": "09.12.2026",
+      "title": "Gönder › Mail önce Mail Önizleme sayfasını açar",
+      "summary": "Gönder penceresinde belge ve işlem türü seçilip Mail'e dokununca sistem paylaşım ekranı yerine önce Mail Önizleme (konu, mesaj, işlem formu) açılır; mail uygulaması üst bardaki Gönder ile açılır. Üst bar yüksekliği değişince popup konumu yeniden ölçülür (Konu kutusu artık üst barın altında kalmaz).",
+      "changedFiles": [
+        "send-render.js",
+        "ust-sabit-olcum.js"
+      ]
+    },
     {
       "id": "TKP.09.12.26-09:48.1798",
       "timestamp": "2026-12-09T09:48:00+03:00",
