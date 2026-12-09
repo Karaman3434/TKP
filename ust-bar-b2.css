@@ -231,6 +231,8 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder::after{
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bilgi::after{content:"BİM"!important;}
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kaydet::after{content:"Kaydet"!important;}
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder::after{content:"Gönder"!important;}
+/* 09.12.2026 (Abdullah onayı — "yeni rota"): Sepet'te Gönder tuşu önce "Önizleme" (bkz. ust-bar-eylem.js onizleme) */
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder.ub-btn--onizleme::after{content:"Önizleme"!important;}
 
 /* Açık paneli gösteren seçili işlem tuşu (BİM / İletişim) */
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-bilgi-secili,

@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.09.12.26-11:00.1799
+// menu-cekmece.js — TKP.09.12.26-12:35.1801
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.09.12.26-11:00.1799";
+  var D = "TKP.09.12.26-12:35.1801";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -143,7 +143,7 @@ var MC_ANASAYFA_ANAHTAR = "anaSayfa";
 // her sayfa aynı panele aynı şekilde erişsin.
 var DRAWER_ALT_MENULERI = {
   raporlar: {
-    baslik: "Raporlar",
+    baslik: "Raporlar", ikon:"📊",
     ogeler: [
       {ikon:"📊", etiket:"İstatistikler", href:"reports.html", izin:"raporlar"},
       {ikon:"⚠️", etiket:"Takip Gerekenler", href:"takip-gerekenler.html", izin:"takipGerekenler"},
@@ -151,7 +151,7 @@ var DRAWER_ALT_MENULERI = {
     ]
   },
   musteri: {
-    baslik: "Müşteri",
+    baslik: "Müşteri", ikon:"👥",
     ogeler: [
       {ikon:"📋", etiket:"Tüm Müşterileri Gör", href:"customer.html"},
       {ikon:"➕", etiket:"Yeni Müşteri Ekle", href:"customer-add.html", sinif:"as-drawer-altmenu-oge--yesil", izin:"musteriKaydet"}
@@ -164,7 +164,7 @@ var DRAWER_ALT_MENULERI = {
   // DOMContentLoaded'ında bu parametreyi okuyup ilgili paneli otomatik
   // açıyor (bkz. urun-arama.js).
   urun: {
-    baslik: "Ürün",
+    baslik: "Ürün", ikon:"📦",
     ogeler: [
       {ikon:"🔍", etiket:"Ürün Bul", href:"cart.html"},
       {ikon:"🔥", etiket:"Hit Ürünler", href:"cart.html?ac=hit", ince:"sepetHitGoster"},
@@ -177,7 +177,7 @@ var DRAWER_ALT_MENULERI = {
   // anahtarı (kısıtlı çalışan izni olmayan öğeyi görmez; sayfa erişimi
   // auth.js'te ayrıca korunmaya devam eder).
   kisisel: {
-    baslik: "Kişisel",
+    baslik: "Kişisel", ikon:"👤",
     ogeler: [
       {ikon:"💵", etiket:"Maaş Hesapla", href:"maas-hesaplama.html", izin:"maasHesaplama"},
       {ikon:"🧾", etiket:"Avans Giriş", href:"avans-takibi.html", izin:"avansTakibi"},
@@ -187,7 +187,7 @@ var DRAWER_ALT_MENULERI = {
     ]
   },
   arackm: {
-    baslik: "Araç KM",
+    baslik: "Araç KM", ikon:"🚗",
     ogeler: [
       {ikon:"🚗", etiket:"Günlük KM", href:"km.html"},
       {ikon:"📋", etiket:"Aylık KM / Excel", href:"km-kayitlar.html"},
@@ -1109,7 +1109,14 @@ function altMenuAc(anahtar, tetikleyiciEl){
     altMenuKapat();
 
     var panel = document.getElementById("asDrawerAltMenu");
-    document.getElementById("asDrawerAltMenuListe").innerHTML = tanim.ogeler.filter(function(o){
+    // 09.12.2026 (Abdullah onayı — "A · Kare tuşlar"): yeni pencere tasarımı — lacivert başlık şeridi + ✕,
+    // seçenekler yan yana büyük simgeli kare tuşlar, genişlik kenardan kenara (iPad'de en çok 560px).
+    var baslikEl = document.getElementById("asDrawerAltMenuBaslik");
+    if(baslikEl) baslikEl.textContent = (tanim.ikon ? tanim.ikon + " " : "") + String(tanim.baslik || "").toLocaleUpperCase("tr-TR");
+    var kapatEl = document.getElementById("asDrawerAltMenuKapat");
+    if(kapatEl) kapatEl.onclick = function(ev){ ev.stopPropagation(); altMenuKapat(); };
+    var listeEl = document.getElementById("asDrawerAltMenuListe");
+    listeEl.innerHTML = tanim.ogeler.filter(function(o){
       // izin = sayfa/kayıt anahtar(lar)ı (true gerekir); ince = sayfa içi ince ayar (kapalı değilse açık)
       return (!o.izin || mcIzinliMi([].concat(o.izin))) && (!o.ince || window.izinVarMi(o.ince));
     }).map(function(o){
@@ -1117,11 +1124,21 @@ function altMenuAc(anahtar, tetikleyiciEl){
         + "<span class='mm-pop-ikon' aria-hidden='true'>" + o.ikon + "</span>"
         + "<span>" + o.etiket + "</span></a>";
     }).join("");
+    listeEl.style.setProperty("--mm-n", Math.max(1, listeEl.children.length));
 
     panel.hidden = false;
     var rect = tetikleyiciEl.getBoundingClientRect();
     var pw = panel.offsetWidth, ph = panel.offsetHeight;
     var sol = rect.left;
+    // 09.12.2026: geniş ekranda (iPad) pencere ekran kenarına değil, menü içeriğinin hizasına oturur —
+    // tetikleyicinin pencere genişliğini alabilen ilk kapsayıcısının sınırları içinde tutulur.
+    var kap = tetikleyiciEl.parentElement;
+    while(kap && kap !== document.body && kap.getBoundingClientRect().width < pw) kap = kap.parentElement;
+    if(kap && kap !== document.body){
+      var kr = kap.getBoundingClientRect();
+      if(sol + pw > kr.right) sol = kr.right - pw;
+      if(sol < kr.left) sol = kr.left;
+    }
     if(sol + pw > window.innerWidth - 8) sol = window.innerWidth - 8 - pw;
     if(sol < 8) sol = 8;
     var ust = rect.bottom + 8;
@@ -1232,7 +1249,7 @@ function mcMenuKur(){
       + "<div class='mm-alt'><div class='mm-versiyon' id='versiyonEtiketi'>İŞ TAKİP</div>"
       +   "<button type='button' class='mm-cikis' id='btnAsCikis'>" + MC_MENU_IKON.cikis + "<span>Çıkış Yap</span></button></div>"
       + "</div></div>"
-      + "<div class='mm-pop' id='asDrawerAltMenu' hidden><div id='asDrawerAltMenuListe'></div></div>";
+      + "<div class='mm-pop' id='asDrawerAltMenu' hidden><div class='mm-pop-bas'><span id='asDrawerAltMenuBaslik'></span><button type='button' class='mm-pop-x' id='asDrawerAltMenuKapat' aria-label='Kapat'>✕</button></div><div id='asDrawerAltMenuListe'></div></div>";
     document.body.appendChild(ov);
   }catch(e){ if(typeof hataGoster === "function") hataGoster("Menü kurulamadı: " + e.message); }
 }

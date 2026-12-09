@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.08.12.26-15:30.1788
+  cart-render.js — TKP.09.12.26-11:35.1800
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1051,8 +1051,11 @@ function kaydetGercekIslem(niyet){
 
 function kaydetTiklandi(niyet){
   if(!CartData.tamamHesaplandiMi()) return;
+  // 09.12.2026 (Abdullah onayı — "yeni rota"): müşterisizde üst bar tuşu önce ÖNİZLEME (belge önizlemesi açılır),
+  // önizleme açıkken GÖNDER (işlem türü + WhatsApp / Mail penceresi).
   if(niyet === "gonder" && !CustomerData.seciliyiOku()){
-    musterisizOnizlemeAc();
+    if(musterisizOnizlemeAcikMi()) musterisizGonderPenceresiAc();
+    else musterisizOnizlemeAc();
     return;
   }
   var devam = function(){ kurTazeligeGetir(function(){ kaydetGercekIslem(niyet); }); };
@@ -1142,34 +1145,54 @@ function musterisizHareketPopupKonumla(){
   popup.style.top = Math.max(8, ust) + "px";
   popup.style.setProperty("--hareket-ok-sol", okSol + "px");
 }
-// 📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı): müşterisiz Gönder → işlem türü → ne gönderilsin
-// (PNG Tablo / PDF / Metin / Kopyala) → nereden (WhatsApp / Mail). Bkz. gonder-secim.js. Eski İşlem Hareket
-// popup'ı artık açılmaz; PNG yakalaması için tablo alanı (gizli) yine burada hazırlanır.
-function musterisizOnizlemeAc(){
-  if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
-  try{
-    var kur = aktifKuruOku();
-    var kdv = CartData.kdvOku();
-    var hesapla = function(u){ return CartData.hesapla(u, kur, kdv); };
-    var toplamlar = CartData.genelToplam(kur, kdv);
-    // Müşterisiz hızlı gönderimde tek kanal WhatsApp'tır.
-    // İşlem türü önceki seçimden devralınmaz; her gönderimde kullanıcı seçer.
-    musterisizWhatsappTip = "";
-    document.getElementById("musterisizOnizlemeTablo").innerHTML =
-      "<div class='musterisiz-tablo-ust'>"
-      + "<span class='musterisiz-tablo-mesaj'>" + musterisizTabloMesajiOlustur() + "</span>"
-      + "<span class='musterisiz-tablo-tarih'>" + musterisizTabloTarihiOlustur() + "</span>"
-      + "</div>"
-      + HareketTablo.grupHtml({
-        urunler: CartData.liste(),
-        hesapla: hesapla,
-        kanal: "whatsapp",
-        primGizli: true,
-        genelToplam: toplamlar.toplamEuro
-      });
-    GonderSecim.ac({tipSec: true, uygula: musterisizSecimUygula});
-  }catch(e){ hataGoster("Gönder penceresi açılamadı: " + e.message); }
+// 📤 MÜŞTERİSİZ ÖNİZLEME → GÖNDER (09.12.2026, Abdullah onayı — "yeni rota" taslağı; 07.12.2026 tek Gönder
+// penceresinin yerine): Önizleme → #musterisizOnizlemeSayfa açılır (işlem başlığı + ürün tablosu = gönderilecek
+// PNG'nin kendisi). Önizleme açıkken üst bar tuşu "Gönder" olur → GonderSecim: 1 · İŞLEM TÜRÜ (Fiyat Teklifi hazır
+// seçili, değiştirilebilir; değişince önizleme de değişir) · 2 · WhatsApp / Mail. Belge her zaman PNG tablo.
+function musterisizGorselCiz(tip){
+  var alan = document.getElementById("musterisizOnizlemeTablo");
+  if(!alan) return;
+  var kur = aktifKuruOku(), kdv = CartData.kdvOku();
+  alan.innerHTML = musterisizIslemBaslikHtml(tip)
+    + HareketTablo.grupHtml({
+      urunler: CartData.liste(),
+      hesapla: function(u){ return CartData.hesapla(u, kur, kdv); },
+      kanal: "whatsapp",
+      primGizli: true,
+      genelToplam: CartData.genelToplam(kur, kdv).toplamEuro
+    });
 }
+function musterisizOnizlemeAcikMi(){
+  var o = document.getElementById("musterisizOnizlemeSayfa");
+  return !!o && o.classList.contains("acik");
+}
+function musterisizOnizlemeKapat(){
+  var o = document.getElementById("musterisizOnizlemeSayfa");
+  if(!o || !o.classList.contains("acik")) return false;
+  o.classList.remove("acik"); o.setAttribute("aria-hidden", "true");
+  return true;
+}
+function musterisizOnizlemeAc(){
+  try{
+    if(!TipEtiket.uzun[musterisizWhatsappTip]) musterisizWhatsappTip = "teklif";
+    musterisizGorselCiz(musterisizWhatsappTip);
+    var mesaj = document.getElementById("musterisizOnizlemeMesaj");
+    if(mesaj) mesaj.textContent = musterisizTabloMesajiOlustur();
+    var o = document.getElementById("musterisizOnizlemeSayfa");
+    o.classList.add("acik"); o.setAttribute("aria-hidden", "false"); o.scrollTop = 0;
+  }catch(e){ hataGoster("Önizleme açılamadı: " + e.message); }
+}
+function musterisizGonderPenceresiAc(){
+  if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
+  GonderSecim.ac({tipSec: true, tipVarsayilan: TipEtiket.uzun[musterisizWhatsappTip] ? musterisizWhatsappTip : "teklif",
+    sadeceKanal: true, uygula: musterisizSecimUygula,
+    tipDegisti: function(tip){ musterisizWhatsappTip = tip; musterisizGorselCiz(tip); }});
+}
+try{
+  document.addEventListener("DOMContentLoaded", function(){
+    if(window.Nav && Nav.kapaticiEkle) Nav.kapaticiEkle(musterisizOnizlemeKapat);   // Geri / ✕ önce önizlemeyi kapatır
+  });
+}catch(e){}
 function musterisizMetinVerisi(tip, kanal){
   var kur = aktifKuruOku(), kdv = CartData.kdvOku();
   return {tip: tip, tarih: new Date(), musteri: null, cari: null, urunler: CartData.liste(), kur: kur, kdv: kdv,
@@ -1222,6 +1245,7 @@ function musterisizSepetiSifirla(){
   }catch(e){}
   var overlay = document.getElementById("musterisizGonderOverlay");
   if(overlay) overlay.hidden = true;
+  musterisizOnizlemeKapat();   // 09.12.2026: gönderildi → önizleme kapanır, boş sepete dönülür
   sayfayiCiz();
 }
 // SADELEŞTİRME (27.10.2026) — bkz. yukarıdaki "Müşterisiz hızlı gönder"
@@ -1311,17 +1335,10 @@ function musterisizTabloGonder(kanal, kopya){
           vazgec("WhatsApp görselini göndermeden önce İŞLEM HAREKETİ seçin.");
           return;
         }
-        var kur = aktifKuruOku();
-        var kdv = CartData.kdvOku();
-        alan.innerHTML = musterisizIslemBaslikHtml(musterisizWhatsappTip)
-          + HareketTablo.grupHtml({
-            urunler: CartData.liste(),
-            hesapla: function(u){ return CartData.hesapla(u, kur, kdv); },
-            kanal: "whatsapp",
-            primGizli: true,
-            genelToplam: CartData.genelToplam(kur, kdv).toplamEuro
-          });
+        musterisizGorselCiz(musterisizWhatsappTip);
       }
+      var sayfa = document.getElementById("musterisizOnizlemeSayfa");
+      if(sayfa) sayfa.scrollTop = 0;   // açık önizlemede kaydırılmışsa yakalama kaymasın
       // 03.12.2026 (Abdullah isteği): WhatsApp görselinde üst ve alt panel kenarda kesik duruyordu — yakalama sırasında üst/alta 8px boşluk.
       var oncekiPadding = alan.style.padding, oncekiBoxSizing = alan.style.boxSizing, oncekiYukseklik = alan.style.height;
       // 06.12.2026 DÜZELTME: cart-style.css'teki ".musterisiz-gorsel-kaynak{padding:0 !important}" bu satır içi boşluğu eziyordu

@@ -1,5 +1,5 @@
 /*
-  ust-bar-eylem.js — TKP.02.12.26-07:58.1676
+  ust-bar-eylem.js — TKP.09.12.26-11:35.1800
   ==========================================
   Üst barın (.ub-bar) SONUNDAKİ sayfa eylem tuşları: Kaydet (mor) ve Gönder
   (turkuaz) — Menü/Geri/Beklet/Kapat ile aynı ölçüde (Abdullah onayı,
@@ -40,7 +40,11 @@
       { tur:"kaydet",
         aktifMi:function(){ var b = document.getElementById("btnMusteriGonder"); return !!b && !b.disabled; },
         tikla:function(){ if(typeof kaydetTiklandi === "function") kaydetTiklandi("kaydet"); } },
+      // 09.12.2026 (Abdullah onayı — "yeni rota"): Sepet'te bu tuşun adı ÖNİZLEME (göz simgesi) — belge
+      // önizlemesini açar (müşteri seçiliyse kaydedip Gönder sayfasına, değilse müşterisiz önizlemeye).
+      // Müşterisiz önizleme açıkken adı yeniden GÖNDER olur (işlem türü + WhatsApp / Mail).
       { tur:"gonder", gizleHedef:true, gerekli:true,
+        onizleme:function(){ return !(typeof musterisizOnizlemeAcikMi === "function" && musterisizOnizlemeAcikMi()); },
         hedef:function(){ return document.getElementById("btnMusteriGonder") || document.getElementById("btnSepetGonderMusterisiz"); } }
     ],
     // GÖNDER EKRANI (03.11.2026, Abdullah onayı): alttaki Kapat/Gönder tuşları
@@ -100,8 +104,16 @@
   var AYAR = {
     bilgi: { etiket:"İşlemi Sil", ikon:"İ" },
     kaydet: { etiket:"Kaydet", ikon:"<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h11l4 4v14H5z'/><path d='M8 3v6h8V3'/><rect x='8' y='14' width='8' height='7'/></svg>" },
-    gonder: { etiket:"Gönder", ikon:"<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M22 2 11 13'/><path d='M22 2 15 22l-4-9-9-4z'/></svg>" }
+    gonder: { etiket:"Gönder", ikon:"<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M22 2 11 13'/><path d='M22 2 15 22l-4-9-9-4z'/></svg>" },
+    onizleme: { etiket:"Önizleme", ikon:"<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z'/><circle cx='12' cy='12' r='3'/></svg>" }
   };
+  // Gönder tuşunu Önizleme ↔ Gönder arasında çevirir (yalnız durum değişince dokunur).
+  function onizlemeUygula(b, onizlemeMi){
+    if(b.classList.contains("ub-btn--onizleme") === onizlemeMi) return;
+    var a = AYAR[onizlemeMi ? "onizleme" : "gonder"];
+    b.classList.toggle("ub-btn--onizleme", onizlemeMi);
+    b.innerHTML = a.ikon; b.title = a.etiket; b.setAttribute("aria-label", a.etiket);
+  }
 
   function dosyaAdi(){
     var p = window.location.pathname.split("/").pop();
@@ -157,6 +169,7 @@
             herhangiGorunur = true;
             return;
           }
+          if(e.onizleme) onizlemeUygula(butonlar[i], !!e.onizleme());
           var h = e.hedef();
           var var_ = !!h;
           if(var_ && e.gizleHedef) h.style.setProperty("display", "none", "important");

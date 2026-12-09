@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.08.12.26-22:11.1791
+  cart-style.css — TKP.09.12.26-11:35.1800
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2433,3 +2433,25 @@ body.cart-sayfa #uaAramaBolumu.ua-arama-izinsiz .arama-kutusu .kur-yuvasi {
 /* 08.12.2026 (Abdullah isteği "boşlukları eşitle"): üst bar → ürün arama 12 → 8px;
    arama → ÜRÜN GRUBU → sonuçlar arası da 8px (urun-grup.js). */
 html body.cart-sayfa:not(:has(.as-sayfa)) main.sayfa{padding-top:8px!important;}
+
+/* MÜŞTERİSİZ ÖNİZLEME SAYFASI (09.12.2026, Abdullah onayı — "yeni rota"): Sepet › Önizleme.
+   Kapalıyken ekran dışında (PNG yakalaması için çizili kalır); açıkken üst şeridin tam altından
+   ekranı kaplar. Tablo, gönderilecek PNG ile aynı genişlikte ortalanır. */
+body.cart-sayfa #musterisizOnizlemeSayfa{
+  position:fixed; left:-10000px; top:0; width:100vw; pointer-events:none; z-index:-1;
+}
+body.cart-sayfa #musterisizOnizlemeSayfa .mos-mesaj{display:none;}
+body.cart-sayfa #musterisizOnizlemeSayfa.acik{
+  left:0; right:0; bottom:0; top:var(--ust-sabit-yukseklik, 100px); width:auto;
+  pointer-events:auto; z-index:900; background:#fff; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:12px 0 calc(20px + env(safe-area-inset-bottom)); box-sizing:border-box;
+}
+body.cart-sayfa #musterisizOnizlemeSayfa.acik .mos-mesaj{
+  display:block; width:calc(100vw - 32px); max-width:520px; margin:0 auto 10px; box-sizing:border-box;
+  padding:10px 12px; border:1.5px solid #cfe0f5; border-radius:12px; background:#f3f8ff;
+  color:#14243a; font-size:15px; font-weight:700; line-height:1.35;
+}
+body.cart-sayfa #musterisizOnizlemeSayfa.acik #musterisizOnizlemeTablo.musterisiz-gorsel-kaynak{
+  position:relative !important; left:auto !important; top:auto !important;
+  margin:0 auto !important; z-index:auto !important; pointer-events:auto !important;
+}

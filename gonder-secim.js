@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.08.12.26-15:30.1788
+  gonder-secim.js — TKP.09.12.26-11:35.1800
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -17,6 +17,11 @@
     📨 Gönderim Kanalları       : whatsappGonder, mailGonder
     📦 Gönderilecek Belge Türleri: pngGonder, pdfGonder, metinGonder, kopyalaGonder
   Kapalı seçenek pencerede hiç görünmez.
+
+  09.12.2026 (Abdullah onayı — "yeni rota" taslağı): Sepet'te tuş önce ÖNİZLEME, belge önizlemesi açılınca
+  GÖNDER olur; Gönder penceresi artık SADECE "nereden" sorar → GonderSecim.ac({sadeceKanal:true, ...}):
+  belge her zaman PNG tablo, PDF/Metin/Kopyala görünmez; yalnız WhatsApp / Mail. Müşterisizde işlem türü
+  yine sorulur (tipSec) ama tipVarsayilan ile hazır seçili gelir (Fiyat Teklifi); değişince tipDegisti(tip).
 */
 var GonderSecim = (function(){
   var BELGELER = [
@@ -85,21 +90,27 @@ var GonderSecim = (function(){
     }
     kapat(); stilEkle();
     if(!kapaticiEklendi && window.Nav && Nav.kapaticiEkle){ Nav.kapaticiEkle(kapat); kapaticiEklendi = true; }
-    var tip = o.tipSec ? "" : (o.tip || "");
-    var belge = "";
-    try{ var son = localStorage.getItem(SON_BELGE); if(s.belgeler.some(function(b){ return b.k === son; })) belge = son; }catch(e){}
+    var sade = !!o.sadeceKanal;
+    if(sade){
+      if(!s.belgeler.some(function(b){ return b.k === "png"; })){ uyar("PNG tablo gönderimi bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler bölümünden açabilir."); return; }
+      if(!s.wa && !s.mail){ uyar("WhatsApp ve Mail gönderimi bu kullanıcı için kapalı."); return; }
+      s = {belgeler: s.belgeler.filter(function(b){ return b.k === "png"; }), wa: s.wa, mail: s.mail, kp: false};
+    }
+    var tip = o.tipSec ? (o.tipVarsayilan || "") : (o.tip || "");
+    var belge = sade ? "png" : "";
+    if(!sade) try{ var son = localStorage.getItem(SON_BELGE); if(s.belgeler.some(function(b){ return b.k === son; })) belge = son; }catch(e){}
     if(!belge && s.belgeler.length === 1) belge = s.belgeler[0].k;
     var yolSayisi = (s.wa ? 1 : 0) + (s.mail ? 1 : 0) + (s.kp ? 1 : 0);
 
     var dim = document.createElement("div"); dim.id = "gsDim";
     dim.innerHTML = "<div id='gsPop' role='dialog' aria-modal='true' aria-label='Gönder'>"
       + "<div class='gs-bas'><span>📤 GÖNDER</span><button type='button' class='gs-x' id='gsKapat' aria-label='Kapat'>✕</button></div>"
-      + (o.tipSec ? "<div class='gs-adim'>İŞLEM TÜRÜ</div><div class='gs-tip'>"
+      + (o.tipSec ? "<div class='gs-adim'>" + (sade ? "1 · " : "") + "İŞLEM TÜRÜ</div><div class='gs-tip'>"
           + TIPLER.map(function(t){ return "<button type='button' class='gs-b' data-gs-tip='" + t[0] + "'>" + t[1] + "</button>"; }).join("") + "</div>" : "")
-      + "<div class='gs-adim'>" + (o.tipSec ? "1 · " : "") + "NE GÖNDERİLSİN?</div><div class='gs-g' style='--gs-n:" + Math.max(1, s.belgeler.length) + "'>"
+      + (sade ? "" : "<div class='gs-adim'>" + (o.tipSec ? "1 · " : "") + "NE GÖNDERİLSİN?</div><div class='gs-g' style='--gs-n:" + Math.max(1, s.belgeler.length) + "'>"
       +   s.belgeler.map(function(b){ return "<button type='button' class='gs-b' data-gs-belge='" + b.k + "'>" + b.ikon + "<span>" + esc(b.ad) + "<small>" + esc(b.alt) + "</small></span></button>"; }).join("")
-      + "</div>"
-      + (yolSayisi ? "<div class='gs-adim'>" + (o.tipSec ? "2 · " : "") + "NE YAPILSIN?</div><div class='gs-k' style='--gs-n:" + yolSayisi + "'>"
+      + "</div>")
+      + (yolSayisi ? "<div class='gs-adim'>" + (o.tipSec ? "2 · " : "") + (sade ? "NEREDEN GÖNDERİLSİN?" : "NE YAPILSIN?") + "</div><div class='gs-k' style='--gs-n:" + yolSayisi + "'>"
           + (s.wa ? "<button type='button' data-gs-kanal='whatsapp' style='background:#168a49'>💬 WhatsApp</button>" : "")
           + (s.mail ? "<button type='button' data-gs-kanal='mail' style='background:#1769aa'>✉️ Mail</button>" : "")
           + (s.kp ? "<button type='button' data-gs-kanal='kopyala' style='background:#5b4bc4'>📋 Kopyala</button>" : "")
@@ -116,6 +127,7 @@ var GonderSecim = (function(){
       });
       var not = dim.querySelector("#gsNot");
       not.textContent = (o.tipSec && !tip) ? "Önce işlem türünü seç."
+        : sade ? (o.tipSec ? "İşlem türünü istersen değiştir. " : "") + "Ürün tablosu PNG görseli olarak gönderilir."
         : !belge ? "Ne gönderileceğini seç, sonra WhatsApp, Mail" + (s.kp ? " veya Kopyala" : "") + "'ya dokun."
         : belge === "pdf" ? "PDF, telefonun paylaş ekranıyla gönderilir (orada WhatsApp / Mail'i seç)." + (s.kp ? " PDF panoya kopyalanamaz." : "")
         : belge === "png" ? "Görsel, paylaş ekranıyla gönderilir." + (s.kp ? " 📋 Kopyala: tablonun görseli panoya kopyalanır, istediğin yere yapıştır." : "")
@@ -126,7 +138,7 @@ var GonderSecim = (function(){
       if(!belge){ uyar("Ne gönderileceğini seç."); return; }
       var kopya = kanal === "kopyala";
       if(kopya && belge === "pdf"){ uyar("PDF panoya kopyalanamaz — WhatsApp veya Mail ile gönder."); return; }
-      try{ localStorage.setItem(SON_BELGE, belge); }catch(e){}
+      if(!sade) try{ localStorage.setItem(SON_BELGE, belge); }catch(e){}
       var secim = {tip: tip || o.tip || "", belge: belge, kanal: kopya ? null : (kanal || null), kopyala: kopya};
       kapat();
       if(typeof o.uygula === "function") o.uygula(secim);
@@ -135,7 +147,10 @@ var GonderSecim = (function(){
     dim.addEventListener("click", function(ev){ if(ev.target === dim) kapat(); });
     dim.querySelector("#gsKapat").onclick = kapat;
     Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-tip]"), function(b){
-      b.onclick = function(){ tip = b.getAttribute("data-gs-tip"); ciz(); };
+      b.onclick = function(){
+        tip = b.getAttribute("data-gs-tip"); ciz();
+        if(typeof o.tipDegisti === "function"){ try{ o.tipDegisti(tip); }catch(e){} }
+      };
     });
     Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-belge]"), function(b){
       b.onclick = function(){ belge = b.getAttribute("data-gs-belge"); ciz(); };
