@@ -3,25 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.09.12.26-11:35.1800",
-    "timestamp": "2026-12-09T11:35:00+03:00",
+    "id": "TKP.09.12.26-12:35.1801",
+    "timestamp": "2026-12-09T12:35:00+03:00",
     "dateTime": "09.12.2026",
-    "title": "Sepet: Önizleme → Gönder rotası",
-    "summary": "Ürün Bul/Sepet Hesap'ta üstteki tuş artık ÖNİZLEME: müşteri seçiliyse belge önizlemesi (Gönder sayfası), değilse müşterisiz önizleme sayfası açılır; önizlemede tuş GÖNDER olur. Gönder penceresi yalnız WhatsApp / Mail sorar (belge PNG tablo; PDF/Metin/Kopyala kalktı). Müşterisizde işlem türü yine seçilir, Fiyat Teklifi hazır seçili gelir. Mail, Gönder sayfasından doğrudan mail uygulamasını açar.",
+    "title": "Açılır menüler yeni tasarımda (A · Kare tuşlar)",
+    "summary": "Ana Sayfa arama kutularının (Ürün / Müşteri) ve Menü'deki Raporlar, Araç KM, Kişisel açılır pencereleri yeni tasarımda: kenardan kenara, lacivert başlık şeridi ve ✕, seçenekler yan yana büyük simgeli kare tuşlar. iPad'de en çok 560px, menü içeriğiyle hizalı.",
     "changedFiles": [
-      "cart-render.js",
-      "cart-style.css",
-      "cart.html",
-      "gonder-secim.js",
-      "send-render.js",
-      "ust-bar-b2.css",
-      "ust-bar-eylem.js"
+      "menu-cekmece.js",
+      "menu-cekmece-style.css"
     ],
-    "version": "TKP.09.12.26-11:35.1800",
+    "version": "TKP.09.12.26-12:35.1801",
     "date": "09.12.2026",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.09.12.26-12:35.1801",
+      "timestamp": "2026-12-09T12:35:00+03:00",
+      "dateTime": "09.12.2026",
+      "title": "Açılır menüler yeni tasarımda (A · Kare tuşlar)",
+      "summary": "Ana Sayfa arama kutularının (Ürün / Müşteri) ve Menü'deki Raporlar, Araç KM, Kişisel açılır pencereleri yeni tasarımda: kenardan kenara, lacivert başlık şeridi ve ✕, seçenekler yan yana büyük simgeli kare tuşlar. iPad'de en çok 560px, menü içeriğiyle hizalı.",
+      "changedFiles": [
+        "menu-cekmece.js",
+        "menu-cekmece-style.css"
+      ]
+    },
     {
       "id": "TKP.09.12.26-11:35.1800",
       "timestamp": "2026-12-09T11:35:00+03:00",
