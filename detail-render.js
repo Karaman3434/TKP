@@ -1,5 +1,5 @@
 /*
-  detail-render.js — TKP.07.12.26-01:08.1760
+  detail-render.js — TKP.10.12.26-00:21.1804
   ================
   Seçili müşterinin bilgilerini, sipariş geçmişini (ReportsData.sonIslemler
   üzerinden filtrelenmiş) ve ziyaret geçmişini gösterir.
@@ -199,14 +199,23 @@ function faturaTakipCiz(){
 var UG_TIP_UZUN = {siparis:"SİPARİŞ", teklif:"TEKLİF", proforma:"PROFORMA", numune:"NUMUNE"};
 var ugGruplar = [];
 function ugTarihKisa(t){ return (t||"").split(" ").slice(0,3).join(" "); }
+// SEPETE EKLE SEÇİMİ (09.12.2026, Abdullah onayı — taslak 1): ürün adına göre tutulur (arşiv tazelenince sıra değişebilir).
+var ugSecili = {};
+function ugSepeteEklenebilirMi(g){ var son = g.kayitlar[0] || {}; return !!(son.berta || son.abas); }
+function ugSepetIzniVarMi(){
+  return (typeof izinVarMi !== "function") || (izinVarMi("sepetHesaplaAc") && (typeof sayfaIzniVarMi !== "function" || sayfaIzniVarMi("sepet")));
+}
 function ugKartHtml(g, i){
   var son = g.kayitlar[0] || {};
   var kod = [son.berta ? "B " + htmlEsc(son.berta) : "", son.abas ? "A " + htmlEsc(son.abas) : ""].filter(Boolean).join(" · ");
   var tip = TIP_ETIKET[son.tip] || "";
-  return "<div class='ug-kart' role='button' tabindex='0' data-urun-i='" + i + "'>"
+  var eklenebilir = ugSepeteEklenebilirMi(g), izin = ugSepetIzniVarMi();
+  var secili = eklenebilir && !!ugSecili[g.ad];
+  return "<div class='ug-kart" + (secili ? " ug-kart--secili" : "") + (izin && !eklenebilir ? " ug-kart--kodsuz" : "") + "' role='button' tabindex='0' data-urun-i='" + i + "'>"
+    + (izin ? "<button type='button' class='ug-cb' data-cb-i='" + i + "'" + (eklenebilir ? "" : " disabled") + " aria-label='" + (eklenebilir ? "Sepete eklemek için seç" : "Kodu yok — sepete eklenemez") + "'><span>" + (secili ? "✓" : "") + "</span></button>" : "")
     + "<div class='ug-kutu'><b>" + g.kayitlar.length + "</b><i>KEZ</i></div>"
     + "<div class='ug-orta'><div class='ug-ad'>" + htmlEsc(g.ad) + "</div>"
-    +   (kod ? "<div class='ug-kod'>" + kod + "</div>" : "")
+    +   (kod ? "<div class='ug-kod'>" + kod + "</div>" : (izin ? "<div class='ug-kod'>Kodu yok — sepete eklenemez</div>" : ""))
     +   "<div class='ug-son'>SON: " + htmlEsc(ugTarihKisa(son.tarih)) + (tip ? " <u>(" + htmlEsc(tip) + ")</u>" : "") + "</div></div>"
     + "<div class='ug-sag'><span class='ug-alt'>SON NET</span><span class='ug-net'>" + fmtG(son.netFiyat) + " €</span>"
     +   ((son.iskonto||0) > 0 ? "<span class='ug-isk'>%" + son.iskonto + "</span>" : "") + "</div>"
@@ -269,6 +278,53 @@ function ugPencereAc(g){
   });
 }
 
+function ugSeciliGruplar(){ return ugGruplar.filter(function(g){ return ugSecili[g.ad] && ugSepeteEklenebilirMi(g); }); }
+function ugSecimSayaciniGuncelle(){
+  var n = ugSeciliGruplar().length;
+  var sayiEl = document.getElementById("urunGecmisiSayi");
+  if(sayiEl) sayiEl.textContent = n > 0 ? (n + " seçili") : (ugGruplar.length + " ürün");
+  var bar = document.getElementById("ugAltBar"), btn = document.getElementById("ugSepeteEkle");
+  if(!bar || !btn) return;
+  bar.hidden = !(n > 0 && ugSepetIzniVarMi());
+  btn.textContent = "🛒 Seçilenleri sepete ekle (" + n + ")";
+  btn.onclick = ugSecilenleriSepeteEkle;
+}
+// Seçilen ürünler SON satıştaki iskonto + adetle Sepet'e gider. Güncel liste fiyatı Sepet'te katalogdan alınır
+// (cart-render.js gecmistenGelenleriEkle); liste değiştiyse eski liste/net çizili gösterilir.
+// Sepette BU müşterinin açık işlemi varsa ürünler ona eklenir; yoksa yeni işlem (boş sepet) başlar.
+function ugSecilenleriSepeteEkle(){
+  try{
+    var secilenler = ugSeciliGruplar();
+    if(!secilenler.length) return;
+    var musteri = CustomerData.musteriBul(seciliMusteriAdi) || {ad: seciliMusteriAdi, id: seciliMusteriId};
+    var urunler = secilenler.map(function(g){
+      var k = g.kayitlar[0] || {};
+      return {ad: g.ad, berta: k.berta || "", abas: k.abas || "", adet: parseFloat(k.adet) || 1,
+        iskonto: parseFloat(k.iskonto) || 0, listeFiyat: parseFloat(k.listeFiyat) || 0, netFiyat: parseFloat(k.netFiyat) || 0,
+        ozelEtiket: k.ozelEtiket || ""};
+    });
+    var ayniMusteriSepeti = false;
+    try{
+      var sepet = JSON.parse(localStorage.getItem("weiconv2_sepet") || "[]");
+      var oncekiMusteri = JSON.parse(localStorage.getItem("weicon_secili_musteri") || "null");
+      ayniMusteriSepeti = sepet.length > 0 && localStorage.getItem("weiconv2_sepet_musteri_baglantisi") === "1" && oncekiMusteri
+        && (musteri.id && oncekiMusteri.id ? musteri.id === oncekiMusteri.id : oncekiMusteri.ad === musteri.ad);
+    }catch(e){}
+    CustomerData.sec(musteri);
+    if(!ayniMusteriSepeti){
+      ["weiconv2_ilerlet_kaynak","weiconv2_sepet_baslangic_zamani","weiconv2_hesapla_duzenle_idx","weiconv2_son_kaydedilen_belge","weiconv2_onceden_secilen_tip"].forEach(function(k){
+        try{ localStorage.removeItem(k); }catch(e){}
+      });
+      localStorage.setItem("weiconv2_sepet", "[]");
+      localStorage.setItem("weiconv2_sepet_temizlendi_zamani", String(Date.now()));
+    }
+    localStorage.setItem("weiconv2_sepet_musteri_baglantisi", "1");
+    localStorage.setItem("weiconv2_gecmisten_sepete", JSON.stringify({ts: Date.now(), musteriId: musteri.id || null, urunler: urunler}));
+    ugSecili = {};
+    window.location.href = "cart.html";
+  }catch(e){ hataGoster("Sepete eklenemedi: " + e.message); }
+}
+
 function urunGecmisiniAc(){
   try{
     if(typeof ReportsData === "undefined" || typeof ReportsData.musteriUrunGecmisi !== "function"){
@@ -279,20 +335,35 @@ function urunGecmisiniAc(){
     ugGruplar = ReportsData.musteriUrunGecmisi(seciliMusteriAdi, musteri ? musteri.id : null);
     var listesiEl = document.getElementById("urunGecmisiListesi");
     document.getElementById("badgeUrunGecmisi").textContent = ugGruplar.length;
-    document.getElementById("urunGecmisiSayi").textContent = ugGruplar.length + " ürün";
     var kartEl = document.getElementById("urunGecmisiMusteriKart");
     if(kartEl && typeof MusteriSeridi !== "undefined" && MusteriSeridi.kart) kartEl.innerHTML = MusteriSeridi.kart(musteri || {ad: seciliMusteriAdi}, {});
 
     if(ugGruplar.length === 0){
       listesiEl.innerHTML = "<div class='ug-bos'>Bu müşteriye henüz sipariş/teklif olarak girilmiş bir ürün yok.</div>";
     } else {
+      // Artık listede olmayan seçimler düşer
+      var adlar = {}; ugGruplar.forEach(function(g){ adlar[g.ad] = 1; });
+      Object.keys(ugSecili).forEach(function(a){ if(!adlar[a]) delete ugSecili[a]; });
       listesiEl.innerHTML = ugGruplar.map(ugKartHtml).join("");
+      listesiEl.querySelectorAll("[data-cb-i]").forEach(function(cb){
+        cb.onclick = function(ev){
+          ev.stopPropagation();
+          var g = ugGruplar[parseInt(cb.getAttribute("data-cb-i"), 10)];
+          if(!g || !ugSepeteEklenebilirMi(g)) return;
+          if(ugSecili[g.ad]) delete ugSecili[g.ad]; else ugSecili[g.ad] = 1;
+          var kart = cb.closest(".ug-kart");
+          if(kart) kart.classList.toggle("ug-kart--secili", !!ugSecili[g.ad]);
+          cb.querySelector("span").textContent = ugSecili[g.ad] ? "✓" : "";
+          ugSecimSayaciniGuncelle();
+        };
+      });
       listesiEl.querySelectorAll("[data-urun-i]").forEach(function(el){
         var ac = function(){ ugPencereAc(ugGruplar[parseInt(el.getAttribute("data-urun-i"), 10)]); };
         el.onclick = ac;
         el.onkeydown = function(ev){ if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); ac(); } };
       });
     }
+    ugSecimSayaciniGuncelle();
     document.getElementById("urunGecmisiOverlay").hidden = false;
   }catch(e){ hataGoster("Ürün geçmişi açılamadı: " + e.message); }
 }

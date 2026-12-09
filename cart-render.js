@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.09.12.26-11:35.1800
+  cart-render.js — TKP.10.12.26-00:21.1804
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -350,6 +350,71 @@ function mgGuncelFiyat(berta, abas, yedek){
   }catch(e){}
   return yedek;
 }
+// ÜRÜN GEÇMİŞİNDEN SEPETE (09.12.2026, Abdullah onayı — taslak 1/2): customer-detail.html Ürün Geçmişi'nde seçilen
+// ürünler "weiconv2_gecmisten_sepete" ile gelir. Her ürün SON satıştaki iskonto + adetle, katalogdaki GÜNCEL liste
+// fiyatıyla eklenir. Liste değiştiyse eski liste ve eski net satıra yazılır (eskiListe/eskiNet) — Sepet'te çizili
+// gösterilir (bkz. sepetEskiFiyatlariIsle). Bu alanlar yalnız Sepet ekranı içindir, kayda/gönderime girmez.
+function katalogFiyatiBul(berta, abas){
+  try{
+    if(typeof ProductData === "undefined") return null;
+    var b = String(berta||"").toLocaleLowerCase("tr-TR").trim(), a = String(abas||"").toLocaleLowerCase("tr-TR").trim();
+    if(!b && !a) return null;
+    var tumu = ProductData.ara(""), yedek = null;
+    for(var i=0;i<tumu.length;i++){
+      var bilgi = ProductData.urunBilgisi(tumu[i].item);
+      var bb = String(bilgi.berta||"").toLocaleLowerCase("tr-TR").trim(), aa = String(bilgi.abas||"").toLocaleLowerCase("tr-TR").trim();
+      var f = parseFloat(bilgi.fiyat);
+      if(isNaN(f)) continue;
+      if((!b || bb === b) && (!a || aa === a)) return f;          // iki kod da uyuyor
+      if(yedek === null && ((b && bb === b) || (a && aa === a))) yedek = f;   // tek kod uyuyor
+    }
+    return yedek;
+  }catch(e){ return null; }
+}
+function gecmistenGelenleriEkle(){
+  var veri = null;
+  try{ veri = JSON.parse(localStorage.getItem("weiconv2_gecmisten_sepete") || "null"); }catch(e){}
+  if(!veri || !Array.isArray(veri.urunler)) return;
+  if(!veri.ts || Date.now() - veri.ts > 10*60*1000){ localStorage.removeItem("weiconv2_gecmisten_sepete"); return; }
+  var yapildi = false;
+  function dene(zorla){
+    if(yapildi) return;
+    var katalogHazir = false;
+    try{ katalogHazir = typeof ProductData !== "undefined" && ProductData.ara("").length > 0; }catch(e){}
+    if(!katalogHazir && !zorla) return;
+    yapildi = true;
+    try{ localStorage.removeItem("weiconv2_gecmisten_sepete"); }catch(e){}
+    var eklenen = 0, degisen = 0, bulunamayan = 0, zatenVar = 0;
+    veri.urunler.forEach(function(u, i){
+      if(mgSepetteMi(u.berta, u.abas, u.ad)){ zatenVar++; return; }
+      var guncel = katalogHazir ? katalogFiyatiBul(u.berta, u.abas) : null;
+      if(guncel === null) bulunamayan++;
+      var liste = guncel !== null ? guncel : (parseFloat(u.listeFiyat) || 0);
+      var yeni = {idx: "gecmis_" + Date.now() + "_" + i, ad: u.ad, berta: u.berta || "", abas: u.abas || "",
+        listeFiyat: liste, dipFiyat: CartData.dipFiyatOner(liste), iskonto: parseFloat(u.iskonto) || 0,
+        adet: parseFloat(u.adet) || 1, hesaplandi: true};
+      if(u.ozelEtiket) yeni.ozelEtiket = u.ozelEtiket;
+      if(guncel !== null && Math.abs(guncel - (parseFloat(u.listeFiyat) || 0)) > 0.005){
+        yeni.eskiListe = parseFloat(u.listeFiyat) || 0;
+        yeni.eskiNet = parseFloat(u.netFiyat) || 0;
+        degisen++;
+      }
+      CartData.ekle(yeni);
+      eklenen++;
+    });
+    sayfayiCiz();
+    var parca = [];
+    if(eklenen) parca.push("✓ " + eklenen + " ürün son iskontoyla sepete eklendi");
+    if(zatenVar) parca.push(zatenVar + " ürün zaten sepetteydi");
+    if(degisen) parca.push(degisen + " ürünün liste fiyatı değişmiş");
+    if(parca.length) mgToastGoster(parca.join(" · "));
+    if(bulunamayan) hataGoster(bulunamayan + " ürün katalogda bulunamadı — son satıştaki liste fiyatıyla eklendi, kontrol edin.");
+  }
+  try{ if(typeof ProductData !== "undefined" && ProductData.katalogDegistiginde) ProductData.katalogDegistiginde(function(){ dene(false); }); }catch(e){}
+  dene(false);
+  setTimeout(function(){ dene(true); }, 8000);
+}
+
 function mgSatiriSepeteEkle(i){
   try{
     var v = mgSatirlar[i];
@@ -365,11 +430,14 @@ function mgSatiriSepeteEkle(i){
     // Yanlışlıkla çift dokunuşta aynı ürün iki kez eklenmesin (pencere açıkken)
     if(mgSepetteSayi[v.ad]){ mgToastGoster("Bu ürün zaten sepete eklendi"); return; }
     var liste = mgGuncelFiyat(v.berta, v.abas, v.listeFiyat);
-    CartData.ekle({
+    var mgYeni = {
       idx: "manuel_" + Date.now(), ad: v.ad, berta: v.berta, abas: v.abas,
       listeFiyat: liste, dipFiyat: CartData.dipFiyatOner(liste),
       iskonto: v.iskonto, adet: (v.adet || 1), hesaplandi: true
-    });
+    };
+    // 09.12.2026: liste fiyatı değiştiyse eski liste/net Sepet'te çizili gösterilir (sepetEskiFiyatlariIsle)
+    if(Math.abs((parseFloat(liste)||0) - (parseFloat(v.listeFiyat)||0)) > 0.005){ mgYeni.eskiListe = v.listeFiyat; mgYeni.eskiNet = v.netFiyat; }
+    CartData.ekle(mgYeni);
     var anahtar = v.ad;
     mgSepetteSayi[anahtar] = (mgSepetteSayi[anahtar] || 0) + 1;
     var kartEl = document.querySelector("#musteriGecmisTabloGovde .mg-kart[data-i='" + i + "']");
@@ -422,7 +490,7 @@ function musteriGecmisiniAc(){
       }
       govdeEl.innerHTML = ogeler.map(function(o, gi){
         var g = o.g, k = o.k;
-        mgSatirlar[gi] = {ad: g.ad, berta: k.berta||"", abas: k.abas||"", adet: k.adet||0, listeFiyat: k.listeFiyat||0, iskonto: k.iskonto||0};
+        mgSatirlar[gi] = {ad: g.ad, berta: k.berta||"", abas: k.abas||"", adet: k.adet||0, listeFiyat: k.listeFiyat||0, iskonto: k.iskonto||0, netFiyat: k.netFiyat||0};
         var tipEtiket = TIP_ETIKET_MUSTERI_GECMIS[k.tip] || "";
         var d = new Date(k.ts);
         var tarihFormatli = String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0") + "." + String(d.getFullYear()).slice(-2);
@@ -532,6 +600,7 @@ function sayfayiCiz(){
       cartBilgiRozetiGuncelle();
       grupSariAlani.innerHTML = "";
       grupYesilAlani.innerHTML = "";
+      var fdu = document.getElementById("fiyatDegistiUyari"); if(fdu) fdu.hidden = true;
       bosMesaj.hidden = false;
       bosMesaj.textContent = "Sepetiniz boş. Yukarıdaki arama kutusundan ürün bulup HESAPLA'ya dokunun.";
       document.getElementById("btnSepetIptal").hidden = true;
@@ -724,11 +793,52 @@ function sayfayiCiz(){
       tr.style.cursor = "pointer";
       satirEtkilesimleriniBagla(tr, hesaplananlar[i]);
     });
+    sepetEskiFiyatlariIsle(grupYesilAlani, hesaplananlar);
 
     // gonderVarMi/tamamMi artık fonksiyon başında hesaplanıyor (Gönder
     // butonunun HTML'i panelle BİRLİKTE üretiliyor — bkz. yukarısı).
     devamUyari.hidden = tamamMi || !gonderVarMi;
   }catch(e){ hataGoster("Sepet çizilemedi: " + e.message); }
+}
+
+// ÇİZİLİ ESKİ FİYAT (09.12.2026, Abdullah onayı — taslak 2): liste fiyatı değişmiş satırda LİSTE ve NET hücrelerinde
+// eski rakam güncel rakamın ÜST satırında, üzeri çizili durur; ürün adının yanında "LİSTE ▲/▼" işareti. Hesap yeni
+// liste × iskonto ile yapılır (CartData.hesapla). Yalnız Sepet ekranında — önizleme/PNG/kayıtta yoktur.
+function sepetFiyatDegistiMi(u){
+  return !!u && u.eskiListe != null && Math.abs((parseFloat(u.eskiListe)||0) - (parseFloat(u.listeFiyat)||0)) > 0.005;
+}
+function sepetEskiFiyatlariIsle(alan, urunler){
+  var sayi = 0;
+  try{
+    alan.querySelectorAll("tbody tr").forEach(function(tr, i){
+      var u = urunler[i];
+      if(!sepetFiyatDegistiMi(u)) return;
+      sayi++;
+      tr.classList.add("sepet-satir--fiyat-degisti");
+      var yukari = (parseFloat(u.listeFiyat)||0) > (parseFloat(u.eskiListe)||0);
+      [["td.belge-td-liste", u.eskiListe], ["td.belge-td-net", u.eskiNet]].forEach(function(c){
+        var yigin = tr.querySelector(c[0] + " .belge-mail-rakam-stack");
+        if(!yigin || c[1] == null || yigin.querySelector(".sepet-eski-fiyat")) return;
+        var s = document.createElement("s");
+        s.className = "sepet-eski-fiyat";
+        s.textContent = CartData.fmt(parseFloat(c[1]) || 0);
+        yigin.insertBefore(s, yigin.firstChild);
+        tr.querySelector(c[0]).classList.add("sepet-hucre--yeni-fiyat");
+      });
+      var adEl = tr.querySelector(".belge-td-urun-ad");
+      if(adEl && !adEl.querySelector(".sepet-liste-degisti")){
+        var r = document.createElement("span");
+        r.className = "sepet-liste-degisti" + (yukari ? "" : " sepet-liste-degisti--asagi");
+        r.textContent = "LİSTE " + (yukari ? "▲" : "▼");
+        adEl.appendChild(r);
+      }
+    });
+  }catch(e){}
+  var uyari = document.getElementById("fiyatDegistiUyari");
+  if(uyari){
+    uyari.hidden = sayi === 0;
+    uyari.textContent = sayi ? ("⚠️ " + sayi + " ürünün liste fiyatı değişti. Çizili rakamlar eski fiyattır; hesap yeni liste × son iskonto ile yapıldı.") : "";
+  }
 }
 
 // ---------- Kaydetme mantığı (eskiden send-render.js'deydi) ----------
@@ -1049,26 +1159,81 @@ function kaydetGercekIslem(niyet){
   }catch(e){ hataGoster("Kaydet işlemi başarısız: " + e.message); }
 }
 
+// İŞLEM TÜRÜ ÖNİZLEME'DE (09.12.2026, Abdullah onayı — taslak 3): tür artık rotanın başında (İşlem Yap) sorulmuyor.
+// Sepet'te ÖNİZLEME'ye basınca 2×2 kare tuşlu pencere açılır; seçilen türle önizleme açılır.
+// Müşterinin en son kullandığı tür "SON KULLANILAN" rozetiyle işaretlenir; daha önce seçilmiş tür varsa o hazır seçili.
+function musterininSonTipi(musteri){
+  try{
+    if(!musteri || typeof ReportsData === "undefined") return "";
+    var ad = String(musteri.ad||"").toLocaleLowerCase("tr-TR").trim();
+    var k = ReportsData.sonIslemler().find(function(x){
+      if(musteri.id && x.musteriId) return x.musteriId === musteri.id;
+      return String(x.musteri||"").toLocaleLowerCase("tr-TR").trim() === ad;
+    });
+    return (k && TipEtiket.uzun[k.tip]) ? k.tip : "";
+  }catch(e){ return ""; }
+}
+function islemTuruSorVeDevamEt(musteri, devamFn){
+  var tipler = revizeSecimBekleniyor && revizeSecimBekleniyor.length ? revizeSecimBekleniyor.slice() : null;
+  var sonTip = musterininSonTipi(musteri);
+  var varsayilan = musteri ? (secilenTipBelli ? secilenTip : sonTip) : musterisizWhatsappTip;
+  if(typeof GonderSecim === "undefined" || !GonderSecim.turSec){ hataGoster("İşlem türü penceresi yüklenemedi."); return; }
+  GonderSecim.turSec({
+    tipler: tipler, varsayilan: varsayilan, sonKullanilan: sonTip,
+    sec: function(tip){
+      if(musteri){
+        secilenTip = tip; secilenTipBelli = true; revizeSecimBekleniyor = null;
+        try{ localStorage.setItem("weiconv2_onceden_secilen_tip", tip); }catch(e){}
+        sayfayiCiz();
+        oncekiOnizlemeKaydiniTasi(musteri, tip, function(){ devamFn(tip); });
+        return;
+      }
+      musterisizWhatsappTip = tip;
+      devamFn(tip);
+    }
+  });
+}
+
+// Önizleme'den Geri ile Sepet'e dönülüp BAŞKA tür seçilirse, bu işlemin az önce kaydedilen belgesi aynı numarayla
+// yeni türe taşınır (aynı işlem iki ayrı türde iki kayıt olmasın). İlerletilen/revize kayıtlara dokunulmaz.
+function oncekiOnizlemeKaydiniTasi(musteri, tip, devamFn){
+  var b = null;
+  try{ b = JSON.parse(localStorage.getItem("weiconv2_son_kaydedilen_belge") || "null"); }catch(e){}
+  var k = b && b.kayit;
+  var ayniMusteri = !!(b && b.musteri && musteri && (musteri.id && b.musteri.id ? musteri.id === b.musteri.id : b.musteri.ad === musteri.ad));
+  if(!k || !k.ts || !b.tip || b.tip === tip || !ayniMusteri || k.oncekiKod || b.revizeMi
+     || typeof SendData === "undefined" || !SendData.turDegistir){ devamFn(); return; }
+  SendData.turDegistir(b.tip, k.ts, tip, function(ok, sonuc){
+    if(ok){
+      b.tip = tip;
+      if(sonuc) b.kayit = Object.assign({}, k, {kod: sonuc.kod, mod: tip});
+      try{ localStorage.setItem("weiconv2_son_kaydedilen_belge", JSON.stringify(b)); }catch(e){}
+    } else {
+      console.warn("Önceki önizleme kaydı yeni türe taşınamadı:", sonuc);
+    }
+    devamFn();
+  });
+}
+
 function kaydetTiklandi(niyet){
   if(!CartData.tamamHesaplandiMi()) return;
-  // 09.12.2026 (Abdullah onayı — "yeni rota"): müşterisizde üst bar tuşu önce ÖNİZLEME (belge önizlemesi açılır),
-  // önizleme açıkken GÖNDER (işlem türü + WhatsApp / Mail penceresi).
+  // 09.12.2026 (Abdullah onayı — "yeni rota"): müşterisizde üst bar tuşu önce ÖNİZLEME (işlem türü sorulur, belge
+  // önizlemesi açılır), önizleme açıkken GÖNDER (yalnız WhatsApp / Mail penceresi).
   if(niyet === "gonder" && !CustomerData.seciliyiOku()){
     if(musterisizOnizlemeAcikMi()) musterisizGonderPenceresiAc();
-    else musterisizOnizlemeAc();
+    else islemTuruSorVeDevamEt(null, function(){ musterisizOnizlemeAc(); });
     return;
   }
   var devam = function(){ kurTazeligeGetir(function(){ kaydetGercekIslem(niyet); }); };
-  // GÖNDER AKIŞI DÜZELTMESİ (25.11.2026, Abdullah onayı): Gönder sırasında aşama/işlem hareket popup'ı açılmaz. Revize/ilerlet seçenekleri varsa mevcut seçimi koru; uygun değilse ilk geçerli seçeneği sessizce kullan. Kaydet akışındaki popup davranışı korunur.
-  if(revizeSecimBekleniyor){
-    if(niyet === "gonder"){
-      var secenekler = revizeSecimBekleniyor;
-      if(secenekler && secenekler.length){
-        if(secenekler.indexOf(secilenTip) === -1) secilenTip = secenekler[0];
-        secilenTipBelli = true;
-      }
-      revizeSecimBekleniyor = null;
-    } else { asamaSecimPopupunuAc(devam); return; }
+  // Müşterili: ÖNİZLEME (niyet "gonder") her zaman işlem türünü sorar. Kaydet, tür henüz seçilmediyse
+  // (ya da ilerletmede birden çok aşama seçeneği varsa) aynı pencereyi açar.
+  // İlerletmede tek aşama seçeneği varsa tür zaten belli — pencere açılmaz.
+  var musteri = CustomerData.seciliyiOku();
+  var tekSecenekliIlerlet = false;
+  try{ var kyn = ilerletKaynagiOku(); tekSecenekliIlerlet = !!(kyn && kyn.sonrakiAsamaSecenekleri && kyn.sonrakiAsamaSecenekleri.length === 1 && secilenTipBelli); }catch(e){}
+  if(!tekSecenekliIlerlet && (niyet === "gonder" || !secilenTipBelli || revizeSecimBekleniyor)){
+    islemTuruSorVeDevamEt(musteri, function(){ devam(); });
+    return;
   }
   devam();
 }
@@ -1176,17 +1341,33 @@ function musterisizOnizlemeAc(){
   try{
     if(!TipEtiket.uzun[musterisizWhatsappTip]) musterisizWhatsappTip = "teklif";
     musterisizGorselCiz(musterisizWhatsappTip);
+    musterisizTurDegistirBagla();
     var mesaj = document.getElementById("musterisizOnizlemeMesaj");
     if(mesaj) mesaj.textContent = musterisizTabloMesajiOlustur();
     var o = document.getElementById("musterisizOnizlemeSayfa");
     o.classList.add("acik"); o.setAttribute("aria-hidden", "false"); o.scrollTop = 0;
   }catch(e){ hataGoster("Önizleme açılamadı: " + e.message); }
 }
+// Önizleme başlığındaki "Türü değiştir ▾" etiketi (görselin dışında durur, PNG'ye girmez).
+function musterisizTurDegistirBagla(){
+  var sayfa = document.getElementById("musterisizOnizlemeSayfa");
+  if(!sayfa) return;
+  var btn = document.getElementById("musterisizTurDegistir");
+  if(!btn){
+    btn = document.createElement("button");
+    btn.type = "button"; btn.id = "musterisizTurDegistir"; btn.className = "onizleme-tur-degistir";
+    btn.textContent = "Türü değiştir ▾";
+    sayfa.insertBefore(btn, sayfa.firstChild);
+  }
+  btn.onclick = function(){
+    islemTuruSorVeDevamEt(null, function(tip){ musterisizGorselCiz(tip); });
+  };
+}
 function musterisizGonderPenceresiAc(){
   if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
-  GonderSecim.ac({tipSec: true, tipVarsayilan: TipEtiket.uzun[musterisizWhatsappTip] ? musterisizWhatsappTip : "teklif",
-    sadeceKanal: true, uygula: musterisizSecimUygula,
-    tipDegisti: function(tip){ musterisizWhatsappTip = tip; musterisizGorselCiz(tip); }});
+  // 09.12.2026: işlem türü Önizleme'de seçildi — Gönder yalnız WhatsApp / Mail sorar.
+  GonderSecim.ac({tip: TipEtiket.uzun[musterisizWhatsappTip] ? musterisizWhatsappTip : "teklif",
+    sadeceKanal: true, uygula: musterisizSecimUygula});
 }
 try{
   document.addEventListener("DOMContentLoaded", function(){
@@ -1409,6 +1590,7 @@ document.addEventListener("DOMContentLoaded", function(){
   tarihiGuncelle();
   oncedenSecilenTipVarsaUygula();
   ilerletKaynagiVarsaSekmeAyarla();
+  gecmistenGelenleriEkle();
   kurManuelOverlayBaglantilariKur();
   cartIslemEtiketiGuncelle();
   cartTarihSaatGuncelle();

@@ -1,7 +1,7 @@
 /*
-  send-data.js — TKP.30.11.26-12:49.1673
+  send-data.js — TKP.10.12.26-00:21.1804
   (30.11.2026: cariSnapshotOlustur, İşlem Yap panelinde seçilen işleme özel vade/fatura/kargo'yu snapshot'a yazar)
-  (önceki: TKP.08.11.26-22:53.1517)
+  (önceki: TKP.10.12.26-00:21.1804)
   ============
   TEK görevi: sepeti + seçili müşteriyi + belge türünü alıp Firebase
   arşivine ESKİ UYGULAMAYLA UYUMLU bir kayıt yazmak. Uyumluluk önemli:
@@ -443,6 +443,43 @@ var SendData = (function(){
     }catch(e){ cb(false, e); }
   }
 
+  // İŞLEM TÜRÜNÜ DEĞİŞTİR (09.12.2026, Abdullah onayı — "işlem türü Önizleme'de"): Önizleme (send.html) başlığındaki
+  // "Türü değiştir" ile az önce kaydedilen belge başka türe TAŞINIR: aynı ts/sıra/tarih korunur, yalnız kod öneki
+  // (SP/FT/PF/NM) ve mod değişir. Önce yeni türe eklenir, sonra eski türden silinir; silme başarısızsa eklenen geri alınır.
+  function turDegistir(eskiTip, ts, yeniTip, geriBildir){
+    var cb = typeof geriBildir === "function" ? geriBildir : function(){};
+    try{
+      if(!KOD_ONEK[eskiTip] || !KOD_ONEK[yeniTip] || !ts){ cb(false, new Error("İşlem bilgisi eksik.")); return; }
+      if(eskiTip === yeniTip){ cb(true, null); return; }
+      var db = firebase.database();
+      db.ref("arsiv/" + eskiTip).once("value").then(function(snap){
+        var v = snap.val();
+        var liste = v ? (Array.isArray(v) ? v.filter(Boolean) : Object.values(v)) : [];
+        var kayit = liste.find(function(k){ return k && Number(k.ts) === Number(ts); });
+        if(!kayit) throw new Error("Kayıt bulunamadı.");
+        var yeni = JSON.parse(JSON.stringify(kayit));
+        yeni.mod = yeniTip;
+        if(yeni.kod) yeni.kod = kodUret(yeniTip, kodTarihSaatKismiAyikla(yeni.kod));
+        var eklendi = false;
+        return db.ref("arsiv/" + yeniTip).transaction(function(mevcut){
+          var l = mevcut ? (Array.isArray(mevcut) ? mevcut.filter(Boolean) : Object.values(mevcut)) : [];
+          eklendi = false;
+          if(l.some(function(k){ return k && Number(k.ts) === Number(ts); })) return l;   // zaten taşınmış
+          l.unshift(yeni); eklendi = true;
+          l.sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+          return l;
+        }).then(function(r){
+          if(!r || !r.committed) throw new Error("Yeni türe yazılamadı.");
+          islemiSil(eskiTip, ts, function(ok, err){
+            if(ok){ cb(true, yeni); return; }
+            if(eklendi) islemiSil(yeniTip, ts, function(){});
+            cb(false, err || new Error("Eski kayıt silinemedi."));
+          });
+        });
+      }).catch(function(err){ cb(false, err); });
+    }catch(e){ cb(false, e); }
+  }
+
   // GÖNDER EKRANI SİL (15.11.2026): yalnızca tam ts eşleşen arşiv kaydını siler;
   // kayıt bulunamadıysa başarı dönmez.
   function islemiSil(tip, ts, geriBildir){
@@ -527,7 +564,7 @@ var SendData = (function(){
     }catch(e){ cb(false, e); }
   }
 
-  return { baslat: baslat, kaydet: kaydet, kaynakSil: kaynakSil, islemiSil: islemiSil, islemiGuncelle: islemiGuncelle, fiyatGecmisiKontrolEt: fiyatGecmisiKontrolEt, kanalKaydet: kanalKaydet, alanlariGuncelle: alanlariGuncelle };
+  return { baslat: baslat, kaydet: kaydet, kaynakSil: kaynakSil, islemiSil: islemiSil, turDegistir: turDegistir, islemiGuncelle: islemiGuncelle, fiyatGecmisiKontrolEt: fiyatGecmisiKontrolEt, kanalKaydet: kanalKaydet, alanlariGuncelle: alanlariGuncelle };
 
 })();
 

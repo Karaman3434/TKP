@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.08.12.26-11:49.1780
+  cari-kart-render.js — TKP.10.12.26-00:21.1804
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -630,7 +630,16 @@ document.addEventListener("DOMContentLoaded", function(){
         tipSeciminiDogrula(secilenTip);
       };
     } else {
-      islemeDevamBtn.onclick = function(){ document.getElementById("tipSecimOverlay").hidden = false; };
+      // 09.12.2026 (Abdullah onayı — "işlem türü Önizleme'de"): tam ekran tür ızgarası artık açılmaz; açık belge
+      // varsa uyarı, yoksa doğrudan Sepet (tür Sepet'te ÖNİZLEME'de seçilir).
+      try{ document.getElementById("btnAcikBelgeYeniSiparis").textContent = "Hayır, yeni bir işlem oluşturuyorum"; }catch(e){}
+      islemeDevamBtn.onclick = function(){
+        if(typeof ReportsData !== "undefined" && musteriVerisi){
+          var acikBelge0 = ReportsData.musterininAcikBelgesi(musteriVerisi.ad);
+          if(acikBelge0){ acikBelgeUyariGoster(acikBelge0); return; }
+        }
+        siparisAkisinaDevamEt(null);
+      };
     }
     document.getElementById("btnTipSecimVazgec").onclick = function(){ document.getElementById("tipSecimOverlay").hidden = true; };
     document.getElementById("tipSecimOverlay").querySelectorAll(".tip-btn").forEach(function(btn2){
@@ -638,11 +647,12 @@ document.addEventListener("DOMContentLoaded", function(){
     });
     document.getElementById("btnAcikBelgeYeniSiparis").onclick = function(){
       document.getElementById("acikBelgeUyariOverlay").hidden = true;
-      siparisAkisinaDevamEt("siparis");
+      siparisAkisinaDevamEt(tipOncedenSecildiMi ? "siparis" : null);
     };
 
     function siparisAkisinaDevamEt(secilenTip){
-      localStorage.setItem("weiconv2_onceden_secilen_tip", secilenTip);
+      if(secilenTip) localStorage.setItem("weiconv2_onceden_secilen_tip", secilenTip);
+      else localStorage.removeItem("weiconv2_onceden_secilen_tip");
       localStorage.setItem("weiconv2_secili_iletisim", JSON.stringify(secimKayitNesnesi()));
       localStorage.removeItem("weiconv2_islem_yap_akisi");
       // MÜŞTERİ SIZINTISI DÜZELTMESİ (27.10.2026, Abdullah'ın bildirdiği

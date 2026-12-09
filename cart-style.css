@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.09.12.26-11:35.1800
+  cart-style.css — TKP.10.12.26-00:21.1804
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -2455,3 +2455,21 @@ body.cart-sayfa #musterisizOnizlemeSayfa.acik #musterisizOnizlemeTablo.musterisi
   position:relative !important; left:auto !important; top:auto !important;
   margin:0 auto !important; z-index:auto !important; pointer-events:auto !important;
 }
+
+/* TÜRÜ DEĞİŞTİR (09.12.2026, Abdullah onayı — "işlem türü Önizleme'de"): Sepet müşterisiz önizlemesi ve send.html
+   önizlemesinin üstünde, belgenin DIŞINDA duran sarı etiket (PNG/mail görseline girmez). */
+.onizleme-tur-degistir{display:inline-flex;align-items:center;gap:4px;margin:8px 10px 6px;border:0;border-radius:10px;
+  background:#f2b33d;color:#3a2700;font-family:inherit;font-weight:900;font-size:13px;padding:7px 12px;cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);-webkit-tap-highlight-color:transparent;}
+.onizleme-tur-degistir:active{opacity:.8;}
+.onizleme-tur-degistir[hidden]{display:none;}
+.onizleme-tur-degistir:disabled{opacity:.5;}
+
+/* ÇİZİLİ ESKİ FİYAT (09.12.2026, Abdullah onayı — taslak 2): geçmişten eklenen ürünün liste fiyatı değiştiyse. */
+.sepet-fiyat-degisti-uyari{margin:6px 8px;background:#fff6e0;border:2px solid #f2b33d;border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:800;color:#8a5a00;line-height:1.35;}
+.sepet-fiyat-degisti-uyari[hidden]{display:none;}
+.sepet-eski-fiyat{display:block;font-size:11.5px;font-weight:800;color:#8a95a5;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#d61e2c;line-height:1.1;}
+td.belge-td-net .sepet-eski-fiyat{color:#5a6676;}
+td.sepet-hucre--yeni-fiyat.belge-td-liste .belge-mail-rakam-stack :not(.sepet-eski-fiyat){color:#c8102e;}
+.sepet-liste-degisti{display:inline-block;margin-left:6px;vertical-align:2px;font-size:11px;font-weight:900;color:#c8102e;background:#fde8ea;border-radius:8px;padding:1px 6px;white-space:nowrap;}
+.sepet-liste-degisti--asagi{color:#0e6b34;background:#e6f6ec;}

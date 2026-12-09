@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.09.12.26-11:35.1800
+  send-render.js — TKP.10.12.26-00:21.1804
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1496,6 +1496,51 @@ document.addEventListener("DOMContentLoaded", function(){
     kosulSatirlariniSigdir(document.getElementById("tamOnizlemeAlani"));
     secimDegistirmeyiKur();
     mailEngomuDugmeleriniGuncelle();
+    turDegistirTusunuKur();
+  }
+
+  // TÜRÜ DEĞİŞTİR (09.12.2026, Abdullah onayı — "işlem türü Önizleme'de"): önizleme başlığının üstündeki etiket.
+  // Belge az önce bu türle kaydedildi; yeni tür seçilince kayıt aynı numarayla yeni türe taşınır (SendData.turDegistir).
+  // İlerletilen (önceki aşaması olan) ya da revize edilen kayıtta görünmez — o zincirlerin yan etkileri kayıt anında işlendi.
+  function turDegistirTusunuKur(){
+    try{
+      var alan = document.getElementById("tamOnizlemeAlani");
+      if(!alan || !alan.parentNode) return;
+      var k = kayitliBaglam && kayitliBaglam.kayit;
+      var btn = document.getElementById("onizlemeTurDegistir");
+      var uygun = !!(k && k.ts && !k.oncekiKod && !kayitliBaglam.revizeMi && typeof GonderSecim !== "undefined" && GonderSecim.turSec);
+      if(!uygun){ if(btn) btn.hidden = true; return; }
+      if(!btn){
+        btn = document.createElement("button");
+        btn.type = "button"; btn.id = "onizlemeTurDegistir"; btn.className = "onizleme-tur-degistir";
+        btn.textContent = "Türü değiştir ▾";
+        alan.parentNode.insertBefore(btn, alan);
+      }
+      btn.hidden = false;
+      btn.onclick = function(){
+        GonderSecim.turSec({
+          varsayilan: kayitliBaglam.tip,
+          sec: function(yeniTip){
+            if(yeniTip === kayitliBaglam.tip) return;
+            btn.disabled = true;
+            SendData.turDegistir(kayitliBaglam.tip, kayitliBaglam.kayit.ts, yeniTip, function(ok, sonuc){
+              btn.disabled = false;
+              if(!ok){ hataGoster("İşlem türü değiştirilemedi: " + (sonuc && sonuc.message ? sonuc.message : "bilinmeyen hata")); return; }
+              kayitliBaglam.tip = yeniTip;
+              if(sonuc) kayitliBaglam.kayit = Object.assign({}, kayitliBaglam.kayit, {kod: sonuc.kod, mod: yeniTip});
+              sonKaydedilenBelge.kayit = kayitliBaglam.kayit;
+              try{
+                localStorage.setItem("weiconv2_son_kaydedilen_belge", JSON.stringify(kayitliBaglam));
+                localStorage.setItem("weiconv2_onceden_secilen_tip", yeniTip);
+              }catch(e){}
+              gonderKutusunuGoster(kayitliBaglam.musteri, kayitliBaglam.sepet, yeniTip, kayitliBaglam.kur, kayitliBaglam.kdv, kayitliBaglam.kayit && kayitliBaglam.kayit.kod);
+              tamOnizlemeyiCiz();
+              if(typeof bilgiGoster === "function") bilgiGoster("İşlem türü değiştirildi: " + TipEtiket.uzun[yeniTip]);
+            });
+          }
+        });
+      };
+    }catch(e){}
   }
 
   // YETKİLİ / TESLİMAT "DEĞİŞTİR" (03.11.2026, Abdullah onayı — mockup
