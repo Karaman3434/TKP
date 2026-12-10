@@ -1,4 +1,4 @@
-/* islem-liste-style.css — TKP.04.12.26-23:55.1722
+/* islem-liste-style.css — TKP.10.12.26-08:42.1806
    ORTAK İŞLEM LİSTESİ STİLİ (02.11.2026, Abdullah onayı): Son İşlemler,
    Satış Listesi, Ay Detay ve Kaçan Satışlar artık bu TEK dosyadan stillenir
    (islem-liste.js). Satır / gün bandı / rozet kuralları, onaylı "Son
@@ -324,6 +324,13 @@
   font-style:normal; display:inline-flex; width:14px; height:14px; border-radius:4px; color:#fff;
   font-size:9px; font-weight:900; align-items:center; justify-content:center;
 }
+/* GÖNDERİM DURUMU ROZETİ (10.12.2026, Abdullah onayı) — bkz. gonderim-durumu.js */
+.sr-kart .sr-rh.sr-rh--gd { flex:none; display:inline-flex; align-items:center; gap:3px; border-radius:999px; padding:1px 7px; font-weight:900; font-size:10px; line-height:1.5; color:#fff; white-space:nowrap; }
+.sr-kart .sr-rh--gd .sr-gd-ik { display:inline-block; width:11px; height:11px; font-style:normal; }
+.sr-kart .sr-rh--gd .sr-gd-ik svg { stroke-width:2.6 !important; }
+.sr-kart .sr-rh.sr-rh--gd-mus { background:#169a4c; }
+.sr-kart .sr-rh.sr-rh--gd-zin { background:#6d3fc0; }
+.sr-kart .sr-rh.sr-rh--gd-gnd { background:#f26b0f; }
 /* gün şeridi: işlem sayısı + günün TL toplamı */
 #islemlerListesi .sr-grup-baslik { margin:10px 0 6px !important; }
 #islemlerListesi .sr-grup-baslik .sr-gun-say { font-size:11px; font-weight:700; opacity:.8; margin-left:6px; }

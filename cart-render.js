@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.10.12.26-00:38.1805
+  cart-render.js — TKP.10.12.26-08:48.1806
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1073,6 +1073,7 @@ function gonderButonunuBul(){
   return document.getElementById("btnMusteriGonder") || document.getElementById("btnSepetGonderMusterisiz");
 }
 
+var kaydetGonderimDurumu = null;   // Kaydet penceresinde seçilen neden (gonderim-durumu.js)
 function kaydetGercekIslem(niyet){
   try{
     var musteri = CustomerData.seciliyiOku();
@@ -1136,6 +1137,20 @@ function kaydetGercekIslem(niyet){
         // kaydetSonrasiAnaSayfayaGit). Gönder tuşunun akışı değişmedi.
         if(niyet === "kaydet"){
           kayitBildirimiGoster(revizeMi ? "Kayıt güncellendi" : "İşlem kaydedildi");
+          // Kaydet'te seçilen gönderim durumu (neden göndermeden) kayda yazılır; yazılamasa da kayıt tamamdır.
+          var gd = kaydetGonderimDurumu; kaydetGonderimDurumu = null;
+          if(gd && sonuc && sonuc.ts){
+            var gitti = false;
+            var git = function(){ if(gitti) return; gitti = true; kaydetSonrasiAnaSayfayaGit(); };
+            try{
+              SendData.alanlariGuncelle(secilenTip, sonuc.ts, {gonderimDurumu: gd}, function(ok, err){
+                if(!ok){ try{ if(typeof HataLog !== "undefined" && HataLog.kaydet) HataLog.kaydet("gonderimDurumu yazılamadı: " + (err && err.message)); }catch(e){} }
+                setTimeout(git, 500);
+              });
+            }catch(e){ setTimeout(git, 700); }
+            setTimeout(git, 4000);
+            return;
+          }
           setTimeout(kaydetSonrasiAnaSayfayaGit, 700);
           return;
         }
@@ -1225,6 +1240,19 @@ function kaydetTiklandi(niyet){
     return;
   }
   var devam = function(){ kurTazeligeGetir(function(){ kaydetGercekIslem(niyet); }); };
+  // KAYDET → NEDEN GÖNDERMEDEN? (10.12.2026, Abdullah'ın isteği): Kaydet'e basınca (Mail/WhatsApp göndermeden)
+  // neden sorulur — Müşteri kendi onayladı / Zincir mail ile onay / Beklemede. Seçim kayda gonderimDurumu olarak
+  // yazılır, listelerde rozet olur. Pencere dışına dokunmak / ✕ vazgeçer (kayıt yapılmaz). Bkz. gonderim-durumu.js
+  if(niyet === "kaydet" && typeof GonderimDurumu !== "undefined"){
+    var kaydetAsil = devam;
+    devam = function(){
+      var m = CustomerData.seciliyiOku();
+      GonderimDurumu.sec({
+        serit: {ust: ((typeof TipEtiket !== "undefined" && TipEtiket.uzun[secilenTip]) || "İşlem") + " · göndermeden kaydet", alt: (m && m.ad) || ""},
+        sec: function(d){ kaydetGonderimDurumu = d; kaydetAsil(); }
+      });
+    };
+  }
   // Müşterili: ÖNİZLEME (niyet "gonder") her zaman işlem türünü sorar. Kaydet, tür henüz seçilmediyse
   // (ya da ilerletmede birden çok aşama seçeneği varsa) aynı pencereyi açar.
   // İlerletmede tek aşama seçeneği varsa tür zaten belli — pencere açılmaz.

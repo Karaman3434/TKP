@@ -1,4 +1,4 @@
-/* islem-pencere-style.css — TKP.03.12.26-TKP.03.12.26-00:47.1680
+/* islem-pencere-style.css — TKP.03.12.26-TKP.10.12.26-08:42.1806
    YATAY İŞLEM PENCERELERİ (03.12.2026, Abdullah onayı — mockup 4/8-9): üst barın hemen altında, kenardan kenara.
    Kullananlar: Belge Önizleme (#belgeBilgiMenu, #ayrintiAcilir, #ilerletAcilir, #cikarAcilir) ve Gönder (#mailBilgiMenu).
    Görünümün TEK kaynağı: bu dosya + islem-pencere.js. Eski küçük açılır liste kuralları (.acilir-menu*, .bo-bilgi-menu*, .ck-bilgi-menu*)
@@ -62,5 +62,13 @@ html body .ip-pencere .acilir-menu-oge--numune{background:#c2185b!important;bord
 html body .ip-pencere .acilir-menu-oge--sil{background:#c8202a!important;border-color:#9d1820!important}
 html body .ip-pencere #btnCariDuzenleBilgi,html body .ip-pencere #btnMailCariDuzenle{background:#1257c7!important;border-color:#0b3d91!important}
 html body .ip-pencere #btnIslemAyrintiBilgi,html body .ip-pencere #btnMailIslemAyrinti{background:#e8820c!important;border-color:#b8650a!important}
+/* GÖNDER + GÖNDERİM DURUMU (10.12.2026, Abdullah onayı): Gönder turuncu (her yerde kağıt uçak), durum mor; seçenekler yeşil/mor/turuncu */
+html body .ip-pencere .acilir-menu-oge--gonder,
+html body .ip-pencere .acilir-menu-oge--gd-gnd{background:#f26b0f!important;border-color:#c4520a!important}
+html body .ip-pencere .acilir-menu-oge--durum,
+html body .ip-pencere .acilir-menu-oge--gd-zin{background:#6d3fc0!important;border-color:#52289e!important}
+html body .ip-pencere .acilir-menu-oge--gd-mus{background:#169a4c!important;border-color:#0f7a3a!important}
+html body .ip-pencere .acilir-menu-oge.gd-secili{outline:4px solid #ffd400!important;outline-offset:2px}
+.gd-zemin{z-index:1000!important}
 .ip-ipucu{margin:10px 12px 12px;font-size:14px;line-height:1.35;color:#5b6b82}
 @media (max-width:380px){.ip-bas-ad{font-size:20px}.ip-met strong{font-size:20px}.ip-met small{font-size:14px}}
