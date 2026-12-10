@@ -1,5 +1,5 @@
 /*
-  urun-secenek.js — TKP.09.12.26-02:07.1795
+  urun-secenek.js — TKP.10.12.26-09:59.1809
   ======================================
   🧩 ÜRÜN SEÇENEK PENCERESİ (07.12.2026, Abdullah onayı — "B tamam, her yerde olsun")
 
@@ -301,16 +301,17 @@ var UrunSecenek = (function(){
   // Resme dokununca resmin geldiği sistem açılır; WEB · KATALOG · TDS etiketleri resmin üzerindedir.
   function enIyiResim(r){
     if(!r) return null;
+    // 10.12.2026 (Abdullah: "kesinlikle farklı ürün resmi kullanılmamalı"): katalogdan kesilen resimlerin bir kısmı
+    // başka ürünü (ör. 10057191 Karıştırma ucu → 1K Primer G), TDS resimleri ise ürün ailesini/başka ambalajı gösteriyordu.
+    // Artık YALNIZ ürün numarasıyla birebir doğrulanmış WEB resmi gösterilir; yoksa "resim yok" (katalog/TDS tuşları durur).
     if(r.w) return {yol:r.w, k:"web", et:"Web sayfasını aç"};
-    if(r.k) return {yol:r.k, k:"katalog", et:"Katalog sayfasını aç"};
-    if(r.t) return {yol:r.t, k:"tds", et:"TDS belgesini aç"};
     return null;
   }
   function resimlerHtml(u){
     var r = urunResmi(u);
     if(r === undefined) return "<div class='us-res-g'><div class='us-r'><div class='us-r-yuk' aria-label='Resim yükleniyor'></div></div></div>";
     var e = enIyiResim(r);
-    if(!e) return "<div class='us-res-g'><div class='us-r' style='height:150px;cursor:default'><div class='us-r-yok'>📷<br>Bu ürünün resmi yok</div></div></div>";
+    if(!e) return "<div class='us-res-g'><div class='us-r' style='height:150px;cursor:default'><div class='us-r-yok'>📷<br>Doğrulanmış ürün resmi yok</div></div></div>";
     return "<div class='us-res-g'><button type='button' class='us-r' data-k='" + e.k + "' aria-label='" + e.et + "'><img src='resimler/" + esc(e.yol) + "' alt='' loading='eager'></button></div>";
   }
   // Web resmi olmayan ürün açılınca Firebase'e istek bırakılır; gece çalışan iş (web-resim.yml)
@@ -388,5 +389,9 @@ var UrunSecenek = (function(){
   navBagla();
   document.addEventListener("DOMContentLoaded", navBagla);
 
-  return {ac: ac, kapat: kapat, tdsAramaAdi: tdsAramaAdi, tdsBul: tdsBul, tdsYukle: tdsYukle, tdsBelgesi: tdsBelgesi};
+  // Doğrulanmış (web) ürün resmi: Promise → {url} ya da null. Hesapla penceresi de bunu kullanır.
+  function resimBul(u){
+    return Promise.resolve(resimYukle()).then(function(){ var e = enIyiResim(urunResmi(u)); return e ? {url: "resimler/" + e.yol} : null; });
+  }
+  return {ac: ac, kapat: kapat, resimBul: resimBul, tdsAramaAdi: tdsAramaAdi, tdsBul: tdsBul, tdsYukle: tdsYukle, tdsBelgesi: tdsBelgesi};
 })();

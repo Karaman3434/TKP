@@ -1,5 +1,5 @@
 /*
-  hesapla-popup.js — TKP.08.12.26-22:27.1792
+  hesapla-popup.js — TKP.10.12.26-09:59.1809
   =======================================
   GÜNCELLENDİ (02.11.2026, Abdullah onayı — mockup onaylandı: "Ok tmm
   kodlayalım"): cart.html'de alttaki "Kapat" ve "SEPETE EKLE" butonları
@@ -252,9 +252,17 @@ var HesaplaPopup = (function(){
     return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  // KATALOG RESMİ (04.12.2026, Abdullah onayı): #hpUrunResim yalnız cart.html'de var. Ürün seçilir seçilmez
-  // katalogdaki resmi gösterilir; yeni ürün açılınca yerini ona bırakır (önceki ürünün resmi KALMAZ).
+  // ÜRÜN RESMİ (04.12.2026, Abdullah onayı; 10.12.2026'dan beri yalnız doğrulanmış web resmi): #hpUrunResim yalnız
+  // cart.html'de var. Ürün seçilir seçilmez resmi gösterilir; yeni ürün açılınca yerini ona bırakır (önceki ürünün resmi KALMAZ).
   var resimSirasi = 0;
+  function katalogSayfasi(bilgi){
+    try{
+      if(typeof izinVarMi === "function" && !izinVarMi("sepetKatalogAc")) return 0;
+      if(typeof KatalogData === "undefined" || !KatalogData.hazirMi()) return 0;
+      var e = KatalogData.eslestir({ad: bilgi.ad, abas: bilgi.abas, berta: bilgi.berta});
+      return (e && e.sayfalar && e.sayfalar.length) ? e.sayfalar[0] : 0;
+    }catch(err){ return 0; }
+  }
   function urunResminiGoster(bilgi){
     var kap = document.getElementById("hpUrunResim");
     if(!kap) return;
@@ -267,15 +275,18 @@ var HesaplaPopup = (function(){
       kap.hidden = false;
       if(resim){
         img.src = resim.url; img.hidden = false; bos.hidden = true;
-        document.getElementById("hpUrunResimSayfa").textContent = resim.sayfa;
+        img.onerror = function(){ if(sira === resimSirasi) durum(null, "Doğrulanmış ürün resmi yok"); };
         // Resme (veya 📖 tuşuna) dokununca ürünün katalog sayfası açılır — sayfa ürünün tanımını/özelliklerini anlatır
         var katAc = function(ev){
           if(ev){ ev.preventDefault(); ev.stopPropagation(); }
           try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(e){}
           if(typeof KatalogGoruntuleyici !== "undefined") KatalogGoruntuleyici.ac({ad: bilgi.ad, abas: bilgi.abas, berta: bilgi.berta});
         };
-        kat.hidden = false; kat.onclick = katAc;
-        kap.onclick = katAc; kap.classList.add("hp-urun-resim--tik");
+        var sayfa = katalogSayfasi(bilgi);
+        kat.hidden = !sayfa; kat.onclick = sayfa ? katAc : null;
+        document.getElementById("hpUrunResimSayfa").textContent = sayfa || "";
+        if(sayfa){ kap.onclick = katAc; kap.classList.add("hp-urun-resim--tik"); }
+        else { kap.onclick = null; kap.classList.remove("hp-urun-resim--tik"); }
       } else {
         img.removeAttribute("src"); img.hidden = true; kat.hidden = true; kat.onclick = null;
         kap.onclick = null; kap.classList.remove("hp-urun-resim--tik");
@@ -285,16 +296,12 @@ var HesaplaPopup = (function(){
     // Önceki ürünün resmi hemen kalksın (yeni gelene kadar boş alan)
     durum(null, "");
     try{
-      if(typeof izinVarMi === "function" && !izinVarMi("sepetKatalogAc")){ kap.hidden = true; return; }
-      if(typeof KatalogData === "undefined"){ kap.hidden = true; return; }
-      var hazir = KatalogData.ilkYukleme || Promise.resolve();
-      hazir.then(function(){
-        if(sira !== resimSirasi) return;
-        if(!KatalogData.hazirMi()){ kap.hidden = true; return; }
-        return KatalogData.urunResmi(bilgi).then(function(r){
-          durum(r, r ? "" : "Katalogda bu ürünün resmi bulunamadı");
-        });
-      }).catch(function(){ durum(null, "Katalog resmi yüklenemedi"); });
+      // 10.12.2026: katalog PDF'inden kesilen resim BAŞKA ürünü gösterebiliyordu (10057191 → 1K Primer G).
+      // Artık yalnız ürün numarasıyla doğrulanmış web resmi (UrunSecenek.resimBul) gösterilir.
+      if(typeof UrunSecenek === "undefined" || !UrunSecenek.resimBul){ kap.hidden = true; return; }
+      UrunSecenek.resimBul(bilgi).then(function(r){
+        durum(r, r ? "" : "Doğrulanmış ürün resmi yok");
+      }).catch(function(){ durum(null, "Ürün resmi yüklenemedi"); });
     }catch(e){ kap.hidden = true; }
   }
 
