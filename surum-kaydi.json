@@ -7,7 +7,7 @@
     "timestamp": "TKP.10.12.26-12:23.1813",
     "dateTime": "10.12.2026 12:23",
     "title": "TESLİMAT ADRESİ: sade kutu (C)",
-    "summary": "Teslimat adresi kutusu sadeleşti (Abdullah'ın A/B/C örneklerinden seçtiği C): açık kırmızı zemin, soluk kırmızı ince kesik çerçeve (çizgiler iki kat uzun: 40 px çizgi / 14 px boşluk), kapsülsüz kırmızı 'TESLİMAT ADRESİ' etiketi ('DİKKAT' kaldırıldı), adres diğer adreslerle aynı boyda. Kesik çerçeve SVG ile çizildiği için Mail/WhatsApp resminde de aynı çıkar.",
+    "summary": "Teslimat adresi kutusu sadeleşti (Abdullah'ın A/B/C örneklerinden seçtiği C): açık kırmızı zemin, soluk kırmızı ince kesik çerçeve (çizgiler iki kat uzun: 40 px çizgi / 14 px boşluk), FATURA/YETKİLİ gibi kapsül içinde kırmızı 'TESLİMAT ADRESİ' etiketi (kapsül zemini kutunun açık kırmızısının koyusu) ('DİKKAT' kaldırıldı), adres diğer adreslerle aynı boyda. Kesik çerçeve SVG ile çizildiği için Mail/WhatsApp resminde de aynı çıkar.",
     "changedFiles": [
       "acik-belge-kontrol.js",
       "avans-takibi.html",
@@ -69,7 +69,7 @@
       "timestamp": "TKP.10.12.26-12:23.1813",
       "dateTime": "10.12.2026 12:23",
       "title": "TESLİMAT ADRESİ: sade kutu (C)",
-      "summary": "Teslimat adresi kutusu sadeleşti (Abdullah'ın A/B/C örneklerinden seçtiği C): açık kırmızı zemin, soluk kırmızı ince kesik çerçeve (çizgiler iki kat uzun: 40 px çizgi / 14 px boşluk), kapsülsüz kırmızı 'TESLİMAT ADRESİ' etiketi ('DİKKAT' kaldırıldı), adres diğer adreslerle aynı boyda. Kesik çerçeve SVG ile çizildiği için Mail/WhatsApp resminde de aynı çıkar.",
+      "summary": "Teslimat adresi kutusu sadeleşti (Abdullah'ın A/B/C örneklerinden seçtiği C): açık kırmızı zemin, soluk kırmızı ince kesik çerçeve (çizgiler iki kat uzun: 40 px çizgi / 14 px boşluk), FATURA/YETKİLİ gibi kapsül içinde kırmızı 'TESLİMAT ADRESİ' etiketi (kapsül zemini kutunun açık kırmızısının koyusu) ('DİKKAT' kaldırıldı), adres diğer adreslerle aynı boyda. Kesik çerçeve SVG ile çizildiği için Mail/WhatsApp resminde de aynı çıkar.",
       "changedFiles": [
         "acik-belge-kontrol.js",
         "avans-takibi.html",
