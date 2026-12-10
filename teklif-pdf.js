@@ -1,5 +1,5 @@
 /*
-  teklif-pdf.js — WG.211026.1700.895
+  teklif-pdf.js — TKP.10.12.26-14:12.1816
   ===================================
   14.10.2026 (Abdullah'ın isteğiyle, mockup üzerinden onaylandı): müşteriye
   giden TEKLİF/SİPARİŞ/PROFORMA/NUMUNE kayıtları için gerçek, biçimlendirilmiş
@@ -115,7 +115,10 @@
     var yetkili = yetkililer[0] || null;
 
     var faturaAdr = kayit.faturaAdresi ? (kayit.faturaAdresi.adres || "") : "";
-    var sehir = (musteri && musteri.sehir) || "";
+    // 10.12.2026: ilçe-il fatura adresinin sonunda ("Akçaabat - Trabzon"); adres zaten içeriyorsa eklenmez.
+    var CDv = (typeof CustomerData !== "undefined") ? CustomerData : null;
+    var sehir = musteri ? ((CDv && CDv.konumMetni) ? CDv.konumMetni(musteri, " - ") : (musteri.sehir || "")) : "";
+    if(sehir && faturaAdr && CDv && CDv.adresKonumIceriyor && CDv.adresKonumIceriyor(faturaAdr, musteri)) sehir = "";
 
     var satirlar = urunler.map(function(item){
       var h = satirHesapla(item, kaydinKuru);

@@ -1,5 +1,5 @@
 /*
-  customer-add-render.js — TKP.01.12.26-22:07.1675
+  customer-add-render.js — TKP.10.12.26-14:12.1816
   =======================
   Sadece yeni müşteri ekleme formunun mantığı. customer-render.js'ten
   ayrı — o dosya artık sadece LİSTE ile ilgileniyor.
@@ -68,10 +68,14 @@ document.addEventListener("DOMContentLoaded", function(){
       // EKLENDİ (20.10.2026, Abdullah onayı): aynı fotoğrafta yetkili kişi
       // bilgisi de varsa (örn. kartvizitteki isim/unvan), Yetkili Kişi
       // kutusu da aynı anda dolsun — ayrıca fotoğraf çekmeye gerek kalmaz.
-      doldurBosIse("yeniMusteriYIsim", veri.yetkiliIsim);
-      doldurBosIse("yeniMusteriYGorev", veri.yetkiliGorev);
-      doldurBosIse("yeniMusteriYTelefon", veri.telefon);
-      doldurBosIse("yeniMusteriYEposta", veri.eposta);
+      // 10.12.2026: firma telefonu/e-postası, yetkili ismi okunmadıysa Yetkili kutusuna KOPYALANMAZ
+      // (isimsiz yetkili kaydedilmiyordu; kutuda görünen bilgi sessizce kayboluyordu).
+      if(veri.yetkiliIsim){
+        doldurBosIse("yeniMusteriYIsim", veri.yetkiliIsim);
+        doldurBosIse("yeniMusteriYGorev", veri.yetkiliGorev);
+        doldurBosIse("yeniMusteriYTelefon", veri.telefon);
+        doldurBosIse("yeniMusteriYEposta", veri.eposta);
+      }
     });
   };
 
@@ -119,6 +123,17 @@ document.addEventListener("DOMContentLoaded", function(){
       yTelefon: document.getElementById("yeniMusteriYTelefon").value,
       yEposta: document.getElementById("yeniMusteriYEposta").value
     };
+
+    // KAYIT ÖNCESİ KONTROL (10.12.2026, Abdullah onayı): eksik / kaybolacak bilgi varsa tek uyarı.
+    var eksik = [];
+    if(!String(bilgi.sehir || "").trim()) eksik.push("• İlçe - İl girilmedi");
+    if(!bilgi.vade) eksik.push("• Vade seçilmedi");
+    if(!bilgi.fatura) eksik.push("• Fatura türü (TL / EURO) seçilmedi");
+    if(!bilgi.kargo) eksik.push("• Kargo seçilmedi");
+    if(!String(bilgi.yIsim || "").trim() && (String(bilgi.yTelefon || "").trim() || String(bilgi.yEposta || "").trim())){
+      eksik.push("• Yetkili kişinin ismi boş — Yetkili kutusundaki telefon / e-posta KAYDEDİLMEYECEK");
+    }
+    if(eksik.length && !confirm("Kaydetmeden önce kontrol et:\n\n" + eksik.join("\n") + "\n\nYine de kaydedilsin mi?")) return;
 
     var benzerler = CustomerData.benzerMusterileriBul(bilgi.ad);
     if(benzerler.length > 0){

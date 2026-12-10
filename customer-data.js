@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.10.12.26-09:35.1808
+  customer-data.js — TKP.10.12.26-14:12.1816
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -474,6 +474,146 @@ var CustomerData = (function(){
   ];
   function ilListesiGetir(){ return IL_LISTESI.slice(); }
 
+  // ======================================================================
+  // ADRES / KONUM / TELEFON KURALI (10.12.2026, Abdullah onayı — "en doğrusunu sen seç")
+  //  • İlçe ve il TEK yerde kayıtlıdır: müşterinin "İlçe - İl" alanı (sehir/il). Fatura açık adresi
+  //    yalnız sokak / cadde / no tutar — ilçe, il, posta kodu ve ülke adrese YAZILMAZ.
+  //  • Program içi ekranlar (Cari Kart, listeler): ilçe-il yalnız müşteri isminin altında.
+  //  • Dışarı giden belge (işlem formu tablosu, Mail/WhatsApp görseli, PDF): ilçe-il fatura adresinin
+  //    sonunda; isim altında tekrar yazılmaz (fatura adresi yoksa isim altında kalır).
+  //  adresKonumAyikla: fotoğraftan / elle gelen adresin sonundaki posta kodu, ülke, ilçe, il kısmını
+  //  ayıklar, yapışık kelimeleri ayırır ("No:99/A61300 Trabzon-AkçaabatTURKIYE" → "No:99/A" + Akçaabat / Trabzon).
+  // ======================================================================
+  function trKatlaAK(m){
+    return String(m || "").toLocaleLowerCase("tr-TR").replace(/i̇/g, "i")
+      .replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c").trim();
+  }
+  function ilBul(kelime){
+    var a = trKatlaAK(kelime);
+    if(!a) return "";
+    for(var i = 0; i < IL_LISTESI.length; i++){ if(trKatlaAK(IL_LISTESI[i]) === a) return IL_LISTESI[i]; }
+    if(a === "icel") return "Mersin";
+    if(a === "afyon") return "Afyonkarahisar";
+    if(a === "maras") return "Kahramanmaraş";
+    if(a === "antep") return "Gaziantep";
+    if(a === "urfa") return "Şanlıurfa";
+    return "";
+  }
+  function basHarfBuyuk(k){
+    return String(k || "").split(/\s+/).filter(Boolean).map(function(w){
+      var kc = w.toLocaleLowerCase("tr-TR"); return kc.charAt(0).toLocaleUpperCase("tr-TR") + kc.slice(1);
+    }).join(" ");
+  }
+  var AK_ULKE = {turkiye:1, turkey:1, "t.c":1, tr:1};
+  var AK_SOKAK = /^(mah|mahalle|mahallesi|mh|cad|cadde|caddesi|cd|sok|sokak|sokagi|sk|sok\.|bulvar|bulvari|blv|bul|no|kat|daire|d|apt|apartmani|blok|is|merkezi|plaza|osb|org|organize|san|sanayi|sitesi|site|bolgesi|bolge|cikmazi|yolu|km|kume|evleri|pk|posta|kutusu)$/;
+  function postaKoduMu(k){ return /^(0[1-9]|[1-7]\d|8[01])\d{3}$/.test(k); }
+  function adresBosluklariDuzelt(a){
+    return String(a || "")
+      .replace(/([a-zçğıöşü])([A-ZÇĞİÖŞÜ]{2,})/g, "$1 $2")                       // AkçaabatTURKIYE → Akçaabat TURKIYE
+      .replace(/([A-Za-zÇĞİÖŞÜçğıöşü])((?:0[1-9]|[1-7]\d|8[01])\d{3})(?!\d)/g, "$1 $2") // A61300 → A 61300
+      .replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, " ").trim();
+  }
+  // konum: {ilce, il} — müşterinin bilinen ilçe/il bilgisi (varsa). Dönüş: {adres, ilce, il, ayiklandi}
+  function adresKonumAyikla(adres, konum){
+    konum = konum || {};
+    var bilinen = {};
+    [konum.ilce, konum.il].forEach(function(x){
+      String(x || "").split(/[\s,\/\-–]+/).forEach(function(w){ var k = trKatlaAK(w); if(k) bilinen[k] = 1; });
+    });
+    var s = adresBosluklariDuzelt(adres);
+    var parca = s.split(/([\s,;\/\-–]+)/);   // çift sıra: kelime, tek sıra: ayraç
+    var kel = [];
+    for(var i = 0; i < parca.length; i += 2) kel.push({i: i, w: parca[i], k: trKatlaAK(String(parca[i]).replace(/[.:]+$/, ""))});
+    kel = kel.filter(function(x){ return x.k; });
+    function tur(x){
+      if(AK_ULKE[x.k]) return "ulke";
+      if(postaKoduMu(x.k)) return "posta";
+      if(ilBul(x.w)) return "il";
+      if(bilinen[x.k] || x.k === "merkez") return "ilce";
+      if(/\d/.test(x.k) || x.k.length <= 2 || AK_SOKAK.test(x.k.replace(/\.$/, ""))) return "capa";
+      return "bilinmez";
+    }
+    kel.forEach(function(x){ x.t = tur(x); });
+    // Kuyruk: son "çapa" (numara, sokak kelimesi…) kelimesinden sonrası; en çok 4 kelime ve içinde il / posta / ülke / bilinen ilçe olmalı.
+    var son = -1;
+    for(var j = kel.length - 1; j >= 0; j--){ if(kel[j].t === "capa"){ son = j; break; } }
+    var kuyruk = kel.slice(son + 1);
+    var bilinmezSay = kuyruk.filter(function(x){ return x.t === "bilinmez"; }).length;
+    var isaretli = kuyruk.some(function(x){ return x.t !== "bilinmez"; });
+    var ilKelime = kuyruk.filter(function(x){ return x.t === "il"; });
+    if(!(son >= 0 && kuyruk.length && kuyruk.length <= 4 && isaretli && bilinmezSay <= 2 && (bilinmezSay === 0 || ilKelime.length))){
+      // Güvenli yedek: yalnız sondaki tanınan kelimeler (ülke, posta kodu, il, bilinen ilçe) ayıklanır.
+      kuyruk = [];
+      for(var m = kel.length - 1; m > 0; m--){ if(kel[m].t === "bilinmez" || kel[m].t === "capa") break; kuyruk.unshift(kel[m]); }
+    }
+    if(!kuyruk.length) return {adres: s, ilce: "", il: "", ayiklandi: false};
+    var kes = kuyruk[0].i;
+    var yeni = parca.slice(0, kes).join("").replace(/[\s,;\/\-–]+$/, "").trim();
+    if(!yeni) return {adres: s, ilce: "", il: "", ayiklandi: false};   // adresin tamamı konumsa dokunma
+    var il = "", ilceK = [];
+    kuyruk.forEach(function(x){
+      if(x.t === "il" && !il) il = ilBul(x.w);
+      else if(x.t === "il" && il && ilBul(x.w) !== il) ilceK.push(x.w);   // ilçe adı bir ille aynıysa (ör. "Merkez")
+      else if(x.t === "ilce" || x.t === "bilinmez") ilceK.push(x.w);
+    });
+    return {adres: yeni, ilce: basHarfBuyuk(ilceK.join(" ").replace(/[.:]+$/, "")), il: il, ayiklandi: true};
+  }
+  // Müşterinin kayıtlı ilçe/il bilgisini {ilce, il} olarak verir (sehir alanı "Akçaabat - Trabzon" gibi tek kutu olabilir).
+  function musteriKonumu(m){
+    var t = konumMetni(m, " - ");
+    var p = String(t || "").split(/\s*[\/\-–]\s*/).filter(Boolean);
+    if(p.length >= 2 && ilBul(p[p.length - 1])) return {ilce: p.slice(0, -1).join(" "), il: ilBul(p[p.length - 1])};
+    if(p.length === 1 && ilBul(p[0])) return {ilce: "", il: ilBul(p[0])};
+    return {ilce: t, il: ""};
+  }
+  // Kayda yazılacak fatura adresini sadeleştirir: müşterinin KENDİ ilçe/il bilgisini, posta kodunu ve ülkeyi
+  // sondan atar. Bilinmeyen bir ilçe ayıklanmaz (veri kaybı olmasın) — o iş yalnız fotoğraftan doldurmada yapılır.
+  function faturaAdresiSadele(adres, m){
+    var ham = String(adres || "").trim();
+    if(!ham) return "";
+    var k = musteriKonumu(m || {});
+    var r = adresKonumAyikla(ham, k);
+    if(!r.ayiklandi) return ham;
+    var kIl = trKatlaAK(k.il), kIlce = trKatlaAK(k.ilce);
+    var ilUyar = !r.il || !kIl || trKatlaAK(r.il) === kIl;
+    var ilceUyar = !r.ilce || trKatlaAK(r.ilce) === kIlce || trKatlaAK(r.ilce) === "merkez";
+    return (ilUyar && ilceUyar) ? r.adres : ham;
+  }
+  // Belge için: adresin sonunda ilçe/il zaten yazılıysa tekrar eklenmesin diye kontrol.
+  function adresKonumIceriyor(adres, m){
+    var a = trKatlaAK(adres);
+    if(!a) return false;
+    var k = musteriKonumu(m || {});
+    var son = a.slice(-60);
+    var il = trKatlaAK(k.il), ilce = trKatlaAK(k.ilce);
+    if(il) return son.indexOf(il) !== -1;
+    if(ilce) return son.indexOf(ilce) !== -1;
+    return false;
+  }
+  // Telefon: "0462 228 1300-5858" → "0462 228 13 00 / 0462 228 58 58"; "+90 (532) 111 2233" → "0532 111 22 33".
+  // Çözülemeyen ya da yabancı numara olduğu gibi kalır.
+  function telefonDuzenle(ham){
+    var t = String(ham || "").trim();
+    if(!t) return "";
+    if(/^(\+|00)/.test(t) && !/^(\+|00)\s*\(?90/.test(t)) return t;
+    var d = t.replace(/\D/g, "");
+    if(/^0090/.test(d)) d = d.slice(4); else if(/^90/.test(d) && d.length >= 12) d = d.slice(2);
+    if(d.charAt(0) !== "0") d = "0" + d;
+    if(d.length < 11) return t;
+    var ana = d.slice(0, 11), kalan = d.slice(11);
+    if(!/^0[2-5]\d{9}$/.test(ana)) return t;
+    function f(x){ return x.slice(0, 4) + " " + x.slice(4, 7) + " " + x.slice(7, 9) + " " + x.slice(9, 11); }
+    var cikti = f(ana);
+    if(kalan.length >= 2 && kalan.length <= 4){
+      var ikinci = ana.slice(0, 11 - kalan.length) + kalan;
+      if(ikinci !== ana) cikti += " / " + f(ikinci);
+    } else if(kalan.length >= 10){
+      var k2 = kalan.charAt(0) === "0" ? kalan : "0" + kalan;
+      if(/^0[2-5]\d{9}/.test(k2)) cikti += " / " + f(k2.slice(0, 11));
+    } else if(kalan.length){ return t; }
+    return cikti;
+  }
+
   var IL_KODLARI_ANAHTARI = "weicon_il_kodlari";
   function ilKodlariYukle(){
     try{
@@ -677,10 +817,10 @@ var CustomerData = (function(){
         // İL (01.11.2026, Abdullah onayı): ayrı, seçim kutusundan gelen il
         // bilgisi — ŞEHİR (ilçe) alanından BAĞIMSIZ, otomatik türetilmiyor.
         il: (bilgi.il||"").trim(),
-        acikAdres: (bilgi.acikAdres||"").trim(),
+        acikAdres: faturaAdresiSadele(bilgi.acikAdres, {sehir: bilgi.sehir, il: bilgi.il}),
         vade: (bilgi.vade||"").trim(),
         fatura: (bilgi.fatura||"").trim(),
-        telefon: (bilgi.telefon||"").trim(),
+        telefon: telefonDuzenle(bilgi.telefon),
         eposta: (bilgi.eposta||"").trim(),
         kargo: (bilgi.kargo||"").trim(),
         ziyaretGecmisi: [],
@@ -688,8 +828,9 @@ var CustomerData = (function(){
         // eklenirken girilen İLK adres (Açık Adres) otomatik olarak Fatura
         // Adresi sayılır — "Fatura Adresi: Girilmemiş" görünüp de aslında
         // bir adres girilmiş olması durumunu önler.
+        // 10.12.2026: fatura adresinde müşterinin kendi ilçe/il'i, posta kodu ve ülke tekrar YAZILMAZ (bkz. faturaAdresiSadele).
         faturaAdresleri: (bilgi.acikAdres && bilgi.acikAdres.trim())
-          ? [{etiket:"Fatura Adresi", adres: bilgi.acikAdres.trim()}]
+          ? [{etiket:"Fatura Adresi", adres: faturaAdresiSadele(bilgi.acikAdres, {sehir: bilgi.sehir, il: bilgi.il})}]
           : [],
         teslimatAdresleri: (bilgi.teslimatAdresi && bilgi.teslimatAdresi.trim())
           ? [{etiket:"Teslimat Adresi", adres: bilgi.teslimatAdresi.trim()}]
@@ -759,7 +900,7 @@ var CustomerData = (function(){
       if(idx===-1) throw new Error("Müşteri bulunamadı");
       var alan = tip==="fatura" ? "faturaAdresleri" : "teslimatAdresleri";
       if(!tazeListe[idx][alan]) tazeListe[idx][alan] = [];
-      tazeListe[idx][alan].push({etiket: etiket || (tip==="fatura"?"Fatura Adresi":"Teslimat Adresi"), adres: (adres||"").trim()});
+      tazeListe[idx][alan].push({etiket: etiket || (tip==="fatura"?"Fatura Adresi":"Teslimat Adresi"), adres: tip==="fatura" ? faturaAdresiSadele(adres, tazeListe[idx]) : (adres||"").trim()});
     }, geriBildir);
   }
 
@@ -779,7 +920,7 @@ var CustomerData = (function(){
       if(idx===-1) throw new Error("Müşteri bulunamadı");
       var alan = tip==="fatura" ? "faturaAdresleri" : "teslimatAdresleri";
       if(!tazeListe[idx][alan] || !tazeListe[idx][alan][adresIdx]) throw new Error("Adres bulunamadı");
-      tazeListe[idx][alan][adresIdx] = {etiket: etiket, adres: (adres||"").trim()};
+      tazeListe[idx][alan][adresIdx] = {etiket: etiket, adres: tip==="fatura" ? faturaAdresiSadele(adres, tazeListe[idx]) : (adres||"").trim()};
     }, geriBildir);
   }
 
@@ -820,7 +961,7 @@ var CustomerData = (function(){
       var idx = musteriIndexBul(tazeListe, musteriAd, musteriId);
       if(idx===-1) throw new Error("Müşteri bulunamadı");
       var alan = tip==="fatura" ? "faturaAdresleri" : "teslimatAdresleri";
-      tazeListe[idx][alan] = [{etiket: tip==="fatura"?"Fatura Adresi":"Teslimat Adresi", adres: (adres||"").trim()}];
+      tazeListe[idx][alan] = [{etiket: tip==="fatura"?"Fatura Adresi":"Teslimat Adresi", adres: tip==="fatura" ? faturaAdresiSadele(adres, tazeListe[idx]) : (adres||"").trim()}];
     }, geriBildir);
   }
 
@@ -975,6 +1116,8 @@ var CustomerData = (function(){
     uzunluk: function(){ return liste.length; },
     ilKodlariListele: ilKodlariListele,
     ilListesiGetir: ilListesiGetir,
+    adresKonumAyikla: adresKonumAyikla, musteriKonumu: musteriKonumu, faturaAdresiSadele: faturaAdresiSadele,
+    adresKonumIceriyor: adresKonumIceriyor, telefonDuzenle: telefonDuzenle,
     ilKoduEkleGuncelle: ilKoduEkleGuncelle,
     ilKoduSil: ilKoduSil,
     musteriIdIleBul: musteriIdIleBul,

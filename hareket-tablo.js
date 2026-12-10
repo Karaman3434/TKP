@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.10.12.26-12:36.1814
-  (önceki: TKP.10.12.26-12:36.1814)
+  hareket-tablo.js — TKP.10.12.26-14:12.1816
+  (önceki: TKP.10.12.26-14:12.1816)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -456,7 +456,12 @@ var HareketTablo = (function(){
     var sehirEk = "";
     // 06.12.2026 (Abdullah onayı — birleşik form taslağı): ilçe-il fatura adresinin sonunda KALIN ve "İLÇE - İL" biçiminde.
     var ilceIl = [musteri.sehir, musteri.il].filter(function(x){ return x && String(x).trim(); }).map(function(x){ return String(x).trim().toLocaleUpperCase("tr-TR"); }).join(" - ");
-    if(ilceIl) sehirEk = ", <b class='cb-ilce-il'>" + htmlEsc(ilceIl) + "</b>";
+    // 10.12.2026: adres zaten ilçe/il ile bitiyorsa (eski kayıtlar) tekrar eklenmez.
+    var adresKonumlu = !!(faturaAdr && typeof CustomerData !== "undefined" && CustomerData.adresKonumIceriyor && CustomerData.adresKonumIceriyor(faturaAdr, musteri));
+    if(ilceIl && !adresKonumlu) sehirEk = ", <b class='cb-ilce-il'>" + htmlEsc(ilceIl) + "</b>";
+    // ADRES/KONUM KURALI (10.12.2026, Abdullah onayı): dışarı giden belgede ilçe-il fatura adresinin sonunda;
+    // isim altında TEKRAR yazılmaz. Fatura adresi yoksa ilçe-il isim altında kalır (konum bilgisi kaybolmasın).
+    var konumIsimAltinda = !(faturaAdr && String(faturaAdr).trim() && (ilceIl || adresKonumlu));
     // TEK MÜŞTERİ İSMİ TASARIMI (15.10.2026, Abdullah'ın bildirdiği hata):
     // burada eskiden kendi başına çıplak "• İsim" satırı (.ck-isim-satir)
     // üretiliyordu — Cari Bilgi/Sepet'te kullanılan kutulu (kod+isim+ilçe/il)
@@ -470,7 +475,7 @@ var HareketTablo = (function(){
     // koduGizle=true (Mail/WhatsApp görseli) → cari kodu yok ve etkileşim tuşları (kopyala) basılmaz.
     var etkilesim = !koduGizle;
     var isimHtml = (typeof MusteriSeridi !== "undefined")
-      ? MusteriSeridi.html(musteri, {koduGizle: koduGizle, islemTablosu: !!islemTablosu, ustKod: ustKod})
+      ? MusteriSeridi.html(musteri, {koduGizle: koduGizle, islemTablosu: !!islemTablosu, ustKod: ustKod, konumGizle: !konumIsimAltinda})
       : "<div class='ck-isim-satir'><b class='ck-isim-nokta'>•</b> " + htmlEsc(musteri.ad) + "</div>";
     var ikonVarMi = (typeof IkonSvg !== "undefined");
     function ik(ad, sinif){ return "<span class='" + sinif + "' aria-hidden='true'>" + (ikonVarMi ? IkonSvg.svg(ad) : "") + "</span>"; }

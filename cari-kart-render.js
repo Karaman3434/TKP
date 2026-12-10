@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.10.12.26-09:35.1808
+  cari-kart-render.js — TKP.10.12.26-14:12.1816
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -131,7 +131,7 @@ function kayitBaslik(tip, kayit){
   if(tip === "not") return kayit.baslik || "Not";
   return kayit.etiket || TIP_META[tip].baslik;
 }
-function kayitAltMetin(tip, kayit){
+function kayitAltMetin(tip, kayit, konumEkle){
   if(tip === "yetkili") return [kayit.gorev, kayit.telefon, kayit.eposta].filter(Boolean).join(" · ");
   if(tip === "not") return kayit.metin || "";
   var adres = kayit.adres || "";
@@ -142,8 +142,12 @@ function kayitAltMetin(tip, kayit){
   // bir ilçe/ildedir (örn. fatura İstanbul'da, teslimat Erzurum'da) — bu
   // yüzden şehir artık SADECE fatura adresine ekleniyor, teslimat adresi
   // ne yazıldıysa AYNEN öyle gösteriliyor.
-  var sehir = (tip === "fatura" && musteriVerisi) ? (musteriVerisi.sehir || "") : "";
-  return sehir && adres ? (adres + ", " + sehir) : adres;
+  // 10.12.2026 (Abdullah onayı — adres/konum kuralı): program içinde ilçe-il yalnız müşteri isminin altında;
+  // fatura adresine yalnız KOPYALARKEN (konumEkle) eklenir — yapıştırılan adres tam olsun.
+  if(!konumEkle || tip !== "fatura" || !musteriVerisi || !adres) return adres;
+  var sehir = (typeof CustomerData !== "undefined" && CustomerData.konumMetni) ? CustomerData.konumMetni(musteriVerisi, " - ") : (musteriVerisi.sehir || "");
+  if(!sehir || (typeof CustomerData !== "undefined" && CustomerData.adresKonumIceriyor && CustomerData.adresKonumIceriyor(adres, musteriVerisi))) return adres;
+  return adres + ", " + sehir;
 }
 
 // İŞLEM İÇİN SEÇİM (WG.090926.196): birden fazla fatura adresi/teslimat
@@ -381,7 +385,7 @@ function anaSayfayiRenderEt(){
 function ckKopyala(){
   var m = musteriVerisi; if(!m) return;
   var liste = kayitlariGetir(m, "fatura"); if(!liste.length) return;
-  var metin = kayitAltMetin("fatura", liste[Math.min(secimler.fatura, liste.length - 1)]);
+  var metin = kayitAltMetin("fatura", liste[Math.min(secimler.fatura, liste.length - 1)], true);
   function bitti(){ toastGoster("Adres kopyalandı"); }
   try{
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(metin).then(bitti, function(){ ckKopyalaYedek(metin, bitti); }); return; }

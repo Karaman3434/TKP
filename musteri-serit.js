@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.10.12.26-09:35.1808
+  musteri-serit.js — TKP.10.12.26-14:12.1816
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -44,7 +44,7 @@ var MusteriSeridi = (function(){
   function html(musteri, opts){
     if(!musteri) return "";
     opts = opts || {};
-    return kart(musteri, {koduGizle: opts.koduGizle, ok: !!opts.islemTablosu, tikla: !!opts.islemTablosu, ustKod: opts.ustKod});
+    return kart(musteri, {koduGizle: opts.koduGizle, ok: !!opts.islemTablosu, tikla: !!opts.islemTablosu, ustKod: opts.ustKod, konumGizle: !!opts.konumGizle});
   }
 
   // ================================================================ YENİ MÜŞTERİ ŞERİDİ KARTI (02.12.2026, Abdullah'ın fotoğraflı tasarımı)
@@ -138,6 +138,7 @@ var MusteriSeridi = (function(){
       ? CustomerData.konumMetni(musteri)
       : [musteri.sehir, musteri.il].filter(Boolean).join(" / ");
     konum = String(konum || "").replace(/\s*\/\s*/g, " - ").toLocaleUpperCase("tr-TR");   // fotoğraftaki biçim: "İLÇE - İL"
+    if(opts.konumGizle) konum = "";   // 10.12.2026: işlem formu tablosunda ilçe-il fatura adresinin sonunda (hareket-tablo.js)
     // ustKod verilmişse (metin, boş da olabilir) AÇIK değerdir (Gönder önizlemesi / Mail PNG); verilmemişse müşteri kaydındaki engomuKod
     // yalnız program içi şeritlerde (koduGizle değilken) gösterilir — Mail/WhatsApp görseline kendiliğinden girmez.
     var acikKod = (opts.ustKod !== undefined && opts.ustKod !== null);
