@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.10.12.26-08:48.1806
+  cart-render.js — TKP.10.12.26-12:23.1813
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1553,6 +1553,7 @@ function musterisizTabloGonder(kanal, kopya){
         h2cAyar.height = tuvalY;
         h2cAyar.onclone = function(d){ var k = d.getElementById("musterisizOnizlemeTablo"); if(k) gorselDikeyOrtala(k, tuvalY); };
       }
+      if(typeof HareketTablo !== "undefined" && HareketTablo.teslimatKenariCiz) HareketTablo.teslimatKenariCiz(alan);
       html2canvas(alan, h2cAyar).then(function(canvas){
         yakalamaBoslugunuGeriAl();
         canvas.toBlob(function(blob){
