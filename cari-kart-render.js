@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.10.12.26-14:12.1816
+  cari-kart-render.js — TKP.10.12.26-14:17.1817
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -131,6 +131,14 @@ function kayitBaslik(tip, kayit){
   if(tip === "not") return kayit.baslik || "Not";
   return kayit.etiket || TIP_META[tip].baslik;
 }
+// Fatura adresi HTML: adres + ", <b>İLÇE - İL</b>" (adres zaten içeriyorsa eklenmez).
+function faturaAdresHtml(kayit){
+  var adres = kayit.adres || "";
+  if(!adres || !musteriVerisi || typeof CustomerData === "undefined" || !CustomerData.konumEtiket) return escapeText(adres);
+  var k = CustomerData.konumEtiket(musteriVerisi);
+  if(!k || (CustomerData.adresKonumIceriyor && CustomerData.adresKonumIceriyor(adres, musteriVerisi))) return escapeText(adres);
+  return escapeText(adres) + ", <b class='ckp-ilce-il'>" + escapeText(k) + "</b>";
+}
 function kayitAltMetin(tip, kayit, konumEkle){
   if(tip === "yetkili") return [kayit.gorev, kayit.telefon, kayit.eposta].filter(Boolean).join(" · ");
   if(tip === "not") return kayit.metin || "";
@@ -142,9 +150,9 @@ function kayitAltMetin(tip, kayit, konumEkle){
   // bir ilçe/ildedir (örn. fatura İstanbul'da, teslimat Erzurum'da) — bu
   // yüzden şehir artık SADECE fatura adresine ekleniyor, teslimat adresi
   // ne yazıldıysa AYNEN öyle gösteriliyor.
-  // 10.12.2026 (Abdullah onayı — adres/konum kuralı): program içinde ilçe-il yalnız müşteri isminin altında;
-  // fatura adresine yalnız KOPYALARKEN (konumEkle) eklenir — yapıştırılan adres tam olsun.
-  if(!konumEkle || tip !== "fatura" || !musteriVerisi || !adres) return adres;
+  // 10.12.2026 (Abdullah isteği — 2. tur): çoklu müşteri listelerinde ilçe-il isim altında; müşteri SEÇİLDİKTEN
+  // sonra (Cari Kart, işlem tablosu) ilçe-il fatura açık adresinin sonunda, isim altında tekrar yazılmaz.
+  if(tip !== "fatura" || !musteriVerisi || !adres) return adres;
   var sehir = (typeof CustomerData !== "undefined" && CustomerData.konumMetni) ? CustomerData.konumMetni(musteriVerisi, " - ") : (musteriVerisi.sehir || "");
   if(!sehir || (typeof CustomerData !== "undefined" && CustomerData.adresKonumIceriyor && CustomerData.adresKonumIceriyor(adres, musteriVerisi))) return adres;
   return adres + ", " + sehir;
@@ -252,7 +260,7 @@ function ckUstCiz(m){
       + "<span class='ckp-kt-metin'><span class='ckp-kt-et'>" + et + "</span><span class='ckp-kt-de" + (String(de).length > 8 ? " ckp-kt-de--uzun" : "") + "'>" + escapeText(de) + "</span></span></div>";
   }
   el.innerHTML =
-      (typeof MusteriSeridi !== "undefined" ? MusteriSeridi.kart(m, {tikla: ckDuzenlenebilirMi()}) : "")
+      (typeof MusteriSeridi !== "undefined" ? MusteriSeridi.kart(m, {tikla: ckDuzenlenebilirMi(), konumGizle: kayitlariGetir(m, "fatura").length > 0}) : "")
     + "<div class='ckp-kosul'>" + kutu("vade", "vade", "VADE", d.vade) + kutu("fatura", "fatura", "FATURA", d.fatura) + kutu("kargo", "kargo", "KARGO", d.kargo) + "</div>"
     + ckEakHtml(m);
 }
@@ -317,7 +325,7 @@ function ckFaturaHtml(m){
   var detay = ckDurum.detay.fatura ? " ckp-detay" : "";
   var govde, sr = {gizli:0, acik:false};
   if(!liste.length) govde = ckBos("Henüz fatura adresi eklenmemiş.");
-  else if(liste.length === 1) govde = "<div class='ckp-adres" + detay + "' data-ck='daha' data-tip='fatura'>" + escapeText(kayitAltMetin("fatura", liste[0])) + "</div>";
+  else if(liste.length === 1) govde = "<div class='ckp-adres" + detay + "' data-ck='daha' data-tip='fatura'>" + faturaAdresHtml(liste[0]) + "</div>";
   else { sr = ckSatirlar("fatura", liste, function(i){ return secimler.fatura === i; }); govde = sr.html; }
   var ek = "";
   var tel = (m.telefon || "").trim(), ep = (m.eposta || "").trim();
@@ -338,7 +346,7 @@ function ckSatirHtml(tip, k, i, seciliMi, detay){
     sag = seciliMi ? "<span class='ckp-aktif" + (sira === 0 ? "" : " ckp-aktif--hafif") + "'>" + (sira === 0 ? "Ana Yetkili" : "Seçili ✓") + "</span>" : "<span class='ckp-btn'>Seç</span>";
   }else{
     var bas = kayitBaslik(tip, k);
-    metin = "<div class='ckp-baslik'>" + escapeText(bas) + "</div><div class='ckp-alt'>" + escapeText(kayitAltMetin(tip, k)) + "</div>";
+    metin = "<div class='ckp-baslik'>" + escapeText(bas) + "</div><div class='ckp-alt'>" + (tip === "fatura" ? faturaAdresHtml(k) : escapeText(kayitAltMetin(tip, k))) + "</div>";
     sag = seciliMi ? "<span class='ckp-aktif'>Aktif</span>" : "<span class='ckp-btn'>Seç</span>";
   }
   return "<div class='ckp-satir" + detay + (seciliMi ? " ckp-satir--secili" : "") + "' data-ck='sec' data-tip='" + tip + "' data-i='" + i + "'>"

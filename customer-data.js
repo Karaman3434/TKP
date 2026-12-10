@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.10.12.26-14:12.1816
+  customer-data.js — TKP.10.12.26-14:17.1817
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -557,6 +557,11 @@ var CustomerData = (function(){
       else if(x.t === "ilce" || x.t === "bilinmez") ilceK.push(x.w);
     });
     return {adres: yeni, ilce: basHarfBuyuk(ilceK.join(" ").replace(/[.:]+$/, "")), il: il, ayiklandi: true};
+  }
+  // LİSTE KONUM ETİKETİ (10.12.2026, Abdullah isteği): çoklu müşteri listelerinde (Müşteriler, Son İşlemler,
+  // menü araması) isim altında tek biçim — "AKÇAABAT - TRABZON". m: müşteri kaydı ya da {id, sehir, il}.
+  function konumEtiket(m){
+    return String(konumMetni(m, " - ") || "").replace(/\s*\/\s*/g, " - ").replace(/\s+/g, " ").trim().toLocaleUpperCase("tr-TR");
   }
   // Müşterinin kayıtlı ilçe/il bilgisini {ilce, il} olarak verir (sehir alanı "Akçaabat - Trabzon" gibi tek kutu olabilir).
   function musteriKonumu(m){
@@ -1123,7 +1128,7 @@ var CustomerData = (function(){
     musteriIdIleBul: musteriIdIleBul,
     kayitMusteriyeAitMi: kayitMusteriyeAitMi,
     sehirBul: sehirBul,
-    konumMetni: konumMetni,
+    konumMetni: konumMetni, konumEtiket: konumEtiket,
     konumTekKutuMetni: konumTekKutuMetni,
     ziyaretHatirlatmalari: ziyaretHatirlatmalari,
     ziyaretEkle: ziyaretEkle,

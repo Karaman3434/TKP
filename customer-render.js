@@ -1,5 +1,5 @@
 /*
-  customer-render.js — TKP.08.12.26-16:07.1789
+  customer-render.js — TKP.10.12.26-14:17.1817
   GÜNCELLEME (27.10.2026, Abdullah onayı — ana sayfa mini arama özelliği):
   "?musteriAc=<id-veya-ad>" parametresiyle buraya gelinirse, ilgili müşteri
   bulunup GERÇEK hızlı pencere (hizliPencereyiAc) otomatik açılır — bkz.
@@ -43,7 +43,7 @@ function cmAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(cmAbkModulYukleniyor) return;
   cmAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.10.12.26-14:12.1816";
+  s.src = "acik-belge-kontrol.js?v=TKP.10.12.26-14:17.1817";
   s.onload = function(){
     cmAbkModulYukleniyor = false;
     cmAbkModulBekleyenler.forEach(function(fn){ fn(); });
@@ -225,13 +225,15 @@ function listeyiCiz(){
     }
     bos.hidden = true;
 
+    var KONUM_PIN = (typeof IkonSvg !== "undefined") ? "<span class='musteri-konum-ik' aria-hidden='true'>" + IkonSvg.svg("pin") + "</span>" : "";
     kapsayici.innerHTML = "<div class='musteri-liste-kutu'>" + sonuclar.map(function(m, i){
       var islem = sonIslemBilgisi(m);
       var serit = islem ? (MUSTERI_TIP_ROZET[islem.tip].fg) : "#c3cad4";
       return "<div class='musteri-karti' data-i='" + i + "' style='border-left-color:" + serit + ";'>"
         + "<div class='musteri-kod-h'>" + htmlEsc(m.id||"—") + "</div>"
-        + "<div class='musteri-firma-h'>" + htmlEsc(m.ad||"") + "</div>"
-        + "<div class='musteri-konum-h'>" + htmlEsc(CustomerData.konumMetni(m)) + "</div>"
+        // 10.12.2026 (Abdullah isteği): ilçe-il ayrı sütunda değil, isim altında "📍 İLÇE - İL".
+        + "<div class='musteri-metin-h'><div class='musteri-firma-h'>" + htmlEsc(m.ad||"") + "</div>"
+        + (CustomerData.konumEtiket(m) ? "<div class='musteri-konum-alt'>" + KONUM_PIN + htmlEsc(CustomerData.konumEtiket(m)) + "</div>" : "") + "</div>"
         + musteriRozetHTML(islem)
         + "<div class='musteri-tarih-h'>" + (islem ? tarihFormatlaKisaYil(islem.ts) : "—") + "</div>"
         + "<div class='musteri-ok-h'>" + MUSTERI_OK_HTML + "</div>"

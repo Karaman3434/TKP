@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.10.12.26-08:48.1806
+  islem-liste.js — TKP.10.12.26-14:17.1817
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -198,6 +198,14 @@ var IslemListesi = (function(){
       ? ((k.transactionCustomerInfo.musteriKodu||k.musteriId) ? "<b class='mk-kod'>" + htmlEsc(k.transactionCustomerInfo.musteriKodu||k.musteriId) + "</b> " : "") + htmlEsc(k.transactionCustomerInfo.musteriAdi)
       : (typeof CustomerData !== "undefined" && CustomerData.kodAdHtml ? CustomerData.kodAdHtml(k.musteriId, k.musteri) : htmlEsc(k.musteri||""));
     var konum = k.transactionCustomerInfo ? [k.transactionCustomerInfo.ilce,k.transactionCustomerInfo.sehir].filter(Boolean).join(" / ") : (k.sehir||"");
+    // 10.12.2026 (Abdullah isteği): ilçe-il isim ALTINDA, kesilmeden, "İLÇE - İL" biçiminde; cari kaydı varsa güncel bilgisi.
+    try{
+      if(typeof CustomerData !== "undefined" && CustomerData.konumEtiket){
+        var cm = k.musteriId && CustomerData.musteriIdIleBul ? CustomerData.musteriIdIleBul(k.musteriId) : null;
+        konum = cm ? (CustomerData.konumEtiket(cm) || konum) : konum;
+      }
+    }catch(e){}
+    konum = String(konum || "").replace(/\s*\/\s*/g, " - ").toLocaleUpperCase("tr-TR");
     var euro;
     if(k._beklemede) euro = "<b class='sr-kv-yazi'>⏳ " + TipEtiket.kisa.stok + "</b>";
     else euro = k._tutar > 0 ? "<b>" + fmt(k._tutar) + " €</b>" : "<b class='sr-kv-yok'>—</b>";
@@ -206,7 +214,8 @@ var IslemListesi = (function(){
     return "<div class='sr-satir sr-kart" + (k._beklemede ? " sr-satir--beklemede" : "") + (kacanMi ? " sr-kart--kacan" : "") + "' data-i='" + i + "'>"
       + "<div class='sr-tur' style='background:" + kutuRenk + ";'>" + (kacanMi ? "KAÇTI<small>" + htmlEsc(m.k) + "</small>" : htmlEsc(m.k) + "<small>" + m.ad + "</small>") + "</div>"
       + "<div class='sr-govde'>"
-      +   "<div class='sr-ad-satir'><span class='sr-firma-h'>" + musteri + "</span>" + (konum ? "<span class='sr-konum-h'>" + htmlEsc(konum) + "</span>" : "") + "</div>"
+      +   "<div class='sr-ad-satir'><span class='sr-firma-h'>" + musteri + "</span></div>"
+      +   (konum ? "<div class='sr-konum-alt'>" + ((typeof IkonSvg !== "undefined") ? "<span class='sr-konum-ik' aria-hidden='true'>" + IkonSvg.svg("pin") + "</span>" : "") + htmlEsc(konum) + "</div>" : "")
       +   "<div class='sr-kutular'>"
       +     "<div class='sr-kv sr-kv--eur'><span>EURO</span><div class='sr-tutar-h'>" + euro + "</div></div>"
       +     "<div class='sr-kv sr-kv--tl'><span>TL</span>" + (tl > 0 ? "<b>" + Math.round(tl).toLocaleString("tr-TR") + " TL</b>" : "<b class='sr-kv-yok'>—</b>") + "</div>"
