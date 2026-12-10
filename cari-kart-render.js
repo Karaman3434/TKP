@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.10.12.26-00:21.1804
+  cari-kart-render.js — TKP.10.12.26-09:35.1808
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -249,7 +249,19 @@ function ckUstCiz(m){
   }
   el.innerHTML =
       (typeof MusteriSeridi !== "undefined" ? MusteriSeridi.kart(m, {tikla: ckDuzenlenebilirMi()}) : "")
-    + "<div class='ckp-kosul'>" + kutu("vade", "vade", "VADE", d.vade) + kutu("fatura", "fatura", "FATURA", d.fatura) + kutu("kargo", "kargo", "KARGO", d.kargo) + "</div>";
+    + "<div class='ckp-kosul'>" + kutu("vade", "vade", "VADE", d.vade) + kutu("fatura", "fatura", "FATURA", d.fatura) + kutu("kargo", "kargo", "KARGO", d.kargo) + "</div>"
+    + ckEakHtml(m);
+}
+// ENGOMO-ABAS KODU (10.12.2026, Abdullah'ın isteği): müşteriye daha önce girilmişse Cari Kart'ta açıkça görünür (salt okunur).
+// Kod yalnız Gönder / Mail önizlemesindeki panelden girilir/değiştirilir (bkz. send-render.js mailEngomuPaneliHtml).
+function ckEakHtml(m){
+  var kod = "";
+  try{
+    var g = (m && m.id && typeof CustomerData !== "undefined" && CustomerData.musteriIdIleBul) ? CustomerData.musteriIdIleBul(m.id) : null;
+    kod = String(((g || m) || {}).engomuKod || "").trim();
+  }catch(e){ kod = String((m && m.engomuKod) || "").trim(); }
+  if(!kod) return "";
+  return "<div class='ckp-eak'><span class='ckp-eak-et'>ENGOMO-ABAS KODU</span><span class='ckp-eak-de'>" + escapeText(kod) + "</span></div>";
 }
 
 // Başlıktaki kalem: BİM'de ilgili sekmeyi açar (düzenle / sil / ekle orada). Akıştan ya da sepetten gelince görünmez.
