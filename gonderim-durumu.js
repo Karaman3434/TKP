@@ -1,15 +1,16 @@
-/* gonderim-durumu.js — TKP.10.12.26-08:42.1806
+/* gonderim-durumu.js — TKP.10.12.26-08:48.1806
    GÖNDERİM DURUMU (10.12.2026, Abdullah onayı — "mk3" taslağı): Mail/WhatsApp ile gönderilmemiş bir kayıt için
    kullanıcının SEÇTİĞİ durum. Program kendiliğinden rozet koymaz (müşteri merkeze kendisi mail atmış olabilir).
    Arşiv kaydında alan: gonderimDurumu = "musteri" | "zincir" | "bekliyor" (yoksa rozet yok).
    Kayıtta `kanal` varsa (gerçekten gönderilmiş) rozet yerine kanal gösterilir — bkz. islem-liste.js yeniRotaHTML.
-   Kullananlar: islem-liste.js (rozet), belge-render.js (İşlem Ayrıntı › Gönderim durumu), send-render.js (Kaydet).
+   Kullananlar: islem-liste.js (rozet); Kaydet'e basınca sorulur — cart-render.js (Sepet Kaydet) ve send-render.js (Gönder sayfası Kaydet).
+   10.12.2026 (Abdullah'ın isteği): İşlem Ayrıntı'daki "Gönderim durumu" satırı kaldırıldı; "Gönderilmedi" adı "Beklemede" oldu.
    Pencere görünümü islem-pencere.js / islem-pencere-style.css (tek kaynak). */
 var GonderimDurumu = (function(){
   var SECENEK = {
     musteri:  {baslik:"Müşteri kendi onayladı", alt:"Müşteri merkeze doğrudan mail attı", rozet:"MÜŞTERİ ONAYLADI", ik:"tik", sinif:"mus"},
     zincir:   {baslik:"Zincir mail ile onay", alt:"Onay mevcut mail zincirinde verildi", rozet:"ZİNCİR MAİL ONAYI", ik:"temas", sinif:"zin"},
-    bekliyor: {baslik:"Gönderilmedi", alt:"Henüz gönderilmedi — hatırlatma rozeti", rozet:"GÖNDERİLMEDİ", ik:"gonder", sinif:"gnd"}
+    bekliyor: {baslik:"Beklemede", alt:"Sonra gönderilecek — hatırlatma rozeti", rozet:"BEKLEMEDE", ik:"gonder", sinif:"gnd"}
   };
   var SIRA = ["musteri", "zincir", "bekliyor"];
   function ik(ad){ return (typeof IkonSvg !== "undefined") ? IkonSvg.svg(ad) : ""; }
@@ -37,7 +38,7 @@ var GonderimDurumu = (function(){
       var s = SECENEK[d];
       return "<button type='button' class='acilir-menu-oge acilir-menu-oge--gd-" + s.sinif + (o.secili === d ? " gd-secili" : "") + "' data-gd='" + d + "'>"
         + IslemPencere.satirHtml(s.ik, s.baslik, s.alt) + "</button>";
-    }).join("") + "<div class='ip-ipucu'>" + (o.ipucu || "Seçim listelerde rozet olarak görünür. Mail/WhatsApp ile gönderilince rozet yerine kanal yazar.") + "</div>";
+    }).join("") + "<div class='ip-ipucu'>" + (o.ipucu || "Mail/WhatsApp göndermeden kaydediyorsun — nedenini seç. Listelerde rozet olarak görünür.") + "</div>";
     z.appendChild(p);
     // Açık bir işlem penceresi varsa (ör. Belge Önizleme › İşlem Ayrıntı) AYNI katmanda, onun hemen ardına
     // eklenir ki üstünde açılsın ve alttakini tamamen örtsün (İlerlet seçimiyle aynı davranış).
@@ -60,7 +61,7 @@ var GonderimDurumu = (function(){
         if(typeof o.sec === "function") o.sec(d);
       };
     });
-    IslemPencere.hazirla(p, {baslik:"Gönderim Durumu", ikon:"tik", serit:o.serit || null, kapat:vazgec});
+    IslemPencere.hazirla(p, {baslik:o.baslik || "Neden göndermeden?", ikon:"tik", serit:o.serit || null, kapat:vazgec});
     var altP = acik ? acik.querySelector(".ip-pencere") : null;
     if(altP) p.style.minHeight = altP.offsetHeight + "px";
   }

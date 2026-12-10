@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.10.12.26-08:42.1806
+  islem-liste.js — TKP.10.12.26-08:48.1806
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -183,7 +183,7 @@ var IslemListesi = (function(){
       h += "<span class='sr-ro'>·</span><span class='sr-kanal'><i style='background:" + KANAL_RENK[k.kanal] + ";'>" + KANAL_HARF[k.kanal] + "</i>" + KANAL_AD[k.kanal] + "</span>";
     }
     // GÖNDERİM DURUMU ROZETİ (10.12.2026, Abdullah onayı): gönderilmemiş (kanal yok) kayıtta kullanıcının seçtiği durum —
-    // Müşteri onayladı / Zincir mail onayı / Gönderilmedi. Seçilmemişse rozet yok. Bkz. gonderim-durumu.js
+    // Müşteri onayladı / Zincir mail onayı / Beklemede. Seçilmemişse rozet yok. Bkz. gonderim-durumu.js
     else if(!kacanMi && typeof GonderimDurumu !== "undefined"){
       var gdRozet = GonderimDurumu.rozetHtml(k);
       if(gdRozet) h += "<span class='sr-ro'>·</span>" + gdRozet;

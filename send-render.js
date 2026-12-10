@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.10.12.26-08:42.1806
+  send-render.js — TKP.10.12.26-08:48.1806
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -862,7 +862,7 @@ function mailKonuOlustur(){
 // Mail önizlemesindeki Kaydet: zaten arşivlenmiş işlem kaydını,
 // mail/WhatsApp gönderimi olmadan tamamlar. Arşiv kaydına dokunmaz.
 // KAYDET → GÖNDERİM DURUMU (10.12.2026, Abdullah onayı): göndermeden kaydederken önce durum sorulur
-// (Müşteri kendi onayladı / Zincir mail ile onay / Gönderilmedi) ve kayda gonderimDurumu olarak yazılır;
+// (Müşteri kendi onayladı / Zincir mail ile onay / Beklemede) ve kayda gonderimDurumu olarak yazılır;
 // listelerde rozet olarak görünür. Pencere dışına dokunmak / ✕ vazgeçer (sayfada kalınır).
 function sendIslemiKaydet(){
   var kayit=sonKaydedilenBelge&&sonKaydedilenBelge.kayit;
@@ -872,9 +872,8 @@ function sendIslemiKaydet(){
   if(overlay) overlay.hidden=true;
   var tip=(typeof gonderBaglam!=="undefined" && gonderBaglam && gonderBaglam.tip) || kayit.tip || kayit.mod;
   GonderimDurumu.sec({
-    secili: kayit.gonderimDurumu || "bekliyor",
+    secili: kayit.gonderimDurumu || "",
     serit: {ust:((typeof TipEtiket!=="undefined" && TipEtiket.uzun[tip]) || "Belge") + (kayit.kod ? " · " + kayit.kod : ""), alt:(sonKaydedilenBelge.musteri && sonKaydedilenBelge.musteri.ad) || kayit.musteri || ""},
-    ipucu: "Mail/WhatsApp göndermeden kaydediyorsun — durumu seç. Listelerde rozet olarak görünür.",
     sec: function(d){
       SendData.alanlariGuncelle(tip, kayit.ts, {gonderimDurumu:d}, function(ok, err){
         if(!ok){ hataGoster("Gönderim durumu kaydedilemedi: " + (err && err.message ? err.message : "bilinmeyen hata")); return; }

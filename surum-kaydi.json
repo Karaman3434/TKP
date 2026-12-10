@@ -3,11 +3,11 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.10.12.26-08:42.1806",
-    "timestamp": "2026-12-10T08:42:48+03:00",
-    "dateTime": "10.12.2026 08:42",
-    "title": "Gönderim durumu rozetleri, kayıtlı belgeyi Gönder kısayolu, tek Gönder ikonu",
-    "summary": "Belge Önizleme › İşlem Ayrıntı'ya 'Gönderim durumu' (Müşteri kendi onayladı / Zincir mail ile onay / Gönderilmedi) ve 'Gönder' (kayıtlı belgeyi yeni kayıt açmadan Mail/WhatsApp ekranına götürür) satırları eklendi. Seçilen durum Son İşlemler ve müşteri işlem listelerinde rozet olarak görünür; gönderilmiş kayıtta rozet yerine kanal yazar. Gönder sayfasında Kaydet'e basınca durum sorulur. Gönder her yerde kağıt uçak ikonu; İlerlet ikonu çift ok (») oldu.",
+    "id": "TKP.10.12.26-08:48.1806",
+    "timestamp": "2026-12-10T08:49:03+03:00",
+    "dateTime": "10.12.2026 08:49",
+    "title": "Kaydet'te 'neden göndermeden?' penceresi, durum rozetleri, Gönder kısayolu, tek Gönder ikonu",
+    "summary": "Sepet (Ürün Bul / Hesapla) ve Gönder sayfasında Kaydet'e basınca 'Neden göndermeden?' penceresi açılır: Müşteri kendi onayladı / Zincir mail ile onay / Beklemede. Seçim kayda gonderimDurumu olarak yazılır ve Son İşlemler / müşteri işlem listelerinde rozet olarak görünür; gönderilmiş kayıtta rozet yerine kanal yazar. Belge Önizleme › İşlem Ayrıntı'ya 'Gönder' (kayıtlı belgeyi yeni kayıt açmadan Mail/WhatsApp ekranına götürür) satırı eklendi. Gönder her yerde kağıt uçak ikonu; İlerlet ikonu çift ok (») oldu.",
     "changedFiles": [
       "avans-takibi.html",
       "avans-toplam.html",
@@ -18,6 +18,7 @@
       "belge-render.js",
       "bildirimler.html",
       "calc.html",
+      "cart-render.js",
       "cart.html",
       "cihaz-kullanici.html",
       "customer-add.html",
@@ -59,17 +60,17 @@
       "yillik-km-odeme.html",
       "ziyaret.html"
     ],
-    "version": "TKP.10.12.26-08:42.1806",
-    "date": "10.12.2026 08:42",
+    "version": "TKP.10.12.26-08:48.1806",
+    "date": "10.12.2026 08:49",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
     {
-      "id": "TKP.10.12.26-08:42.1806",
-      "timestamp": "2026-12-10T08:42:48+03:00",
-      "dateTime": "10.12.2026 08:42",
-      "title": "Gönderim durumu rozetleri, kayıtlı belgeyi Gönder kısayolu, tek Gönder ikonu",
-      "summary": "Belge Önizleme › İşlem Ayrıntı'ya 'Gönderim durumu' (Müşteri kendi onayladı / Zincir mail ile onay / Gönderilmedi) ve 'Gönder' (kayıtlı belgeyi yeni kayıt açmadan Mail/WhatsApp ekranına götürür) satırları eklendi. Seçilen durum Son İşlemler ve müşteri işlem listelerinde rozet olarak görünür; gönderilmiş kayıtta rozet yerine kanal yazar. Gönder sayfasında Kaydet'e basınca durum sorulur. Gönder her yerde kağıt uçak ikonu; İlerlet ikonu çift ok (») oldu.",
+      "id": "TKP.10.12.26-08:48.1806",
+      "timestamp": "2026-12-10T08:49:03+03:00",
+      "dateTime": "10.12.2026 08:49",
+      "title": "Kaydet'te 'neden göndermeden?' penceresi, durum rozetleri, Gönder kısayolu, tek Gönder ikonu",
+      "summary": "Sepet (Ürün Bul / Hesapla) ve Gönder sayfasında Kaydet'e basınca 'Neden göndermeden?' penceresi açılır: Müşteri kendi onayladı / Zincir mail ile onay / Beklemede. Seçim kayda gonderimDurumu olarak yazılır ve Son İşlemler / müşteri işlem listelerinde rozet olarak görünür; gönderilmiş kayıtta rozet yerine kanal yazar. Belge Önizleme › İşlem Ayrıntı'ya 'Gönder' (kayıtlı belgeyi yeni kayıt açmadan Mail/WhatsApp ekranına götürür) satırı eklendi. Gönder her yerde kağıt uçak ikonu; İlerlet ikonu çift ok (») oldu.",
       "changedFiles": [
         "avans-takibi.html",
         "avans-toplam.html",
@@ -80,6 +81,7 @@
         "belge-render.js",
         "bildirimler.html",
         "calc.html",
+        "cart-render.js",
         "cart.html",
         "cihaz-kullanici.html",
         "customer-add.html",

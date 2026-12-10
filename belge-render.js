@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.10.12.26-08:42.1806
+  belge-render.js — TKP.10.12.26-08:48.1806
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -1000,17 +1000,7 @@ document.addEventListener("DOMContentLoaded", function(){
     var t = document.getElementById("btnIslemlerAc");
     if(t) t.classList.remove("ub-ayrinti-secili");
   }
-  // GÖNDERİM DURUMU satırının alt yazısı (10.12.2026): gönderilmişse satır gizli (kanal zaten listede yazıyor).
-  function durumSatiriniGuncelle(){
-    var b = document.getElementById("msDurum");
-    if(!b || !sonCizilenKayit) return;
-    b.hidden = !!sonCizilenKayit.kanal;
-    var s = (typeof GonderimDurumu !== "undefined") ? GonderimDurumu.bilgi(sonCizilenKayit.gonderimDurumu) : null;
-    b.setAttribute("data-ip-alt", s ? ("Şu an: " + s.baslik + " — dokun, değiştir") : "Seçilmedi — dokun, seç");
-    b.removeAttribute("data-ip-hazir");
-  }
   function ayrintiAcilirAc(){
-    durumSatiriniGuncelle();
     IslemPencere.satirlariDoldur();
     // İkinci pencere, ilk İ menüsünü kapatmadan onun ÜSTÜNDE açılır.
     var sec = ReportsData.ilerletSecenekleri(sonCizilenKayit);
@@ -1039,27 +1029,6 @@ document.addEventListener("DOMContentLoaded", function(){
   document.getElementById("ilerletSecOverlay").addEventListener("click", function(ev){
     if(ev.target === this) acilirKapat("ilerletSecOverlay");
   });
-
-  // ---- GÖNDERİM DURUMU (10.12.2026, Abdullah onayı): Müşteri onayladı / Zincir mail onayı / Gönderilmedi.
-  // Kayda gonderimDurumu alanı yazılır; listeler (islem-liste.js) rozeti buradan gösterir.
-  document.getElementById("msDurum").onclick = function(){
-    if(!sonCizilenKayit || typeof GonderimDurumu === "undefined") return;
-    var k = sonCizilenKayit;
-    GonderimDurumu.sec({
-      secili: k.gonderimDurumu || "",
-      serit: ipSerit(),
-      sec: function(d){
-        try{
-          ReportsData.kaydiAlanGuncelle(k.tip, k.ts, {gonderimDurumu: d}, function(ok, err){
-            if(!ok){ hataGoster("Gönderim durumu kaydedilemedi: " + ((err && (err.message || err)) || "bilinmeyen hata")); return; }
-            k.gonderimDurumu = d;
-            durumSatiriniGuncelle();
-            IslemPencere.satirlariDoldur();
-          });
-        }catch(e){ hataGoster("Gönderim durumu kaydedilemedi: " + e.message); }
-      }
-    });
-  };
 
   // ---- GÖNDER (10.12.2026, Abdullah onayı): kayıtlı belgeyi YENİ KAYIT AÇMADAN gönderim sayfasına götürür.
   // send.html'in okuduğu bağlam (weiconv2_son_kaydedilen_belge) bu kayıttan kurulur; `kayit` gerçek arşiv kaydı
