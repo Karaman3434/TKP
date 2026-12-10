@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.04.12.26-18:16.1717
+  home-render.js — TKP.10.12.26-21:48.1820
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -146,7 +146,9 @@ function setText(id, deger){
   else console.warn("Element bulunamadı:", id);
 }
 
+// 10.12.2026 (Abdullah): resmi ve dini tatiller düşülür → "çalışma günü kaldı" (resmi-tatiller.js; arife 0,5).
 function isGunuKaldiHesapla(tarih){
+  if(typeof ResmiTatil !== "undefined") return ResmiTatil.sayiYaz(ResmiTatil.calismaGunuKaldi(tarih || new Date()));
   var d = tarih || new Date();
   var yil = d.getFullYear(), ay = d.getMonth();
   var ayinSonGunu = new Date(yil, ay+1, 0).getDate();

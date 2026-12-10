@@ -1,5 +1,5 @@
 /*
-  home-b-tasarim.css — TKP.04.12.26-19:06.1718
+  home-b-tasarim.css — TKP.10.12.26-21:48.1820
   04.12.2026 (Abdullah onayı — mockup B): YALNIZ görünüm. Üç bölüm:
    1) Tarih + EUR/USD kur paneli → artık tarih-panel-ortak.css (Ana Sayfa + Sepet ortak)
    2) Bugün / işlem / sipariş / temas şeridi (çizgi ikonlu, yuvarlak renkli ikon)
@@ -70,3 +70,6 @@ main.as-sayfa .ht-kalan-serit i svg {
 }
 main.as-sayfa .ht-kalan-serit b { font-size:19px; font-weight:900; line-height:1; font-variant-numeric:tabular-nums; }
 @media (max-width:400px) { main.as-sayfa .ht-kalan-serit { gap:7px; font-size:13.5px; } }
+/* 10.12.2026: "çalışma günü kaldı" metni uzadı — 360px telefonda tek satırda kalsın */
+main.as-sayfa .ht-kalan-serit span { white-space:nowrap; }
+@media (max-width:374px) { main.as-sayfa .ht-kalan-serit { gap:5px; font-size:12px; letter-spacing:-.1px; } main.as-sayfa .ht-kalan-serit b { font-size:17px; } }
