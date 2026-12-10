@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.10.12.26-08:48.1806
+  belge-render.js — TKP.10.12.26-11:02.1812
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -261,7 +261,9 @@ function belgeyiCiz(kayit, musteri){
       // turu): cariKutulariHtml artık musteri.telefon/eposta varsa Fatura
       // Adresi'nin altında gösteriyor — bu sayfa kendi sentetik {ad, sehir}
       // objesini geçtiği için bu iki alan da elle eklendi.
-      // NOT ALANI (19.10.2026, Abdullah onayı — "cari kart çerçeve" turu):
+      // NOT ALANI 10.12.2026'DAN BERİ İŞLEME ÖZEL (Abdullah): müşterinin Cari Kart notları burada gösterilmez;
+      // yalnız işlemin kendi notu (cari snapshot notu ve aşağıdaki 📝 mailNot kutusu) görünür.
+      // ESKİ — NOT ALANI (19.10.2026, Abdullah onayı — "cari kart çerçeve" turu):
       // aynı sentetik obje mantığıyla, Cari Kart'taki not da notlar/not
       // alanlarıyla buraya elle taşındı — artık Belge Önizleme'de de görünür.
       // TESLİMAT ADRESİ BOŞSA GİZLE (28.10.2026, Abdullah onayı — "her
@@ -275,7 +277,7 @@ function belgeyiCiz(kayit, musteri){
       // musteri.id doluysa basıyor (musteri-serit.js), koduGizle=false
       // olmasına rağmen kod bu yüzden hiç görünmüyordu. Artık gerçek
       // müşteri kaydındaki id (musteri.id) buraya da geçiriliyor.
-      + HareketTablo.cariKutulariHtml({id: (cariSnapshot&&cariSnapshot.musteriKodu)||((musteri&&musteri.id)||""), ad: (cariSnapshot&&cariSnapshot.musteriAdi)||kayit.musteri, sehir: (cariSnapshot&&cariSnapshot.ilce)||sehir, il: (cariSnapshot&&cariSnapshot.sehir)||((musteri&&musteri.il)||""), telefon: (musteri&&musteri.telefon)||"", eposta: (musteri&&musteri.eposta)||"", notlar: (musteri&&musteri.notlar)||[], not: (cariSnapshot&&cariSnapshot.not)||((musteri&&musteri.not)||"")}, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, yetkililer, false, true, false, null, true)
+      + HareketTablo.cariKutulariHtml({id: (cariSnapshot&&cariSnapshot.musteriKodu)||((musteri&&musteri.id)||""), ad: (cariSnapshot&&cariSnapshot.musteriAdi)||kayit.musteri, sehir: (cariSnapshot&&cariSnapshot.ilce)||sehir, il: (cariSnapshot&&cariSnapshot.sehir)||((musteri&&musteri.il)||""), telefon: (musteri&&musteri.telefon)||"", eposta: (musteri&&musteri.eposta)||"", notlar: [], not: (cariSnapshot&&cariSnapshot.not)||""}, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, yetkililer, false, true, false, null, true)
       + "</div>";
 
     // BAKİYE ÜRÜN BLOĞU — sadece bakiyede kalan ürün varsa gösterilir. Ana

@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.10.12.26-09:35.1808
+  send-render.js — TKP.10.12.26-11:02.1812
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -106,6 +106,15 @@ function mailNotunuKaydet(){
   });
 }
 
+// İŞLEM NOTU İŞLEME ÖZEL (10.12.2026, Abdullah: "bir sonraki işlemde bir önceki işlemin notu kalmamalı"):
+// müşterinin Cari Kart'taki kalıcı notları işlem tablosunda (Gönder önizlemesi, Mail/WhatsApp görseli) gösterilmez;
+// işleme ait not yalnız o kayda yazılan "📝 İşlem Notu" (mailNot) ile gösterilir ve her yeni işlem boş başlar.
+function islemMusterisi(m){
+  if(!m) return m;
+  var k = {}; for(var a in m){ if(Object.prototype.hasOwnProperty.call(m, a)) k[a] = m[a]; }
+  k.notlar = []; k.not = "";
+  return k;
+}
 function htmlEsc(s){
   return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }
@@ -430,7 +439,7 @@ function tamOnizlemeHtmlOlustur(musteri, sepet, tip, kur, kdv, kanal, kod){
     // turu, mockup üzerinden onaylandı): son parametre (true) teslimat
     // adresi girilmemişse bu canlı önizlemede de bloğu hiç göstermez; cari
     // kodu (koduGizle=false) eskisi gibi görünmeye devam eder.
-    musteriBlokHtml = HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, (kanal === "mail" || kanal === "whatsapp"), true, true, null, true, kanal !== "whatsapp" ? mailEngomuKodunuOku() : "");
+    musteriBlokHtml = HareketTablo.cariKutulariHtml(islemMusterisi(musteri), vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, (kanal === "mail" || kanal === "whatsapp"), true, true, null, true, kanal !== "whatsapp" ? mailEngomuKodunuOku() : "");
     // 15.11.2026 (Abdullah isteği): İşlem hareket etiketi + tarih/saat paneli
     // artık Gönder canlı önizlemesinde de (kanal yok) Mail önizleme ve maile
     // giden görselle AYNI: müşteri cari isminin ÜST satırında.
@@ -630,10 +639,10 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
       // Eski işlem paneli müşteri kartının altından kaldırılır.
       cariBaslikHtml = HareketTablo.islemHareketHtml(tip, tarihStr)
         + "<div class='belge-kart-ayrac'></div>"
-        + HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, true, true, true, null, true, mailEngomuKodunuOku());
+        + HareketTablo.cariKutulariHtml(islemMusterisi(musteri), vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, true, true, true, null, true, mailEngomuKodunuOku());
       cariGovdeHtml = "";
     } else {
-      cariBaslikHtml = HareketTablo.cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, true, true, true);
+      cariBaslikHtml = HareketTablo.cariKutulariHtml(islemMusterisi(musteri), vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, true, true, true);
       cariGovdeHtml = "<div class='belge-kart-ayrac'></div>"
         + "<div class='whatsapp-giden-hareket-baslik'>"
         + formBaslikHtml(tip, null, null)
