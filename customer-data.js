@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.08.12.26-13:34.1785
+  customer-data.js — TKP.10.12.26-09:35.1808
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -742,7 +742,7 @@ var CustomerData = (function(){
     }, geriBildir);
   }
 
-  // ENGOMO-ABBAS KODU (03.12.2026, Abdullah onayı): şirket sistemindeki müşteri kodu — müşteri kaydında SADECE bilgi olarak durur
+  // ENGOMO-ABAS KODU (03.12.2026, Abdullah onayı): şirket sistemindeki müşteri kodu — müşteri kaydında SADECE bilgi olarak durur
   // (alan: engomuKod). Filtre/sıralama/ilerleme hiçbir yerde bunu kullanmaz; yalnız Cari Kart'ta görünür ve Mail PNG'sine basılır.
   function musteriEngomuKodKaydet(musteriAd, kod, geriBildir, musteriId){
     guvenliYaz(function(tazeListe){

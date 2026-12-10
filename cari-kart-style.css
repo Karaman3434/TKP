@@ -1,4 +1,4 @@
-/* cari-kart-style.css — TKP.02.12.26-23:53.1678 */
+/* cari-kart-style.css — TKP.10.12.26-09:35.1808 */
 .cari-baslik-serit {
   background: #003a70;
   color: #ffffff;
@@ -827,6 +827,10 @@
 .ckp-yer-ik{flex:none;width:16px;height:16px;display:block}
 
 .ckp-kosul{display:grid;grid-template-columns:1.15fr .85fr 1.1fr;gap:6px;border:1.5px solid #1257c7;border-radius:14px;padding:6px;margin:0 0 8px}
+/* ENGOMO-ABAS KODU satırı (10.12.2026, Abdullah'ın isteği) — kod kayıtlıysa VADE/FATURA/KARGO kutularının altında, salt okunur */
+.ckp-eak{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 8px;padding:6px 12px;border:1.5px solid #6d4bc3;border-radius:12px;background:#f1ecfc}
+.ckp-eak-et{font-size:12px;font-weight:800;letter-spacing:.3px;color:#4b2fa0;white-space:nowrap}
+.ckp-eak-de{font-size:17px;font-weight:900;color:#1b1b2f;letter-spacing:.4px;white-space:nowrap}
 .ckp-kt{display:flex;align-items:center;gap:6px;min-width:0;border:1.5px solid;border-radius:10px;padding:6px 6px;color:#fff}
 .ckp-kt--vade{background:#1257c7;border-color:#0b3d91}
 .ckp-kt--fatura{background:#169a4c;border-color:#0f7a3a}

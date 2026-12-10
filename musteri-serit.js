@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.08.12.26-12:05.1782
+  musteri-serit.js — TKP.10.12.26-09:35.1808
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -64,11 +64,11 @@ var MusteriSeridi = (function(){
     + ".ms-kart-m{flex:1 1 auto;min-width:0}"
     + ".ms-kart-ust{font-size:10.5px;font-weight:700;letter-spacing:.2px;line-height:1.1;margin-bottom:2px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".ms-kart-ust b{font-weight:800;letter-spacing:.5px}"
-    // 03.12.2026 (Abdullah onayı — mockup 15): Engomo-Abbas Kodu. Program şeritlerinde M-kodunun altında küçük "E.A.K <kod>";
-    // Mail PNG'sinde (koduGizle) M-kodu yerine, isim başında kırmızı "ENGOMO-ABBAS KODU" kutusu.
+    // 03.12.2026 (Abdullah onayı — mockup 15): Engomo-Abas Kodu. Program şeritlerinde M-kodunun altında küçük "E.A.K <kod>";
+    // Mail PNG'sinde (koduGizle) M-kodu yerine, isim başında kırmızı "ENGOMO-ABAS KODU" kutusu.
     + ".ms-kart-sol{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}"
     + ".ms-kart-eak{background:#c8202a;border:1px solid #9d1820;border-radius:999px;padding:0 6px;font-weight:800;font-size:8.5px;line-height:1.3;letter-spacing:.4px;color:#fff;white-space:nowrap}"
-    // Mail PNG kutusu (Seçenek A, 03.12.2026): 3 satır — ENGOMO-ABBAS / MÜŞTERİ KODU / kod (kod fontu isim fontundan %20 küçük); kutu panelin
+    // Mail PNG kutusu (Seçenek A, 03.12.2026): 3 satır — ENGOMO-ABAS / MÜŞTERİ KODU / kod (kod fontu isim fontundan %20 küçük); kutu panelin
     // en başında, dikey çizgiden 7px sonra isim + ilçe/il sola dayalı (06.12.2026). Kod yoksa (ms-kart--eakvar yok) eski ortalı düzen aynen kalır.
     + ".ms-kart-kod--eak{display:block;padding:2px 8px 3px;border-radius:10px;text-align:center;line-height:1.08;font-size:inherit}"
     + ".ms-kart-kod--eak i{display:block;font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.5px}"
@@ -85,7 +85,7 @@ var MusteriSeridi = (function(){
     + ".ms-kart-ok{flex:none;display:block;width:18px;height:18px;margin-left:-2px}";
     document.head.appendChild(st);
   }
-  // ENGOMO-ABBAS KODU — program şeritlerinde (03.12.2026, Abdullah isteği: "her yerde"): işlem kaydından/anlık görüntüden gelen müşteri
+  // ENGOMO-ABAS KODU — program şeritlerinde (03.12.2026, Abdullah isteği: "her yerde"): işlem kaydından/anlık görüntüden gelen müşteri
   // nesnesinde kod olmayabilir (ör. Belge/İşlem Önizleme). Bu yüzden kod HER ZAMAN müşterinin güncel kaydından okunur; müşteri listesi şerit
   // çizildikten SONRA yüklenirse ya da kod sonradan değişirse, sayfadaki şeritler yerinde tazelenir (eakTazele).
   function taze(m){
@@ -144,7 +144,7 @@ var MusteriSeridi = (function(){
     var eakKod = acikKod ? String(opts.ustKod) : (opts.koduGizle ? "" : String(taze(musteri).engomuKod || ""));
     var kod = "";
     if(opts.koduGizle){
-      if(eakKod) kod = "<span class='ms-kart-kod ms-kart-kod--eak'><i>ENGOMO-ABBAS</i><i>MÜŞTERİ KODU</i><b>" + esc(eakKod) + "</b></span><span class='ms-kart-ay'></span>";
+      if(eakKod) kod = "<span class='ms-kart-kod ms-kart-kod--eak'><i>ENGOMO-ABAS</i><i>MÜŞTERİ KODU</i><b>" + esc(eakKod) + "</b></span><span class='ms-kart-ay'></span>";
     } else if(musteri.id){
       var pil = "<span class='ms-kart-kod'>" + esc(musteri.id) + "</span>";
       kod = (eakKod ? "<span class='ms-kart-sol'>" + pil + "<span class='ms-kart-eak'>E.A.K " + esc(eakKod) + "</span></span>" : pil) + "<span class='ms-kart-ay'></span>";

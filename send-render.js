@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.10.12.26-08:48.1806
+  send-render.js — TKP.10.12.26-09:35.1808
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -273,16 +273,16 @@ function whatsappGidenTarihSaatHtml(tarihMetni){
 }
 
 // ============================================================================
-// MAİL İÇİN İSTEĞE BAĞLI "ENGOMO-ABBAS KODU" (03.12.2026, Abdullah onayı — mockup 10/11, Seçenek A)
+// MAİL İÇİN İSTEĞE BAĞLI "ENGOMO-ABAS KODU" (03.12.2026, Abdullah onayı — mockup 10/11, Seçenek A)
 // Şirket sistemindeki müşteri kodu. SADECE Mail önizlemesinde elle girilir; girilirse YALNIZ mail PNG'sinde müşteri
 // isminin üst satırında küçük/beyaz basılır. Müşteri kaydına, Cari Karta, Firebase'e veya başka hiçbir yere YAZILMAZ,
 // programın başka yerinde kullanılmaz. Aynı işlemde Cari Kart'a gidip dönülürse kaybolmasın diye sadece bu sekmenin
 // geçici belleğinde (sessionStorage), işlem koduna bağlı tutulur — başka işleme/müşteriye geçmez.
 // ============================================================================
-// ENGOMO-ABBAS KODU (03.12.2026, Abdullah onayı — mockup 15, Seçenek 1-4)
+// ENGOMO-ABAS KODU (03.12.2026, Abdullah onayı — mockup 15, Seçenek 1-4)
 // Şirket sistemindeki müşteri kodu. Girileceği TEK YER bu Gönder / Mail önizleme paneli: kodu yaz → "Ekle". Eklenen kod
 // müşterinin kaydına (engomuKod) bir kez yazılır; sonraki işlemlerde panel dolu gelir. Şeritlerde M-kodunun altında küçük
-// "E.A.K <kod>" kutusu, Mail PNG'sinde ise müşteri isminin başında kırmızı "ENGOMO-ABBAS KODU" kutusu olarak görünür.
+// "E.A.K <kod>" kutusu, Mail PNG'sinde ise müşteri isminin başında kırmızı "ENGOMO-ABAS KODU" kutusu olarak görünür.
 // WhatsApp'a girmez. Filtre/sıralama/rota hiçbir yerde bu kodu kullanmaz — cari kodu (M-0061) aynen kalır.
 // ============================================================================
 var mailEngomuEklenen = null;      // bu sayfada "Ekle" ile eklenen değer; null = müşteri kaydındaki geçerli
@@ -302,19 +302,28 @@ function mailEngomuKodunuOku(){
   return mailEngomuEklenen !== null ? mailEngomuEklenen : mailEngomuKayitliKod();
 }
 // Mail önizlemesindeki ince giriş paneli (tarih/tür satırı ile müşteri şeridi arasında). PNG'ye GİRMEZ (PNG ayrı üretilir).
+// KİLİT (10.12.2026, Abdullah'ın isteği): müşteriye daha önce kod girildiyse alan PASİF (gri, kilitli) gelir — her işlemde yeniden
+// istenmez, kodun zaten kayıtlı olduğu görülür. Yanlışsa "✎ Değiştir" ile açılır; boşaltıp "Kaldır" ile silinebilir.
+var mailEngomuDuzenleniyor = false;
+function mailEngomuKilitliMi(){ return !!mailEngomuKodunuOku() && !mailEngomuDuzenleniyor; }
 function mailEngomuPaneliHtml(){
   // Aynı panel hem ana Gönder önizlemesinde hem Mail önizleme penceresinde olabilir → id kullanılmaz, sınıfla bulunur.
   var d = mailEngomuKodunuOku();
-  return "<div class='eak-panel'><label class='eak-etiket'>ENGOMO-ABBAS KODU:"
-    + "<input type='text' class='eak-giris' maxlength='30' autocomplete='off' autocapitalize='characters' spellcheck='false' value=\"" + htmlEsc(d).replace(/"/g, "&quot;") + "\"></label>"
-    + "<button type='button' class='eak-ekle'" + " disabled>" + (d ? "\u2713 Eklendi" : "Ekle") + "</button></div>";
+  var kilit = mailEngomuKilitliMi();
+  return "<div class='eak-panel" + (kilit ? " eak-panel--kilitli" : "") + "'><label class='eak-etiket'>ENGOMO-ABAS KODU:"
+    + "<input type='text' class='eak-giris' maxlength='30' autocomplete='off' autocapitalize='characters' spellcheck='false'" + (kilit ? " readonly tabindex='-1'" : "") + " value=\"" + htmlEsc(d).replace(/"/g, "&quot;") + "\"></label>"
+    + "<button type='button' class='eak-ekle'" + (kilit ? " data-eak='degistir'>\u270E De\u011fi\u015ftir" : " disabled>" + (d ? "\u2713 Eklendi" : "Ekle")) + "</button></div>";
 }
-// Düğme durumu: boş+kayıt yok → Ekle (pasif) · farklı → Ekle · aynı → ✓ Eklendi (pasif) · boşaltılmış+kayıt var → Kaldır
+// Düğme durumu: kilitli → ✎ Değiştir · boş+kayıt yok → Ekle (pasif) · farklı → Ekle · aynı → ✓ Eklendi (pasif) · boşaltılmış+kayıt var → Kaldır
 function mailEngomuDugmeleriniGuncelle(){
   var cur = mailEngomuKodunuOku();
+  var kilit = mailEngomuKilitliMi();
   document.querySelectorAll(".eak-panel").forEach(function(pn){
     var gir = pn.querySelector(".eak-giris"), btn = pn.querySelector(".eak-ekle");
     if(!gir || !btn) return;
+    pn.classList.toggle("eak-panel--kilitli", kilit);
+    if(kilit){ gir.readOnly = true; gir.tabIndex = -1; gir.value = cur; btn.setAttribute("data-eak", "degistir"); btn.textContent = "\u270E Değiştir"; btn.disabled = false; return; }
+    gir.readOnly = false; gir.removeAttribute("tabindex"); btn.removeAttribute("data-eak");
     var v = gir.value.trim();
     if(v && v === cur){ btn.textContent = "✓ Eklendi"; btn.disabled = true; }
     else if(!v && cur){ btn.textContent = "Kaldır"; btn.disabled = false; }
@@ -337,13 +346,14 @@ function mailEngomuSeritleriniYenile(){
 function mailEngomuEkle(v){
   v = String(v || "").trim().slice(0, 30);
   mailEngomuEklenen = v;
+  mailEngomuDuzenleniyor = false;   // eklenince alan yeniden kilitlenir
   document.querySelectorAll(".eak-giris").forEach(function(o){ o.value = v; });
   mailEngomuSeritleriniYenile();
   mailEngomuDugmeleriniGuncelle();
   var m = mailEngomuMusteri();
   try{
     CustomerData.musteriEngomuKodKaydet(m.ad, v, function(ok, err){
-      if(!ok){ try{ hataGoster("Engomo-Abbas Kodu müşteriye kaydedilemedi: " + (err && err.message ? err.message : err)); }catch(e){} }
+      if(!ok){ try{ hataGoster("Engomo-Abas Kodu müşteriye kaydedilemedi: " + (err && err.message ? err.message : err)); }catch(e){} }
     }, m.id);
   }catch(e){}
 }
@@ -359,6 +369,13 @@ document.addEventListener("click", function(ev){
   try{
     var b = ev.target.closest && ev.target.closest(".eak-ekle");
     if(!b || b.disabled) return;
+    if(b.getAttribute("data-eak") === "degistir"){
+      mailEngomuDuzenleniyor = true;
+      mailEngomuDugmeleriniGuncelle();
+      var g0 = b.parentNode.querySelector(".eak-giris");
+      if(g0){ g0.focus(); try{ g0.select(); }catch(e){} }
+      return;
+    }
     var h = b.parentNode.querySelector(".eak-giris");
     if(h) mailEngomuEkle(h.value);
   }catch(e){}
@@ -590,7 +607,7 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
       + whatsappGidenTarihSaatHtml(tarihStr)
       + "</div></div>"
       // 03.12.2026 (Abdullah onayı): müşteri seçiliyse tarih/saat panelinin ALTINDA, tablonun üstünde müşteri ismi paneli.
-      // Yalnız ad + ilçe/il: M-kodu ve Engomo-Abbas kodu WhatsApp'a girmez (koduGizle=true, açık kod verilmiyor).
+      // Yalnız ad + ilçe/il: M-kodu ve Engomo-Abas kodu WhatsApp'a girmez (koduGizle=true, açık kod verilmiyor).
       // Müşterisiz hızlı gönderim (cart.html) bu fonksiyonu kullanmaz, orada panel hiç olmaz.
       + ((musteri && musteri.ad && typeof MusteriSeridi !== "undefined")
           ? "<div class='whatsapp-giden-musteri'>" + MusteriSeridi.html(musteri, {koduGizle: true, ustKod: ""}) + "</div>" : "");
