@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.10.12.26-14:45.1818
-  (önceki: TKP.10.12.26-14:45.1818)
+  hareket-tablo.js — TKP.10.12.26-14:57.1819
+  (önceki: TKP.10.12.26-14:57.1819)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -618,33 +618,14 @@ var HareketTablo = (function(){
   // CSS "dashed" çizginin boyu/aralığı ayarlanamıyor; html2canvas de gradyan/yüzdeli SVG'yi doğru çizmiyor.
   // Bu yüzden her teslimat kutusu ölçülüp kendi boyunda (px) bir SVG çerçeve zemine konur. Sayfa değişince
   // (yeni içerik, ekran döndürme) kendiliğinden yenilenir; resim almadan önce de ayrıca çağrılır.
-  var TK = {renk: "#e9a1a6", kalinlik: 1.5, cizgi: 40, bosluk: 14, kose: 10};
+  // 10.12.2026 (Abdullah — "3. seçenek"): kesik çizgili çerçeve KALDIRILDI; teslimat kutusu artık solda kalın kırmızı
+  // şerit + açık kırmızı zemin (yalnız CSS, cari-blok-style.css sonu). Bu fonksiyon geriye dönük uyumluluk için duruyor
+  // (Gönder / Sepet html2canvas öncesi çağırıyor); daha önce çizilmiş zemin resmi varsa temizler, başka bir şey yapmaz.
   function teslimatKenariCiz(kok){
     try{
-      var l = (kok || document).querySelectorAll(".cb-tek > .cb-kart--teslimat");
-      for(var i = 0; i < l.length; i++){
-        var k = l[i], w = k.offsetWidth, h = k.offsetHeight;
-        if(!w || !h) continue;
-        var o = TK.kalinlik / 2;
-        var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + w + "' height='" + h + "'><rect x='" + o + "' y='" + o
-          + "' width='" + (w - TK.kalinlik) + "' height='" + (h - TK.kalinlik) + "' rx='" + TK.kose + "' fill='none' stroke='" + TK.renk
-          + "' stroke-width='" + TK.kalinlik + "' stroke-dasharray='" + TK.cizgi + " " + TK.bosluk + "'/></svg>";
-        var olcu = w + "x" + h;
-        if(k.getAttribute("data-tk-ciz") === olcu) continue;
-        k.style.backgroundImage = "url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\")";
-        k.setAttribute("data-tk-ciz", olcu);
-      }
+      var l = (kok || document).querySelectorAll(".cb-tek > .cb-kart--teslimat[data-tk-ciz]");
+      for(var i = 0; i < l.length; i++){ l[i].style.backgroundImage = ""; l[i].removeAttribute("data-tk-ciz"); }
     }catch(e){}
-  }
-  if(typeof window !== "undefined" && typeof document !== "undefined"){
-    var tkZaman = null;
-    var tkPlanla = function(){ if(tkZaman) return; tkZaman = setTimeout(function(){ tkZaman = null; teslimatKenariCiz(document); }, 30); };
-    window.addEventListener("resize", tkPlanla);
-    var tkBasla = function(){
-      tkPlanla();
-      try{ new MutationObserver(tkPlanla).observe(document.body, {childList: true, subtree: true}); }catch(e){}
-    };
-    if(document.body) tkBasla(); else document.addEventListener("DOMContentLoaded", tkBasla);
   }
 
   return {

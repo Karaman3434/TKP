@@ -1,4 +1,4 @@
-/* cari-blok-style.css — TKP.10.12.26-14:45.1818
+/* cari-blok-style.css — TKP.10.12.26-14:57.1819
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
@@ -157,3 +157,8 @@
 @media (max-width:374px){.cb-kosul .cb-kt{gap:4px;padding:2px 5px}.cb-kosul .cb-kt-ik{width:15px;height:15px}.cb-kosul .cb-kt-de{font-size:12.5px}}
 /* kopyala / Değiştir tuşu etiket satırında: etiket satırı tuş yüksekliğinde, bilgi tuşun altından başlar */
 .cb-tek .cb-kart:has(.cb-kopya) .cb-bas,.cb-tek .cb-kart:has(.gs-degistir-tus) .cb-bas{margin-top:2px;margin-bottom:9px}
+
+/* TESLİMAT ADRESİ — "3. seçenek" (10.12.2026, Abdullah): kesik çizgili çerçeve yerine SOLDA KALIN KIRMIZI ŞERİT,
+   diğer kenarlarda çizgi yok; açık kırmızı zemin ve kırmızı etiket kapsülü aynen kalır. */
+.cb-tek > .cb-kart.cb-kart--teslimat,
+.cb-tek > .cb-kart.cb-kart--teslimat:first-child{border:0;border-left:4px solid #d64550;border-radius:6px 10px 10px 6px;background-image:none}
