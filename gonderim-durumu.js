@@ -1,4 +1,4 @@
-/* gonderim-durumu.js — TKP.10.12.26-08:48.1806
+/* gonderim-durumu.js — TKP.10.12.26-08:54.1806
    GÖNDERİM DURUMU (10.12.2026, Abdullah onayı — "mk3" taslağı): Mail/WhatsApp ile gönderilmemiş bir kayıt için
    kullanıcının SEÇTİĞİ durum. Program kendiliğinden rozet koymaz (müşteri merkeze kendisi mail atmış olabilir).
    Arşiv kaydında alan: gonderimDurumu = "musteri" | "zincir" | "bekliyor" (yoksa rozet yok).
@@ -10,7 +10,7 @@ var GonderimDurumu = (function(){
   var SECENEK = {
     musteri:  {baslik:"Müşteri kendi onayladı", alt:"Müşteri merkeze doğrudan mail attı", rozet:"MÜŞTERİ ONAYLADI", ik:"tik", sinif:"mus"},
     zincir:   {baslik:"Zincir mail ile onay", alt:"Onay mevcut mail zincirinde verildi", rozet:"ZİNCİR MAİL ONAYI", ik:"temas", sinif:"zin"},
-    bekliyor: {baslik:"Beklemede", alt:"Sonra gönderilecek — hatırlatma rozeti", rozet:"BEKLEMEDE", ik:"gonder", sinif:"gnd"}
+    bekliyor: {baslik:"Beklemede", alt:"Sonra gönderilecek — hatırlatma rozeti", rozet:"BEKLEMEDE", ik:"bekleyen", sinif:"gnd"}
   };
   var SIRA = ["musteri", "zincir", "bekliyor"];
   function ik(ad){ return (typeof IkonSvg !== "undefined") ? IkonSvg.svg(ad) : ""; }
