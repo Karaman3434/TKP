@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.10.12.26-12:23.1813
-  (önceki: TKP.10.12.26-12:23.1813)
+  hareket-tablo.js — TKP.10.12.26-12:36.1814
+  (önceki: TKP.10.12.26-12:36.1814)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -502,9 +502,19 @@ var HareketTablo = (function(){
     var kartlar = "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA", faturaAdr ? kopyaTusu() : "")
       + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + faturaMetin + "</div>" + iletisim + "</div></section>";
     // 10.12.2026 (Abdullah onayı — "C" sade kutu): etiket "TESLİMAT ADRESİ"; stil cari-blok-style.css sonunda, kesik çerçeve teslimatKenariCiz().
-    if(teslimatAdr || !teslimatBossaGizle){
-      kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", (teslimatAdr && String(teslimatAdr).trim()) ? kopyaTusu() : "")
-        + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + (teslimatAdr ? htmlEsc(teslimatAdr) : "<span class='belge-adres-bos'>Girilmemiş</span>") + "</div></div></section>";
+    // TESLİMAT ADRESİ YOKSA NOT (10.12.2026, Abdullah onayı): müşterinin fatura adresi dışında teslimat adresi yoksa
+    // (ya da işlemde teslimat adresi seçilmemişse — eski kayıtlar dahil) kutu gizlenmez; adres yerine kırmızı not yazılır.
+    var tesDolu = !!(teslimatAdr && String(teslimatAdr).trim());
+    var faturaDolu = !!(faturaAdr && String(faturaAdr).trim());
+    if(tesDolu){
+      kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", kopyaTusu())
+        + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + htmlEsc(teslimatAdr) + "</div></div></section>";
+    } else if(faturaDolu){
+      kartlar += "<section class='cb-kart cb-kart--teslimat cb-kart--teslimat-ayni'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", "")
+        + "<div class='cb-govde'><div class='cb-adres cb-teslimat-ayni'>Teslimat adresi ve fatura adresi aynıdır.</div></div></section>";
+    } else if(!teslimatBossaGizle){
+      kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", "")
+        + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'><span class='belge-adres-bos'>Girilmemiş</span></div></div></section>";
     }
     var yetkililer = yetkiliListesi || [];
     if(yetkililer.length){
