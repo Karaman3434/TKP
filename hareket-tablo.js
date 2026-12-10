@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.10.12.26-14:12.1816
-  (önceki: TKP.10.12.26-14:12.1816)
+  hareket-tablo.js — TKP.10.12.26-14:45.1818
+  (önceki: TKP.10.12.26-14:45.1818)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -442,6 +442,21 @@ var HareketTablo = (function(){
   // TESLİMAT ADRESİ (boş/sadece boşluk) ve NOT (metni boş olan kayıtlar)
   // HİÇ basılmaz. SADECE send-render.js'in Mail/WhatsApp önizleme ve giden
   // görsel çağrıları geçer; Cari Kart/Sepet/Belge Önizleme etkilenmez.
+  // ÜRÜN AYRACI (10.12.2026, Abdullah onayı — "1 numaralı sade ayraç"): cari bölümü ile ürün tablosu arasında
+  // renkli zemin/simge/sayı YOK — yalnız ince yazı + çizgi; yazı ve çizgi rengi işlem türünün kendi rengi
+  // (islem-tablosu.css .islem-hareket-etiket ile aynı). Satır içi stil: html2canvas görselinde de aynı çıksın.
+  var URUN_AYRAC = {
+    siparis:  ["SİPARİŞ EDİLEN ÜRÜNLER", "#1554b5", "rgba(21,84,181,.30)"],
+    teklif:   ["TEKLİF EDİLEN ÜRÜNLER", "#168b48", "rgba(22,139,72,.30)"],
+    proforma: ["PROFORMA FATURA ÜRÜNLERİ", "#e8690a", "rgba(232,105,10,.30)"],
+    numune:   ["NUMUNE ÜRÜNLERİ", "#d92d3a", "rgba(217,45,58,.30)"]
+  };
+  function urunAyracHtml(tip){
+    var a = URUN_AYRAC[tip] || URUN_AYRAC.siparis;
+    return "<div class='urun-ayrac' style='display:flex;align-items:center;gap:8px;margin:10px 4px 6px'>"
+      + "<span style='font-size:11.5px;font-weight:800;letter-spacing:1px;line-height:1.2;white-space:nowrap;color:" + a[1] + "'>" + a[0] + "</span>"
+      + "<span style='flex:1;height:1px;background:" + a[2] + "'></span></div>";
+  }
   function cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, yetkiliListesi, koduGizle, teslimatBossaGizle, bosBlokGizle, ekKosulHtml, islemTablosu, ustKod){
     if(bosBlokGizle){
       teslimatBossaGizle = true;
@@ -504,7 +519,7 @@ var HareketTablo = (function(){
         + (eposta ? "<span class='cb-iletisim-parca'>" + ik("mail", "cb-iletisim-ik") + htmlEsc(eposta) + "</span>" : "") + "</div>";
     }
     var faturaMetin = faturaAdr ? htmlEsc(faturaAdr) + sehirEk : "<span class='belge-adres-bos'>Girilmemiş</span>";
-    var kartlar = "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA", faturaAdr ? kopyaTusu() : "")
+    var kartlar = "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA ADRESİ", faturaAdr ? kopyaTusu() : "")
       + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + faturaMetin + "</div>" + iletisim + "</div></section>";
     // 10.12.2026 (Abdullah onayı — "C" sade kutu): etiket "TESLİMAT ADRESİ"; stil cari-blok-style.css sonunda, kesik çerçeve teslimatKenariCiz().
     // TESLİMAT ADRESİ YOKSA NOT (10.12.2026, Abdullah onayı): müşterinin fatura adresi dışında teslimat adresi yoksa
@@ -644,6 +659,7 @@ var HareketTablo = (function(){
     yetkiliSatiriHtml: yetkiliSatiriHtml,
     cariKutulariHtml: cariKutulariHtml,
     teslimatKenariCiz: teslimatKenariCiz,
+    urunAyracHtml: urunAyracHtml,
     bakiyeNotuHtml: bakiyeNotuHtml,
     fmt: fmt,
     htmlEsc: htmlEsc
