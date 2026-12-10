@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.10.12.26-00:38.1805
+  gonder-secim.js — TKP.10.12.26-08:42.1806
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -55,6 +55,7 @@ var GonderSecim = (function(){
     + "#gsDim{position:fixed;inset:0;z-index:100040;background:rgba(20,30,45,.55);display:flex;align-items:flex-start;justify-content:center;padding:64px 8px 8px;box-sizing:border-box;}"
     + "#gsPop{width:100%;max-width:520px;background:#fff;border-radius:18px;padding:10px;box-sizing:border-box;box-shadow:0 14px 40px rgba(0,0,0,.42);font-family:inherit;}"
     + ".gs-bas{display:flex;align-items:center;justify-content:space-between;background:#0d2f63;color:#fff;border-radius:12px;padding:9px 12px;font-weight:900;font-size:16px;}"
+    + ".gs-bas-ad{display:inline-flex;align-items:center;gap:7px;}.gs-bas-ik{display:inline-block;width:20px;height:20px;font-style:normal;}"
     + ".gs-x{width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:17px;font-weight:900;cursor:pointer;}"
     + ".gs-adim{font-size:12px;font-weight:900;color:#5a6676;margin:11px 4px 6px;letter-spacing:.3px;}"
     + ".gs-adim span{font-weight:700;}"
@@ -115,7 +116,7 @@ var GonderSecim = (function(){
 
     var dim = document.createElement("div"); dim.id = "gsDim";
     dim.innerHTML = "<div id='gsPop' role='dialog' aria-modal='true' aria-label='Gönder'>"
-      + "<div class='gs-bas'><span>📤 GÖNDER</span><button type='button' class='gs-x' id='gsKapat' aria-label='Kapat'>✕</button></div>"
+      + "<div class='gs-bas'><span class='gs-bas-ad'><i class='gs-bas-ik' aria-hidden='true'>" + ((typeof IkonSvg !== "undefined") ? IkonSvg.svg("gonder") : "") + "</i>GÖNDER</span><button type='button' class='gs-x' id='gsKapat' aria-label='Kapat'>✕</button></div>"
       + (o.tipSec ? "<div class='gs-adim'>" + (sade ? "1 · " : "") + "İŞLEM TÜRÜ</div><div class='gs-tip'>"
           + TIPLER.map(function(t){ return "<button type='button' class='gs-b' data-gs-tip='" + t[0] + "'>" + t[1] + "</button>"; }).join("") + "</div>" : "")
       + (sade ? "" : "<div class='gs-adim'>" + (o.tipSec ? "1 · " : "") + "NE GÖNDERİLSİN?</div><div class='gs-g' style='--gs-n:" + Math.max(1, s.belgeler.length) + "'>"

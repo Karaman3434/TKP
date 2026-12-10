@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.08.12.26-16:07.1789
+  belge-render.js — TKP.10.12.26-08:42.1806
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -1000,7 +1000,17 @@ document.addEventListener("DOMContentLoaded", function(){
     var t = document.getElementById("btnIslemlerAc");
     if(t) t.classList.remove("ub-ayrinti-secili");
   }
+  // GÖNDERİM DURUMU satırının alt yazısı (10.12.2026): gönderilmişse satır gizli (kanal zaten listede yazıyor).
+  function durumSatiriniGuncelle(){
+    var b = document.getElementById("msDurum");
+    if(!b || !sonCizilenKayit) return;
+    b.hidden = !!sonCizilenKayit.kanal;
+    var s = (typeof GonderimDurumu !== "undefined") ? GonderimDurumu.bilgi(sonCizilenKayit.gonderimDurumu) : null;
+    b.setAttribute("data-ip-alt", s ? ("Şu an: " + s.baslik + " — dokun, değiştir") : "Seçilmedi — dokun, seç");
+    b.removeAttribute("data-ip-hazir");
+  }
   function ayrintiAcilirAc(){
+    durumSatiriniGuncelle();
     IslemPencere.satirlariDoldur();
     // İkinci pencere, ilk İ menüsünü kapatmadan onun ÜSTÜNDE açılır.
     var sec = ReportsData.ilerletSecenekleri(sonCizilenKayit);
@@ -1029,6 +1039,59 @@ document.addEventListener("DOMContentLoaded", function(){
   document.getElementById("ilerletSecOverlay").addEventListener("click", function(ev){
     if(ev.target === this) acilirKapat("ilerletSecOverlay");
   });
+
+  // ---- GÖNDERİM DURUMU (10.12.2026, Abdullah onayı): Müşteri onayladı / Zincir mail onayı / Gönderilmedi.
+  // Kayda gonderimDurumu alanı yazılır; listeler (islem-liste.js) rozeti buradan gösterir.
+  document.getElementById("msDurum").onclick = function(){
+    if(!sonCizilenKayit || typeof GonderimDurumu === "undefined") return;
+    var k = sonCizilenKayit;
+    GonderimDurumu.sec({
+      secili: k.gonderimDurumu || "",
+      serit: ipSerit(),
+      sec: function(d){
+        try{
+          ReportsData.kaydiAlanGuncelle(k.tip, k.ts, {gonderimDurumu: d}, function(ok, err){
+            if(!ok){ hataGoster("Gönderim durumu kaydedilemedi: " + ((err && (err.message || err)) || "bilinmeyen hata")); return; }
+            k.gonderimDurumu = d;
+            durumSatiriniGuncelle();
+            IslemPencere.satirlariDoldur();
+          });
+        }catch(e){ hataGoster("Gönderim durumu kaydedilemedi: " + e.message); }
+      }
+    });
+  };
+
+  // ---- GÖNDER (10.12.2026, Abdullah onayı): kayıtlı belgeyi YENİ KAYIT AÇMADAN gönderim sayfasına götürür.
+  // send.html'in okuduğu bağlam (weiconv2_son_kaydedilen_belge) bu kayıttan kurulur; `kayit` gerçek arşiv kaydı
+  // olduğundan Mail/WhatsApp gönderilince kanal BU kayda işlenir (SendData.kanalKaydet). Adet değişecekse önce Bilgi Güncelle.
+  function kayittanSepet(k){
+    return (k.urunler || []).map(function(u, i){
+      return {
+        idx:i, ad:u.ad || "İsimsiz Ürün", berta:u.berta || "", abas:u.abas || "",
+        listeFiyat:u.listeFiyat || 0, dipFiyat:u.dipFiyat || 0, iskonto:u.iskonto || 0, adet:u.adet || 0,
+        ozelEtiket:u.ozelEtiket || null, bakiyeAdet:u.bakiyeAdet || 0, bakiyeNot:u.bakiyeNot || "", hesaplandi:true
+      };
+    });
+  }
+  document.getElementById("msGonder").onclick = function(){
+    var k = sonCizilenKayit;
+    if(!k) return;
+    try{
+      var sepetSimdi = [];
+      try{ sepetSimdi = JSON.parse(localStorage.getItem("weiconv2_sepet") || "[]") || []; }catch(e){}
+      if(sepetSimdi.length && !confirm("Sepette yarım kalmış bir işlem var.\n\nBu belgeyi gönderince sepet temizlenecek. Devam edilsin mi?")) return;
+      var musteri = sonCizilenMusteri || (typeof CustomerData !== "undefined" && k.musteriId && CustomerData.musteriIdIleBul ? CustomerData.musteriIdIleBul(k.musteriId) : null);
+      if(!musteri) musteri = {ad:k.musteri || "", sehir:k.sehir || "", id:k.musteriId || null};
+      localStorage.setItem("weiconv2_son_kaydedilen_belge", JSON.stringify({
+        musteri: musteri, sepet: kayittanSepet(k), tip: k.tip, kur: k.kur || k._kur || 0, kdv: k.kdv || 0,
+        kayit: k, revizeMi: false, niyet: "gonder", kaynak: "belge"
+      }));
+      localStorage.setItem("weicon_secili_musteri", JSON.stringify({ad:musteri.ad || k.musteri || "", sehir:musteri.sehir || k.sehir || "", id:musteri.id || k.musteriId || null}));
+      acilirKapat("islemlerOverlay");
+      belgeBilgiMenuKapat();
+      window.location.href = "send.html";
+    }catch(e){ hataGoster("Gönder açılamadı: " + e.message); }
+  };
 
   // "Yazdır" düğmesi KALDIRILDI (18.10.2026, Abdullah'ın isteğiyle) —
   // Ayrıntı sheet'inden çıkarıldı. TeklifPdf/teklif-pdf.js modülüne
