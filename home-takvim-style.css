@@ -1,4 +1,4 @@
-/* home-takvim-style.css — TKP.10.12.26-21:48.1820
+/* home-takvim-style.css — TKP.10.12.26-23:05.1821
    ANA SAYFA TAKVİMİ (05.11.2026, Abdullah onayı — mockup onaylandı).
    Ürün görselinin yerine geçen aylık takvim + gün temas paneli (yukarı açılır)
    + not defteri penceresi. Tüm sınıflar "ht-" önekli.
@@ -831,3 +831,12 @@
   color:#ffe600;text-shadow:0 0 1px #0a2f5c,0 0 1px #0a2f5c,0 0 2px #0a2f5c;pointer-events:none;
 }
 .ht-gun--bugun .ht-yildiz { color:#d90000;text-shadow:none; }
+/* Gün penceresinde tatil adı (10.12.2026) */
+.ht-panel-tatil {
+  display:flex;align-items:flex-start;gap:6px;padding:6px 10px;
+  background:#e9fbf0;border-bottom:1px solid #bfe9cf;color:#0b5a2e;
+  font-size:13px;font-weight:800;line-height:1.25;
+}
+.ht-panel-tatil i { font-style:normal;color:#f2b700;font-size:15px;line-height:1.1;text-shadow:0 0 1px #0a2f5c; }
+.ht-panel-tatil em { font-style:normal;font-weight:600;color:#5b7a69; }
+.ht-panel-tatil--yarim { background:#fff8e1;border-bottom-color:#f1dc9c;color:#7a5200; }

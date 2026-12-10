@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.10.12.26-21:48.1820
+  home-takvim-render.js — TKP.10.12.26-23:05.1821
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -46,6 +46,13 @@
   function anahtar(y, m, d){ return y + "-" + pad(m+1) + "-" + pad(d); }
   function gosterimTarih(a){ var p = a.split("-"); return parseInt(p[2],10) + " " + AY_ADLARI[parseInt(p[1],10)-1] + " " + p[0]; }
   function tatilEki(a){ var t = (typeof ResmiTatil !== "undefined") ? ResmiTatil.bilgi(a) : null; return t ? " ★ " + t.ad + (t.tahmini ? " (tahmini)" : "") : ""; }
+  // 10.12.2026 (Abdullah): yıldızlı güne dokununca küçük pencerede tatilin adı (★ tam gün, ☆ arife).
+  function tatilSatiri(a){
+    var t = (typeof ResmiTatil !== "undefined") ? ResmiTatil.bilgi(a) : null;
+    if(!t) return "";
+    return "<div class='ht-panel-tatil" + (t.yarim ? " ht-panel-tatil--yarim" : "") + "'><i aria-hidden='true'>" + (t.yarim ? "☆" : "★") + "</i><span>"
+      + esc(t.ad) + (t.tahmini ? " <em>(tahmini)</em>" : "") + "</span></div>";
+  }
   function gunAdi(a){ var p = a.split("-"); return GUN_ADLARI[new Date(+p[0], +p[1]-1, +p[2]).getDay()]; }
   function ikonHtml(t, harita){ harita = harita || TUR; return "<span class='ht-ik' style='background:" + harita[t].bg + "'><svg viewBox='0 0 24 24' aria-hidden='true'>" + harita[t].svg + "</svg></span>"; }
   // KOD - İsim (09.11.2026): müşteri adının önüne kod — tek kaynak CustomerData.kodAdHtml.
@@ -265,6 +272,7 @@
       var sayi = {temas: temasSayilari()[seciliAnahtar] || 0, ajanda: ajandaSayilari()[seciliAnahtar] || 0};
       panelEl.innerHTML =
         "<div class='ht-panel-ust'><b>" + baslik + "</b></div>"
+        + tatilSatiri(seciliAnahtar)
         + SECENEKLER.map(function(t){
             return "<div class='ht-satir' data-tur='" + t + "'>" + ikonHtml(t) + "<span class='ht-ad'>" + TUR[t].ad + "</span><span class='ht-say'>" + sayi[t] + "</span></div>";
           }).join("");

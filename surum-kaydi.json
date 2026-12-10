@@ -3,25 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.10.12.26-21:48.1820",
-    "timestamp": 1796928539680,
-    "dateTime": "10.12.2026 21:48",
-    "title": "Takvimde resmi ve dini tatiller ★, kalan çalışma günü",
-    "summary": "Ana sayfa takviminde resmi ve dini tatiller yıldızla işaretlendi (tam gün ★ yeşil zemin, arife ☆ yarım gün). Ay sonuna kalan gün bandı 'çalışma günü kaldı' oldu; hafta sonu ve tatiller düşülüyor, arife 0,5 sayılıyor. Tatil listesi resmi-tatiller.js (2026-2027 Diyanet bayram tarihleri). 2028 ve sonrası her yıl otomatik hesaplanır (Ümmü'l-Kura hicri takvimi; 2026-2027'de Diyanet ile birebir), gün penceresinde '(tahmini)' yazar.",
+    "id": "TKP.10.12.26-23:05.1821",
+    "timestamp": 1796933155290,
+    "dateTime": "10.12.2026 23:05",
+    "title": "Takvim gün penceresinde tatil adı",
+    "summary": "Yıldızlı güne dokununca açılan küçük pencerede (Temas / Ajanda) başlığın altında tatilin adı gösterilir: tam gün ★ yeşil şerit, arife ☆ sarı şerit; hesaplanan yıllarda '(tahmini)'.",
     "changedFiles": [
-      "resmi-tatiller.js",
       "home-takvim-render.js",
       "home-takvim-style.css",
-      "home-render.js",
-      "home-b-tasarim.css",
-      "home.html",
       "menu-cekmece.js"
     ],
-    "version": "TKP.10.12.26-21:48.1820",
-    "date": "10.12.2026 21:48",
+    "version": "TKP.10.12.26-23:05.1821",
+    "date": "10.12.2026 23:05",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.10.12.26-23:05.1821",
+      "timestamp": 1796933155290,
+      "dateTime": "10.12.2026 23:05",
+      "title": "Takvim gün penceresinde tatil adı",
+      "summary": "Yıldızlı güne dokununca açılan küçük pencerede (Temas / Ajanda) başlığın altında tatilin adı gösterilir: tam gün ★ yeşil şerit, arife ☆ sarı şerit; hesaplanan yıllarda '(tahmini)'.",
+      "changedFiles": [
+        "home-takvim-render.js",
+        "home-takvim-style.css",
+        "menu-cekmece.js"
+      ]
+    },
     {
       "id": "TKP.10.12.26-21:48.1820",
       "timestamp": 1796928539680,
