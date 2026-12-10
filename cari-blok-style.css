@@ -1,4 +1,4 @@
-/* cari-blok-style.css — TKP.10.12.26-12:23.1813
+/* cari-blok-style.css — TKP.10.12.26-12:36.1814
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
@@ -135,3 +135,5 @@
 .cb-tek .cb-kart--teslimat .cb-bas--teslimat .cb-bas-ik{width:14px;height:14px;color:#c8202a}
 .cb-tek .cb-kart--teslimat .cb-bas--teslimat .cb-bas-ad{flex:0 1 auto;min-width:0;font-size:10px;font-weight:900;letter-spacing:.2px;line-height:1.5;color:#c8202a;white-space:normal}
 .cb-tek .cb-kart--teslimat .cb-adres{clear:both;font-size:14.5px;font-weight:600;line-height:1.35;color:#14243a}
+/* teslimat adresi yoksa: "Teslimat adresi ve fatura adresi aynıdır." notu kırmızı (10.12.2026, Abdullah onayı) */
+.cb-tek .cb-kart--teslimat .cb-adres.cb-teslimat-ayni{color:#c8202a;font-weight:700}
