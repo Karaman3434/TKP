@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.10.12.26-12:23.1813
+  send-render.js — TKP.10.12.26-13:52.1815
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1229,7 +1229,8 @@ function gonderSecimUygula(secim){
   // 09.12.2026 (Abdullah onayı — "yeni rota"): bu sayfa artık belgenin ÖNİZLEMESİ (Sepet'te "Önizleme" ile
   // açılır); Gönder penceresi yalnız WhatsApp / Mail sorar. Mail → konu + mesaj otomatik, mail uygulaması
   // doğrudan açılır (ayrı Mail Önizleme adımı yok — belge zaten bu sayfada görüldü).
-  if(secim.belge === "png"){ if(kanal === "mail") gonderTiklandi("mail", mailKonuOlustur()); else gonderTiklandi("whatsapp"); return; }
+  // 10.12.2026 (Abdullah onayı): Gönder penceresinde eklenen fotoğraf / PDF'ler (secim.ekler) tabloyla birlikte paylaşılır.
+  if(secim.belge === "png"){ if(kanal === "mail") gonderTiklandi("mail", mailKonuOlustur(), secim.ekler); else gonderTiklandi("whatsapp", null, secim.ekler); return; }
   if(secim.belge === "pdf") belgePdfGonder(kanal);
 }
 // PDF: Gönder ekranının tablolu PDF'i (teklif-pdf.js, müşteriye giden: müşteri kodu ve prim gizli) paylaş ekranıyla.
@@ -1247,7 +1248,8 @@ function belgePdfGonder(kanal){
     GonderSecim.dosyaPaylas(doc.output("blob"), ad, "application/pdf", kanal === "mail" ? konu : "", "", function(paylasildi){ if(paylasildi) basariEkraninaGit(kanal); });
   }).catch(function(err){ hataGoster("PDF oluşturulamadı: " + (err && err.message ? err.message : "bilinmeyen hata")); });
 }
-function gonderTiklandi(kanal, ozelKonu){
+function gonderTiklandi(kanal, ozelKonu, ekler){
+  ekler = (ekler && ekler.length) ? ekler : [];
   if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi(kanal, true)) return;   // 07.12.2026: panel izni
   try{
     gonderimKanaliniKaydet(kanal);
@@ -1337,8 +1339,14 @@ function gonderTiklandi(kanal, ozelKonu){
         if(kanal === "whatsapp" && navigator.clipboard && navigator.clipboard.writeText){
           navigator.clipboard.writeText(paylasimMetni).then(function(){bilgiGoster("WhatsApp mesaj metni kopyalandı; WhatsApp açıklama alanına yapıştırabilirsiniz.");}).catch(function(){});
         }
-        if(navigator.canShare && navigator.canShare({files:[dosya]})){
-          navigator.share({files:[dosya], title:konuMetni, text:paylasimMetni}).then(function(){
+        // 10.12.2026: ek dosyalar (müşteri onay belgesi vb.) tablonun ardından aynı paylaşıma eklenir.
+        var dosyalar = [dosya].concat(ekler);
+        if(ekler.length && navigator.canShare && !navigator.canShare({files:dosyalar}) && navigator.canShare({files:[dosya]})){
+          if(!confirm("Bu cihaz eklediğin dosyaları tabloyla birlikte paylaşamıyor. Yalnız işlem tablosu gönderilsin mi?")) return;
+          dosyalar = [dosya];
+        }
+        if(navigator.canShare && navigator.canShare({files:dosyalar})){
+          navigator.share({files:dosyalar, title:konuMetni, text:paylasimMetni}).then(function(){
             basariEkraninaGit(kanal);
           }).catch(function(err){
             if(err && err.name!=="AbortError") hataGoster("Paylaşım penceresi kapatıldı.");
@@ -1749,7 +1757,9 @@ document.addEventListener("DOMContentLoaded", function(){
     // 07.12.2026: tek Gönder penceresi (ne gönderilsin → nereden) — bkz. gonder-secim.js
     if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
     // 09.12.2026 (Abdullah onayı): yalnız WhatsApp / Mail — belge PNG tablo, işlem türü müşteri seçerken belli.
-    GonderSecim.ac({tip: gonderBaglam.tip, sadeceKanal: true, uygula: gonderSecimUygula});
+    var TIP_EK = {numune:"NUMUNE", teklif:"FİYAT TEKLİFİ", proforma:"PROFORMA", siparis:"SİPARİŞ"};
+    GonderSecim.ac({tip: gonderBaglam.tip, sadeceKanal: true, uygula: gonderSecimUygula,
+      ekDosya: {anaAd: (TIP_EK[gonderBaglam.tip] || "İşlem") + " tablosu"}});
   };
 
   document.getElementById("mailOnizlemeVazgecBtn").onclick = function(){ document.getElementById("mailOnizlemeOverlay").hidden = true; };
