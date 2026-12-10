@@ -117,10 +117,10 @@
 .cb-tek .gs-secim-liste{clear:both;margin-top:6px}
 
 /* TESLİMAT ADRESİ — "C" sade kutu (10.12.2026, Abdullah onayı — A/B/C örneklerinden C seçildi; "DİKKAT" kaldırıldı,
-   kesik çizgiler iki kat uzun). Zemin neredeyse beyaz, soluk kırmızı ince kesik çerçeve, etiket kapsülsüz kırmızı yazı.
+   kesik çizgiler iki kat uzun). Zemin açık kırmızı (#fff1f1), soluk kırmızı ince kesik çerçeve, etiket kapsülsüz kırmızı yazı.
    Kesik çerçeve CSS border ile değil SVG zeminle çizilir (çizgi/boşluk boyu ayarlanabilsin ve html2canvas resminde de
    aynı çıksın): HareketTablo.teslimatKenariCiz() kutunun ölçüsüne göre üretir. Çizilene kadar 1.5px soluk düz çerçeve görünür. */
-.cb-tek > .cb-kart.cb-kart--teslimat{margin:4px 6px;border:1.5px solid #f3d0d3;border-radius:10px;background-color:#fffef8;background-repeat:no-repeat;background-size:100% 100%;background-origin:border-box;padding:7px 11px 8px}
+.cb-tek > .cb-kart.cb-kart--teslimat{margin:4px 6px;border:1.5px solid #f3d0d3;border-radius:10px;background-color:#fff1f1;background-repeat:no-repeat;background-size:100% 100%;background-origin:border-box;padding:7px 11px 8px}
 .cb-tek > .cb-kart.cb-kart--teslimat[data-tk-ciz]{border-color:transparent}
 .cb-tek > .cb-kart.cb-kart--teslimat:first-child{border-top:1.5px solid #f3d0d3}
 .cb-tek > .cb-kart.cb-kart--teslimat[data-tk-ciz]:first-child{border-top-color:transparent}
