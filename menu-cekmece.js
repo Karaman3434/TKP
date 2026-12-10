@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.10.12.26-23:05.1821
+// menu-cekmece.js — TKP.10.12.26-23:18.1822
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.10.12.26-23:05.1821";
+  var D = "TKP.10.12.26-23:18.1822";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -440,8 +440,6 @@ function mcMiniSonucKapat(){
 function mcMiniSonucKonumla(input){
   var panel = mcMiniAramaPanel; if(!panel || !input) return;
   var satir = (input.closest && input.closest(".mm-ara")) || input;
-  var ugAlt = satir.nextElementSibling;
-  if(ugAlt && ugAlt.classList && ugAlt.classList.contains("ug-kap") && ugAlt.offsetHeight) satir = ugAlt;
   var sr = satir.getBoundingClientRect();
   var vw = window.innerWidth, vh = window.innerHeight;
   var aksiyon = panel.classList.contains("as-drawer-mini-sonuc-panel--aksiyon");
@@ -1284,9 +1282,9 @@ function mcAramaSatiriHtml(o){
     : "<span class='mm-ara-sol'>" + mcSvg(o.ikon) + "<u>🔒</u></span>";
   var inp = "<input type='search' class='mm-ara-input' " + (aramaAcik ? "data-mini-arama='" + o.miniArama + "' " : "disabled ") + "placeholder='" + o.yer + "' autocomplete='off' aria-label='" + o.etiket + " ara'>";
   var git = "<button type='button' class='mm-ara-git'" + (aramaAcik ? "" : " disabled") + " aria-label='" + o.etiket + " ara'>" + mcSvg("ara") + "</button>";
-  return "<div class='mm-ara" + (o.miniArama ? " mm-ara--" + o.miniArama : "") + (acik ? "" : " mm-kilitli") + "'>" + sol + inp + git + "</div>"
-    // 08.12.2026 (Abdullah onayı — "B"): ürün arama kutusunun altında ÜRÜN GRUBU paneli (urun-grup.js).
-    + (o.miniArama === "urun" && aramaAcik ? "<div class='ug-kap' id='mcUrunGrup'></div>" : "");
+  // 10.12.2026 (Abdullah): ÜRÜN GRUBU paneli ürün arama kutusunun ÜST satırına taşındı (urun-grup.js).
+  return (o.miniArama === "urun" && aramaAcik ? "<div class='ug-kap' id='mcUrunGrup'></div>" : "")
+    + "<div class='mm-ara" + (o.miniArama ? " mm-ara--" + o.miniArama : "") + (acik ? "" : " mm-kilitli") + "'>" + sol + inp + git + "</div>";
 }
 
 // TUŞ: tek tuş; altMenu varsa ▾ + açılır liste, href varsa doğrudan sayfa; izin yoksa soluk + 🔒 (href/altMenu YOK).

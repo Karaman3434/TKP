@@ -3,21 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.10.12.26-23:05.1821",
-    "timestamp": 1796933155290,
-    "dateTime": "10.12.2026 23:05",
-    "title": "Takvim gün penceresinde tatil adı",
-    "summary": "Yıldızlı güne dokununca açılan küçük pencerede (Temas / Ajanda) başlığın altında tatilin adı gösterilir: tam gün ★ yeşil şerit, arife ☆ sarı şerit; hesaplanan yıllarda '(tahmini)'.",
+    "id": "TKP.10.12.26-23:18.1822",
+    "timestamp": 1796933912713,
+    "dateTime": "10.12.2026 23:18",
+    "title": "Menü: arama kutuları büyüdü, Ürün Grubu üste",
+    "summary": "Menüde ürün ve müşteri arama kutularının yüksekliği %10 arttı (53 → 58 px), soldaki ▾ alt menü tuşu %20 genişledi (54 → 65 px). ÜRÜN GRUBU paneli ürün arama kutusunun üst satırına taşındı.",
     "changedFiles": [
-      "home-takvim-render.js",
-      "home-takvim-style.css",
-      "menu-cekmece.js"
+      "menu-cekmece.js",
+      "menu-cekmece-style.css"
     ],
-    "version": "TKP.10.12.26-23:05.1821",
-    "date": "10.12.2026 23:05",
+    "version": "TKP.10.12.26-23:18.1822",
+    "date": "10.12.2026 23:18",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.10.12.26-23:18.1822",
+      "timestamp": 1796933912713,
+      "dateTime": "10.12.2026 23:18",
+      "title": "Menü: arama kutuları büyüdü, Ürün Grubu üste",
+      "summary": "Menüde ürün ve müşteri arama kutularının yüksekliği %10 arttı (53 → 58 px), soldaki ▾ alt menü tuşu %20 genişledi (54 → 65 px). ÜRÜN GRUBU paneli ürün arama kutusunun üst satırına taşındı.",
+      "changedFiles": [
+        "menu-cekmece.js",
+        "menu-cekmece-style.css"
+      ]
+    },
     {
       "id": "TKP.10.12.26-23:05.1821",
       "timestamp": 1796933155290,
