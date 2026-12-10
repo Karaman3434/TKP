@@ -57,7 +57,7 @@ var AcikBelgeKontrol = (function(){
     cssEkle("detail-style.css?v=TKP.10.12.26-00:21.1804", ".tip-secim-overlay");
     cssEkle("cari-kart-style.css?v=TKP.02.12.26-23:53.1678", ".ck-sil-uyari-notu");
     cssEkle("belge-style.css?v=TKP.06.12.26-12:32.1731", ".belge-urun-tablo");
-    cssEkle("belge-urun-kart.css?v=TKP.08.12.26-16:07.1789");
+    cssEkle("belge-urun-kart.css?v=TKP.10.12.26-09:16.1807");
     cssEkle("belge-sayisal-hucre-ortak.css?v=TKP.03.12.26-00:30.1679");
     if(typeof HareketTablo !== "undefined"){
       kaynaklarHazir = true;

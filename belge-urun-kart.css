@@ -1,4 +1,4 @@
-/* belge-urun-kart.css — TKP.08.12.26-16:07.1789
+/* belge-urun-kart.css — TKP.10.12.26-09:16.1807
    =====================================================================================================
    ÜRÜN TABLOSU "B" — HER ÜRÜN İKİ SATIRLI KART (06.12.2026, Abdullah onayı — birleşik form taslağı)
    1. satır: lacivert yuvarlak sıra no + ürün adı; altında BERTA · ABAS kodları.
@@ -123,6 +123,11 @@
   .belge-urun-tablo .belge-bdl-yazi{ display:block !important; font-size:11px !important; font-weight:900 !important; color:#c8202a !important; white-space:nowrap !important; overflow:visible !important; text-overflow:clip !important; letter-spacing:-.3px !important; line-height:1.3 !important; padding:0 0 1px !important; height:auto !important; transform:none !important; }
   .belge-urun-tablo tbody td.belge-td-toplam:has(.belge-bdl-yazi)::after{ content:none !important; display:none !important; }
   .belge-urun-tablo td.belge-td-prim .belge-bdl-yazi{ font-size:8.5px !important; padding-top:3px !important; }
+  /* BEDELSİZ ÇİZGİSİ ORTADA (10.12.2026, Abdullah'ın isteği): LİSTE/İSK/NET kutucuklarında kırmızı çizgi etiketin hemen
+     altına yapışmasın — etiketin altındaki alanın (yan kutucuklardaki rakam satırının) dikey ortasında dursun. */
+  .belge-urun-tablo tbody td.belge-td-bdl-iptal{ display:flex !important; flex-direction:column !important; }
+  .belge-urun-tablo tbody td.belge-td-bdl-iptal .bk-et{ flex:none !important; }
+  .belge-urun-tablo tbody td.belge-td-bdl-iptal .belge-bdl-cizgi{ flex:none !important; width:auto !important; height:2px !important; margin:auto 5px !important; }
   /* dar telefon (S22 = 360px): kutucuklar daralır, sayılar biraz küçülür (PNG 600px sabit, etkilenmez) */
   @media (max-width:380px){
     .belge-urun-tablo tbody td.belge-rakam-hucre,
