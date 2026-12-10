@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.04.12.26-23:55.1722
-  (önceki: TKP.03.12.26-20:46.1702)
+  hareket-tablo.js — TKP.10.12.26-10:24.1810
+  (önceki: TKP.10.12.26-10:24.1810)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -501,8 +501,9 @@ var HareketTablo = (function(){
     var faturaMetin = faturaAdr ? htmlEsc(faturaAdr) + sehirEk : "<span class='belge-adres-bos'>Girilmemiş</span>";
     var kartlar = "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA", faturaAdr ? kopyaTusu() : "")
       + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + faturaMetin + "</div>" + iletisim + "</div></section>";
+    // 10.12.2026 (Abdullah onayı — "B" sarı dikkat kutusu): etiket "TESLİMAT ADRESİ — DİKKAT"; stil cari-blok-style.css sonunda.
     if(teslimatAdr || !teslimatBossaGizle){
-      kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT", (teslimatAdr && String(teslimatAdr).trim()) ? kopyaTusu() : "")
+      kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ — DİKKAT", (teslimatAdr && String(teslimatAdr).trim()) ? kopyaTusu() : "")
         + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + (teslimatAdr ? htmlEsc(teslimatAdr) : "<span class='belge-adres-bos'>Girilmemiş</span>") + "</div></div></section>";
     }
     var yetkililer = yetkiliListesi || [];
