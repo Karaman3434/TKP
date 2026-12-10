@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.10.12.26-11:02.1812
+  send-render.js — TKP.10.12.26-12:23.1813
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -796,6 +796,7 @@ function belgeGorseliniOlustur(kanal, callback){
           // 06.12.2026: tuval yüksekliği burada sabitlenir, ama klon ~1px farklı çıkabiliyor (alt kenar kırpılıyor / fazla boşluk
           // kalıyordu) → onclone'da içerik tuvalin içinde dikey ORTALANIR: üst boşluk = alt boşluk (≈ 8px).
           if(kanal === "whatsapp") yakalamaYukseklik = Math.round(yakalama.getBoundingClientRect().height) + 2;
+          if(typeof HareketTablo !== "undefined" && HareketTablo.teslimatKenariCiz) HareketTablo.teslimatKenariCiz(yakalama);
           html2canvas(yakalama, {
             backgroundColor:"#ffffff",
             scale:2,
@@ -995,6 +996,7 @@ function tabloSadeceKopyala(btnEl){
     // Kopyalama bitince (başarılı ya da başarısız fark etmez) ekrana geri
     // getiriliyor.
     alan.classList.add("net-tl-gizle");
+    if(typeof HareketTablo !== "undefined" && HareketTablo.teslimatKenariCiz) HareketTablo.teslimatKenariCiz(alan);
     html2canvas(alan, {backgroundColor:"#ffffff", scale:2}).then(function(canvas){
       canvas.toBlob(function(blob){
         if(!blob || !navigator.clipboard || typeof window.ClipboardItem === "undefined"){
@@ -1104,6 +1106,7 @@ function zinciriCevaplaKopyala(){
         mailIslemNotu=mailCopyNotOnceki;
         kosulSatirlariniSigdir(alan);
         setTimeout(function(){
+          if(typeof HareketTablo !== "undefined" && HareketTablo.teslimatKenariCiz) HareketTablo.teslimatKenariCiz(alan);
           html2canvas(alan, {backgroundColor:"#ffffff", scale:2}).then(function(canvas){
             canvas.toBlob(function(blob){
               if(!blob || !navigator.clipboard || typeof window.ClipboardItem === "undefined"){

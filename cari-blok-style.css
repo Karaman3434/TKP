@@ -1,4 +1,4 @@
-/* cari-blok-style.css — TKP.10.12.26-10:24.1810
+/* cari-blok-style.css — TKP.10.12.26-12:23.1813
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
@@ -116,18 +116,21 @@
 .cb-tek .cb-not-metin + .cb-not-metin{clear:left}
 .cb-tek .gs-secim-liste{clear:both;margin-top:6px}
 
-/* TESLİMAT ADRESİ — "B" sarı dikkat kutusu (10.12.2026, Abdullah onayı — 4 örnekten B seçildi):
-   kırmızı kesik çerçeve + sarı zemin, üstte kırmızı "TESLİMAT ADRESİ — DİKKAT" etiketi, adres büyük ve kalın.
-   Gönder sayfası, Mail/WhatsApp görseli ve Belge Önizleme aynı kartı kullanır. */
-.cb-tek > .cb-kart.cb-kart--teslimat{margin:5px;border:3px dashed #c8202a;border-radius:10px;background:#fff3b0;padding:6px 9px 8px}
-.cb-tek > .cb-kart.cb-kart--teslimat:first-child{border-top:3px dashed #c8202a}
+/* TESLİMAT ADRESİ — "C" sade kutu (10.12.2026, Abdullah onayı — A/B/C örneklerinden C seçildi; "DİKKAT" kaldırıldı,
+   kesik çizgiler iki kat uzun). Zemin neredeyse beyaz, soluk kırmızı ince kesik çerçeve, etiket kapsülsüz kırmızı yazı.
+   Kesik çerçeve CSS border ile değil SVG zeminle çizilir (çizgi/boşluk boyu ayarlanabilsin ve html2canvas resminde de
+   aynı çıksın): HareketTablo.teslimatKenariCiz() kutunun ölçüsüne göre üretir. Çizilene kadar 1.5px soluk düz çerçeve görünür. */
+.cb-tek > .cb-kart.cb-kart--teslimat{margin:4px 6px;border:1.5px solid #f3d0d3;border-radius:10px;background-color:#fffef8;background-repeat:no-repeat;background-size:100% 100%;background-origin:border-box;padding:7px 11px 8px}
+.cb-tek > .cb-kart.cb-kart--teslimat[data-tk-ciz]{border-color:transparent}
+.cb-tek > .cb-kart.cb-kart--teslimat:first-child{border-top:1.5px solid #f3d0d3}
+.cb-tek > .cb-kart.cb-kart--teslimat[data-tk-ciz]:first-child{border-top-color:transparent}
 .cb-tek > .cb-kart.cb-kart--teslimat + .cb-kart{border-top:0}
 /* sağ üstteki kopyala/Değiştir tuşları için yer yalnız etiket satırında açılır; adres tam genişlikte kalır */
-.cb-tek > .cb-kart.cb-kart--teslimat:has(.cb-kopya),.cb-tek > .cb-kart.cb-kart--teslimat:has(.gs-degistir-tus){padding-right:9px}
+.cb-tek > .cb-kart.cb-kart--teslimat:has(.cb-kopya),.cb-tek > .cb-kart.cb-kart--teslimat:has(.gs-degistir-tus){padding-right:11px}
 .cb-tek .cb-kart--teslimat:has(.cb-kopya) .cb-bas.cb-bas--teslimat{max-width:calc(100% - 34px)}
 .cb-tek .cb-kart--teslimat:has(.gs-degistir-tus) .cb-bas.cb-bas--teslimat{max-width:calc(100% - 92px)}
 .cb-tek .cb-kart--teslimat:has(.cb-kopya):has(.gs-degistir-tus) .cb-bas.cb-bas--teslimat{max-width:calc(100% - 124px)}
-.cb-tek .cb-kart--teslimat .cb-bas.cb-bas--teslimat{float:none;display:flex;width:max-content;max-width:100%;box-sizing:border-box;gap:5px;margin:0 0 4px;padding:2px 8px;border-radius:6px;background:#c8202a}
-.cb-tek .cb-kart--teslimat .cb-bas--teslimat .cb-bas-ik{width:16px;height:16px;color:#fff}
-.cb-tek .cb-kart--teslimat .cb-bas--teslimat .cb-bas-ad{flex:0 1 auto;min-width:0;font-size:12px;line-height:1.3;color:#fff;white-space:normal}
-.cb-tek .cb-kart--teslimat .cb-adres{clear:both;font-size:16.5px;font-weight:800;line-height:1.3;color:#111}
+.cb-tek .cb-kart--teslimat .cb-bas.cb-bas--teslimat{float:none;display:flex;width:max-content;max-width:100%;box-sizing:border-box;gap:5px;margin:0 0 3px;padding:0;border-radius:0;background:transparent}
+.cb-tek .cb-kart--teslimat .cb-bas--teslimat .cb-bas-ik{width:16px;height:16px;color:#c8202a}
+.cb-tek .cb-kart--teslimat .cb-bas--teslimat .cb-bas-ad{flex:0 1 auto;min-width:0;font-size:12px;line-height:1.3;color:#c8202a;white-space:normal}
+.cb-tek .cb-kart--teslimat .cb-adres{clear:both;font-size:14.5px;font-weight:600;line-height:1.35;color:#14243a}
