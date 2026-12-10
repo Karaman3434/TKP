@@ -1,5 +1,5 @@
 /*
-  product-data.js — TKP.08.12.26-13:34.1785
+  product-data.js — TKP.10.12.26-10:29.1811
   ===============
   TEK görevi: ürün kataloğunu Firebase'den çekmek ve sepet (basket)
   durumunu yönetmek. DOM'a dokunmaz.
@@ -220,8 +220,28 @@ var ProductData = (function(){
   // KATALOĞU KUR: ana liste (Firebase + yedek JSON) + EKSTRA liste (sona).
   // Yerel önbelleğe (localStorage) SADECE ana kısım yazılır — silinmiş bir
   // ekstra ürün çevrimdışıyken eski önbellekten geri gelmesin.
+  // AYNI KOD — İKİ FİYAT (10.12.2026, Abdullah: "2 aynı kod arasında yüksek olanı göstersin"): fiyat listesinde aynı ABAS
+  // koduyla birden çok satır olabiliyor (ör. 10057191 Karıştırma ucu MFHX 11,30 € / 8,90 €). Aramada yalnız EN YÜKSEK
+  // fiyatlı satır kalır; ilk görülen satırın yeri korunur. ABAS'ı olmayan satırlar Berta koduna göre aynı kuralla süzülür.
+  function fiyatOku(x){
+    var v = x && (x.fiyat !== undefined ? x.fiyat : x.price !== undefined ? x.price : x.PRICE !== undefined ? x.PRICE : x.euro !== undefined ? x.euro : x.Euro);
+    var f = parseFloat(String(v == null ? "" : v).replace(",", "."));
+    return isNaN(f) ? 0 : f;
+  }
+  function ayniKodTekle(liste){
+    function kod(d){ d = String(d == null ? "" : d).trim().toLocaleLowerCase("tr-TR"); return (d && d !== "-" && d !== "nan") ? d : ""; }
+    var yer = {}, sonuc = [];
+    liste.forEach(function(x){
+      var a = kod(x.abas !== undefined ? x.abas : x.ABAS), b = kod(x.berta !== undefined ? x.berta : x.BERTA);
+      var k = a ? "a:" + a : (b ? "b:" + b : "");
+      if(!k){ sonuc.push(x); return; }
+      if(yer[k] === undefined){ yer[k] = sonuc.length; sonuc.push(x); return; }
+      if(fiyatOku(x) > fiyatOku(sonuc[yer[k]])) sonuc[yer[k]] = x;
+    });
+    return sonuc;
+  }
   function katalogKur(){
-    var ana = katalogBirlestir(firebaseKatalog, yedekKatalog);
+    var ana = ayniKodTekle(katalogBirlestir(firebaseKatalog, yedekKatalog));
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(ana)); }catch(e){}
     katalog = ana.concat(ekstraKatalog);
   }
