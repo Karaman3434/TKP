@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.10.12.26-08:42.1806
+  gonder-secim.js — TKP.10.12.26-13:52.1815
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -27,6 +27,12 @@
   ÖNİZLEME tuşuna basınca sorulur → GonderSecim.turSec({tipler, varsayilan, sonKullanilan, sec(tip)}).
   Kare tuşlara (2×2) dokununca pencere kapanır ve sec(tip) çağrılır (ayrı onay tuşu yok).
   Gönder penceresi müşterili ve müşterisiz her iki durumda da yalnız WhatsApp / Mail sorar.
+
+  10.12.2026 (Abdullah onayı — "ek dosya" taslağı): GonderSecim.ac({..., ekDosya:{anaAd:"SİPARİŞ tablosu"}})
+  verilirse WhatsApp / Mail'in üstünde "GÖNDERİLECEK DOSYALAR" alanı çıkar: ilk satır otomatik giden işlem
+  tablosu (PNG), altında "📎 Fotoğraf / PDF ekle" (galeri, kamera, dosyalar; çoklu seçim). Eklenenler ✕ ile
+  çıkarılır, secim.ekler (File dizisi) olarak sayfaya verilir. Dosyalar hiçbir yere kaydedilmez; pencere
+  her açılışta boş başlar (bir önceki işlemin eki taşınmaz).
 */
 var GonderSecim = (function(){
   var BELGELER = [
@@ -80,7 +86,17 @@ var GonderSecim = (function(){
     + ".gs-tur .gs-b em{font-style:normal;font-size:26px;line-height:1;}"
     + ".gs-tur .gs-b:only-child{grid-column:1/-1;}"
     + ".gs-rozet{position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9.5px;font-weight:900;background:#f2b33d;color:#3a2700;border-radius:8px;padding:1px 6px;letter-spacing:.2px;}"
-    + "@media (min-width:600px){.gs-tur{grid-template-columns:repeat(4,1fr);}}";
+    + "@media (min-width:600px){.gs-tur{grid-template-columns:repeat(4,1fr);}}"
+    + ".gs-ek-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;}"
+    + ".gs-ek-sat{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid #d6e0ee;border-radius:10px;background:#fff;}"
+    + ".gs-ek-th{width:42px;height:42px;border-radius:7px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:#fff;background:#7a8ca8;overflow:hidden;}"
+    + ".gs-ek-th img{width:100%;height:100%;object-fit:cover;}"
+    + ".gs-ek-th.ana{background:#0b3a6e;}.gs-ek-th.pdf{background:#c8202a;}"
+    + ".gs-ek-ad{flex:1;min-width:0;font-weight:800;font-size:13.5px;color:#14243a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}"
+    + ".gs-ek-ad small{display:block;font-weight:700;font-size:11.5px;color:#6b7a90;}"
+    + ".gs-ek-x{width:34px;height:34px;flex:none;border-radius:9px;border:1px solid #f0c5c8;background:#fff1f1;color:#c8202a;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;}"
+    + ".gs-ek-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:2px dashed #9db4d6;border-radius:12px;background:#f3f7fd;color:#1a4f8f;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;text-align:left;}"
+    + ".gs-ek-btn small{display:block;font-weight:700;font-size:11.5px;color:#5a6f8c;}";
   function stilEkle(){
     if(document.getElementById("gsStil")) return;
     var st = document.createElement("style"); st.id = "gsStil"; st.textContent = CSS; document.head.appendChild(st);
@@ -122,6 +138,9 @@ var GonderSecim = (function(){
       + (sade ? "" : "<div class='gs-adim'>" + (o.tipSec ? "1 · " : "") + "NE GÖNDERİLSİN?</div><div class='gs-g' style='--gs-n:" + Math.max(1, s.belgeler.length) + "'>"
       +   s.belgeler.map(function(b){ return "<button type='button' class='gs-b' data-gs-belge='" + b.k + "'>" + b.ikon + "<span>" + esc(b.ad) + "<small>" + esc(b.alt) + "</small></span></button>"; }).join("")
       + "</div>")
+      + (o.ekDosya ? "<div class='gs-adim'>GÖNDERİLECEK DOSYALAR</div><div class='gs-ek'><div class='gs-ek-list' id='gsEkList'></div>"
+          + "<button type='button' class='gs-ek-btn' id='gsEkBtn'>📎 <span>Fotoğraf / PDF ekle<small>Galeri, kamera veya dosyalardan</small></span></button>"
+          + "<input type='file' id='gsEkInput' accept='image/*,application/pdf' multiple hidden></div>" : "")
       + (yolSayisi ? "<div class='gs-adim'>" + (o.tipSec ? "2 · " : "") + (sade ? "NEREDEN GÖNDERİLSİN?" : "NE YAPILSIN?") + "</div><div class='gs-k' style='--gs-n:" + yolSayisi + "'>"
           + (s.wa ? "<button type='button' data-gs-kanal='whatsapp' style='background:#168a49'>💬 WhatsApp</button>" : "")
           + (s.mail ? "<button type='button' data-gs-kanal='mail' style='background:#1769aa'>✉️ Mail</button>" : "")
@@ -151,9 +170,43 @@ var GonderSecim = (function(){
       var kopya = kanal === "kopyala";
       if(kopya && belge === "pdf"){ uyar("PDF panoya kopyalanamaz — WhatsApp veya Mail ile gönder."); return; }
       if(!sade) try{ localStorage.setItem(SON_BELGE, belge); }catch(e){}
-      var secim = {tip: tip || o.tip || "", belge: belge, kanal: kopya ? null : (kanal || null), kopyala: kopya};
+      var secim = {tip: tip || o.tip || "", belge: belge, kanal: kopya ? null : (kanal || null), kopyala: kopya, ekler: ekler.slice()};
       kapat();
       if(typeof o.uygula === "function") o.uygula(secim);
+    }
+    // EK DOSYALAR (10.12.2026): yalnız bu pencere açıkken bellekte tutulur.
+    var ekler = [];
+    function boyut(n){ return n >= 1048576 ? (n/1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(n/1024)) + " KB"; }
+    function ekCiz(){
+      var l = dim.querySelector("#gsEkList"); if(!l) return;
+      Array.prototype.forEach.call(l.querySelectorAll("img[data-url]"), function(im){ try{ URL.revokeObjectURL(im.getAttribute("data-url")); }catch(e){} });
+      var ana = (o.ekDosya && o.ekDosya.anaAd) || "İşlem tablosu";
+      l.innerHTML = "<div class='gs-ek-sat'><div class='gs-ek-th ana'>PNG</div><div class='gs-ek-ad'>" + esc(ana) + "<small>Otomatik · her zaman eklenir</small></div></div>"
+        + ekler.map(function(f, i){
+          var pdf = /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name), resim = /^image\//i.test(f.type), url = "";
+          if(resim){ try{ url = URL.createObjectURL(f); }catch(e){ url = ""; } }
+          var uz = (String(f.name).split(".").pop() || "").toUpperCase().slice(0, 4);
+          return "<div class='gs-ek-sat'><div class='gs-ek-th" + (pdf ? " pdf" : "") + "'>" + (url ? "<img alt='' src='" + url + "' data-url='" + url + "'>" : esc(pdf ? "PDF" : uz || "DOSYA")) + "</div>"
+            + "<div class='gs-ek-ad'>" + esc(f.name) + "<small>" + (pdf ? "PDF" : resim ? "Fotoğraf" : "Dosya") + " · " + boyut(f.size) + "</small></div>"
+            + "<button type='button' class='gs-ek-x' data-gs-ek-sil='" + i + "' aria-label='Eki çıkar'>✕</button></div>";
+        }).join("");
+      Array.prototype.forEach.call(l.querySelectorAll("[data-gs-ek-sil]"), function(b){
+        b.onclick = function(){ ekler.splice(+b.getAttribute("data-gs-ek-sil"), 1); ekCiz(); };
+      });
+    }
+    if(o.ekDosya){
+      var ekInput = dim.querySelector("#gsEkInput");
+      dim.querySelector("#gsEkBtn").onclick = function(){ ekInput.value = ""; ekInput.click(); };
+      ekInput.onchange = function(){
+        Array.prototype.forEach.call(ekInput.files || [], function(f){
+          if(!/^image\//i.test(f.type) && !/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)){ uyar(f.name + ": yalnız fotoğraf veya PDF eklenebilir."); return; }
+          ekler.push(f);
+        });
+        var top = ekler.reduce(function(t, f){ return t + (f.size || 0); }, 0);
+        if(top > 20 * 1048576) uyar("Ekler toplam " + boyut(top) + " — mail uygulaman büyük ekleri göndermeyebilir.");
+        ekCiz();
+      };
+      ekCiz();
     }
     ciz();
     dim.addEventListener("click", function(ev){ if(ev.target === dim) kapat(); });
