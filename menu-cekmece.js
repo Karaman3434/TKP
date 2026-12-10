@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.10.12.26-14:17.1817
+// menu-cekmece.js — TKP.10.12.26-14:45.1818
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.10.12.26-14:17.1817";
+  var D = "TKP.10.12.26-14:45.1818";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -889,7 +889,7 @@ function mcAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(mcAbkModulYukleniyor) return;
   mcAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.10.12.26-14:17.1817";
+  s.src = "acik-belge-kontrol.js?v=TKP.10.12.26-14:45.1818";
   s.onload = function(){
     mcAbkModulYukleniyor = false;
     mcAbkModulBekleyenler.forEach(function(fn){ fn(); });

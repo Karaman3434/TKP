@@ -1,4 +1,4 @@
-/* cari-blok-style.css — TKP.10.12.26-12:36.1814
+/* cari-blok-style.css — TKP.10.12.26-14:45.1818
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
@@ -137,3 +137,23 @@
 .cb-tek .cb-kart--teslimat .cb-adres{clear:both;font-size:14.5px;font-weight:600;line-height:1.35;color:#14243a}
 /* teslimat adresi yoksa: "Teslimat adresi ve fatura adresi aynıdır." notu kırmızı (10.12.2026, Abdullah onayı) */
 .cb-tek .cb-kart--teslimat .cb-adres.cb-teslimat-ayni{color:#c8202a;font-weight:700}
+
+/* ETİKET ÜSTTE, BİLGİ ALTTA (10.12.2026, Abdullah onayı — "1 numaralı sade ayraç" turu): FATURA ADRESİ, YETKİLİ ve NOT
+   etiketleri de Teslimat Adresi gibi kendi satırında; açık bilgi altında tam genişlikte. Sağ üst tuşlar (kopyala /
+   Değiştir) için yer yalnız etiket satırında açılır. */
+.cb-tek .cb-bas{float:none;display:flex;width:max-content;max-width:100%;box-sizing:border-box;margin:0 0 4px}
+.cb-tek .cb-bas-ad{white-space:normal}
+.cb-tek > .cb-kart:has(.cb-kopya),.cb-tek > .cb-kart:has(.gs-degistir-tus),.cb-tek > .cb-kart:has(.cb-kopya):has(.gs-degistir-tus){padding-right:9px}
+.cb-tek > .cb-kart.cb-kart--teslimat:has(.cb-kopya),.cb-tek > .cb-kart.cb-kart--teslimat:has(.gs-degistir-tus){padding-right:11px}
+.cb-tek .cb-kart:has(.cb-kopya) .cb-bas{max-width:calc(100% - 34px)}
+.cb-tek .cb-kart:has(.gs-degistir-tus) .cb-bas{max-width:calc(100% - 92px)}
+.cb-tek .cb-kart:has(.cb-kopya):has(.gs-degistir-tus) .cb-bas{max-width:calc(100% - 124px)}
+.cb-tek .cb-adres,.cb-tek .cb-iletisim,.cb-tek .cb-yk,.cb-tek .cb-not-metin{clear:none}
+/* VADE / FATURA / KARGO tek satır (10.12.2026): "Alıcı Ödemeli" bölünmez; kargo kutusu biraz daha geniş */
+.cb-kosul{grid-template-columns:.92fr 1fr 1.18fr}
+.cb-kosul .cb-kt{padding:2px 7px}
+.cb-kosul .cb-kt-metin{min-width:0}
+.cb-kosul .cb-kt-de{white-space:nowrap}
+@media (max-width:374px){.cb-kosul .cb-kt{gap:4px;padding:2px 5px}.cb-kosul .cb-kt-ik{width:15px;height:15px}.cb-kosul .cb-kt-de{font-size:12.5px}}
+/* kopyala / Değiştir tuşu etiket satırında: etiket satırı tuş yüksekliğinde, bilgi tuşun altından başlar */
+.cb-tek .cb-kart:has(.cb-kopya) .cb-bas,.cb-tek .cb-kart:has(.gs-degistir-tus) .cb-bas{margin-top:2px;margin-bottom:9px}

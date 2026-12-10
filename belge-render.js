@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.10.12.26-11:02.1812
+  belge-render.js — TKP.10.12.26-14:45.1818
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -352,6 +352,8 @@ function belgeyiCiz(kayit, musteri){
       + musteriBlokHtml
       + (kayit.mailNot && String(kayit.mailNot).trim() ? "<div class='mail-not-giden' style=\"background:#fff8dc;border:1px solid #e7c34a;border-radius:12px;padding:10px 12px;margin:8px 0;color:#101820;font-family:Arial,sans-serif;font-size:15px;line-height:1.35;\"><span class='mail-not-giden-baslik' style=\"font-weight:800;color:#173a78;\">📝 NOT</span><span class='mail-not-giden-metin'>" + String(kayit.mailNot).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>") + "</span></div>" : "")
       + "</div>"
+      // 10.12.2026: işlem renginde sade "… EDİLEN ÜRÜNLER" ayracı
+      + (typeof HareketTablo !== "undefined" && HareketTablo.urunAyracHtml ? HareketTablo.urunAyracHtml(kayit.tip || "siparis") : "<div class='belge-kart-ayrac'></div>")
       + "<div class='belge-kart belge-kart--urun-cerceveli'>"
       + satirlarHtml
       + bakiyeBlokHtml
@@ -480,7 +482,7 @@ function bhpAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(bhpAbkModulYukleniyor) return;
   bhpAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.10.12.26-14:17.1817";
+  s.src = "acik-belge-kontrol.js?v=TKP.10.12.26-14:45.1818";
   s.onload = function(){
     bhpAbkModulYukleniyor = false;
     bhpAbkModulBekleyenler.forEach(function(fn){ fn(); });

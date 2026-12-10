@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.10.12.26-13:52.1815
+  send-render.js — TKP.10.12.26-14:45.1818
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -446,7 +446,7 @@ function tamOnizlemeHtmlOlustur(musteri, sepet, tip, kur, kdv, kanal, kod){
     html = HareketTablo.islemHareketHtml(tip, new Date())
       + (kanal !== "whatsapp" ? mailEngomuPaneliHtml() : "<div class='belge-kart-ayrac'></div>")
       + musteriBlokHtml
-      + "<div class='belge-kart-ayrac'></div>"
+      + (typeof HareketTablo !== "undefined" && HareketTablo.urunAyracHtml ? HareketTablo.urunAyracHtml(tip) : "<div class='belge-kart-ayrac'></div>")   // 10.12.2026: sade ürün ayracı
       + "<div class='belge-kart belge-kart--urun-cerceveli'>";
   }
 
@@ -674,7 +674,7 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
     + cariBaslikHtml
     + cariGovdeHtml
     + (kanal === "mail" ? mailNotHtml(mailOnizlemeBimNotu !== null ? mailOnizlemeBimNotu : mailIslemNotu) : "")
-    + "<div class='belge-kart-ayrac'></div>"
+    + (typeof HareketTablo !== "undefined" && HareketTablo.urunAyracHtml ? HareketTablo.urunAyracHtml(tip) : "<div class='belge-kart-ayrac'></div>")   // 10.12.2026: sade ürün ayracı
     + "<div class='belge-kart belge-kart--urun-cerceveli'>"
     + urunTablosuHtmlStr
     + (typeof HareketTablo !== "undefined" ? HareketTablo.bakiyeNotuHtml(sepet) : "")
