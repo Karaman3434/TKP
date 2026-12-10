@@ -1,4 +1,4 @@
-/* home-takvim-style.css — TKP.06.12.26-22:48.1755
+/* home-takvim-style.css — TKP.10.12.26-21:48.1820
    ANA SAYFA TAKVİMİ (05.11.2026, Abdullah onayı — mockup onaylandı).
    Ürün görselinin yerine geçen aylık takvim + gün temas paneli (yukarı açılır)
    + not defteri penceresi. Tüm sınıflar "ht-" önekli.
@@ -822,3 +822,12 @@
 }
 .ht-bugun-don[hidden] { display: none; }
 .ht-bugun-don:active { transform: translateY(1px); }
+
+/* RESMİ / DİNİ TATİL YILDIZI (10.12.2026, Abdullah): tam gün tatil ★ (yeşil zemin, çalışma günü sayılmaz),
+   arife yarım gün ☆ (kendi renginde, 0,5 gün sayılır). Kaynak: resmi-tatiller.js */
+.ht-gun { position:relative; }
+.ht-yildiz {
+  position:absolute;top:1px;right:3px;font-size:14px;line-height:1;font-weight:900;
+  color:#ffe600;text-shadow:0 0 1px #0a2f5c,0 0 1px #0a2f5c,0 0 2px #0a2f5c;pointer-events:none;
+}
+.ht-gun--bugun .ht-yildiz { color:#d90000;text-shadow:none; }

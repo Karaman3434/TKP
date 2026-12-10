@@ -1,11 +1,11 @@
 /*
-  home-takvim-render.js — TKP.04.12.26-13:39.1711
+  home-takvim-render.js — TKP.10.12.26-21:48.1820
   =================================================
   ANA SAYFA TAKVİMİ.
 
   - Aylık takvim. Pzt başlangıç, Cmt/Paz kırmızı yazı.
   - Zemin: BUGÜN DAHİL kalan iş günleri AÇIK MAVİ, geçen iş günleri AÇIK KIRMIZI,
-    hafta sonları AÇIK YEŞİL. (İş günü = Pzt–Cum; resmi tatil hesabı yok.)
+    hafta sonları ve resmi/dini tatiller AÇIK YEŞİL; tatiller ★, arifeler ☆ (10.12.2026, resmi-tatiller.js).
   - Günün sayısının ÜSTÜNDE: MAVİ rozet = temas + işlem sayısı (Ziyaret Takvimi
     sayfasındaki mavi sayıyla aynı kaynak), KIRMIZI rozet = ajanda sayfası.
   - Güne dokununca günün ÜSTÜNDE yarı genişlikte "Temas / Ajanda" penceresi açılır.
@@ -45,6 +45,7 @@
   function pad(n){ return String(n).padStart(2,"0"); }
   function anahtar(y, m, d){ return y + "-" + pad(m+1) + "-" + pad(d); }
   function gosterimTarih(a){ var p = a.split("-"); return parseInt(p[2],10) + " " + AY_ADLARI[parseInt(p[1],10)-1] + " " + p[0]; }
+  function tatilEki(a){ var t = (typeof ResmiTatil !== "undefined") ? ResmiTatil.bilgi(a) : null; return t ? " ★ " + t.ad + (t.tahmini ? " (tahmini)" : "") : ""; }
   function gunAdi(a){ var p = a.split("-"); return GUN_ADLARI[new Date(+p[0], +p[1]-1, +p[2]).getDay()]; }
   function ikonHtml(t, harita){ harita = harita || TUR; return "<span class='ht-ik' style='background:" + harita[t].bg + "'><svg viewBox='0 0 24 24' aria-hidden='true'>" + harita[t].svg + "</svg></span>"; }
   // KOD - İsim (09.11.2026): müşteri adının önüne kod — tek kaynak CustomerData.kodAdHtml.
@@ -201,8 +202,12 @@
       for(var g=1; g<=gunSayisi; g++){
         var a = anahtar(yil, ay, g);
         var hg = new Date(yil, ay, g).getDay();
-        var tatil = (hg === 0 || hg === 6);
+        // 10.12.2026 (Abdullah): resmi ve dini tatiller yıldızla işaretlenir; tam gün tatil = hafta sonu gibi yeşil
+        // (çalışma günü sayılmaz), arife (yarım gün) kendi renginde kalır, içi boş yıldız alır. Kaynak: resmi-tatiller.js
+        var rt = (typeof ResmiTatil !== "undefined") ? ResmiTatil.bilgi(a) : null;
+        var tatil = (hg === 0 || hg === 6) || !!(rt && !rt.yarim);
         var sinif = "ht-gun";
+        if(rt) sinif += rt.yarim ? " ht-gun--arife" : " ht-gun--resmi";
         if(tatil) sinif += " ht-gun--tatil";
         else sinif += (new Date(yil, ay, g).getTime() >= bugunDeger) ? " ht-gun--kalan" : " ht-gun--gecmis";
         if(a === bugunA) sinif += " ht-gun--bugun";
@@ -210,7 +215,8 @@
         // Ayrı veri kaynakları: mavi = günlük işlem/ödeme, turuncu = müşteri teması/ziyaret.
         var temasAdet = temas[a] || 0;
         var ajandaAdet = ajanda[a] || 0;
-        html += "<div class='" + sinif + "' data-a='" + a + "'>"
+        html += "<div class='" + sinif + "' data-a='" + a + "'" + (rt ? " title='" + esc(rt.ad) + "'" : "") + ">"
+          + (rt ? "<span class='ht-yildiz' aria-label='" + esc(rt.ad) + "'>" + (rt.yarim ? "☆" : "★") + "</span>" : "")
           + "<span class='ht-bildirim' aria-hidden='true'>"
           +   (temasAdet > 0 ? "<span class='ht-rozet ht-rozet--temas'>" + temasAdet + "</span>" : "")
           +   (ajandaAdet > 0 ? "<span class='ht-rozet ht-rozet--ajanda'>" + ajandaAdet + "</span>" : "")
@@ -379,10 +385,10 @@
       var sayilar = gunTurSayilari(a), isl = islemSayisi(a);
       if(aj){
         var sp = a.split("-"), sayfa = (typeof AjandaData !== "undefined") ? AjandaData.gununKayitlari(a).length : 0;
-        el("htDBaslik").textContent = parseInt(sp[2],10) + " " + AY_ADLARI[parseInt(sp[1],10)-1] + " " + gunAdi(a);
+        el("htDBaslik").textContent = parseInt(sp[2],10) + " " + AY_ADLARI[parseInt(sp[1],10)-1] + " " + gunAdi(a) + tatilEki(a);
         el("htDSayi").textContent = sayilar.toplam + " temas" + (isl > 0 ? " · " + isl + " işlem" : "") + " · " + (sayfa > 0 ? sayfa + " sayfa" : "sayfa yok");
       } else {
-        el("htDSayi").textContent = gosterimTarih(a) + " · " + sayilar.toplam + " temas" + (isl > 0 ? " · " + isl + " işlem" : "");
+        el("htDSayi").textContent = gosterimTarih(a) + tatilEki(a) + " · " + sayilar.toplam + " temas" + (isl > 0 ? " · " + isl + " işlem" : "");
       }
       el("htTurler").innerHTML = TURLER.map(function(t){
         return "<div class='ht-tur" + (t === secTur ? " ht-tur--sec" : "") + "' data-tur='" + t + "'>" + ikonHtml(t, TUR_T) + "<span>" + TUR_T[t].ad + "</span><em>" + sayilar.tur[t] + "</em></div>";
