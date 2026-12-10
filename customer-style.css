@@ -1,4 +1,4 @@
-/* customer-style.css — TKP.08.11.26-13:14.1505 — aynı kural: gradyan/gölge yığılması yok. */
+/* customer-style.css — TKP.10.12.26-14:17.1817 — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
 
@@ -68,7 +68,7 @@
 .musteri-karti {
   cursor: pointer;
   display: grid;
-  grid-template-columns: 48px minmax(0,1fr) minmax(54px,21%) 32px 50px 16px;
+  grid-template-columns: 48px minmax(0,1fr) 32px 50px 16px;   /* 10.12.2026: konum sütunu kalktı, isim altında */
   align-items: center;
   gap: 6px;
   min-height: 36px;
@@ -388,3 +388,8 @@
 .cm-tipmenu-oge--teklif   { background: #eafaf0; border: 2px solid #0e6b34; color: #0e6b34; }
 .cm-tipmenu-oge--proforma { background: #f6f0fd; border: 2px solid #8e44ad; color: #8e44ad; }
 .cm-tipmenu-oge--siparis  { background: #f0f7ff; border: 2px solid #3569b8; color: #003a70; }
+/* LİSTEDE İLÇE - İL İSİM ALTINDA (10.12.2026, Abdullah isteği) */
+.musteri-metin-h { min-width: 0; }
+.musteri-konum-alt { display: flex; align-items: center; gap: 3px; margin-top: 2px; font-size: 11.5px; font-weight: 700; color: #1769c2; line-height: 1.2; letter-spacing: .1px; overflow-wrap: anywhere; }
+.musteri-konum-ik { display: inline-flex; width: 12px; height: 12px; flex: none; color: #d33; }
+.musteri-konum-ik svg { width: 12px; height: 12px; }

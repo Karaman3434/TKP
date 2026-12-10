@@ -1,5 +1,5 @@
 /*
-  foto-doldur.js — TKP.09.12.26-12:43.1802
+  foto-doldur.js — TKP.10.12.26-14:12.1816
   =====================================
   "📷 Fotoğraf/Ekran Görüntüsünden Doldur" — TEK KAYNAK paylaşılan modül
   (15.10.2026, Abdullah'ın isteğiyle, eski tek-dosyalık v1 uygulamadaki
@@ -146,7 +146,8 @@ var FotoDoldur = (function(){
     })
     .then(function(veri){
       kapatOverlay();
-      if(aktifDolduFn) aktifDolduFn(veri || {});
+      veri = veriDuzenle(veri || {});
+      if(aktifDolduFn) aktifDolduFn(veri);
     })
     .catch(function(err){
       tamamlaHata(anlasilirHata(err));
@@ -224,6 +225,30 @@ var FotoDoldur = (function(){
     var liste = (typeof CustomerData !== "undefined" && CustomerData.ilListesiGetir) ? CustomerData.ilListesiGetir() : [];
     var a = trKatla(m);
     return !!a && liste.some(function(il){ return trKatla(il) === a; });
+  }
+  // OKUNAN VERİYİ DÜZENLE (10.12.2026, Abdullah onayı): fatura açık adresinden posta kodu, ülke, ilçe ve il
+  // ayıklanır (ilçe/il "İlçe - İl" kutusuna gider; boşsa oradan tamamlanır), yapışık kelimeler ayrılır,
+  // telefon "0462 228 13 00" düzenine getirilir. veri.acikAdresTam: ilçe/il dahil tam hali (teslimat yedeği için).
+  function veriDuzenle(veri){
+    try{
+      if(typeof CustomerData === "undefined" || !CustomerData.adresKonumAyikla) return veri;
+      var k = konumAyir(veri.sehir, veri.il);
+      if(veri.acikAdres){
+        var r = CustomerData.adresKonumAyikla(veri.acikAdres, k);
+        if(r.ayiklandi){
+          var il = k.il || r.il, ilce = k.ilce || ((!k.il || !r.il || trKatla(k.il) === trKatla(r.il)) ? r.ilce : "");
+          if(ilce && trKatla(ilce) === trKatla(il)) ilce = "";
+          veri.acikAdresTam = r.adres + ", " + [ilce, il].filter(Boolean).join(" - ");
+          veri.acikAdres = r.adres;
+          veri.sehir = ilce; veri.il = il;
+        } else veri.acikAdresTam = veri.acikAdres;
+      }
+      // Teslimat adresi ilçe/il ile kalır (başka şehirde olabilir); yalnız yapışık kelimeler ayrılır, sondaki ülke atılır.
+      if(veri.teslimatAdresi) veri.teslimatAdresi = String(veri.teslimatAdresi).replace(/([a-zçğıöşü])([A-ZÇĞİÖŞÜ]{2,})/g, "$1 $2")
+        .replace(/[\s,]*\b(T[ÜU]RK[İI]YE|TURKEY)\s*$/i, "").replace(/[ \t]+/g, " ").trim();
+      if(veri.telefon) veri.telefon = CustomerData.telefonDuzenle(veri.telefon);
+    }catch(e){}
+    return veri;
   }
   function temizUc(m){ return String(m || "").replace(/^[\s\-\/,;.]+|[\s\-\/,;.]+$/g, "").replace(/\s+/g, " "); }
   function konumAyir(konum, aiIl){

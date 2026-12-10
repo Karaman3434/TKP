@@ -1,5 +1,5 @@
 /*
-  cari-panel.js — TKP.08.12.26-11:49.1780
+  cari-panel.js — TKP.10.12.26-14:12.1816
   =======================================
   ORTAK CARİ PANELİ — yan yana 5 sekme: Cari · Fatura Adresi · Teslimat (kırmızı) · Yetkili · Not.
   Cari ile ilgili TÜM düzenleme (cari bilgi, fatura adresi, teslimat adresi, yetkili, not) buradan yapılır; Cari Kart
@@ -355,7 +355,7 @@ var CariPanel = (function(){
         bos("cpFAdres", adres);
       } else if(tip === "teslimat"){
         bos("cpFEtiket", "Teslimat Adresi");
-        bos("cpFAdres", veri.teslimatAdresi || veri.acikAdres);
+        bos("cpFAdres", veri.teslimatAdresi || veri.acikAdresTam || veri.acikAdres);
       } else if(tip === "yetkili"){
         bos("cpFIsim", veri.yetkiliIsim); bos("cpFGorev", veri.yetkiliGorev);
         bos("cpFTel", veri.telefon); bos("cpFEposta", veri.eposta);

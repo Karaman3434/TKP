@@ -1,5 +1,5 @@
 /*
-  ortak-yardimci.js — VERSİYON: TKP.08.12.26-12:49.1783
+  ortak-yardimci.js — VERSİYON: TKP.10.12.26-14:12.1816
   ==============================================================
   Sayfaların ortak kullandığı küçük yardımcı fonksiyonlar — TEK KAYNAK.
 
@@ -81,6 +81,7 @@ function cariSatirHTML(kod, isim, sehir){
 // numarasız açar (WhatsApp kişi seçtirir). TR: 05xx…/5xx…/905xx… ve sabit hat 90[2-4]…; yabancı: + veya 00 ile 8–15 hane.
 function whatsappNumarasi(ham){
   var r = String(ham || "").trim();
+  r = r.split(/\s+[\/,;]\s+|\s+veya\s+/i)[0].trim();   // 10.12.2026: "0462 228 13 00 / 0462 228 58 58" → ilk numara
   if(!r) return "";
   var yabanci = /^(\+|00)/.test(r);
   var d = r.replace(/[^0-9]/g, "");

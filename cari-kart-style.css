@@ -1,4 +1,4 @@
-/* cari-kart-style.css — TKP.10.12.26-09:35.1808 */
+/* cari-kart-style.css — TKP.10.12.26-14:17.1817 */
 .cari-baslik-serit {
   background: #003a70;
   color: #ffffff;
@@ -924,3 +924,6 @@
   .ckp-top{padding:2px 8px;font-size:11px}
 }
 @media (max-width:380px){.ckp-top-t{display:none}}
+/* 10.12.2026 (Abdullah isteği): fatura açık adresinin sonunda ", İLÇE - İL" (kalın) — kesilmesin diye en çok 2 satır */
+.ckp-adres[data-tip='fatura']:not(.ckp-detay){white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ckp-ilce-il{font-weight:800;color:#14243a}
