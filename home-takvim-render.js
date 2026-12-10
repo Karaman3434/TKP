@@ -45,7 +45,7 @@
   function pad(n){ return String(n).padStart(2,"0"); }
   function anahtar(y, m, d){ return y + "-" + pad(m+1) + "-" + pad(d); }
   function gosterimTarih(a){ var p = a.split("-"); return parseInt(p[2],10) + " " + AY_ADLARI[parseInt(p[1],10)-1] + " " + p[0]; }
-  function tatilEki(a){ var t = (typeof ResmiTatil !== "undefined") ? ResmiTatil.bilgi(a) : null; return t ? " ★ " + t.ad : ""; }
+  function tatilEki(a){ var t = (typeof ResmiTatil !== "undefined") ? ResmiTatil.bilgi(a) : null; return t ? " ★ " + t.ad + (t.tahmini ? " (tahmini)" : "") : ""; }
   function gunAdi(a){ var p = a.split("-"); return GUN_ADLARI[new Date(+p[0], +p[1]-1, +p[2]).getDay()]; }
   function ikonHtml(t, harita){ harita = harita || TUR; return "<span class='ht-ik' style='background:" + harita[t].bg + "'><svg viewBox='0 0 24 24' aria-hidden='true'>" + harita[t].svg + "</svg></span>"; }
   // KOD - İsim (09.11.2026): müşteri adının önüne kod — tek kaynak CustomerData.kodAdHtml.

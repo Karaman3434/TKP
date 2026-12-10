@@ -7,7 +7,7 @@
     "timestamp": 1796928539680,
     "dateTime": "10.12.2026 21:48",
     "title": "Takvimde resmi ve dini tatiller ★, kalan çalışma günü",
-    "summary": "Ana sayfa takviminde resmi ve dini tatiller yıldızla işaretlendi (tam gün ★ yeşil zemin, arife ☆ yarım gün). Ay sonuna kalan gün bandı 'çalışma günü kaldı' oldu; hafta sonu ve tatiller düşülüyor, arife 0,5 sayılıyor. Tatil listesi resmi-tatiller.js (2026-2027 Diyanet bayram tarihleri).",
+    "summary": "Ana sayfa takviminde resmi ve dini tatiller yıldızla işaretlendi (tam gün ★ yeşil zemin, arife ☆ yarım gün). Ay sonuna kalan gün bandı 'çalışma günü kaldı' oldu; hafta sonu ve tatiller düşülüyor, arife 0,5 sayılıyor. Tatil listesi resmi-tatiller.js (2026-2027 Diyanet bayram tarihleri). 2028 ve sonrası her yıl otomatik hesaplanır (Ümmü'l-Kura hicri takvimi; 2026-2027'de Diyanet ile birebir), gün penceresinde '(tahmini)' yazar.",
     "changedFiles": [
       "resmi-tatiller.js",
       "home-takvim-render.js",
@@ -27,7 +27,7 @@
       "timestamp": 1796928539680,
       "dateTime": "10.12.2026 21:48",
       "title": "Takvimde resmi ve dini tatiller ★, kalan çalışma günü",
-      "summary": "Ana sayfa takviminde resmi ve dini tatiller yıldızla işaretlendi (tam gün ★ yeşil zemin, arife ☆ yarım gün). Ay sonuna kalan gün bandı 'çalışma günü kaldı' oldu; hafta sonu ve tatiller düşülüyor, arife 0,5 sayılıyor. Tatil listesi resmi-tatiller.js (2026-2027 Diyanet bayram tarihleri).",
+      "summary": "Ana sayfa takviminde resmi ve dini tatiller yıldızla işaretlendi (tam gün ★ yeşil zemin, arife ☆ yarım gün). Ay sonuna kalan gün bandı 'çalışma günü kaldı' oldu; hafta sonu ve tatiller düşülüyor, arife 0,5 sayılıyor. Tatil listesi resmi-tatiller.js (2026-2027 Diyanet bayram tarihleri). 2028 ve sonrası her yıl otomatik hesaplanır (Ümmü'l-Kura hicri takvimi; 2026-2027'de Diyanet ile birebir), gün penceresinde '(tahmini)' yazar.",
       "changedFiles": [
         "resmi-tatiller.js",
         "home-takvim-render.js",

@@ -6,7 +6,9 @@
   - Resmi (sabit) tatiller her yıl için hesaplanır: 1 Ocak, 23 Nisan, 1 Mayıs, 19 Mayıs,
     15 Temmuz, 30 Ağustos, 29 Ekim; 28 Ekim öğleden sonra (yarım gün).
   - Dini bayramlar (Ramazan / Kurban) Diyanet takvimine göre her yıl değişir → DINI tablosu.
-    Yeni yılın tarihleri Diyanet açıklayınca bu tabloya eklenir (2028 henüz eklenmedi).
+    Tabloda olmayan yıllar (2028 ve sonrası) HER YIL OTOMATİK hesaplanır: Ümmü'l-Kura hicri takvimi
+    (Intl "islamic-umalqura") — 2026 ve 2027'de Diyanet tarihleriyle birebir aynı çıktı (10.12.2026 kontrolü).
+    Hesaplanan günler "tahmini" işaretlidir; Diyanet açıklayınca DINI tablosuna eklenirse tablo esas alınır.
   - Arife günleri yarım gün tatildir: çalışma günü hesabında 0,5 sayılır.
 
   Kullanım:
@@ -30,7 +32,30 @@ var ResmiTatil = (function(){
     ["08-30", "Zafer Bayramı"],
     ["10-29", "Cumhuriyet Bayramı"]
   ];
-  var onbellek = {};
+  var onbellek = {}, bayramOnbellek = {};
+
+  // Diyanet tablosu yoksa: Gregoryen y yılında 1 Şevval (Ramazan Bayramı) ve 10 Zilhicce (Kurban Bayramı) günlerini bul.
+  function bayramlariHesapla(y){
+    var liste = [];
+    try{
+      var f = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {day:"numeric", month:"numeric", timeZone:"UTC"});
+      if(f.resolvedOptions().calendar !== "islamic-umalqura") return liste;
+      for(var t=Date.UTC(y,0,1); t<Date.UTC(y+1,0,1); t+=864e5){
+        var gun = 0, ay = 0;
+        f.formatToParts(new Date(t)).forEach(function(x){ if(x.type === "day") gun = +x.value; if(x.type === "month") ay = +x.value; });
+        var ad = (ay === 10 && gun === 1) ? "Ramazan Bayramı" : ((ay === 12 && gun === 10) ? "Kurban Bayramı" : null);
+        if(!ad) continue;
+        var d = new Date(t), a = new Date(t - 864e5);
+        var k = function(x){ return x.getUTCFullYear() + "-" + pad(x.getUTCMonth()+1) + "-" + pad(x.getUTCDate()); };
+        liste.push([ad, k(a), k(d), ad === "Ramazan Bayramı" ? 3 : 4, true]);
+      }
+    }catch(e){}
+    return liste;
+  }
+  function bayramlar(y){
+    if(!bayramOnbellek[y]) bayramOnbellek[y] = DINI[y] || bayramlariHesapla(y);
+    return bayramOnbellek[y];
+  }
 
   function pad(n){ return String(n).padStart(2, "0"); }
   function anahtar(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
@@ -40,15 +65,20 @@ var ResmiTatil = (function(){
     var t = {};
     SABIT.forEach(function(s){ t[y + "-" + s[0]] = {ad: s[1], tur: "resmi", yarim: false}; });
     t[y + "-10-28"] = {ad: "Cumhuriyet Bayramı arifesi (yarım gün)", tur: "resmi", yarim: true};
-    (DINI[y] || []).forEach(function(b){
-      t[b[1]] = {ad: b[0] + " arifesi (yarım gün)", tur: "dini", yarim: true};
-      var p = b[2].split("-");
-      for(var i=0; i<b[3]; i++){
-        var d = new Date(+p[0], +p[1]-1, +p[2] + i);
-        var k = anahtar(d), ad = b[0] + " " + (i+1) + ". gün";
-        // Aynı güne denk gelen resmi tatil adı korunur (ör. 19 Mayıs 2027 = Kurban Bayramı 4. gün)
-        t[k] = {ad: t[k] && !t[k].yarim ? t[k].ad + " · " + ad : ad, tur: "dini", yarim: false};
-      }
+    // Yıl sınırına taşan bayram/arife de yakalansın diye önceki ve sonraki yılın bayramlarına da bakılır.
+    var yaz = function(k, v){ if(+k.slice(0, 4) === y) t[k] = v; };
+    [y-1, y, y+1].forEach(function(yy){
+      bayramlar(yy).forEach(function(b){
+        var tahmini = !!b[4];
+        yaz(b[1], {ad: b[0] + " arifesi (yarım gün)", tur: "dini", yarim: true, tahmini: tahmini});
+        var p = b[2].split("-");
+        for(var i=0; i<b[3]; i++){
+          var d = new Date(+p[0], +p[1]-1, +p[2] + i);
+          var k = anahtar(d), ad = b[0] + " " + (i+1) + ". gün";
+          // Aynı güne denk gelen resmi tatil adı korunur (ör. 19 Mayıs 2027 = Kurban Bayramı 4. gün)
+          yaz(k, {ad: t[k] && !t[k].yarim ? t[k].ad + " · " + ad : ad, tur: "dini", yarim: false, tahmini: tahmini});
+        }
+      });
     });
     onbellek[y] = t;
     return t;
