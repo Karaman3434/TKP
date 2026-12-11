@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.11.12.26-21:01.1831
-  (önceki: TKP.11.12.26-21:01.1831)
+  hareket-tablo.js — TKP.12.12.26-02:13.1832
+  (önceki: TKP.12.12.26-02:13.1832)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -520,8 +520,9 @@ var HareketTablo = (function(){
       + "<div class='cb-kosul'>" + karo("vade", "vade", "VADE", vade) + karo("fatura", "fatura", "FATURA", faturaTuru) + karo("kargo", "kargo", "KARGO", kargo) + "</div>";
     // ÖDEME GÜNÜ PANELİ (10.11.2026): yalnız Belge Önizleme 11. parametreyi geçirir (program içi bilgi; Gönder/Mail/WhatsApp'a hiç girmez).
     if(ekKosulHtml) html += ekKosulHtml;
+    // 11.12.2026 (Abdullah isteği — "Kaldır"): Fatura / Teslimat adresi kutularındaki kopyala tuşu kaldırıldı.
     function kopyaTusu(){
-      return etkilesim ? "<button type='button' class='cb-kopya' data-cb-kopya='1' aria-label='Adresi kopyala'>" + ik("kopya", "cb-kopya-ik") + "</button>" : "";
+      return "";
     }
     function bas(sinifTip, ikAd, ad, sag){
       // etiket sınıfı (ck-blok-etiket--X yerine cb-bas--X): send-render.js "Değiştir" tuşu başlığa (cb-bas--teslimat/yetkili) eklenir

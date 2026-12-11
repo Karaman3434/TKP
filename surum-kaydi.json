@@ -3,22 +3,29 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.11.12.26-21:01.1831",
-    "timestamp": 1797012094776,
-    "dateTime": "11.12.2026 21:01",
-    "title": "Ürün kutucukları: +2px boşluk, kalın rakam, renkli kodlar, küçük SR",
-    "summary": "Ürün kartı kutucuklarında üst çizgi ile etiket (ADET, LİSTE €, İSK, NET €, TOPLAM €, PRİM ₺) arası 3→5px, etiket ile rakam arası 1→3px. Sepet, Belge Önizleme, Son İşlemler ve mail/WhatsApp görselinde. Rakamlar kalın rakam yazı tipiyle (Inter Black, fonts/ klasöründe). BERTA etiketi ve numarası mavi, ABAS etiketi ve numarası kırmızı. SR kutusu, SR etiketi ve sıra rakamı %10 küçük. ADET kutusunun zemini beyaz. ADET etiketi, simgesi ve kutu çerçevesi LİSTE € / TOPLAM € / PRİM ₺ ile aynı renk.",
+    "id": "TKP.12.12.26-02:13.1832",
+    "timestamp": 1797030833977,
+    "dateTime": "12.12.2026 02:13",
+    "title": "Adres kutularındaki kopyala tuşu kaldırıldı",
+    "summary": "Belge Önizleme, Sepet ve Gönder'deki Fatura Adresi ve Teslimat Adresi kutularından kopyala tuşu kaldırıldı.",
     "changedFiles": [
-      "belge-urun-kart.css",
-      "fonts/inter-900-latin.woff2",
-      "fonts/inter-900-latin-ext.woff2",
       "hareket-tablo.js"
     ],
-    "version": "TKP.11.12.26-21:01.1831",
-    "date": "11.12.2026 21:01",
+    "version": "TKP.12.12.26-02:13.1832",
+    "date": "12.12.2026 02:13",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-02:13.1832",
+      "timestamp": 1797030833977,
+      "dateTime": "12.12.2026 02:13",
+      "title": "Adres kutularındaki kopyala tuşu kaldırıldı",
+      "summary": "Belge Önizleme, Sepet ve Gönder'deki Fatura Adresi ve Teslimat Adresi kutularından kopyala tuşu kaldırıldı.",
+      "changedFiles": [
+        "hareket-tablo.js"
+      ]
+    },
     {
       "id": "TKP.11.12.26-21:01.1831",
       "timestamp": 1797012094776,
