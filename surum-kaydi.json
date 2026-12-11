@@ -3,20 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.10.12.26-23:18.1822",
-    "timestamp": 1796933912713,
-    "dateTime": "10.12.2026 23:18",
-    "title": "Menü: arama kutuları büyüdü, Ürün Grubu üste",
-    "summary": "Menüde ürün ve müşteri arama kutularının yüksekliği %10 arttı (53 → 58 px), soldaki ▾ alt menü tuşu %20 genişledi (54 → 65 px). ÜRÜN GRUBU paneli ürün arama kutusunun üst satırına taşındı.",
+    "id": "TKP.11.12.26-10:15.1823",
+    "timestamp": 1796973363117,
+    "dateTime": "11.12.2026 10:16",
+    "title": "Fatura ve Ödeme Takip: fatura İÇERİK penceresi",
+    "summary": "Müşterinin Fatura ve Ödeme Takip sayfasında her fatura kartının başına AÇIK FATURA kutusu gibi 'SİP / İÇERİK' kutucuğu eklendi; dokununca Son İşlemler'deki ÜRÜN BİLGİSİ penceresi açılır; üstte vade şeridi (ödeme günü, gecikme/kalan gün, vade günü), altında ürün tablosu ve genel toplam; 'Ayrıntılar ›' işlem formunu (cari, vade, fatura tipi, kargo) açar. Pencere modülü olmayan sayfada doğrudan işlem formuna gider.",
     "changedFiles": [
-      "menu-cekmece.js",
-      "menu-cekmece-style.css"
+      "odeme-vade-ui.js",
+      "islem-liste.js",
+      "vade-takip-style.css",
+      "menu-cekmece.js"
     ],
-    "version": "TKP.10.12.26-23:18.1822",
-    "date": "10.12.2026 23:18",
+    "version": "TKP.11.12.26-10:15.1823",
+    "date": "11.12.2026 10:16",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.11.12.26-10:15.1823",
+      "timestamp": 1796973363117,
+      "dateTime": "11.12.2026 10:16",
+      "title": "Fatura ve Ödeme Takip: fatura İÇERİK penceresi",
+      "summary": "Müşterinin Fatura ve Ödeme Takip sayfasında her fatura kartının başına AÇIK FATURA kutusu gibi 'SİP / İÇERİK' kutucuğu eklendi; dokununca Son İşlemler'deki ÜRÜN BİLGİSİ penceresi açılır; üstte vade şeridi (ödeme günü, gecikme/kalan gün, vade günü), altında ürün tablosu ve genel toplam; 'Ayrıntılar ›' işlem formunu (cari, vade, fatura tipi, kargo) açar. Pencere modülü olmayan sayfada doğrudan işlem formuna gider.",
+      "changedFiles": [
+        "odeme-vade-ui.js",
+        "islem-liste.js",
+        "vade-takip-style.css",
+        "menu-cekmece.js"
+      ]
+    },
     {
       "id": "TKP.10.12.26-23:18.1822",
       "timestamp": 1796933912713,

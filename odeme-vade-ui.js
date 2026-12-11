@@ -1,5 +1,5 @@
 /*
-  odeme-vade-ui.js — TKP.07.12.26-01:08.1760
+  odeme-vade-ui.js — TKP.11.12.26-10:15.1823
   ===========================================
   ÖDEME · VADE müşteri alanı (10.11.2026, Abdullah onayı — mockup). TEK YERDE:
   Vade Takip sayfasında bir müşteriye dokununca açılan alan VE Cari Bilgi
@@ -110,13 +110,18 @@ var OdemeVadeUI = (function(){
       + "<div class='od-bol'><button type='button' class='od-btn od-btn--ok'>✓ ÖDENDİ OLARAK İŞARETLE</button></div>";
   }
 
+  var icerikOgeleri = {};   // ts → son çizilen fatura öğesi (İÇERİK penceresinin vade şeridi için)
   function faturaSatiri(o, kilit){
+    icerikOgeleri[o.ts] = o;
     kilit = !!o.odendi;   // ödenmiş fatura HER yerde kilitli (11.11.2026): yalnız Sil (ödeme kaydını siler, fatura tekrar açılır)
     var nl = faturaNotlari(o), son = nl[0] || null;
     var formAcik = !!(fn && fn.ts === o.ts), duzeltiyor = formAcik && fn.mod === "duzelt", odemePop = formAcik && fn.mod === "odeme";
     var meta = VadeTakipUI.ROZET_META[o.odendi ? "odendi" : o.durum] || VadeTakipUI.ROZET_META.vadesiz;
     return "<div class='vt-satir" + (son ? " vt-satir--notlu" : "") + (o.odendi ? "" : " fn-tikla") + (kilit ? " vt-satir--kilit" : "") + (odemePop ? " vt-satir--odemepop" : "") + "' data-fts='" + o.ts + "' data-fkod='" + esc(o.kod) + "' data-fvade='" + (o.vadeTs || 0) + "'>"
       + "<div class='vt-serit' style='background:" + meta.serit + ";'></div>"
+      // 11.12.2026 (Abdullah onayı): satırın başında AÇIK FATURA kutusu gibi "SİP / İÇERİK" kutucuğu (Son İşlemler'deki
+      // işlem etiketi gibi) → dokununca ürün bilgisi penceresi; kodu tarihi kartta kalır.
+      + "<button type='button' class='vt-icerik' data-its='" + o.ts + "' aria-label='Fatura içeriğini göster'><b>SİP</b><i>İÇERİK</i></button>"
       + "<div class='vt-govde'>"
       +   "<div class='vt-ust'><span class='ov-od'>📅 Ödeme " + tarihUzun(o.vadeTs) + "</span>"
       +     (o.vadeUzatGun > 0 && !o.odendi ? "<span class='uz-etiket'>+" + o.vadeUzatGun + " gün uzatıldı</span>" : "")
@@ -331,6 +336,8 @@ var OdemeVadeUI = (function(){
       if(okb){ ev.stopPropagation(); if(fn && fn.mod === "odeme") fnKaydet(okb); return; }
       if(t.closest && t.closest(".od-chip--elle")) { ev.stopPropagation(); return; }
       // Açık faturanın rozeti: ödeme notu penceresi (kilitli/ödenmiş rozet hiçbir şey yapmaz)
+      var ic = t.closest && t.closest(".vt-icerik");
+      if(ic){ ev.stopPropagation(); icerikAc(parseInt(ic.getAttribute("data-its"), 10), kok); return; }
       var roz = t.closest(".vt-rozet");
       if(roz && !t.closest(".fn-form")){
         ev.stopPropagation();
@@ -467,6 +474,34 @@ var OdemeVadeUI = (function(){
 
   // FATURA LİSTESİ (10.11.2026, Abdullah onayı): Müşteri Detay → "Fatura ve Ödeme Takip" penceresi de
   // aynı satırları kullanır: ödeme günü + "N GÜN KALDI / N GÜN GECİKTİ" rozeti + belge kodu · kesim tarihi + tutar.
+  // FATURA İÇERİĞİ (11.12.2026, Abdullah): Son İşlemler'deki rota — önce ÜRÜN BİLGİSİ penceresi (üstte vade şeridi),
+  // penceredeki "Ayrıntılar ›" işlem formunu (Belge Önizleme) açar. Pencere modülü yoksa doğrudan Belge Önizleme.
+  function icerikAc(ts, kok){
+    if(!ts) return;
+    var o = null;
+    o = icerikOgeleri[ts] || null;
+    var k = null;
+    try{ if(typeof ReportsData !== "undefined") k = ReportsData.sonIslemler().find(function(x){ return x.ts === ts && (!x.tip || x.tip === "siparis"); }) || null; }catch(e){}
+    if(k && typeof IslemListesi !== "undefined" && IslemListesi.urunPenceresiAc){
+      IslemListesi.urunPenceresiAc(k, {govdeOnce: o ? vadeSeridiHTML(o) : ""});
+      return;
+    }
+    try{ localStorage.setItem("weiconv2_goruntulenen_belge", JSON.stringify({tip:"siparis", ts:ts})); }catch(e){}
+    window.location.href = "belge-onizleme.html";
+  }
+  // Penceredeki vade şeridi: ödeme günü + durum + vade günü (inline stil: pencere gölge DOM'da çizilir).
+  function vadeSeridiHTML(o){
+    var meta = VadeTakipUI.ROZET_META[o.odendi ? "odendi" : o.durum] || VadeTakipUI.ROZET_META.vadesiz;
+    var durum = o.odendi ? "✓ ÖDENDİ" : (o.durum === "gecti" ? o.farkGun + " GÜN GECİKTİ" : (o.durum === "bugun" ? "BUGÜN VADESİ" : (o.durum === "vadesiz" ? "VADESİZ" : (-o.farkGun) + " GÜN KALDI")));
+    var vade = (o.vadeGun != null ? "VADE " + o.vadeGun + " GÜN" : "") + (o.vadeUzatGun > 0 ? " +" + o.vadeUzatGun : "");
+    return "<div style='display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:0 0 6px;padding:8px 10px;border-radius:11px;"
+      + "background:" + meta.bg + ";border-left:5px solid " + meta.serit + ";font-weight:800;font-size:14px;color:#14233a;'>"
+      + "<span>📅 Ödeme " + (o.vadeTs ? tarihUzun(o.vadeTs) : "—") + "</span>"
+      + "<span style='padding:2px 8px;border-radius:999px;background:#fff;color:" + meta.renk + ";font-weight:900;font-size:13px;'>" + durum + "</span>"
+      + (vade ? "<span style='margin-left:auto;padding:2px 8px;border-radius:999px;background:#0d2f5e;color:#fff;font-weight:900;font-size:12px;'>" + vade + "</span>" : "")
+      + "</div>";
+  }
+
   function faturaListesiHTML(ogeler, kilit){
     var sirali = faturaSirala(ogeler);
     return sirali.length ? "<div class='vt-grup ov-faturalar'>" + sirali.map(function(o){ return faturaSatiri(o, kilit); }).join("") + "</div>" : "";

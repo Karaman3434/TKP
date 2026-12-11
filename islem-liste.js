@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.10.12.26-14:17.1817
+  islem-liste.js — TKP.11.12.26-10:15.1823
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -325,14 +325,15 @@ var IslemListesi = (function(){
     return icerik;
   }
   // Bir işlemin (arşiv kaydı) ÜRÜN BİLGİSİ penceresi — Son İşlemler'de soldaki işlem etiketine dokununca açılan.
-  function urunPenceresiAc(k){
+  // ek.govdeOnce (11.12.2026): tablonun üstüne eklenecek HTML (ör. müşteri Fatura ve Ödeme Takip'ten vade şeridi).
+  function urunPenceresiAc(k, ek){
     if(!k) return;
     var uret = ustHtmlUret || function(x){ return gruplaHTML([x], false, true, false); };
     pencereGoster({
       ustHtml: uret(k),
-      govde: (k.urunler && k.urunler.length && typeof HareketTablo !== "undefined")
+      govde: ((ek && ek.govdeOnce) || "") + ((k.urunler && k.urunler.length && typeof HareketTablo !== "undefined")
         ? HareketTablo.kayitliUrunBlokHtml(k)
-        : "<div class='il-pop-bos'>Bu kayıtta ürün bilgisi yok.</div>",
+        : "<div class='il-pop-bos'>Bu kayıtta ürün bilgisi yok.</div>"),
       butonlar: [{metin: "Ayrıntılar ›", fn: function(){ belgeyeGit(k); }}]
     });
   }

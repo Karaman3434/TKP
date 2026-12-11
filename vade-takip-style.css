@@ -1,4 +1,4 @@
-/* vade-takip-style.css — TKP.06.12.26-23:02.1756
+/* vade-takip-style.css — TKP.11.12.26-10:15.1823
    Fatura·Vade·Ödeme Takip satırları (Vade Takip ekranı + Müşteri Kartı'nda
    ortak kullanılır). Satır İKİ satırdır: üstte müşteri+rozet, altta belge
    kodu+tutar — ayrı bir "ödendi" butonu/satırı yok, rozet dokunulabilir. */
@@ -132,3 +132,15 @@
   #vtListe .vt-a-baslik small { font-size:11px; margin-left:5px; }
   #vtListe .vt-a-baslik-top { font-size:13.5px; }
 }
+
+/* FATURA İÇERİĞİ kutucuğu (11.12.2026, Abdullah onayı): satırın başında AÇIK FATURA kutusu gibi lacivert-mavi kare;
+   "SİP / İÇERİK" — dokununca Son İşlemler'deki ÜRÜN BİLGİSİ penceresi (vade şeridi + ürünler + Ayrıntılar ›). */
+.vt-icerik {
+  flex:0 0 54px; align-self:center; min-height:54px; margin:8px 0 8px 8px; padding:0; border:0; border-radius:9px;
+  background:#1257c7; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font:inherit; font-weight:900; line-height:1; text-align:center; cursor:pointer;
+  box-shadow:0 2px 5px rgba(18,87,199,.28); -webkit-tap-highlight-color:transparent;
+}
+.vt-icerik b { font-size:17px; letter-spacing:.3px; }
+.vt-icerik i { font-style:normal; font-size:9px; margin-top:4px; letter-spacing:.4px; }
+.vt-icerik:active { filter:brightness(.9); transform:scale(.97); }
