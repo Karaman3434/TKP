@@ -1,4 +1,4 @@
-/* belge-urun-kart.css — TKP.10.12.26-09:16.1807
+/* belge-urun-kart.css — TKP.11.12.26-13:56.1826
    =====================================================================================================
    ÜRÜN TABLOSU "B" — HER ÜRÜN İKİ SATIRLI KART (06.12.2026, Abdullah onayı — birleşik form taslağı)
    1. satır: lacivert yuvarlak sıra no + ürün adı; altında BERTA · ABAS kodları.
@@ -44,10 +44,26 @@
     background:#073B70 !important; color:#fff !important; font-size:10px !important; font-weight:800 !important; line-height:17px !important;
     padding:0 !important; overflow:hidden !important;
   }
+  /* 11.12.2026 (Abdullah onayı): sıra no ürün adının BAŞINDA, ad + kodlar ortalı → ayrı sıra hücresi gizli */
+  .belge-urun-tablo tbody td.belge-td-sira{ display:none !important; }
+  /* [sıra no] [ad / kodlar]: ad ve kodlar soldan aynı hizada, sıra no iki satırın ortasında, grup kartta ortalı */
+  .belge-urun-tablo .bk-ust{
+    display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:center !important; gap:8px !important;
+    max-width:100% !important; margin:0 !important; padding:0 !important;
+  }
+  .belge-urun-tablo .bk-metin{
+    display:flex !important; flex-direction:column !important; align-items:flex-start !important; min-width:0 !important;
+    text-align:left !important; margin:0 !important; padding:0 !important;
+  }
+  .belge-urun-tablo .bk-sira{
+    display:block !important; flex:0 0 20px !important; width:20px !important; height:20px !important; line-height:20px !important;
+    border-radius:50% !important; background:#073B70 !important; color:#fff !important; font-size:11px !important; font-weight:800 !important;
+    text-align:center !important; padding:0 !important; margin:0 !important;
+  }
   /* ürün hücresi: ad üstte, kodlar altta (tam satır) */
   .belge-urun-tablo tbody td.belge-td-urun{
-    flex:1 1 calc(100% - 26px) !important; display:flex !important; flex-direction:column !important; align-items:flex-start !important;
-    text-align:left !important; margin:0 0 4px !important;
+    flex:1 1 100% !important; display:flex !important; flex-direction:column !important; align-items:center !important;
+    text-align:center !important; margin:0 0 4px !important; padding:0 6px !important; box-sizing:border-box !important;
   }
   .belge-urun-tablo .belge-td-urun-ad{
     order:1 !important; display:block !important; text-align:left !important; font-size:14.5px !important; font-weight:700 !important;
