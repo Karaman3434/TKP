@@ -119,16 +119,15 @@ var OdemeVadeUI = (function(){
     var meta = VadeTakipUI.ROZET_META[o.odendi ? "odendi" : o.durum] || VadeTakipUI.ROZET_META.vadesiz;
     return "<div class='vt-satir" + (son ? " vt-satir--notlu" : "") + (o.odendi ? "" : " fn-tikla") + (kilit ? " vt-satir--kilit" : "") + (odemePop ? " vt-satir--odemepop" : "") + "' data-fts='" + o.ts + "' data-fkod='" + esc(o.kod) + "' data-fvade='" + (o.vadeTs || 0) + "'>"
       + "<div class='vt-serit' style='background:" + meta.serit + ";'></div>"
+      // 11.12.2026 (Abdullah onayı): satırın başında AÇIK FATURA kutusu gibi "SİP / İÇERİK" kutucuğu (Son İşlemler'deki
+      // işlem etiketi gibi) → dokununca ürün bilgisi penceresi; kodu tarihi kartta kalır.
+      + "<button type='button' class='vt-icerik' data-its='" + o.ts + "' aria-label='Fatura içeriğini göster'><b>SİP</b><i>İÇERİK</i></button>"
       + "<div class='vt-govde'>"
       +   "<div class='vt-ust'><span class='ov-od'>📅 Ödeme " + tarihUzun(o.vadeTs) + "</span>"
       +     (o.vadeUzatGun > 0 && !o.odendi ? "<span class='uz-etiket'>+" + o.vadeUzatGun + " gün uzatıldı</span>" : "")
       +     (son ? "<span class='fn-ikon' title='Açıklama girilmiş'>💬</span>" : "")
       +     "<span class='vt-rozet" + (o.odendi ? " vt-rozet--odendi" : "") + "' data-ts='" + o.ts + "' data-odendi='" + (o.odendi ? "1" : "0") + "'" + (kilit ? " data-kilit='1'" : "") + " style='background:" + meta.bg + ";color:" + meta.renk + ";'>" + (kilit ? "✓ ÖDENDİ" : rozetYazisi(o)) + "</span></div>"
-      // 11.12.2026 (Abdullah): faturanın içeriği — "İÇERİK" tuşu Son İşlemler'deki ÜRÜN BİLGİSİ penceresini açar
-      // (vade şeridi + ürün tablosu + genel toplam + Ayrıntılar › → işlem formu: cari, vade, kargo, fatura tipi).
-      +   "<div class='vt-alt'><span class='vt-kod-kol'><span class='vt-kod'>" + esc(o.kod) + " · " + tarihUzun(o.kesimTs) + "</span>"
-      +     "<button type='button' class='vt-icerik' data-its='" + o.ts + "'>🧾 İÇERİK ›</button></span>"
-      +     "<span class='vt-tutar'>" + VadeTakip.tutarHTML(o.tutar) + "</span></div>"
+      +   "<div class='vt-alt'><span class='vt-kod'>" + esc(o.kod) + " · " + tarihUzun(o.kesimTs) + "</span><span class='vt-tutar'>" + VadeTakip.tutarHTML(o.tutar) + "</span></div>"
       +   (((son && !duzeltiyor) || kilit)
             ? "<div class='fn-not'><span class='fn-not-y'>" + (son ? "“" + esc(notMetni(son)) + "” <small>· " + tarihKisa(new Date(son.ts)) + (son.hatirlatmaTarihi ? " · 🔔 " + tarihKisa(anahtarTs(son.hatirlatmaTarihi)) : "") + uzatNotuYazisi(o, son) + (nl.length > 1 ? " · +" + (nl.length - 1) + " önceki" : "") + "</small>" : "") + "</span>"
               + "<span class='fn-dugmeler'>" + ((kilit || !son) ? "" : "<button type='button' class='fn-duzelt' data-kts='" + son.ts + "'>✎ Düzelt</button>")

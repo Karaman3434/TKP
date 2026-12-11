@@ -7,7 +7,7 @@
     "timestamp": 1796973363117,
     "dateTime": "11.12.2026 10:16",
     "title": "Fatura ve Ödeme Takip: fatura İÇERİK penceresi",
-    "summary": "Müşterinin Fatura ve Ödeme Takip sayfasında her fatura kartına '🧾 İÇERİK ›' tuşu eklendi. Son İşlemler'deki ÜRÜN BİLGİSİ penceresi açılır; üstte vade şeridi (ödeme günü, gecikme/kalan gün, vade günü), altında ürün tablosu ve genel toplam; 'Ayrıntılar ›' işlem formunu (cari, vade, fatura tipi, kargo) açar. Pencere modülü olmayan sayfada doğrudan işlem formuna gider.",
+    "summary": "Müşterinin Fatura ve Ödeme Takip sayfasında her fatura kartının başına AÇIK FATURA kutusu gibi 'SİP / İÇERİK' kutucuğu eklendi; dokununca Son İşlemler'deki ÜRÜN BİLGİSİ penceresi açılır; üstte vade şeridi (ödeme günü, gecikme/kalan gün, vade günü), altında ürün tablosu ve genel toplam; 'Ayrıntılar ›' işlem formunu (cari, vade, fatura tipi, kargo) açar. Pencere modülü olmayan sayfada doğrudan işlem formuna gider.",
     "changedFiles": [
       "odeme-vade-ui.js",
       "islem-liste.js",
@@ -24,7 +24,7 @@
       "timestamp": 1796973363117,
       "dateTime": "11.12.2026 10:16",
       "title": "Fatura ve Ödeme Takip: fatura İÇERİK penceresi",
-      "summary": "Müşterinin Fatura ve Ödeme Takip sayfasında her fatura kartına '🧾 İÇERİK ›' tuşu eklendi. Son İşlemler'deki ÜRÜN BİLGİSİ penceresi açılır; üstte vade şeridi (ödeme günü, gecikme/kalan gün, vade günü), altında ürün tablosu ve genel toplam; 'Ayrıntılar ›' işlem formunu (cari, vade, fatura tipi, kargo) açar. Pencere modülü olmayan sayfada doğrudan işlem formuna gider.",
+      "summary": "Müşterinin Fatura ve Ödeme Takip sayfasında her fatura kartının başına AÇIK FATURA kutusu gibi 'SİP / İÇERİK' kutucuğu eklendi; dokununca Son İşlemler'deki ÜRÜN BİLGİSİ penceresi açılır; üstte vade şeridi (ödeme günü, gecikme/kalan gün, vade günü), altında ürün tablosu ve genel toplam; 'Ayrıntılar ›' işlem formunu (cari, vade, fatura tipi, kargo) açar. Pencere modülü olmayan sayfada doğrudan işlem formuna gider.",
       "changedFiles": [
         "odeme-vade-ui.js",
         "islem-liste.js",
