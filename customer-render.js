@@ -43,7 +43,7 @@ function cmAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(cmAbkModulYukleniyor) return;
   cmAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.11.12.26-15:45.1828";
+  s.src = "acik-belge-kontrol.js?v=TKP.11.12.26-16:14.1829";
   s.onload = function(){
     cmAbkModulYukleniyor = false;
     cmAbkModulBekleyenler.forEach(function(fn){ fn(); });
