@@ -131,14 +131,16 @@ function kayitBaslik(tip, kayit){
   if(tip === "not") return kayit.baslik || "Not";
   return kayit.etiket || TIP_META[tip].baslik;
 }
-// Fatura adresi HTML: adres + ", <b>İLÇE - İL</b>" (adres zaten içeriyorsa eklenmez).
-function faturaAdresHtml(kayit){
+// Adres HTML (11.12.2026, Abdullah isteği): açık adres + altında AYRI satırda, bölünmeden "İLÇE - İL".
+// Fatura: ilçe-il müşterinin konumu; teslimat: adresin sonundaki "İlçe - İl" ayrılıp aynı biçimde basılır.
+function adresHtml(kayit, tip){
   var adres = kayit.adres || "";
-  if(!adres || !musteriVerisi || typeof CustomerData === "undefined" || !CustomerData.konumEtiket) return escapeText(adres);
-  var k = CustomerData.konumEtiket(musteriVerisi);
-  if(!k || (CustomerData.adresKonumIceriyor && CustomerData.adresKonumIceriyor(adres, musteriVerisi))) return escapeText(adres);
-  return escapeText(adres) + ", <b class='ckp-ilce-il'>" + escapeText(k) + "</b>";
+  if(!adres || typeof CustomerData === "undefined" || !CustomerData.adresParcala) return escapeText(adres);
+  var p = CustomerData.adresParcala(adres, musteriVerisi || {}, tip);
+  if(!p.konum) return escapeText(adres);
+  return escapeText(p.acik) + "<b class='ckp-ilce-il'>" + escapeText(p.konum) + "</b>";
 }
+function faturaAdresHtml(kayit){ return adresHtml(kayit, "fatura"); }
 function kayitAltMetin(tip, kayit, konumEkle){
   if(tip === "yetkili") return [kayit.gorev, kayit.telefon, kayit.eposta].filter(Boolean).join(" · ");
   if(tip === "not") return kayit.metin || "";
@@ -346,7 +348,7 @@ function ckSatirHtml(tip, k, i, seciliMi, detay){
     sag = seciliMi ? "<span class='ckp-aktif" + (sira === 0 ? "" : " ckp-aktif--hafif") + "'>" + (sira === 0 ? "Ana Yetkili" : "Seçili ✓") + "</span>" : "<span class='ckp-btn'>Seç</span>";
   }else{
     var bas = kayitBaslik(tip, k);
-    metin = "<div class='ckp-baslik'>" + escapeText(bas) + "</div><div class='ckp-alt'>" + (tip === "fatura" ? faturaAdresHtml(k) : escapeText(kayitAltMetin(tip, k))) + "</div>";
+    metin = "<div class='ckp-baslik'>" + escapeText(bas) + "</div><div class='ckp-alt'>" + adresHtml(k, tip) + "</div>";
     sag = seciliMi ? "<span class='ckp-aktif'>Aktif</span>" : "<span class='ckp-btn'>Seç</span>";
   }
   return "<div class='ckp-satir" + detay + (seciliMi ? " ckp-satir--secili" : "") + "' data-ck='sec' data-tip='" + tip + "' data-i='" + i + "'>"
