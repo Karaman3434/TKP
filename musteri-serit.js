@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.12.12.26-02:27.1834
+  musteri-serit.js — TKP.12.12.26-02:33.1835
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -44,7 +44,10 @@ var MusteriSeridi = (function(){
   function html(musteri, opts){
     if(!musteri) return "";
     opts = opts || {};
-    return kart(musteri, {koduGizle: opts.koduGizle, ok: !!opts.islemTablosu, tikla: !!opts.islemTablosu, ustKod: opts.ustKod, konumGizle: !!opts.konumGizle});
+    // 12.12.2026 (Abdullah: "SEPET TASARIMI HER YERDE ORTAK KULLANILACAK ÖLÇÜ VE TASARIM"): tüm sayfalar ve Mail/WhatsApp
+    // görseli Sepet'teki şeridin AYNISI — kırmızı cari kodu (+ varsa E.A.K), isim, pin + İLÇE - İL, sağda ›.
+    // koduGizle / konumGizle artık yok sayılır; ustKod (Gönder/Mail E.A.K) Sepet gibi M-kodunun altında (eski çağrılar bozulmasın diye parametreler kabul ediliyor).
+    return kart(musteri, {ok: true, tikla: !!opts.islemTablosu, ustKod: opts.ustKod});
   }
 
   // ================================================================ YENİ MÜŞTERİ ŞERİDİ KARTI (02.12.2026, Abdullah'ın fotoğraflı tasarımı)
@@ -141,7 +144,7 @@ var MusteriSeridi = (function(){
       ? CustomerData.konumMetni(musteri)
       : [musteri.sehir, musteri.il].filter(Boolean).join(" / ");
     konum = String(konum || "").replace(/\s*\/\s*/g, " - ").toLocaleUpperCase("tr-TR");   // fotoğraftaki biçim: "İLÇE - İL"
-    if(opts.konumGizle) konum = "";   // 10.12.2026: işlem formu tablosunda ilçe-il fatura adresinin sonunda (hareket-tablo.js)
+    // 12.12.2026: konum her yerde şeritte görünür (Sepet tasarımı ortak; eski konumGizle kaldırıldı).
     // ustKod verilmişse (metin, boş da olabilir) AÇIK değerdir (Gönder önizlemesi / Mail PNG); verilmemişse müşteri kaydındaki engomuKod
     // yalnız program içi şeritlerde (koduGizle değilken) gösterilir — Mail/WhatsApp görseline kendiliğinden girmez.
     var acikKod = (opts.ustKod !== undefined && opts.ustKod !== null);

@@ -3,21 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.12.12.26-02:27.1834",
-    "timestamp": 1797031638636,
-    "dateTime": "12.12.2026 02:27",
-    "title": "Müşteri cari ismi paneli tüm sayfalarda birebir aynı (mail dahil 20,15px)",
-    "summary": "Müşteri cari ismi paneli Cari Kart, Sepet, Belge Önizleme, mail ve WhatsApp görselinde tek tasarım: isim 20,15px, aynı zemin rengi, iç boşluk, köşe yuvarlaklığı ve sola hizalı yerleşim. Mail/WhatsApp için ayrı ortalama ve ölçü kuralları kaldırıldı.",
+    "id": "TKP.12.12.26-02:33.1835",
+    "timestamp": 1797032033956,
+    "dateTime": "12.12.2026 02:33",
+    "title": "Sepet müşteri paneli tasarımı her yerde ortak + Cari Kart adres kopyala tuşu kaldırıldı",
+    "summary": "Müşteri cari ismi paneli tüm sayfalarda ve Mail/WhatsApp görselinde Sepet’teki tasarımın aynısı: kırmızı cari kodu (varsa E.A.K), isim 20,15px, pin + İLÇE - İL satırı, sağda ›. Cari Kart fatura adresindeki kopyala tuşu kaldırıldı.",
     "changedFiles": [
       "musteri-serit.js",
-      "cari-blok-style.css",
-      "send-style.css"
+      "cari-kart-render.js"
     ],
-    "version": "TKP.12.12.26-02:27.1834",
-    "date": "12.12.2026 02:27",
+    "version": "TKP.12.12.26-02:33.1835",
+    "date": "12.12.2026 02:33",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-02:33.1835",
+      "timestamp": 1797032033956,
+      "dateTime": "12.12.2026 02:33",
+      "title": "Sepet müşteri paneli tasarımı her yerde ortak + Cari Kart adres kopyala tuşu kaldırıldı",
+      "summary": "Müşteri cari ismi paneli tüm sayfalarda ve Mail/WhatsApp görselinde Sepet’teki tasarımın aynısı: kırmızı cari kodu (varsa E.A.K), isim 20,15px, pin + İLÇE - İL satırı, sağda ›. Cari Kart fatura adresindeki kopyala tuşu kaldırıldı.",
+      "changedFiles": [
+        "musteri-serit.js",
+        "cari-kart-render.js"
+      ]
+    },
     {
       "id": "TKP.12.12.26-02:27.1834",
       "timestamp": 1797031638636,
