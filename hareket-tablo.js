@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.10.12.26-14:57.1819
-  (önceki: TKP.10.12.26-14:57.1819)
+  hareket-tablo.js — TKP.11.12.26-13:56.1826
+  (önceki: TKP.11.12.26-13:56.1826)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -162,7 +162,11 @@ var HareketTablo = (function(){
       var urunAdiHtml = weiconLink
         ? "<a class='belge-td-urun-ad' href='https://www.weicon.com.tr/search?search=" + encodeURIComponent(u.abas || u.berta || u.ad || "") + "' target='_blank' rel='noopener noreferrer' title='WEİCON ürün sayfasını aç' style='color:inherit;text-decoration:none;cursor:pointer;'>" + htmlEsc(u.ad) + "</a>"
         : "<div class='belge-td-urun-ad'>" + htmlEsc(u.ad) + "</div>";
-      var urunHucre = "<td class='belge-td-urun'><div class='belge-td-urun-kod' style='text-align:center;'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span>" + htmlEsc(u.berta||"-") + "</span><span class='kod-ayrac' aria-hidden='true'></span><span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span>" + htmlEsc(u.abas||"-") + "</span>" + "</div>" + urunAdiHtml + "</td>";
+      var urunHucre = "<td class='belge-td-urun'><div class='belge-td-urun-kod' style='text-align:center;'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span>" + htmlEsc(u.berta||"-") + "</span><span class='kod-ayrac' aria-hidden='true'></span><span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span>" + htmlEsc(u.abas||"-") + "</span>" + "</div>"
+        // 11.12.2026 (Abdullah onayı — "B" + sıra no ad satırının başında): kart görünümünde sıra numarası ürün adının
+        // hemen önünde, ikisi birlikte ortalı (belge-urun-kart.css .bk-ust/.bk-sira). Kart stili yoksa (ör. düz tablo
+        // kopyası) bk-sira satır içi display:none ile gizli kalır — numara td.belge-td-sira'da zaten var.
+        + "<div class='bk-ust'><span class='bk-sira' style='display:none'>" + (i+1) + "</span>" + urunAdiHtml + "</div></td>";
       // 06.12.2026 (Abdullah isteği): WhatsApp görseli de "B" kart tasarımında (belge-urun-kart.css) — müşteriye giden
       // olduğu için yalnız ADET | NET € (≈ TL) | TOPLAM €; LİSTE/İSK/PRİM yine hiç üretilmez.
       if(basit){

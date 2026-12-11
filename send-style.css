@@ -1,4 +1,4 @@
-/* send-style.css — TKP.10.12.26-09:35.1808 — aynı kural: gradyan/gölge yığılması yok.
+/* send-style.css — TKP.11.12.26-13:56.1826 — aynı kural: gradyan/gölge yığılması yok.
    GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim açılır listesi + Mail/WhatsApp/Tablo
    önizleme pencereleri kenardan kenara (dosya sonundaki iki blok). */
 
@@ -1930,3 +1930,10 @@ body.as-drawer-kilit { overflow: hidden; }
 .whatsapp-giden-musteri .ms-kart-m{flex:0 1 auto;max-width:100%;text-align:center}
 .whatsapp-giden-musteri .ms-kart-ad{text-align:center}
 .whatsapp-giden-musteri .ms-kart-konum{justify-content:center}
+
+/* 11.12.2026 (Abdullah onayı): MAİL FORMU — (1) GENEL TOPLAM kutusunda yazılar kenara yapışmasın: üst/alt iç boşluk
+   10px ("KDV DAHİL" altında, EURO toplamın üstündeki kadar boşluk). (2) Müşteri cari adı bandı %25 büyük
+   (yazı 15.5 → 19.4px, dikey boşluk 5 → 6.25px) — merkeze giden mailde isim ilk bakışta fark edilsin. */
+html body .mail-giden-yeni-form-tasarim .belge-gt-kutu .belge-gt-satir{padding-top:10px!important;padding-bottom:10px!important;}
+html body .mail-giden-yeni-form-tasarim .ms-kart{padding-top:6.25px!important;padding-bottom:6.25px!important;}
+html body .mail-giden-yeni-form-tasarim .ms-kart .ms-kart-ad{font-size:19.4px!important;line-height:1.15!important;}

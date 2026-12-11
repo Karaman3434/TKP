@@ -3,20 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.11.12.26-13:27.1825",
-    "timestamp": 1796984863141,
-    "dateTime": "11.12.2026 13:27",
-    "title": "Eski işlemden gelen özel bilgi uyarısı",
-    "summary": "Eski bir işlemden devam edilirken (İlerlet / açık belgeyi kullan / bekleyen) o işlemin cari bilgileri yeni kayda sessizce kopyalanıyordu. Artık kaydetmeden önce işleme özel vade/fatura/kargo, cari kartta kayıtlı olmayan teslimat adresi ve işlem notu listelenir: 'Hayır — güncel cari kart bilgilerini kullan' / 'Evet — eski bilgileri aynen kullan' / Vazgeç.",
+    "id": "TKP.11.12.26-13:56.1826",
+    "timestamp": 1796986601582,
+    "dateTime": "11.12.2026 13:56",
+    "title": "Ürün kartı ortalı + sıra no adın başında, mail formu düzenleri",
+    "summary": "Ürün kartında sıra numarası ürün adının hemen başında, ad ve BERTA/ABAS kodları ortalı (tüm ürün tabloları: mail/WhatsApp görseli, Belge Önizleme, Son İşlemler penceresi, Sepet). Sıra no yuvarlağı 20px, rakam tam ortada. Mail formunda Genel Toplam kutusuna üst/alt 10px iç boşluk; müşteri cari adı bandı %25 büyük.",
     "changedFiles": [
-      "cart-render.js",
+      "hareket-tablo.js",
+      "belge-urun-kart.css",
+      "send-style.css",
       "menu-cekmece.js"
     ],
-    "version": "TKP.11.12.26-13:27.1825",
-    "date": "11.12.2026 13:27",
+    "version": "TKP.11.12.26-13:56.1826",
+    "date": "11.12.2026 13:56",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.11.12.26-13:56.1826",
+      "timestamp": 1796986601582,
+      "dateTime": "11.12.2026 13:56",
+      "title": "Ürün kartı ortalı + sıra no adın başında, mail formu düzenleri",
+      "summary": "Ürün kartında sıra numarası ürün adının hemen başında, ad ve BERTA/ABAS kodları ortalı (tüm ürün tabloları: mail/WhatsApp görseli, Belge Önizleme, Son İşlemler penceresi, Sepet). Sıra no yuvarlağı 20px, rakam tam ortada. Mail formunda Genel Toplam kutusuna üst/alt 10px iç boşluk; müşteri cari adı bandı %25 büyük.",
+      "changedFiles": [
+        "hareket-tablo.js",
+        "belge-urun-kart.css",
+        "send-style.css",
+        "menu-cekmece.js"
+      ]
+    },
     {
       "id": "TKP.11.12.26-13:27.1825",
       "timestamp": 1796984863141,
