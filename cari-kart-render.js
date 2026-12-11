@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.11.12.26-14:24.1827
+  cari-kart-render.js — TKP.12.12.26-02:33.1835
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -334,9 +334,9 @@ function ckFaturaHtml(m){
   var ek = "";
   var tel = (m.telefon || "").trim(), ep = (m.eposta || "").trim();
   if(tel || ep) ek = "<div class='ckp-firma-il'>" + ckIletisimHtml(tel, ep) + "</div>";
-  var kopya = liste.length ? "<button type='button' class='ckp-ikbtn' data-ck='kopyala' aria-label='Adresi kopyala'>" + ckIk("kopya") + "</button>" : "";
+  // 12.12.2026 (Abdullah isteği): Cari Kart fatura adresindeki kopyala tuşu da kaldırıldı (adres kutularında kopyala yok).
   var alt = ckAltSira("fatura", liste.length, "Fatura Adresi Ekle", sr.gizli, sr.acik);
-  return ckKartIskelet("fatura", "dosya", "FATURA ADRESİ", liste.length > 1 ? "<span class='ckp-top-t'>Toplam </span>" + liste.length + " Adres" : "", govde + ek, alt, kopya + ckKalemDugmesi("fatura"));
+  return ckKartIskelet("fatura", "dosya", "FATURA ADRESİ", liste.length > 1 ? "<span class='ckp-top-t'>Toplam </span>" + liste.length + " Adres" : "", govde + ek, alt, ckKalemDugmesi("fatura"));
 }
 
 function ckSatirHtml(tip, k, i, seciliMi, detay){

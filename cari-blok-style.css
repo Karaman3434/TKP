@@ -1,4 +1,4 @@
-/* cari-blok-style.css — TKP.11.12.26-14:24.1827
+/* cari-blok-style.css — TKP.12.12.26-02:27.1834
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
@@ -50,12 +50,8 @@
 /* Gönder "Değiştir" tuşu başlık çubuğunda (send-render.js secimDegistirmeyiKur) */
 .cb-bas .gs-degistir-tus{flex:none;margin-left:auto}
 
-/* MAİL PNG / Mail Önizleme (yalnız mail kanalı; WhatsApp değil): lacivert müşteri şeridinde ad ve ilçe-il ORTALI (03.12.2026) */
-.mail-giden-yeni-form-tasarim .ms-kart{position:relative;justify-content:center;padding-left:34px;padding-right:34px}
-.mail-giden-yeni-form-tasarim .ms-kart-m{flex:0 1 auto;max-width:100%;text-align:center}
-.mail-giden-yeni-form-tasarim .ms-kart-ad{text-align:center}
-.mail-giden-yeni-form-tasarim .ms-kart-konum{justify-content:center}
-.mail-giden-yeni-form-tasarim .ms-kart-ok{position:absolute;right:10px;top:50%;margin-top:-9px}
+/* 11.12.2026 (Abdullah isteği — "tüm sayfalarda birebir aynı"): mail görselindeki ortalı müşteri şeridi düzeni kaldırıldı;
+   şerit her yerde musteri-serit.js'teki tek tasarımla çizilir. */
 
 /* STANDART PANEL ARALIĞI (03.12.2026, Abdullah onayı — mockup 19): lacivert müşteri şeridi / vade-fatura-kargo / adres / yetkili / not
    panelleri arası hep 1 mm (3,78px); son panelin alt boşluğu yok (dıştaki sıradaki panel kendi standart aralığını koyar). */
