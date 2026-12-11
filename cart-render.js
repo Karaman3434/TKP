@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.10.12.26-12:23.1813
+  cart-render.js — TKP.11.12.26-13:27.1825
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1073,12 +1073,78 @@ function gonderButonunuBul(){
   return document.getElementById("btnMusteriGonder") || document.getElementById("btnSepetGonderMusterisiz");
 }
 
+// ESKİ İŞLEMDEN GELEN ÖZEL BİLGİ UYARISI (11.12.2026, Abdullah'ın isteği): eski bir işlemden devam edilince
+// (İlerlet / açık belgeyi kullan / bekleyen) o işlemin cari bilgileri (snapshot) yeni kayda AYNEN kopyalanıyordu —
+// "Bu siparişe özel 45 gün vade" gibi işleme özel vade/fatura/kargo, cari kartta olmayan teslimat adresi (not) ve
+// işlem notu fark edilmeden yeni işleme geçiyordu. Artık kaydetmeden önce bunlar listelenip sorulur:
+// "Güncel cari kart bilgilerini kullan" (eski özel bilgiler taşınmaz) / "Eski bilgileri aynen kullan" / Vazgeç.
+var eskiOzelKarar = null;   // null: sorulmadı · "guncel" · "eski"
+function eskiOzelMetin(v){ if(v && typeof v === "object") v = v.adres != null ? v.adres : (v.metin || ""); return String(v == null ? "" : v).replace(/\s+/g, " ").trim(); }
+function eskiIslemOzelBilgileri(kaynak, musteri){
+  var s = kaynak && kaynak.transactionCustomerInfo;
+  if(!s) return [];
+  var tam = null;
+  try{ tam = (musteri && musteri.id && CustomerData.musteriIdIleBul) ? CustomerData.musteriIdIleBul(musteri.id) : null; }catch(e){}
+  if(!tam) try{ tam = CustomerData.musteriBul(musteri && musteri.ad); }catch(e){}
+  tam = tam || musteri || {};
+  var liste = [], oz = s.ozelKosul || {};
+  [["vade","VADE"],["fatura","FATURA"],["kargo","KARGO"]].forEach(function(a){
+    var eski = eskiOzelMetin(s[a[0]]), kart = eskiOzelMetin(tam[a[0]]);
+    if(oz[a[0]] && eski && eski !== kart) liste.push({etiket: a[1], deger: eski, ek: "bu işleme özel" + (kart ? " · cari kartta: " + kart : "")});
+  });
+  var tes = eskiOzelMetin(s.teslimatAdresi);
+  if(tes){
+    var kayitli = (tam.teslimatAdresleri || []).some(function(t){ return eskiOzelMetin(t) === tes; });
+    if(!kayitli) liste.push({etiket: "TESLİMAT ADRESİ", deger: tes, ek: "cari kartta kayıtlı değil"});
+  }
+  var not = eskiOzelMetin(s.not);
+  if(not) liste.push({etiket: "NOT", deger: not, ek: ""});
+  return liste;
+}
+function eskiOzelPencereAc(liste, kaynak, karar){
+  var eski = document.getElementById("eskiOzelOverlay"); if(eski) eski.remove();
+  var kod = kaynak && kaynak.kod ? String(kaynak.kod).split(/\s+/)[0] : "";
+  var ov = document.createElement("div");
+  ov.id = "eskiOzelOverlay";
+  ov.style.cssText = "position:fixed;inset:0;z-index:4000;background:rgba(8,24,48,.55);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;";
+  ov.innerHTML = "<div role='dialog' aria-modal='true' style='width:100%;max-width:440px;max-height:90vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.4);font-family:inherit;'>"
+    + "<div style='background:#e8690a;color:#fff;padding:12px 14px;border-radius:16px 16px 0 0;font-weight:900;font-size:16px;line-height:1.25;'>⚠ ESKİ İŞLEMDEN GELEN ÖZEL BİLGİLER</div>"
+    + "<div style='padding:12px 14px 4px;font-size:14px;font-weight:700;color:#24364f;line-height:1.35;'>Bu işlem eski bir kayıttan" + (kod ? " (<b>" + htmlEsc(kod) + "</b>)" : "") + " devam ediyor. O kayıtta şu <b>işleme özel</b> bilgiler var:</div>"
+    + liste.map(function(x){
+        return "<div style='margin:8px 14px;padding:8px 10px;border-left:4px solid #e8690a;border-radius:6px 10px 10px 6px;background:#fff4e8;'>"
+          + "<div style='font-size:11px;font-weight:900;letter-spacing:.3px;color:#b34700;'>" + x.etiket + (x.ek ? " <span style='font-weight:700;color:#8a6a4a;'>· " + htmlEsc(x.ek) + "</span>" : "") + "</div>"
+          + "<div style='font-size:14.5px;font-weight:800;color:#14233a;margin-top:2px;word-break:break-word;'>" + htmlEsc(x.deger) + "</div></div>";
+      }).join("")
+    + "<div style='padding:6px 14px 2px;font-size:14px;font-weight:800;color:#14233a;'>Bu bilgileri yeni işlemde de kullanmak istiyor musunuz?</div>"
+    + "<div style='display:flex;flex-direction:column;gap:8px;padding:10px 14px 14px;'>"
+    +   "<button type='button' data-k='guncel' style='min-height:50px;border:0;border-radius:12px;background:#1257c7;color:#fff;font:inherit;font-size:15px;font-weight:900;'>Hayır — güncel cari kart bilgilerini kullan</button>"
+    +   "<button type='button' data-k='eski' style='min-height:46px;border:2px solid #e8690a;border-radius:12px;background:#fff;color:#b34700;font:inherit;font-size:14.5px;font-weight:900;'>Evet — eski bilgileri aynen kullan</button>"
+    +   "<button type='button' data-k='vazgec' style='min-height:40px;border:0;background:none;color:#5b6b80;font:inherit;font-size:14px;font-weight:800;'>Vazgeç</button>"
+    + "</div></div>";
+  ov.addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest("[data-k]");
+    if(!b && ev.target !== ov) return;
+    ov.remove();
+    var k = b ? b.getAttribute("data-k") : "vazgec";
+    if(k !== "vazgec") karar(k);
+  });
+  document.body.appendChild(ov);
+}
+
 var kaydetGonderimDurumu = null;   // Kaydet penceresinde seçilen neden (gonderim-durumu.js)
 function kaydetGercekIslem(niyet){
   try{
     var musteri = CustomerData.seciliyiOku();
     var sepet = CartData.liste();
     if(!musteri || sepet.length === 0) return;
+    if(eskiOzelKarar === null){
+      var ozelListe = eskiIslemOzelBilgileri(ilerletKaynagiOku(), musteri);
+      if(ozelListe.length){
+        eskiOzelPencereAc(ozelListe, ilerletKaynagiOku(), function(k){ eskiOzelKarar = k; kaydetGercekIslem(niyet); });
+        return;
+      }
+    }
+    var ozelKarar = eskiOzelKarar; eskiOzelKarar = null;
 
     var kur = aktifKuruOku();
     var kdv = CartData.kdvOku();
@@ -1093,7 +1159,8 @@ function kaydetGercekIslem(niyet){
     var devralinanKod = (kaynak && kaynak.kod && !kaynak.bekleyenMod) ? kaynak.kod : null;
     var devralinanTarih = (kaynak && kaynak.tarih) ? kaynak.tarih : null;
     var devralinanRota = (kaynak && kaynak.rota) ? kaynak.rota : null;
-    var kayitSecenekleri = kaynak ? Object.assign({ilerletmeKaynak:kaynak}, kaynak.transactionCustomerInfo ? {transactionCustomerInfo:kaynak.transactionCustomerInfo} : {}) : null;
+    // "guncel": eski işlemin cari snapshot'ı taşınmaz → yeni snapshot güncel cari karttan (send-data.js cariSnapshotOlustur)
+    var kayitSecenekleri = kaynak ? Object.assign({ilerletmeKaynak:kaynak}, (kaynak.transactionCustomerInfo && ozelKarar !== "guncel") ? {transactionCustomerInfo:kaynak.transactionCustomerInfo} : {}) : null;
     SendData.kaydet(secilenTip, musteri, sepet, kur, kdv, seciliAdresler, devralinanKod, devralinanTarih, devralinanRota, function(basarili, sonuc, revizeMi){
       if(basarili){
         var bekleyenAkisi = !!(kaynak && (kaynak.bekleyenMod || kaynak.bakiyeKaynak));
