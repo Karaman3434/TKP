@@ -1,5 +1,5 @@
 /*
-  cari-panel.js — TKP.10.12.26-14:12.1816
+  cari-panel.js — TKP.11.12.26-14:24.1827
   =======================================
   ORTAK CARİ PANELİ — yan yana 5 sekme: Cari · Fatura Adresi · Teslimat (kırmızı) · Yetkili · Not.
   Cari ile ilgili TÜM düzenleme (cari bilgi, fatura adresi, teslimat adresi, yetkili, not) buradan yapılır; Cari Kart
@@ -67,6 +67,7 @@ var CariPanel = (function(){
     + ".cp-inp:focus,.cp-ta:focus{border-color:#3569b8}"
     + ".cp-iki{display:grid;grid-template-columns:1fr 1fr;gap:7px}"
     + ".cp-iki .cp-inp{min-width:0}"
+    + ".cp-alan{display:flex;flex-direction:column;gap:3px;min-width:0}.cp-alan>span{font-size:11px;font-weight:800;letter-spacing:.6px;color:#475569;padding-left:4px}.cp-alan .cp-inp{width:100%;box-sizing:border-box}"
     + ".cp-not{font-size:11px;color:#8793a6;font-weight:700;margin:-3px 2px 7px}"
     + ".cp-islem{margin-top:8px;height:38px;width:100%;border:1.5px solid #3569b8;border-radius:10px;background:#fff;color:#073B70;font-family:inherit;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;touch-action:manipulation}"
     + ".cp-islem svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
@@ -219,7 +220,10 @@ var CariPanel = (function(){
     }
     if(tip === "not") return esc(k.metin || "");
     var ozelEtiket = k.etiket && k.etiket !== VARSAYILAN_ETIKET[tip];
-    return (ozelEtiket ? "<span class='cp-etk'>" + esc(k.etiket) + "</span>" : "") + esc(k.adres || "");
+    // 11.12.2026: Cari Kart ile aynı — açık adres, altında ayrı satırda kalın "İLÇE - İL".
+    var p = (typeof CustomerData !== "undefined" && CustomerData.adresParcala && k.adres) ? CustomerData.adresParcala(k.adres, musteriGuncel() || {}, tip) : {acik: k.adres || "", konum: ""};
+    return (ozelEtiket ? "<span class='cp-etk'>" + esc(k.etiket) + "</span>" : "") + esc(p.acik)
+      + (p.konum ? "<b style='display:block;white-space:nowrap;font-weight:800;color:#14243a'>" + esc(p.konum) + "</b>" : "");
   }
 
   function formHtml(tip, eylem, k){
@@ -237,13 +241,38 @@ var CariPanel = (function(){
       govde = "<textarea class='cp-ta' id='cpFMetin' rows='3' placeholder='Not metni'>" + esc(k.metin || "") + "</textarea>";
     } else {
       var m = musteriGuncel() || {};
+      var fk = formKonumu(tip, k.adres, m);
       govde = "<input class='cp-inp' id='cpFEtiket' placeholder='Etiket (örn. " + (tip === "fatura" ? "Fabrika 2 Fatura Adresi" : "Depo Teslimat Adresi") + ")' value=\"" + esc(k.etiket || (eylem === "ekle" ? "" : "")) + "\">"
-        + "<textarea class='cp-ta' id='cpFAdres' rows='3' placeholder='Açık adres'>" + esc(k.adres || "") + "</textarea>"
+        + "<textarea class='cp-ta' id='cpFAdres' rows='3' placeholder='Açık adres (mahalle, cadde, no)'>" + esc(fk.acik) + "</textarea>"
+        // 11.12.2026 (Abdullah isteği): İlçe ve İl ayrı kutularda; ekranda açık adresin altında "İLÇE - İL" tek satır.
+        + "<div class='cp-iki'><label class='cp-alan'><span>İLÇE</span><input class='cp-inp' id='cpFIlce' placeholder='İlçe' autocomplete='off' value=\"" + esc(fk.ilce) + "\"></label>"
+        + "<label class='cp-alan'><span>İL</span><input class='cp-inp' id='cpFIl' placeholder='İl' list='cpIlListe' autocomplete='off' value=\"" + esc(fk.il) + "\"></label></div>"
+        + "<datalist id='cpIlListe'>" + ilSecenekleri() + "</datalist>"
         + (tip === "fatura"
             ? "<div class='cp-iki'><input class='cp-inp' id='cpFTelefon' type='tel' placeholder='Telefon' value=\"" + esc(m.telefon || "") + "\"><input class='cp-inp' id='cpFFEposta' type='email' placeholder='E-posta' value=\"" + esc(m.eposta || "") + "\"></div>"
             : "");
     }
     return "<div class='cp-kart cp-kart--acik'><div class='cp-formbas'>" + baslik + "</div>" + govde + alt + "</div>";
+  }
+
+  // Adres formu için açık adres / ilçe / il (fatura: müşterinin ilçe-il'i; teslimat: adresin sonundan ayrılır).
+  function formKonumu(tip, adres, m){
+    var CD = (typeof CustomerData !== "undefined") ? CustomerData : null;
+    var r = {acik: adres || "", ilce: "", il: ""};
+    if(!CD || !CD.adresParcala) return r;
+    if(tip === "fatura"){
+      var mk = CD.musteriKonumu ? CD.musteriKonumu(m) : {ilce: "", il: ""};
+      r.ilce = mk.ilce || ""; r.il = mk.il || "";
+      if(adres) r.acik = CD.adresParcala(adres, m, "fatura").acik;
+      return r;
+    }
+    var p = CD.adresParcala(adres || "", m, "teslimat");
+    if(p.konum){ r.acik = p.acik; r.ilce = p.ilce || ""; r.il = p.il || ""; }
+    return r;
+  }
+  function ilSecenekleri(){
+    var l = (typeof CustomerData !== "undefined" && CustomerData.ilListesiGetir) ? CustomerData.ilListesiGetir() : [];
+    return l.map(function(x){ var ad = typeof x === "string" ? x : (x && (x.ad || x.il)) || ""; return ad ? "<option value=\"" + esc(ad) + "\">" : ""; }).join("");
   }
 
   function listeSekmesiHtml(tip, m){
@@ -511,6 +540,14 @@ var CariPanel = (function(){
     // fatura / teslimat
     var etiket = deger("cpFEtiket") || VARSAYILAN_ETIKET[tip];
     var adres = deger("cpFAdres");
+    var fIlce = deger("cpFIlce"), fIl = deger("cpFIl");
+    var konumYeni = [fIlce, fIl].filter(Boolean).join(" - ");
+    if(tip === "teslimat" && konumYeni && adres){
+      // Açık adresin sonuna yanlışlıkla ilçe/il de yazıldıysa tekrar eklenmez; kayıt "açık adres, İlçe - İl" biçiminde.
+      var tp = CustomerData.adresParcala ? CustomerData.adresParcala(adres, m, "teslimat") : {konum: ""};
+      if(tp.konum) adres = tp.acik;
+      adres = adres.replace(/[\s,;]+$/, "") + ", " + konumYeni;
+    }
     aktif.kaydediyor = true; kaydetDurumu();
     function adresYaz(){
       if(eylem === "ekle" || sanalMi) CustomerData.musteriAdresEkle(ad, tip, etiket, adres, cb, id);
@@ -518,7 +555,9 @@ var CariPanel = (function(){
     }
     if(tip === "fatura"){
       // Şirket telefonu/e-postası yalnız Fatura Adresi formunda (adres kaydından önce) güncellenir.
-      CustomerData.musteriGuncelle(ad, {telefon: deger("cpFTelefon"), eposta: deger("cpFFEposta")}, function(ok, err){
+      var fGuncel = {telefon: deger("cpFTelefon"), eposta: deger("cpFFEposta")};
+      if(document.getElementById("cpFIlce")){ fGuncel.sehir = konumYeni; fGuncel.il = ""; }
+      CustomerData.musteriGuncelle(ad, fGuncel, function(ok, err){
         if(!ok){ bitti(false, err); return; }
         adresYaz();
       }, id);

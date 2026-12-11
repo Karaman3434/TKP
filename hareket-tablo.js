@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.11.12.26-13:56.1826
-  (önceki: TKP.11.12.26-13:56.1826)
+  hareket-tablo.js — TKP.11.12.26-15:45.1828
+  (önceki: TKP.11.12.26-15:45.1828)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -162,6 +162,18 @@ var HareketTablo = (function(){
       var urunAdiHtml = weiconLink
         ? "<a class='belge-td-urun-ad' href='https://www.weicon.com.tr/search?search=" + encodeURIComponent(u.abas || u.berta || u.ad || "") + "' target='_blank' rel='noopener noreferrer' title='WEİCON ürün sayfasını aç' style='color:inherit;text-decoration:none;cursor:pointer;'>" + htmlEsc(u.ad) + "</a>"
         : "<div class='belge-td-urun-ad'>" + htmlEsc(u.ad) + "</div>";
+      // TASARIM 4 (11.12.2026, Abdullah onayı): kutucuk etiketlerinde küçük simge. Satır içi SVG ve sabit renk —
+      // Mail/WhatsApp PNG'si (html2canvas) CSS sözde öğe görsellerini ve currentColor'ı çizemiyor.
+      var BK_IK = {
+        adet: "<path d='M12 2 3 7v10l9 5 9-5V7z'/><path d='M3 7l9 5 9-5M12 12v10'/>",
+        liste: "<ellipse cx='12' cy='6' rx='7' ry='3'/><path d='M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4'/>",
+        isk: "<path d='M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z'/><circle cx='7.5' cy='7.5' r='1.5'/>",
+        net: "<path d='M18 6.5A7 7 0 1 0 18 17.5M4 10h10M4 14h10'/>",
+        toplam: "<rect x='4' y='2' width='16' height='20' rx='2'/><path d='M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8'/>"
+      };
+      function bkIk(ad, renk){
+        return "<svg class='bk-ik' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='" + renk + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>" + BK_IK[ad] + "</svg>";
+      }
       var urunHucre = "<td class='belge-td-urun'><div class='bk-ust'><span class='bk-sira' style='display:none'>" + (i+1) + "</span><div class='bk-metin'><div class='belge-td-urun-kod' style='text-align:center;'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span>" + htmlEsc(u.berta||"-") + "</span><span class='kod-ayrac' aria-hidden='true'></span><span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span>" + htmlEsc(u.abas||"-") + "</span>" + "</div>"
         // 11.12.2026 (Abdullah onayı): kart görünümünde [sıra no] [ürün adı / altında BERTA·ABAS] — ad ve kodlar aynı
         // soldan hizada, sıra no iki satırın başında dikeyde tam ortada, grup kartta ortalı (belge-urun-kart.css .bk-ust).
@@ -170,14 +182,14 @@ var HareketTablo = (function(){
       // 06.12.2026 (Abdullah isteği): WhatsApp görseli de "B" kart tasarımında (belge-urun-kart.css) — müşteriye giden
       // olduğu için yalnız ADET | NET € (≈ TL) | TOPLAM €; LİSTE/İSK/PRİM yine hiç üretilmez.
       if(basit){
-        var etB = function(t){ return "<span class='bk-et'>" + t + "</span>"; };
-        var bdlB = "<td class='belge-td-net belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + etB("NET €") + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:6px 4px 0;'></span></td>";
+        var etB = function(t, ik){ return "<span class='bk-et'>" + (ik || "") + t + "</span>"; };
+        var bdlB = "<td class='belge-td-net belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + etB("NET €", bkIk("net", "#5b6b7e")) + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:6px 4px 0;'></span></td>";
         return "<tr class='" + (zeminSinifi||"") + "'>"
           + "<td class='belge-td-sira'>" + (i+1) + "</td>"
           + urunHucre
-          + "<td class='belge-rakam-hucre belge-td-adet'>" + etB("ADET") + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
-          + (bedelsizMi ? bdlB : "<td class='belge-rakam-hucre belge-td-net'>" + etB("NET €") + "<span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</span></td>")
-          + "<td class='belge-td-toplam belge-rakam-hucre'>" + etB("TOPLAM €") + "<span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
+          + "<td class='belge-rakam-hucre belge-td-adet'>" + etB("ADET", bkIk("adet", "#1769d2")) + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
+          + (bedelsizMi ? bdlB : "<td class='belge-rakam-hucre belge-td-net'>" + etB("NET €", bkIk("net", "#ffffff")) + "<span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</span></td>")
+          + "<td class='belge-td-toplam belge-rakam-hucre'>" + etB("TOPLAM €", bkIk("toplam", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
           + "</tr>";
       }
       var primHucre;
@@ -192,19 +204,19 @@ var HareketTablo = (function(){
       // 06.12.2026 (Abdullah onayı — taslak "B"): her ürün iki satırlı kart. DOM aynı <tr>/<td> kalır (Sepet'te satıra dokunma /
       // kaydırıp silme, PNG ve "Sadece Tablo" kopyası buna bağlı); görünüm belge-urun-kart.css'te. Hücrelerin sınıfı ve
       // küçük etiketi (.bk-et) burada; satır içi !important stil YOK (yoksa kart stili ezilemez).
-      function et(t){ return "<span class='bk-et'>" + t + "</span>"; }
-      function bdlTd(sinif, t){
-        return "<td class='" + sinif + " belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + et(t) + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:6px 4px 0;'></span></td>";
+      function et(t, ik){ return "<span class='bk-et'>" + (ik || "") + t + "</span>"; }
+      function bdlTd(sinif, t, ik){
+        return "<td class='" + sinif + " belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + et(t, ik ? bkIk(ik, "#5b6b7e") : "") + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:6px 4px 0;'></span></td>";
       }
       return "<tr class='" + (zeminSinifi||"") + "'>"
         + "<td class='belge-td-sira'>" + (i+1) + "</td>"
         + urunHucre
-        + "<td class='belge-rakam-hucre belge-td-adet'>" + et("ADET") + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
-        + (bedelsizMi ? bdlTd("belge-td-liste", "LİSTE €") + bdlTd("belge-td-isk", "İSK") + bdlTd("belge-td-net", "NET €") : (
-            "<td class='belge-rakam-hucre belge-td-liste'>" + et("LİSTE €") + "<span class='belge-mail-rakam-stack'>" + (u.listeFiyat!=null ? birimHucresiHtml(fmt(u.listeFiyat),"EURO") : "-") + "</span></td>"
-          + "<td class='belge-rakam-hucre belge-td-isk'>" + et("İSK") + "<span class='belge-mail-rakam-stack'>" + (iskYuz100 ? "-" : (u.iskonto!=null ? "<span class='belge-isk-metin'>"+birimHucresiHtml(u.iskonto,"%","",true)+"</span>" : "-")) + "</span></td>"
-          + "<td class='belge-rakam-hucre belge-td-net'>" + et("NET €") + "<span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</span></td>"))
-        + "<td class='belge-td-toplam belge-rakam-hucre'>" + et("TOPLAM €") + "<span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
+        + "<td class='belge-rakam-hucre belge-td-adet'>" + et("ADET", bkIk("adet", "#1769d2")) + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
+        + (bedelsizMi ? bdlTd("belge-td-liste", "LİSTE €", "liste") + bdlTd("belge-td-isk", "İSK", "isk") + bdlTd("belge-td-net", "NET €", "net") : (
+            "<td class='belge-rakam-hucre belge-td-liste'>" + et("LİSTE €", bkIk("liste", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + (u.listeFiyat!=null ? birimHucresiHtml(fmt(u.listeFiyat),"EURO") : "-") + "</span></td>"
+          + "<td class='belge-rakam-hucre belge-td-isk'>" + et("İSK", bkIk("isk", "#ffffff")) + "<span class='belge-mail-rakam-stack'>" + (iskYuz100 ? "-" : (u.iskonto!=null ? "<span class='belge-isk-metin'>"+birimHucresiHtml(u.iskonto,"%","",true)+"</span>" : "-")) + "</span></td>"
+          + "<td class='belge-rakam-hucre belge-td-net'>" + et("NET €", bkIk("net", "#ffffff")) + "<span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</span></td>"))
+        + "<td class='belge-td-toplam belge-rakam-hucre'>" + et("TOPLAM €", bkIk("toplam", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
         + (primGizli ? "" : "<td class='belge-td-prim'>" + et("PRİM ₺") + primHucre + "</td>")
         + "</tr>";
     }).join("");
@@ -522,7 +534,16 @@ var HareketTablo = (function(){
         + (telefon ? "<span class='cb-iletisim-parca'>" + ik("telefon", "cb-iletisim-ik") + htmlEsc(telefon) + "</span>" : "")
         + (eposta ? "<span class='cb-iletisim-parca'>" + ik("mail", "cb-iletisim-ik") + htmlEsc(eposta) + "</span>" : "") + "</div>";
     }
-    var faturaMetin = faturaAdr ? htmlEsc(faturaAdr) + sehirEk : "<span class='belge-adres-bos'>Girilmemiş</span>";
+    // İLÇE-İL AYRI SATIR (11.12.2026, Abdullah onayı): açık adresin altında, bölünmeden tek satır "İLÇE - İL".
+    // Gizli ", " ayracı kopyalanan metinde adres ile konumu ayırır.
+    var CDv = (typeof CustomerData !== "undefined" && CustomerData.adresParcala) ? CustomerData : null;
+    function konumSatiri(acik, konum){ return htmlEsc(acik) + "<span class='cb-gizli-ayrac' style='display:none'>, </span><b class='cb-ilce-il cb-ilce-satir'>" + htmlEsc(konum) + "</b>"; }
+    var faturaMetin;
+    if(!faturaAdr) faturaMetin = "<span class='belge-adres-bos'>Girilmemiş</span>";
+    else if(CDv && ilceIl) faturaMetin = konumSatiri(adresKonumlu ? CDv.adresParcala(faturaAdr, musteri, "fatura").acik : faturaAdr, ilceIl);
+    else if(CDv && adresKonumlu){ var fp = CDv.adresParcala(faturaAdr, musteri, "fatura"); faturaMetin = fp.konum ? konumSatiri(fp.acik, fp.konum) : htmlEsc(faturaAdr); }
+    else faturaMetin = htmlEsc(faturaAdr) + sehirEk;
+    function teslimatMetni(a){ var tp = CDv ? CDv.adresParcala(a, {}, "teslimat") : {konum: ""}; return tp.konum ? konumSatiri(tp.acik, tp.konum) : htmlEsc(a); }
     var kartlar = "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA ADRESİ", faturaAdr ? kopyaTusu() : "")
       + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + faturaMetin + "</div>" + iletisim + "</div></section>";
     // 10.12.2026 (Abdullah onayı — "C" sade kutu): etiket "TESLİMAT ADRESİ"; stil cari-blok-style.css sonunda, kesik çerçeve teslimatKenariCiz().
@@ -532,7 +553,7 @@ var HareketTablo = (function(){
     var faturaDolu = !!(faturaAdr && String(faturaAdr).trim());
     if(tesDolu){
       kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", kopyaTusu())
-        + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + htmlEsc(teslimatAdr) + "</div></div></section>";
+        + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + teslimatMetni(String(teslimatAdr)) + "</div></div></section>";
     } else if(faturaDolu){
       kartlar += "<section class='cb-kart cb-kart--teslimat cb-kart--teslimat-ayni'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", "")
         + "<div class='cb-govde'><div class='cb-adres cb-teslimat-ayni'>Teslimat adresi ve fatura adresi aynıdır.</div></div></section>";

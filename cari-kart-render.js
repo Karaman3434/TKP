@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.10.12.26-14:17.1817
+  cari-kart-render.js — TKP.11.12.26-14:24.1827
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -131,14 +131,16 @@ function kayitBaslik(tip, kayit){
   if(tip === "not") return kayit.baslik || "Not";
   return kayit.etiket || TIP_META[tip].baslik;
 }
-// Fatura adresi HTML: adres + ", <b>İLÇE - İL</b>" (adres zaten içeriyorsa eklenmez).
-function faturaAdresHtml(kayit){
+// Adres HTML (11.12.2026, Abdullah isteği): açık adres + altında AYRI satırda, bölünmeden "İLÇE - İL".
+// Fatura: ilçe-il müşterinin konumu; teslimat: adresin sonundaki "İlçe - İl" ayrılıp aynı biçimde basılır.
+function adresHtml(kayit, tip){
   var adres = kayit.adres || "";
-  if(!adres || !musteriVerisi || typeof CustomerData === "undefined" || !CustomerData.konumEtiket) return escapeText(adres);
-  var k = CustomerData.konumEtiket(musteriVerisi);
-  if(!k || (CustomerData.adresKonumIceriyor && CustomerData.adresKonumIceriyor(adres, musteriVerisi))) return escapeText(adres);
-  return escapeText(adres) + ", <b class='ckp-ilce-il'>" + escapeText(k) + "</b>";
+  if(!adres || typeof CustomerData === "undefined" || !CustomerData.adresParcala) return escapeText(adres);
+  var p = CustomerData.adresParcala(adres, musteriVerisi || {}, tip);
+  if(!p.konum) return escapeText(adres);
+  return escapeText(p.acik) + "<b class='ckp-ilce-il'>" + escapeText(p.konum) + "</b>";
 }
+function faturaAdresHtml(kayit){ return adresHtml(kayit, "fatura"); }
 function kayitAltMetin(tip, kayit, konumEkle){
   if(tip === "yetkili") return [kayit.gorev, kayit.telefon, kayit.eposta].filter(Boolean).join(" · ");
   if(tip === "not") return kayit.metin || "";
@@ -290,7 +292,9 @@ function ckKartIskelet(tip, ik, baslik, rozet, govde, alt, ekDugme){
     + (kapali ? "" : "<div class='ckp-govde-ic'>" + govde + "</div>" + (alt || "")) + "</section>";
 }
 function ckAltSira(tip, n, ekleMetni, dahaSayi, dahaAcik){
-  var ekleVar = ckDuzenlenebilirMi() && (!Number.isFinite(CK_LIMIT[tip]) || n < CK_LIMIT[tip]);
+  // TEK GİRİŞ (11.12.2026, Abdullah isteği): kartın altındaki "+ … EKLE" satırı kaldırıldı — yeni kayıt, düzenleme ve
+  // silme yalnız başlıktaki kalem tuşuyla açılan panelden yapılır (iki ayrı giriş yolu olmasın).
+  var ekleVar = false;
   var dahaVar = dahaSayi > 0 || dahaAcik;
   if(!ekleVar && !dahaVar) return "";
   var ekle = ekleVar
@@ -346,7 +350,7 @@ function ckSatirHtml(tip, k, i, seciliMi, detay){
     sag = seciliMi ? "<span class='ckp-aktif" + (sira === 0 ? "" : " ckp-aktif--hafif") + "'>" + (sira === 0 ? "Ana Yetkili" : "Seçili ✓") + "</span>" : "<span class='ckp-btn'>Seç</span>";
   }else{
     var bas = kayitBaslik(tip, k);
-    metin = "<div class='ckp-baslik'>" + escapeText(bas) + "</div><div class='ckp-alt'>" + (tip === "fatura" ? faturaAdresHtml(k) : escapeText(kayitAltMetin(tip, k))) + "</div>";
+    metin = "<div class='ckp-baslik'>" + escapeText(bas) + "</div><div class='ckp-alt'>" + adresHtml(k, tip) + "</div>";
     sag = seciliMi ? "<span class='ckp-aktif'>Aktif</span>" : "<span class='ckp-btn'>Seç</span>";
   }
   return "<div class='ckp-satir" + detay + (seciliMi ? " ckp-satir--secili" : "") + "' data-ck='sec' data-tip='" + tip + "' data-i='" + i + "'>"

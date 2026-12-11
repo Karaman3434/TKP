@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.10.12.26-14:17.1817
+  customer-data.js — TKP.11.12.26-14:24.1827
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -584,6 +584,30 @@ var CustomerData = (function(){
     var ilceUyar = !r.ilce || trKatlaAK(r.ilce) === kIlce || trKatlaAK(r.ilce) === "merkez";
     return (ilUyar && ilceUyar) ? r.adres : ham;
   }
+  // ADRES + İLÇE/İL AYRI SATIR (11.12.2026, Abdullah isteği): açık adres ile "İLÇE - İL" ayrı döner; ekranda ilçe-il
+  // açık adresin altında, bölünmeden tek satırda basılır. fatura: konum müşterinin ilçe/il bilgisidir (adreste yazılıysa
+  // oradan ayıklanır). teslimat: adresin sonunda bir il adı varsa (ör. "..., Akçaabat - Trabzon") oradan ayrılır.
+  function adresParcala(adres, m, tip){
+    var ham = String(adres || "").trim();
+    if(!ham) return {acik: "", konum: ""};
+    function buyuk(x){ return String(x || "").replace(/\s*\/\s*/g, " - ").replace(/\s+/g, " ").trim().toLocaleUpperCase("tr-TR"); }
+    if(tip === "fatura"){
+      var etiket = konumEtiket(m || {});
+      if(!etiket) return {acik: ham, konum: ""};
+      if(!adresKonumIceriyor(ham, m)) return {acik: ham, konum: etiket};
+      var f = adresKonumAyikla(ham, musteriKonumu(m || {}));
+      return f.ayiklandi ? {acik: f.adres, konum: etiket} : {acik: ham, konum: ""};
+    }
+    // Önce açık biçim: "…, İlçe - İl" / "… İlçe / İl" (il listede olmalı).
+    var e = ham.match(/^(.*?\S)[\s,]+([A-Za-zÇĞİÖŞÜçğıöşü.]{2,}(?: [A-Za-zÇĞİÖŞÜçğıöşü.]{2,})?)\s*[\/\-–]\s*([A-Za-zÇĞİÖŞÜçğıöşü]{2,})\s*$/);
+    if(e && ilBul(e[3]) && !ilBul(e[2]) && !/\d/.test(e[2])){
+      var ilce = basHarfBuyuk(e[2].replace(/[.:]+$/, "")), il = ilBul(e[3]);
+      return {acik: e[1].replace(/[\s,;]+$/, ""), konum: buyuk(ilce + " - " + il), ilce: ilce, il: il};
+    }
+    var r = adresKonumAyikla(ham, {});
+    if(!r.ayiklandi || !r.il) return {acik: ham, konum: ""};
+    return {acik: r.adres, konum: buyuk([r.ilce, r.il].filter(Boolean).join(" - ")), ilce: r.ilce, il: r.il};
+  }
   // Belge için: adresin sonunda ilçe/il zaten yazılıysa tekrar eklenmesin diye kontrol.
   function adresKonumIceriyor(adres, m){
     var a = trKatlaAK(adres);
@@ -1122,7 +1146,7 @@ var CustomerData = (function(){
     ilKodlariListele: ilKodlariListele,
     ilListesiGetir: ilListesiGetir,
     adresKonumAyikla: adresKonumAyikla, musteriKonumu: musteriKonumu, faturaAdresiSadele: faturaAdresiSadele,
-    adresKonumIceriyor: adresKonumIceriyor, telefonDuzenle: telefonDuzenle,
+    adresKonumIceriyor: adresKonumIceriyor, adresParcala: adresParcala, telefonDuzenle: telefonDuzenle,
     ilKoduEkleGuncelle: ilKoduEkleGuncelle,
     ilKoduSil: ilKoduSil,
     musteriIdIleBul: musteriIdIleBul,

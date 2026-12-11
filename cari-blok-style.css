@@ -1,4 +1,4 @@
-/* cari-blok-style.css — TKP.10.12.26-14:57.1819
+/* cari-blok-style.css — TKP.11.12.26-14:24.1827
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
@@ -103,6 +103,8 @@
 .cb-tek .cb-govde,.cb-tek .cb-govde--liste{display:block;padding:0}
 .cb-tek .cb-adres{font-size:14px;font-weight:600;line-height:1.35;color:#14243a}
 .cb-tek .cb-ilce-il{font-weight:800}
+/* 11.12.2026: ilçe-il açık adresin altında ayrı, bölünmeyen satır */
+.cb-ilce-il.cb-ilce-satir{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cb-tek .cb-iletisim{clear:left;margin-top:3px;font-size:12.5px;gap:3px 10px;color:#33475f}
 .cb-tek .cb-iletisim-parca + .cb-iletisim-parca{padding-left:0;border-left:0}
 .cb-tek .cb-iletisim-ik{width:13px;height:13px;color:#0b4fb8}
