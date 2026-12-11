@@ -3,22 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.11.12.26-10:15.1823",
-    "timestamp": 1796973363117,
-    "dateTime": "11.12.2026 10:16",
-    "title": "Fatura ve Ödeme Takip: fatura İÇERİK penceresi",
-    "summary": "Müşterinin Fatura ve Ödeme Takip sayfasında her fatura kartının başına AÇIK FATURA kutusu gibi 'SİP / İÇERİK' kutucuğu eklendi; dokununca Son İşlemler'deki ÜRÜN BİLGİSİ penceresi açılır; üstte vade şeridi (ödeme günü, gecikme/kalan gün, vade günü), altında ürün tablosu ve genel toplam; 'Ayrıntılar ›' işlem formunu (cari, vade, fatura tipi, kargo) açar. Pencere modülü olmayan sayfada doğrudan işlem formuna gider.",
+    "id": "TKP.11.12.26-10:28.1824",
+    "timestamp": 1796974102535,
+    "dateTime": "11.12.2026 10:28",
+    "title": "Vade Takip: SİP / İÇERİK penceresi",
+    "summary": "Genel Vade Takip sayfasında müşteriye dokununca açılan faturalardaki SİP / İÇERİK kutucuğu artık müşteri sayfasındaki gibi ürün bilgisi penceresini açar (vade şeridi + ürünler + Ayrıntılar ›). Sayfaya islem-liste.js, hareket-tablo.js, gonderim-durumu.js, ikon-svg.js ve islem-liste-style.css eklendi; liste görünümü değişmedi.",
     "changedFiles": [
-      "odeme-vade-ui.js",
-      "islem-liste.js",
-      "vade-takip-style.css",
+      "vade-takip.html",
       "menu-cekmece.js"
     ],
-    "version": "TKP.11.12.26-10:15.1823",
-    "date": "11.12.2026 10:16",
+    "version": "TKP.11.12.26-10:28.1824",
+    "date": "11.12.2026 10:28",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.11.12.26-10:28.1824",
+      "timestamp": 1796974102535,
+      "dateTime": "11.12.2026 10:28",
+      "title": "Vade Takip: SİP / İÇERİK penceresi",
+      "summary": "Genel Vade Takip sayfasında müşteriye dokununca açılan faturalardaki SİP / İÇERİK kutucuğu artık müşteri sayfasındaki gibi ürün bilgisi penceresini açar (vade şeridi + ürünler + Ayrıntılar ›). Sayfaya islem-liste.js, hareket-tablo.js, gonderim-durumu.js, ikon-svg.js ve islem-liste-style.css eklendi; liste görünümü değişmedi.",
+      "changedFiles": [
+        "vade-takip.html",
+        "menu-cekmece.js"
+      ]
+    },
     {
       "id": "TKP.11.12.26-10:15.1823",
       "timestamp": 1796973363117,
