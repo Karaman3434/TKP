@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.10.12.26-14:17.1817
+  cari-kart-render.js — TKP.11.12.26-14:24.1827
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.

@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.10.12.26-14:17.1817
+  customer-data.js — TKP.11.12.26-14:24.1827
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 

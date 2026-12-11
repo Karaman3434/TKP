@@ -1,5 +1,5 @@
 /*
-  cari-panel.js — TKP.10.12.26-14:12.1816
+  cari-panel.js — TKP.11.12.26-14:24.1827
   =======================================
   ORTAK CARİ PANELİ — yan yana 5 sekme: Cari · Fatura Adresi · Teslimat (kırmızı) · Yetkili · Not.
   Cari ile ilgili TÜM düzenleme (cari bilgi, fatura adresi, teslimat adresi, yetkili, not) buradan yapılır; Cari Kart

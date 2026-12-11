@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.11.12.26-13:56.1826
-  (önceki: TKP.11.12.26-13:56.1826)
+  hareket-tablo.js — TKP.11.12.26-14:24.1827
+  (önceki: TKP.11.12.26-14:24.1827)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -522,7 +522,16 @@ var HareketTablo = (function(){
         + (telefon ? "<span class='cb-iletisim-parca'>" + ik("telefon", "cb-iletisim-ik") + htmlEsc(telefon) + "</span>" : "")
         + (eposta ? "<span class='cb-iletisim-parca'>" + ik("mail", "cb-iletisim-ik") + htmlEsc(eposta) + "</span>" : "") + "</div>";
     }
-    var faturaMetin = faturaAdr ? htmlEsc(faturaAdr) + sehirEk : "<span class='belge-adres-bos'>Girilmemiş</span>";
+    // İLÇE-İL AYRI SATIR (11.12.2026, Abdullah onayı): açık adresin altında, bölünmeden tek satır "İLÇE - İL".
+    // Gizli ", " ayracı kopyalanan metinde adres ile konumu ayırır.
+    var CDv = (typeof CustomerData !== "undefined" && CustomerData.adresParcala) ? CustomerData : null;
+    function konumSatiri(acik, konum){ return htmlEsc(acik) + "<span class='cb-gizli-ayrac' style='display:none'>, </span><b class='cb-ilce-il cb-ilce-satir'>" + htmlEsc(konum) + "</b>"; }
+    var faturaMetin;
+    if(!faturaAdr) faturaMetin = "<span class='belge-adres-bos'>Girilmemiş</span>";
+    else if(CDv && ilceIl) faturaMetin = konumSatiri(adresKonumlu ? CDv.adresParcala(faturaAdr, musteri, "fatura").acik : faturaAdr, ilceIl);
+    else if(CDv && adresKonumlu){ var fp = CDv.adresParcala(faturaAdr, musteri, "fatura"); faturaMetin = fp.konum ? konumSatiri(fp.acik, fp.konum) : htmlEsc(faturaAdr); }
+    else faturaMetin = htmlEsc(faturaAdr) + sehirEk;
+    function teslimatMetni(a){ var tp = CDv ? CDv.adresParcala(a, {}, "teslimat") : {konum: ""}; return tp.konum ? konumSatiri(tp.acik, tp.konum) : htmlEsc(a); }
     var kartlar = "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA ADRESİ", faturaAdr ? kopyaTusu() : "")
       + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + faturaMetin + "</div>" + iletisim + "</div></section>";
     // 10.12.2026 (Abdullah onayı — "C" sade kutu): etiket "TESLİMAT ADRESİ"; stil cari-blok-style.css sonunda, kesik çerçeve teslimatKenariCiz().
@@ -532,7 +541,7 @@ var HareketTablo = (function(){
     var faturaDolu = !!(faturaAdr && String(faturaAdr).trim());
     if(tesDolu){
       kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", kopyaTusu())
-        + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + htmlEsc(teslimatAdr) + "</div></div></section>";
+        + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + teslimatMetni(String(teslimatAdr)) + "</div></div></section>";
     } else if(faturaDolu){
       kartlar += "<section class='cb-kart cb-kart--teslimat cb-kart--teslimat-ayni'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", "")
         + "<div class='cb-govde'><div class='cb-adres cb-teslimat-ayni'>Teslimat adresi ve fatura adresi aynıdır.</div></div></section>";
