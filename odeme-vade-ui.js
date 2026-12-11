@@ -1,5 +1,5 @@
 /*
-  odeme-vade-ui.js — TKP.11.12.26-10:15.1823
+  odeme-vade-ui.js — TKP.11.12.26-20:39.1830
   ===========================================
   ÖDEME · VADE müşteri alanı (10.11.2026, Abdullah onayı — mockup). TEK YERDE:
   Vade Takip sayfasında bir müşteriye dokununca açılan alan VE Cari Bilgi
@@ -158,7 +158,17 @@ var OdemeVadeUI = (function(){
     if(!dim){
       dim = document.createElement("div"); dim.id = "ovFnDim"; dim.className = "ov-dim ov-dim--hafif";
       dim.addEventListener("click", function(){ fnKapat(); });
-      document.body.appendChild(dim);
+      // DÜZELTME (11.12.2026, Abdullah'ın bildirdiği hata — "ödendi olmuyor"): pencere sabit bir katmanın (ör. Fatura ve
+      // Ödeme Takip, #faturaTakipOverlay z-index:900) İÇİNDEYKEN karartma body'ye eklenince o katmanın ÜSTÜNE çıkıyor,
+      // pencereyi örtüyordu → ÖDENDİ / VADEYİ UZAT dokunuşu karartmaya gidip pencereyi kaydetmeden kapatıyordu.
+      // Karartma artık pencereyle AYNI katmana eklenir (orada z-index 900 < satır 901 → pencere üstte kalır).
+      var kap = document.body, e = satir && satir.parentElement;
+      while(e && e !== document.body){
+        var cs = getComputedStyle(e);
+        if(cs.position === "fixed" && cs.zIndex !== "auto"){ kap = e; break; }
+        e = e.parentElement;
+      }
+      kap.appendChild(dim);
     }
   }
   function fnSenkron(kok){

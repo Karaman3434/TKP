@@ -3,19 +3,29 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.11.12.26-16:14.1829",
-    "timestamp": 1796994865445,
-    "dateTime": "11.12.2026 16:14",
-    "title": "SR kutusu küçüldü",
-    "summary": "Ürün kartındaki SR / sıra no kutusunun iç boşlukları azaltıldı, kutu küçüldü (16×21px, iki haneli numarada genişler). Kutu sütunda biraz daha yukarıda (BERTA satırına yakın). SR etiketi ve rakam boyutu sabit kaldı.",
+    "id": "TKP.11.12.26-20:39.1830",
+    "timestamp": 1797010775133,
+    "dateTime": "11.12.2026 20:39",
+    "title": "Düzeltme: Fatura ve Ödeme Takip'te ödendi işaretleme",
+    "summary": "Müşteri İşlemler sayfasındaki Fatura ve Ödeme Takip penceresinde ödeme penceresinin arka plan karartması pencerenin üstüne biniyordu; ÖDENDİ OLARAK İŞARETLE / VADEYİ UZAT dokunuşu karartmaya gidip pencereyi kaydetmeden kapatıyordu. Karartma artık pencereyle aynı katmanda; not kaydediliyor ve fatura ödendi oluyor.",
     "changedFiles": [
-      "belge-urun-kart.css"
+      "odeme-vade-ui.js"
     ],
-    "version": "TKP.11.12.26-16:14.1829",
-    "date": "11.12.2026 16:14",
+    "version": "TKP.11.12.26-20:39.1830",
+    "date": "11.12.2026 20:39",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.11.12.26-20:39.1830",
+      "timestamp": 1797010775133,
+      "dateTime": "11.12.2026 20:39",
+      "title": "Düzeltme: Fatura ve Ödeme Takip'te ödendi işaretleme",
+      "summary": "Müşteri İşlemler sayfasındaki Fatura ve Ödeme Takip penceresinde ödeme penceresinin arka plan karartması pencerenin üstüne biniyordu; ÖDENDİ OLARAK İŞARETLE / VADEYİ UZAT dokunuşu karartmaya gidip pencereyi kaydetmeden kapatıyordu. Karartma artık pencereyle aynı katmanda; not kaydediliyor ve fatura ödendi oluyor.",
+      "changedFiles": [
+        "odeme-vade-ui.js"
+      ]
+    },
     {
       "id": "TKP.11.12.26-16:14.1829",
       "timestamp": 1796994865445,
