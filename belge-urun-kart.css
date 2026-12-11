@@ -233,3 +233,7 @@
 @layer urunKart {
   .belge-urun-tablo td.belge-td-adet .bk-et{ color:#5b6b7e !important; }
 }
+/* 11.12.2026 (Abdullah isteği): ADET kutusunun çerçevesi de LİSTE € / TOPLAM € / PRİM ₺ ile aynı renk. */
+@layer urunKart {
+  .belge-urun-tablo tbody td.belge-td-adet{ border-color:#cbd7e4 !important; }
+}
