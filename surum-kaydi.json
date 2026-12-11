@@ -3,20 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.11.12.26-10:28.1824",
-    "timestamp": 1796974102535,
-    "dateTime": "11.12.2026 10:28",
-    "title": "Vade Takip: SİP / İÇERİK penceresi",
-    "summary": "Genel Vade Takip sayfasında müşteriye dokununca açılan faturalardaki SİP / İÇERİK kutucuğu artık müşteri sayfasındaki gibi ürün bilgisi penceresini açar (vade şeridi + ürünler + Ayrıntılar ›). Sayfaya islem-liste.js, hareket-tablo.js, gonderim-durumu.js, ikon-svg.js ve islem-liste-style.css eklendi; liste görünümü değişmedi.",
+    "id": "TKP.11.12.26-13:27.1825",
+    "timestamp": 1796984863141,
+    "dateTime": "11.12.2026 13:27",
+    "title": "Eski işlemden gelen özel bilgi uyarısı",
+    "summary": "Eski bir işlemden devam edilirken (İlerlet / açık belgeyi kullan / bekleyen) o işlemin cari bilgileri yeni kayda sessizce kopyalanıyordu. Artık kaydetmeden önce işleme özel vade/fatura/kargo, cari kartta kayıtlı olmayan teslimat adresi ve işlem notu listelenir: 'Hayır — güncel cari kart bilgilerini kullan' / 'Evet — eski bilgileri aynen kullan' / Vazgeç.",
     "changedFiles": [
-      "vade-takip.html",
+      "cart-render.js",
       "menu-cekmece.js"
     ],
-    "version": "TKP.11.12.26-10:28.1824",
-    "date": "11.12.2026 10:28",
+    "version": "TKP.11.12.26-13:27.1825",
+    "date": "11.12.2026 13:27",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.11.12.26-13:27.1825",
+      "timestamp": 1796984863141,
+      "dateTime": "11.12.2026 13:27",
+      "title": "Eski işlemden gelen özel bilgi uyarısı",
+      "summary": "Eski bir işlemden devam edilirken (İlerlet / açık belgeyi kullan / bekleyen) o işlemin cari bilgileri yeni kayda sessizce kopyalanıyordu. Artık kaydetmeden önce işleme özel vade/fatura/kargo, cari kartta kayıtlı olmayan teslimat adresi ve işlem notu listelenir: 'Hayır — güncel cari kart bilgilerini kullan' / 'Evet — eski bilgileri aynen kullan' / Vazgeç.",
+      "changedFiles": [
+        "cart-render.js",
+        "menu-cekmece.js"
+      ]
+    },
     {
       "id": "TKP.11.12.26-10:28.1824",
       "timestamp": 1796974102535,
