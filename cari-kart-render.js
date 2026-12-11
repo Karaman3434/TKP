@@ -292,7 +292,9 @@ function ckKartIskelet(tip, ik, baslik, rozet, govde, alt, ekDugme){
     + (kapali ? "" : "<div class='ckp-govde-ic'>" + govde + "</div>" + (alt || "")) + "</section>";
 }
 function ckAltSira(tip, n, ekleMetni, dahaSayi, dahaAcik){
-  var ekleVar = ckDuzenlenebilirMi() && (!Number.isFinite(CK_LIMIT[tip]) || n < CK_LIMIT[tip]);
+  // TEK GİRİŞ (11.12.2026, Abdullah isteği): kartın altındaki "+ … EKLE" satırı kaldırıldı — yeni kayıt, düzenleme ve
+  // silme yalnız başlıktaki kalem tuşuyla açılan panelden yapılır (iki ayrı giriş yolu olmasın).
+  var ekleVar = false;
   var dahaVar = dahaSayi > 0 || dahaAcik;
   if(!ekleVar && !dahaVar) return "";
   var ekle = ekleVar

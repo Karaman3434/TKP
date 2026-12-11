@@ -220,7 +220,10 @@ var CariPanel = (function(){
     }
     if(tip === "not") return esc(k.metin || "");
     var ozelEtiket = k.etiket && k.etiket !== VARSAYILAN_ETIKET[tip];
-    return (ozelEtiket ? "<span class='cp-etk'>" + esc(k.etiket) + "</span>" : "") + esc(k.adres || "");
+    // 11.12.2026: Cari Kart ile aynı — açık adres, altında ayrı satırda kalın "İLÇE - İL".
+    var p = (typeof CustomerData !== "undefined" && CustomerData.adresParcala && k.adres) ? CustomerData.adresParcala(k.adres, musteriGuncel() || {}, tip) : {acik: k.adres || "", konum: ""};
+    return (ozelEtiket ? "<span class='cp-etk'>" + esc(k.etiket) + "</span>" : "") + esc(p.acik)
+      + (p.konum ? "<b style='display:block;white-space:nowrap;font-weight:800;color:#14243a'>" + esc(p.konum) + "</b>" : "");
   }
 
   function formHtml(tip, eylem, k){
