@@ -3,24 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.11.12.26-14:24.1827",
-    "timestamp": 1796988257524,
-    "dateTime": "11.12.2026 14:24",
-    "title": "Adreslerde ilçe-il ayrı satır, ayrı İlçe/İl kutuları, tek giriş yolu",
-    "summary": "Fatura ve teslimat adreslerinde \"İLÇE - İL\" açık adresin altında, bölünmeden ayrı satırda ve kalın (Cari Kart, Cari Düzenle paneli, mail/WhatsApp görseli, Belge Önizleme). Adres formunda ayrı İLÇE ve İL kutuları (il önerili). Cari Kart'taki \"+ … Ekle\" satırları kaldırıldı; yeni kayıt, düzenleme ve silme yalnız kalem tuşuyla açılan panelden.",
+    "id": "TKP.11.12.26-15:45.1828",
+    "timestamp": 1796993158211,
+    "dateTime": "11.12.2026 15:45",
+    "title": "Ürün tablosu Tasarım 4",
+    "summary": "Her ürün ayrı, açık mavi çerçeveli kart; solda küçük \"SR / sıra no\" kutusu, dikey çizgiden sonra üstte \"BERTA: … | ABAS: …\", altında büyük ürün adı (sola hizalı); ince ayırıcı çizgi; kutucuk etiketlerinde simgeler (mail/WhatsApp görselinde de); dış lacivert çerçeve kaldırıldı. Mail görselinin Genel Toplam bandında solda \"Bu işlem kuru\" kutusu; EURO toplamı ve kur sarı.",
     "changedFiles": [
-      "customer-data.js",
-      "cari-kart-render.js",
-      "cari-kart-style.css",
-      "cari-panel.js",
       "hareket-tablo.js",
-      "cari-blok-style.css"
+      "belge-urun-kart.css",
+      "send-render.js",
+      "send-style.css"
     ],
-    "version": "TKP.11.12.26-14:24.1827",
-    "date": "11.12.2026 14:24",
+    "version": "TKP.11.12.26-15:45.1828",
+    "date": "11.12.2026 15:45",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.11.12.26-15:45.1828",
+      "timestamp": 1796993158211,
+      "dateTime": "11.12.2026 15:45",
+      "title": "Ürün tablosu Tasarım 4",
+      "summary": "Her ürün ayrı, açık mavi çerçeveli kart; solda küçük \"SR / sıra no\" kutusu, dikey çizgiden sonra üstte \"BERTA: … | ABAS: …\", altında büyük ürün adı (sola hizalı); ince ayırıcı çizgi; kutucuk etiketlerinde simgeler (mail/WhatsApp görselinde de); dış lacivert çerçeve kaldırıldı. Mail görselinin Genel Toplam bandında solda \"Bu işlem kuru\" kutusu; EURO toplamı ve kur sarı.",
+      "changedFiles": [
+        "hareket-tablo.js",
+        "belge-urun-kart.css",
+        "send-render.js",
+        "send-style.css"
+      ]
+    },
     {
       "id": "TKP.11.12.26-14:24.1827",
       "timestamp": 1796988257524,

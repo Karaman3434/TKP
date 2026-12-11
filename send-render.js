@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.10.12.26-14:45.1818
+  send-render.js — TKP.11.12.26-15:45.1828
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -657,10 +657,10 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
   // ile BİREBİR aynı yapı: baslik-serit bağımsız, tablo kendi kartında,
   // GENEL TOPLAM bağımsız (margin'ler artık inline değil, paylaşılan
   // belge-style.css'ten geliyor).
-  // Mail çıktısında yalnızca genel toplam kalır; prim ve "Bu işlem kuru" paneli gösterilmez.
-  // TL/KDV karşılıkları, işlem kurundan hesaplanmaya devam eder.
+  // Mail çıktısında prim gösterilmez. TASARIM 4 (11.12.2026, Abdullah onayı): "Bu işlem kuru" kutusu mailde de solda
+  // görünür (eskiden gizliydi); TL/KDV karşılıkları işlem kurundan hesaplanmaya devam eder.
   var genelToplamGorselHtml = kanal === "mail"
-    ? HareketTablo.genelToplamHtml({genelToplam:netEuro, kur:kur, primTl:null, kurPanelGizli:true})
+    ? HareketTablo.genelToplamHtml({genelToplam:netEuro, kur:kur, primTl:null, kurPanelGizli:false})
     : "<div class='belge-genel-toplam-serit'>"
       + "<span class='belge-gt-etiket-deger-grup'>"
       + "<span class='belge-gt-etiket'>GENEL TOPLAM</span>"

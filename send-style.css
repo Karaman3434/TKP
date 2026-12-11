@@ -1,4 +1,4 @@
-/* send-style.css — TKP.11.12.26-13:56.1826 — aynı kural: gradyan/gölge yığılması yok.
+/* send-style.css — TKP.11.12.26-15:45.1828 — aynı kural: gradyan/gölge yığılması yok.
    GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim açılır listesi + Mail/WhatsApp/Tablo
    önizleme pencereleri kenardan kenara (dosya sonundaki iki blok). */
 
@@ -1937,3 +1937,13 @@ body.as-drawer-kilit { overflow: hidden; }
 html body .mail-giden-yeni-form-tasarim .belge-gt-kutu .belge-gt-satir{padding-top:10px!important;padding-bottom:10px!important;}
 html body .mail-giden-yeni-form-tasarim .ms-kart{padding-top:6.5px!important;padding-bottom:6.5px!important;}
 html body .mail-giden-yeni-form-tasarim .ms-kart .ms-kart-ad{font-size:20.15px!important;line-height:1.15!important;}
+/* TASARIM 4 (11.12.2026, Abdullah onayı): mail görselinde "Bu işlem kuru" kutusu solda görünür; EURO toplamı ve kur değeri sarı. */
+html body #belgeGorselAlani #mailOnizlemeTablo .belge-gt-kutu .belge-gt-kur-ic,
+html body #belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-gt-kutu .belge-gt-kur-ic,
+html body #mailOnizlemeOverlay #mailOnizlemeTablo .belge-gt-kutu .belge-gt-kur-ic,
+html body .mail-giden-yeni-form-tasarim .belge-gt-kutu .belge-gt-kur-ic{display:inline-block!important;flex:none!important;border:1.5px solid rgba(255,255,255,.7)!important;border-radius:9px!important;padding:5px 9px!important;line-height:1.2!important;text-align:left!important;}
+html body .mail-giden-yeni-form-tasarim .belge-gt-kutu .belge-gt-satir,
+html body #mailOnizlemeOverlay #mailOnizlemeTablo .belge-gt-kutu .belge-gt-satir{justify-content:space-between!important;align-items:center!important;gap:8px!important;}
+html body .mail-giden-yeni-form-tasarim .belge-gt-kutu .belge-gt-kur-etiket{color:#dce8f6!important;font-size:12px!important;font-weight:700!important;}
+html body .mail-giden-yeni-form-tasarim .belge-gt-kutu .belge-gt-kur-deger,
+html body .mail-giden-yeni-form-tasarim .belge-gt-kutu .belge-gt-euro2{color:#ffd21f!important;}
