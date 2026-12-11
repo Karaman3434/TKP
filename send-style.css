@@ -1935,5 +1935,5 @@ body.as-drawer-kilit { overflow: hidden; }
    10px ("KDV DAHİL" altında, EURO toplamın üstündeki kadar boşluk). (2) Müşteri cari adı bandı %25 büyük
    (yazı 15.5 → 19.4px, dikey boşluk 5 → 6.25px) — merkeze giden mailde isim ilk bakışta fark edilsin. */
 html body .mail-giden-yeni-form-tasarim .belge-gt-kutu .belge-gt-satir{padding-top:10px!important;padding-bottom:10px!important;}
-html body .mail-giden-yeni-form-tasarim .ms-kart{padding-top:6.25px!important;padding-bottom:6.25px!important;}
-html body .mail-giden-yeni-form-tasarim .ms-kart .ms-kart-ad{font-size:19.4px!important;line-height:1.15!important;}
+html body .mail-giden-yeni-form-tasarim .ms-kart{padding-top:6.5px!important;padding-bottom:6.5px!important;}
+html body .mail-giden-yeni-form-tasarim .ms-kart .ms-kart-ad{font-size:20.15px!important;line-height:1.15!important;}
