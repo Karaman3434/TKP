@@ -67,7 +67,7 @@ var AcikBelgeKontrol = (function(){
       return;
     }
     var s = document.createElement("script");
-    s.src = "hareket-tablo.js?v=TKP.11.12.26-15:45.1828";
+    s.src = "hareket-tablo.js?v=TKP.11.12.26-21:01.1831";
     s.onload = function(){
       kaynaklarHazir = true;
       kaynaklarYukleniyor = false;

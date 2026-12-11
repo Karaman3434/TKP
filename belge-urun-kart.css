@@ -229,3 +229,7 @@
   /* ADET kutusunun zemini beyaz */
   .belge-urun-tablo tbody td.belge-td-adet{ background:#fff !important; }
 }
+/* 11.12.2026 (Abdullah isteği): ADET etiketi de LİSTE € / TOPLAM € / PRİM ₺ ile aynı renk (mavi değil). */
+@layer urunKart {
+  .belge-urun-tablo td.belge-td-adet .bk-et{ color:#5b6b7e !important; }
+}
