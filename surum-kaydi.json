@@ -3,20 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.12.12.26-02:22.1833",
-    "timestamp": 1797031326907,
-    "dateTime": "12.12.2026 02:22",
-    "title": "Müşteri cari ismi paneli %20 büyük, tüm sayfalarda aynı ölçü",
-    "summary": "Müşteri cari ismi paneli (lacivert şerit) ve içindeki tüm yazılar %20 büyütüldü: isim 15.5→18.6px, konum 11.5→13.8px, cari kodu 12.5→15px. Tüm sayfalarda (Cari Kart, İşlemler, Sepet, Gönder, Belge Önizleme, Son İşlemler) ve mail/WhatsApp görselinde aynı ölçü; mail görselindeki ayrı büyük ölçü (20.15px) kaldırıldı. Uzun isim kesilmez, en çok 2 satıra iner.",
+    "id": "TKP.12.12.26-02:27.1834",
+    "timestamp": 1797031638636,
+    "dateTime": "12.12.2026 02:27",
+    "title": "Müşteri cari ismi paneli tüm sayfalarda birebir aynı (mail dahil 20,15px)",
+    "summary": "Müşteri cari ismi paneli Cari Kart, Sepet, Belge Önizleme, mail ve WhatsApp görselinde tek tasarım: isim 20,15px, aynı zemin rengi, iç boşluk, köşe yuvarlaklığı ve sola hizalı yerleşim. Mail/WhatsApp için ayrı ortalama ve ölçü kuralları kaldırıldı.",
     "changedFiles": [
       "musteri-serit.js",
+      "cari-blok-style.css",
       "send-style.css"
     ],
-    "version": "TKP.12.12.26-02:22.1833",
-    "date": "12.12.2026 02:22",
+    "version": "TKP.12.12.26-02:27.1834",
+    "date": "12.12.2026 02:27",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-02:27.1834",
+      "timestamp": 1797031638636,
+      "dateTime": "12.12.2026 02:27",
+      "title": "Müşteri cari ismi paneli tüm sayfalarda birebir aynı (mail dahil 20,15px)",
+      "summary": "Müşteri cari ismi paneli Cari Kart, Sepet, Belge Önizleme, mail ve WhatsApp görselinde tek tasarım: isim 20,15px, aynı zemin rengi, iç boşluk, köşe yuvarlaklığı ve sola hizalı yerleşim. Mail/WhatsApp için ayrı ortalama ve ölçü kuralları kaldırıldı.",
+      "changedFiles": [
+        "musteri-serit.js",
+        "cari-blok-style.css",
+        "send-style.css"
+      ]
+    },
     {
       "id": "TKP.12.12.26-02:22.1833",
       "timestamp": 1797031326907,
