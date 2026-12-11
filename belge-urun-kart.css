@@ -1,4 +1,4 @@
-/* belge-urun-kart.css — TKP.11.12.26-16:14.1829
+/* belge-urun-kart.css — TKP.11.12.26-21:01.1831
    =====================================================================================================
    ÜRÜN TABLOSU "B" — HER ÜRÜN İKİ SATIRLI KART (06.12.2026, Abdullah onayı — birleşik form taslağı)
    1. satır: lacivert yuvarlak sıra no + ürün adı; altında BERTA · ABAS kodları.
@@ -202,4 +202,38 @@
     .belge-urun-tablo .bk-et{ gap:1px !important; }
     .belge-urun-tablo .bk-et .bk-ik{ width:8px !important; height:8px !important; }
   }
+}
+
+/* 11.12.2026 (Abdullah onayı, +2px): kutucukta üst çizgi ile etiket (ADET, LİSTE €, İSK, NET €, TOPLAM €, PRİM ₺)
+   arası 3→5px, etiket ile rakam arası 1→3px. */
+@layer urunKart {
+  .belge-urun-tablo tbody td.belge-rakam-hucre,
+  .belge-urun-tablo tbody td.belge-td-toplam,
+  .belge-urun-tablo tbody td.belge-td-prim,
+  .belge-urun-tablo tbody td.belge-td-bdl-iptal{ padding-top:5px !important; }
+  .belge-urun-tablo .bk-et{ margin-bottom:3px !important; }
+}
+
+/* 11.12.2026 (Abdullah onayı — "B"): ürün kutucuklarındaki rakamlar kalın rakam yazı tipiyle (Inter Black, SIL OFL,
+   fonts/ — uygulamayla birlikte gelir, ağ gerekmez). Telefonun kendi yazı tipi 900 kalınlığını vermiyordu. */
+@font-face{ font-family:"TKP Rakam"; src:url("fonts/inter-900-latin.woff2") format("woff2"); font-weight:900; font-style:normal; font-display:swap; unicode-range:U+0000-00FF,U+2248,U+20AC,U+20BA; }
+@font-face{ font-family:"TKP Rakam"; src:url("fonts/inter-900-latin-ext.woff2") format("woff2"); font-weight:900; font-style:normal; font-display:swap; unicode-range:U+0100-024F; }
+@layer urunKart {
+  .belge-urun-tablo tbody td .belge-birim-deger{ font-family:"TKP Rakam", system-ui, sans-serif !important; font-weight:900 !important; letter-spacing:-.6px !important; }
+  /* BERTA etiketi + numarası mavi, ABAS etiketi + numarası kırmızı */
+  .belge-urun-tablo .belge-td-urun-kod .kod-blok--b{ color:#1769d2 !important; }
+  .belge-urun-tablo .belge-td-urun-kod .kod-blok--a{ color:#d4141f !important; }
+  /* SR kutusu, SR etiketi ve sıra rakamı %10 küçük */
+  .belge-urun-tablo .bk-sira{ min-width:14.5px !important; height:19px !important; font-size:10px !important; margin-top:3px !important; }
+  .belge-urun-tablo .bk-sira::before{ font-size:5.9px !important; line-height:6.3px !important; }
+  /* ADET kutusunun zemini beyaz */
+  .belge-urun-tablo tbody td.belge-td-adet{ background:#fff !important; }
+}
+/* 11.12.2026 (Abdullah isteği): ADET etiketi de LİSTE € / TOPLAM € / PRİM ₺ ile aynı renk (mavi değil). */
+@layer urunKart {
+  .belge-urun-tablo td.belge-td-adet .bk-et{ color:#5b6b7e !important; }
+}
+/* 11.12.2026 (Abdullah isteği): ADET kutusunun çerçevesi de LİSTE € / TOPLAM € / PRİM ₺ ile aynı renk. */
+@layer urunKart {
+  .belge-urun-tablo tbody td.belge-td-adet{ border-color:#cbd7e4 !important; }
 }

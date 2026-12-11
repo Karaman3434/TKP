@@ -3,19 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.11.12.26-20:39.1830",
-    "timestamp": 1797010775133,
-    "dateTime": "11.12.2026 20:39",
-    "title": "Düzeltme: Fatura ve Ödeme Takip'te ödendi işaretleme",
-    "summary": "Müşteri İşlemler sayfasındaki Fatura ve Ödeme Takip penceresinde ödeme penceresinin arka plan karartması pencerenin üstüne biniyordu; ÖDENDİ OLARAK İŞARETLE / VADEYİ UZAT dokunuşu karartmaya gidip pencereyi kaydetmeden kapatıyordu. Karartma artık pencereyle aynı katmanda; not kaydediliyor ve fatura ödendi oluyor.",
+    "id": "TKP.11.12.26-21:01.1831",
+    "timestamp": 1797012094776,
+    "dateTime": "11.12.2026 21:01",
+    "title": "Ürün kutucukları: +2px boşluk, kalın rakam, renkli kodlar, küçük SR",
+    "summary": "Ürün kartı kutucuklarında üst çizgi ile etiket (ADET, LİSTE €, İSK, NET €, TOPLAM €, PRİM ₺) arası 3→5px, etiket ile rakam arası 1→3px. Sepet, Belge Önizleme, Son İşlemler ve mail/WhatsApp görselinde. Rakamlar kalın rakam yazı tipiyle (Inter Black, fonts/ klasöründe). BERTA etiketi ve numarası mavi, ABAS etiketi ve numarası kırmızı. SR kutusu, SR etiketi ve sıra rakamı %10 küçük. ADET kutusunun zemini beyaz. ADET etiketi, simgesi ve kutu çerçevesi LİSTE € / TOPLAM € / PRİM ₺ ile aynı renk.",
     "changedFiles": [
-      "odeme-vade-ui.js"
+      "belge-urun-kart.css",
+      "fonts/inter-900-latin.woff2",
+      "fonts/inter-900-latin-ext.woff2",
+      "hareket-tablo.js"
     ],
-    "version": "TKP.11.12.26-20:39.1830",
-    "date": "11.12.2026 20:39",
+    "version": "TKP.11.12.26-21:01.1831",
+    "date": "11.12.2026 21:01",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.11.12.26-21:01.1831",
+      "timestamp": 1797012094776,
+      "dateTime": "11.12.2026 21:01",
+      "title": "Ürün kutucukları: +2px boşluk, kalın rakam, renkli kodlar, küçük SR",
+      "summary": "Ürün kartı kutucuklarında üst çizgi ile etiket (ADET, LİSTE €, İSK, NET €, TOPLAM €, PRİM ₺) arası 3→5px, etiket ile rakam arası 1→3px. Sepet, Belge Önizleme, Son İşlemler ve mail/WhatsApp görselinde. Rakamlar kalın rakam yazı tipiyle (Inter Black, fonts/ klasöründe). BERTA etiketi ve numarası mavi, ABAS etiketi ve numarası kırmızı. SR kutusu, SR etiketi ve sıra rakamı %10 küçük. ADET kutusunun zemini beyaz. ADET etiketi, simgesi ve kutu çerçevesi LİSTE € / TOPLAM € / PRİM ₺ ile aynı renk.",
+      "changedFiles": [
+        "belge-urun-kart.css",
+        "fonts/inter-900-latin.woff2",
+        "fonts/inter-900-latin-ext.woff2",
+        "hareket-tablo.js"
+      ]
+    },
     {
       "id": "TKP.11.12.26-20:39.1830",
       "timestamp": 1797010775133,

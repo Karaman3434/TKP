@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.11.12.26-15:45.1828
-  (önceki: TKP.11.12.26-15:45.1828)
+  hareket-tablo.js — TKP.11.12.26-21:01.1831
+  (önceki: TKP.11.12.26-21:01.1831)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -187,7 +187,7 @@ var HareketTablo = (function(){
         return "<tr class='" + (zeminSinifi||"") + "'>"
           + "<td class='belge-td-sira'>" + (i+1) + "</td>"
           + urunHucre
-          + "<td class='belge-rakam-hucre belge-td-adet'>" + etB("ADET", bkIk("adet", "#1769d2")) + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
+          + "<td class='belge-rakam-hucre belge-td-adet'>" + etB("ADET", bkIk("adet", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
           + (bedelsizMi ? bdlB : "<td class='belge-rakam-hucre belge-td-net'>" + etB("NET €", bkIk("net", "#ffffff")) + "<span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</span></td>")
           + "<td class='belge-td-toplam belge-rakam-hucre'>" + etB("TOPLAM €", bkIk("toplam", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
           + "</tr>";
@@ -211,7 +211,7 @@ var HareketTablo = (function(){
       return "<tr class='" + (zeminSinifi||"") + "'>"
         + "<td class='belge-td-sira'>" + (i+1) + "</td>"
         + urunHucre
-        + "<td class='belge-rakam-hucre belge-td-adet'>" + et("ADET", bkIk("adet", "#1769d2")) + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
+        + "<td class='belge-rakam-hucre belge-td-adet'>" + et("ADET", bkIk("adet", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
         + (bedelsizMi ? bdlTd("belge-td-liste", "LİSTE €", "liste") + bdlTd("belge-td-isk", "İSK", "isk") + bdlTd("belge-td-net", "NET €", "net") : (
             "<td class='belge-rakam-hucre belge-td-liste'>" + et("LİSTE €", bkIk("liste", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + (u.listeFiyat!=null ? birimHucresiHtml(fmt(u.listeFiyat),"EURO") : "-") + "</span></td>"
           + "<td class='belge-rakam-hucre belge-td-isk'>" + et("İSK", bkIk("isk", "#ffffff")) + "<span class='belge-mail-rakam-stack'>" + (iskYuz100 ? "-" : (u.iskonto!=null ? "<span class='belge-isk-metin'>"+birimHucresiHtml(u.iskonto,"%","",true)+"</span>" : "-")) + "</span></td>"
