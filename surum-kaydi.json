@@ -3,22 +3,29 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.11.12.26-15:45.1828",
-    "timestamp": 1796993158211,
-    "dateTime": "11.12.2026 15:45",
-    "title": "Ürün tablosu Tasarım 4",
-    "summary": "Her ürün ayrı, açık mavi çerçeveli kart; solda küçük \"SR / sıra no\" kutusu, dikey çizgiden sonra üstte \"BERTA: … | ABAS: …\", altında büyük ürün adı (sola hizalı); ince ayırıcı çizgi; kutucuk etiketlerinde simgeler (mail/WhatsApp görselinde de); dış lacivert çerçeve kaldırıldı. Mail görselinin Genel Toplam bandında solda \"Bu işlem kuru\" kutusu; EURO toplamı ve kur sarı.",
+    "id": "TKP.11.12.26-16:14.1829",
+    "timestamp": 1796994865445,
+    "dateTime": "11.12.2026 16:14",
+    "title": "SR kutusu küçüldü",
+    "summary": "Ürün kartındaki SR / sıra no kutusunun iç boşlukları azaltıldı, kutu küçüldü (16×21px, iki haneli numarada genişler). Kutu sütunda biraz daha yukarıda (BERTA satırına yakın). SR etiketi ve rakam boyutu sabit kaldı.",
     "changedFiles": [
-      "hareket-tablo.js",
-      "belge-urun-kart.css",
-      "send-render.js",
-      "send-style.css"
+      "belge-urun-kart.css"
     ],
-    "version": "TKP.11.12.26-15:45.1828",
-    "date": "11.12.2026 15:45",
+    "version": "TKP.11.12.26-16:14.1829",
+    "date": "11.12.2026 16:14",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.11.12.26-16:14.1829",
+      "timestamp": 1796994865445,
+      "dateTime": "11.12.2026 16:14",
+      "title": "SR kutusu küçüldü",
+      "summary": "Ürün kartındaki SR / sıra no kutusunun iç boşlukları azaltıldı, kutu küçüldü (16×21px, iki haneli numarada genişler). Kutu sütunda biraz daha yukarıda (BERTA satırına yakın). SR etiketi ve rakam boyutu sabit kaldı.",
+      "changedFiles": [
+        "belge-urun-kart.css"
+      ]
+    },
     {
       "id": "TKP.11.12.26-15:45.1828",
       "timestamp": 1796993158211,
