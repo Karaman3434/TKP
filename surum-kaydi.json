@@ -7,7 +7,7 @@
     "timestamp": 1796994865445,
     "dateTime": "11.12.2026 16:14",
     "title": "SR kutusu küçüldü",
-    "summary": "Ürün kartındaki SR / sıra no kutusunun iç boşlukları azaltıldı, kutu küçüldü (16×21px, iki haneli numarada genişler). SR etiketi ve rakam boyutu sabit kaldı.",
+    "summary": "Ürün kartındaki SR / sıra no kutusunun iç boşlukları azaltıldı, kutu küçüldü (16×21px, iki haneli numarada genişler). Kutu sütunda biraz daha yukarıda (BERTA satırına yakın). SR etiketi ve rakam boyutu sabit kaldı.",
     "changedFiles": [
       "belge-urun-kart.css"
     ],
@@ -21,7 +21,7 @@
       "timestamp": 1796994865445,
       "dateTime": "11.12.2026 16:14",
       "title": "SR kutusu küçüldü",
-      "summary": "Ürün kartındaki SR / sıra no kutusunun iç boşlukları azaltıldı, kutu küçüldü (16×21px, iki haneli numarada genişler). SR etiketi ve rakam boyutu sabit kaldı.",
+      "summary": "Ürün kartındaki SR / sıra no kutusunun iç boşlukları azaltıldı, kutu küçüldü (16×21px, iki haneli numarada genişler). Kutu sütunda biraz daha yukarıda (BERTA satırına yakın). SR etiketi ve rakam boyutu sabit kaldı.",
       "changedFiles": [
         "belge-urun-kart.css"
       ]
