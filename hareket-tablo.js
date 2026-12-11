@@ -162,11 +162,11 @@ var HareketTablo = (function(){
       var urunAdiHtml = weiconLink
         ? "<a class='belge-td-urun-ad' href='https://www.weicon.com.tr/search?search=" + encodeURIComponent(u.abas || u.berta || u.ad || "") + "' target='_blank' rel='noopener noreferrer' title='WEİCON ürün sayfasını aç' style='color:inherit;text-decoration:none;cursor:pointer;'>" + htmlEsc(u.ad) + "</a>"
         : "<div class='belge-td-urun-ad'>" + htmlEsc(u.ad) + "</div>";
-      var urunHucre = "<td class='belge-td-urun'><div class='belge-td-urun-kod' style='text-align:center;'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span>" + htmlEsc(u.berta||"-") + "</span><span class='kod-ayrac' aria-hidden='true'></span><span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span>" + htmlEsc(u.abas||"-") + "</span>" + "</div>"
-        // 11.12.2026 (Abdullah onayı — "B" + sıra no ad satırının başında): kart görünümünde sıra numarası ürün adının
-        // hemen önünde, ikisi birlikte ortalı (belge-urun-kart.css .bk-ust/.bk-sira). Kart stili yoksa (ör. düz tablo
-        // kopyası) bk-sira satır içi display:none ile gizli kalır — numara td.belge-td-sira'da zaten var.
-        + "<div class='bk-ust'><span class='bk-sira' style='display:none'>" + (i+1) + "</span>" + urunAdiHtml + "</div></td>";
+      var urunHucre = "<td class='belge-td-urun'><div class='bk-ust'><span class='bk-sira' style='display:none'>" + (i+1) + "</span><div class='bk-metin'><div class='belge-td-urun-kod' style='text-align:center;'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span>" + htmlEsc(u.berta||"-") + "</span><span class='kod-ayrac' aria-hidden='true'></span><span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span>" + htmlEsc(u.abas||"-") + "</span>" + "</div>"
+        // 11.12.2026 (Abdullah onayı): kart görünümünde [sıra no] [ürün adı / altında BERTA·ABAS] — ad ve kodlar aynı
+        // soldan hizada, sıra no iki satırın başında dikeyde tam ortada, grup kartta ortalı (belge-urun-kart.css .bk-ust).
+        // Kart stili yoksa (ör. düz tablo kopyası) bk-sira satır içi display:none ile gizli — numara td.belge-td-sira'da var.
+        + urunAdiHtml + "</div></div></td>";
       // 06.12.2026 (Abdullah isteği): WhatsApp görseli de "B" kart tasarımında (belge-urun-kart.css) — müşteriye giden
       // olduğu için yalnız ADET | NET € (≈ TL) | TOPLAM €; LİSTE/İSK/PRİM yine hiç üretilmez.
       if(basit){

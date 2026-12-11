@@ -7,7 +7,7 @@
     "timestamp": 1796986601582,
     "dateTime": "11.12.2026 13:56",
     "title": "Ürün kartı ortalı + sıra no adın başında, mail formu düzenleri",
-    "summary": "Ürün kartında sıra numarası ürün adının hemen başında, ad ve BERTA/ABAS kodları ortalı (tüm ürün tabloları: mail/WhatsApp görseli, Belge Önizleme, Son İşlemler penceresi, Sepet). Sıra no yuvarlağı 20px, rakam tam ortada. Mail formunda Genel Toplam kutusuna üst/alt 10px iç boşluk; müşteri cari adı bandı %25 büyük.",
+    "summary": "Ürün kartında ürün adı ve altındaki BERTA/ABAS kodları sola hizalı alt alta; sıra numarası bu iki satırın başında dikeyde tam ortada; grup kart içinde ortalı (tüm ürün tabloları: mail/WhatsApp görseli, Belge Önizleme, Son İşlemler penceresi, Sepet). Sıra no yuvarlağı 20px, rakam tam ortada. Mail formunda Genel Toplam kutusuna üst/alt 10px iç boşluk; müşteri cari adı bandı %25 büyük.",
     "changedFiles": [
       "hareket-tablo.js",
       "belge-urun-kart.css",
@@ -24,7 +24,7 @@
       "timestamp": 1796986601582,
       "dateTime": "11.12.2026 13:56",
       "title": "Ürün kartı ortalı + sıra no adın başında, mail formu düzenleri",
-      "summary": "Ürün kartında sıra numarası ürün adının hemen başında, ad ve BERTA/ABAS kodları ortalı (tüm ürün tabloları: mail/WhatsApp görseli, Belge Önizleme, Son İşlemler penceresi, Sepet). Sıra no yuvarlağı 20px, rakam tam ortada. Mail formunda Genel Toplam kutusuna üst/alt 10px iç boşluk; müşteri cari adı bandı %25 büyük.",
+      "summary": "Ürün kartında ürün adı ve altındaki BERTA/ABAS kodları sola hizalı alt alta; sıra numarası bu iki satırın başında dikeyde tam ortada; grup kart içinde ortalı (tüm ürün tabloları: mail/WhatsApp görseli, Belge Önizleme, Son İşlemler penceresi, Sepet). Sıra no yuvarlağı 20px, rakam tam ortada. Mail formunda Genel Toplam kutusuna üst/alt 10px iç boşluk; müşteri cari adı bandı %25 büyük.",
       "changedFiles": [
         "hareket-tablo.js",
         "belge-urun-kart.css",
