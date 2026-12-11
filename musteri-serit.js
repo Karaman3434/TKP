@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.10.12.26-14:12.1816
+  musteri-serit.js — TKP.12.12.26-02:22.1833
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -51,38 +51,41 @@ var MusteriSeridi = (function(){
   // TEK KAYNAK: lacivert yuvarlak kart — [kırmızı cari kodu] | müşteri adı + konum (pin + "İLÇE - İL").
   // Müşteri İşlemleri, Cari Kart, BİM pencereleri, İşlem sayfaları (Son İşlemler / Belge / Gönder), Sepet bunu kullanır.
   // opts: koduGizle (Mail/PNG), ok (› — program şeritlerinde HER ZAMAN var; 06.12.2026 tek tasarım, el ikonu kaldırıldı; koduGizle'de yalnız ok:true ise), tikla (kart dokunulabilir: data-ms-tikla), png (html2canvas için satır içi stil gerekmez)
+  // TEK ÖLÇÜ (11.12.2026, Abdullah isteği): müşteri cari ismi paneli ve içindeki tüm yazılar %20 büyütüldü (isim 15.5→18.6px,
+  // konum 11.5→13.8px, cari kodu 12.5→15px, iç boşluk 5→6px). Tüm sayfalarda ve mail/WhatsApp görselinde AYNI ölçü —
+  // sayfaya özel büyük/küçük ölçü kuralı tanımlanmaz. Uzun isim kesilmez, en çok 2 satıra iner.
   function kartStilEkle(){
     if(typeof document === "undefined" || document.getElementById("msKartStil")) return;
     var st = document.createElement("style");
     st.id = "msKartStil";
     st.textContent =
-      ".ms-kart{display:flex;align-items:center;gap:8px;box-sizing:border-box;background:#073B70;border:1px solid #052a52;border-radius:12px;padding:5px 8px 5px 7px;color:#fff;font-family:inherit}"
+      ".ms-kart{display:flex;align-items:center;gap:9px;box-sizing:border-box;background:#073B70;border:1px solid #052a52;border-radius:14px;padding:6px 10px 6px 8px;color:#fff;font-family:inherit}"
     + ".ms-kart--tikla{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
     + ".ms-kart--tikla:active{opacity:.88}"
-    + ".ms-kart-kod{flex:none;background:#c8202a;border:1px solid #9d1820;border-radius:999px;padding:2px 8px;font-weight:800;font-size:12.5px;line-height:1.15;letter-spacing:.2px;color:#fff}"
+    + ".ms-kart-kod{flex:none;background:#c8202a;border:1px solid #9d1820;border-radius:999px;padding:2px 10px;font-weight:800;font-size:15px;line-height:1.15;letter-spacing:.2px;color:#fff}"
     + ".ms-kart-ay{flex:none;width:1px;align-self:stretch;background:rgba(255,255,255,.55)}"
     + ".ms-kart-m{flex:1 1 auto;min-width:0}"
-    + ".ms-kart-ust{font-size:10.5px;font-weight:700;letter-spacing:.2px;line-height:1.1;margin-bottom:2px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    + ".ms-kart-ust{font-size:12.6px;font-weight:700;letter-spacing:.2px;line-height:1.1;margin-bottom:2px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".ms-kart-ust b{font-weight:800;letter-spacing:.5px}"
     // 03.12.2026 (Abdullah onayı — mockup 15): Engomo-Abas Kodu. Program şeritlerinde M-kodunun altında küçük "E.A.K <kod>";
     // Mail PNG'sinde (koduGizle) M-kodu yerine, isim başında kırmızı "ENGOMO-ABAS KODU" kutusu.
     + ".ms-kart-sol{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}"
-    + ".ms-kart-eak{background:#c8202a;border:1px solid #9d1820;border-radius:999px;padding:0 6px;font-weight:800;font-size:8.5px;line-height:1.3;letter-spacing:.4px;color:#fff;white-space:nowrap}"
+    + ".ms-kart-eak{background:#c8202a;border:1px solid #9d1820;border-radius:999px;padding:0 7px;font-weight:800;font-size:10.2px;line-height:1.3;letter-spacing:.4px;color:#fff;white-space:nowrap}"
     // Mail PNG kutusu (Seçenek A, 03.12.2026): 3 satır — ENGOMO-ABAS / MÜŞTERİ KODU / kod (kod fontu isim fontundan %20 küçük); kutu panelin
     // en başında, dikey çizgiden 7px sonra isim + ilçe/il sola dayalı (06.12.2026). Kod yoksa (ms-kart--eakvar yok) eski ortalı düzen aynen kalır.
     + ".ms-kart-kod--eak{display:block;padding:2px 8px 3px;border-radius:10px;text-align:center;line-height:1.08;font-size:inherit}"
-    + ".ms-kart-kod--eak i{display:block;font-style:normal;font-size:7.5px;font-weight:800;letter-spacing:.5px}"
-    + ".ms-kart-kod--eak b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.4px;margin-top:1px;white-space:nowrap}"
+    + ".ms-kart-kod--eak i{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.5px}"
+    + ".ms-kart-kod--eak b{display:block;font-size:15px;font-weight:800;letter-spacing:.4px;margin-top:1px;white-space:nowrap}"
     + ".ms-kart.ms-kart--eakvar,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar{justify-content:flex-start;padding-left:10px;padding-right:34px}"
     + ".ms-kart.ms-kart--eakvar .ms-kart-m,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar .ms-kart-m{flex:1 1 auto;min-width:0;max-width:none;text-align:left;margin-left:-1px}"
     // 06.12.2026 (Abdullah onayı — taslak): Mail PNG'de isim + ilçe/il sola. 08.12.2026 (Abdullah isteği): dikey çizgiye 7px (flex gap 8px − 1px).
     + ".ms-kart.ms-kart--eakvar .ms-kart-ad,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar .ms-kart-ad{text-align:left}"
     + ".ms-kart.ms-kart--eakvar .ms-kart-konum,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar .ms-kart-konum{justify-content:flex-start}"
-    + ".ms-kart-ad{font-size:15.5px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
-    + ".ms-kart-konum{display:flex;align-items:center;gap:3px;margin-top:1px;font-size:11.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden}"
+    + ".ms-kart-ad{font-size:18.6px;font-weight:800;line-height:1.15;white-space:normal;overflow-wrap:break-word;overflow:hidden;max-height:2.3em}"
+    + ".ms-kart-konum{display:flex;align-items:center;gap:4px;margin-top:1px;font-size:13.8px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden}"
     + ".ms-kart-konum span{overflow:hidden;text-overflow:ellipsis}"
-    + ".ms-kart-ik{flex:none;display:block;width:13px;height:13px;color:#ff3b46}"
-    + ".ms-kart-ok{flex:none;display:block;width:18px;height:18px;margin-left:-2px}";
+    + ".ms-kart-ik{flex:none;display:block;width:15.6px;height:15.6px;color:#ff3b46}"
+    + ".ms-kart-ok{flex:none;display:block;width:21.6px;height:21.6px;margin-left:-2px}";
     document.head.appendChild(st);
   }
   // ENGOMO-ABAS KODU — program şeritlerinde (03.12.2026, Abdullah isteği: "her yerde"): işlem kaydından/anlık görüntüden gelen müşteri
