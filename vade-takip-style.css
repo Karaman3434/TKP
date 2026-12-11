@@ -1,4 +1,4 @@
-/* vade-takip-style.css — TKP.06.12.26-23:02.1756
+/* vade-takip-style.css — TKP.11.12.26-10:15.1823
    Fatura·Vade·Ödeme Takip satırları (Vade Takip ekranı + Müşteri Kartı'nda
    ortak kullanılır). Satır İKİ satırdır: üstte müşteri+rozet, altta belge
    kodu+tutar — ayrı bir "ödendi" butonu/satırı yok, rozet dokunulabilir. */
@@ -132,3 +132,13 @@
   #vtListe .vt-a-baslik small { font-size:11px; margin-left:5px; }
   #vtListe .vt-a-baslik-top { font-size:13.5px; }
 }
+
+/* FATURA İÇERİĞİ tuşu (11.12.2026, Abdullah): belge kodunun altında; Son İşlemler'deki ÜRÜN BİLGİSİ penceresini açar */
+.vt-kod-kol { flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+.vt-kod-kol .vt-kod { flex:none; max-width:100%; }
+.vt-icerik {
+  display:inline-flex; align-items:center; gap:4px; padding:5px 11px; border:1.5px solid #1257c7; border-radius:999px;
+  background:#eaf2ff; color:#0b3d91; font:inherit; font-size:12.5px; font-weight:900; letter-spacing:.2px; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.vt-icerik:active { background:#cfe0f8; }
