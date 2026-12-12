@@ -1,4 +1,4 @@
-/* send-style.css — TKP.12.12.26-22:03.1855 — aynı kural: gradyan/gölge yığılması yok.
+/* send-style.css — TKP.12.12.26-22:23.1856 — aynı kural: gradyan/gölge yığılması yok.
    GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim açılır listesi + Mail/WhatsApp/Tablo
    önizleme pencereleri kenardan kenara (dosya sonundaki iki blok). */
 
@@ -1581,12 +1581,6 @@ body.as-drawer-kilit { overflow: hidden; }
 .gonder-konu-etiket{font-size:11px;font-weight:800;color:#6b7684;flex:0 0 auto;}
 .gonder-konu-metni{font-weight:700;color:#1c2430;flex:1;min-width:0;overflow-wrap:anywhere;}
 .gonder-konu-kopyala{flex:0 0 auto;border:1px solid #8fa8c8;border-radius:8px;background:#e3e8ef;color:#123b63;font-weight:800;padding:8px 10px;font-size:12px;}
-/* MADDE 6c-2 (12.12.2026, Abdullah onayı) — BELGE DİLİ TR | EN seçimi; KONU satırıyla aynı kutu ölçüsü */
-.belge-dil-satiri{display:flex;align-items:center;gap:8px;border:1.5px solid #d3d7de;border-radius:12px;background:#fff;padding:8px 12px;margin:0 0 8px;box-sizing:border-box;}
-.belge-dil-etiket{font-size:11px;font-weight:800;color:#6b7684;flex:1;min-width:0;}
-.belge-dil-secim{display:flex;flex:0 0 auto;border:1px solid #e3e8ef;border-radius:999px;overflow:hidden;}
-.belge-dil-secim button{border:0;background:#fff;color:#5b6b7e;font-weight:800;font-size:13px;padding:7px 14px;font-family:inherit;cursor:pointer;}
-.belge-dil-secim button.secili{color:#fff;background:linear-gradient(180deg,#0d477e 0%,#073b70 65%,#062d58 100%);}
 
 
 /* 24.11.2026 — Mail'e eklenen PNG işlem tablosu: ADDET rakamı referans tasarımdaki gibi koyu ve belirgin; İSK başlığı kırmızı, NET başlığı yeşil. Yalnız yakalanan giden PNG'ye uygulanır. */

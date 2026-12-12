@@ -1,4 +1,4 @@
-/* firma-ayarlari-render.js — TKP.12.12.26-22:03.1855
+/* firma-ayarlari-render.js — TKP.12.12.26-22:23.1856
    Firma Ayarları sayfası (MADDE 6a / 7, 12.12.2026, Abdullah onayı).
    Satıra dokun → alttan değiştirme penceresi → Kaydet: FirmaAyar.kaydet(). */
 
@@ -8,38 +8,16 @@ window.addEventListener("error", function(ev){
 
 (function(){
   var ALANLAR = {
-    ad:   { baslik: "FİRMA ADI", aciklama: function(v){ return Dil.en() ? "Wherever <b>" + esc(v) + "</b> appears — message subject, file names, Brand Comparison and product page links — this name is shown." : "Mesaj konusu, dosya adları, Marka Karşılaştırma ve ürün sayfası bağlantılarında <b>" + esc(v) + "</b> yazan yerlerde bu ad görünür."; } },
-    web:  { baslik: "ÜRÜN WEB SAYFASI", aciklama: function(){ return Dil.en() ? "The product's “Web Page” option searches on this site. Example: www.company.com" : "Ürünün “Web Sayfası” seçeneği bu sitede arama yapar. Örnek: www.firma.com"; } },
-    kod1: { baslik: "1. KOD ADI", aciklama: function(v){ return Dil.en() ? "Wherever <b>" + esc(v) + "</b> appears in the cart, documents, product tables and search, this name is shown. Saved data does not change." : "Sepet, belgeler, ürün tabloları ve aramada <b>" + esc(v) + "</b> yazan her yerde bu ad görünür. Kayıtlı veriler değişmez."; } },
-    kod2: { baslik: "2. KOD ADI", aciklama: function(v){ return Dil.en() ? "Wherever <b>" + esc(v) + "</b> appears in the cart, documents, product tables and search, this name is shown. Saved data does not change." : "Sepet, belgeler, ürün tabloları ve aramada <b>" + esc(v) + "</b> yazan her yerde bu ad görünür. Kayıtlı veriler değişmez."; } },
-    fiyatPB: { baslik: "FİYAT LİSTESİ PARA BİRİMİ", pb: true, aciklama: function(){ return Dil.en() ? "Price labels (€ / EURO) in the price list, cart and documents are shown in this currency. Only the label and exchange rate change; saved prices are not converted." : "Fiyat listesi, sepet ve belgelerdeki fiyat etiketleri (€ / EURO) bu para birimiyle görünür. Sadece etiket ve kur değişir; kayıtlı fiyatlar çevrilmez."; } },
-    yerelPB: { baslik: "YEREL PARA BİRİMİ", pb: true, aciklama: function(){ return Dil.en() ? "The invoice total and local amounts (₺ / TL) are shown in this currency. The exchange rate is fetched from the price list currency to this one." : "Fatura toplamı ve yerel tutarlar (₺ / TL) bu para birimiyle görünür. Kur, fiyat listesi para biriminden buna göre çekilir."; } },
-    dil: { baslik: "UYGULAMA DİLİ", secim: "dil", aciklama: function(){ return Dil.en()
-      ? "Menus, buttons, titles and messages are shown in this language. Customer names, product names and saved notes are <b>not translated</b>."
-      : "Menüler, düğmeler, başlıklar ve uyarılar bu dilde görünür. Müşteri adları, ürün adları ve kayıtlı notlar <b>çevrilmez</b>."; } },
-    belgeDil: { baslik: "BELGE DİLİ (VARSAYILAN)", secim: "dil", aciklama: function(){ return Dil.en()
-      ? "Quotations, orders, proformas, samples and their e-mail subject/text are prepared in this language. On the Send screen it can be changed per customer (TR | EN); the choice is remembered for that customer."
-      : "Teklif, sipariş, proforma, numune belgeleri ile mail konusu/metni bu dilde hazırlanır. Gönder ekranında müşteri başına değiştirilebilir (TR | EN); seçim o müşteri için hatırlanır."; } },
-    logo: { baslik: "LOGO", aciklama: function(){ return Dil.en() ? "Shown at the top of PDF documents. Choose a small, wide image; it is reduced to at most 600×200 pixels." : "PDF belgelerinin üstünde görünür. Küçük ve yatay bir resim seçin; en fazla 600×200 piksele küçültülür."; } }
+    ad:   { baslik: "FİRMA ADI", aciklama: function(v){ return "Mesaj konusu, dosya adları, Marka Karşılaştırma ve ürün sayfası bağlantılarında <b>" + esc(v) + "</b> yazan yerlerde bu ad görünür."; } },
+    web:  { baslik: "ÜRÜN WEB SAYFASI", aciklama: function(){ return "Ürünün “Web Sayfası” seçeneği bu sitede arama yapar. Örnek: www.firma.com"; } },
+    kod1: { baslik: "1. KOD ADI", aciklama: function(v){ return "Sepet, belgeler, ürün tabloları ve aramada <b>" + esc(v) + "</b> yazan her yerde bu ad görünür. Kayıtlı veriler değişmez."; } },
+    kod2: { baslik: "2. KOD ADI", aciklama: function(v){ return "Sepet, belgeler, ürün tabloları ve aramada <b>" + esc(v) + "</b> yazan her yerde bu ad görünür. Kayıtlı veriler değişmez."; } },
+    fiyatPB: { baslik: "FİYAT LİSTESİ PARA BİRİMİ", pb: true, aciklama: function(){ return "Fiyat listesi, sepet ve belgelerdeki fiyat etiketleri (€ / EURO) bu para birimiyle görünür. Sadece etiket ve kur değişir; kayıtlı fiyatlar çevrilmez."; } },
+    yerelPB: { baslik: "YEREL PARA BİRİMİ", pb: true, aciklama: function(){ return "Fatura toplamı ve yerel tutarlar (₺ / TL) bu para birimiyle görünür. Kur, fiyat listesi para biriminden buna göre çekilir."; } },
+    logo: { baslik: "LOGO", aciklama: function(){ return "PDF belgelerinin üstünde görünür. Küçük ve yatay bir resim seçin; en fazla 600×200 piksele küçültülür."; } }
   };
   var aktif = null, yeniLogo = null, secilenPB = null;
   function pbMetin(kod){ var p = FirmaAyar.PARA_BIRIMLERI[kod]; return kod + " · " + (p ? p.sem : ""); }
-  var DIL_BAYRAK = { tr: "🇹🇷", en: "🇬🇧" };
-  // Her dil kendi adıyla yazılır; altına o anki arayüz dilinde karşılığı (Türkçe ↔ English).
-  function dilAlt(kod){ return Dil.en() ? (kod === "tr" ? "Turkish" : "") : (kod === "en" ? "İngilizce" : ""); }
-  function dilListeCiz(){
-    var kutu = $("faPbListe"); kutu.innerHTML = "";
-    Object.keys(FirmaAyar.DILLER).forEach(function(kod){
-      var b = document.createElement("button");
-      b.type = "button"; b.setAttribute("role", "radio");
-      b.className = "fa-pb-secenek" + (kod === secilenPB ? " fa-pb-secenek--secili" : "");
-      b.setAttribute("aria-checked", kod === secilenPB ? "true" : "false");
-      b.innerHTML = '<span class="fa-pb-sem">' + DIL_BAYRAK[kod] + '</span><span class="fa-pb-ad">' + esc(FirmaAyar.DILLER[kod]) +
-        (dilAlt(kod) ? "<small>" + esc(dilAlt(kod)) + "</small>" : "") + '</span><span class="fa-pb-radyo"></span>';
-      b.onclick = function(){ secilenPB = kod; dilListeCiz(); };
-      kutu.appendChild(b);
-    });
-  }
   function pbListeCiz(alan){
     var A = FirmaAyar.hepsi(), diger = alan === "fiyatPB" ? A.yerelPB : A.fiyatPB;
     var kutu = $("faPbListe"); kutu.innerHTML = "";
@@ -50,7 +28,7 @@ window.addEventListener("error", function(ev){
       b.className = "fa-pb-secenek" + (kod === secilenPB ? " fa-pb-secenek--secili" : "");
       b.setAttribute("aria-checked", kod === secilenPB ? "true" : "false");
       b.disabled = kod === diger;
-      b.innerHTML = '<span class="fa-pb-sem">' + esc(p.sem) + '</span><span class="fa-pb-ad">' + esc(kod) + " · " + esc(Dil.t(p.ad)) +
+      b.innerHTML = '<span class="fa-pb-sem">' + esc(p.sem) + '</span><span class="fa-pb-ad">' + esc(kod) + " · " + esc(p.ad) +
         (kod === diger ? "<small>Diğer para birimi olarak seçili</small>" : "") + '</span><span class="fa-pb-radyo"></span>';
       b.onclick = function(){ secilenPB = kod; pbListeCiz(alan); };
       kutu.appendChild(b);
@@ -68,8 +46,6 @@ window.addEventListener("error", function(ev){
     $("faDeger-kod2").textContent = A.kod2;
     $("faDeger-fiyatPB").textContent = pbMetin(A.fiyatPB);
     $("faDeger-yerelPB").textContent = pbMetin(A.yerelPB);
-    $("faDeger-dil").textContent = FirmaAyar.DILLER[A.dil];
-    $("faDeger-belgeDil").textContent = FirmaAyar.DILLER[A.belgeDil] + (Dil.en() ? " · quotation, order, proforma, sample, e-mail" : " · teklif, sipariş, proforma, numune, mail");
     $("faDeger-logo").textContent = FirmaAyar.logoOzelMi() ? "Yüklenen logo" : "Varsayılan logo";
     $("faLogoOnizleme").src = FirmaAyar.logo();
   }
@@ -78,10 +54,10 @@ window.addEventListener("error", function(ev){
     aktif = alan; yeniLogo = null;
     var A = FirmaAyar.hepsi(), tanim = ALANLAR[alan];
     $("faPencereBaslik").textContent = tanim.baslik;
-    var logoMu = alan === "logo", pbMu = !!tanim.pb || !!tanim.secim;
+    var logoMu = alan === "logo", pbMu = !!tanim.pb;
     $("faGirdi").hidden = logoMu || pbMu;
     $("faPbListe").hidden = !pbMu;
-    if(pbMu){ secilenPB = A[alan]; if(tanim.secim) dilListeCiz(); else pbListeCiz(alan); }
+    if(pbMu){ secilenPB = A[alan]; pbListeCiz(alan); }
     $("faLogoAlan").hidden = !logoMu;
     if(logoMu){
       $("faLogoBuyuk").src = FirmaAyar.logo();
@@ -123,17 +99,14 @@ window.addEventListener("error", function(ev){
     if(alan === "logo"){
       if(yeniLogo === null){ pencereKapat(); return; }
       deger = yeniLogo; // "" = varsayılana dön
-    }else if(ALANLAR[alan].pb || ALANLAR[alan].secim){
+    }else if(ALANLAR[alan].pb){
       deger = secilenPB;
     }else{
       deger = $("faGirdi").value.trim();
     }
     var btn = $("faKaydet"); btn.disabled = true;
-    var dilDegisti = alan === "dil" && deger !== FirmaAyar.dil();
     FirmaAyar.kaydet(alan, deger).then(function(){
-      btn.disabled = false;
-      if(dilDegisti){ location.reload(); return; } // yeni dil tüm sayfaya baştan uygulansın
-      satirlariCiz(); pencereKapat();
+      btn.disabled = false; satirlariCiz(); pencereKapat();
     }).catch(function(e){
       btn.disabled = false;
       if(typeof hataGoster === "function") hataGoster("Kaydedilemedi: " + (e && e.message || e));
