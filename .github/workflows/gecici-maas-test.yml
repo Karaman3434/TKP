@@ -1,0 +1,14 @@
+name: GEÇİCİ maaş parametre testi
+on:
+  push:
+    branches: [ccr-ce0dba79-1l4ohv]
+    paths: [".github/scripts/maas-parametre-guncelle.py", ".github/workflows/gecici-maas-test.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 .github/scripts/maas-parametre-guncelle.py --yil 2026 --test
