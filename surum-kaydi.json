@@ -3,19 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.12.12.26-12:32.1842",
-    "timestamp": 1797067978614,
-    "dateTime": "12.12.2026 12:32",
-    "title": "İşlem listelerinde gün başlığı koyu lacivert",
-    "summary": "Son İşlemler, İşlem Geçmişi, Satışlarım, Kaçan Satışlar ve Ay Detayı listelerinde günler arası tarih başlığı tam genişlik koyu lacivert bant oldu (seçenek A); tarih ve gün toplamı beyaz, belirgin.",
+    "id": "TKP.12.12.26-12:44.1843",
+    "timestamp": 1797068671107,
+    "dateTime": "12.12.2026 12:44",
+    "title": "Müşteriler ve Takip Gerekenler ortak kart",
+    "summary": "Müşteriler ve Takip Gerekenler listeleri işlem listesiyle aynı beyaz kartta: üstte kırmızı M-kodu, altında ad, altında şehir; sağda son işlem rozeti ve tarihi; Takip Gerekenler'de gün bilgisi turuncu etiket. Bilgiler aynı.",
     "changedFiles": [
-      "islem-liste-style.css"
+      "customer-style.css",
+      "takip-gerekenler-style.css",
+      "takip-gerekenler.html"
     ],
-    "version": "TKP.12.12.26-12:32.1842",
-    "date": "12.12.2026 12:32",
+    "version": "TKP.12.12.26-12:44.1843",
+    "date": "12.12.2026 12:44",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-12:44.1843",
+      "timestamp": 1797068671107,
+      "dateTime": "12.12.2026 12:44",
+      "title": "Müşteriler ve Takip Gerekenler ortak kart",
+      "summary": "Müşteriler ve Takip Gerekenler listeleri işlem listesiyle aynı beyaz kartta: üstte kırmızı M-kodu, altında ad, altında şehir; sağda son işlem rozeti ve tarihi; Takip Gerekenler'de gün bilgisi turuncu etiket. Bilgiler aynı.",
+      "changedFiles": [
+        "customer-style.css",
+        "takip-gerekenler-style.css",
+        "takip-gerekenler.html"
+      ]
+    },
     {
       "id": "TKP.12.12.26-12:32.1842",
       "timestamp": 1797067978614,
