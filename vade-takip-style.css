@@ -1,4 +1,4 @@
-/* vade-takip-style.css — TKP.11.12.26-10:15.1823
+/* vade-takip-style.css — TKP.12.12.26-13:51.1846
    Fatura·Vade·Ödeme Takip satırları (Vade Takip ekranı + Müşteri Kartı'nda
    ortak kullanılır). Satır İKİ satırdır: üstte müşteri+rozet, altta belge
    kodu+tutar — ayrı bir "ödendi" butonu/satırı yok, rozet dokunulabilir. */
@@ -144,3 +144,21 @@
 .vt-icerik b { font-size:17px; letter-spacing:.3px; }
 .vt-icerik i { font-style:normal; font-size:9px; margin-top:4px; letter-spacing:.4px; }
 .vt-icerik:active { filter:brightness(.9); transform:scale(.97); }
+
+/* =====================================================================================================
+   MADDE 4 / 7 — FATURA VADE TAKİP ORTAK KART (12.12.2026, Abdullah onayı: "ONAYLIYORUM")
+   İşlem kartıyla aynı: ince gri çerçeve, 14px köşe, gölgesiz; EURO/TL/FATURA kutuları çerçevesiz açık gri,
+   etiketler gri; temas etiketi dolu renk + beyaz yazı ("B" etiket tasarımı). Bilgiler aynı.
+   ===================================================================================================== */
+#vtListe .vt-a-kart{ border:1px solid #E3E8EF !important; border-radius:14px; box-shadow:none; padding:10px; }
+#vtListe .vt-a-kart.vt-musteri--acik{ border-color:#8fb3ec !important; border-radius:14px 14px 0 0; }
+#vtListe .vt-a-firma{ font-size:15px; font-weight:700; color:#0F1B2D; }
+#vtListe .vt-a-firma i{ color:#C81E2A; font-weight:800; }
+#vtListe .vt-a-konum{ color:#5B6B7E; }
+#vtListe .vt-a-kv{ border:0; background:#F3F5F9; border-radius:8px; padding:4px 4px 5px; }
+#vtListe .vt-a-kv span{ font-size:9.5px; font-weight:700; color:#5B6B7E; letter-spacing:.2px; }
+#vtListe .vt-a-kv--eur b{ color:#073B70; }
+#vtListe .vt-a-kv--tl b{ color:#C81E2A; }
+#vtListe .vt-a-kv--fat b{ color:#0F1B2D; }
+#vtListe .vt-a-hap{ color:#fff; background:#15803D; font-weight:800; padding:2px 9px; }
+#vtListe .vt-a-hap--yok{ color:#fff; background:#5B6B7E; }

@@ -3,25 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.12.12.26-13:13.1845",
-    "timestamp": 1797070414828,
-    "dateTime": "12.12.2026 13:13",
-    "title": "Ortak tablo tasarımı",
-    "summary": "İstatistikler, Km Kayıtları, Yıllık Km Ödeme, Avans Takibi, Avans Toplam ve Ödenebilir Komisyon tabloları aynı görünümde: gri çerçeveli yuvarlak tablo, koyu lacivert başlık ve TOPLAM satırı, sıralı açık gri satırlar. İstatistikler'de kesik yazılar düzeldi.",
+    "id": "TKP.12.12.26-13:51.1846",
+    "timestamp": 1797072695867,
+    "dateTime": "12.12.2026 13:51",
+    "title": "Fatura Vade Takip ve Ödenebilir Komisyon ortak kart",
+    "summary": "Fatura Vade Takip kartı işlem kartıyla aynı (gri çerçeve, çerçevesiz gri tutar kutuları, temas etiketi dolu renk). Ödenebilir Komisyon bölümleri ortak kart, başlıklar okunur; Brüt paneli yeşil, Net paneli Genel Toplam lacivertinde.",
     "changedFiles": [
-      "ortak-tablo.css",
-      "avans-takibi.html",
-      "avans-toplam.html",
-      "km-kayitlar.html",
-      "odenebilir-komisyon.html",
-      "reports.html",
-      "yillik-km-odeme.html"
+      "vade-takip-style.css",
+      "odenebilir-komisyon-style.css"
     ],
-    "version": "TKP.12.12.26-13:13.1845",
-    "date": "12.12.2026 13:13",
+    "version": "TKP.12.12.26-13:51.1846",
+    "date": "12.12.2026 13:51",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-13:51.1846",
+      "timestamp": 1797072695867,
+      "dateTime": "12.12.2026 13:51",
+      "title": "Fatura Vade Takip ve Ödenebilir Komisyon ortak kart",
+      "summary": "Fatura Vade Takip kartı işlem kartıyla aynı (gri çerçeve, çerçevesiz gri tutar kutuları, temas etiketi dolu renk). Ödenebilir Komisyon bölümleri ortak kart, başlıklar okunur; Brüt paneli yeşil, Net paneli Genel Toplam lacivertinde.",
+      "changedFiles": [
+        "vade-takip-style.css",
+        "odenebilir-komisyon-style.css"
+      ]
+    },
     {
       "id": "TKP.12.12.26-13:13.1845",
       "timestamp": 1797070414828,
