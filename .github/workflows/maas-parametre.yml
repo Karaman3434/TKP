@@ -1,102 +1,63 @@
-name: Yıllık Maaş Parametreleri
+name: Yıllık Maaş Parametreleri Hatırlatma
 
-# Her Aralık ve Ocak ayında günde bir kez Resmî Gazete'ye bakar. Yeni yılın
-# ücretli gelir vergisi dilimleri ve brüt asgari ücret yayımlanınca
-# maas-hesaplama-data.js'e ekleyen bir PR AÇAR. Main'e kendisi ASLA yazmaz:
-# PR, kullanıcı "Main'e al" deyince birleştirilir. Bulamazsa ya da okuduğu
-# rakam mantıksızsa PR açmaz, uyarı (issue) bırakır.
+# Her yıl 20 Aralık'tan 31 Ocak'a kadar günde bir kez, yeni yılın ücretli gelir
+# vergisi dilimleri ve brüt asgari ücreti maas-hesaplama-data.js →
+# YIL_PARAMETRELERI tablosunda var mı diye bakar. Yoksa GitHub'da bir uyarı
+# (issue) açar; bildirim kullanıcıya gelir. Kullanıcı "2027 rakamlarını bul"
+# deyince değerler resmî kaynaktan bulunup onayla eklenir. Bu iş akışı HİÇBİR
+# dosyayı değiştirmez.
 
 on:
   schedule:
-    - cron: "41 5 * 12,1 *"   # Aralık + Ocak, her gün 08:41 (İstanbul)
+    - cron: "41 5 20-31 12 *"   # 20–31 Aralık, her gün 08:41 (İstanbul)
+    - cron: "41 5 * 1 *"        # Ocak boyunca, her gün 08:41 (İstanbul)
   workflow_dispatch:
-    inputs:
-      yil:
-        description: "Yıl (boş = sıradaki yıl)"
-        required: false
-      test:
-        description: "Test: tablodaki yılla karşılaştır, hiçbir şey değiştirme"
-        type: boolean
-        default: false
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
   issues: write
 
-concurrency:
-  group: maas-parametre
-  cancel-in-progress: false
-
 jobs:
-  parametre:
+  hatirlat:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
 
-      - name: Resmî Gazete'den oku
-        id: oku
-        env:
-          YIL: ${{ inputs.yil }}
-          TEST: ${{ inputs.test && '--test' || '' }}
-        run: python3 .github/scripts/maas-parametre-guncelle.py ${YIL:+--yil "$YIL"} $TEST
+      - name: Yeni yılın değerleri tabloda var mı?
+        id: kontrol
+        run: |
+          python3 - <<'PY'
+          import datetime, os, re
+          bugun = datetime.datetime.utcnow() + datetime.timedelta(hours=3)
+          yil = bugun.year + 1 if bugun.month == 12 else bugun.year
+          js = open("maas-hesaplama-data.js", encoding="utf-8").read()
+          var = re.search(rf"\n\s*{yil}\s*:\s*\{{", js) is not None
+          print(f"yil={yil} tabloda={'evet' if var else 'hayir'}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"yil={yil}\neksik={'0' if var else '1'}\n")
+          PY
 
-      - name: PR aç
-        if: steps.oku.outputs.durum == 'eklendi'
+      - name: Uyarı aç
+        if: steps.kontrol.outputs.eksik == '1'
         env:
           GH_TOKEN: ${{ github.token }}
-          YIL: ${{ steps.oku.outputs.yil }}
-          SURUM: ${{ steps.oku.outputs.surum }}
-          UYARI: ${{ steps.oku.outputs.uyari }}
-          KAYNAK_GV: ${{ steps.oku.outputs.kaynak_gv }}
-          KAYNAK_AU: ${{ steps.oku.outputs.kaynak_au }}
-          OZET: ${{ steps.oku.outputs.ozet }}
+          YIL: ${{ steps.kontrol.outputs.yil }}
         run: |
-          DAL="oto/maas-parametre-$YIL"
-          ACIK=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:$DAL" --jq length)
-          if [ "$ACIK" != "0" ]; then echo "Bu yıl için açık PR zaten var."; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$DAL"
-          git add -A
-          git commit -m "$YIL maaş parametreleri (otomatik, $SURUM)"
-          git push -f origin "$DAL"
-          {
-            echo "## $YIL maaş parametreleri — otomatik bulundu"
-            echo
-            echo "Resmî Gazete'den okunan değerler \`maas-hesaplama-data.js\` → \`YIL_PARAMETRELERI\` tablosuna eklendi."
-            echo
-            echo "$OZET"
-            if [ -n "$UYARI" ]; then echo; echo "⚠️ **Dikkat:** $UYARI"; fi
-            echo
-            echo "**Kaynaklar**"
-            echo "- Gelir vergisi dilimleri: $KAYNAK_GV"
-            echo "- Brüt asgari ücret: $KAYNAK_AU"
-            echo
-            echo "Rakamlar doğruysa **\"Main'e al\"** demen yeterli. Sürüm: $SURUM"
-          } > govde.md
-          if ! gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$YIL maaş parametreleri (otomatik)" \
-               -f head="$DAL" -f base=main -F body=@govde.md --jq .html_url; then
-            echo "PR açılamadı; issue bırakılıyor."
-            echo >> govde.md; echo "PR otomatik açılamadı; dal hazır: \`$DAL\`" >> govde.md
-            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$YIL maaş parametreleri hazır (PR açılamadı)" -F body=@govde.md --jq .html_url
-          fi
-
-      - name: Uyarı bırak
-        if: steps.oku.outputs.durum == 'supheli' || steps.oku.outputs.durum == 'bulunamadi'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DURUM: ${{ steps.oku.outputs.durum }}
-          YIL: ${{ steps.oku.outputs.yil }}
-          SORUN: ${{ steps.oku.outputs.sorun }}
-          EKSIK: ${{ steps.oku.outputs.eksik }}
-        run: |
-          # "Bulunamadı" yalnızca Ocak'ın son haftasında uyarıya dönüşür (Aralık'ta henüz yayımlanmamış olması normaldir).
-          if [ "$DURUM" = "bulunamadi" ] && ! { [ "$(date +%m)" = "01" ] && [ "$(date +%d)" -ge 25 ]; }; then
-            echo "Henüz yayımlanmamış olabilir: $EKSIK"; exit 0; fi
-          BASLIK="$YIL maaş parametreleri otomatik alınamadı"
+          BASLIK="$YIL maaş parametreleri eklenmeli (gelir vergisi dilimleri + brüt asgari ücret)"
           VAR=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq "[.[]|select(.title==\"$BASLIK\")]|length")
           if [ "$VAR" != "0" ]; then echo "Uyarı zaten açık."; exit 0; fi
-          METIN="Otomatik kontrol $YIL değerlerini güvenle alamadı. ${SORUN:+Sebep: $SORUN.} ${EKSIK:+Bulunamayan: $EKSIK.} Değerleri elle eklemek gerekiyor (maas-hesaplama-data.js → YIL_PARAMETRELERI)."
-          gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$BASLIK" -f body="$METIN" --jq .html_url
+          cat > govde.md <<EOF
+          Net Maaş hesabı için **$YIL** yılının resmî değerleri programda henüz yok:
+
+          - Ücretliler için gelir vergisi dilimleri
+          - Brüt asgari ücret
+
+          Eklenene kadar Net Maaş ekranı bir önceki yılın değerleriyle, uyarı göstererek hesaplar.
+
+          **Ne yapmalı:** Claude'a **"$YIL rakamlarını bul"** yaz. Rakamlar resmî kaynaktan bulunup sana gösterilir; onaylayınca \`maas-hesaplama-data.js\` → \`YIL_PARAMETRELERI\` tablosuna eklenir.
+
+          Değerler eklenince bu uyarıyı kapatabilirsin.
+          EOF
+          sed -i 's/^          //' govde.md
+          gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$BASLIK" -F body=@govde.md --jq .html_url
