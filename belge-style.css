@@ -1,7 +1,7 @@
-/* belge-style.css — TKP.12.12.26-20:36.1851
+/* belge-style.css — TKP.12.12.26-21:03.1853
    GÜNCELLEME (04.11.2026, Abdullah onayı): BEDELSİZ satır — .belge-bdl-yazi
    (kırmızı BEDELSİZ) ve .belge-td-bdl-iptal/.belge-bdl-cizgi (boş hücre + kırmızı çizgi).
-   (önceki: TKP.12.12.26-20:36.1851)
+   (önceki: TKP.12.12.26-21:03.1853)
    GÜNCELLEME (02.11.2026): PRİM, GENEL TOPLAM kutusunun içine alındı (ortak
    .belge-gt-prim-* kuralları); eski .belge-prim-toplam-serit/.belge-prim-serit/
    .belge-pt-etiket/-deger ve .belge-prim-etiket/-deger kuralları kaldırıldı.
@@ -64,8 +64,8 @@
   gap: 6px;
   padding: 8px 10px;
   background: #fff;
-  border: 0.5px solid #e2e6ec;
-  border-radius: 10px;
+  border: 0.5px solid #e3e8ef;
+  border-radius: 12px;
   margin-bottom: 8px;
 }
 .belge-gecmis-cip {
@@ -79,7 +79,7 @@
 .belge-gecmis-cip-kod { display: block; font-size: 10px; font-weight: 900; }
 .belge-gecmis-cip-tarih { display: block; font-size: 8px; color: #0e6b58; }
 .belge-gecmis-cip--simdi { cursor: default; }
-.belge-gecmis-cip--simdi .belge-gecmis-cip-tarih { color: #c9dcf0; }
+.belge-gecmis-cip--simdi .belge-gecmis-cip-tarih { color: #c3dcf4; }
 .belge-gecmis-ok { font-size: 11px; color: #3569b8; }
 /* YENİ (15.10.2026, Abdullah'ın isteğiyle): "B tasarımı" — geçmiş rota
    çipi artık bağımsız bir kart değil, SİPARİŞ/FİYAT TEKLİFİ... şeridinin
@@ -97,8 +97,8 @@
 /* Eski isim — geri uyumluluk için .belge-kart ile aynı görünüyor. */
 .belge-kutu {
   background: #ffffff;
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   overflow: hidden;
   box-sizing: border-box;
   margin-bottom: 8px;
@@ -133,11 +133,11 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  border-bottom: 1px solid #f0f2f5;
+  border-bottom: 1px solid #ffffff;
 }
 .belge-ust-baslik--logo-tek {
   justify-content: center;
-  border-bottom: 1px solid #f0f2f5;
+  border-bottom: 1px solid #ffffff;
 }
 .belge-logo-satir { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
 /* TEK BOY (26.09.2026) — tüm WEICON rozetleri (bu ve
@@ -150,10 +150,10 @@
   font-size: 13px;
   letter-spacing: 1px;
   padding: 7px 16px;
-  border-radius: 6px;
+  border-radius: 8px;
   flex-shrink: 0;
 }
-.belge-tur-baslik { font-size: 12px; font-weight: 700; color: #556170; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.belge-tur-baslik { font-size: 12px; font-weight: 700; color: #5b6b7e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Tarih/kod artık ayrı bir satır değil — belge türüyle birlikte SADECE
    tablo başlık şeridinde görünür (bkz. .belge-belge-baslik-serit). */
 .belge-tarih-kompakt { font-size: 11px; font-weight: 600; color: #8a96a3; white-space: nowrap; flex-shrink: 0; }
@@ -172,16 +172,16 @@
      13px, sabit) bundan etkilenmiyor, ayrı tanımlı. */
   font-size: 13.2px;
   font-weight: 700;
-  color: #2563a8;
+  color: #185fa5;
   letter-spacing: .5px;
   /* DÜZELTME (18.10.2026, Abdullah onayı — ekran görüntüsü karşılaştırması):
      bu kutu "SİPARİŞ FORMU"/"belge-form-baslik" kutusuyla AYNI dile
-     getirildi — düz #f4f8fc zemin yerine gri zemin + lacivert çerçeve +
+     getirildi — düz #ffffff zemin yerine gri zemin + lacivert çerçeve +
      yuvarlak köşe + 1mm alt boşluk. İçindeki etiket metninin rengi zaten
      işlem tipine göre otomatik değişiyordu (bkz. aşağıdaki tip-X kuralları
      ve belge-onizleme-style-v2.css/cart-tablo-style-v2.css/gonder-tablo-
      style-v2.css'teki eşleniği) — O KISIM DEĞİŞMEDİ. */
-  background: #E7E9EE;
+  background: #e3e8ef;
   border: 1.5px solid #073B70;
   border-radius: 12px;
   margin-bottom: 1mm;
@@ -206,33 +206,33 @@
    onaylanan aynı ilke — kutu değil, sadece alt/üst çizgi). */
 .belge-adres-blok {
   font-size: 13px;
-  color: #111827;
+  color: #0f1b2d;
   font-weight: 700;
   line-height: 1.5;
   padding-top: 10px;
   padding-bottom: 4px;
-  border-top: 1px solid #f0f2f5;
+  border-top: 1px solid #ffffff;
 }
 .belge-adres-etiket-fatura { color: var(--brand-primary); font-size: 11px; display: block; margin-bottom: 4px; font-weight: 700; letter-spacing: .3px; }
-.belge-adres-bos { color: #a8b0ba; font-style: italic; font-weight: 500; }
+.belge-adres-bos { color: #9aa5b1; font-style: italic; font-weight: 500; }
 .belge-adres-etiket-teslimat { color: var(--brand-primary); font-size: 11px; display: block; margin-bottom: 4px; font-weight: 700; letter-spacing: .3px; }
 .belge-adres-blok-teslimat {
   font-size: 13px;
-  color: #111827;
+  color: #0f1b2d;
   font-weight: 700;
   line-height: 1.5;
   margin-top: 4px;
   padding-top: 10px;
-  border-top: 1px solid #f0f2f5;
+  border-top: 1px solid #ffffff;
 }
 .belge-adres-etiket-yetkili { color: var(--brand-primary); font-size: 11px; display: block; margin-bottom: 4px; font-weight: 700; letter-spacing: .3px; }
 .belge-yetkili-blok {
   font-size: 13px;
-  color: #111827;
+  color: #0f1b2d;
   font-weight: 700;
   margin-top: 4px;
   padding-top: 10px;
-  border-top: 1px solid #f0f2f5;
+  border-top: 1px solid #ffffff;
 }
 
 .belge-kosul-grid {
@@ -253,7 +253,7 @@
   align-items: center;
   gap: 5px;
   text-align: left;
-  background: #E7E9EE;
+  background: #e3e8ef;
   border: 1.5px solid var(--brand-primary);
   border-radius: 12px;
   padding: 7px 8px;
@@ -276,7 +276,7 @@
   margin-top: 0;
   font-size: 13px;
   font-weight: 700;
-  color: #101828;
+  color: #0f1b2d;
   min-width: 0;
   overflow-wrap: break-word;
 }
@@ -286,7 +286,7 @@
    (.ck-kart) aynı stil — kalın görünüm kaldırıldı. */
 .belge-yetkili-satir {
   font-size: 12.5px;
-  color: #1a2733;
+  color: #1a2a3a;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -313,7 +313,7 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0;
-  border-bottom: 1px solid #e2f0e6;
+  border-bottom: 1px solid #eafaf0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -326,8 +326,8 @@
    yuvarlak, BAĞIMSIZ bir kutu (tabloya yapışık değil — bkz. .belge-kart
    ile arasındaki .belge-kart-ayrac/margin boşluğu, kullanım yerinde). */
 .belge-belge-baslik-serit--mavi {
-  background: #E7E9EE;
-  color: #15243B;
+  background: #e3e8ef;
+  color: #14243a;
   border: 1.5px solid var(--brand-primary);
   border-bottom: 1.5px solid var(--brand-primary);
   border-radius: 12px;
@@ -399,9 +399,9 @@
 .belge-urun-tablo { width: 100%; border-collapse: collapse; font-size: var(--bu-tablo-font-size); table-layout: fixed; }
 /* TEK TASARIM — KESİN KURAL (19.10.2026, Abdullah onayı): ürün tablosu
    başlık zemini artık TEK YERDEN, SADECE burada kontrol ediliyor — önceki
-   #c3dcf4 (açık mavi) değeri, Gönder/Mail'in zaten kullandığı #EEF0F3
+   #c3dcf4 (açık mavi) değeri, Gönder/Mail'in zaten kullandığı #e3e8ef
    (açık gri) ile EŞİTLENDİ. Eskiden gonder-tablo-style-v2.css bu rengi
-   SADECE body.gonder-sayfa için #EEF0F3'e eziyordu (yorumunda "Belge
+   SADECE body.gonder-sayfa için #e3e8ef'e eziyordu (yorumunda "Belge
    Önizleme/Sepet'te zaten açık gri" diyordu ama bu dosyadaki taban kural
    hâlâ mavi kalmıştı) — bu yüzden Belge Önizleme/Sepet mavi, Gönder/Mail
    gri görünüyordu: 4 farklı ekranda 2 farklı tasarım. O eziciveren kural
@@ -459,7 +459,7 @@
 /* TEK İSTİSNA #1 (14.10.2026, Abdullah onayı): EURO/TL birim etiketi 3-boy
    kuralına dahil değil — dar tablo sütununa sığması için küçük kalıyor
    (11px'te "EUR/O" diye satır bölünüyordu). */
-.belge-para-birim { display: block; font-size: 8px; font-weight: 700; color: #5f6b7a; line-height: 1.15; }
+.belge-para-birim { display: block; font-size: 8px; font-weight: 700; color: #5b6b7e; line-height: 1.15; }
 .belge-para-sayi { white-space: nowrap; font-size: 13px; }
 /* TEK İSTİSNA #2 (14.10.2026, Abdullah onayı): 1000+ sayılar otomatik
    biraz küçülür — dikey sütun çizgisine yapışmasın/komşu sütunla
@@ -495,16 +495,16 @@
 .belge-td-urun-kod { font-size: 9.6px; color: #1a2a3a; line-height: 1.3; white-space: nowrap; overflow: visible; font-weight: 800; }
 .kod-harf { font-weight: 900; font-size: 1.15em; padding: 0 1px; }
 .kod-blok--b { color: #c0392b; }
-.kod-blok--a { color: #003a70; }
-.belge-td-urun-ad { font-weight: 700; color: #101828; margin-top: 2px; font-size: 14.3px; line-height: 1.25; }
-.belge-td-toplam { color: #101828; font-weight: 700; }
+.kod-blok--a { color: #073b70; }
+.belge-td-urun-ad { font-weight: 700; color: #0f1b2d; margin-top: 2px; font-size: 14.3px; line-height: 1.25; }
+.belge-td-toplam { color: #0f1b2d; font-weight: 700; }
 /* BAKİYE NOTU (07.10.2026, Abdullah'ın isteğiyle) — artık ürün satırının
    altında DEĞİL, TÜM tablonun altında tek bir uyarı (bkz. hareket-tablo.js
    bakiyeNotuHtml / belge-render.js / send-render.js — üç yerde de aynı sınıf). */
 .belge-siparis-bakiye-not {
   margin: 8px 10px 0 10px;
   background: #faeeda; color: #b7601f; border: 1px solid #b7601f;
-  border-radius: 7px; padding: 7px 10px; font-size: 11.5px; font-weight: 800;
+  border-radius: 8px; padding: 7px 10px; font-size: 11.5px; font-weight: 800;
 }
 /* 3-BOY KURALI (14.10.2026): PRİM sütunu artık ayrı bir ekstra-küçük boy
    KULLANMIYOR — "Ö.F"/"Yok" gibi kısa metin küçük (11px), rakam+birim
@@ -534,7 +534,7 @@
   display: block;
   height: 2px;
   background: #d62828;
-  border-radius: 1px;
+  border-radius: 4px;
 }
 .belge-td-isk { color: #c0392b; font-weight: 700; }
 /* SAYI HİZASI VE BOYUTU (22.09.2026) — LİSTE/İSK/NET/TOPLAM/PRİM sütunlarının
@@ -543,7 +543,7 @@
    bakmadan HER ZAMAN aynı boyda çıkar — eskiden .belge-para-sayi'nin kendi
    boyutu yoktu, üst elemandan (rozet-net 11px, rozet-isk 12px, düz td 12.5px
    vb.) miras alıyordu, bu da her sütunu farklı gösteriyordu. */
-.belge-para-birim { display: block; font-size: 8px; font-weight: 700; color: #5f6b7a; line-height: 1.15; }
+.belge-para-birim { display: block; font-size: 8px; font-weight: 700; color: #5b6b7e; line-height: 1.15; }
 .belge-para-sayi { display: block; white-space: nowrap; font-size: 13px; font-weight: 700; line-height: 1.25; }
 /* İSK ve NET artık ayrı bir rozet/kutu DEĞİL — sadece renk taşıyor, LİSTE ve
    TOPLAM ile birebir aynı yapı/boyut/hiza. % işareti, EURO/TL gibi rakamın
@@ -582,7 +582,7 @@
 .belge-net-tl {
   font-size: 9px;
   font-weight: 500;
-  color: #8a97a6;
+  color: #8a96a3;
   margin-top: 2px;
 }
 .net-tl-gizle .belge-net-tl { display: none; }
@@ -593,11 +593,11 @@
    — send-render.js'in Gönder ekranı önizlemesi/gönderilen görseli bu ikinci
    sınıf çiftini kullanır. Aynı 22.09.2026 düzeltmesi: hepsi aynı boyut. */
 .belge-td-fiyat { line-height: 1.25; }
-.belge-td-sayi { font-size: 13px; font-weight: 700; color: #101828; }
+.belge-td-sayi { font-size: 13px; font-weight: 700; color: #0f1b2d; }
 /* KURAL (23.09.2026): send-render.js'in kendi sayı gösterimi için aynı
    otomatik küçülme — bkz. .belge-para-sayi--buyuk. */
 .belge-td-sayi--buyuk { font-size: .82em; }
-.belge-td-birim { font-size: 8px; font-weight: 700; color: #98a2b3; letter-spacing: .2px; }
+.belge-td-birim { font-size: 8px; font-weight: 700; color: #9aa5b1; letter-spacing: .2px; }
 .belge-td-fiyat--net .belge-td-sayi { color: #0e6b58; }
 .belge-td-fiyat--net .belge-td-birim { color: #0e6b58; }
 .belge-td-fiyat--isk .belge-td-sayi, .belge-td-fiyat--isk .belge-td-birim { color: #c0392b; }
@@ -618,7 +618,7 @@
   border: 1px solid #c0392b;
   color: #c0392b;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 9px;
   font-weight: 900;
   white-space: nowrap;
@@ -627,7 +627,7 @@
 /* Ürün tablosu üstündeki küçük WEICON rozeti (16.09.2026) — CARİ BİLGİ
    kartındaki .belge-logo-mini ile aynı stil, aynı görsel dil. */
 .hareket-grup-etiket-rozet--weicon {
-  background: #003a70;
+  background: #073b70;
   border: 1.5px solid #004f99;
   color: #ffffff;
   font-size: 11px;
@@ -703,18 +703,18 @@
 .sepet-cari-bilgi-ad {
   font-size: 14px;
   font-weight: 900;
-  color: #003a70;
+  color: #073b70;
 }
 .sepet-cari-bilgi-sehir {
   font-size: 11px;
   font-weight: 700;
-  color: #556170;
+  color: #5b6b7e;
 }
 .sepet-cari-bilgi-tip-rozet {
   background: #0e9f6e;
   color: #ffffff;
   padding: 4px 10px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 9px;
   font-weight: 800;
   flex-shrink: 0;
@@ -883,7 +883,7 @@
    birincil" KAPAT tuşlarıyla ortak: 999px (tam oval/pill). */
 .belge-kapat-buton {
   flex: 1;
-  background: linear-gradient(180deg, #e0485c 0%, #c1121f 55%, #9c0d17 100%);
+  background: linear-gradient(180deg, #e0485c 0%, #c81e2a 55%, #9c0d17 100%);
   color: #fff;
   border: none;
   border-radius: 999px;
@@ -898,7 +898,7 @@
    tuşu artık "Kapat" ile birebir aynı ölçü/köşe — sadece rengi farklı. */
 .belge-islemler-buton {
   flex: 1;
-  background: #003a70;
+  background: #073b70;
   color: #fff;
   border: none;
   border-radius: 999px;
@@ -928,12 +928,12 @@
   max-height: 100%;
   overflow-y: auto;
 }
-.sheet-baslik { font-size: 15px; font-weight: 900; color: #003a70; margin-bottom: 8px; }
+.sheet-baslik { font-size: 15px; font-weight: 900; color: #073b70; margin-bottom: 8px; }
 .sheet-secenek {
   width: 100%; text-align: left;
-  background: #f8fafc;
-  border: 1px solid #e8ecf1;
-  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 13px 14px;
   font-size: 13.5px;
   font-weight: 800;
@@ -949,32 +949,32 @@
 
 /* Belge Geçmişi — dikey zaman çizgisi */
 .belge-gecmis-kutu {
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 14px;
   margin-bottom: 8px;
-  background: #fafbfc;
+  background: #ffffff;
 }
-.belge-gecmis-baslik { font-size: 15px; font-weight: 900; color: #003a70; margin-bottom: 4px; }
-.belge-gecmis-alt { font-size: 12px; color: #8a97a6; font-weight: 700; margin-bottom: 14px; }
+.belge-gecmis-baslik { font-size: 15px; font-weight: 900; color: #073b70; margin-bottom: 4px; }
+.belge-gecmis-alt { font-size: 12px; color: #8a96a3; font-weight: 700; margin-bottom: 14px; }
 .belge-gecmis-adim { position: relative; padding-left: 26px; padding-bottom: 16px; }
 .belge-gecmis-adim--baglantili::before {
   content: "";
   position: absolute;
   left: 8px; top: 20px; bottom: 0;
   width: 3px;
-  background: #c3d7f0; border: 1.5px solid #7da9df;}
+  background: #c3dcf4; border: 1.5px solid #78a9e5;}
 .belge-gecmis-nokta {
   position: absolute;
   left: 0; top: 2px;
   width: 18px; height: 18px;
   border-radius: 50%;
-  box-shadow: 0 0 0 4px #fafbfc;
+  box-shadow: 0 0 0 4px #ffffff;
 }
-.belge-gecmis-tarih { font-size: 11px; font-weight: 800; color: #8a97a6; margin-bottom: 2px; }
+.belge-gecmis-tarih { font-size: 11px; font-weight: 800; color: #8a96a3; margin-bottom: 2px; }
 .belge-gecmis-kart {
   cursor: pointer;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 6px 8px;
   border: 1.5px solid;
 }
@@ -986,7 +986,7 @@
   font-size: 9px;
   font-weight: 900;
   padding: 2px 7px;
-  border-radius: 6px; border: 1.5px solid #128770;}
+  border-radius: 8px; border: 1.5px solid #128770;}
 .belge-gecmis-kart-alt { font-size: 10px; font-weight: 500; opacity: .8; margin-top: 2px; }
 
 @media print {
@@ -1022,8 +1022,8 @@
   font-size: 13.2px;
   font-weight: 700;
   letter-spacing: .5px;
-  color: #15243B;
-  background: #E7E9EE;
+  color: #14243a;
+  background: #e3e8ef;
   border: 1.5px solid var(--brand-primary);
   border-radius: 12px;
   min-height: 40px;
@@ -1082,16 +1082,16 @@
 .belge-kosul-satir {
   white-space: nowrap;
   overflow: hidden;
-  background: #f7f9fb;
+  background: #ffffff;
   border-radius: 8px;
   padding: 7px 6px;
   margin: 8px 0 4px;
   font-size: 11px;
   font-weight: 700;
-  color: #101828;
+  color: #0f1b2d;
 }
 .belge-kosul-satir .kl { font-size: .82em; font-weight: 600; color: #667085; }
-.belge-kosul-satir .ks { color: #9ca3af; font-weight: 500; }
+.belge-kosul-satir .ks { color: #9aa5b1; font-weight: 500; }
 /* Gönder ekranındaki son kartın alt boşluğu kalkar — Geri butonu GENEL TOPLAM'a yaklaşır */
 #tamOnizlemeAlani .belge-kart:last-child { margin-bottom: 0; }
 
@@ -1109,7 +1109,7 @@
   position: fixed; box-sizing: border-box;
   width: 190px;
   background: #ffffff;
-  border: 1px solid #d7dce3;
+  border: 1px solid #e3e8ef;
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0,0,0,.28);
   padding: 6px;
@@ -1118,7 +1118,7 @@
   content: ""; position: absolute; top: -7px;
   left: var(--ok-sol, 20px);
   width: 12px; height: 12px; background: #ffffff;
-  border-left: 1px solid #d7dce3; border-top: 1px solid #d7dce3;
+  border-left: 1px solid #e3e8ef; border-top: 1px solid #e3e8ef;
   transform: rotate(45deg);
 }
 .acilir-menu-oge {
@@ -1131,13 +1131,13 @@
 .acilir-menu-oge[hidden] { display: none; }
 .acilir-menu-oge:nth-last-child(1 of :not([hidden])) { margin-bottom: 0; }
 .acilir-menu-ikon { font-size: 15px; line-height: 1; }
-.acilir-menu-oge--notr    { background:#f4f6f9; border:1.5px solid #cbd5e1; color:#2d3540; }
-.acilir-menu-oge--ilerlet { background:#e3f4f2; border:1.5px solid #0ea5a4; color:#0b7f7e; }
-.acilir-menu-oge--sil     { background:#fce8e6; border:1.5px solid #c0392b; color:#c0392b; }
-.acilir-menu-oge--numune  { background:#fce4ec; border:1.5px solid #c2185b; color:#c2185b; }
-.acilir-menu-oge--teklif  { background:#e6f6ea; border:1.5px solid #28a745; color:#1e7a34; }
-.acilir-menu-oge--proforma{ background:#fdeee2; border:1.5px solid #e8690a; color:#c25508; }
-.acilir-menu-oge--siparis { background:#e6eef7; border:1.5px solid #003a70; color:#003a70; }
+.acilir-menu-oge--notr    { background:#ffffff; border:1.5px solid #cbd5e1; color:#2d3540; }
+.acilir-menu-oge--ilerlet { background:#eafaf0; border:1.5px solid #0ea5a4; color:#0b7f7e; }
+.acilir-menu-oge--sil     { background:#fdeaea; border:1.5px solid #c0392b; color:#c0392b; }
+.acilir-menu-oge--numune  { background:#fdeaea; border:1.5px solid #c2185b; color:#c2185b; }
+.acilir-menu-oge--teklif  { background:#eafaf0; border:1.5px solid #13a84a; color:#15803d; }
+.acilir-menu-oge--proforma{ background:#faeeda; border:1.5px solid #e0680a; color:#c25508; }
+.acilir-menu-oge--siparis { background:#e3e8ef; border:1.5px solid #073b70; color:#073b70; }
 /* "i" tuşu açıkken vurgulu (İletişim'deki .ub-eylem-secili ile aynı mantık) */
 .ub-ayrinti-ikon.ub-ayrinti-secili { outline: 3px solid #0ea5a4; outline-offset: 1px; }
 
@@ -1157,10 +1157,10 @@
 }
 
 /* BEKLEYEN BİLGİ ŞERİDİ (08.11.2026, Abdullah onayı) — termin / teklif verildi / geldi geçmişi. */
-.belge-bekleyen-bilgi { margin: 6px 4px 2px; padding: 7px 9px; border: 1.5px solid #e7c89a; background: #fffaf2; border-radius: 8px; }
+.belge-bekleyen-bilgi { margin: 6px 4px 2px; padding: 7px 9px; border: 1.5px solid #e7c89a; background: #fffaf0; border-radius: 8px; }
 .belge-bekleyen-bilgi .bb-satir { font-size: 12px; font-weight: 600; color: #6b5a43; line-height: 1.55; }
 .belge-bekleyen-bilgi .bb-satir--uyari { color: #c0392b; font-weight: 800; }
-.belge-bekleyen-bilgi .bb-satir--tamam { color: #1e7a3a; font-weight: 700; }
+.belge-bekleyen-bilgi .bb-satir--tamam { color: #15803d; font-weight: 700; }
 
 
 /* ABDULLAH ONAYI — ÜRÜN TABLOSU %20 OKUNABİLİRLİK ARTIŞI
@@ -1241,7 +1241,7 @@
    ================================================================ */
 :root {
   --urun-isk-bg: #ed394b;
-  --urun-net-bg: #07852b;
+  --urun-net-bg: #07852e;
 }
 .belge-urun-tablo thead th:nth-child(5) {
   background: var(--urun-isk-bg) !important;
@@ -1291,7 +1291,7 @@
 }
 /* TESLİMAT ADRESİ VURGUSU (23.11.2026): teslimat mevcutsa başlık ve adres kırmızı çerçeve. */
 .teslimat-adres-vurgulu{border:2px solid #d62828!important;border-radius:12px!important;padding:7px 8px 8px!important;margin:4px 0!important;box-sizing:border-box!important;background:#fff!important;}
-.teslimat-adres-vurgulu .ck-blok-etiket--teslimat{color:#c62828!important;}
+.teslimat-adres-vurgulu .ck-blok-etiket--teslimat{color:#c81e2a!important;}
 .teslimat-adres-vurgulu .ck-blok{background:transparent!important;border:0!important;padding:0 2px 2px!important;}
 .teslimat-adres-vurgulu .ck-kart-liste,.teslimat-adres-vurgulu .ck-kart{background:transparent!important;border:0!important;border-radius:0!important;}
 
@@ -1306,7 +1306,7 @@
 .belge-onizleme-sayfa .belge-adres-yetkili-cerceve .cari-form-bolum .ck-blok-etiket { margin:0 0 1mm!important; }
 .belge-onizleme-sayfa .belge-adres-yetkili-cerceve .cari-form-bolum .ck-blok,
 .belge-onizleme-sayfa .belge-adres-yetkili-cerceve .cari-form-bolum .ck-kart { border:0!important; box-shadow:none!important; border-radius:0!important; background:transparent!important; }
-.belge-onizleme-sayfa .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu { border:2px solid #d62828!important; border-radius:10px!important; padding:2mm!important; margin:0!important; box-sizing:border-box!important; background:#fff!important; }
+.belge-onizleme-sayfa .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu { border:2px solid #d62828!important; border-radius:12px!important; padding:2mm!important; margin:0!important; box-sizing:border-box!important; background:#fff!important; }
 
 
 /* 24.11.2026 — ABDULLAH ONAYI: Belge Önizleme/Son İşlemler cari panelinde
@@ -1392,7 +1392,7 @@
 .cart-sayfa .belge-urun-tablo tbody td:nth-child(6),
 .gonder-sayfa .belge-urun-tablo tbody td:nth-child(6),
 .belge-onizleme-sayfa .belge-urun-tablo tbody td:nth-child(6),
-#belgeGorselAlani .belge-urun-tablo tbody td:nth-child(6){background:#07843d!important;color:#fff!important;}
+#belgeGorselAlani .belge-urun-tablo tbody td:nth-child(6){background:#15803d!important;color:#fff!important;}
 .cart-sayfa td:nth-child(5) .belge-isk-metin,
 .gonder-sayfa td:nth-child(5) .belge-isk-metin,
 .belge-onizleme-sayfa td:nth-child(5) .belge-isk-metin,
@@ -1402,7 +1402,7 @@
 .belge-onizleme-sayfa td:nth-child(6) .rozet-net,
 #belgeGorselAlani td:nth-child(6) .rozet-net{
  display:block!important;margin:0!important;padding:0!important;
- background:transparent!important;border:0!important;border-radius:3px!important;
+ background:transparent!important;border:0!important;border-radius:4px!important;
  box-shadow:none!important;line-height:normal!important;text-align:center!important;
 }
 .cart-sayfa td:nth-child(5) .belge-isk-metin *,
@@ -1428,7 +1428,7 @@
 .cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
 .gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
 .belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
-#belgeGorselAlani .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6){background:#07883e!important;border-radius:0!important;color:#fff!important;}
+#belgeGorselAlani .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6){background:#249147!important;border-radius:0!important;color:#fff!important;}
 .cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6) .rozet-net,
 .gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6) .rozet-net,
 .belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6) .rozet-net,
@@ -1463,7 +1463,7 @@
 .cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
 .gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
 .belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
-#belgeGorselAlani .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6){background:#07883e!important;color:#fff!important;border-radius:0!important;}
+#belgeGorselAlani .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6){background:#249147!important;color:#fff!important;border-radius:0!important;}
 .cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5) *,
 .gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5) *,
 .belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5) *,
@@ -1527,7 +1527,7 @@
   border-bottom: 1px solid #ffffff !important;
 }
 .belge-urun-tablo:not(.belge-urun-tablo--basit) thead th:nth-child(6) {
-  background: var(--urun-net-bg, #07852b) !important;
+  background: var(--urun-net-bg, #07852e) !important;
   border-bottom: 1px solid #ffffff !important;
 }
 /* Etiket satırı ile ilk ürün hücreleri arasındaki beyaz ayırıcı;
@@ -1547,7 +1547,7 @@
   border-bottom: 1px solid #ffffff !important;
 }
 .belge-urun-tablo--basit thead th:nth-child(3) {
-  background: var(--urun-net-bg, #07852b) !important;
+  background: var(--urun-net-bg, #07852e) !important;
   border-bottom: 1px solid #ffffff !important;
 }
 .belge-urun-tablo--basit tbody tr:first-child td:nth-child(3) {
@@ -1580,11 +1580,11 @@
 .belge-urun-tablo tbody td.belge-td-bdl-iptal.belge-bdl-beyaz-hucre .belge-bdl-cizgi {display:block!important;background:#d62828!important;background-color:#d62828!important;}
 /* Başlık renkleri sabit: yalnızca standart tabloda İSK/NET; basit gönder tablosunda NET. */
 .belge-urun-tablo:not(.belge-urun-tablo--basit) thead th:nth-child(5){background:var(--urun-isk-bg,#ed394b)!important;color:#fff!important;}
-.belge-urun-tablo:not(.belge-urun-tablo--basit) thead th:nth-child(6){background:#07852b!important;color:#fff!important;}
-.belge-urun-tablo--basit thead th:nth-child(3){background:#07852b!important;color:#fff!important;}
+.belge-urun-tablo:not(.belge-urun-tablo--basit) thead th:nth-child(6){background:#07852e!important;color:#fff!important;}
+.belge-urun-tablo--basit thead th:nth-child(3){background:#07852e!important;color:#fff!important;}
 
 /* 26.11.2026 — Abdullah onayı: NOT paneli ortak düzeltme; sarı zemin korunur, kırmızı çerçeve, NOT etiketi hemen yanında, metin doğal satır kırılımıyla paneli büyütür. */
-.belge-not-cerceve{border:1.5px solid #d62828!important;background:#fff8df!important;border-radius:13px!important;padding:8px 10px!important;margin:6px 0 8px!important;box-sizing:border-box!important;width:100%!important;}
+.belge-not-cerceve{border:1.5px solid #d62828!important;background:#faeeda!important;border-radius:14px!important;padding:8px 10px!important;margin:6px 0 8px!important;box-sizing:border-box!important;width:100%!important;}
 .belge-not-cerceve .belge-not-satir{display:flex!important;flex-flow:row wrap!important;align-items:flex-start!important;gap:4px!important;width:100%!important;box-sizing:border-box!important;}
 .belge-not-cerceve .belge-not-etiket{display:inline-flex!important;flex:0 0 auto!important;margin:0!important;padding:0!important;white-space:nowrap!important;}
 .belge-not-cerceve .belge-not-metin{display:block!important;flex:1 1 0%!important;min-width:0!important;margin:0!important;padding:0!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;}

@@ -1,5 +1,5 @@
 /*
-  cart-tablo-style-v2.css — TKP.06.12.26-12:32.1731
+  cart-tablo-style-v2.css — TKP.12.12.26-21:03.1853
   ================================================================
   Belge Önizleme'de onaylanan tasarım dili (açık gri zemin + türün
   rengi SADECE kendi rozetinde) Sepet/Hesapla tablosuna taşındı
@@ -20,7 +20,7 @@
    boşluk DEĞİŞMEDİ. */
 .cart-sayfa .sayfa { padding-left: 1mm; padding-right: 1mm; }
 /* KALDIRILDI (15.10.2026, Abdullah onayı): "body.cart-sayfa .belge-urun-
-   tablo th { background:#EEF0F3 }" kuralı burada duruyordu ama
+   tablo th { background:#e3e8ef }" kuralı burada duruyordu ama
    cart-style.css'teki #grupSariAlani/#grupYesilAlani ID seçicisi (daha
    yüksek özgüllük) onu hep eziyordu, hiç çalışmıyordu — ayrıca o ID
    kuralları da bugün kaldırıldığı için artık gerek yok: başlık renk
@@ -61,9 +61,9 @@ body.cart-sayfa .belge-belge-baslik-serit--mavi.tip-numune   { color: #8e0e45; }
    şeridin TAMAMINA yayıldı. SADECE .cart-sayfa — Belge Önizleme/Gönder'in
    kendi .belge-belge-baslik-serit--mavi kullanımı (gri zemin) DEĞİŞMEDİ. */
 body.cart-sayfa .belge-belge-baslik-serit--mavi.tip-teklif   { background: #eafaf0; border-color: #249147; }
-body.cart-sayfa .belge-belge-baslik-serit--mavi.tip-siparis  { background: #eef0fb; border-color: #38469a; }
-body.cart-sayfa .belge-belge-baslik-serit--mavi.tip-proforma { background: #fff3e6; border-color: #e8a560; }
-body.cart-sayfa .belge-belge-baslik-serit--mavi.tip-numune   { background: #fde9f1; border-color: #8e0e45; }
+body.cart-sayfa .belge-belge-baslik-serit--mavi.tip-siparis  { background: #e3e8ef; border-color: #38469a; }
+body.cart-sayfa .belge-belge-baslik-serit--mavi.tip-proforma { background: #fffaf0; border-color: #e8a560; }
+body.cart-sayfa .belge-belge-baslik-serit--mavi.tip-numune   { background: #fdeaea; border-color: #8e0e45; }
 
 /* ÜRÜN TABLOSU BEYAZ ZEMİN (26.10.2026, Abdullah onayı — mockup üzerinden):
    satır zemini artık SADECE Sepet'te beyaz — HESAPLANACAK/HESAPLANDI farkı
@@ -123,7 +123,7 @@ body.cart-sayfa .islem-serit-iptal-sarmalayici.islem-serit-iptal-acik .islem-ser
    (bu seçiciler zaten daha spesifik, !important gerekmiyor). */
 body.cart-sayfa .hareket-grup-etiket-rozet--islem-tipi.tip-teklif   { background:#eafaf0; border-color:#249147; color:#249147; }
 body.cart-sayfa .hareket-grup-etiket-rozet--islem-tipi.tip-siparis  { background:#38469a; border-color:#2c3774; }
-body.cart-sayfa .hareket-grup-etiket-rozet--islem-tipi.tip-proforma { background:#ffe4cc; border-color:#e8a560; color:#8a4306; }
+body.cart-sayfa .hareket-grup-etiket-rozet--islem-tipi.tip-proforma { background:#ffe6cc; border-color:#e8a560; color:#8a4306; }
 body.cart-sayfa .hareket-grup-etiket-rozet--islem-tipi.tip-numune   { background:#c2185b; border-color:#8e0e45; }
 
 /* 40PX KURAL (19.10.2026, Abdullah onayı — "7 fotoğraf" turu): HESAPLANACAK/
@@ -159,11 +159,11 @@ body.cart-sayfa .belge-urun-tablo thead th:nth-child(5) {
   color: #fff !important;
 }
 body.cart-sayfa .belge-urun-tablo thead th:nth-child(6) {
-  background: #07843d !important;
+  background: #15803d !important;
   color: #fff !important;
 }
 body.cart-sayfa .belge-urun-tablo tbody td {
-  border-color: #d6e0ea !important;
+  border-color: #e3e8ef !important;
   color: #14243a;
 }
 body.cart-sayfa .belge-urun-tablo tbody td:nth-child(5) .belge-isk-metin {
@@ -172,7 +172,7 @@ body.cart-sayfa .belge-urun-tablo tbody td:nth-child(5) .belge-isk-metin {
   border-radius: 12px !important;
 }
 body.cart-sayfa .belge-urun-tablo tbody td:nth-child(6) .rozet-net {
-  background: #07843d !important;
+  background: #15803d !important;
   color: #fff !important;
   border-radius: 12px !important;
 }
@@ -182,11 +182,11 @@ body.cart-sayfa .belge-gt-kutu {
   border-radius: 14px !important;
 }
 body.cart-sayfa .belge-gt-prim-ic {
-  background: #0a9a49 !important;
+  background: #169a4c !important;
   border-color: rgba(255,255,255,.7) !important;
 }
 body.cart-sayfa .cart-tarih-paneli {
-  border-color: #cbd7e4 !important;
+  border-color: #cbd5e1 !important;
   background: #fff !important;
   color: #14243a !important;
 }
@@ -205,7 +205,7 @@ body.cart-sayfa .cart-islem-hareket-host .belge-belge-baslik-serit--mavi {
   min-height: 40px !important;
   padding: 4px 12px !important;
   margin: 1mm 0 !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -219,7 +219,7 @@ body.cart-sayfa #cariBilgiAlani .musteri-serit {
   padding: 3px 12px !important;
   margin: 1mm 0 !important;
   border: 1.5px solid #073B70 !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
 }
 
 /* 5) Ürün tablosu — referans ortak sütun başlıkları ve hücre ölçüleri */

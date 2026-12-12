@@ -1,9 +1,10 @@
+/* calisan-erisim-style.css — TKP.12.12.26-21:03.1853 */
 .sayfa { padding: 4px 6px 16px; }
 
 .ce-kart {
   background: #ffffff;
-  border: 1.5px solid #d7deea;
-  border-radius: 10px;
+  border: 1.5px solid #e3e8ef;
+  border-radius: 12px;
   padding: 14px;
   margin-bottom: 14px;
 }
@@ -29,10 +30,10 @@
   padding: 11px 12px;
   font-size: 15px;
   font-weight: 700;
-  color: #003a70;
+  color: #073b70;
   box-sizing: border-box;
 }
-.ce-form-alan input:focus { outline: none; border-color: #003a70; }
+.ce-form-alan input:focus { outline: none; border-color: #073b70; }
 
 .ce-olustur-btn {
   width: 100%;
@@ -55,7 +56,7 @@
 
 .ce-bos-mesaj {
   font-size: 13px;
-  color: #556170;
+  color: #5b6b7e;
   font-weight: 700;
   text-align: center;
   padding: 8px 0;
@@ -70,7 +71,7 @@
 .ce-kullanici-ad {
   font-size: 15px;
   font-weight: 900;
-  color: #1a2b3c;
+  color: #1a2a3a;
 }
 .ce-kullanici-ad--devredisi { color: #9aa5b1; text-decoration: line-through; }
 
@@ -84,7 +85,7 @@
 
 .ce-kullanici-ozet {
   font-size: 12px;
-  color: #7a8696;
+  color: #7a8699;
   font-weight: 700;
   margin-bottom: 10px;
 }
@@ -94,7 +95,7 @@
   background: #faeeda;
   color: #b7601f;
   border: 1px solid #b7601f;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 2px 8px;
   font-size: 11px;
   font-weight: 800;
@@ -102,7 +103,7 @@
 }
 
 .ce-grup {
-  border-top: 1px solid #e5eaf1;
+  border-top: 1px solid #e3e8ef;
   padding-top: 10px;
   margin-bottom: 6px;
 }
@@ -123,10 +124,10 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 2px;
-  border-bottom: 1px solid #f0f3f7;
+  border-bottom: 1px solid #ffffff;
 }
 .ce-grup-satir:last-child { border-bottom: none; }
-.ce-grup-satir span { font-size: 14px; color: #2b3a4a; }
+.ce-grup-satir span { font-size: 14px; color: #334155; }
 .ce-grup-satir input[type="checkbox"] {
   width: 20px;
   height: 20px;
@@ -178,9 +179,9 @@
 .ce-izin-ac-btn {
   width: 100%;
   margin-top: 8px;
-  background: #f3f6fb;
+  background: #ffffff;
   color: #0c2f66;
-  border: 1.5px solid #d8e0ea;
+  border: 1.5px solid #e3e8ef;
   border-radius: 8px;
   padding: 10px;
   font-size: 12.5px;
@@ -194,7 +195,7 @@
    isteğiyle) — artık ayarlanabilir bir sayı kutusu YOK (sınır sabit 3,
    bkz. cihaz-kullanici-render.js CZ_CIHAZ_SINIRI_SABIT), bu yüzden
    ".ce-cihaz-sinir-input" kuralı kaldırıldı — kullanılmayan kod. */
-.ce-cihaz-sinir-blok { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e0e4ea; }
+.ce-cihaz-sinir-blok { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e3e8ef; }
 .ce-cihaz-sinir-etiket { font-size: 12px; font-weight: 800; color: #2d3540; display: block; margin-bottom: 6px; }
 .ce-cihaz-sinir-uyari { font-size: 11.5px; font-weight: 700; color: #a66a0a; margin-top: 6px; }
 
@@ -206,36 +207,36 @@
    ======================================================================== */
 .ce-kullanici-baslik-alan { flex: 1; min-width: 0; cursor: pointer; }
 .ce-kullanici-baslik-alan .ce-kullanici-ozet { margin-bottom: 0; }
-.ce-ok { color: #2a62b3; font-size: 14px; padding: 4px 8px; cursor: pointer; }
-.ce-kart--acik { border: 2px solid #003a70; }
+.ce-ok { color: #3569b8; font-size: 14px; padding: 4px 8px; cursor: pointer; }
+.ce-kart--acik { border: 2px solid #073b70; }
 .ce-kart-govde { margin-top: 10px; }
-.ce-bilgi-satir { display: flex; align-items: center; gap: 8px; background: #f4f7fb; border: 1px solid #d5deea; border-radius: 9px; padding: 8px 10px; margin-top: 6px; font-size: 13px; }
-.ce-bilgi-satir em { font-style: normal; font-size: 10px; font-weight: 800; color: #556170; width: 74px; flex-shrink: 0; }
-.ce-bilgi-satir b { flex: 1; min-width: 0; color: #003a70; letter-spacing: .3px; word-break: break-all; }
-.ce-bilgi-satir input.ce-sifre-giris { flex: 1; min-width: 0; background: #fff; border: 1.5px solid #b7c4d6; border-radius: 7px; padding: 6px 8px; font-size: 13px; color: #003a70; }
-.ce-bilgi-satir input.ce-sifre-giris::placeholder { color: #a9b0ba; }
-.ce-kopya-btn { background: none; border: none; font-size: 11.5px; font-weight: 900; color: #2a62b3; cursor: pointer; padding: 4px 2px; white-space: nowrap; }
+.ce-bilgi-satir { display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #e3e8ef; border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: 13px; }
+.ce-bilgi-satir em { font-style: normal; font-size: 10px; font-weight: 800; color: #5b6b7e; width: 74px; flex-shrink: 0; }
+.ce-bilgi-satir b { flex: 1; min-width: 0; color: #073b70; letter-spacing: .3px; word-break: break-all; }
+.ce-bilgi-satir input.ce-sifre-giris { flex: 1; min-width: 0; background: #fff; border: 1.5px solid #b8c9df; border-radius: 8px; padding: 6px 8px; font-size: 13px; color: #073b70; }
+.ce-bilgi-satir input.ce-sifre-giris::placeholder { color: #9aa5b1; }
+.ce-kopya-btn { background: none; border: none; font-size: 11.5px; font-weight: 900; color: #3569b8; cursor: pointer; padding: 4px 2px; white-space: nowrap; }
 .ce-kopya-btn:disabled { opacity: .5; }
-.ce-sifre-not { font-size: 10.5px; font-weight: 700; color: #8a5a00; background: #fff6e0; border-radius: 8px; padding: 6px 9px; margin-top: 6px; line-height: 1.35; }
-.ce-link-kopyala-genis { width: 100%; margin-top: 8px; background: #fff; color: #003a70; border: 1.5px solid #003a70; border-radius: 9px; padding: 9px; font-size: 12.5px; font-weight: 900; cursor: pointer; }
-.ce-alt-baslik { font-size: 10px; font-weight: 900; color: #556170; margin: 12px 0 5px; }
-.ce-cihaz-satir { border: 1px solid #e2e6ec; border-radius: 9px; padding: 8px 10px; margin-bottom: 5px; background: #fff; }
+.ce-sifre-not { font-size: 10.5px; font-weight: 700; color: #8a5a00; background: #faeeda; border-radius: 8px; padding: 6px 9px; margin-top: 6px; line-height: 1.35; }
+.ce-link-kopyala-genis { width: 100%; margin-top: 8px; background: #fff; color: #073b70; border: 1.5px solid #073b70; border-radius: 8px; padding: 9px; font-size: 12.5px; font-weight: 900; cursor: pointer; }
+.ce-alt-baslik { font-size: 10px; font-weight: 900; color: #5b6b7e; margin: 12px 0 5px; }
+.ce-cihaz-satir { border: 1px solid #e3e8ef; border-radius: 8px; padding: 8px 10px; margin-bottom: 5px; background: #fff; }
 .ce-cihaz-satir--bekliyor { border-color: #e0a43b; background: #fffaf0; }
 .ce-cihaz-satir-ust { display: flex; align-items: center; gap: 7px; }
-.ce-cihaz-ad { flex: 1; min-width: 0; font-size: 13px; font-weight: 800; color: #003a70; }
+.ce-cihaz-ad { flex: 1; min-width: 0; font-size: 13px; font-weight: 800; color: #073b70; }
 .ce-cihaz-ad small { display: block; font-size: 10px; font-weight: 600; color: #8a8f98; }
-.ce-cihaz-rozet { font-size: 10px; font-weight: 900; border-radius: 99px; padding: 2px 8px; white-space: nowrap; }
-.ce-cihaz-rozet--onayli { background: #eaf7ef; color: #0e6b34; }
-.ce-cihaz-rozet--bekliyor { background: #fff6e0; color: #8a5a00; border: 1px solid #e0a43b; }
+.ce-cihaz-rozet { font-size: 10px; font-weight: 900; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.ce-cihaz-rozet--onayli { background: #eafaf0; color: #0e6b34; }
+.ce-cihaz-rozet--bekliyor { background: #faeeda; color: #8a5a00; border: 1px solid #e0a43b; }
 .ce-cihaz-satir-alt { display: flex; gap: 6px; margin-top: 7px; }
 .ce-cihaz-onayla-btn, .ce-cihaz-reddet-btn { flex: 1; border-radius: 8px; padding: 8px; font-size: 12px; font-weight: 900; cursor: pointer; border: 1px solid transparent; }
 .ce-cihaz-onayla-btn { background: #0e6b58; color: #fff; }
-.ce-cihaz-onayla-btn:disabled { background: #e2e6ec; color: #8a8f98; cursor: default; }
+.ce-cihaz-onayla-btn:disabled { background: #e3e8ef; color: #8a8f98; cursor: default; }
 .ce-cihaz-reddet-btn { background: #fdeaea; color: #c0392b; border-color: #c0392b; }
 .ce-cihaz-bos { font-size: 11.5px; color: #8a8f98; font-weight: 700; padding: 4px 2px; }
 
 /* ---- 04.11.2026 tek kullanıcı listesi (Abdullah onayı) ---- */
-.ce-bekleyen-serit { background: #fff6e0; border: 1.5px solid #e0a43b; color: #8a5a00; border-radius: 10px; padding: 9px 11px; font-size: 12px; font-weight: 800; margin: 8px 0; cursor: pointer; }
+.ce-bekleyen-serit { background: #faeeda; border: 1.5px solid #e0a43b; color: #8a5a00; border-radius: 12px; padding: 9px 11px; font-size: 12px; font-weight: 800; margin: 8px 0; cursor: pointer; }
 .ce-kart--bekleyen { border: 2px solid #e0a43b; }
 .ce-kart--bekleyen.ce-kart--acik { border-color: #e0a43b; }
 .ce-bekleyen-yazi { color: #b7601f; }
@@ -244,13 +245,13 @@
 .ce-cihaz-aksiyonlar { display: flex; align-items: center; gap: 8px; margin-left: 4px; }
 .ce-cihaz-ikon-btn { background: none; border: none; font-size: 14px; padding: 2px; cursor: pointer; }
 .ce-cihaz-engelle-btn { background: none; border: none; color: #c0392b; font-size: 11.5px; font-weight: 900; cursor: pointer; padding: 2px; }
-.ce-cihaz-satir--engelli { background: #f7f8fa; }
+.ce-cihaz-satir--engelli { background: #ffffff; }
 .ce-cihaz-rozet--engelli { background: #fdeaea; color: #c0392b; }
-.ce-engelli-toggle { width: 100%; text-align: left; margin-top: 6px; background: none; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 11.5px; font-weight: 800; color: #556170; cursor: pointer; }
-.ce-izin-baslik { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 10px; background: #f4f7fb; border: none; border-radius: 8px; padding: 10px; font-size: 12.5px; font-weight: 900; color: #003a70; cursor: pointer; }
+.ce-engelli-toggle { width: 100%; text-align: left; margin-top: 6px; background: none; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 11.5px; font-weight: 800; color: #5b6b7e; cursor: pointer; }
+.ce-izin-baslik { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 10px; background: #ffffff; border: none; border-radius: 8px; padding: 10px; font-size: 12.5px; font-weight: 900; color: #073b70; cursor: pointer; }
 .ce-izin-alan { margin-top: 6px; }
 .ce-yeni-det { margin: 10px 0 14px; }
-.ce-yeni-det > summary { list-style: none; background: #f3f6fb; border: 1.5px solid #d8e0ea; border-radius: 10px; padding: 11px; text-align: center; font-size: 13px; font-weight: 900; color: #003a70; cursor: pointer; }
+.ce-yeni-det > summary { list-style: none; background: #ffffff; border: 1.5px solid #e3e8ef; border-radius: 12px; padding: 11px; text-align: center; font-size: 13px; font-weight: 900; color: #073b70; cursor: pointer; }
 .ce-yeni-det > summary::-webkit-details-marker { display: none; }
 .ce-yeni-det[open] > summary { margin-bottom: 8px; }
 .ce-ipucu-kucuk { font-size: 10px; font-weight: 700; color: #8a8f98; }
@@ -258,8 +259,8 @@
 /* ---- 04.11.2026 cihaz/yönetici kartı (Abdullah onayı) ---- */
 .cz-yonetici-kart { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 11px 12px; margin: 6px 0 10px; }
 .cz-yonetici-kart[hidden] { display: none; }
-.cz-yonetici-kart--s22 { border: 2px solid #003a70; }
+.cz-yonetici-kart--s22 { border: 2px solid #073b70; }
 .cz-yk-ikon { font-size: 22px; }
-.cz-yk-metin b { display: block; font-size: 14px; color: #003a70; }
+.cz-yk-metin b { display: block; font-size: 14px; color: #073b70; }
 .cz-yk-metin small { font-size: 10.5px; font-weight: 700; color: #8a8f98; }
-.cz-yk-rozet { margin-left: auto; background: #003a70; color: #fff; font-size: 10.5px; font-weight: 900; border-radius: 99px; padding: 3px 10px; }
+.cz-yk-rozet { margin-left: auto; background: #073b70; color: #fff; font-size: 10.5px; font-weight: 900; border-radius: 999px; padding: 3px 10px; }

@@ -1,19 +1,19 @@
-/* km-style.css — TKP.09.12.26-09:48.1798 */
+/* km-style.css — TKP.12.12.26-21:03.1853 */
 /* km-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
 
 .km-form-kutu {
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 16px;
   margin-bottom: 18px;
-  background: #fafbfc;
+  background: #ffffff;
 }
 .km-form-baslik {
   font-size: 14px;
   font-weight: 800;
-  color: #556170;
+  color: #5b6b7e;
   margin-bottom: 12px;
 }
 
@@ -25,7 +25,7 @@
   min-width: 0;
 }
 .hesap-alan { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.hesap-alan label { font-size: 11px; font-weight: 800; color: #556170; text-transform: uppercase; }
+.hesap-alan label { font-size: 11px; font-weight: 800; color: #5b6b7e; text-transform: uppercase; }
 .hesap-alan input {
   border: 2px solid #b7601f;
   border-radius: 8px;
@@ -42,12 +42,12 @@
 .hesap-alan--tek input { width: 100%; }
 
 .km-dun-ozet {
-  background: #eef2f8;
+  background: #e3e8ef;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 13px;
-  color: #556170;
+  color: #5b6b7e;
   font-weight: 700;
   margin-bottom: 12px;
 }
@@ -57,7 +57,7 @@
   width: 100%;
   background: none;
   border: none;
-  color: #556170;
+  color: #5b6b7e;
   font-size: 12px;
   text-decoration: underline;
   cursor: pointer;
@@ -73,7 +73,7 @@
 .kategori-btn {
   border: 2px solid #cbd5e1;
   background: #ffffff;
-  color: #556170;
+  color: #5b6b7e;
   border-radius: 8px;
   padding: 10px;
   font-size: 14px;
@@ -100,7 +100,7 @@
 
 .km-kaydet-buton {
   width: 100%;
-  background: #e0730f;
+  background: #d9730b;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -153,7 +153,7 @@
   background: #eafaf0;
   color: #0e6b34;
   border: 1px solid #0e6b34;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 800;
@@ -163,7 +163,7 @@
   background: #faeeda;
   color: #b7601f;
   border: 1px solid #b7601f;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 800;
@@ -173,7 +173,7 @@
 .km-tablo-baslik {
   font-size: 14px;
   font-weight: 800;
-  color: #556170;
+  color: #5b6b7e;
 }
 
 .km-tablo-goster-buton {
@@ -193,23 +193,23 @@
   margin: 16px 0;
 }
 .km-tablo-bolum {
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 14px;
-  background: #fafbfc;
+  background: #ffffff;
 }
 
 /* Gerçek KM tablosu — Excel'e aktarılan tasarımla BİREBİR (25.09.2026).
    Abdullah'ın kendi elle biçimlendirdiği örnek Excel dosyasından alınan
    TEK doğru kaynak: dış çerçeve orta-kalın gri (#505050), hücre ızgarası
-   ince gri (#333), başlık amber (#faeeda / #003a70 lacivert yazı). Excel
+   ince gri (#333), başlık amber (#faeeda / #073b70 lacivert yazı). Excel
    tarafı (excelAktar()) BU RENKLERDEN besleniyor — biri değişirse ikisi
    de burada güncellenmeli. */
 .km-bilgi-serit {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 0;
-  background: #eaf2fc;
+  background: #e3e8ef;
   border: 2px solid #505050;
   border-radius: 8px 8px 0 0;
   border-bottom: none;
@@ -223,8 +223,8 @@
   min-width: 0;
 }
 .km-bilgi-hucre:last-child { border-right: none; }
-.km-bilgi-etiket { font-size: 8.5px; font-weight: 900; color: #003a70; letter-spacing: .2px; }
-.km-bilgi-deger { font-size: 12px; font-weight: 900; color: #003a70; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.km-bilgi-etiket { font-size: 8.5px; font-weight: 900; color: #073b70; letter-spacing: .2px; }
+.km-bilgi-deger { font-size: 12px; font-weight: 900; color: #073b70; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .data-table-container {
   overflow-x: auto;
@@ -275,15 +275,15 @@
   padding: 8px 10px;
   margin-top: -1px;
 }
-.km-toplamlar-etiket { font-size: 11px; font-weight: 900; color: #e02020; }
-.km-toplamlar-deger { font-size: 12px; font-weight: 900; color: #e02020; }
+.km-toplamlar-etiket { font-size: 11px; font-weight: 900; color: #e12626; }
+.km-toplamlar-deger { font-size: 12px; font-weight: 900; color: #e12626; }
 
 .km-td-tarih {
   white-space: normal !important;
   line-height: 1.3;
 }
 .km-tarih-gun { font-weight: 800; color: #111; font-size: 11px; }
-.km-tarih-adi { font-size: 9px; color: #556170; letter-spacing: .2px; }
+.km-tarih-adi { font-size: 9px; color: #5b6b7e; letter-spacing: .2px; }
 
 .km-td-saat {
   white-space: pre-line !important;
@@ -323,15 +323,15 @@
   margin-bottom: 16px;
 }
 .km-toplam-kutu {
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 10px;
   text-align: center;
 }
 .km-toplam-kutu-etiket { font-size: 10px; font-weight: 800; }
 .km-toplam-kutu-deger { font-size: 17px; font-weight: 900; margin-top: 3px; }
-.km-toplam-kutu--is-dolu { background: #003a70; color: #fff; }
+.km-toplam-kutu--is-dolu { background: #073b70; color: #fff; }
 .km-toplam-kutu--ozel-dolu { background: #8e44ad; color: #fff; }
-.km-toplam-kutu--is { background: #eaf2fc; border: 1.5px solid #003a70; color: #003a70; }
+.km-toplam-kutu--is { background: #e3e8ef; border: 1.5px solid #073b70; color: #073b70; }
 .km-toplam-kutu--ozel { background: #f6f0fd; border: 1.5px solid #8e44ad; color: #8e44ad; }
 /* 09.12.2026 (Abdullah isteği): ÖZEL KM kutusu Yıllık KM Ödeme sayfasına bağlantı (km.html, km-kayitlar.html) */
 a.km-toplam-kutu--git { display: block; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -427,7 +427,7 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 }
 .km-baslangic-aciklama {
   font-size: 13px;
-  color: #556170;
+  color: #5b6b7e;
   line-height: 1.5;
   margin-bottom: 14px;
   text-align: center;
@@ -465,7 +465,7 @@ a.km-toplam-kutu--git:active { opacity: .7; }
   border: 2px solid #b7601f;
   border-radius: 8px;
   padding: 12px;
-  background: #fafbfc;
+  background: #ffffff;
   margin-bottom: 14px;
   cursor: pointer;
 }
@@ -473,7 +473,7 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 .km-hatirlatma-govde { flex: 1; min-width: 0; }
 .km-hatirlatma-baslik { font-size: 11px; font-weight: 900; color: #b7601f; letter-spacing: .3px; }
 .km-hatirlatma-metin {
-  font-size: 13px; font-weight: 700; color: #3a3f45; margin-top: 2px;
+  font-size: 13px; font-weight: 700; color: #44494f; margin-top: 2px;
   overflow: hidden; text-overflow: ellipsis; display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical;
 }
@@ -523,7 +523,7 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 /* Ay hücresi — ay adı üstte, yıl altta küçük gri (03.10.2026 isteği). */
 .ko-ay-hucre { line-height: 1.2; }
 .ko-ay-ad { display: block; font-weight: 800; }
-.ko-ay-yil { display: block; font-size: 10px; color: #9aa0a8; font-weight: 600; }
+.ko-ay-yil { display: block; font-size: 10px; color: #9aa5b1; font-weight: 600; }
 
 /* 03.10.2026 güncellemesi: Abdullah OTOMATİK hesaplanan "Toplam Özel KM"
    ve "Tutar" hücrelerine de elle müdahale edip düzeltebilmek/silebilmek
@@ -543,18 +543,18 @@ a.km-toplam-kutu--git:active { opacity: .7; }
   border-radius: 8px;
   padding: 8px 10px;
   margin-bottom: 10px;
-  background: #fffaf3;
+  background: #fffaf0;
 }
-.ko-carpan-etiket { font-size: 10.5px; font-weight: 800; color: #7a4a14; white-space: nowrap; flex: 0 0 auto; }
+.ko-carpan-etiket { font-size: 10.5px; font-weight: 800; color: #7a4a10; white-space: nowrap; flex: 0 0 auto; }
 .ko-carpan-input-grup { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .ko-carpan-input-grup input {
-  width: 44px; flex: 0 0 44px; border: 1.5px solid #e0a94a; border-radius: 6px;
+  width: 44px; flex: 0 0 44px; border: 1.5px solid #e0a94a; border-radius: 8px;
   padding: 4px 3px; font-size: 11px; font-weight: 900; color: #b7601f;
   text-align: right;
 }
 .ko-carpan-input-grup span { font-size: 9.5px; font-weight: 800; color: #b7601f; white-space: nowrap; }
 .ko-carpan-kaydet-btn {
-  background: #b7601f; color: #fff; border: none; border-radius: 6px;
+  background: #b7601f; color: #fff; border: none; border-radius: 8px;
   padding: 5px 7px; font-size: 9.5px; font-weight: 800; cursor: pointer;
   white-space: nowrap;
 }
@@ -581,10 +581,10 @@ a.km-toplam-kutu--git:active { opacity: .7; }
    bkz. yillik-km-odeme-render.js koAySonuclari. */
 .ko-km-ozet-kutu {
   border: 1.5px solid #8e44ad;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 10px 12px;
   margin-bottom: 10px;
-  background: #faf5fc;
+  background: #f3f5f9;
 }
 .ko-km-ozet-satir {
   display: flex; align-items: center; justify-content: space-between;
@@ -598,13 +598,13 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 .ko-km-ozet-ucret .ko-km-ozet-deger { color: #c0392b; }
 .ko-km-ozet-input-grup { display: flex; align-items: center; gap: 4px; }
 .ko-km-ozet-input-grup input {
-  width: 54px; border: 1.5px solid #cfa8e0; border-radius: 6px;
+  width: 54px; border: 1.5px solid #cfa8e0; border-radius: 8px;
   padding: 4px 5px; font-size: 12px; font-weight: 900; color: #6c3483;
   text-align: right;
 }
 .ko-km-ozet-input-grup span { font-size: 10px; font-weight: 800; color: #6c3483; }
 .ko-hak-kaydet-btn {
-  background: #8e44ad; color: #fff; border: none; border-radius: 6px;
+  background: #8e44ad; color: #fff; border: none; border-radius: 8px;
   padding: 5px 7px; font-size: 9.5px; font-weight: 800; cursor: pointer;
   white-space: nowrap;
 }
@@ -634,6 +634,6 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 #koTablo .ko-ay-yil { font-size: 9px !important; }
 #koTablo th.ko-bosluk, #koTablo td.ko-bosluk {
   width: 2mm; min-width: 2mm; max-width: 2mm; padding: 0 !important;
-  background: #e6e9ee !important; box-sizing: border-box;
+  background: #e3e8ef !important; box-sizing: border-box;
 }
 

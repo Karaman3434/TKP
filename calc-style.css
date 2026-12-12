@@ -1,3 +1,4 @@
+/* calc-style.css — TKP.12.12.26-21:03.1853 */
 /* calc-style.css — WG.011126.1022.1262
    tek tip kutu sistemi: tüm alanlar aynı boy/font
    (turuncu iskonto kutuları hariç — onlar kasıtlı olarak biraz daha
@@ -13,7 +14,7 @@
    küçültüyordu. Artık SADECE calc.html'de (Hızlı Hesapla sayfası, body'ye
    "hizli-hesapla-sayfa" sınıfı eklendi) geçerli; cart.html etkilenmiyor. */
 
-.sayfa { padding: 4px 6px 14px; background: #f4f6f9; }
+.sayfa { padding: 4px 6px 14px; background: #ffffff; }
 
 .hizli-hesapla-sayfa .arama-kutusu { position: relative; margin-bottom: 7px; }
 .hizli-hesapla-sayfa .arama-kutusu input { width: 100%; border: 2px solid #0e6b34; border-radius: 999px; padding: 10.8px 36px 10.8px 14.4px; font-size: 13px; background: #fff; }
@@ -21,7 +22,7 @@
 .sonuc-listesi { max-height: 220px; overflow-y: auto; margin-bottom: 7px; }
 .hesapla-arama-karti {
   display: flex; align-items: center; gap: 9px;
-  border: 1px solid #e2e6ec; border-radius: 9px; padding: 9px 10.8px;
+  border: 1px solid #e3e8ef; border-radius: 8px; padding: 9px 10.8px;
   margin-bottom: 5px; background: #fff; cursor: pointer;
 }
 .hesapla-arama-bilgi { flex: 1; min-width: 0; }
@@ -29,10 +30,10 @@
 .hesapla-arama-ad { font-size: 13px; font-weight: 700; color: #111; }
 .hesapla-arama-fiyat {
   font-size: 12px; font-weight: 800; color: #c0392b;
-  background: #fdeaea; padding: 4px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; border: 1.5px solid #c0392b;}
+  background: #fdeaea; padding: 4px 8px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; border: 1.5px solid #c0392b;}
 
 .hc-secili-urun-kutu {
-  background: #eef2f8; border-radius: 9px; padding: 8.6px; margin-bottom: 11px; border: 1.5px solid #a9bddc;}
+  background: #e3e8ef; border-radius: 8px; padding: 8.6px; margin-bottom: 11px; border: 1.5px solid #9db9dc;}
 .hc-secili-urun-baslik { font-size: 10px; font-weight: 800; color: #44494f; margin-bottom: 4px; }
 .hc-secili-urun-ad-satir { display: flex; justify-content: space-between; align-items: center; }
 .hc-secili-urun-ad-satir span { font-size: 13.5px; font-weight: 800; color: #222; }
@@ -48,8 +49,8 @@
 /* Tek tip kutu — etiket solda, sayı sağda (yan yana), kutu boyu sabit,
    etiket boyu sabit, sayı %50 büyüdü (17px→26px). */
 .hc-kutu {
-  background: #f7f9fb;
-  border-radius: 9px;
+  background: #ffffff;
+  border-radius: 8px;
   border: 1.5px solid #000000;
   padding: 10.8px;
   box-sizing: border-box;
@@ -64,21 +65,21 @@
 }
 .hc-kutu input {
   border: none; background: transparent;
-  font-size: 23px; font-weight: 800; color: #0f4fc0; padding: 0;
+  font-size: 23px; font-weight: 800; color: #1257c7; padding: 0;
   outline: none; text-align: right; width: 100%; min-width: 0;
 }
-.hc-kutu-deger { font-size: 23px; font-weight: 800; color: #101828; text-align: right; }
+.hc-kutu-deger { font-size: 23px; font-weight: 800; color: #0f1b2d; text-align: right; }
 
 /* Toplam (EUR) / Fatura Toplam — aynı kutu boyutu, sadece farklı ton
    (açık mavi-gri, koyu değil) ve etiket rengi. */
-.hc-kutu--toplam { background: #e7edf5; border: 1.5px solid #a4bbd9;}
+.hc-kutu--toplam { background: #e3e8ef; border: 1.5px solid #9db9dc;}
 .hc-kutu--toplam .hc-kutu-etiket { color: #3d5a80; }
 .hc-kutu--toplam .hc-kutu-deger { color: #1a2a3a; }
 
 /* İsk (%) kutusu — yeşil zemin, biraz daha koyu ton. */
 /* 06.10.2026, Abdullah'ın isteğiyle: zemin koyulaştırıldı, paylaştığı
    yeşil örnekten (#00FE81) türetilen koyu ton — metin beyaza çevrildi. */
-.hc-kutu--isk { background: #00994d; border: 1.5px solid #00662f;}
+.hc-kutu--isk { background: #169a4c; border: 1.5px solid #0e6b34;}
 .hc-kutu--isk .hc-kutu-etiket { color: #ffffff; }
 .hc-kutu--isk input { color: #ffffff; font-weight: 800; }
 #hesDipFiyat, #hesIskonto { text-align: left; }
@@ -89,13 +90,13 @@
    yükseklikte kalır. Sayı 32px, sonundaki € / TL harf boyunda (16px). */
 .hc-turuncu-kart {
   background: #FC8D33;
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 10.8px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center; border: 1.5px solid #c96f1c;}
+  text-align: center; border: 1.5px solid #c5650c;}
 .hc-turuncu-etiket {
   font-size: 9px; font-weight: 700; color: #ffffff;
   margin-bottom: 3px; white-space: nowrap;
@@ -109,14 +110,14 @@
 /* KIRMIZI GRADYAN + ORTAK BOYUT/TAM OVAL KÖŞE (01.11.2026, Abdullah onayı). */
 .hc-kapat-buton {
   flex: 1; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(180deg, #e0485c 0%, #c1121f 55%, #9c0d17 100%); color: #fff; border: none;
+  background: linear-gradient(180deg, #e0485c 0%, #c81e2a 55%, #9c0d17 100%); color: #fff; border: none;
   padding: 13px 4px; min-height: 44px; font-size: 13px; font-weight: 900; border-radius: 999px;
   text-decoration: none; cursor: pointer;
   box-shadow: 0 3px 0 #7a0a12, 0 5px 12px rgba(120,10,15,.35), inset 0 1px 0 rgba(255,255,255,.35);
 }
 .hc-listeye-ekle-buton {
   flex: 2; background: #0e6b34; color: #fff; border: none;
-  padding: 10.8px; min-height: 40px; font-size: 12.6px; font-weight: 900; border-radius: 11px; cursor: pointer;
+  padding: 10.8px; min-height: 40px; font-size: 12.6px; font-weight: 900; border-radius: 12px; cursor: pointer;
 }
 
 /* İşlemi İptal Onay Popup — Geri/Kapat basınca (WG.080926.196) */
@@ -136,21 +137,21 @@
   padding: 20px;
   width: 100%;
 }
-.iptal-onay-baslik { font-size: 15px; font-weight: 900; color: #003a70; margin-bottom: 8px; text-align: center; }
+.iptal-onay-baslik { font-size: 15px; font-weight: 900; color: #073b70; margin-bottom: 8px; text-align: center; }
 .iptal-onay-mesaj { font-size: 13px; color: #44494f; text-align: center; line-height: 1.5; margin-bottom: 16px; }
 .iptal-onay-evet-btn {
   width: 100%; background: #c0392b; color: #fff; border: none; border-radius: 8px;
   padding: 12px; min-height: 44px; font-size: 14px; font-weight: 800; margin-bottom: 8px; cursor: pointer;
 }
 .iptal-onay-vazgec-btn {
-  width: 100%; background: #eef1f5; color: #44494f; border: none; border-radius: 8px;
+  width: 100%; background: #e3e8ef; color: #44494f; border: none; border-radius: 8px;
   padding: 12px; min-height: 44px; font-size: 14px; font-weight: 800; cursor: pointer;
 }
 
 /* Döviz Kuru seçim popup'ı (WG.100926.196) */
 .kur-secenek-btn {
   width: 100%;
-  background: #f4f6f9;
+  background: #ffffff;
   border: 1.5px solid #cbd5e1;
   border-radius: 8px;
   padding: 12px;
@@ -162,9 +163,9 @@
   text-align: center;
 }
 .kur-secenek-btn--secili {
-  background: #eaf2fc;
+  background: #e3e8ef;
   border-color: #3569b8;
-  color: #003a70; border: 1.5px solid #95bdf0;}
+  color: #073b70; border: 1.5px solid #95bdf0;}
 .kur-manuel-input {
   width: 100%;
   box-sizing: border-box;
@@ -202,7 +203,7 @@
 .gecmis-alim-ipucu {
   background: #FC8D33;
   border: 3px solid #c0392b;
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 8.6px;
   font-size: 13.2px;
   color: #ffffff;
@@ -216,6 +217,6 @@
   font-size: 11.5px;
   color: #2d3540;
   padding: 7px 0;
-  border-bottom: 1px solid #eef1f5;
+  border-bottom: 1px solid #e3e8ef;
 }
 .gecmis-alim-satir:last-child { border-bottom: none; }

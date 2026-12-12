@@ -1,4 +1,4 @@
-/* avans-takibi-style.css — TKP.02.11.26-19:21.1437
+/* avans-takibi-style.css — TKP.12.12.26-21:03.1853
    (ilk tasarım) 27.09.2026 yeniden tasarım:
    tek AVANS EKLE satırı (tip düğmesi + Ekle), birleşik liste, kırmızı
    toplam kutusu, ‹›/kaydırmalı dönem barı, kaydedildi rozeti. Sadece
@@ -15,7 +15,7 @@
   align-items: center;
   gap: 6px;
   background: #8e44ad;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 6px 8px;
   margin-bottom: 10px;
 }
@@ -76,7 +76,7 @@
   align-items: center;
   gap: 2px;
 }
-.av-tip-btn[data-tip="ozel"] { background: #6a3585; }
+.av-tip-btn[data-tip="ozel"] { background: #6c3483; }
 .av-tip-ok { font-size: 8px; }
 .av-ekle-btn {
   background: #c78a00;
@@ -94,8 +94,8 @@
   top: 52px;
   left: 14px;
   background: #fff;
-  border: 1px solid #d8d8e0;
-  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
   box-shadow: 0 4px 14px rgba(0,0,0,.18);
   overflow: hidden;
   z-index: 10;
@@ -111,8 +111,8 @@
   background: #fff;
   font-size: 12px;
   font-weight: 800;
-  color: #003a70;
-  border-bottom: 1px solid #f0f0f0;
+  color: #073b70;
+  border-bottom: 1px solid #f3f5f9;
 }
 .av-tip-secenek--ozel { color: #8e44ad; border-bottom: none; }
 
@@ -121,16 +121,16 @@
   font-size: 9px;
   font-weight: 900;
   padding: 3px 7px;
-  border-radius: 5px;
+  border-radius: 4px;
   white-space: nowrap;
 }
-.av-satir-etiket--is { background: #e6ecf3; color: #003a70; }
+.av-satir-etiket--is { background: #e3e8ef; color: #073b70; }
 .av-satir-etiket--ozel { background: #f6f0fd; color: #8e44ad; }
 
 .av-kirmizi-toplam-kutu {
-  background: #fdf2f2;
+  background: #fdeaea;
   border: 1.5px solid #c0392b;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 6px 14px;
   margin-top: 6px;
 }
@@ -140,7 +140,7 @@
 .av-kaydedildi-rozet {
   background: #eafaf0;
   border: 1.5px solid #0e6b34;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 14px;
   display: flex;
   align-items: center;
@@ -157,7 +157,7 @@
   background: #16a085;
   color: #fff;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 11px;
   font-weight: 900;
   font-size: 14px;
@@ -179,10 +179,10 @@
   font-size: 9px;
   font-weight: 900;
   padding: 3px 7px;
-  border-radius: 5px;
+  border-radius: 4px;
   white-space: nowrap;
 }
-.av-gecmis-durum--bekliyor { background: #fdf2e3; color: #b7601f; border: 1.5px solid #e0a94a; }
+.av-gecmis-durum--bekliyor { background: #faeeda; color: #b7601f; border: 1.5px solid #e0a94a; }
 .av-gecmis-durum--tamam { background: #eafaf0; color: #0e6b34; border: 1.5px solid #0e6b34; }
 
 /* ============================================================
@@ -243,63 +243,63 @@
 .banner[hidden] { display: none; }
 
 
-.av-toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 700; background: #0e6b34; color: #fff; font-size: 13px; font-weight: 900; padding: 10px 16px; border-radius: 99px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.av-toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 700; background: #0e6b34; color: #fff; font-size: 13px; font-weight: 900; padding: 10px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
 .av-toast[hidden] { display: none; }
 
 .av-not-overlay { position: fixed; inset: 0; z-index: 800; }
 .av-not-overlay[hidden] { display: none; }
 .av-dim { position: absolute; inset: 0; background: rgba(10,25,50,.5); }
-.av-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 16px 16px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 28px rgba(0,0,0,.25); max-height: 92%; overflow-y: auto; box-sizing: border-box; }
-.av-sheet h4 { margin: 0 0 2px; font-size: 15px; color: #003a70; font-weight: 900; }
+.av-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 18px 18px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 28px rgba(0,0,0,.25); max-height: 92%; overflow-y: auto; box-sizing: border-box; }
+.av-sheet h4 { margin: 0 0 2px; font-size: 15px; color: #073b70; font-weight: 900; }
 .av-sheet .alt { font-size: 12px; color: #6b7684; margin-bottom: 10px; }
-.av-sh-et { font-size: 11px; font-weight: 900; color: #003a70; margin: 8px 0 4px; }
-.av-sh-in { width: 100%; box-sizing: border-box; border: 1.5px solid #c9d0da; border-radius: 9px; padding: 10px 11px; font-size: 14px; font-family: inherit; color: #1c2430; background: #fff; }
-.av-sh-uyari { background: #fff3f2; border: 1.5px solid #e6b0aa; color: #a32d2d; font-size: 11.5px; font-weight: 700; border-radius: 9px; padding: 8px 10px; margin: 10px 0; line-height: 1.4; }
-.av-sh-btn { width: 100%; background: #0e6b58; color: #fff; border: none; border-radius: 10px; padding: 13px; font-size: 13.5px; font-weight: 900; cursor: pointer; }
+.av-sh-et { font-size: 11px; font-weight: 900; color: #073b70; margin: 8px 0 4px; }
+.av-sh-in { width: 100%; box-sizing: border-box; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 10px 11px; font-size: 14px; font-family: inherit; color: #1c2430; background: #fff; }
+.av-sh-uyari { background: #fdeaea; border: 1.5px solid #e6b0aa; color: #a32d2d; font-size: 11.5px; font-weight: 700; border-radius: 8px; padding: 8px 10px; margin: 10px 0; line-height: 1.4; }
+.av-sh-btn { width: 100%; background: #0e6b58; color: #fff; border: none; border-radius: 12px; padding: 13px; font-size: 13.5px; font-weight: 900; cursor: pointer; }
 .av-sh-btn:disabled { opacity: .6; }
 .av-sh-iptal { width: 100%; background: none; border: none; color: #6b7684; padding: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
 
 /* KAPAT (02.11.2026, Abdullah onayı — mockup üzerinden): alt çubukta iki düğme
    (Maaşa Ekle / Kapat) ve kapatma onay penceresindeki ay listesi. */
-.av-kapat-liste { border: 1.5px solid #e2e6ec; border-radius: 9px; margin: 8px 0; overflow: hidden; }
-.av-kapat-liste div { display: flex; justify-content: space-between; padding: 8px 10px; font-size: 13px; font-weight: 800; color: #003a70; border-bottom: 1px solid #eef1f5; }
-.av-kapat-liste div:last-child { border-bottom: none; background: #f6f8fb; }
+.av-kapat-liste { border: 1.5px solid #e3e8ef; border-radius: 8px; margin: 8px 0; overflow: hidden; }
+.av-kapat-liste div { display: flex; justify-content: space-between; padding: 8px 10px; font-size: 13px; font-weight: 800; color: #073b70; border-bottom: 1px solid #e3e8ef; }
+.av-kapat-liste div:last-child { border-bottom: none; background: #ffffff; }
 
 /* MAAŞ HESAPLAMASINA EKLE (02.11.2026, Abdullah onayı — mockup üzerinden):
    özet kutularının altındaki yeşil düğme şeridi + "Durum" ilk sütunu. */
 
 /* SATIR BAZLI TABLO (02.11.2026, Abdullah onayı — mockup üzerinden) */
 .av-toplam-satir-3 .km-toplam-kutu { display: flex; flex-direction: column; justify-content: center; }
-.av-kutu-btn { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; background: #fff; color: #0e6b58; border: none; border-radius: 7px; padding: 6px 2px; font-size: 9.5px; white-space: nowrap; font-weight: 900; font-family: inherit; cursor: pointer; }
+.av-kutu-btn { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; background: #fff; color: #0e6b58; border: none; border-radius: 8px; padding: 6px 2px; font-size: 9.5px; white-space: nowrap; font-weight: 900; font-family: inherit; cursor: pointer; }
 .av-kutu-btn:disabled { background: rgba(255,255,255,.55); color: #c0392b; cursor: default; }
 .av-kutu-btn[hidden] { display: none; }
 .av-ozel-etiket { display: block; font-size: 9px; font-weight: 900; color: #8e44ad; line-height: 1; }
 .av-yil-tablo td.av-td-tarih { white-space: nowrap; }
 /* maaştan düşüldü = gri çerçeve; faturası tam kapanmış (kalan 0) = ince gri çerçeve */
-.av-yil-tablo tr.av-r--biti td { background: #f1f3f6; color: #4a5563; }
-.av-yil-tablo tr.av-r--biti.ilk td { border-top: 2px solid #9aa6b5; }
+.av-yil-tablo tr.av-r--biti td { background: #ffffff; color: #55606c; }
+.av-yil-tablo tr.av-r--biti.ilk td { border-top: 2px solid #9aa5b1; }
 .av-yil-tablo tr.av-r--biti.ilk:not(.son) td { border-bottom: none; }
-.av-yil-tablo tr.av-r--biti.son td { border-bottom: 2px solid #9aa6b5; }
-.av-yil-tablo tr.av-r--biti td:first-child { border-left: 2px solid #9aa6b5; }
-.av-yil-tablo tr.av-r--biti td:last-child { border-right: 2px solid #9aa6b5; }
+.av-yil-tablo tr.av-r--biti.son td { border-bottom: 2px solid #9aa5b1; }
+.av-yil-tablo tr.av-r--biti td:first-child { border-left: 2px solid #9aa5b1; }
+.av-yil-tablo tr.av-r--biti td:last-child { border-right: 2px solid #9aa5b1; }
 .av-yil-tablo tr.av-alt.av-r--biti td { color: #0e6b34; font-weight: 800; }
 .av-yil-tablo tr.av-r--notr td { background: #fff; }
-.av-yil-tablo tr.av-r--notr.ilk td { border-top: 1.5px solid #cfd6df; }
+.av-yil-tablo tr.av-r--notr.ilk td { border-top: 1.5px solid #cbd5e1; }
 .av-yil-tablo tr.av-r--notr.ilk:not(.son) td { border-bottom: none; }
-.av-yil-tablo tr.av-r--notr.son td { border-bottom: 1.5px solid #cfd6df; }
-.av-yil-tablo tr.av-r--notr td:first-child { border-left: 1.5px solid #cfd6df; }
-.av-yil-tablo tr.av-r--notr td:last-child { border-right: 1.5px solid #cfd6df; }
+.av-yil-tablo tr.av-r--notr.son td { border-bottom: 1.5px solid #cbd5e1; }
+.av-yil-tablo tr.av-r--notr td:first-child { border-left: 1.5px solid #cbd5e1; }
+.av-yil-tablo tr.av-r--notr td:last-child { border-right: 1.5px solid #cbd5e1; }
 
 /* AVANS TOPLAM TUŞU (02.11.2026, Abdullah onayı — mockup üzerinden) */
 .av-toplam-tus {
   display: flex; align-items: center; justify-content: space-between;
   margin: 0 0 12px; padding: 13px 16px; border-radius: 14px;
-  background: #eaf1fb; border: 1.5px solid #9fbbe3;
-  color: #003a70; font-weight: 800; font-size: 15px; text-decoration: none;
+  background: #e3e8ef; border: 1.5px solid #9db9dc;
+  color: #073b70; font-weight: 800; font-size: 15px; text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 .av-toplam-tus[hidden] { display: none; }
-.av-toplam-tus-alt { font-weight: 500; font-size: 12px; color: #5a6b82; margin-left: 4px; }
+.av-toplam-tus-alt { font-weight: 500; font-size: 12px; color: #5b6b7e; margin-left: 4px; }
 .av-toplam-tus-ok { font-size: 22px; color: #5a8fd0; }
 
 /* KAPALI (geçmiş) dönem: satırlar görünür, giriş formları/kaydet düğmeleri gizli

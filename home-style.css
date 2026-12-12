@@ -1,3 +1,4 @@
+/* home-style.css — TKP.12.12.26-21:03.1853 */
 /*
   home-style.css
   ==============
@@ -21,7 +22,7 @@
 
 html, body {
   width: 100%;
-  background: #f5f7fa;
+  background: #ffffff;
 }
 
 body {
@@ -45,7 +46,7 @@ body {
   justify-content: space-between;
   gap: 8px;
   padding: 10px 6px;
-  background: #003a70;
+  background: #073b70;
   min-height: 48px;
 }
 .header-tarih-kanat { flex: 1; min-width: 0; display: flex; align-items: center; }
@@ -88,11 +89,11 @@ body {
   justify-content: center;
   gap: 5px;
   padding: 7px 6px;
-  background: #f4f6f9;
-  border-bottom: 1px solid #e8ecf1;
+  background: #ffffff;
+  border-bottom: 1px solid #e3e8ef;
 }
 .sayfa-rozeti-ikon { font-size: 13px; line-height: 1; }
-.sayfa-rozeti-ad { font-size: 11.5px; font-weight: 900; color: #003a70; letter-spacing: .2px; }
+.sayfa-rozeti-ad { font-size: 11.5px; font-weight: 900; color: #073b70; letter-spacing: .2px; }
 
 /* SAYFA + ROTA ŞERİDİ (26.09.2026) — TÜM sayfalarda (istisnasız, giriş/PIN/
    durum ekranları dahil) kullanılan TEK standart: sayfa ismi solda (beyaz,
@@ -123,7 +124,7 @@ body {
   color: #fc8d33;
   background: #ffffff;
   padding: 3px 9px;
-  border-radius: 20px;
+  border-radius: 18px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -140,11 +141,11 @@ body {
   font-weight: 700;
   color: #6b7684;
   padding: 7px 6px;
-  background: #f4f6f9;
-  border-bottom: 1px solid #e8ecf1;
+  background: #ffffff;
+  border-bottom: 1px solid #e3e8ef;
   text-align: center;
 }
-.rota-etiketi b { color: #003a70; font-weight: 900; }
+.rota-etiketi b { color: #073b70; font-weight: 900; }
 .rota-etiketi--acik { background: #faeeda; border-bottom-color: #b7601f; color: #b7601f; border: 1.5px solid #b7601f;}
 .rota-etiketi--acik b { color: #b7601f; }
 /* Tıklanabilir rota şeridi (15.09.2026) — rota-takip.js ile birlikte
@@ -154,8 +155,8 @@ body {
   align-items: center;
   gap: 4px;
   padding: 8px 6px;
-  background: #f4f6f9;
-  border-bottom: 1px solid #e8ecf1;
+  background: #ffffff;
+  border-bottom: 1px solid #e3e8ef;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -176,7 +177,7 @@ body {
 .app-header .tarih {
   font-size: 12px;
   font-weight: 700;
-  color: #cfe2f3;
+  color: #c9d8ea;
   flex: 1;
 }
 
@@ -189,7 +190,7 @@ body {
   align-items: flex-start; /* 06.10.2026 — Geri kutusu kısaldığı için iki kutu üstten aynı hizada başlasın */
 }
 .nav-btn {
-  background: #eef2f8;
+  background: #e3e8ef;
   border: none;
   border-radius: 8px;
   padding: 6px 4px 5px;
@@ -310,8 +311,8 @@ body {
 
 /* ---------- Bildirim banner ---------- */
 .anasayfa-kur-serit {
-  background: #0b1f3a;
-  border-radius: 10px;
+  background: #14243a;
+  border-radius: 12px;
   padding: 10px 14px;
   margin-bottom: 8px;
   display: flex;
@@ -319,16 +320,16 @@ body {
   align-items: center;
 }
 .anasayfa-kur-sol { display: flex; align-items: baseline; gap: 8px; }
-.anasayfa-kur-etiket { font-size: 11px; font-weight: 800; color: #9db4d6; }
+.anasayfa-kur-etiket { font-size: 11px; font-weight: 800; color: #9db9dc; }
 .anasayfa-kur-deger { font-size: 20px; font-weight: 900; color: #0e6b58; }
 .anasayfa-kur-sag { display: flex; align-items: center; gap: 8px; }
-.anasayfa-kur-zaman { font-size: 10px; font-weight: 700; color: #9db4d6; text-align: right; }
+.anasayfa-kur-zaman { font-size: 10px; font-weight: 700; color: #9db9dc; text-align: right; }
 .anasayfa-kur-serit--bayat .anasayfa-kur-zaman { color: #b7601f; }
 .anasayfa-kur-serit--bayat .anasayfa-kur-deger { color: #b7601f; }
 .anasayfa-kur-yenile-btn {
   background: rgba(255,255,255,.12);
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   width: 30px;
   height: 30px;
   font-size: 14px;
@@ -348,7 +349,7 @@ body {
 .anasayfa-ust-satir .gunun-ozeti-sayi { font-size: 15px; }
 .anasayfa-ust-satir .gunun-ozeti-etiket { font-size: 8.5px; }
 .banner {
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 12px;
   color: #ffffff;
   cursor: pointer;
@@ -374,10 +375,10 @@ body {
   flex: 1;
   min-width: 0;
   background: #d9584f;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 12px;
   color: #ffffff;
-  text-align: center; border: 1.5px solid #c3342a;}
+  text-align: center; border: 1.5px solid #c0392b;}
 .is-gunu-kutu--esit {
   display: flex;
   flex-direction: column;
@@ -390,7 +391,7 @@ body {
   display: block;
   text-decoration: none;
   background: linear-gradient(135deg, #ffe98a, #ffc94d);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 12px;
   text-align: center;
   margin-bottom: 8px;
@@ -418,7 +419,7 @@ body {
   margin-bottom: 6.4px;
 }
 .kart {
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 10px;
   border: 1px solid transparent;
   box-sizing: border-box;
@@ -453,7 +454,7 @@ body {
   opacity: .8;
 }
 
-.kart--koyu-mavi { background: #003a70; border-color: #003a70; border: 1.5px solid #004f99;}
+.kart--koyu-mavi { background: #073b70; border-color: #073b70; border: 1.5px solid #004f99;}
 .kart--koyu-mavi .kart-baslik { color: #a9c6e4; }
 .kart--koyu-mavi .kart-deger { color: #fff; }
 .kart--koyu-mavi .kart-etiket { color: #a9c6e4; }
@@ -465,9 +466,9 @@ body {
 .kart--koyu-yesil .kart-etiket { color: #a8e6d4; }
 .kart--koyu-yesil .kart-tl-alt { color: #a8e6d4; }
 
-.kart--acik-mavi { background: #eaf2fc; border-color: #dce8f7; border: 1.5px solid #95bdf0;}
+.kart--acik-mavi { background: #e3e8ef; border-color: #e3edfb; border: 1.5px solid #95bdf0;}
 .kart--acik-mavi .kart-baslik { color: #3569b8; }
-.kart--acik-mavi .kart-deger { color: #003a70; }
+.kart--acik-mavi .kart-deger { color: #073b70; }
 .kart--acik-mavi .kart-etiket { color: #3569b8; }
 
 .kart--acik-yesil { background: #eafaf0; border-color: #0e6b34; border: 1.5px solid #0e6b34;}
@@ -480,7 +481,7 @@ body {
    varsa kırmızı kenarlık + uyarı satırı; yoksa sakin/nötr görünür. */
 .fvt-kutu {
   display: flex; align-items: center; gap: 12px;
-  background: #fdeaea; border: 1.5px solid #c0392b; border-radius: 10px;
+  background: #fdeaea; border: 1.5px solid #c0392b; border-radius: 12px;
   padding: 10px 14px; margin: 0 0 8px; text-decoration: none;
   box-shadow: 0 1px 3px rgba(0,0,0,.06);
 }
@@ -495,9 +496,9 @@ body {
 
 .gunun-ozeti-kutu {
   display: block;
-  background: #f3e8fb;
+  background: #f1eafd;
   border: 1.5px solid #8e44ad;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 6.4px 14px;
   margin: 6.4px 4px 6.4px;
   text-decoration: none;
@@ -525,7 +526,7 @@ body {
 /* ---------- Ayraç ---------- */
 .ayrac {
   border: none;
-  border-top: 1px solid #e2e6ec;
+  border-top: 1px solid #e3e8ef;
   margin: 3.2px 0 4.8px;
 }
 
@@ -541,7 +542,7 @@ body {
   flex-direction: row;
   align-items: center;
   gap: 8px;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 10px;
   box-sizing: border-box;
   border: 1px solid transparent;
@@ -569,16 +570,16 @@ body {
   color: #0e6b34;
 }
 
-.menu-kart--mavi { background: #eaf2fc; border-color: #3569b8; border: 1.5px solid #95bdf0;}
+.menu-kart--mavi { background: #e3e8ef; border-color: #3569b8; border: 1.5px solid #95bdf0;}
 .menu-kart--mavi .menu-baslik { color: #2563eb; }
 
 .menu-kart--yesil { background: #eafaf0; border-color: #0e6b34; border: 1.5px solid #0e6b34;}
 .menu-kart--yesil .menu-baslik { color: #0e6b34; }
 
-.menu-kart--lacivert { background: #e6ecf3; border-color: #003a70; border: 1.5px solid #a6bbd4;}
-.menu-kart--lacivert .menu-baslik { color: #003a70; }
+.menu-kart--lacivert { background: #e3e8ef; border-color: #073b70; border: 1.5px solid #a9c6e4;}
+.menu-kart--lacivert .menu-baslik { color: #073b70; }
 
-.menu-kart--gri { background: #f1f3f6; border-color: #8b95a1; border: 1.5px solid #b6c0d0;}
+.menu-kart--gri { background: #ffffff; border-color: #8a8f98; border: 1.5px solid #b9c1cc;}
 .menu-kart--gri .menu-baslik { color: #2d3540; }
 
 .menu-kart--mor { background: #f6f0fd; border-color: #8e44ad; border: 1.5px solid #8e44ad;}
@@ -587,7 +588,7 @@ body {
 .menu-kart--turuncu { background: #faeeda; border-color: #b7601f; border: 1.5px solid #b7601f;}
 .menu-kart--turuncu .menu-baslik { color: #b7601f; }
 
-.menu-kart--pembe { background: #fbeaf0; border-color: #d4537e; border: 1.5px solid #eb99b6;}
+.menu-kart--pembe { background: #fdeaea; border-color: #d4537e; border: 1.5px solid #eb99b6;}
 .menu-kart--pembe .menu-baslik { color: #993556; }
 
 /* Kişisel kutucuğu (25.09.2026) — Araç KM/Raporlar satırının altında,
@@ -657,10 +658,10 @@ body {
   font-weight: 700;
   letter-spacing: -0.4px;
 }
-.cari-kod { color: #1a56db; }
-.cari-ayrac { color: #5f6b7a; }
-.cari-isim { color: #111827; }
-.cari-sehir { color: #5f6b7a; }
+.cari-kod { color: #1452d6; }
+.cari-ayrac { color: #5b6b7e; }
+.cari-isim { color: #0f1b2d; }
+.cari-sehir { color: #5b6b7e; }
 
 /* GENİŞ EKRAN (iPad 9 vb.) POPUP GENİŞLİĞİ DÜZELTMESİ (22.09.2026) —
    Popup'lar (Yetkili Kişi, Kur Seçimi, "Ne için ürün arıyorsun?" vb.) telefon
@@ -715,20 +716,20 @@ body {
   right: 16px;
   background: none;
   border: none;
-  color: #a9c3e8;
+  color: #9db9dc;
   font-size: 20px;
   padding: 6px;
 }
 .ka-ikon { font-size: 40px; margin-bottom: 10px; }
 .ka-baslik { color: #ffffff; font-size: 19px; font-weight: 900; margin-bottom: 8px; }
-.ka-alt { color: #a9c3e8; font-size: 13px; line-height: 1.5; margin-bottom: 22px; max-width: 320px; }
+.ka-alt { color: #9db9dc; font-size: 13px; line-height: 1.5; margin-bottom: 22px; max-width: 320px; }
 .ka-input {
   width: 100%;
   max-width: 320px;
   box-sizing: border-box;
-  background: #153a72;
-  border: 1.5px solid #2a5aa8;
-  border-radius: 10px;
+  background: #073b70;
+  border: 1.5px solid #0a56a8;
+  border-radius: 12px;
   color: #fff;
   font-size: 16px;
   font-weight: 800;
@@ -736,16 +737,16 @@ body {
   padding: 14px;
   margin-bottom: 6px;
 }
-.ka-input::placeholder { color: #6f8fc2; font-weight: 600; }
+.ka-input::placeholder { color: #6a8fc9; font-weight: 600; }
 .ka-hata { color: #ff8a80; font-size: 12px; font-weight: 800; margin: 2px 0 10px; }
-.ka-ornek { color: #6f8fc2; font-size: 11px; margin-bottom: 22px; }
+.ka-ornek { color: #6a8fc9; font-size: 11px; margin-bottom: 22px; }
 .ka-kaydet-btn {
   width: 100%;
   max-width: 320px;
   background: #e8c46a;
   color: #1a2a4a;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 14px;
   font-size: 15px;
   font-weight: 900;

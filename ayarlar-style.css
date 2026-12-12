@@ -1,6 +1,6 @@
-/* ayarlar-style.css — TKP.12.12.26-14:53.1847 */
+/* ayarlar-style.css — TKP.12.12.26-21:03.1853 */
 .sayfa { padding: 4px 6px 16px; }
-.sayfa-baslik { font-size: 18px; font-weight: 900; color: #003a70; margin-bottom: 16px; }
+.sayfa-baslik { font-size: 18px; font-weight: 900; color: #073b70; margin-bottom: 16px; }
 
 /* HAREKET BAZLI MESAJ METİNLERİ (07.10.2026, Abdullah'ın isteğiyle) —
    Mesaj Ayarları'ndaki hareket seçici başlığı/bilgi satırı. Seçici
@@ -15,7 +15,7 @@
 .hareket-ayar-baslik {
   font-size: 13px;
   font-weight: 900;
-  color: #003a70;
+  color: #073b70;
   padding: 2px 2px 10px;
 }
 
@@ -24,7 +24,7 @@
   display: block;
   font-size: 12px;
   font-weight: 800;
-  color: #556170;
+  color: #5b6b7e;
   margin-bottom: 6px;
 }
 .ayar-kutu input {
@@ -34,9 +34,9 @@
   padding: 12px 14px;
   font-size: 16px;
   font-weight: 700;
-  color: #003a70;
+  color: #073b70;
 }
-.ayar-kutu input:focus { outline: none; border-color: #003a70; }
+.ayar-kutu input:focus { outline: none; border-color: #073b70; }
 .kur-son-guncelleme {
   font-size: 11px;
   color: #44494f;
@@ -58,9 +58,9 @@
 .tcmb-link {
   display: block;
   margin-top: 8px;
-  background: #eaf2fc;
+  background: #e3e8ef;
   border: 1.5px solid #3569b8;
-  color: #003a70;
+  color: #073b70;
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 12px;
@@ -76,11 +76,11 @@
   font-family: inherit;
   resize: vertical;
 }
-.ayar-kutu textarea:focus { outline: none; border-color: #003a70; }
+.ayar-kutu textarea:focus { outline: none; border-color: #073b70; }
 
 .kaydet-buton {
   width: 100%;
-  background: #e0730f;
+  background: #d9730b;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -104,7 +104,7 @@
 .ay-bolum-baslik {
   font-size: 12.5px;
   font-weight: 900;
-  color: #8a94a6;
+  color: #8a96a3;
   letter-spacing: .3px;
   margin: 18px 2px 8px;
   text-transform: uppercase;
@@ -123,7 +123,7 @@
 }
 .ay-bolum-baslik-satir .ay-bolum-baslik { margin: 0; }
 
-.ay-nav-liste { border: 1.5px solid #e3e7ee; border-radius: 14px; overflow: hidden; background: #fff; }
+.ay-nav-liste { border: 1.5px solid #e3e8ef; border-radius: 14px; overflow: hidden; background: #fff; }
 .ay-nav-satir {
   display: flex;
   align-items: center;
@@ -133,7 +133,7 @@
   text-decoration: none;
   width: 100%;
   border: none;
-  border-bottom: 1px solid #eef1f5;
+  border-bottom: 1px solid #e3e8ef;
   box-sizing: border-box;
   text-align: left;
   font-family: inherit;
@@ -144,9 +144,9 @@
 .ay-nav-ikon { font-size: 19px; }
 .ay-nav-metin-grup { display: flex; flex-direction: column; }
 .ay-nav-baslik { font-size: 14.5px; font-weight: 800; color: #1c2430; }
-.ay-nav-deger { font-size: 12px; color: #003a70; font-weight: 800; margin-top: 2px; }
-.ay-nav-alt { font-size: 11.5px; color: #8a94a6; margin-top: 1px; }
-.ay-nav-ok { color: #c7cdd6; font-size: 18px; }
+.ay-nav-deger { font-size: 12px; color: #073b70; font-weight: 800; margin-top: 2px; }
+.ay-nav-alt { font-size: 11.5px; color: #8a96a3; margin-top: 1px; }
+.ay-nav-ok { color: #cbd5e1; font-size: 18px; }
 
 /* ---------- Açılır pencere (.overlay/.sheet) genel standardı — send-
    style.css'teki ile BİREBİR AYNI (bkz. "genel .overlay standardı") ---------- */
@@ -167,7 +167,7 @@
   max-height: 100%;
   overflow-y: auto;
 }
-.sheet-baslik { font-size: 15px; font-weight: 900; color: #003a70; margin-bottom: 4px; }
+.sheet-baslik { font-size: 15px; font-weight: 900; color: #073b70; margin-bottom: 4px; }
 .sheet-alt { font-size: 12px; color: #6b7684; margin-bottom: 12px; }
 .sheet-buton-satir { display: flex; gap: 4px; margin-top: 11px; }
 .btn-kaydet, .btn-vazgec {
@@ -180,25 +180,25 @@
 /* ---- 04.11.2026: Cihazlar ve Kullanıcılar penceresi (ortada, alttan açılan değil) ---- */
 .yp-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 7000; background: rgba(10,25,50,.55); display: flex; align-items: center; justify-content: center; padding: 18px; }
 .yp-overlay[hidden] { display: none; }
-.yp-dialog { background: #fff; border-radius: 16px; width: 100%; max-width: 380px; padding: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
-.yp-dialog h4 { margin: 0 0 4px; color: #003a70; font-size: 16px; }
+.yp-dialog { background: #fff; border-radius: 18px; width: 100%; max-width: 380px; padding: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.yp-dialog h4 { margin: 0 0 4px; color: #073b70; font-size: 16px; }
 .yp-dialog p { margin: 0 0 12px; font-size: 11.5px; color: #8a8f98; font-weight: 600; }
-.yp-secenek { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; background: #fff; border: 1.5px solid #d5deea; border-radius: 12px; padding: 12px; margin-bottom: 8px; cursor: pointer; font-family: inherit; }
-.yp-secenek--aktif { border-color: #003a70; background: #f4f7fb; }
-.yp-secenek--pasif { opacity: .5; background: #f3f4f6; cursor: default; }
+.yp-secenek { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; background: #fff; border: 1.5px solid #e3e8ef; border-radius: 12px; padding: 12px; margin-bottom: 8px; cursor: pointer; font-family: inherit; }
+.yp-secenek--aktif { border-color: #073b70; background: #ffffff; }
+.yp-secenek--pasif { opacity: .5; background: #ffffff; cursor: default; }
 .yp-ikon { font-size: 22px; }
-.yp-metin b { display: block; font-size: 14px; color: #003a70; }
+.yp-metin b { display: block; font-size: 14px; color: #073b70; }
 .yp-metin small { font-size: 10.5px; color: #8a8f98; font-weight: 700; }
-.yp-rozet { margin-left: auto; font-size: 10px; font-weight: 900; color: #8a5a00; background: #fff6e0; border-radius: 99px; padding: 3px 8px; }
-.yp-bilgi { display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e6ec; border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; font-size: 13px; }
+.yp-rozet { margin-left: auto; font-size: 10px; font-weight: 900; color: #8a5a00; background: #faeeda; border-radius: 999px; padding: 3px 8px; }
+.yp-bilgi { display: flex; justify-content: space-between; align-items: center; border: 1px solid #e3e8ef; border-radius: 12px; padding: 10px 12px; margin-bottom: 6px; font-size: 13px; }
 .yp-bilgi em { font-style: normal; color: #8a8f98; font-size: 11px; font-weight: 800; }
-.yp-bilgi b { color: #003a70; }
-.yp-kapat { width: 100%; background: none; border: none; text-align: center; color: #556170; font-weight: 900; font-size: 13px; padding: 10px 6px 4px; cursor: pointer; font-family: inherit; }
+.yp-bilgi b { color: #073b70; }
+.yp-kapat { width: 100%; background: none; border: none; text-align: center; color: #5b6b7e; font-weight: 900; font-size: 13px; padding: 10px 6px 4px; cursor: pointer; font-family: inherit; }
 
 /* MADDE 5 / 7 (12.12.2026, Abdullah onayı) — Mesaj Ayarları tür seçimi işlem etiketleriyle aynı renk
    (NUM pembe, F.TEK yeşil, P.FAT turuncu, SİP mavi; dolu + beyaz yazı). Seçili tam renk + lacivert halka, diğerleri soluk.
    Yalnız Mesaj Ayarları (.ms-sayfa) — Sepet/Gönder tür seçimi bu dosyadan etkilenmez. */
-.ms-sayfa .tip-btn{ opacity:1 !important; border:0 !important; color:#fff !important; border-radius:10px !important; }
+.ms-sayfa .tip-btn{ opacity:1 !important; border:0 !important; color:#fff !important; border-radius:12px !important; }
 .ms-sayfa .tip-btn--numune{ background:#B51C70 !important; } .ms-sayfa .tip-btn--teklif{ background:#15803D !important; }
 .ms-sayfa .tip-btn--proforma{ background:#D9730B !important; } .ms-sayfa .tip-btn--siparis{ background:#1257C7 !important; }
 .ms-sayfa .tip-btn:not(.tip-btn--secili){ opacity:.45 !important; }

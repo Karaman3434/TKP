@@ -1,17 +1,17 @@
-/* bildirimler-style.css — TKP.11.11.26-14:20.1566 */
+/* bildirimler-style.css — TKP.12.12.26-21:03.1853 */
 .sayfa { padding: 4px 6px 16px; }
 
 .bildirim-bolum-baslik {
   font-size: 16px;
   font-weight: 900;
-  color: #003a70;
+  color: #073b70;
   margin: 18px 0 10px;
 }
 .bildirim-bolum-baslik:first-child { margin-top: 0; }
 
 .acik-surec-karti {
-  background: #f7f9fc;
-  border: 1px solid #d5dce6;
+  background: #ffffff;
+  border: 1px solid #e3e8ef;
   border-radius: 8px;
   padding: 7px 8px;
   margin-bottom: 10px;
@@ -19,7 +19,7 @@
 .beklemede-hatirlat-karti {
   background: #faeeda;
   border: 1px solid #b7601f;
-  border-left: 6px solid #854f0b;
+  border-left: 6px solid #825000;
   border-radius: 8px;
   padding: 7px 8px;
   margin-bottom: 10px;
@@ -42,19 +42,19 @@
 .acik-surec-musteri { font-size: 13.5px; font-weight: 500; color: #222222; }
 .acik-surec-musteri .cari-kod, .acik-surec-musteri .cari-ayrac, .acik-surec-musteri .cari-isim, .acik-surec-musteri .cari-sehir { font-size: 13px; font-weight: 400; letter-spacing: normal; }
 .acik-surec-musteri .cari-kod { color: #c0392b; }
-.acik-surec-musteri .cari-isim { color: #111827; font-weight: 400; }
+.acik-surec-musteri .cari-isim { color: #0f1b2d; font-weight: 400; }
 .acik-surec-seviye { font-size: 10px; font-weight: 500; }
-.acik-surec-detay { font-size: 12px; color: #556170; line-height: 1.35; }
+.acik-surec-detay { font-size: 12px; color: #5b6b7e; line-height: 1.35; }
 .acik-surec-buton-satir { display: flex; gap: 8px; margin-top: 10px; }
 .acik-surec-ilerlet-btn {
   flex: 1;
-  background: #003a70;
+  background: #073b70;
   color: #ffffff;
   border: none;
   padding: 12px;
   font-size: 13px;
   font-weight: 800;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
 }
 .acik-surec-sil-btn {
@@ -65,7 +65,7 @@
   padding: 12px;
   font-size: 13px;
   font-weight: 800;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
 }
 
@@ -75,9 +75,9 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  background: #f7f9fc;
-  border: 1px solid #d5dce6;
-  border-radius: 7px;
+  background: #ffffff;
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
   padding: 7px 8px;
   margin-bottom: 6px;
   font-size: 12.15px;
@@ -88,9 +88,9 @@
 }
 .as-kod { color: #c0392b; font-weight: 700; flex-shrink: 0; }
 .as-firma { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.as-sep { color: #b7bfc9; flex-shrink: 0; }
+.as-sep { color: #aab2bf; flex-shrink: 0; }
 .as-islem-no { flex-shrink: 0; }
-.as-gun { color: #5f6b7a; flex-shrink: 0; margin-left: auto; padding-left: 6px; font-size: 11px; }
+.as-gun { color: #5b6b7e; flex-shrink: 0; margin-left: auto; padding-left: 6px; font-size: 11px; }
 .as-ok { color: #9aa5b1; font-size: 13px; flex-shrink: 0; margin-left: 2px; }
 
 /* Tıklanabilir bilgi — programdaki TEK standart (23.09.2026): mavi renk,
@@ -98,7 +98,7 @@
    bilgi/sayfa/pencere açıldığı anlaşılsın diye — kart/buton DEĞİLDİR,
    onlara bu stil uygulanmaz. */
 .tiklanabilir-bilgi {
-  color: #003a70;
+  color: #073b70;
   font-weight: 700;
   text-decoration: underline;
   text-decoration-style: dotted;
@@ -117,17 +117,17 @@
   background: #fff; width: 100%; max-width: 480px;
   border-radius: 14px 14px 0 0; padding: 18px 16px;
 }
-.surec-detay-baslik { font-size: 15px; font-weight: 800; color: #1c2333; margin-bottom: 10px; }
+.surec-detay-baslik { font-size: 15px; font-weight: 800; color: #0f1b2d; margin-bottom: 10px; }
 .surec-detay-satir {
   display: flex; justify-content: space-between; align-items: center;
-  font-size: 13px; padding: 7px 0; border-bottom: 1px solid #eef0f3;
+  font-size: 13px; padding: 7px 0; border-bottom: 1px solid #e3e8ef;
 }
-.surec-detay-etiket { color: #6b7280; }
-.surec-detay-deger { font-weight: 700; color: #1c2333; }
+.surec-detay-etiket { color: #6b7684; }
+.surec-detay-deger { font-weight: 700; color: #0f1b2d; }
 /* KIRMIZI GRADYAN + ORTAK BOYUT/TAM OVAL KÖŞE (01.11.2026, Abdullah onayı). */
 .surec-detay-kapat {
   width: 100%; margin-top: 10px;
-  background: linear-gradient(180deg, #e0485c 0%, #c1121f 55%, #9c0d17 100%); color: #fff;
+  background: linear-gradient(180deg, #e0485c 0%, #c81e2a 55%, #9c0d17 100%); color: #fff;
   border: none; padding: 13px 4px; min-height: 44px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer;
   box-shadow: 0 3px 0 #7a0a12, 0 5px 12px rgba(120,10,15,.35), inset 0 1px 0 rgba(255,255,255,.35);
 }
@@ -148,7 +148,7 @@
 .ziyaret-hatirlat-musteri { font-size: 13.5px; font-weight: 500; color: #222222; }
 .ziyaret-hatirlat-musteri .cari-kod, .ziyaret-hatirlat-musteri .cari-ayrac, .ziyaret-hatirlat-musteri .cari-isim, .ziyaret-hatirlat-musteri .cari-sehir { font-size: 13px; font-weight: 400; letter-spacing: normal; }
 .ziyaret-hatirlat-musteri .cari-kod { color: #c0392b; }
-.ziyaret-hatirlat-musteri .cari-isim { color: #111827; font-weight: 400; }
+.ziyaret-hatirlat-musteri .cari-isim { color: #0f1b2d; font-weight: 400; }
 .ziyaret-hatirlat-gun { font-size: 12px; font-weight: 800; color: #b7601f; white-space: nowrap; }
 .ziyaret-hatirlat-sag { display: flex; align-items: center; gap: 6px; }
 .ziyaret-hatirlat-ok {

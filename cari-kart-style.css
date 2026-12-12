@@ -1,6 +1,6 @@
-/* cari-kart-style.css — TKP.11.12.26-14:24.1827 */
+/* cari-kart-style.css — TKP.12.12.26-21:03.1853 */
 .cari-baslik-serit {
-  background: #003a70;
+  background: #073b70;
   color: #ffffff;
   padding: 14px 16px;
   display: flex;
@@ -49,7 +49,7 @@
    buraya yanlışlıkla "düz zemin, kutu yok" kuralı yazılmıştı — onaylanan
    asıl "7. Belge" referansında (belge7-test.png) VADE/FATURA/KARGO
    kutucukları AÇIK GRİ ZEMİNLİ + LACİVERT ÇERÇEVELİ, köşeleri yuvarlak
-   kutular. Referans görselden ölçülen gerçek değerler: zemin #E7E9EE,
+   kutular. Referans görselden ölçülen gerçek değerler: zemin #e3e8ef,
    çerçeve 1.5px #073B70, köşe yarıçapı ~14px. Marka mavisi tek tona
    sabitlendi (#073B70 — bkz. belge-style.css --brand-primary; bu dosya her
    sayfada belge-style.css ile birlikte yüklenmediği için değişken yerine
@@ -64,7 +64,7 @@
    BİR KEZ DAHA ~%20 küçültüldü (dolgu 7.5px->3px, ölçülen toplam kutu
    yüksekliği 46px->37px) — yazı boyu yine AYNEN sabit kaldı. */
 .ozet-alan {
-  background: #E7E9EE;
+  background: #e3e8ef;
   border: 1.5px solid #073B70;
   border-radius: 14px;
   padding: 3px 10px;
@@ -81,7 +81,7 @@
    Renk artık dayatılmıyor — ikon komşu metninin rengini (currentColor) alır.
    RENK (28.10.2026, Abdullah onayı — "renk denemesi" turu, mockup üzerinden
    onaylandı): PRİM şeridiyle (belge-style.css .belge-prim-serit) BİREBİR
-   aynı yeşil — önceden #0a2f5c laciverttı, beğenilmedi. */
+   aynı yeşil — önceden #062d58 laciverttı, beğenilmedi. */
 .ozet-ikon { width: 17.5px; height: 17.5px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #16a085; }
 .ozet-ikon svg { width: 100%; height: 100%; display: block; }
 .ozet-metin { min-width: 0; width: 100%; }
@@ -90,7 +90,7 @@
   font-weight: var(--etiket-agirlik, 700);
   /* RENK (28.10.2026, Abdullah onayı — "renk denemesi" turu, mockup
      üzerinden onaylandı): PRİM şeridiyle (belge-style.css .belge-prim-serit)
-     BİREBİR aynı yeşil — önceden #073B70, sonra #0a2f5c (lacivert) idi,
+     BİREBİR aynı yeşil — önceden #073B70, sonra #062d58 (lacivert) idi,
      ikisi de beğenilmedi. */
   color: #16a085;
   letter-spacing: var(--etiket-harf-araligi, .2px);
@@ -98,7 +98,7 @@
 .ozet-deger {
   font-size: 13px;
   font-weight: 400;
-  color: #1a2733;
+  color: #1a2a3a;
   margin-top: 1px;
   overflow-wrap: break-word;
 }
@@ -131,7 +131,7 @@
    kural birbirine karışmış. */
 /* RENK (28.10.2026, Abdullah onayı — "renk denemesi" turu): PRİM şeridiyle
    (belge-style.css .belge-prim-serit) BİREBİR aynı yeşil — önceden #073B70,
-   sonra #0a2f5c (lacivert) idi, ikisi de beğenilmedi. */
+   sonra #062d58 (lacivert) idi, ikisi de beğenilmedi. */
 .ck-blok-etiket--fatura,
 .ck-blok-etiket--yetkili,
 .ck-blok-etiket--teslimat,
@@ -151,19 +151,19 @@
 .ck-isim-satir {
   background: none;
   border: none;
-  border-bottom: 1px solid #e1e6ea;
+  border-bottom: 1px solid #e3e8ef;
   padding: 0 0 6px 10px;
   margin-bottom: 6px;
   font-size: 14px;
   font-weight: 700;
-  color: #1a2733;
+  color: #1a2a3a;
 }
 /* İsim başındaki • işareti (07.10.2026) — etiket satırı sabit kalsın diye
    kalın noktayı ayrı bir elemanda tutuyoruz, metinle aynı hizada. */
-.ck-isim-nokta { margin-right: 2px; color: #1a2733; }
+.ck-isim-nokta { margin-right: 2px; color: #1a2a3a; }
 
 .ck-tiklanabilir-alan { cursor: pointer; }
-.ck-tiklanabilir-alan:active { background: #f4f6f9; }
+.ck-tiklanabilir-alan:active { background: #ffffff; }
 
 .bolum-eylem-grid {
   display: grid;
@@ -180,7 +180,7 @@
   cursor: pointer;
   text-align: center;
 }
-.bolum-eylem-btn--guncelle { background: #eaf2fc; color: #003a70; border: 1.5px solid #95bdf0;}
+.bolum-eylem-btn--guncelle { background: #e3e8ef; color: #073b70; border: 1.5px solid #95bdf0;}
 .bolum-eylem-btn--ekle { background: #eafaf0; color: #0e6b34; border: 1.5px solid #0e6b34;}
 .bolum-eylem-btn--sil { background: #fdeaea; color: #c0392b; border: 1.5px solid #c0392b;}
 .bolum-eylem-btn--kapat { background: #fdeaea; color: #c0392b; border: 1.5px solid #c0392b;}
@@ -200,7 +200,7 @@
   /* DÜZELTME (18.10.2026, Abdullah onayı): 1mm'nin yarısına düşürüldü —
      bkz. .ck-blok-etiket üstteki not. */
   margin-bottom: 0.5mm;
-  border-bottom: 1px solid #e1e6ea;
+  border-bottom: 1px solid #e3e8ef;
 }
 /* TEK ÇERÇEVE (18.10.2026, Abdullah onayı — "Sipariş Formu" v3 mockup):
    Fatura Adresi / Teslimat Adresi / Yetkili artık ayrı ayrı kutucuklar
@@ -227,7 +227,7 @@
 .ck-mini-input {
   width: 100%;
   border: 1px solid #cbd5e1;
-  border-radius: 5px;
+  border-radius: 4px;
   padding: 3px 4px;
   font-size: 10px;
   font-weight: 800;
@@ -295,7 +295,7 @@
   font-weight: 800;
   cursor: pointer;
 }
-.ck-duzenle-btn { background: #eaf2fc; color: #003a70; border: 1px solid #3569b8; }
+.ck-duzenle-btn { background: #e3e8ef; color: #073b70; border: 1px solid #3569b8; }
 .ck-kaydet-btn { background: #16a085; color: #fff; border: 1.5px solid #128770;}
 .ck-sil-btn { background: #fdeaea; color: #c0392b; border: 1px solid #c0392b; }
 
@@ -317,7 +317,7 @@
 .detay-bilgi-form-baslik {
   font-size: 15px;
   font-weight: 900;
-  color: #003a70;
+  color: #073b70;
   margin-bottom: 8px;
 }
 
@@ -361,7 +361,7 @@
   font-size: 11px;
   color: #c0392b;
   background: #fdeaea;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 8px 10px;
   margin: 8px 0 0;
   line-height: 1.4;
@@ -390,7 +390,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .ck-belge-tiklanabilir:active {
-  background: #fdf3d8;
+  background: #fff1d6;
 }
 .ck-belge-ok {
   font-size: 15px;
@@ -406,8 +406,8 @@
 /* ---------- Cari Kart v5 — çoklu kayıt, salt görüntüleme blokları ---------- */
 .ck-ozet-kaydet-btn {
   width: 100%;
-  background: #eaf2fc;
-  color: #003a70;
+  background: #e3e8ef;
+  color: #073b70;
   border: 1px solid #3569b8;
   border-radius: 8px;
   padding: 9px;
@@ -424,7 +424,7 @@
 }
 .ck-blok-sayac {
   background: rgba(0,0,0,0.08);
-  border-radius: 20px;
+  border-radius: 18px;
   padding: 1px 8px;
   font-size: 10px;
   font-weight: 900;
@@ -434,13 +434,13 @@
 .ck-kart {
   padding: 4px 0;
   font-size: 12.5px;
-  color: #1a2733;
+  color: #1a2a3a;
 }
-.ck-kart + .ck-kart { border-top: 1px solid #dde3ea; }
+.ck-kart + .ck-kart { border-top: 1px solid #e3e8ef; }
 .ck-kart--secilebilir + .ck-kart--secilebilir { border-top: none; }
-.ck-kart-bos { padding: 10px 12px; color: #8b95a1; font-style: italic; font-size: 12px; }
+.ck-kart-bos { padding: 10px 12px; color: #8a8f98; font-style: italic; font-size: 12px; }
 .ck-kart-ust { font-size: 13.5px; font-weight: 500; color: #1a2a3a; }
-.ck-kart-alt { font-size: 11.5px; color: #556170; margin-top: 3px; line-height: 1.4; white-space: pre-line; font-weight: 500; }
+.ck-kart-alt { font-size: 11.5px; color: #5b6b7e; margin-top: 3px; line-height: 1.4; white-space: pre-line; font-weight: 500; }
 
 /* ŞİRKET TELEFONU/E-POSTASI (01.10.2026, Abdullah'ın isteğiyle, mockup
    üzerinden onaylandı) — Fatura Adresi kutusunun altında küçük bir satır.
@@ -466,15 +466,15 @@
 .ck-kart-iletisim .ck-iletisim-parca:last-child { flex-shrink: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .ck-iletisim-parca {
   font-size: 11px; /* 11.5 -> 11: telefon + mail dar ekranda da AYNI satıra sığsın (05.11.2026) */
-  color: #556170;
+  color: #5b6b7e;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-.ck-iletisim-ayrac { color: #aab2bd; font-weight: 600; margin: 0 4px; }
+.ck-iletisim-ayrac { color: #aab2bf; font-weight: 600; margin: 0 4px; }
 /* Boy diğer tüm ikonlarla (.ozet-ikon, .ck-blok-etiket-ikon) birebir aynı:
-   17.5px. Renk komşu metnin rengini (currentColor, gri #556170) devralır. */
+   17.5px. Renk komşu metnin rengini (currentColor, gri #5b6b7e) devralır. */
 /* RENK (05.11.2026, Abdullah isteği): telefon/mail ikonları artık gri değil,
    FATURA ADRESİ/YETKİLİ/TESLİMAT ADRESİ etiketleriyle AYNI yeşil (#16a085). */
 .ck-kart-iletisim-ikon { width: 17.5px; height: 17.5px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #16a085; }
@@ -525,11 +525,11 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  background: #dbe6f2;
-  color: #0a2f5c;
+  background: #e3edfb;
+  color: #062d58;
   font-size: 11px;
   font-weight: 800;
-  border-radius: 20px;
+  border-radius: 18px;
   padding: 1px 8px 1px 7px;
   cursor: pointer;
   user-select: none;
@@ -571,7 +571,7 @@
 .ck-satir-metin { min-width: 0; flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
 /* BELGE ÖNİZLEME TASARIMI (05.11.2026): adres/başlık metni Belge Önizleme'deki .ck-kart ile aynı boy ve renk, sarar (kırpılmaz). */
 .ck-satir-etiket { font-size: 12.5px; font-weight: 700; color: #1a2a3a; }
-.ck-satir-detay { font-size: 12.5px; color: #1a2733; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; }
+.ck-satir-detay { font-size: 12.5px; color: #1a2a3a; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; }
 .ck-satir-metin .belge-yetkili-satir { padding-left: 0; }
 /* Cari Bilgi müşteri şeridi: Belge Önizleme gibi ortalı, uzun isim sarar */
 .ck-isim-sarmal .musteri-serit { align-items: center; justify-content: center; }
@@ -580,8 +580,8 @@
 
 /* "Yeni Bilgi Ekle" popup'ı — her kategori satırında Ekle/Sil/Düzenle */
 .yb-kategori-satir {
-  border: 1px solid #e8ecf1;
-  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 10px 12px;
   margin-bottom: 8px;
 }
@@ -597,15 +597,15 @@
   gap: 6px;
 }
 .yb-buton {
-  border-radius: 7px;
+  border-radius: 8px;
   padding: 9px 4px;
   font-size: 11.5px;
   font-weight: 800;
   cursor: pointer;
 }
-.yb-buton--ekle { background: #f0fdfa; color: #0e6b58; border: 1px solid #0e6b58; }
+.yb-buton--ekle { background: #eafaf0; color: #0e6b58; border: 1px solid #0e6b58; }
 .yb-buton--sil { background: #fdeaea; color: #c0392b; border: 1px solid #c0392b; }
-.yb-buton--duzenle { background: #eaf2fc; color: #003a70; border: 1px solid #3569b8; }
+.yb-buton--duzenle { background: #e3e8ef; color: #073b70; border: 1px solid #3569b8; }
 
 /* overlay / popup — artık ALTTAN değil, sabit üst şeridin (logo+nav) HEMEN
    ALTINDAN, kenardan kenara (tam genişlik) açılır. Bu, programın TÜM
@@ -627,14 +627,14 @@
   max-height: 100%;
   overflow-y: auto;
 }
-.sheet-baslik { font-size: 15px; font-weight: 900; color: #003a70; margin-bottom: 4px; }
+.sheet-baslik { font-size: 15px; font-weight: 900; color: #073b70; margin-bottom: 4px; }
 .sheet-alt { font-size: 12px; color: #6b7684; margin-bottom: 8px; }
 
 .sheet-secenek {
   width: 100%; text-align: left;
-  background: #f8fafc;
-  border: 1px solid #e8ecf1;
-  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 13px 14px;
   font-size: 13.5px;
   font-weight: 800;
@@ -653,8 +653,8 @@
    seçim penceresiyle birlikte kullanılır). */
 .form-foto-doldur-btn {
   width: 100%;
-  background: #eaf2fc;
-  color: #003a70;
+  background: #e3e8ef;
+  color: #073b70;
   border: 1.5px solid #95bdf0;
   border-radius: 8px;
   padding: 12px;
@@ -692,9 +692,9 @@
 
 .picker-item {
   width: 100%; text-align: left;
-  background: #f8fafc;
-  border: 1px solid #e8ecf1;
-  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 12px 13px;
   margin-bottom: 8px;
   cursor: pointer;
@@ -718,24 +718,24 @@
 /* ---------- Cari Kart v6 — akordiyon "Bilgiyi Düzenle" ekranı ---------- */
 .akordiyon-baslik {
   display: flex; align-items: center; justify-content: space-between;
-  border: 1px solid #e2e6ec; border-radius: 10px; padding: 12px 14px;
+  border: 1px solid #e3e8ef; border-radius: 12px; padding: 12px 14px;
   margin-bottom: 8px; cursor: pointer; background: #fff;
 }
-.akordiyon-baslik--acik { border-radius: 10px 10px 0 0; margin-bottom: 0; }
+.akordiyon-baslik--acik { border-radius: 12px 12px 0 0; margin-bottom: 0; }
 .akordiyon-baslik-metin { font-size: 13px; font-weight: 900; color: #1a2a3a; }
 .akordiyon-ok { font-size: 14px; color: #9aa5b1; }
 .akordiyon-govde {
-  border: 1px solid #e2e6ec; border-top: none; border-radius: 0 0 10px 10px;
-  margin-bottom: 8px; padding: 12px 14px; background: #f8fafc;
+  border: 1px solid #e3e8ef; border-top: none; border-radius: 0 0 12px 12px;
+  margin-bottom: 8px; padding: 12px 14px; background: #ffffff;
 }
 .akordiyon-govde-icerik { margin-bottom: 12px; }
-.akordiyon-govde-icerik .satir { font-size: 11.5px; color: #556170; margin-bottom: 4px; line-height: 1.4; }
+.akordiyon-govde-icerik .satir { font-size: 11.5px; color: #5b6b7e; margin-bottom: 4px; line-height: 1.4; }
 .akordiyon-govde-icerik .satir b { color: #1a2a3a; }
 .akordiyon-govde-icerik .satir-bos { font-size: 11.5px; color: #9aa5b1; font-style: italic; }
 .akordiyon-buton-satir { display: flex; gap: 6px; }
-.akordiyon-buton { flex: 1; border-radius: 7px; padding: 9px 4px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
-.akordiyon-buton--ekle { background: #f0fdfa; color: #0e6b58; border: 1px solid #0e6b58; }
-.akordiyon-buton--duzenle { background: #eaf2fc; color: #003a70; border: 1px solid #3569b8; }
+.akordiyon-buton { flex: 1; border-radius: 8px; padding: 9px 4px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+.akordiyon-buton--ekle { background: #eafaf0; color: #0e6b58; border: 1px solid #0e6b58; }
+.akordiyon-buton--duzenle { background: #e3e8ef; color: #073b70; border: 1px solid #3569b8; }
 .akordiyon-buton--sil { background: #fdeaea; color: #c0392b; border: 1px solid #c0392b; }
 
 /* CARİ KART EKLE/DÜZENLE FORMU %30 GENİŞ (09.11.2026, Abdullah'ın isteği —
@@ -764,7 +764,7 @@
 .musteri-kod-serit__etiket {
   font-size: 12px;
   font-weight: 700;
-  color: #475569;
+  color: #475467;
   letter-spacing: .02em;
 }
 .musteri-kod-serit__kod {
@@ -774,28 +774,28 @@
 }
 .musteri-kod-serit__not {
   font-size: 11px;
-  color: #64748b;
+  color: #5b6b7e;
 }
 
 /* Ortak i bilgi tuşu ve açılır menü — Belge Önizleme standardı. */
-.ck-ust-bilgi { background:linear-gradient(180deg,#f28a0a 0%,#df7108 55%,#b95705 100%); color:#fff; }
+.ck-ust-bilgi { background:linear-gradient(180deg,#e8820c 0%,#d9730b 55%,#b45a00 100%); color:#fff; }
 .ck-ust-bilgi { flex-shrink:0; }
 .ck-ust-bilgi svg { width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
 .ck-ust-bilgi.ub-bilgi-secili { outline:3px solid #0ea5a4; outline-offset:1px; }
 .ck-bilgi-menu-zemin { position:fixed; inset:0; z-index:10020; background:transparent; }
 .ck-bilgi-menu-zemin[hidden] { display:none !important; }
 .ck-bilgi-menu { position:fixed; width:min(300px,calc(100vw - 16px)); padding:7px; background:#fff; border:1.5px solid #cbd5e1; border-radius:12px; box-shadow:0 8px 24px rgba(15,23,42,.22); }
-.ck-bilgi-menu::before { content:""; position:absolute; top:-9px; left:var(--ck-bilgi-ok-x,50%); width:16px; height:16px; transform:translateX(-50%) rotate(45deg); background:#fff; border-top:1.5px solid #cbd5e1; border-left:1.5px solid #cbd5e1; border-radius:2px 0 0 0; }
-.ck-bilgi-menu-oge { width:100%; min-height:58px; display:flex; align-items:center; gap:10px; padding:9px 10px; border:0; border-radius:8px; background:#fff; color:#263548; text-align:left; cursor:pointer; font:inherit; }
-.ck-bilgi-menu-oge + .ck-bilgi-menu-oge { border-top:1px solid #e8edf3; }
-.ck-bilgi-menu-oge:active { background:#f1f5f9; }
+.ck-bilgi-menu::before { content:""; position:absolute; top:-9px; left:var(--ck-bilgi-ok-x,50%); width:16px; height:16px; transform:translateX(-50%) rotate(45deg); background:#fff; border-top:1.5px solid #cbd5e1; border-left:1.5px solid #cbd5e1; border-radius:4px 0 0 0; }
+.ck-bilgi-menu-oge { width:100%; min-height:58px; display:flex; align-items:center; gap:10px; padding:9px 10px; border:0; border-radius:8px; background:#fff; color:#25354a; text-align:left; cursor:pointer; font:inherit; }
+.ck-bilgi-menu-oge + .ck-bilgi-menu-oge { border-top:1px solid #e3e8ef; }
+.ck-bilgi-menu-oge:active { background:#ffffff; }
 .ck-bilgi-menu-ikon { width:34px; height:34px; flex:0 0 34px; display:grid; place-items:center; border-radius:8px; font-size:19px; font-weight:800; }
-.ck-bilgi-menu-ikon--cari { color:#0d3d8c; background:#e8effb; }
-.ck-bilgi-menu-ikon--islem { color:#137a70; background:#e6f5f2; }
+.ck-bilgi-menu-ikon--cari { color:#0d3d8c; background:#e3e8ef; }
+.ck-bilgi-menu-ikon--islem { color:#137a70; background:#eafaf0; }
 .ck-bilgi-menu-metin { min-width:0; flex:1; display:flex; flex-direction:column; gap:3px; }
 .ck-bilgi-menu-metin strong { font-size:13px; font-weight:800; }
-.ck-bilgi-menu-metin small { font-size:11px; color:#718096; line-height:1.25; }
-.ck-bilgi-menu-ok { color:#64748b; font-size:22px; font-weight:700; }
+.ck-bilgi-menu-metin small { font-size:11px; color:#7a8699; line-height:1.25; }
+.ck-bilgi-menu-ok { color:#5b6b7e; font-size:22px; font-weight:700; }
 /* NOT paneli, adres/yetkili çerçevesinden bağımsız tutulur. */
 .belge-not-cerceve {
   border: 1.5px solid #073B70;
@@ -810,8 +810,8 @@
 .belge-not-cerceve{padding:3px 8px!important;margin:4px 0 6px!important;}
 .belge-not-satir{display:flex;align-items:flex-start;gap:7px;padding:0;margin:0;}
 .belge-not-satir+.belge-not-satir{margin-top:3px;}
-.belge-not-etiket{flex:0 0 auto;color:#dc2626;font-weight:900;font-size:12px;line-height:1.4;}
-.belge-not-metin{flex:1;min-width:0;font-size:12px;line-height:1.4;color:#1a2733;white-space:pre-line;overflow-wrap:anywhere;}
+.belge-not-etiket{flex:0 0 auto;color:#d62828;font-weight:900;font-size:12px;line-height:1.4;}
+.belge-not-metin{flex:1;min-width:0;font-size:12px;line-height:1.4;color:#1a2a3a;white-space:pre-line;overflow-wrap:anywhere;}
 
 /* ============================================================================================================
    CARİ KART PENCERESİ (02.12.2026, Abdullah'ın fotoğraflı tasarımı) — sınıflar .ckp-* (eski .ck-* kuralları kullanılmıyor)
@@ -819,21 +819,21 @@
    ============================================================================================================ */
 .mp-win .ckp-govde{padding:8px 8px 10px}
 .ckp-musteri{display:flex;align-items:center;gap:10px;border:1.5px solid #1257c7;border-radius:14px;background:#fff;padding:8px 10px;margin:0 0 8px}
-.ckp-kod{flex:none;background:#c8202a;border:1.5px solid #9d1820;color:#fff;border-radius:12px;padding:6px 11px;font-weight:800;font-size:17px;line-height:1.1;white-space:nowrap}
-.ckp-mayrac{flex:none;width:2px;align-self:stretch;background:#aab6c6;border-radius:1px}
+.ckp-kod{flex:none;background:#c81e2a;border:1.5px solid #9c0d17;color:#fff;border-radius:12px;padding:6px 11px;font-weight:800;font-size:17px;line-height:1.1;white-space:nowrap}
+.ckp-mayrac{flex:none;width:2px;align-self:stretch;background:#aab2bf;border-radius:4px}
 .ckp-isim{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .ckp-ad{font-size:18px;font-weight:800;color:#0c2f66;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
-.ckp-yer{display:flex;align-items:center;gap:4px;color:#c8202a;font-weight:800;font-size:14px;line-height:1.2}
+.ckp-yer{display:flex;align-items:center;gap:4px;color:#c81e2a;font-weight:800;font-size:14px;line-height:1.2}
 .ckp-yer-ik{flex:none;width:16px;height:16px;display:block}
 
 .ckp-kosul{display:grid;grid-template-columns:1.15fr .85fr 1.1fr;gap:6px;border:1.5px solid #1257c7;border-radius:14px;padding:6px;margin:0 0 8px}
 /* ENGOMO-ABAS KODU satırı (10.12.2026, Abdullah'ın isteği) — kod kayıtlıysa VADE/FATURA/KARGO kutularının altında, salt okunur */
-.ckp-eak{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 8px;padding:6px 12px;border:1.5px solid #6d4bc3;border-radius:12px;background:#f1ecfc}
+.ckp-eak{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 8px;padding:6px 12px;border:1.5px solid #6d4bc3;border-radius:12px;background:#f6f0fd}
 .ckp-eak-et{font-size:12px;font-weight:800;letter-spacing:.3px;color:#4b2fa0;white-space:nowrap}
 .ckp-eak-de{font-size:17px;font-weight:900;color:#1b1b2f;letter-spacing:.4px;white-space:nowrap}
-.ckp-kt{display:flex;align-items:center;gap:6px;min-width:0;border:1.5px solid;border-radius:10px;padding:6px 6px;color:#fff}
-.ckp-kt--vade{background:#1257c7;border-color:#0b3d91}
-.ckp-kt--fatura{background:#169a4c;border-color:#0f7a3a}
+.ckp-kt{display:flex;align-items:center;gap:6px;min-width:0;border:1.5px solid;border-radius:12px;padding:6px 6px;color:#fff}
+.ckp-kt--vade{background:#1257c7;border-color:#0d3d8c}
+.ckp-kt--fatura{background:#169a4c;border-color:#15803d}
 .ckp-kt--kargo{background:#e8820c;border-color:#b8650a}
 .ckp-kt-ik{flex:none;width:22px;height:22px;display:block}
 .ckp-kt-ayrac{flex:none;width:1px;align-self:stretch;background:rgba(255,255,255,.6)}
@@ -843,66 +843,66 @@
 .ckp-kt-de--uzun{font-size:14px}
 
 .ckp-kart{border:1.5px solid #1257c7;border-radius:12px;background:#fff;margin:0 0 8px;overflow:hidden}
-.ckp-kart--teslimat{border-color:#c8202a}
+.ckp-kart--teslimat{border-color:#c81e2a}
 .ckp-kart--fatura{border-left-width:5px}
-.ckp-kart--not{border-color:#d4a800;background:#fff8d6}
+.ckp-kart--not{border-color:#d4a800;background:#fff8dc}
 .ckp-bas{display:flex;align-items:center;gap:8px;padding:7px 8px;background:#e3edfb}
-.ckp-kart--teslimat .ckp-bas{background:#fde5e5}
+.ckp-kart--teslimat .ckp-bas{background:#fdeaea}
 .ckp-kart--not .ckp-bas{background:#fbe79a}
 .ckp-bas-ik{flex:none;width:24px;height:24px;display:block;color:#1257c7}
-.ckp-kart--teslimat .ckp-bas-ik{color:#c8202a}
+.ckp-kart--teslimat .ckp-bas-ik{color:#c81e2a}
 .ckp-kart--not .ckp-bas-ik{color:#3a2f00}
 .ckp-bas-ad{flex:1;min-width:0;font-size:16px;font-weight:800;color:#0c2f66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ckp-kart--teslimat .ckp-bas-ad{color:#c8202a}
-.ckp-kart--not .ckp-bas-ad{color:#111827}
-.ckp-top{flex:none;border-radius:999px;border:1.5px solid #0b3d91;background:#1257c7;color:#fff;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
-.ckp-kart--teslimat .ckp-top{background:#c8202a;border-color:#9d1820}
-.ckp-ikbtn{flex:none;width:34px;height:34px;padding:6px;box-sizing:border-box;border:1.5px solid #b8c9df;border-radius:9px;background:#fff;color:#0c2f66;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:block}
-.ckp-kart--teslimat .ckp-ikbtn{border-color:#e6a0a5;color:#c8202a}
+.ckp-kart--teslimat .ckp-bas-ad{color:#c81e2a}
+.ckp-kart--not .ckp-bas-ad{color:#0f1b2d}
+.ckp-top{flex:none;border-radius:999px;border:1.5px solid #0d3d8c;background:#1257c7;color:#fff;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.ckp-kart--teslimat .ckp-top{background:#c81e2a;border-color:#9c0d17}
+.ckp-ikbtn{flex:none;width:34px;height:34px;padding:6px;box-sizing:border-box;border:1.5px solid #b8c9df;border-radius:8px;background:#fff;color:#0c2f66;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:block}
+.ckp-kart--teslimat .ckp-ikbtn{border-color:#e6a0a5;color:#c81e2a}
 .ckp-kart--not .ckp-ikbtn{border-color:#d4a800;color:#3a2f00}
 .ckp-ikbtn:active{opacity:.7}
 
-.ckp-adres{padding:9px 10px;font-size:14.5px;font-weight:600;color:#111827;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.ckp-adres{padding:9px 10px;font-size:14.5px;font-weight:600;color:#0f1b2d;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .ckp-adres.ckp-detay{white-space:normal;word-break:break-word}
 .ckp-firma-il{padding:0 10px 8px}
-.ckp-bos{padding:10px;font-size:14px;color:#556170}
+.ckp-bos{padding:10px;font-size:14px;color:#5b6b7e}
 
-.ckp-satir{display:flex;align-items:center;gap:8px;min-height:54px;padding:7px 8px;border-top:1px solid #dfe6f1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ckp-satir{display:flex;align-items:center;gap:8px;min-height:54px;padding:7px 8px;border-top:1px solid #e3e8ef;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ckp-satir:first-child{border-top:0}
-.ckp-satir:active{background:#f1f6fd}
+.ckp-satir:active{background:#e3e8ef}
 .ckp-no{flex:none;width:26px;height:26px;border-radius:50%;background:#7b8794;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .ckp-no--mavi{background:#1257c7}
-.ckp-no--kirmizi{background:#c8202a}
+.ckp-no--kirmizi{background:#c81e2a}
 .ckp-satir-ik{flex:none;width:22px;height:22px;display:block;color:#1257c7}
-.ckp-satir-ik--kirmizi{color:#c8202a}
+.ckp-satir-ik--kirmizi{color:#c81e2a}
 .ckp-metin{flex:1;min-width:0}
-.ckp-baslik{font-size:15.5px;font-weight:800;color:#111827;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ckp-baslik{font-size:15.5px;font-weight:800;color:#0f1b2d;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ckp-gorev{font-size:13px;font-weight:600;color:#667085}
-.ckp-alt{font-size:13.5px;font-weight:500;color:#1f2937;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.ckp-alt{font-size:13.5px;font-weight:500;color:#1a2a3a;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
 .ckp-detay .ckp-baslik,.ckp-detay .ckp-alt{white-space:normal;word-break:break-word}
 .ckp-sag{flex:none}
-.ckp-btn{display:block;min-width:56px;text-align:center;border:1.5px solid #9fb1c9;background:#eef2f8;color:#0c2f66;border-radius:9px;font-size:14px;font-weight:800;padding:6px 10px}
-.ckp-aktif{display:block;min-width:56px;text-align:center;border:1.5px solid #0f7a3a;background:#169a4c;color:#fff;border-radius:9px;font-size:13px;font-weight:800;padding:6px 8px;white-space:nowrap}
-.ckp-aktif--hafif{background:#e4f6ea;color:#0f7a3a}
+.ckp-btn{display:block;min-width:56px;text-align:center;border:1.5px solid #9fb1c9;background:#e3e8ef;color:#0c2f66;border-radius:8px;font-size:14px;font-weight:800;padding:6px 10px}
+.ckp-aktif{display:block;min-width:56px;text-align:center;border:1.5px solid #15803d;background:#169a4c;color:#fff;border-radius:8px;font-size:13px;font-weight:800;padding:6px 8px;white-space:nowrap}
+.ckp-aktif--hafif{background:#eafaf0;color:#15803d}
 
-.ckp-iletisim{display:flex;flex-wrap:wrap;align-items:center;gap:1px 6px;font-size:13.5px;font-weight:500;color:#1f2937;line-height:1.3;margin-top:1px}
+.ckp-iletisim{display:flex;flex-wrap:wrap;align-items:center;gap:1px 6px;font-size:13.5px;font-weight:500;color:#1a2a3a;line-height:1.3;margin-top:1px}
 .ckp-il{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
 .ckp-il-ik{flex:none;width:15px;height:15px;display:block;color:#1257c7}
-.ckp-il-ayrac{color:#9aa6b5;font-weight:400}
+.ckp-il-ayrac{color:#9aa5b1;font-weight:400}
 
-.ckp-alt-sira{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-top:1px solid #dfe6f1}
+.ckp-alt-sira{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-top:1px solid #e3e8ef}
 .ckp-ekle,.ckp-daha{display:inline-flex;align-items:center;gap:6px;min-height:34px;font-family:inherit;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ckp-ekle{border:0;background:transparent;color:#0c3f9e;font-size:14.5px;padding:0}
 .ckp-ekle-ik{width:28px;height:28px;padding:5px;box-sizing:border-box;border:1.5px solid #b8c9df;border-radius:50%;background:#fff;display:block}
-.ckp-kart--teslimat .ckp-ekle{color:#c8202a}
+.ckp-kart--teslimat .ckp-ekle{color:#c81e2a}
 .ckp-kart--teslimat .ckp-ekle-ik{border-color:#e6a0a5}
-.ckp-daha{border:1.5px solid #b8c9df;border-radius:9px;background:#f4f7fc;color:#0c2f66;font-size:13.5px;padding:0 10px}
+.ckp-daha{border:1.5px solid #b8c9df;border-radius:8px;background:#ffffff;color:#0c2f66;font-size:13.5px;padding:0 10px}
 .ckp-daha-ik{width:16px;height:16px;display:block}
 
 .ckp-not{padding:8px 10px;border-top:1px solid #ecd36a}
 .ckp-not:first-child{border-top:0}
 .ckp-not .ckp-baslik{white-space:normal}
-.ckp-not-metin{font-size:14px;font-weight:500;color:#1f2937;line-height:1.35;white-space:pre-line;overflow-wrap:anywhere}
+.ckp-not-metin{font-size:14px;font-weight:500;color:#1a2a3a;line-height:1.35;white-space:pre-line;overflow-wrap:anywhere}
 .ckp-not--bos{color:#6b5d1a;font-size:13.5px;min-height:34px}
 
 @media (max-width:400px){

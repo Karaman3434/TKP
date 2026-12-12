@@ -1,5 +1,5 @@
 /*
-  home-b-tasarim.css — TKP.10.12.26-21:48.1820
+  home-b-tasarim.css — TKP.12.12.26-21:03.1853
   04.12.2026 (Abdullah onayı — mockup B): YALNIZ görünüm. Üç bölüm:
    1) Tarih + EUR/USD kur paneli → artık tarih-panel-ortak.css (Ana Sayfa + Sepet ortak)
    2) Bugün / işlem / sipariş / temas şeridi (çizgi ikonlu, yuvarlak renkli ikon)
@@ -16,15 +16,15 @@ main.as-sayfa .ht-ozet {
   height:53px; box-sizing:border-box; margin-bottom:1mm; /* 04.12.2026: yükseklik +%15 (46→53 px), tarih panelinin altında */
   display:grid !important; grid-template-columns:1.05fr 1fr 1fr 1fr !important;
   align-items:stretch; gap:4px !important; padding:4px !important;
-  background:#fff !important; border:1px solid #D6E0EC !important; border-radius:16px !important;
+  background:#fff !important; border:1px solid #cbd5e1 !important; border-radius:18px !important;
   box-shadow:0 2px 10px rgba(11,49,95,.07) !important;
   font-size:12.5px !important;
 }
 main.as-sayfa .ht-ozet[hidden] { display:none !important; }
 main.as-sayfa .ht-ozet > * {
   display:flex !important; align-items:center; justify-content:center; gap:5px !important;
-  border-radius:11px !important; padding:7px 2px !important;
-  font-size:12.5px !important; font-weight:700 !important; color:#0B315F !important;
+  border-radius:12px !important; padding:7px 2px !important;
+  font-size:12.5px !important; font-weight:700 !important; color:#062d58 !important;
   white-space:nowrap; min-width:0;
   background:transparent !important; border:0 !important;
 }
@@ -32,7 +32,7 @@ main.as-sayfa .ht-ozet .ht-ozet-bugun {
   background:#0879D8 !important; color:#fff !important;
   box-shadow:0 3px 8px rgba(8,121,216,.4) !important;
 }
-main.as-sayfa .ht-ozet .ht-ozet-oge { color:#0B315F !important; }
+main.as-sayfa .ht-ozet .ht-ozet-oge { color:#062d58 !important; }
 main.as-sayfa .ht-ozet .ht-ozet-oge i {
   display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
   width:24px; height:24px; margin:0 !important; border-radius:50%;

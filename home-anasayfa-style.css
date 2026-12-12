@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.08.12.26-18:51.1790 */
+/* home-anasayfa-style.css — TKP.12.12.26-21:03.1853 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -62,7 +62,7 @@
   align-items: stretch;
   gap: 8px;
   width: 100%;
-  border: 1.5px solid #a9bbd4;
+  border: 1.5px solid #9fb1c9;
   border-radius: 14px;
   padding: 6px;
   box-sizing: border-box;
@@ -80,7 +80,7 @@
   flex: 1 1 33.333%;
   width: auto;
   height: 48px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--renk-kirmizi);
   border: none;
   display: flex;
@@ -101,7 +101,7 @@
   width: 20px;
   height: 4px;
   background: #ffffff;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 .as-menu-btn-etiket {
   font-size: 15px;
@@ -129,7 +129,7 @@
   width: 100%;
   object-fit: contain;
   object-position: center;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 /* ---------- Tarih + İş günü kaldı + EUR kur satırı (06.10.2026,
@@ -202,7 +202,7 @@
 .as-isgunu-panel {
   flex: 1;
   min-width: 0;
-  background: #e7f0ff; /* 11.11.2026: kalan iş günü = mavi (takvimde kalan günler de mavi) */
+  background: #e3edfb; /* 11.11.2026: kalan iş günü = mavi (takvimde kalan günler de mavi) */
   border: 1.5px solid var(--renk-mavi);
   border-radius: 14px;
   padding: 8px 8px;
@@ -233,7 +233,7 @@
 .as-hedef-blok { padding: 0; box-sizing: border-box; } /* 05.11.2026: boşluklar -1mm; 09.11.2026: altı 10px (Bugün satış/prim kutuları artık kartın ÜSTÜNDE, alttaki boşluk eskisi gibi kalsın) */
 .as-hedef-kart {
   background: #0c2f66;
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 12.2px; /* 05.11.2026: -1mm */
   color: #ffffff;
   box-sizing: border-box;
@@ -256,7 +256,7 @@
   font-weight: 600;
   background: rgba(255,255,255,.14);
   padding: 3px 10px;
-  border-radius: 99px;
+  border-radius: 999px;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -278,11 +278,11 @@
 .as-hedef-bar-track {
   height: 6px;
   background: rgba(255,255,255,.16);
-  border-radius: 99px;
+  border-radius: 999px;
   overflow: hidden;
   margin-top: 4.2px; /* 05.11.2026: -1mm */
 }
-.as-hedef-bar-dolu { height: 100%; background: var(--renk-sari); border-radius: 99px; width: 0%; }
+.as-hedef-bar-dolu { height: 100%; background: var(--renk-sari); border-radius: 999px; width: 0%; }
 
 .as-prim-etiket { font-size: 13px; opacity: .65; }
 .as-prim-birim { font-size: 22px; font-weight: 700; letter-spacing: .5px; color: #ffffff; opacity: .6; }
@@ -310,7 +310,7 @@
 .as-kart-deger { font-size: 22px; font-weight: 700; color: #ffffff; margin-top: 6px; text-align: center; }
 
 .as-kart--satis { background: var(--renk-mavi); }
-.as-kart--satis .as-kart-etiket { color: #cfe0fb; }
+.as-kart--satis .as-kart-etiket { color: #c9d8f5; }
 
 .as-kart--prim { background: var(--renk-yesil); }
 .as-kart--prim .as-kart-etiket, .as-kart--prim .as-kart-deger { color: #0c2f66; } /* açık yeşil zeminde okunurluk */
@@ -318,8 +318,8 @@
 /* ---------- Bugüne bakış (Takip gerekiyor + Günün özeti) ---------- */
 .as-liste-blok { padding: 0 0 6.2px; box-sizing: border-box; } /* 05.11.2026: -1mm */
 .as-liste-panel {
-  background: #f6f7f9;
-  border-radius: 16px;
+  background: #ffffff;
+  border-radius: 18px;
   padding: 8.2px; /* 05.11.2026: -1mm */
   box-sizing: border-box;
 }
@@ -341,18 +341,18 @@
 .as-liste-ikon-kutu {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
-.as-liste-satir--uyari .as-liste-ikon-kutu { background: #fdecea; }
+.as-liste-satir--uyari .as-liste-ikon-kutu { background: #fdeaea; }
 .as-liste-ikon { font-size: 17px; }
 .as-liste-metin { flex: 1; min-width: 0; }
 .as-liste-metin-baslik { display: block; font-size: 14px; font-weight: 700; color: #1c2430; }
-.as-liste-metin-alt { display: block; font-size: 12px; color: #6b7280; margin-top: 1px; }
-.as-liste-ok { font-size: 16px; color: #b0b6c0; flex-shrink: 0; }
+.as-liste-metin-alt { display: block; font-size: 12px; color: #6b7684; margin-top: 1px; }
+.as-liste-ok { font-size: 16px; color: #aab2bf; flex-shrink: 0; }
 
 /* ---------- Alt: ürün görseli (kenardan kenara) ---------- */
 /* 30.09.2026: görselin altındaki İş Takip logo küpleri kalıcı olarak
@@ -419,7 +419,7 @@ body.as-drawer-kilit { overflow: hidden; }
 
 .as-drawer-profil {
   margin: 4px 12px 10px;
-  background: #153a72;
+  background: #073b70;
   border-radius: 12px;
   padding: 10px 12px;
   display: flex;
@@ -440,8 +440,8 @@ body.as-drawer-kilit { overflow: hidden; }
 }
 .as-drawer-isim-blok { flex: 1; min-width: 0; }
 .as-drawer-isim { color: #ffffff; font-size: 12px; font-weight: 800; }
-.as-drawer-eposta { color: #a9c3e8; font-size: 9.5px; margin-top: 1px; word-break: break-all; }
-.as-drawer-ok { color: #a9c3e8; font-size: 15px; flex-shrink: 0; }
+.as-drawer-eposta { color: #9db9dc; font-size: 9.5px; margin-top: 1px; word-break: break-all; }
+.as-drawer-ok { color: #9db9dc; font-size: 15px; flex-shrink: 0; }
 
 /* KULLANICI ADI — drawer "Hesabım" satırı (03.10.2026, Abdullah'ın isteğiyle) */
 .as-drawer-kullanici-satir { display: flex; align-items: center; gap: 6px; }
@@ -452,7 +452,7 @@ body.as-drawer-kilit { overflow: hidden; }
   color: #fff;
   width: 20px;
   height: 20px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 10px;
   flex-shrink: 0;
   padding: 0;
@@ -468,7 +468,7 @@ body.as-drawer-kilit { overflow: hidden; }
 .as-drawer-anasayfa {
   margin: 0 12px 6px;
   background: var(--renk-mavi);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 10px 10px;
   display: flex;
   align-items: center;
@@ -497,7 +497,7 @@ body.as-drawer-kilit { overflow: hidden; }
 }
 .as-drawer-oge:active { background: rgba(255,255,255,.08); }
 .as-drawer-oge--buton { background: none; border: none; width: 100%; text-align: left; font-family: inherit; cursor: pointer; }
-.as-drawer-oge--buton.as-drawer-oge--acik { background: rgba(255,255,255,.1); border-radius: 6px; }
+.as-drawer-oge--buton.as-drawer-oge--acik { background: rgba(255,255,255,.1); border-radius: 8px; }
 .as-drawer-ikon { font-size: 24.6px; width: 29px; text-align: center; flex-shrink: 0;  transform: scale(1.15); }  /* 11.11.2026 (Abdullah): menü sekme logoları +%15 — transform ile; satır/çekmece boyutu DEĞİŞMEZ */  /* 08.11.2026: menü logoları +%20 (20.5px / 24px idi) */ /* 11.10.2026: +%20 büyütüldü (Abdullah'ın isteğiyle) */
 .as-drawer-oge .as-drawer-etiket { flex: 1; }
 .as-drawer-oge .as-drawer-ok { color: #6b83ab; font-size: 14px; flex-shrink: 0; }
@@ -539,11 +539,11 @@ body.as-drawer-kilit { overflow: hidden; }
 .as-drawer-altmenu-baslik {
   font-size: 11px;
   font-weight: 800;
-  color: #8b95a1;
+  color: #8a8f98;
   text-transform: uppercase;
   letter-spacing: .4px;
   padding: 4px 16px 8px;
-  border-bottom: 1px solid #eef1f5;
+  border-bottom: 1px solid #e3e8ef;
   margin-bottom: 4px;
 }
 .as-drawer-altmenu-oge {
@@ -556,11 +556,11 @@ body.as-drawer-kilit { overflow: hidden; }
   font-size: 14px;
   font-weight: 600;
 }
-.as-drawer-altmenu-oge:active { background: #f1f3f7; }
+.as-drawer-altmenu-oge:active { background: #ffffff; }
 .as-drawer-altmenu-oge-ikon { font-size: 17px; width: 20px; text-align: center; flex-shrink: 0; }
 /* "Yeni Müşteri" yeşil vurgu (03.10.2026, Abdullah'ın isteğiyle). */
 .as-drawer-altmenu-oge--yesil { background: #eafaf0; }
-.as-drawer-altmenu-oge--yesil:active { background: #d7f3e2; }
+.as-drawer-altmenu-oge--yesil:active { background: #ddf5e8; }
 .as-drawer-altmenu-oge--yesil span:last-child { color: #0e6b34; font-weight: 800; }
 
 .as-drawer-versiyon {
@@ -589,7 +589,7 @@ body.as-drawer-kilit { overflow: hidden; }
   background: var(--renk-kirmizi);
   border: none;
   color: #ffffff;
-  border-radius: 10px;
+  border-radius: 12px;
   margin: 6px 12px 14px;
   padding: 12px 14px;
   font-size: 15px;   /* 08.11.2026: +%20 (12.5px idi) */
@@ -664,7 +664,7 @@ body.as-drawer-kilit { overflow: hidden; }
 .as-tak-btn {
   width: 100%; height: 46px; box-sizing: border-box;
   display: flex; align-items: center; justify-content: center; gap: 10px;
-  background: #e0700f; color: #fff; border: 1.5px solid #b85a0a; border-radius: 14px;
+  background: #d9730b; color: #fff; border: 1.5px solid #b45a00; border-radius: 14px;
   font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
 }
 .as-tak-rozet {
@@ -675,7 +675,7 @@ body.as-drawer-kilit { overflow: hidden; }
 .as-tak-rozet[hidden] { display: none; }
 .as-tak-pop {
   position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 50;
-  background: #fff; border: 1.5px solid #b85a0a; border-radius: 14px; overflow: hidden;
+  background: #fff; border: 1.5px solid #b45a00; border-radius: 14px; overflow: hidden;
   box-shadow: 0 6px 18px rgba(0,0,0,.22);
 }
 .as-tak-pop[hidden] { display: none; }
@@ -688,14 +688,14 @@ body.as-drawer-kilit { overflow: hidden; }
 .as-tak-ikon { font-size: 22px; flex-shrink: 0; }
 .as-tak-metin { flex: 1; min-width: 0; }
 .as-tak-metin b { display: block; font-size: 16px; font-weight: 800; }
-.as-tak-metin small { display: block; font-size: 12px; font-weight: 600; color: #6b7280; margin-top: 1px; }
+.as-tak-metin small { display: block; font-size: 12px; font-weight: 600; color: #6b7684; margin-top: 1px; }
 .as-tak-say {
   min-width: 28px; padding: 2px 9px; box-sizing: border-box; border-radius: 999px;
   font-size: 15px; font-weight: 800; text-align: center; color: #fff; flex-shrink: 0;
 }
 .as-tak-say--kirmizi { background: var(--renk-kirmizi); }
 .as-tak-say--mavi { background: var(--renk-mavi); }
-.as-tak-say--sifir { background: #9aa6b6; }
+.as-tak-say--sifir { background: #9aa5b1; }
 
 
 /* 13.11.2026 — Tek satırlı tarih paneli; iş günü sayacı özet şeridinde. */
@@ -717,17 +717,17 @@ body.as-drawer-kilit { overflow: hidden; }
   padding:8px 12px;
   display:flex;align-items:center;justify-content:center;
   gap:12px;
-  border:1.5px solid #3b91f5;
-  border-radius:16px;
-  background:linear-gradient(105deg,#0754c5 0%,#176cde 52%,#0648b2 100%);
+  border:1.5px solid #4f8bf0;
+  border-radius:18px;
+  background:linear-gradient(105deg,#1257c7 0%,#176cde 52%,#0648b2 100%);
   box-shadow:0 3px 9px rgba(0,55,130,.22),inset 0 1px 0 rgba(255,255,255,.3);
   box-sizing:border-box;
 }
 .as-tarih-ikon {
   width:56px;height:56px;flex:0 0 56px;
   display:flex;align-items:center;justify-content:center;
-  border-radius:13px;
-  background:linear-gradient(145deg,#073c91,#0756b9);
+  border-radius:14px;
+  background:linear-gradient(145deg,#0d3d8c,#0756b9);
   box-shadow:inset 0 1px 3px rgba(255,255,255,.2);
 }
 .as-tarih-ikon svg {
@@ -759,7 +759,7 @@ body.as-drawer-kilit { overflow: hidden; }
 .as-kart-satir { margin:1mm 0!important;padding:0!important; }
 @media (max-width:400px) {
   .as-tarih-satir .as-tarih-panel { min-height:64px;padding:6px 8px;gap:9px; }
-  .as-tarih-ikon { width:48px;height:48px;flex-basis:48px;border-radius:11px; }
+  .as-tarih-ikon { width:48px;height:48px;flex-basis:48px;border-radius:12px; }
   .as-tarih-ikon svg { width:36px;height:36px; }
   .as-tarih-gun-sayi { font-size:47px; }
   .as-tarih-dikey-ayirac { min-height:43px; }
@@ -774,12 +774,12 @@ body.as-drawer-kilit { overflow: hidden; }
 
 /* ABDULLAH ONAYI — ANA SAYFA KURUMSAL RENK STANDARDI 14.11.2026 */
 :root {
-  --as-kurumsal-lacivert:#123B70;
+  --as-kurumsal-lacivert:#073b70;
   --as-kurumsal-mavi:#1769C2;
   --as-kurumsal-acik-mavi:#27A9D2;
   --as-kurumsal-yesil:#20B96B;
   --as-kurumsal-kirmizi:#E64B52;
-  --as-kurumsal-zemin:#F3F6FA;
+  --as-kurumsal-zemin:#ffffff;
 }
 body:has(.as-sayfa) { background:var(--as-kurumsal-zemin) !important; }
 body:has(.as-sayfa) .app-ust-sabit {
@@ -787,8 +787,8 @@ body:has(.as-sayfa) .app-ust-sabit {
 }
 body:has(.as-sayfa) .app-ust-sabit .ub-bar {
   background:#fff !important;
-  border:1px solid #d9e3ef !important;
-  border-radius:15px !important;
+  border:1px solid #cbd5e1 !important;
+  border-radius:14px !important;
   box-shadow:0 2px 7px rgba(18,59,112,.09) !important;
 }
 body:has(.as-sayfa) .app-ust-sabit .ub-btn--menu {
@@ -812,7 +812,7 @@ body:has(.as-sayfa) .app-ust-sabit .ub-btn--kapat {
   background:#fff !important;
   border:1.5px solid var(--as-kurumsal-mavi) !important;
   border-bottom:2px solid var(--as-kurumsal-lacivert) !important;
-  border-radius:13px !important;
+  border-radius:14px !important;
   box-shadow:0 2px 5px rgba(18,59,112,.07) !important;
 }
 .as-sayfa #dovizSabitPanel .dv-mobil-baslik {
@@ -825,14 +825,14 @@ body:has(.as-sayfa) .app-ust-sabit .ub-btn--kapat {
   border-bottom:0 !important;
 }
 .as-sayfa #dovizSabitPanel .dv-kutu+.dv-kutu {
-  border-left:1px solid #d9e3ef !important;
+  border-left:1px solid #cbd5e1 !important;
 }
 .as-sayfa #dovizSabitPanel .dv-kod,
 .as-sayfa #dovizSabitPanel .dv-kur { color:var(--as-kurumsal-lacivert) !important; }
 
 .as-sayfa .as-tarih-panel {
   background:var(--as-kurumsal-mavi) !important;
-  border:1px solid #0f58a9 !important;
+  border:1px solid #0a56a8 !important;
   box-shadow:0 2px 5px rgba(18,59,112,.12) !important;
 }
 .as-sayfa .as-tarih-ikon {
@@ -841,7 +841,7 @@ body:has(.as-sayfa) .app-ust-sabit .ub-btn--kapat {
 }
 .as-sayfa .as-hedef-kart {
   background:var(--as-kurumsal-lacivert) !important;
-  border:1px solid #0d315d !important;
+  border:1px solid #062d58 !important;
   box-shadow:0 3px 8px rgba(18,59,112,.12) !important;
 }
 .as-sayfa .as-hedef-tutar,
@@ -872,11 +872,11 @@ body:has(.as-sayfa) .app-ust-sabit .ub-btn--kapat {
 
 .as-sayfa .ht-ozet {
   background:#fff !important;
-  border:1px solid #d8e2ee !important;
+  border:1px solid #cbd5e1 !important;
   box-shadow:0 2px 5px rgba(18,59,112,.06) !important;
 }
 .as-sayfa .ht-ozet .ht-ozet-bugun {
-  background:#eaf2fb !important;
+  background:#e3e8ef !important;
   border:1px solid var(--as-kurumsal-mavi) !important;
   color:var(--as-kurumsal-lacivert) !important;
 }
@@ -884,9 +884,9 @@ body:has(.as-sayfa) .app-ust-sabit .ub-btn--kapat {
 .as-sayfa .ht-ozet-oge--siparis,
 .as-sayfa .ht-ozet-oge--temas,
 .as-sayfa .ht-ozet-oge--isgunu {
-  background:#f7f9fc !important;
+  background:#ffffff !important;
   color:var(--as-kurumsal-lacivert) !important;
-  border:1px solid #dce5ef !important;
+  border:1px solid #e3e8ef !important;
 }
 .as-sayfa .ht-ozet-oge--islem i { color:var(--as-kurumsal-mavi) !important; }
 .as-sayfa .ht-ozet-oge--siparis i { color:var(--as-kurumsal-acik-mavi) !important; }
@@ -895,7 +895,7 @@ body:has(.as-sayfa) .app-ust-sabit .ub-btn--kapat {
 
 .as-sayfa .as-tak-btn {
   background:var(--as-kurumsal-lacivert) !important;
-  border:1px solid #0c315f !important;
+  border:1px solid #062d58 !important;
   box-shadow:0 2px 6px rgba(18,59,112,.12) !important;
 }
 .as-sayfa .as-tak-rozet {
@@ -906,7 +906,7 @@ body:has(.as-sayfa) .app-ust-sabit .ub-btn--kapat {
 }
 .as-sayfa .as-liste-panel {
   background:#fff !important;
-  border:1px solid #dce5ef !important;
+  border:1px solid #e3e8ef !important;
 }
 .as-sayfa .as-liste-satir--uyari { border-color:var(--as-kurumsal-kirmizi) !important; }
 @media (max-width:400px) {
@@ -951,9 +951,9 @@ body:has(.as-sayfa) .app-ust-sabit .ub-logo {
   min-height: 0;
   box-sizing: border-box;
   padding: 4px 7px;
-  border: 1.5px solid #75aef0;
+  border: 1.5px solid #78a9e5;
   border-radius: 12px;
-  background: linear-gradient(135deg, #f8fbff 0%, #edf5ff 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #e3e8ef 100%);
   box-shadow:
     inset 0 0 0 1px rgba(18, 87, 199, .12),
     0 2px 6px rgba(18, 87, 199, .10);
@@ -996,12 +996,12 @@ body:has(.as-sayfa) .app-ust-sabit .ub-logo img {
 /* ONAYLI ANA SAYFA TASARIMI — 22.11.2026 (Abdurrahman onayı)
    Referans görsel: yalnız Ana Sayfa gösterge panelleri. */
 .as-sayfa .as-tarih-panel {
-  background:#0b315e !important; border-color:#0b315e !important;
+  background:#062d58 !important; border-color:#062d58 !important;
 }
 .as-sayfa .as-tarih-gun-sayi,
 .as-sayfa .as-tarih-gun-yeni,
 .as-sayfa .as-tarih-ayyil { color:#fff !important; }
-.as-sayfa .as-hedef-kart { background:#0b315e !important; }
+.as-sayfa .as-hedef-kart { background:#062d58 !important; }
 .as-sayfa .as-satis-tut--tl { color:#8cc9ee !important; }
 .as-sayfa .as-satis-tut--eur { color:#00e64d !important; }
 .as-sayfa .as-hedef-rozet {
@@ -1011,7 +1011,7 @@ body:has(.as-sayfa) .app-ust-sabit .ub-logo img {
 }
 .as-sayfa .as-hedef-ayrac-satir { gap:8px !important; }
 .as-sayfa .as-hedef-cizgi { border-color:rgba(255,255,255,.28) !important; }
-.as-sayfa .as-kart--satis { background:#0b315e !important; }
+.as-sayfa .as-kart--satis { background:#062d58 !important; }
 .as-sayfa .as-kart--prim { background:#00bd55 !important; }
 
 /* 06.12.2026 — Abdullah isteği: "Ziyaret ve Ödeme Takip" listesi açılır pencere değil; başlığın altında
@@ -1035,13 +1035,13 @@ body:has(.as-sayfa) .app-ust-sabit .ub-grup .ub-tus-kutu{
   background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;
 }
 body:has(.as-sayfa) .app-ust-sabit .ub-btn--menu{
-  background:#14358a!important;border:0!important;border-radius:16px!important;
+  background:#14358a!important;border:0!important;border-radius:18px!important;
   box-shadow:inset 0 0 0 2px #14358a,inset 0 0 0 3.5px rgba(255,255,255,.85)!important;text-shadow:none!important;transition:filter .08s!important;
 }
 body:has(.as-sayfa) .app-ust-sabit .ub-btn--menu:active{filter:brightness(.9)!important;}
 body:has(.as-sayfa) .app-ust-sabit .ub-logo{
-  border:1.5px solid #a9c6f2!important;border-radius:16px!important;
-  background:#f3f8ff!important;
+  border:1.5px solid #a9c6f2!important;border-radius:18px!important;
+  background:#f3f5f9!important;
   box-shadow:none!important;
 }
 

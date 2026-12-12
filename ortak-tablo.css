@@ -1,4 +1,4 @@
-/* ortak-tablo.css — TKP.12.12.26-13:13.1845
+/* ortak-tablo.css — TKP.12.12.26-21:03.1853
    =====================================================================
    MADDE 4 / 7 — ORTAK TABLO (12.12.2026, Abdullah onayı: "ONAYLIYORUM kodlayalım")
    İstatistikler, Km Kayıtları, Yıllık Km Ödeme, Avans Takibi, Avans Toplam, Ödenebilir Komisyon tabloları AYNI görünüm:
@@ -18,13 +18,13 @@
 }
 :is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) tbody td{
   font-size:13px !important; font-weight:700 !important; padding:8px 6px !important;
-  border:0 !important; border-bottom:1px solid #EEF1F5 !important; background:#fff !important; font-variant-numeric:tabular-nums;
+  border:0 !important; border-bottom:1px solid #e3e8ef !important; background:#fff !important; font-variant-numeric:tabular-nums;
 }
-:is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) tbody tr:nth-child(even) td{ background:#F7F9FC !important; }
+:is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) tbody tr:nth-child(even) td{ background:#ffffff !important; }
 :is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) :is(tfoot td, tr.toplam td, tr:has(#istAylikToplamEtiket) td){
   background:linear-gradient(180deg,#0d477e,#073b70) !important; color:#fff !important; font-weight:900 !important; border:0 !important; padding:9px 6px !important;
 }
-.aylik-ozet-tablo tbody tr:first-child td{ background:#E8F1FD !important; }
+.aylik-ozet-tablo tbody tr:first-child td{ background:#e3e8ef !important; }
 .aylik-ozet-tablo tbody td:first-child, .aylik-ozet-tablo tfoot td:first-child{ font-weight:900 !important; }
 :is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) tbody td{ font-size:12px !important; padding:7px 3px !important; }
 .aylik-ozet-tablo :is(tbody,tfoot) td{ font-size:11.5px !important; letter-spacing:-.2px !important; padding:7px 2px !important; }

@@ -1,3 +1,4 @@
+/* marka-karsilastirma-style.css — TKP.12.12.26-21:03.1853 */
 /*
   marka-karsilastirma-style.css
   =============================
@@ -9,8 +10,8 @@
 
 .mk-sonuc-karti {
   background: #ffffff;
-  border: 1.5px solid #d7deea;
-  border-radius: 10px;
+  border: 1.5px solid #e3e8ef;
+  border-radius: 12px;
   padding: 14px;
   margin-bottom: 12px;
 }
@@ -29,17 +30,17 @@
 }
 .mk-eslesen-satir {
   display: inline-block;
-  background: #e6f4ea;
-  color: #1d7a3c;
-  border: 1px solid #1d7a3c;
-  border-radius: 6px;
+  background: #eafaf0;
+  color: #15803d;
+  border: 1px solid #15803d;
+  border-radius: 8px;
   padding: 4px 9px;
   font-size: 12px;
   font-weight: 800;
   margin-bottom: 10px;
 }
 .mk-marka-listesi {
-  border-top: 1px solid #e5eaf1;
+  border-top: 1px solid #e3e8ef;
   padding-top: 8px;
 }
 .mk-marka-satir {
@@ -49,13 +50,13 @@
   font-size: 12.5px;
   padding: 3px 0;
 }
-.mk-marka-adi { color: #556170; font-weight: 700; flex-shrink: 0; }
-.mk-marka-kod { color: #1a2b3c; font-weight: 700; text-align: right; }
+.mk-marka-adi { color: #5b6b7e; font-weight: 700; flex-shrink: 0; }
+.mk-marka-kod { color: #1a2a3a; font-weight: 700; text-align: right; }
 
 .mk-karsilikyok-karti {
-  background: #fff8e9;
+  background: #fffaf0;
   border: 1.5px solid #b7601f;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 14px;
   margin-bottom: 12px;
 }
@@ -68,7 +69,7 @@
 .mk-karsilikyok-aciklama {
   font-size: 13px;
   font-weight: 700;
-  color: #1a2b3c;
+  color: #1a2a3a;
   margin-bottom: 8px;
   line-height: 1.4;
 }
@@ -84,7 +85,7 @@
 .mk-sonuc-sayisi {
   font-size: 11px;
   font-weight: 800;
-  color: #7a8696;
+  color: #7a8699;
   margin: 2px 2px 10px;
 }
 
@@ -93,19 +94,19 @@ button.mk-weicon-adi.mk-web-ac{display:block;width:100%;text-align:left;backgrou
 .mk-web-ok{font-size:13px;color:#1257c7;text-decoration:none;display:inline-block}
 .mk-boy-baslik{font-size:10px;font-weight:800;color:#9aa5b1;letter-spacing:.3px;margin:2px 0 6px}
 .mk-boy-listesi{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
-.mk-boy-satir{display:flex;align-items:center;gap:8px;background:#f5f8fc;border:1px solid #e1e8f2;border-radius:8px;padding:7px 8px;min-height:44px}
+.mk-boy-satir{display:flex;align-items:center;gap:8px;background:#ffffff;border:1px solid #e3e8ef;border-radius:8px;padding:7px 8px;min-height:44px}
 .mk-boy-sol{flex:0 0 auto;width:62px;display:flex;justify-content:flex-start}
 .mk-boy-sol .kat-ac-btn{position:static;padding:6px 8px}
-.mk-kat-yok{color:#b8c2cf;font-weight:800;font-size:13px;padding-left:10px}
+.mk-kat-yok{color:#b9c1cc;font-weight:800;font-size:13px;padding-left:10px}
 .mk-boy-orta{flex:1 1 auto;min-width:0}
 .mk-boy-web{cursor:pointer}
 .mk-boy-web .mk-boy-adi{color:#0d3d8c;text-decoration:underline;text-decoration-color:rgba(13,61,140,.3);text-underline-offset:2px}
-.mk-boy-kod{font-size:10px;font-weight:800;color:#7a8696;letter-spacing:.2px}
-.mk-boy-adi{font-size:12.5px;font-weight:800;color:#1a2b3c;line-height:1.25;word-break:break-word}
+.mk-boy-kod{font-size:10px;font-weight:800;color:#7a8699;letter-spacing:.2px}
+.mk-boy-adi{font-size:12.5px;font-weight:800;color:#1a2a3a;line-height:1.25;word-break:break-word}
 .mk-boy-sag{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.mk-boy-fiyat{font-size:13px;font-weight:900;color:#1a2b3c;white-space:nowrap}
+.mk-boy-fiyat{font-size:13px;font-weight:900;color:#1a2a3a;white-space:nowrap}
 /* 09.12.2026 (Abdullah onayı, B tasarımı): "SEÇ VE / HESAPLA" — yeşil zemin, beyaz, büyük harf, iki satır */
-.mk-boy-sag .btn-hesapla-ac{width:84px;height:44px;border:0;border-radius:9px;font-size:14.5px;font-weight:900;letter-spacing:-.3px;line-height:1.05;white-space:normal;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0;background:#1e8a3c;color:#fff;box-shadow:0 2px 0 #13612a;font-family:inherit}
+.mk-boy-sag .btn-hesapla-ac{width:84px;height:44px;border:0;border-radius:8px;font-size:14.5px;font-weight:900;letter-spacing:-.3px;line-height:1.05;white-space:normal;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0;background:#249147;color:#fff;box-shadow:0 2px 0 #0e6b34;font-family:inherit}
 .mk-boy-sag .btn-hesapla-ac:active{opacity:.6}
-.mk-boy-bos{font-size:12px;font-weight:700;color:#9aa5b1;background:#f5f8fc;border:1px dashed #d7deea;border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.mk-boy-bos{font-size:12px;font-weight:700;color:#9aa5b1;background:#ffffff;border:1px dashed #e3e8ef;border-radius:8px;padding:8px 10px;margin-bottom:10px}
 @media (max-width:370px){.mk-boy-sol{width:56px}.mk-boy-adi{font-size:12px}}

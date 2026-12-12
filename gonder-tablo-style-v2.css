@@ -1,5 +1,5 @@
 /*
-  gonder-tablo-style-v2.css — TKP.08.11.26-22:53.1517
+  gonder-tablo-style-v2.css — TKP.12.12.26-21:03.1853
   ================================================================
   Belge Önizleme/Sepet'te onaylanan açık gri zemin dili Gönder
   ekranının ürün tablosuna da taşındı (12.10.2026, Abdullah onayı).
@@ -22,7 +22,7 @@
 */
 /* KALDIRILDI (19.10.2026, Abdullah onayı — "TEK TABLO TASARIMI, KESİN
    KURAL"): "body.gonder-sayfa .belge-urun-tablo th { background:
-   #EEF0F3; }" burada duruyordu — artık GEREKSİZ, çünkü #EEF0F3 artık
+   #e3e8ef; }" burada duruyordu — artık GEREKSİZ, çünkü #e3e8ef artık
    belge-style.css'teki TABAN kuralın kendisi (bkz. .belge-urun-tablo th,
    19.10.2026 yorumu) — tüm sayfalarda (Belge Önizleme/Sepet/Gönder/Mail)
    TEK kaynaktan geliyor, sayfaya-özel bir ezme kuralına gerek kalmadı. */
@@ -100,8 +100,8 @@ body.gonder-sayfa .belge-belge-baslik-serit--mavi.tip-numune   { color: #8e0e45;
    Tarih-saat metni send-render.js tarafından bu panelden kaldırılır.
    Sadece Gönder ekranı ve onun mail/görsel önizlemeleri etkilenir. */
 body.gonder-sayfa .belge-form-baslik.tip-siparis  { color:#1769d2; }
-body.gonder-sayfa .belge-form-baslik.tip-teklif   { color:#159447; }
-body.gonder-sayfa .belge-form-baslik.tip-proforma { color:#ef8500; }
+body.gonder-sayfa .belge-form-baslik.tip-teklif   { color:#169a4c; }
+body.gonder-sayfa .belge-form-baslik.tip-proforma { color:#e8820c; }
 body.gonder-sayfa .belge-form-baslik.tip-numune   { color:#d96b78; }
 body.gonder-sayfa .belge-form-baslik.tip-kacan    { color:#8b42b5; }
 

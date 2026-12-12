@@ -1,3 +1,4 @@
+/* gonderim-basarili-style.css — TKP.12.12.26-21:03.1853 */
 .gb-sayfa {
   min-height: 100vh;
   box-sizing: border-box;
@@ -26,7 +27,7 @@
   background: #eafaf0;
   border: 1.5px solid #0e6b34;
   color: #0e6b34;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 12px 20px;
   font-size: 15px;
   font-weight: 800;
@@ -35,7 +36,7 @@
 .gb-alt-metin {
   position: relative;
   font-size: 13px;
-  color: #556170;
+  color: #5b6b7e;
   max-width: 280px;
   margin-bottom: 28px;
 }
@@ -43,10 +44,10 @@
   position: relative;
   width: 100%;
   max-width: 320px;
-  background: #003a70;
+  background: #073b70;
   color: #ffffff;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 15px;
   font-size: 15px;
   font-weight: 800;

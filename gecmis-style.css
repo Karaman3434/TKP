@@ -1,4 +1,4 @@
-/* gecmis-style.css — TKP.10.11.26-09:30.1537 */
+/* gecmis-style.css — TKP.12.12.26-21:03.1853 */
 .gecmis-musteri-sayac { font-size: 13px; font-weight: 700; opacity: .85; margin-top: 4px; color: #ffffff; }
 
 .gecmis-beklemede-satir {
@@ -22,20 +22,20 @@
   overflow-x: auto;
 }
 .gecmis-filtre-cip {
-  background: #f7f9fb;
+  background: #ffffff;
   color: #475467;
   border: none;
   font-size: 12px;
   font-weight: 700;
   padding: 7px 13px;
-  border-radius: 20px;
+  border-radius: 18px;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
   min-height: 32px;
 }
 .gecmis-filtre-cip--aktif {
-  background: var(--cip-renk, #00305e);
+  background: var(--cip-renk, #062d58);
   color: #ffffff;
 }
 
@@ -59,7 +59,7 @@
    v4 (14.10.2026, WG.141026.1605.804): grup başlığının zemin rengi gri
    tona çevrildi, gruplar arası boşluk sıkılaştırıldı (14px → 3px). */
 #gecmisListesi .sr-grup-baslik {
-  background: #f7f9fb; color: #5f6b7a; display: flex; justify-content: space-between;
+  background: #ffffff; color: #5b6b7e; display: flex; justify-content: space-between;
   align-items: center; padding: 4px 2mm; border-radius: 8px; font-size: 12.5px;
   font-weight: 700; line-height: 1.2; margin: 3px 0 2px;
 }
@@ -73,27 +73,27 @@
   gap: 6px;
   min-height: 36px;
   padding: 6px 2mm 6px calc(2mm + 6px);
-  border-bottom: 1px solid #eef0f3;
-  border-left: 3px solid #c3cad4;
+  border-bottom: 1px solid #e3e8ef;
+  border-left: 3px solid #cbd5e1;
   background: #fff;
 }
 #gecmisListesi .sr-satir--tekmusteri:last-child { border-bottom: none; }
 #gecmisListesi .sr-rozet-h {
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 10.5px; font-weight: 800; padding: 3px 1px; border-radius: 5px; text-align: center; line-height: 1;
+  font-size: 10.5px; font-weight: 800; padding: 3px 1px; border-radius: 4px; text-align: center; line-height: 1;
 }
-#gecmisListesi .sr-belge-h { font-size: 12px; font-weight: 700; color: #1f2430; overflow-wrap: anywhere; line-height: 1.25; }
+#gecmisListesi .sr-belge-h { font-size: 12px; font-weight: 700; color: #1c2430; overflow-wrap: anywhere; line-height: 1.25; }
 #gecmisListesi .sr-kanal-harf { font-weight: 900; margin-right: 2px; }
-#gecmisListesi .sr-rakip { font-size: 10.5px; font-weight: 600; color: #8a93a1; }
-#gecmisListesi .sr-tutar-h { font-size: 11.5px; font-weight: 800; color: #0755C9; text-align: right; overflow-wrap: anywhere; line-height: 1.15; }
-#gecmisListesi .sr-durum-ek { font-size: 10px; font-weight: 800; color: #b7601f; background: #FFF0D9; padding: 2px 4px; border-radius: 5px; white-space: nowrap; display: inline-block; }
+#gecmisListesi .sr-rakip { font-size: 10.5px; font-weight: 600; color: #8a96a3; }
+#gecmisListesi .sr-tutar-h { font-size: 11.5px; font-weight: 800; color: #1257c7; text-align: right; overflow-wrap: anywhere; line-height: 1.15; }
+#gecmisListesi .sr-durum-ek { font-size: 10px; font-weight: 800; color: #b7601f; background: #faeeda; padding: 2px 4px; border-radius: 4px; white-space: nowrap; display: inline-block; }
 /* BEKLEMEDE RENK GÜNCELLEMESİ (21.10.2026, Abdullah onayı) — son-islemler-
    style.css ile birebir aynı mantık. */
 /* YAZI KÜÇÜLTÜLDÜ (27.10.2026, Abdullah onayı — "artık stok bekliyor olacak"
    turu): ay-detay-style.css ile BİREBİR aynı gerekçe/ölçüm — "Stok Bekliyor"
    eski font/padding ile 72px sütunda taşma riski taşıyordu. */
 #gecmisListesi .sr-durum-ek--beklemede { color: #5b3c1e; background: #e9d9c3; font-size: 8.5px; padding: 2px 2px; letter-spacing: -0.1px; }
-#gecmisListesi .sr-satir--beklemede { background: #f5ede1; }
+#gecmisListesi .sr-satir--beklemede { background: #fffaf0; }
 #gecmisListesi .sr-ok-h { display: flex; align-items: center; justify-content: center; color: #E12626; font-size: 19px; font-weight: 900; line-height: 1; }
 
 /* SON ÖDEME ETİKETİ (10.11.2026, Abdullah onayı): satırın ikinci satırı, tam genişlik. */

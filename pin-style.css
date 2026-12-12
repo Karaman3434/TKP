@@ -1,4 +1,4 @@
-/* pin-style.css — TKP.08.11.26-18:20.1512 — login-style.css'in üzerine eklenir. */
+/* pin-style.css — TKP.12.12.26-21:03.1853 — login-style.css'in üzerine eklenir. */
 
 /* PIN paneli — login-style.css'teki genel .giris-kutu'nun üzerine bu
    sayfaya özel daha kısa/dar sürümü (24.09.2026, %20 küçültme isteği). */
@@ -12,7 +12,7 @@
 .pin-bilgi {
   font-size: 13px;
   font-weight: 600;
-  color: #556170;
+  color: #5b6b7e;
   margin: 4px 0 0;
   line-height: 1.4;
 }
@@ -32,8 +32,8 @@
   display: inline-block;
 }
 .pin-nokta.dolu {
-  background: #003a70;
-  border-color: #003a70; border: 1.5px solid #004f99;}
+  background: #073b70;
+  border-color: #073b70; border: 1.5px solid #004f99;}
 
 .pin-gizli-input {
   position: absolute;
@@ -50,13 +50,13 @@
   margin: 10px 0;
 }
 .pin-tus {
-  background: #f5f7fa;
+  background: #ffffff;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 14px;
   font-size: 22px;
   font-weight: 800;
-  color: #003a70;
+  color: #073b70;
   cursor: pointer;
 }
 .pin-tus--sil {
@@ -69,7 +69,7 @@
   width: 100%;
   background: none;
   border: none;
-  color: #556170;
+  color: #5b6b7e;
   font-size: 13px;
   font-weight: 700;
   text-decoration: underline;
@@ -80,7 +80,7 @@
 /* Giriş tuşu (03.11.2026): 4 nokta doluyken aktif.
    08.11.2026 (Abdullah): tuş takımının boş hücresinde (0'ın solu), diğer tuşlarla aynı boyda. */
 .pin-giris-buton {
-  background: #003a70;
+  background: #073b70;
   border: 1.5px solid #004f99;
   color: #ffffff;
   font-size: 16px;
@@ -88,9 +88,9 @@
   box-sizing: border-box;
 }
 .pin-giris-buton:disabled {
-  background: #e3e8ee;
+  background: #e3e8ef;
   border-color: #cbd5e1;
-  color: #8a96a5;
+  color: #8a96a3;
   cursor: default;
 }
 
@@ -112,7 +112,7 @@
 }
 .pin-tus:not(:disabled):active,
 .pin-tus.pin-tus--basili {
-  background: #174e91 !important;
+  background: #004f99 !important;
   color: #ffffff !important;
   transform: scale(.96);
   box-shadow: inset 0 2px 5px rgba(0,0,0,.18);
@@ -125,8 +125,8 @@
 }
 .pin-giris-buton:not(:disabled):active,
 .pin-giris-buton.pin-tus--basili {
-  background: #002b55 !important;
-  border-color: #002b55 !important;
+  background: #062d58 !important;
+  border-color: #062d58 !important;
   color: #ffffff !important;
 }
 .pin-giris-buton:disabled {

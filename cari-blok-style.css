@@ -1,12 +1,12 @@
-/* cari-blok-style.css — TKP.12.12.26-02:27.1834
+/* cari-blok-style.css — TKP.12.12.26-21:03.1853
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
    1.5px koyusu kenarlıklı. Lacivert müşteri şeridi: musteri-serit.js (.ms-kart). */
 .cb-kosul{display:grid;grid-template-columns:1.15fr .85fr 1.1fr;gap:6px;margin:0 0 3.78px}  /* üstte 6px: lacivert müşteri şeridi ile kutular arası boşluk (03.12.2026) */
-.cb-kt{display:flex;align-items:center;gap:6px;min-width:0;border:1.5px solid;border-radius:10px;padding:2px 6px;color:#fff;box-sizing:border-box}  /* ince kutu: yazı boyutu sabit, iç boşluk 6→2px (03.12.2026) */
-.cb-kt--vade{background:#1257c7;border-color:#0b3d91}
-.cb-kt--fatura{background:#169a4c;border-color:#0f7a3a}
+.cb-kt{display:flex;align-items:center;gap:6px;min-width:0;border:1.5px solid;border-radius:12px;padding:2px 6px;color:#fff;box-sizing:border-box}  /* ince kutu: yazı boyutu sabit, iç boşluk 6→2px (03.12.2026) */
+.cb-kt--vade{background:#1257c7;border-color:#0d3d8c}
+.cb-kt--fatura{background:#169a4c;border-color:#15803d}
 .cb-kt--kargo{background:#e8820c;border-color:#b8650a}
 .cb-kt-ik{flex:none;display:block;width:22px;height:22px}
 .cb-kt-ay{flex:none;width:1px;align-self:stretch;background:rgba(255,255,255,.6)}
@@ -16,34 +16,34 @@
 
 .cb-kart{border:1.5px solid #1257c7;border-radius:12px;background:#fff;margin:0 0 3.78px;overflow:hidden;box-sizing:border-box}
 .cb-kart--fatura{border-left-width:5px}
-.cb-kart--teslimat{border-color:#c8202a}
-.cb-kart--not{border-color:#d4a800;background:#fff8d6}
+.cb-kart--teslimat{border-color:#c81e2a}
+.cb-kart--not{border-color:#d4a800;background:#fff8dc}
 .cb-bas{display:flex;align-items:center;gap:8px;padding:3px 8px;background:#e3edfb}
-.cb-bas--teslimat{background:#fde5e5}
+.cb-bas--teslimat{background:#fdeaea}
 .cb-bas--not{background:#fbe79a}
 .cb-bas-ik{flex:none;display:block;width:20px;height:20px;color:#1257c7}
-.cb-bas--teslimat .cb-bas-ik{color:#c8202a}
+.cb-bas--teslimat .cb-bas-ik{color:#c81e2a}
 .cb-bas--not .cb-bas-ik{color:#3a2f00}
 .cb-bas-ad{flex:1;min-width:0;font-size:15px;font-weight:800;color:#0c2f66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cb-bas--teslimat .cb-bas-ad{color:#c8202a}
-.cb-bas--not .cb-bas-ad{color:#111827}
-.cb-pil{flex:none;border-radius:999px;border:1.5px solid #0b3d91;background:#1257c7;color:#fff;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
-.cb-kopya{flex:none;width:28px;height:28px;padding:5px;box-sizing:border-box;border:1.5px solid #b8c9df;border-radius:9px;background:#fff;color:#0c2f66;cursor:pointer;touch-action:manipulation}
-.cb-kart--teslimat .cb-kopya{border-color:#e6a0a5;color:#c8202a}
+.cb-bas--teslimat .cb-bas-ad{color:#c81e2a}
+.cb-bas--not .cb-bas-ad{color:#0f1b2d}
+.cb-pil{flex:none;border-radius:999px;border:1.5px solid #0d3d8c;background:#1257c7;color:#fff;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.cb-kopya{flex:none;width:28px;height:28px;padding:5px;box-sizing:border-box;border:1.5px solid #b8c9df;border-radius:8px;background:#fff;color:#0c2f66;cursor:pointer;touch-action:manipulation}
+.cb-kart--teslimat .cb-kopya{border-color:#e6a0a5;color:#c81e2a}
 .cb-kopya-ik{display:block;width:100%;height:100%}
 .cb-govde{padding:4px 10px}
 .cb-govde--liste{padding:0}
-.cb-adres{font-size:14.5px;font-weight:500;color:#1f2937;line-height:1.3;word-break:break-word}
+.cb-adres{font-size:14.5px;font-weight:500;color:#1a2a3a;line-height:1.3;word-break:break-word}
 .cb-iletisim{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:6px;font-size:13px;color:#334155}
 .cb-iletisim-parca{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .cb-iletisim-ik{display:inline-block;width:16px;height:16px;color:#1257c7;flex:none}
 .cb-iletisim-parca + .cb-iletisim-parca{padding-left:8px;border-left:1.5px solid #334155}
 .cb-yk-ilet{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;padding-left:8px;border-left:1.5px solid #334155;font-size:13px}
-.cb-yk{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:7px 10px;font-size:13.5px;color:#1f2937}
-.cb-yk + .cb-yk{border-top:1px solid #dbe3ee}
+.cb-yk{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:7px 10px;font-size:13.5px;color:#1a2a3a}
+.cb-yk + .cb-yk{border-top:1px solid #e3e8ef}
 .cb-yk-ik{flex:none;display:block;width:20px;height:20px;color:#1257c7}
-.cb-yk-ad{font-weight:800;font-size:14.5px;color:#111827}
-.cb-no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#7b8798;color:#fff;font-size:12px;font-weight:800}
+.cb-yk-ad{font-weight:800;font-size:14.5px;color:#0f1b2d}
+.cb-no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#7a8699;color:#fff;font-size:12px;font-weight:800}
 .cb-no--ana{background:#1257c7}
 .cb-not-metin{font-size:14px;color:#3a2f00;line-height:1.3;white-space:pre-wrap;word-break:break-word}
 .cb-not-metin + .cb-not-metin{margin-top:6px}
@@ -66,33 +66,33 @@
    Gönder'in "Değiştir" tuşu satırın sağ üstünde. Teslimat satırı açık kırmızı, Not satırı açık sarı zemin.
    ===================================================================================================== */
 .cb-kosul{gap:5px;grid-template-columns:1fr 1.05fr 1fr}
-.cb-kt{gap:6px;padding:3px 8px;border-width:1px;border-radius:9px}
+.cb-kt{gap:6px;padding:3px 8px;border-width:1px;border-radius:8px}
 .cb-kt-ay{display:none}
 .cb-kt-ik{width:18px;height:18px}
 .cb-kt-et{font-size:9px;opacity:.92}
 .cb-kt-de{font-size:13.5px;line-height:1.1;white-space:normal;overflow:visible;text-overflow:clip;padding-bottom:0;margin-bottom:0}
 
-.cb-tek{border:1.5px solid #0b4fb8;border-radius:12px;background:#fff;overflow:hidden;margin:0 0 3.78px;box-sizing:border-box}
+.cb-tek{border:1.5px solid #1257c7;border-radius:12px;background:#fff;overflow:hidden;margin:0 0 3.78px;box-sizing:border-box}
 .belge-musteri-govde > .cb-tek:last-child{margin-bottom:0}
-.cb-tek > .cb-kart{position:relative;display:flow-root;margin:0;border:0;border-top:1px solid #e1e8f1;border-radius:0;background:#fff;padding:6px 9px 7px}
+.cb-tek > .cb-kart{position:relative;display:flow-root;margin:0;border:0;border-top:1px solid #e3e8ef;border-radius:0;background:#fff;padding:6px 9px 7px}
 .cb-tek > .cb-kart:first-child{border-top:0}
-.cb-tek > .cb-kart--teslimat{background:#fff6f6}
-.cb-tek > .cb-kart--not{background:#fffbe8}
+.cb-tek > .cb-kart--teslimat{background:#f3f5f9}
+.cb-tek > .cb-kart--not{background:#faeeda}
 .cb-tek > .cb-kart:has(.cb-kopya){padding-right:40px}
 .cb-tek > .cb-kart:has(.gs-degistir-tus){padding-right:96px}
 .cb-tek > .cb-kart:has(.cb-kopya):has(.gs-degistir-tus){padding-right:128px}
 /* etiket kapsülü */
-.cb-tek .cb-bas{float:left;display:inline-flex;align-items:center;gap:3px;margin:1px 6px 0 0;padding:1px 6px 1px 4px;border-radius:6px;background:#e3edfc}
-.cb-tek .cb-bas--teslimat{background:#fde3e3}
-.cb-tek .cb-bas--not{background:#fbefc4}
+.cb-tek .cb-bas{float:left;display:inline-flex;align-items:center;gap:3px;margin:1px 6px 0 0;padding:1px 6px 1px 4px;border-radius:8px;background:#e3edfb}
+.cb-tek .cb-bas--teslimat{background:#fdeaea}
+.cb-tek .cb-bas--not{background:#fff4cc}
 .cb-tek .cb-bas-ik{width:14px;height:14px}
 .cb-tek .cb-bas--not .cb-bas-ik{color:#9a6a00}
-.cb-tek .cb-bas-ad{flex:none;font-size:10px;font-weight:900;letter-spacing:.2px;line-height:1.5;color:#0b4fb8}
-.cb-tek .cb-bas--teslimat .cb-bas-ad{color:#c8202a}
+.cb-tek .cb-bas-ad{flex:none;font-size:10px;font-weight:900;letter-spacing:.2px;line-height:1.5;color:#1257c7}
+.cb-tek .cb-bas--teslimat .cb-bas-ad{color:#c81e2a}
 .cb-tek .cb-bas--not .cb-bas-ad{color:#9a6a00}
 .cb-tek .cb-pil{display:none}
 /* sağ üst tuşlar */
-.cb-tek .cb-kopya{position:absolute;right:7px;top:6px;width:26px;height:26px;padding:5px;border-width:1px;border-radius:7px}
+.cb-tek .cb-kopya{position:absolute;right:7px;top:6px;width:26px;height:26px;padding:5px;border-width:1px;border-radius:8px}
 .cb-tek .cb-bas .gs-degistir-tus{position:absolute;right:7px;top:5px;margin:0}
 .cb-tek .cb-kart:has(.cb-kopya) .cb-bas .gs-degistir-tus{right:39px}
 /* içerik: etiketin yanından akar */
@@ -101,24 +101,24 @@
 .cb-tek .cb-ilce-il{font-weight:800}
 /* 11.12.2026: ilçe-il açık adresin altında ayrı, bölünmeyen satır */
 .cb-ilce-il.cb-ilce-satir{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cb-tek .cb-iletisim{clear:left;margin-top:3px;font-size:12.5px;gap:3px 10px;color:#33475f}
+.cb-tek .cb-iletisim{clear:left;margin-top:3px;font-size:12.5px;gap:3px 10px;color:#334155}
 .cb-tek .cb-iletisim-parca + .cb-iletisim-parca{padding-left:0;border-left:0}
-.cb-tek .cb-iletisim-ik{width:13px;height:13px;color:#0b4fb8}
+.cb-tek .cb-iletisim-ik{width:13px;height:13px;color:#1257c7}
 .cb-tek .cb-yk{display:block;padding:0;font-size:13px}
-.cb-tek .cb-yk + .cb-yk{border-top:1px dashed #d6e0ea;margin-top:5px;padding-top:5px}
+.cb-tek .cb-yk + .cb-yk{border-top:1px dashed #e3e8ef;margin-top:5px;padding-top:5px}
 .cb-tek .cb-yk-ik{display:none}
 .cb-tek .cb-no{display:inline-flex;width:17px;height:17px;font-size:10px;margin-right:4px;vertical-align:1px}
 .cb-tek .cb-yk-ad{font-size:14px;font-weight:800;color:#14243a}
-.cb-tek .cb-yk-ilet{clear:left;display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:3px;padding-left:0;border-left:0;font-size:12.5px;color:#33475f}
+.cb-tek .cb-yk-ilet{clear:left;display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:3px;padding-left:0;border-left:0;font-size:12.5px;color:#334155}
 .cb-tek .cb-not-metin{font-size:13.5px;font-weight:600;line-height:1.35;color:#3a2f00}
 .cb-tek .cb-not-metin + .cb-not-metin{clear:left}
 .cb-tek .gs-secim-liste{clear:both;margin-top:6px}
 
 /* TESLİMAT ADRESİ — "C" sade kutu (10.12.2026, Abdullah onayı — A/B/C örneklerinden C seçildi; "DİKKAT" kaldırıldı,
-   kesik çizgiler iki kat uzun). Zemin açık kırmızı (#fff1f1), soluk kırmızı ince kesik çerçeve, etiket kırmızı yazılı koyu pembe kapsül.
+   kesik çizgiler iki kat uzun). Zemin açık kırmızı (#fdeaea), soluk kırmızı ince kesik çerçeve, etiket kırmızı yazılı koyu pembe kapsül.
    Kesik çerçeve CSS border ile değil SVG zeminle çizilir (çizgi/boşluk boyu ayarlanabilsin ve html2canvas resminde de
    aynı çıksın): HareketTablo.teslimatKenariCiz() kutunun ölçüsüne göre üretir. Çizilene kadar 1.5px soluk düz çerçeve görünür. */
-.cb-tek > .cb-kart.cb-kart--teslimat{margin:4px 6px;border:1.5px solid #f3d0d3;border-radius:10px;background-color:#fff1f1;background-repeat:no-repeat;background-size:100% 100%;background-origin:border-box;padding:7px 11px 8px}
+.cb-tek > .cb-kart.cb-kart--teslimat{margin:4px 6px;border:1.5px solid #f3d0d3;border-radius:12px;background-color:#fdeaea;background-repeat:no-repeat;background-size:100% 100%;background-origin:border-box;padding:7px 11px 8px}
 .cb-tek > .cb-kart.cb-kart--teslimat[data-tk-ciz]{border-color:transparent}
 .cb-tek > .cb-kart.cb-kart--teslimat:first-child{border-top:1.5px solid #f3d0d3}
 .cb-tek > .cb-kart.cb-kart--teslimat[data-tk-ciz]:first-child{border-top-color:transparent}
@@ -129,12 +129,12 @@
 .cb-tek .cb-kart--teslimat:has(.gs-degistir-tus) .cb-bas.cb-bas--teslimat{max-width:calc(100% - 92px)}
 .cb-tek .cb-kart--teslimat:has(.cb-kopya):has(.gs-degistir-tus) .cb-bas.cb-bas--teslimat{max-width:calc(100% - 124px)}
 /* etiket FATURA/YETKİLİ gibi kapsül: zemin kutunun açık kırmızısının koyusu (10.12.2026, Abdullah) */
-.cb-tek .cb-kart--teslimat .cb-bas.cb-bas--teslimat{float:none;display:flex;width:max-content;max-width:100%;box-sizing:border-box;gap:3px;margin:0 0 4px;padding:1px 6px 1px 4px;border-radius:6px;background:#f8cfd3}
-.cb-tek .cb-kart--teslimat .cb-bas--teslimat .cb-bas-ik{width:14px;height:14px;color:#c8202a}
-.cb-tek .cb-kart--teslimat .cb-bas--teslimat .cb-bas-ad{flex:0 1 auto;min-width:0;font-size:10px;font-weight:900;letter-spacing:.2px;line-height:1.5;color:#c8202a;white-space:normal}
+.cb-tek .cb-kart--teslimat .cb-bas.cb-bas--teslimat{float:none;display:flex;width:max-content;max-width:100%;box-sizing:border-box;gap:3px;margin:0 0 4px;padding:1px 6px 1px 4px;border-radius:8px;background:#f3d0d3}
+.cb-tek .cb-kart--teslimat .cb-bas--teslimat .cb-bas-ik{width:14px;height:14px;color:#c81e2a}
+.cb-tek .cb-kart--teslimat .cb-bas--teslimat .cb-bas-ad{flex:0 1 auto;min-width:0;font-size:10px;font-weight:900;letter-spacing:.2px;line-height:1.5;color:#c81e2a;white-space:normal}
 .cb-tek .cb-kart--teslimat .cb-adres{clear:both;font-size:14.5px;font-weight:600;line-height:1.35;color:#14243a}
 /* teslimat adresi yoksa: "Teslimat adresi ve fatura adresi aynıdır." notu kırmızı (10.12.2026, Abdullah onayı) */
-.cb-tek .cb-kart--teslimat .cb-adres.cb-teslimat-ayni{color:#c8202a;font-weight:700}
+.cb-tek .cb-kart--teslimat .cb-adres.cb-teslimat-ayni{color:#c81e2a;font-weight:700}
 
 /* ETİKET ÜSTTE, BİLGİ ALTTA (10.12.2026, Abdullah onayı — "1 numaralı sade ayraç" turu): FATURA ADRESİ, YETKİLİ ve NOT
    etiketleri de Teslimat Adresi gibi kendi satırında; açık bilgi altında tam genişlikte. Sağ üst tuşlar (kopyala /
@@ -159,4 +159,4 @@
 /* TESLİMAT ADRESİ — "3. seçenek" (10.12.2026, Abdullah): kesik çizgili çerçeve yerine SOLDA KALIN KIRMIZI ŞERİT,
    diğer kenarlarda çizgi yok; açık kırmızı zemin ve kırmızı etiket kapsülü aynen kalır. */
 .cb-tek > .cb-kart.cb-kart--teslimat,
-.cb-tek > .cb-kart.cb-kart--teslimat:first-child{border:0;border-left:4px solid #d64550;border-radius:6px 10px 10px 6px;background-image:none}
+.cb-tek > .cb-kart.cb-kart--teslimat:first-child{border:0;border-left:4px solid #d64b4b;border-radius:8px 12px 12px 8px;background-image:none}

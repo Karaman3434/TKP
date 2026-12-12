@@ -1,16 +1,17 @@
+/* islem-formu-ortak-style.css — TKP.12.12.26-21:03.1853 */
 /* islem-formu-ortak-style.css — Ortak işlem formu tasarım katmanı (Aşama 1)
    Yalnızca belge-onizleme-sayfa kapsamındadır. İş mantığı ve veri akışına dokunmaz.
    Bu aşamada token altyapısı kurulur; görünüm değişiklikleri kontrollü olarak sonraki adımlarda yapılır. */
 .belge-onizleme-sayfa {
   --islem-formu-mavi: #073B70;
-  --islem-formu-acik-mavi: #E7E9EE;
+  --islem-formu-acik-mavi: #e3e8ef;
   --islem-formu-kirmizi: #C0392B;
   --islem-formu-yesil: #0E6B58;
   --islem-formu-sari: #FFF4CC;
   --islem-formu-beyaz: #FFFFFF;
   --islem-formu-metni: #1A2A3A;
-  --islem-formu-etiket: #556170;
-  --islem-formu-ayrac: #E2E6EC;
+  --islem-formu-etiket: #5b6b7e;
+  --islem-formu-ayrac: #e3e8ef;
   --islem-formu-radius: 10px;
   --islem-formu-aralik: 4px;
 }
@@ -80,7 +81,7 @@
   color: var(--islem-formu-beyaz) !important;
 }
 .belge-onizleme-sayfa .belge-urun-tablo tbody td:nth-child(6) .rozet-net {
-  background: #07843D !important;
+  background: #15803d !important;
   color: var(--islem-formu-beyaz) !important;
 }
 
@@ -193,12 +194,12 @@
    HESAPLANACAK/HESAPLANDI grup etiketleri ve işlevleri kapsam dışıdır. */
 body.cart-sayfa {
   --islem-formu-mavi: #073B70;
-  --islem-formu-acik-mavi: #E7E9EE;
+  --islem-formu-acik-mavi: #e3e8ef;
   --islem-formu-kirmizi: #C0392B;
   --islem-formu-yesil: #0E6B58;
   --islem-formu-beyaz: #FFFFFF;
   --islem-formu-metni: #1A2A3A;
-  --islem-formu-ayrac: #E2E6EC;
+  --islem-formu-ayrac: #e3e8ef;
   --islem-formu-radius: 10px;
 }
 /* İşlem türü/tarih/saat ortak paneli — Sepet'in tür renklerinin mevcut
@@ -249,14 +250,14 @@ body.cart-sayfa .belge-gt-kur-ic {
    Sadece görsel kapsam, veri ve gönderim işlevleri değişmez. */
 body.gonder-sayfa {
   --islem-formu-mavi: #073B70;
-  --islem-formu-acik-mavi: #E7E9EE;
+  --islem-formu-acik-mavi: #e3e8ef;
   --islem-formu-kirmizi: #C0392B;
   --islem-formu-yesil: #0E6B58;
   --islem-formu-sari: #FFF4CC;
   --islem-formu-beyaz: #FFFFFF;
   --islem-formu-metni: #1A2A3A;
-  --islem-formu-etiket: #556170;
-  --islem-formu-ayrac: #E2E6EC;
+  --islem-formu-etiket: #5b6b7e;
+  --islem-formu-ayrac: #e3e8ef;
   --islem-formu-radius: 10px;
   --islem-formu-genislik: 760px;
   --islem-formu-baslik-yukseklik: 48px;
@@ -287,7 +288,7 @@ body.gonder-sayfa .belge-urun-tablo thead th { height:var(--islem-formu-tablo-ba
 body.gonder-sayfa .belge-urun-tablo tbody tr { min-height:var(--islem-formu-tablo-satir-yukseklik); }
 body.gonder-sayfa .belge-urun-tablo tbody td { box-sizing:border-box;border-color:var(--islem-formu-ayrac)!important; }
 body.gonder-sayfa .belge-urun-tablo tbody td:nth-child(5) .belge-isk-metin { background:var(--urun-isk-bg,#ed394b)!important;color:var(--islem-formu-beyaz)!important; }
-body.gonder-sayfa .belge-urun-tablo tbody td:nth-child(6) .rozet-net { background:#07843D!important;color:var(--islem-formu-beyaz)!important; }
+body.gonder-sayfa .belge-urun-tablo tbody td:nth-child(6) .rozet-net { background:#15803d!important;color:var(--islem-formu-beyaz)!important; }
 body.gonder-sayfa .belge-gt-kutu { min-height:var(--islem-formu-toplam-yukseklik);box-sizing:border-box;background:var(--islem-formu-mavi)!important;border-color:var(--islem-formu-mavi)!important; }
 body.gonder-sayfa .belge-gt-prim-ic { background:var(--islem-formu-yesil)!important;color:var(--islem-formu-beyaz)!important;box-sizing:border-box; }
 body.gonder-sayfa .belge-gt-kur-ic { color:var(--islem-formu-beyaz)!important;border-color:rgba(255,255,255,.5)!important;box-sizing:border-box; }

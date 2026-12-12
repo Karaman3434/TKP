@@ -1,4 +1,4 @@
-/* tasarim-temel.css — TKP.12.12.26-10:33.1836
+/* tasarim-temel.css — TKP.12.12.26-21:03.1853
    =====================================================================
    TKP TASARIM SİSTEMİ — TEMEL (12.12.2026, Abdullah onayı — Madde 2 / 7)
    ---------------------------------------------------------------------
@@ -38,27 +38,27 @@
 :root{
   /* ---- 1 · RENKLER (14) ---- */
   --tk-lacivert:#073B70;        /* ana renk · ana buton · başlık */
-  --tk-lacivert-koyu:#052B52;   /* ana buton basılı */
+  --tk-lacivert-koyu:#062d58;   /* ana buton basılı */
   --tk-mavi:#1769D2;            /* seçili · bağlantı · bilgi */
-  --tk-mavi-zemin:#E8F1FD;
+  --tk-mavi-zemin:#e3e8ef;
   --tk-yesil:#15803D;           /* başarılı · onay · prim */
-  --tk-yesil-zemin:#E7F6EC;
+  --tk-yesil-zemin:#eafaf0;
   --tk-turuncu:#B45309;         /* bekleyen · uyarı */
-  --tk-turuncu-zemin:#FEF3E2;
+  --tk-turuncu-zemin:#faeeda;
   --tk-kirmizi:#C81E2A;         /* gecikmiş · sil · hata */
-  --tk-kirmizi-zemin:#FDECEC;
+  --tk-kirmizi-zemin:#fdeaea;
   --tk-mor:#6D28D9;             /* özel / ikincil veri */
-  --tk-mor-zemin:#F1EBFE;
+  --tk-mor-zemin:#f1eafd;
   --tk-metin:#0F1B2D;
   --tk-metin-2:#5B6B7E;         /* ikincil metin · etiket */
-  --tk-metin-3:#8A97A8;         /* silik metin · ikon */
+  --tk-metin-3:#8a96a3;         /* silik metin · ikon */
   --tk-cizgi:#E3E8EF;
   --tk-zemin:#F3F5F9;
   --tk-kart:#FFFFFF;
-  --tk-gri-zemin:#EEF1F5;
+  --tk-gri-zemin:#e3e8ef;
   /* Veri renkleri (onaylı, değişmez): BERTA mavi, ABAS kırmızı */
   --tk-berta:#1769D2;
-  --tk-abas:#D4141F;
+  --tk-abas:#d62828;
 
   /* ---- 2 · YAZI (tek font, 7 boy) ---- */
   --tk-font:"TKP Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -101,16 +101,16 @@
 .tk-btn--ana:active{background:var(--tk-lacivert-koyu)}
 .tk-btn--ikincil{background:var(--tk-kart);color:var(--tk-lacivert);border:1.5px solid var(--tk-cizgi)}
 .tk-btn--sil{background:var(--tk-kirmizi-zemin);color:var(--tk-kirmizi)}
-.tk-btn--kucuk{height:36px;font-size:14px;border-radius:10px;padding:0 14px}
+.tk-btn--kucuk{height:36px;font-size:14px;border-radius:12px;padding:0 14px}
 .tk-btn--tam{width:100%}
 .tk-btn:disabled{opacity:.45;cursor:default}
 
 /* Girdiler */
-.tk-girdi{font-family:var(--tk-font);height:var(--tk-buton);width:100%;border:1.5px solid var(--tk-cizgi);border-radius:10px;background:#fff;padding:0 14px;font-size:16px;color:var(--tk-metin);outline:0}
+.tk-girdi{font-family:var(--tk-font);height:var(--tk-buton);width:100%;border:1.5px solid var(--tk-cizgi);border-radius:12px;background:#fff;padding:0 14px;font-size:16px;color:var(--tk-metin);outline:0}
 .tk-girdi::placeholder{color:var(--tk-metin-3)}
 .tk-girdi:focus{border-color:var(--tk-mavi);box-shadow:var(--tk-odak)}
 .tk-alan-etiket{display:block;font-size:var(--tk-yazi-etiket);font-weight:600;color:var(--tk-metin-2);margin-bottom:6px}
-.tk-secici{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--tk-gri-zemin);border-radius:10px;padding:4px;height:var(--tk-buton)}
+.tk-secici{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--tk-gri-zemin);border-radius:12px;padding:4px;height:var(--tk-buton)}
 .tk-secici>*{display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--tk-metin-2);border-radius:8px;border:0;background:none;font-family:var(--tk-font)}
 .tk-secici>.tk-secili{background:#fff;color:var(--tk-lacivert);box-shadow:0 1px 3px rgba(15,27,45,.12)}
 
@@ -143,7 +143,7 @@
 /* Gezinme: üst bar (‹ Geri · ROTA paneli · Beklet · Kapat) ve alt 5 sekme.
    ROTA paneli içeriği ve davranışı rota-takip.js'te AYNEN kalır (Abdullah: "rotalar değişmesin"). */
 .tk-ust-bar{height:var(--tk-ust-bar);background:var(--tk-kart);border-bottom:1px solid var(--tk-cizgi);display:flex;align-items:center;gap:6px;padding:0 8px}
-.tk-ikon-btn{width:var(--tk-dokunma);height:var(--tk-dokunma);border-radius:10px;display:grid;place-items:center;border:0;background:none;color:var(--tk-metin)}
+.tk-ikon-btn{width:var(--tk-dokunma);height:var(--tk-dokunma);border-radius:12px;display:grid;place-items:center;border:0;background:none;color:var(--tk-metin)}
 .tk-alt-sekme{height:var(--tk-alt-sekme);background:var(--tk-kart);border-top:1px solid var(--tk-cizgi);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 .tk-alt-sekme>a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--tk-metin-3);text-decoration:none;position:relative}
 .tk-alt-sekme>a.tk-secili{color:var(--tk-lacivert)}

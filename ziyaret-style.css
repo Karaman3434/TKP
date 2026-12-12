@@ -1,4 +1,4 @@
-/* ziyaret-style.css — TKP.08.11.26-15:28.1508 */
+/* ziyaret-style.css — TKP.12.12.26-21:03.1853 */
 .sayfa { padding: 4px 6px 16px; }
 
 /* Boşluk daraltıldı (25.09.2026, Abdullah'ın isteği: nav ile Gün Filtrele
@@ -9,7 +9,7 @@
   background: #faeeda;
   border: 1.5px solid #b7601f;
   color: #b7601f;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px;
   font-size: 13px;
   font-weight: 800;
@@ -19,8 +19,8 @@
 
 .ziy-takvim-kutu {
   background: #ffffff;
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 10px;
   margin-bottom: 14px;
 }
@@ -48,18 +48,18 @@
   font-size: 12px;
   font-weight: 700;
   color: #333333;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
 }
 .ziy-gun-hucre--bos { cursor: default; }
 .ziy-gun-hucre--tatil { color: #c0392b; }
-.ziy-gun-hucre--bugun { background: #eaf2fc; border: 2px solid #3569b8; }
+.ziy-gun-hucre--bugun { background: #e3e8ef; border: 2px solid #3569b8; }
 .ziy-gun-hucre--secili { background: #faeeda; border: 2px solid #b7601f; }
 .ziy-gun-rozet {
   position: absolute;
   top: 1px;
   right: 2px;
-  background: #e0730f;
+  background: #d9730b;
   color: #ffffff;
   border-radius: 50%;
   width: 15px;
@@ -68,23 +68,23 @@
   font-weight: 900;
   display: flex;
   align-items: center;
-  justify-content: center; border: 1.5px solid #b35c0c;}
+  justify-content: center; border: 1.5px solid #b8650a;}
 
 .ziy-gun-panel {
-  background: #f9fafb;
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 14px;
 }
 .ziy-gun-panel-baslik {
   font-size: 12px;
   font-weight: 900;
-  color: #003a70;
+  color: #073b70;
   margin: 0;
 }
 .ziy-kayit-karti {
   background: #ffffff;
-  border: 1px solid #e2e6ec;
+  border: 1px solid #e3e8ef;
   border-radius: 8px;
   padding: 5px 6px;
   margin-bottom: 6px;
@@ -92,7 +92,7 @@
 .ziy-kayit-musteri { font-size: 13.5px; font-weight: 500; color: #111; }
 .ziy-kayit-musteri .cari-kod, .ziy-kayit-musteri .cari-ayrac, .ziy-kayit-musteri .cari-isim, .ziy-kayit-musteri .cari-sehir { font-size: 13px; font-weight: 400; letter-spacing: normal; }
 .ziy-kayit-musteri .cari-kod { color: #c0392b; }
-.ziy-kayit-musteri .cari-isim { color: #111827; font-weight: 400; }
+.ziy-kayit-musteri .cari-isim { color: #0f1b2d; font-weight: 400; }
 .ziy-kayit-tur { font-size: 10px; margin-top: 2px; font-weight: 500; }
 
 .ziy-yeni-kayit-baslik {
@@ -107,15 +107,15 @@
   width: 100%;
   box-sizing: border-box;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 9px 10px;
   font-size: 13px;
   margin-bottom: 6px;
 }
 .ziy-firma-satir {
   background: #ffffff;
-  border: 1px solid #e2e6ec;
-  border-radius: 6px;
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
   padding: 8px 10px;
   font-size: 12px;
   font-weight: 700;
@@ -124,12 +124,12 @@
 }
 .ziy-firma-satir .cari-kod, .ziy-firma-satir .cari-ayrac, .ziy-firma-satir .cari-isim, .ziy-firma-satir .cari-sehir { font-size: 13px; font-weight: 400; letter-spacing: normal; }
 .ziy-firma-satir .cari-kod { color: #c0392b; }
-.ziy-firma-satir .cari-isim { color: #111827; font-weight: 400; }
+.ziy-firma-satir .cari-isim { color: #0f1b2d; font-weight: 400; }
 .ziy-firma-sehir { color: #44494f; font-weight: 400; }
 .ziy-secili-firma {
   background: #eafaf0;
   color: #0e6b34;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 8px 10px;
   font-size: 12px;
   font-weight: 800;
@@ -172,9 +172,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid #003a70;
-  background: #eaf2fc;
-  color: #003a70;
+  border: 1.5px solid #073b70;
+  background: #e3e8ef;
+  color: #073b70;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 800;
@@ -191,7 +191,7 @@
   margin-bottom: 6px;
 }
 .ziy-tur-btn {
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 9px;
   font-size: 11px;
   font-weight: 800;
@@ -200,7 +200,7 @@
 }
 .ziy-tur-btn--secili { opacity: 1; }
 .ziy-tur-btn--ziyaret { background: #eafaf0; border: 1.5px solid #0e6b34; color: #0e6b34; }
-.ziy-tur-btn--telefon { background: #eaf2fc; border: 1.5px solid #3569b8; color: #003a70; }
+.ziy-tur-btn--telefon { background: #e3e8ef; border: 1.5px solid #3569b8; color: #073b70; }
 .ziy-tur-btn--mail { background: #faeeda; border: 1.5px solid #b7601f; color: #b7601f; }
 .ziy-tur-btn--whatsapp { background: #eafaf0; border: 1.5px solid #0e6b34; color: #0e6b34; }
 
@@ -247,7 +247,7 @@
 /* KIRMIZI GRADYAN + ORTAK BOYUT/TAM OVAL KÖŞE (01.11.2026, Abdullah onayı). */
 .ziy-panel-kapat-btn {
   width: 100%;
-  background: linear-gradient(180deg, #e0485c 0%, #c1121f 55%, #9c0d17 100%);
+  background: linear-gradient(180deg, #e0485c 0%, #c81e2a 55%, #9c0d17 100%);
   color: #fff;
   border: none;
   border-radius: 999px;
@@ -281,13 +281,13 @@
 .ziy-hatirlatma-baslik {
   font-size: 15px;
   font-weight: 900;
-  color: #003a70;
+  color: #073b70;
   margin-bottom: 12px;
 }
 /* KIRMIZI GRADYAN + ORTAK BOYUT/TAM OVAL KÖŞE (01.11.2026, Abdullah onayı). */
 .ziy-hatirlatma-kapat-btn {
   width: 100%;
-  background: linear-gradient(180deg, #e0485c 0%, #c1121f 55%, #9c0d17 100%);
+  background: linear-gradient(180deg, #e0485c 0%, #c81e2a 55%, #9c0d17 100%);
   color: #ffffff;
   border: none;
   border-radius: 999px;
@@ -340,9 +340,9 @@
   min-width: 0;
 }
 .ziy-ay-sec-btn {
-  border-color: #003a70;
-  background: #eaf2fc;
-  color: #003a70;
+  border-color: #073b70;
+  background: #e3e8ef;
+  color: #073b70;
   font-weight: 800;
   cursor: pointer;
 }
@@ -356,16 +356,16 @@
 }
 .ziy-ay-secenek {
   flex: 0 0 auto;
-  background: #eaf2fc;
-  color: #003a70;
-  border-radius: 5px;
+  background: #e3e8ef;
+  color: #073b70;
+  border-radius: 4px;
   padding: 6px 10px;
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
 }
-.ziy-ay-secenek--secili { background: #003a70; color: #fff; }
+.ziy-ay-secenek--secili { background: #073b70; color: #fff; }
 
 /* İşlemler başlığı + seçili gün etiketi — tek satırda (25.09.2026,
    eskiden seçili gün başlığı ayrı bir satırdı). */
@@ -403,8 +403,8 @@
   align-items: center;
   justify-content: center;
 }
-.ziy-gun-rozet-cift--temas { left: -4px; background: #2f6fd6; border: 1.5px solid #1d4f9e; }
-.ziy-gun-rozet-cift--ajanda { right: -4px; background: #d6392f; border: 1.5px solid #a02920; }
+.ziy-gun-rozet-cift--temas { left: -4px; background: #1769d2; border: 1.5px solid #004f99; }
+.ziy-gun-rozet-cift--ajanda { right: -4px; background: #d6392f; border: 1.5px solid #9a2e22; }
 
 .ziy-gorunum-secim-satir {
   display: flex;
@@ -413,7 +413,7 @@
 }
 .ziy-gorunum-secim-kart {
   flex: 1;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 14px 8px;
   text-align: center;
   font-size: 12.5px;
@@ -425,17 +425,17 @@
   align-items: center;
   gap: 6px;
 }
-.ziy-gorunum-secim-kart--temas { background: #eaf2fc; color: #1d4f9e; }
-.ziy-gorunum-secim-kart--temas.ziy-gorunum-secim-kart--secili { border-color: #1d4f9e; }
-.ziy-gorunum-secim-kart--ajanda { background: #fbeae8; color: #a02920; }
-.ziy-gorunum-secim-kart--ajanda.ziy-gorunum-secim-kart--secili { border-color: #a02920; }
+.ziy-gorunum-secim-kart--temas { background: #e3e8ef; color: #004f99; }
+.ziy-gorunum-secim-kart--temas.ziy-gorunum-secim-kart--secili { border-color: #004f99; }
+.ziy-gorunum-secim-kart--ajanda { background: #fdeaea; color: #9a2e22; }
+.ziy-gorunum-secim-kart--ajanda.ziy-gorunum-secim-kart--secili { border-color: #9a2e22; }
 .ziy-gorunum-secim-ikon { font-size: 20px; }
 .ziy-gorunum-secim-sayi { font-size: 10.5px; font-weight: 700; opacity: .8; }
 
 .ziy-gorunum-geri-link {
   font-size: 11px;
   font-weight: 800;
-  color: #556170;
+  color: #5b6b7e;
   cursor: pointer;
   margin-bottom: 10px;
   display: inline-block;
