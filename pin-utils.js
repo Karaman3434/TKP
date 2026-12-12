@@ -1,3 +1,4 @@
+/* pin-utils.js — TKP.12.12.26-20:36.1851 */
 /*
   pin-utils.js
   ============
@@ -17,9 +18,6 @@ function pinHashHesapla(pinStr){
   });
 }
 
-function pinKayitliHashGetir(){
-  return localStorage.getItem("weicon_pin_hash") || VARSAYILAN_PIN_HASH;
-}
 
 // KÖK NEDEN DÜZELTMESİ (15.09.2026): pinDogrula() SADECE localStorage'a
 // bakıyordu. Cihazın localStorage'ı (Android'in "kullanılmayan uygulama

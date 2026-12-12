@@ -1,5 +1,5 @@
 /*
-  calc-render.js — TKP.12.12.26-20:14.1850
+  calc-render.js — TKP.12.12.26-20:36.1851
   ====================================
   04.10.2026 (Abdullah'ın isteğiyle, İKİNCİ büyük değişiklik) — bu sayfanın
   KENDİ hesaplama kopyası (eski hesaplaVeGoster/kur seçimi/geçmiş alım
@@ -79,10 +79,6 @@ function aramaSonuclariniCiz(){
   }catch(e){ hataGoster("Arama sonuçları çizilemedi: " + e.message); }
 }
 
-function sepetDoluMu(){
-  try{ return JSON.parse(localStorage.getItem("weiconv2_sepet")||"[]").length > 0; }
-  catch(e){ return false; }
-}
 function herSeyiSifirlaVeGit(hedefUrl){
   try{ localStorage.setItem("weiconv2_sepet", "[]"); }catch(e){}
   try{ localStorage.setItem("weiconv2_sepet_temizlendi_zamani", String(Date.now())); }catch(e){}

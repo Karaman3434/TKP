@@ -1,5 +1,5 @@
 /*
-  urun-arama.js — TKP.12.12.26-20:14.1850
+  urun-arama.js — TKP.12.12.26-20:36.1851
   GÜNCELLEME (04.11.2026, Abdullah onayı): arama bölümü ikiye bölündü; müşteri paneli
   arama kutusu ile sonuç listesi arasında (uaIzinleriUygula iki bölümü birden gizler).
   GÜNCELLEME (27.10.2026, Abdullah onayı — mini arama özelliği): aşağıdaki
@@ -91,14 +91,6 @@ function uaAramaSatiriDurumunuGuncelle(odaklandiMi){
   }catch(e){}
 }
 
-// Katalog düğmesi HTML'i — katalogda eşleşme yoksa boş döner (düğme görünmez).
-function uaKatalogDugmesi(bilgi, katalogVarMi, idx){
-  if(!katalogVarMi || bilgi.ekstra) return "";
-  var e = null;
-  try{ e = KatalogData.eslestir({ad:bilgi.ad, berta:bilgi.berta, abas:bilgi.abas}); }catch(err){ e = null; }
-  if(!e) return "";
-  return "<button type='button' class='kat-ac-btn" + (e.yontem === "ABAS" ? "" : " kat-ac-btn--isim") + "' data-idx='" + idx + "' title='Katalog sayfasını aç' aria-label='Katalog sayfa " + e.sayfalar[0] + " — aç'>📖 s." + e.sayfalar[0] + "</button>";
-}
 
 function uaSonuclariCiz(){
   try{

@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.12.12.26-20:14.1850
+  cart-render.js — TKP.12.12.26-20:36.1851
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -941,25 +941,6 @@ function ilerletKaynagiVarsaSekmeAyarla(){
   document.getElementById("ilerletBilgiAlani").appendChild(uyari);
 }
 
-function asamaSecimPopupunuAc(devamFn){
-  var overlay = document.getElementById("asamaSecimOverlay");
-  var kapsayici = document.getElementById("asamaSecimButonlari");
-  kapsayici.innerHTML = revizeSecimBekleniyor.map(function(s){
-    return "<button class='tip-btn tip-btn--" + s + "' data-secim='" + s + "'>" + TIP_ETIKET_ROZET[s] + "</button>";
-  }).join("");
-  kapsayici.querySelectorAll("[data-secim]").forEach(function(btn){
-    btn.onclick = function(){
-      secilenTip = this.getAttribute("data-secim");
-      secilenTipBelli = true;
-      revizeSecimBekleniyor = null;
-      overlay.hidden = true;
-      sayfayiCiz();
-      devamFn();
-    };
-  });
-  document.getElementById("btnAsamaSecimVazgec").onclick = function(){ overlay.hidden = true; };
-  overlay.hidden = false;
-}
 
 // MÜŞTERİ SIZINTISI DÜZELTMESİ — KRİTİK, KALICI KURAL (27.10.2026, Abdullah'ın
 // bildirdiği hata): "weicon_secili_musteri" (CustomerData'nın seçili müşterisi)
@@ -1363,13 +1344,6 @@ function musterisizTabloMesajiOlustur(){
     ? "İstediğiniz ürün için fiyat bilgisi ektedir."
     : "İstediğiniz ürünler için fiyat bilgisi ektedir.";
 }
-// TABLO TARİHİ (13.10.2026, Abdullah'ın isteğiyle) — gönderilen tablo
-// görseline günün tarihi ekleniyor, GG.AA.YYYY formatında.
-function musterisizTabloTarihiOlustur(){
-  var d = new Date();
-  function iki(n){ return (n<10?"0":"")+n; }
-  return iki(d.getDate()) + "." + iki(d.getMonth()+1) + "." + d.getFullYear();
-}
 // MÜŞTERİSİZ WHATSAPP GÖRSELİ — gerçek müşteri gönderimiyle aynı üst başlık.
 // İşlem türü mevcut Sepet akışındaki seçili türden alınır; saat ve tarih
 // görsel oluşturulduğu anda yerel cihaz saatinden üretilir.
@@ -1517,9 +1491,6 @@ function musterisizWhatsappGonder(){
     return;
   }
   musterisizTabloGonder("whatsapp");
-}
-function musterisizMailGonder(){
-  musterisizTabloGonder("mail");
 }
 // PERFORMANS KAZANIMI (27.10.2026): html2canvas (büyük, nadiren kullanılan
 // bir kütüphane) artık bu sayfada EN BAŞTA yüklenmiyor — sadece "Tablo

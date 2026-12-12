@@ -1,5 +1,5 @@
 /*
-  customer-render.js — TKP.12.12.26-20:14.1850
+  customer-render.js — TKP.12.12.26-20:36.1851
   GÜNCELLEME (27.10.2026, Abdullah onayı — ana sayfa mini arama özelliği):
   "?musteriAc=<id-veya-ad>" parametresiyle buraya gelinirse, ilgili müşteri
   bulunup GERÇEK hızlı pencere (hizliPencereyiAc) otomatik açılır — bkz.
@@ -43,7 +43,7 @@ function cmAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(cmAbkModulYukleniyor) return;
   cmAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-20:14.1850";
+  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-20:36.1851";
   s.onload = function(){
     cmAbkModulYukleniyor = false;
     cmAbkModulBekleyenler.forEach(function(fn){ fn(); });
@@ -320,9 +320,6 @@ function cmRozetSayilariniHesapla(m){
   return sonuc;
 }
 
-function cmRozetHTML(sayi){
-  return sayi > 0 ? "<span class='cm-altmenu-rozet'>" + sayi + "</span>" : "";
-}
 
 var cmAcikMusteri = null;
 
