@@ -34,11 +34,26 @@ def cikti(**kv):
                     f.write(f"{k}={v}\n")
 
 
+class Erisilemedi(Exception):
+    pass
+
+
+AG_HATASI = [0]
+
+
 def getir(url):
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15) as r:
             ham = r.read()
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError):
+        AG_HATASI[0] = 0
+    except urllib.error.HTTPError as e:      # 404 vb.: sayfa yok, site çalışıyor
+        AG_HATASI[0] = 0
+        return None
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        AG_HATASI[0] += 1
+        print(f"  ağ hatası ({AG_HATASI[0]}): {url} -> {e}", flush=True)
+        if AG_HATASI[0] >= 4:
+            raise Erisilemedi(str(e))
         return None
     for kod in ("utf-8", "cp1254", "iso-8859-9"):
         try:
@@ -113,6 +128,7 @@ def tara(yil):
     gv, au, kaynak = None, None, {}
     gun = son
     while gun >= bas and (gv is None or au is None):   # en yeniden geriye
+        print(f"tarih {gun}", flush=True)
         for ek in ("", "M1", "M2", "M3"):
             url = f"{RG}{gun:%Y}/{gun:%m}/{gun:%Y%m%d}{ek}.htm"
             sayfa = getir(url)
@@ -222,7 +238,12 @@ def main():
     if not a.test and tablodan(a.yil, js):
         return cikti(durum="zaten-var", yil=a.yil)
 
-    gv, au, kaynak = tara(a.yil)
+    try:
+        gv, au, kaynak = tara(a.yil)
+    except Erisilemedi as e:
+        print("Resmî Gazete'ye erişilemedi:", e)
+        cikti(durum="bulunamadi", yil=a.yil, eksik="Resmî Gazete sitesine erişilemedi")
+        sys.exit(1 if a.test else 0)
     print("Bulunan dilimler:", gv)
     print("Bulunan asgari ücret:", au)
     print("Kaynaklar:", kaynak)
