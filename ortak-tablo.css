@@ -1,0 +1,34 @@
+/* ortak-tablo.css — TKP.12.12.26-13:13.1845
+   =====================================================================
+   MADDE 4 / 7 — ORTAK TABLO (12.12.2026, Abdullah onayı: "ONAYLIYORUM kodlayalım")
+   İstatistikler, Km Kayıtları, Yıllık Km Ödeme, Avans Takibi, Avans Toplam, Ödenebilir Komisyon tabloları AYNI görünüm:
+   - tablo: ince gri çerçeve (#E3E8EF), 14px köşe (ortak kartla aynı)
+   - başlık satırı ve TOPLAM satırı koyu lacivert, beyaz yazı (gün başlığı / Genel Toplam ile aynı ton)
+   - satırlar beyaz / çok açık gri sırayla, rakamlar kalın (sayfanın kendi anlamlı renkleri korunur: ör. turuncu km)
+   - İstatistikler: içinde bulunulan ay açık mavi; yazılar KESİLMEZ (büyük tutarda birim alt satıra iner)
+   Bilgiler ve sütunlar AYNI, yalnız görünüm. Her sayfada SON stil dosyası olarak yüklenir.
+   ===================================================================== */
+:is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo){
+  border-collapse:separate !important; border-spacing:0 !important; width:100% !important;
+  border:1px solid #E3E8EF !important; border-radius:14px !important; overflow:hidden !important; background:#fff !important; box-shadow:none !important;
+}
+:is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) thead th{
+  background:linear-gradient(180deg,#0d477e,#073b70) !important; color:#fff !important; font-size:11px !important; font-weight:800 !important;
+  letter-spacing:.3px !important; padding:9px 6px !important; border:0 !important; text-transform:uppercase; line-height:1.2 !important;
+}
+:is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) tbody td{
+  font-size:13px !important; font-weight:700 !important; padding:8px 6px !important;
+  border:0 !important; border-bottom:1px solid #EEF1F5 !important; background:#fff !important; font-variant-numeric:tabular-nums;
+}
+:is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) tbody tr:nth-child(even) td{ background:#F7F9FC !important; }
+:is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) :is(tfoot td, tr.toplam td, tr:has(#istAylikToplamEtiket) td){
+  background:linear-gradient(180deg,#0d477e,#073b70) !important; color:#fff !important; font-weight:900 !important; border:0 !important; padding:9px 6px !important;
+}
+.aylik-ozet-tablo tbody tr:first-child td{ background:#E8F1FD !important; }
+.aylik-ozet-tablo tbody td:first-child, .aylik-ozet-tablo tfoot td:first-child{ font-weight:900 !important; }
+:is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) tbody td{ font-size:12px !important; padding:7px 3px !important; }
+.aylik-ozet-tablo :is(tbody,tfoot) td{ font-size:11.5px !important; letter-spacing:-.2px !important; padding:7px 2px !important; }
+.aylik-ozet-tablo thead th{ padding:8px 2px !important; font-size:10.5px !important; }
+.aylik-ozet-tablo :is(tbody,tfoot) td{ text-overflow:clip !important; }
+@media (max-width:380px){ .aylik-ozet-tablo :is(tbody,tfoot) td{ font-size:10.5px !important; letter-spacing:-.3px !important; } .aylik-ozet-tablo thead th{ font-size:9.5px !important; } }
+.aylik-ozet-tablo :is(tbody,tfoot) td:not(:first-child){ white-space:normal !important; overflow:visible !important; }

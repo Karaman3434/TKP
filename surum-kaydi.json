@@ -3,22 +3,41 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.12.12.26-13:00.1844",
-    "timestamp": 1797069600421,
-    "dateTime": "12.12.2026 13:00",
-    "title": "İşlem etiketleri dolu renk + beyaz yazı",
-    "summary": "İşlem türü kutuları (SİP/F.TEK/P.FAT/NUM/KAÇTI), ROTA etiketleri ve durum etiketleri (REVİZE, B.BAK, Beklemede, Müşteri Onayladı, Zincir Mail Onayı) dolu koyu renk + beyaz yazı (seçenek B). Müşteriler listesi ve menüdeki müşteri kartında aynı renkler; Proforma turuncu, Numune pembe olarak her yerde eşitlendi.",
+    "id": "TKP.12.12.26-13:13.1845",
+    "timestamp": 1797070414828,
+    "dateTime": "12.12.2026 13:13",
+    "title": "Ortak tablo tasarımı",
+    "summary": "İstatistikler, Km Kayıtları, Yıllık Km Ödeme, Avans Takibi, Avans Toplam ve Ödenebilir Komisyon tabloları aynı görünümde: gri çerçeveli yuvarlak tablo, koyu lacivert başlık ve TOPLAM satırı, sıralı açık gri satırlar. İstatistikler'de kesik yazılar düzeldi.",
     "changedFiles": [
-      "islem-liste.js",
-      "islem-liste-style.css",
-      "customer-render.js",
-      "menu-cekmece.js"
+      "ortak-tablo.css",
+      "avans-takibi.html",
+      "avans-toplam.html",
+      "km-kayitlar.html",
+      "odenebilir-komisyon.html",
+      "reports.html",
+      "yillik-km-odeme.html"
     ],
-    "version": "TKP.12.12.26-13:00.1844",
-    "date": "12.12.2026 13:00",
+    "version": "TKP.12.12.26-13:13.1845",
+    "date": "12.12.2026 13:13",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-13:13.1845",
+      "timestamp": 1797070414828,
+      "dateTime": "12.12.2026 13:13",
+      "title": "Ortak tablo tasarımı",
+      "summary": "İstatistikler, Km Kayıtları, Yıllık Km Ödeme, Avans Takibi, Avans Toplam ve Ödenebilir Komisyon tabloları aynı görünümde: gri çerçeveli yuvarlak tablo, koyu lacivert başlık ve TOPLAM satırı, sıralı açık gri satırlar. İstatistikler'de kesik yazılar düzeldi.",
+      "changedFiles": [
+        "ortak-tablo.css",
+        "avans-takibi.html",
+        "avans-toplam.html",
+        "km-kayitlar.html",
+        "odenebilir-komisyon.html",
+        "reports.html",
+        "yillik-km-odeme.html"
+      ]
+    },
     {
       "id": "TKP.12.12.26-13:00.1844",
       "timestamp": 1797069600421,
