@@ -482,7 +482,7 @@ function bhpAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(bhpAbkModulYukleniyor) return;
   bhpAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-02:13.1832";
+  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-10:54.1837";
   s.onload = function(){
     bhpAbkModulYukleniyor = false;
     bhpAbkModulBekleyenler.forEach(function(fn){ fn(); });
