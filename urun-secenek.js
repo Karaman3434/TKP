@@ -1,5 +1,5 @@
 /*
-  urun-secenek.js — TKP.10.12.26-09:59.1809
+  urun-secenek.js — TKP.12.12.26-19:57.1849
   ======================================
   🧩 ÜRÜN SEÇENEK PENCERESİ (07.12.2026, Abdullah onayı — "B tamam, her yerde olsun")
 
@@ -237,7 +237,7 @@ var UrunSecenek = (function(){
 
   function secenekler(u){
     var l = [];
-    if(izin("sepetWebAc")) l.push({k:"web", ikon:"🌐", ad:"Web Sayfası", alt:"weicon.com.tr"});
+    if(izin("sepetWebAc")) l.push({k:"web", ikon:"🌐", ad:"Web Sayfası", alt:(typeof FirmaAyar!=='undefined'?FirmaAyar.webKisa().replace(/^www\./,''):'weicon.com.tr')});
     if(izin("sepetKatalogAc")){
       var e = katalogEslesme(u);
       if(e) l.push({k:"katalog", ikon:"📖", ad:"Katalog", alt:"sayfa " + e.sayfalar[0], sayfa:e.sayfalar[0]});
@@ -261,7 +261,7 @@ var UrunSecenek = (function(){
 
   function uygula(k, u){
     if(k === "web"){
-      window.open("https://www.weicon.com.tr/search?search=" + encodeURIComponent(u.abas || u.berta || u.ad), "_blank");
+      window.open((typeof FirmaAyar!=='undefined'?FirmaAyar.webAra(u.abas || u.berta || u.ad):'https://www.weicon.com.tr/search?search='+encodeURIComponent(u.abas || u.berta || u.ad)), "_blank");
     } else if(k === "katalog"){
       if(typeof KatalogGoruntuleyici !== "undefined") KatalogGoruntuleyici.ac({ad:u.ad, berta:u.berta, abas:u.abas});
     } else if(k === "tds"){

@@ -1,5 +1,5 @@
 /*
-  calc-render.js — WG.041026.0943.725
+  calc-render.js — TKP.12.12.26-19:57.1849
   ====================================
   04.10.2026 (Abdullah'ın isteğiyle, İKİNCİ büyük değişiklik) — bu sayfanın
   KENDİ hesaplama kopyası (eski hesaplaVeGoster/kur seçimi/geçmiş alım
@@ -64,7 +64,7 @@ function aramaSonuclariniCiz(){
         // 07.12.2026 (Abdullah onayı): Web / Katalog / TDS seçenek penceresi (urun-secenek.js)
         if(typeof UrunSecenek !== "undefined" && UrunSecenek.ac(bilgi)) return;
         var aramaKodu = bilgi.abas || bilgi.berta || bilgi.ad;
-        window.open("https://www.weicon.com.tr/search?search=" + encodeURIComponent(aramaKodu), "_blank");
+        window.open((typeof FirmaAyar!=='undefined'?FirmaAyar.webAra(aramaKodu):'https://www.weicon.com.tr/search?search='+encodeURIComponent(aramaKodu)), "_blank");
       };
     });
     liste.querySelectorAll(".btn-add").forEach(function(btn, i){

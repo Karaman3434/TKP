@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.10.12.26-00:38.1805
+  cart-style.css — TKP.12.12.26-19:57.1849
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -1561,11 +1561,11 @@ body.cart-sayfa .ub-sayfa-etiket.cart-islem-etiketi {
 /* Ürün kodları: kısa B/A harfi yerine tam BERTA/ABAS ibaresi. */
 body.cart-sayfa .belge-td-urun-kod .kod-harf { display:none !important; }
 body.cart-sayfa .belge-td-urun-kod .kod-blok--b::before {
-  content:"BERTA ";
+  content:var(--firma-kod1,"BERTA") " ";
   font-weight:900;
 }
 body.cart-sayfa .belge-td-urun-kod .kod-blok--a::before {
-  content:"ABAS ";
+  content:var(--firma-kod2,"ABAS") " ";
   font-weight:900;
 }
 

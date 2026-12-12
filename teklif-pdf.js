@@ -1,5 +1,5 @@
 /*
-  teklif-pdf.js — TKP.10.12.26-14:12.1816
+  teklif-pdf.js — TKP.12.12.26-19:57.1849
   ===================================
   14.10.2026 (Abdullah'ın isteğiyle, mockup üzerinden onaylandı): müşteriye
   giden TEKLİF/SİPARİŞ/PROFORMA/NUMUNE kayıtları için gerçek, biçimlendirilmiş
@@ -174,7 +174,7 @@
     doc.setTextColor.apply(doc, RENK.metin);
     doc.text(veri.baslik, SOL, y + 4);
 
-    var logo = await resimYukle("is-takip-logo.png");
+    var logo = await resimYukle(typeof FirmaAyar!=="undefined" ? FirmaAyar.logo() : "is-takip-logo.png");
     if(logo){
       var logoY_h = 11.5, logoW = logoY_h * (logo.width / logo.height);
       doc.addImage(logo, "PNG", 210 - SAG - logoW, y - 4, logoW, logoY_h);

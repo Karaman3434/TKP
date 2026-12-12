@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.11.12.26-13:27.1825
+  cart-render.js — TKP.12.12.26-19:57.1849
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -496,8 +496,8 @@ function musteriGecmisiniAc(){
         var tarihFormatli = String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0") + "." + String(d.getFullYear()).slice(-2);
         return "<div class='mg-kart" + (o.sepette ? " mg-kart--sepette" : "") + "' data-i='" + gi + "'>"
           + "<div class='mg-kart-bas'>"
-            + (k.berta ? "<span class='mg-kod mg-kod--b'>BERTA " + htmlEsc(k.berta) + "</span>" : "")
-            + (k.abas ? "<span class='mg-kod mg-kod--a'>ABAS " + htmlEsc(k.abas) + "</span>" : "")
+            + (k.berta ? "<span class='mg-kod mg-kod--b'>" + (typeof FirmaAyar!=='undefined'?FirmaAyar.kod1():'BERTA') + " " + htmlEsc(k.berta) + "</span>" : "")
+            + (k.abas ? "<span class='mg-kod mg-kod--a'>" + (typeof FirmaAyar!=='undefined'?FirmaAyar.kod2():'ABAS') + " " + htmlEsc(k.abas) + "</span>" : "")
           + "</div>"
           + "<div class='mg-kart-ad'><span class='mg-ad-metin'>" + htmlEsc(g.ad) + "</span>" + (o.sepette ? "<span class='mg-sepette'>Sepette</span>" : "") + "</div>"
           + "<div class='mg-olcu'>"
@@ -1626,7 +1626,7 @@ function musterisizTabloGonder(kanal, kopya){
         canvas.toBlob(function(blob){
           if(!blob){ vazgec("Görsel oluşturulamadı."); return; }
           if(kopya && kopya.blobAl){ kopya.blobAl(blob); return; }
-          var dosya = new File([blob], "WEICON_Fiyat_Bilgisi.png", {type:"image/png"});
+          var dosya = new File([blob], (typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON').replace(/[^\wÇĞİÖŞÜçğıöşü-]+/g,"_") + "_Fiyat_Bilgisi.png", {type:"image/png"});
           // WHATSAPP GÖNDERİMİ (16.11.2026): Tablo görseliyle birlikte
           // kısa açıklama da paylaşım metni/caption olarak gönderilir.
           // Mail akışında önceki davranış korunur; açıklama yalnızca WhatsApp'a eklenir.
@@ -1643,7 +1643,7 @@ function musterisizTabloGonder(kanal, kopya){
           } else {
             var url = URL.createObjectURL(blob);
             var a = document.createElement("a");
-            a.href = url; a.download = "WEICON_Fiyat_Bilgisi.png";
+            a.href = url; a.download = (typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON').replace(/[^\wÇĞİÖŞÜçğıöşü-]+/g,"_") + "_Fiyat_Bilgisi.png";
             document.body.appendChild(a); a.click(); document.body.removeChild(a);
             URL.revokeObjectURL(url);
             alert("Bu cihazda direkt paylaşım desteklenmiyor — tablo görseli indirildi. Şimdi " + (kanal==="whatsapp"?"WhatsApp":"Mail") + " açılacak, resmi elle ekleyebilirsin.");
@@ -1651,7 +1651,7 @@ function musterisizTabloGonder(kanal, kopya){
               var waMesaj = encodeURIComponent(musterisizTabloMesajiOlustur());
               window.open("https://wa.me/?text=" + waMesaj, "_blank");
             } else {
-              window.location.href = "mailto:?subject=" + encodeURIComponent("WEICON Fiyat Bilgisi");
+              window.location.href = "mailto:?subject=" + encodeURIComponent((typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON') + " Fiyat Bilgisi");
             }
             musterisizSepetiSifirla();
           }

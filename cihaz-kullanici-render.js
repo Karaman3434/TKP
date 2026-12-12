@@ -1,5 +1,5 @@
 /*
-  cihaz-kullanici-render.js — VERSİYON: TKP.08.12.26-15:30.1788
+  cihaz-kullanici-render.js — VERSİYON: TKP.12.12.26-19:57.1849
   ============================================================
   "Cihazlar ve Kullanıcılar" sayfasının TEK render dosyası — eski
   cihazlar-render.js (cihaz listesi/engelleme) ve calisan-erisim-render.js
@@ -913,7 +913,7 @@ var IZIN_TANIMLARI = [
   ]},
   { grup: "🛒 Sayfası İçin İnce Ayar", varsayilanAcik: true, sayfalar: [
     { anahtar: "sepetAramaGoster", etiket: "🔍 Arama kutusu ve ürün listesini görebilsin" },
-    { anahtar: "sepetWebAc", etiket: "🌐 Ürün penceresinde \"Web Sayfası\" ile WEICON sayfasını açabilsin" },
+    { anahtar: "sepetWebAc", etiket: "🌐 Ürün penceresinde \"Web Sayfası\" ile " + (typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON') + " sayfasını açabilsin" },
     { anahtar: "sepetHesaplaAc", etiket: "🧮 \"H\" — Hızlı Hesapla penceresini açabilsin" },
     { anahtar: "sepetAiAc", etiket: "🤖 Ürüne uzun basınca AI Ürün Asistanı panelini açabilsin" },
     { anahtar: "sepetKatalogAc", etiket: "📖 Ürün penceresinde \"Katalog\" ile PDF katalog sayfasını açabilsin" },

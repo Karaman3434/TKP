@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.10.12.26-00:21.1804 — cart.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.12.12.26-19:57.1849 — cart.html -->
 <!--
   27.10.2026 PERFORMANS KAZANIMI: html2canvas'ın bu sayfada en baştan
   yüklenen statik <script> etiketi kaldırıldı — artık cart-render.js'teki
@@ -35,10 +35,10 @@
 <link rel="stylesheet" href="calc-style.css?v=WG.011126.1022.1262">
 <link rel="stylesheet" href="belge-style.css?v=TKP.06.12.26-12:32.1731">
 <link rel="stylesheet" href="islem-pencere-style.css?v=TKP.10.12.26-08:42.1806">
-<link rel="stylesheet" href="belge-urun-kart.css?v=TKP.12.12.26-12:13.1841">
+<link rel="stylesheet" href="belge-urun-kart.css?v=TKP.12.12.26-19:57.1849">
 <link rel="stylesheet" href="musteri-serit.css?v=TKP.14.11.26-NAME-26PX">
 <link rel="stylesheet" href="tarih-panel-ortak.css?v=TKP.05.12.26-23:50.1729">
-<link rel="stylesheet" href="cart-style.css?v=TKP.10.12.26-00:38.1805">
+<link rel="stylesheet" href="cart-style.css?v=TKP.12.12.26-19:57.1849">
 <link rel="stylesheet" href="detail-style.css?v=TKP.10.12.26-00:21.1804">
 <!-- YENİ (12.10.2026, Abdullah onayı) — Belge Önizleme'de onaylanan açık
      gri zemin + türe-özel rozet renk tasarımı Sepet tablosuna taşındı.
@@ -55,7 +55,7 @@
 <link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.10.12.26-23:18.1822">
 <link rel="stylesheet" href="ust-bar-style.css?v=TKP.21.11.26-21:35.1671">
 <link rel="stylesheet" href="arama-stili.css?v=TKP.14.11.26-SEARCH40-01">
-<link rel="stylesheet" href="onayli-panel-standardi.css?v=TKP.15.11.26-23:14.1652">
+<link rel="stylesheet" href="onayli-panel-standardi.css?v=TKP.12.12.26-19:57.1849">
 <link rel="stylesheet" href="islem-tablosu.css?v=TKP.08.12.26-16:07.1789">
 <link rel="stylesheet" href="belge-sayisal-hucre-ortak.css?v=TKP.03.12.26-00:30.1679">
 <link rel="stylesheet" href="islem-formu-ortak-style.css?v=TKP.06.12.26-12:32.1731">
@@ -126,8 +126,8 @@
              listesine kaydedilir, aramada ana listeyle birlikte çıkar. -->
         <div class="ek-not">🛡️ Ana ürün listesine <b>dokunulmaz</b>. Ürün ayrı bir ekstra listeye kaydedilir; aramada ana listeyle birlikte çıkar.</div>
         <div class="form-satir-2">
-          <input type="text" id="yeniUrunBerta" placeholder="Berta Kodu">
-          <input type="text" id="yeniUrunAbas" placeholder="Abas Kodu">
+          <input type="text" id="yeniUrunBerta" data-firma-ph="kod1" placeholder="Berta Kodu">
+          <input type="text" id="yeniUrunAbas" data-firma-ph="kod2" placeholder="Abas Kodu">
         </div>
         <input type="text" id="yeniUrunAdi" placeholder="Ürün Adı *">
         <input type="number" step="0.01" id="yeniUrunFiyat" placeholder="Liste Fiyatı (EUR) *">
@@ -458,6 +458,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="firebase-config.js?v=WG.271026.2238.1121"></script>
+<script src="firma-ayar.js?v=TKP.12.12.26-19:57.1849"></script>
 <script src="auth.js?v=TKP.12.12.26-11:40.1839"></script>
 <script src="ust-sabit-olcum.js?v=WG.271026.2238.1146"></script>
 <script src="cihaz-data.js?v=WG.271026.2238.1122"></script>
@@ -468,7 +469,7 @@
 <script src="ikon-svg.js?v=TKP.10.12.26-08:42.1806"></script>
 <script src="islem-pencere.js?v=TKP.03.12.26-00:47.1680"></script>
 <script src="gonderim-durumu.js?v=TKP.10.12.26-08:54.1806"></script>
-<script src="hareket-tablo.js?v=TKP.12.12.26-02:13.1832"></script>
+<script src="hareket-tablo.js?v=TKP.12.12.26-19:57.1849"></script>
 <script src="cart-data.js?v=TKP.03.11.26-18:20.1457"></script>
 <script src="product-data.js?v=TKP.10.12.26-10:29.1811"></script>
 <script src="customer-data.js?v=TKP.11.12.26-14:24.1827"></script>
@@ -487,17 +488,17 @@
 });</script>
 <script src="kur-panel.js?v=TKP.04.12.26-13:39.1711"></script>
 <script src="ortak-yardimci.js?v=TKP.10.12.26-14:12.1816"></script>
-<script src="metin-belge.js?v=TKP.07.12.26-15:33.1768"></script>
+<script src="metin-belge.js?v=TKP.12.12.26-19:57.1849"></script>
 <script src="gonder-secim.js?v=TKP.10.12.26-13:52.1815"></script>
-<script src="cart-render.js?v=TKP.11.12.26-13:27.1825"></script>
+<script src="cart-render.js?v=TKP.12.12.26-19:57.1849"></script>
 <!-- EKLENDİ (03.12.2026, Abdullah onayı): Katalog (PDF) düğmesi — veri + görüntüleyici urun-arama.js'ten ÖNCE yüklenir. -->
 <script src="katalog-data.js?v=TKP.04.12.26-00:52.1705"></script>
-<script src="katalog-goruntuleyici.js?v=TKP.03.12.26-19:50.1700"></script>
+<script src="katalog-goruntuleyici.js?v=TKP.12.12.26-19:57.1849"></script>
 <!-- 07.12.2026: ürüne dokununca Web / Katalog / TDS seçenek penceresi -->
-<script src="urun-secenek.js?v=TKP.10.12.26-09:59.1809"></script>
+<script src="urun-secenek.js?v=TKP.12.12.26-19:57.1849"></script>
 <script src="urun-grup.js?v=TKP.08.12.26-22:11.1791"></script>
 <script src="urun-arama.js?v=TKP.09.12.26-02:14.1796"></script>
-<script src="hesapla-popup.js?v=TKP.10.12.26-09:59.1809"></script>
+<script src="hesapla-popup.js?v=TKP.12.12.26-19:57.1849"></script>
 <!-- yarim-kalan-uyari.js KALDIRILDI (01.11.2026): bugünkü üst-bar birleştirmesiyle
      (#btnMenu -> #btnAsMenuAc) bu dosyanın menü tıklamasını yakalayan kısmı zaten
      kırılmıştı (element bulunamıyordu, confirm() hiç tetiklenmiyordu). Abdullah'ın
@@ -517,6 +518,6 @@
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.12.12.26-17:44.1848"></script>
+<script src="menu-cekmece.js?v=TKP.12.12.26-19:57.1849"></script>
 </body>
 </html>

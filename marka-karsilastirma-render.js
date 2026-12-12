@@ -1,3 +1,4 @@
+/* marka-karsilastirma-render.js — TKP.12.12.26-19:57.1849 */
 /*
   marka-karsilastirma-render.js
   ==============================
@@ -86,7 +87,7 @@ function mkSonucKartiHtml(sonuc){
 
   if(satir.karsilikYok){
     return '<div class="mk-karsilikyok-karti">'
-      + '<div class="mk-karsilikyok-uyari">⚠️ Doğrudan WEICON karşılığı yok</div>'
+      + '<div class="mk-karsilikyok-uyari">⚠️ Doğrudan ' + htmlEsc((typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON')) + ' karşılığı yok</div>'
       + '<div class="mk-karsilikyok-aciklama">' + eslesmeYazisi.replace(/✓ Eşleşme: /g, "Eşleşme: ") + ' (' + htmlEsc(satir.weicon) + ')</div>'
       + '</div>';
   }
@@ -96,9 +97,9 @@ function mkSonucKartiHtml(sonuc){
   }).join("");
 
   return '<div class="mk-sonuc-karti">'
-    + '<div class="mk-weicon-etiket">WEICON KARŞILIĞI</div>'
+    + '<div class="mk-weicon-etiket">' + htmlEsc((typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON')).toLocaleUpperCase('tr-TR') + ' KARŞILIĞI</div>'
     + (mkIzin("sepetWebAc")
-        ? '<button type="button" class="mk-weicon-adi mk-web-ac" data-ara="' + htmlEsc(satir.weicon) + '" title="WEICON sayfasında aç">' + htmlEsc(satir.weicon) + ' <span class="mk-web-ok" aria-hidden="true">↗</span></button>'
+        ? '<button type="button" class="mk-weicon-adi mk-web-ac" data-ara="' + htmlEsc(satir.weicon) + '" title="' + htmlEsc((typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON')) + ' sayfasında aç">' + htmlEsc(satir.weicon) + ' <span class="mk-web-ok" aria-hidden="true">↗</span></button>'
         : '<div class="mk-weicon-adi">' + htmlEsc(satir.weicon) + '</div>')
     + '<div class="mk-eslesen-satir">' + eslesmeYazisi + '</div>'
     + mkBoylarHtml(satir.weicon)
@@ -158,7 +159,7 @@ function mkBoylarHtml(weiconAdi){
     + '</div>';
 }
 function mkWebAc(arama){
-  window.open("https://www.weicon.com.tr/search?search=" + encodeURIComponent(arama), "_blank");
+  window.open((typeof FirmaAyar!=='undefined'?FirmaAyar.webAra(arama):'https://www.weicon.com.tr/search?search='+encodeURIComponent(arama)), "_blank");
 }
 function mkListeTiklandi(ev){
   try{

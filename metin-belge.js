@@ -1,5 +1,5 @@
 /*
-  metin-belge.js — TKP.07.12.26-15:33.1768
+  metin-belge.js — TKP.12.12.26-19:57.1849
   ======================================
   📝 METİN İLE GÖNDERİM (07.12.2026, Abdullah onayı — "B" düzeni + kapanış, akış görseli onaylandı)
 
@@ -80,7 +80,7 @@ var MetinBelge = (function(){
       var top = bedelsiz ? 0 : (h.toplamEuro != null ? h.toplamEuro : net * adet);
       ara += top;
       s.push((i+1) + ". " + (u.ad || "Ürün"));
-      if(sec.kodlar && (u.berta || u.abas)) s.push("   " + [u.berta ? "Berta: " + u.berta : "", u.abas ? "Abas: " + u.abas : ""].filter(Boolean).join("   "));
+      if(sec.kodlar && (u.berta || u.abas)) s.push("   " + [u.berta ? (typeof FirmaAyar!=='undefined'?FirmaAyar.kod1Baslik():'Berta') + ": " + u.berta : "", u.abas ? (typeof FirmaAyar!=='undefined'?FirmaAyar.kod2Baslik():'Abas') + ": " + u.abas : ""].filter(Boolean).join("   "));
       s.push("   " + etiket("Adet") + sayi(adet));
       if(bedelsiz){
         s.push("   " + etiket("Toplam") + "BEDELSİZ (numune)");
@@ -214,7 +214,7 @@ var MetinBelge = (function(){
     document.head.appendChild(s);
   }
   function dosyaAdi(o){
-    var ad = (TIP[o.tip] || "BELGE") + "_" + ((o.musteri && o.musteri.ad) || "WEICON");
+    var ad = (TIP[o.tip] || "BELGE") + "_" + ((o.musteri && o.musteri.ad) || (typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON'));
     var tr = {"ç":"c","Ç":"C","ğ":"g","Ğ":"G","ı":"i","İ":"I","ö":"o","Ö":"O","ş":"s","Ş":"S","ü":"u","Ü":"U"};
     return ad.replace(/[çÇğĞıİöÖşŞüÜ]/g, function(c){ return tr[c]; }).replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60) + ".pdf";
   }
