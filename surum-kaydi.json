@@ -3,21 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.12.12.26-12:44.1843",
-    "timestamp": 1797068671107,
-    "dateTime": "12.12.2026 12:44",
-    "title": "Müşteriler ve Takip Gerekenler ortak kart",
-    "summary": "Müşteriler ve Takip Gerekenler listeleri işlem listesiyle aynı beyaz kartta: üstte kırmızı M-kodu, altında ad, altında şehir; sağda son işlem rozeti ve tarihi; Takip Gerekenler'de gün bilgisi turuncu etiket. Bilgiler aynı.",
+    "id": "TKP.12.12.26-13:00.1844",
+    "timestamp": 1797069600421,
+    "dateTime": "12.12.2026 13:00",
+    "title": "İşlem etiketleri dolu renk + beyaz yazı",
+    "summary": "İşlem türü kutuları (SİP/F.TEK/P.FAT/NUM/KAÇTI), ROTA etiketleri ve durum etiketleri (REVİZE, B.BAK, Beklemede, Müşteri Onayladı, Zincir Mail Onayı) dolu koyu renk + beyaz yazı (seçenek B). Müşteriler listesi ve menüdeki müşteri kartında aynı renkler; Proforma turuncu, Numune pembe olarak her yerde eşitlendi.",
     "changedFiles": [
-      "customer-style.css",
-      "takip-gerekenler-style.css",
-      "takip-gerekenler.html"
+      "islem-liste.js",
+      "islem-liste-style.css",
+      "customer-render.js",
+      "menu-cekmece.js"
     ],
-    "version": "TKP.12.12.26-12:44.1843",
-    "date": "12.12.2026 12:44",
+    "version": "TKP.12.12.26-13:00.1844",
+    "date": "12.12.2026 13:00",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-13:00.1844",
+      "timestamp": 1797069600421,
+      "dateTime": "12.12.2026 13:00",
+      "title": "İşlem etiketleri dolu renk + beyaz yazı",
+      "summary": "İşlem türü kutuları (SİP/F.TEK/P.FAT/NUM/KAÇTI), ROTA etiketleri ve durum etiketleri (REVİZE, B.BAK, Beklemede, Müşteri Onayladı, Zincir Mail Onayı) dolu koyu renk + beyaz yazı (seçenek B). Müşteriler listesi ve menüdeki müşteri kartında aynı renkler; Proforma turuncu, Numune pembe olarak her yerde eşitlendi.",
+      "changedFiles": [
+        "islem-liste.js",
+        "islem-liste-style.css",
+        "customer-render.js",
+        "menu-cekmece.js"
+      ]
+    },
     {
       "id": "TKP.12.12.26-12:44.1843",
       "timestamp": 1797068671107,
