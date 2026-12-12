@@ -1,4 +1,4 @@
-/* sepet-toplam.css — TKP.12.12.26-10:54.1837
+/* sepet-toplam.css — TKP.12.12.26-12:13.1841
    =====================================================================
    MADDE 3 / 7 — SEPET GENEL TOPLAM PANELİ (12.12.2026, Abdullah onayı: "Sepet kutulu kart")
    Yalnız Sepet (body.cart-sayfa). Bilgiler AYNI (hareket-tablo.js genelToplamHtml): PRİM, Bu işlem kuru,
@@ -9,66 +9,8 @@
    NEDEN @layer: eski Genel Toplam stilleri yüzlerce katmansız !important içeriyor; katmandaki
    !important hepsini yener. Belge Önizleme ve Mail görseli ETKİLENMEZ (seçiciler .cart-sayfa altında).
    ===================================================================== */
+/* 12.12.2026 (Madde 4/7): renk/düzen kuralları belge-urun-kart.css "ORTAK GENEL TOPLAM" bloğuna taşındı (tüm sayfalarda aynı).
+   Burada yalnız Sepet'e özgü: panel ekranın altına yapışık kalır. */
 @layer sepetToplam {
-  body.cart-sayfa .belge-gt-kutu{
-    position:sticky !important; bottom:0 !important; z-index:5 !important;
-    background:#fff !important; border:1px solid #E3E8EF !important; border-radius:14px !important;
-    box-shadow:0 -6px 16px rgba(15,27,45,.08) !important; padding:8px 10px !important; margin:8px 0 0 !important;
-    color:#0F1B2D !important; overflow:visible !important; width:auto !important; max-width:none !important; height:auto !important;
-  }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-satir{
-    display:grid !important; grid-template-columns:auto 1fr !important; grid-template-rows:auto auto !important;
-    column-gap:10px !important; row-gap:6px !important; align-items:stretch !important;
-    padding:0 !important; margin:0 !important; background:none !important; border:0 !important; min-height:0 !important; height:auto !important;
-  }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-prim-ic,
-  body.cart-sayfa .belge-gt-kutu .belge-gt-kur-ic{
-    grid-column:1 !important; display:block !important; position:static !important; transform:none !important;
-    border:0 !important; border-radius:10px !important; padding:4px 10px !important; margin:0 !important; min-width:0 !important;
-    width:auto !important; height:auto !important; text-align:left !important; line-height:1.15 !important; box-shadow:none !important;
-  }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-prim-ic{ grid-row:1 !important; background:#E7F6EC !important; }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-kur-ic{ grid-row:2 !important; background:#F3F5F9 !important; }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-prim-ic br,
-  body.cart-sayfa .belge-gt-kutu .belge-gt-kur-ic br{ display:none !important; }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-prim-etiket,
-  body.cart-sayfa .belge-gt-kutu .belge-gt-kur-etiket{
-    display:block !important; font-size:11px !important; font-weight:700 !important; letter-spacing:.2px !important; margin:0 !important;
-    color:#5B6B7E !important; background:none !important; padding:0 !important; text-transform:none !important;
-  }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-prim-etiket{ color:#15803D !important; }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-prim-deger,
-  body.cart-sayfa .belge-gt-kutu .belge-gt-kur-deger{
-    display:block !important; font-size:15px !important; font-weight:800 !important; color:#0F1B2D !important; background:none !important;
-    padding:0 !important; margin:0 !important; white-space:nowrap !important; font-variant-numeric:tabular-nums !important;
-  }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-prim-deger{ color:#15803D !important; }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-grup2{
-    grid-column:2 !important; grid-row:1 / span 2 !important; display:flex !important; flex-direction:column !important;
-    align-items:flex-end !important; justify-content:center !important; gap:0 !important; text-align:right !important;
-    min-width:0 !important; width:auto !important; margin:0 !important; padding:0 !important; background:none !important; position:static !important;
-  }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-etiket2{
-    display:block !important; font-size:11px !important; font-weight:800 !important; letter-spacing:.5px !important; color:#5B6B7E !important;
-    margin:0 !important; padding:0 !important; white-space:nowrap !important; line-height:1.2 !important; writing-mode:horizontal-tb !important;
-  }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-yigin2{
-    display:flex !important; flex-direction:column !important; align-items:flex-end !important; gap:0 !important; margin:0 !important; padding:0 !important;
-    min-width:0 !important; max-width:100% !important; position:static !important;
-  }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-euro2{
-    display:block !important; font-size:24px !important; font-weight:900 !important; letter-spacing:-.5px !important; line-height:1.1 !important;
-    color:#073B70 !important; white-space:nowrap !important; overflow:visible !important; font-variant-numeric:tabular-nums !important; margin:0 !important;
-  }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-tl2,
-  body.cart-sayfa .belge-gt-kutu .belge-gt-kdv2{
-    display:block !important; font-size:12px !important; font-weight:700 !important; color:#5B6B7E !important; line-height:1.3 !important;
-    white-space:nowrap !important; margin:0 !important; padding:0 !important; background:none !important; opacity:1 !important;
-  }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-kdv2 b{ color:#0F1B2D !important; font-weight:800 !important; font-size:12px !important; }
-  body.cart-sayfa .belge-gt-kutu .belge-gt-kdv2 small{ font-size:10.5px !important; font-weight:700 !important; color:#5B6B7E !important; }
-  @media (max-width:380px){
-    body.cart-sayfa .belge-gt-kutu .belge-gt-euro2{ font-size:21px !important; }
-    body.cart-sayfa .belge-gt-kutu .belge-gt-prim-deger, body.cart-sayfa .belge-gt-kutu .belge-gt-kur-deger{ font-size:14px !important; }
-  }
+  body.cart-sayfa .belge-gt-kutu{ position:sticky !important; bottom:0 !important; z-index:5 !important; }
 }

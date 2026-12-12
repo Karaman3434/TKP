@@ -3,22 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.12.12.26-11:43.1840",
-    "timestamp": 1797065000712,
-    "dateTime": "12.12.2026 11:43",
-    "title": "Ana Sayfa eski tasarıma geri döndü",
-    "summary": "Kullanıcı isteğiyle tek ekran Ana Sayfa (PR #201) geri alındı; önceki Ana Sayfa düzeni, takvim ve takip butonları aynen geri getirildi. home-c-tasarim.css silindi.",
+    "id": "TKP.12.12.26-12:13.1841",
+    "timestamp": 1797066788343,
+    "dateTime": "12.12.2026 12:13",
+    "title": "Ortak ürün kartı ve lacivert Genel Toplam",
+    "summary": "İSK ve NET kutu zeminleri daha koyu; ürün bilgi panelindeki rakam ve yazılar %10 büyük (SR kutusu hariç); Genel Toplam paneli tüm sayfalarda Sepet düzeninde ve koyu lacivert zeminde (Sepet, Belge Önizleme, Gönder, cari sayfaları, işlem listesi, Mail/WhatsApp görseli).",
     "changedFiles": [
-      "home.html",
-      "home-render.js",
-      "home-takip-buton.js",
-      "home-c-tasarim.css"
+      "belge-urun-kart.css",
+      "sepet-toplam.css"
     ],
-    "version": "TKP.12.12.26-11:43.1840",
-    "date": "12.12.2026 11:43",
+    "version": "TKP.12.12.26-12:13.1841",
+    "date": "12.12.2026 12:13",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-12:13.1841",
+      "timestamp": 1797066788343,
+      "dateTime": "12.12.2026 12:13",
+      "title": "Ortak ürün kartı ve lacivert Genel Toplam",
+      "summary": "İSK ve NET kutu zeminleri daha koyu; ürün bilgi panelindeki rakam ve yazılar %10 büyük (SR kutusu hariç); Genel Toplam paneli tüm sayfalarda Sepet düzeninde ve koyu lacivert zeminde (Sepet, Belge Önizleme, Gönder, cari sayfaları, işlem listesi, Mail/WhatsApp görseli).",
+      "changedFiles": [
+        "belge-urun-kart.css",
+        "sepet-toplam.css"
+      ]
+    },
     {
       "id": "TKP.12.12.26-11:43.1840",
       "timestamp": 1797065000712,

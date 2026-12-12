@@ -1,4 +1,4 @@
-/* belge-urun-kart.css — TKP.12.12.26-10:54.1837
+/* belge-urun-kart.css — TKP.12.12.26-12:13.1841
    =====================================================================================================
    ÜRÜN TABLOSU "B" — HER ÜRÜN İKİ SATIRLI KART (06.12.2026, Abdullah onayı — birleşik form taslağı)
    1. satır: lacivert yuvarlak sıra no + ürün adı; altında BERTA · ABAS kodları.
@@ -286,4 +286,88 @@
   /* mail PNG (html2canvas) "%" işaretini gerçek öğe olarak kopyalar; eski "İSK içi her şey beyaz" kuralı ona da işliyordu */
   .belge-urun-tablo tbody td.belge-td-isk:not(.belge-td-bdl-iptal) .belge-isk-metin *{ color:#C81E2A !important; }
   @media (max-width:380px){ .belge-urun-tablo .bk-et{ font-size:8.5px !important; letter-spacing:0 !important; } }
+}
+
+/* =====================================================================================================
+   MADDE 4 / 7 — ORTAK KART + ORTAK GENEL TOPLAM (12.12.2026, Abdullah: "tüm tablolar ortak tasarım")
+   - İSK ve NET kutu zeminleri daha koyu (yazılar da bir ton koyu, okunur kalsın)
+   - Ürün bilgi panelindeki tüm rakam ve yazılar %10 büyük — SR kutusu HARİÇ
+   - Genel Toplam: Sepet düzeni (solda PRİM + kur, sağda GENEL TOPLAM) her sayfada aynı,
+     zemin eskisi gibi KOYU LACİVERT. Bu dosya Sepet, Belge Önizleme, Gönder, cari sayfaları,
+     işlem listesi açılır penceresi ve Mail/WhatsApp görselinde ortak yüklenir → tek kaynak.
+   ===================================================================================================== */
+@layer urunKart {
+  /* İSK / NET koyu zemin */
+  .belge-urun-tablo tbody td.belge-td-isk:not(.belge-td-bdl-iptal){ background:#F6C2C7 !important; color:#A80F1B !important; }
+  .belge-urun-tablo tbody td.belge-td-net:not(.belge-td-bdl-iptal){ background:#B9E3C6 !important; color:#0B6229 !important; }
+  .belge-urun-tablo td.belge-td-isk:not(.belge-td-bdl-iptal) .bk-et,
+  .belge-urun-tablo tbody td.belge-td-isk:not(.belge-td-bdl-iptal) .belge-birim-deger::before,
+  .belge-urun-tablo tbody td.belge-td-isk:not(.belge-td-bdl-iptal) .belge-isk-metin *{ color:#A80F1B !important; }
+  .belge-urun-tablo td.belge-td-net:not(.belge-td-bdl-iptal) .bk-et,
+  .belge-urun-tablo tbody td.belge-td-net:not(.belge-td-bdl-iptal) .belge-net-tl{ color:#0B6229 !important; }
+
+  /* %10 büyük (SR hariç) */
+  .belge-urun-tablo .belge-td-urun-kod .kod-blok{ font-size:14.3px !important; }
+  .belge-urun-tablo .belge-td-urun-ad{ font-size:19.8px !important; }
+  .belge-urun-tablo .bk-et, .belge-urun-tablo td.belge-td-adet .bk-et{ font-size:10.5px !important; }
+  .belge-urun-tablo tbody td .belge-birim-deger{ font-size:calc(var(--rakam-boyut,13px) * 1.1) !important; }
+  .belge-urun-tablo tbody td .belge-net-tl{ font-size:9.4px !important; }
+  .belge-urun-tablo .belge-bdl-yazi{ font-size:12.1px !important; }
+  @media (max-width:380px){ .belge-urun-tablo .bk-et{ font-size:9.4px !important; } }
+
+  /* ORTAK GENEL TOPLAM — koyu lacivert */
+  .belge-gt-kutu{
+    background:linear-gradient(180deg,#0d477e 0%,#073b70 65%,#062d58 100%) !important; border:0 !important; border-radius:14px !important;
+    box-shadow:0 4px 14px rgba(7,59,112,.25) !important; padding:9px 11px !important; margin:8px 0 0 !important;
+    color:#fff !important; overflow:visible !important; width:auto !important; max-width:none !important; height:auto !important; min-height:0 !important;
+  }
+  .belge-gt-kutu .belge-gt-satir{
+    display:grid !important; grid-template-columns:auto 1fr !important; grid-template-rows:auto auto !important;
+    column-gap:10px !important; row-gap:6px !important; align-items:stretch !important;
+    padding:0 !important; margin:0 !important; background:none !important; border:0 !important; min-height:0 !important; height:auto !important;
+  }
+  .belge-gt-kutu .belge-gt-prim-ic, .belge-gt-kutu .belge-gt-kur-ic{
+    grid-column:1 !important; display:block !important; position:static !important; transform:none !important;
+    border:0 !important; border-radius:10px !important; padding:4px 10px !important; margin:0 !important; min-width:0 !important;
+    width:auto !important; height:auto !important; text-align:left !important; line-height:1.15 !important; box-shadow:none !important;
+  }
+  .belge-gt-kutu .belge-gt-prim-ic{ grid-row:1 !important; background:#0a9a49 !important; }
+  .belge-gt-kutu .belge-gt-kur-ic{ grid-row:2 !important; background:rgba(255,255,255,.12) !important; }
+  .belge-gt-kutu .belge-gt-prim-ic br, .belge-gt-kutu .belge-gt-kur-ic br{ display:none !important; }
+  .belge-gt-kutu .belge-gt-prim-etiket, .belge-gt-kutu .belge-gt-kur-etiket{
+    display:block !important; font-size:11px !important; font-weight:700 !important; letter-spacing:.2px !important; margin:0 !important;
+    color:#C9D8EA !important; background:none !important; padding:0 !important; text-transform:none !important;
+  }
+  .belge-gt-kutu .belge-gt-prim-etiket{ color:#DDF6E6 !important; }
+  .belge-gt-kutu .belge-gt-prim-deger, .belge-gt-kutu .belge-gt-kur-deger{
+    display:block !important; font-size:15px !important; font-weight:800 !important; color:#fff !important; background:none !important;
+    padding:0 !important; margin:0 !important; white-space:nowrap !important; font-variant-numeric:tabular-nums !important;
+  }
+  .belge-gt-kutu .belge-gt-grup2{
+    grid-column:2 !important; grid-row:1 / span 2 !important; display:flex !important; flex-direction:column !important;
+    align-items:flex-end !important; justify-content:center !important; gap:0 !important; text-align:right !important;
+    min-width:0 !important; width:auto !important; margin:0 !important; padding:0 !important; background:none !important; position:static !important;
+  }
+  .belge-gt-kutu .belge-gt-etiket2{
+    display:block !important; font-size:11px !important; font-weight:800 !important; letter-spacing:.5px !important; color:#C9D8EA !important;
+    margin:0 !important; padding:0 !important; white-space:nowrap !important; line-height:1.2 !important; writing-mode:horizontal-tb !important; background:none !important;
+  }
+  .belge-gt-kutu .belge-gt-yigin2{
+    display:flex !important; flex-direction:column !important; align-items:flex-end !important; gap:0 !important; margin:0 !important; padding:0 !important;
+    min-width:0 !important; max-width:100% !important; position:static !important; background:none !important;
+  }
+  .belge-gt-kutu .belge-gt-euro2{
+    display:block !important; font-size:24px !important; font-weight:900 !important; letter-spacing:-.5px !important; line-height:1.1 !important;
+    color:#fff !important; white-space:nowrap !important; overflow:visible !important; font-variant-numeric:tabular-nums !important; margin:0 !important; background:none !important;
+  }
+  .belge-gt-kutu .belge-gt-tl2, .belge-gt-kutu .belge-gt-kdv2{
+    display:block !important; font-size:12px !important; font-weight:700 !important; color:#C9D8EA !important; line-height:1.3 !important;
+    white-space:nowrap !important; margin:0 !important; padding:0 !important; background:none !important; opacity:1 !important;
+  }
+  .belge-gt-kutu .belge-gt-kdv2 b{ color:#fff !important; font-weight:800 !important; font-size:12px !important; }
+  .belge-gt-kutu .belge-gt-kdv2 small{ font-size:10.5px !important; font-weight:700 !important; color:#C9D8EA !important; }
+  @media (max-width:380px){
+    .belge-gt-kutu .belge-gt-euro2{ font-size:21px !important; }
+    .belge-gt-kutu .belge-gt-prim-deger, .belge-gt-kutu .belge-gt-kur-deger{ font-size:14px !important; }
+  }
 }
