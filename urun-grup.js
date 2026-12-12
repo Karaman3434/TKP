@@ -1,4 +1,4 @@
-// urun-grup.js — TKP.08.12.26-22:11.1791
+// urun-grup.js — TKP.12.12.26-20:47.1852
 /* ÜRÜN GRUBU FİLTRESİ (08.12.2026, Abdullah onayı — "B seçeneği", grup paneli)
    Ürünler 11 gruba ayrılır. Sıra: 1) KATALOG — ürünün WEICON 2026 kataloğunda geçtiği bölüm
    (katalog-indeks.json'dan bir kez çıkarıldı; kuralla aynı çıkmayanlar OZEL listesinde),
@@ -28,11 +28,7 @@
   var OZEL = {"10000128":"aks","10000398":"aks","10000441":"ela","10001258":"siy","10005236":"epx","10020751":"ela","10022280":"aks","10023115":"pua","10023341":"pua","10023568":"aks","10025241":"aks","10026167":"aks","10026171":"aks","10027692":"ela","10029793":"pua","10030395":"epx","10032350":"pua","10033067":"pua","10044969":"aks","10045486":"aks","10051358":"aks","10057191":"pua","10057514":"pua","10059295":"pua","10061187":"pua","10061213":"pua","10063091":"siy","10102860":"epx"};
   var ANAHTAR = "tkp_urun_grubu";
 
-  function katla(s){
-    return String(s==null ? "" : s).toLocaleLowerCase("tr-TR")
-      .replace(/ı/g,"i").replace(/̇/g,"").replace(/ş/g,"s").replace(/ğ/g,"g")
-      .replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c");
-  }
+  var katla = trKatla; // Türkçe uyumlu arama anahtarı → ortak-araclar.js (Madde 7c)
   function kural(berta, ad){
     var a = katla(ad);
     var m = /^\s*(\d{3})/.exec(String(berta==null ? "" : berta));

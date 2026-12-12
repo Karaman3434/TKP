@@ -1,5 +1,5 @@
 /*
-  kosul-secici.js — TKP.01.12.26-22:07.1675
+  kosul-secici.js — TKP.12.12.26-20:47.1852
   =========================================
   ORTAK "VADE · FATURA · KARGO" SEÇİCİ (tek kaynak — Yeni Müşteri, Cari Kart ve
   BİM/hızlı pencere sekmeli paneli bunu kullanır; İşlem panelindeki
@@ -29,22 +29,7 @@ var KosulSecici = (function(){
   function ik(ad){ return "<svg viewBox='0 0 24 24' aria-hidden='true'>" + YOL[ad] + "</svg>"; }
 
   // islem-popup.js ile aynı okuma kuralları (serbest metin → seçim)
-  function vadeParse(v){
-    var e = /^(\d{1,3})\s*(?:g[üu]n(?:l[üu]k)?)?\s*(?:vade)?$/i.exec(String(v == null ? "" : v).trim());
-    return e ? parseInt(e[1], 10) : null;
-  }
-  function faturaAnahtar(v){
-    v = String(v || "").toLocaleLowerCase("tr-TR");
-    if(/eur|€/.test(v)) return "EURO";
-    if(/(^|[^a-zçğıöşü])tl([^a-zçğıöşü]|$)|try|türk/.test(v)) return "TL";
-    return null;
-  }
-  function kargoAnahtar(v){
-    v = String(v || "").toLocaleLowerCase("tr-TR");
-    if(/müşteri|musteri|alıcı|alici|ödemeli|odemeli/.test(v)) return "MUSTERI";
-    if(/bize|bizden|ücretsiz|ucretsiz|satıcı|gönderici|firma/.test(v)) return "BIZ";
-    return null;
-  }
+  var vadeParse = KosulOkuma.vadeParse, faturaAnahtar = KosulOkuma.faturaAnahtar, kargoAnahtar = KosulOkuma.kargoAnahtar; // → ortak-araclar.js (Madde 7c)
 
   function stilEkle(){
     if(document.getElementById("ksStil")) return;

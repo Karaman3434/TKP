@@ -1,5 +1,5 @@
 /*
-  avans-toplam-render.js — TKP.02.11.26-19:45.1442
+  avans-toplam-render.js — TKP.12.12.26-20:47.1852
   ========================
   AVANS TOPLAM (02.11.2026, Abdullah onayı — mockup üzerinden). Avans Takibi
   sayfasının üstündeki kutular + satır tablosu buraya taşındı:
@@ -233,29 +233,7 @@ function atExcelAktar(){
 
     var ws = XLSX.utils.aoa_to_sheet(aoa);
     ws["!cols"] = sutunlar;
-    var KENAR_INCE = { style:"thin", color:{rgb:"333333"} };
-    var KENAR_ORTA = { style:"medium", color:{rgb:"505050"} };
-    function hucreAyarla(r, c, style){
-      var adr = XLSX.utils.encode_cell({r:r, c:c});
-      if(!ws[adr]) ws[adr] = {t:"s", v:""};
-      ws[adr].s = style;
-    }
-    for(var hc=0; hc<basliklar.length; hc++){
-      hucreAyarla(0, hc, {
-        fill: {patternType:"solid", fgColor:{rgb:"FAEEDA"}, bgColor:{rgb:"FAEEDA"}},
-        font: {bold:true, color:{rgb:"003A70"}},
-        alignment: {horizontal:"center", vertical:"center"},
-        border: {top:KENAR_ORTA, bottom:KENAR_ORTA, left:KENAR_INCE, right:KENAR_INCE}
-      });
-    }
-    var toplamSatir = aoa.length - 1;
-    for(var tc=0; tc<basliklar.length; tc++){
-      hucreAyarla(toplamSatir, tc, {
-        font: {bold:true, sz:12, color:{rgb:"FF0000"}},
-        alignment: {horizontal:"center"},
-        border: {top:KENAR_ORTA, bottom:KENAR_ORTA}
-      });
-    }
+    excelBaslikToplamBicimle(ws, basliklar.length, aoa.length - 1); // → ortak-araclar.js (Madde 7c)
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, sayfaAdi);
     XLSX.writeFile(wb, "Avans_Toplam_" + (atGorunum === "ay" ? "AyAy" : "TarihTarih") + ".xlsx");

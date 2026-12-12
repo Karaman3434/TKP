@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.12.12.26-20:36.1851
+  send-render.js — TKP.12.12.26-20:47.1852
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -632,57 +632,8 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
     + (kanal === "mail" ? "</div></div>" : "");
 }
 
-// PERFORMANS KAZANIMI (27.10.2026): html2canvas (büyük, nadiren kullanılan
-// bir kütüphane) artık bu sayfada EN BAŞTA yüklenmiyor — sadece görsel
-// oluşturma/kopyalama özelliklerinden biri GERÇEKTEN tıklandığında ilk kez
-// indiriliyor. Aynı yükleme AYNI oturumda tekrar istenirse kütüphane zaten
-// mevcut olduğundan hiçbir ağ isteği tekrarlanmaz.
-var h2cYukleniyor = false, h2cBekleyenler = [];
-function html2canvasYukle(hazirOlunca){
-  if(typeof html2canvas !== "undefined"){ hazirOlunca(); return; }
-  h2cBekleyenler.push(hazirOlunca);
-  if(h2cYukleniyor) return;
-  h2cYukleniyor = true;
-  var s = document.createElement("script");
-  s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
-  s.onload = function(){ h2cBekleyenler.forEach(function(fn){ fn(); }); h2cBekleyenler = []; };
-  s.onerror = function(){ h2cBekleyenler.forEach(function(fn){ fn(); }); h2cBekleyenler = []; };
-  document.head.appendChild(s);
-}
-// 06.12.2026 (Abdullah: "alt ve üst boşluk aynı ölçü"): WhatsApp görselinde görünen boşluk üstte ve altta TAM hedef px olsun.
-// İçerideki ilk/son panelin kendi kenar payı (ör. GENEL TOPLAM kutusunun 1mm alt margin'i) ölçülüp padding'den düşülür.
-function gorselBoslukEsitle(el, hedef){
-  try{
-    el.style.setProperty("padding-top", hedef + "px", "important");
-    el.style.setProperty("padding-bottom", hedef + "px", "important");
-    var A = el.getBoundingClientRect(), ust = Infinity, alt = -Infinity;
-    el.querySelectorAll("*").forEach(function(e){
-      var R = e.getBoundingClientRect();
-      if(R.height > 0 && R.width > 0){ if(R.top < ust) ust = R.top; if(R.bottom > alt) alt = R.bottom; }
-    });
-    if(ust === Infinity) return;
-    var fazlaUst = (ust - A.top) - hedef, fazlaAlt = (A.bottom - alt) - hedef;
-    if(fazlaUst > 0.5) el.style.setProperty("padding-top", Math.max(0, hedef - fazlaUst) + "px", "important");
-    if(fazlaAlt > 0.5) el.style.setProperty("padding-bottom", Math.max(0, hedef - fazlaAlt) + "px", "important");
-  }catch(e){}
-}
-// Klonda içeriği verilen tuval yüksekliği içinde dikey ortalar (üst ve alt boşluk birebir eşit).
-function gorselDikeyOrtala(el, tuvalY){
-  try{
-    el.style.setProperty("padding-top", "0px", "important");
-    el.style.setProperty("padding-bottom", "0px", "important");
-    var A = el.getBoundingClientRect(), ust = Infinity, alt = -Infinity;
-    el.querySelectorAll("*").forEach(function(e){
-      var R = e.getBoundingClientRect();
-      if(R.height > 0 && R.width > 0){ if(R.top < ust) ust = R.top; if(R.bottom > alt) alt = R.bottom; }
-    });
-    if(ust === Infinity) return;
-    var icerik = alt - ust, ustFazla = ust - A.top, altFazla = A.bottom - alt;
-    var bosluk = Math.max(0, (tuvalY - icerik) / 2);
-    el.style.setProperty("padding-top", Math.max(0, bosluk - ustFazla) + "px", "important");
-    el.style.setProperty("padding-bottom", Math.max(0, bosluk - altFazla) + "px", "important");
-  }catch(e){}
-}
+// html2canvasYukle → ortak-araclar.js (Madde 7c)
+// gorselBoslukEsitle / gorselDikeyOrtala → ortak-araclar.js (Madde 7c)
 function belgeGorseliniOlustur(kanal, callback){
   try{
     html2canvasYukle(function(){

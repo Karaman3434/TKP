@@ -1,5 +1,5 @@
 /*
-  avans-takibi-render.js — TKP.02.11.26-21:19.1450
+  avans-takibi-render.js — TKP.12.12.26-20:47.1852
   ========================
   (26.10.2026'da eklenen yıllık/satır bazlı tablo ve 3 kutu 02.11.2026'da
   Avans Toplam sayfasına taşındı; eski "GEÇMİŞ AVANSLAR" tablosu daha önce
@@ -327,23 +327,7 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   document.getElementById("avDonemSonrakiBtn").onclick = avSonrakiAyaGec;
 
-  (function(){
-    var bar = document.getElementById("avDonemBar");
-    var baslangicX = null, baslangicY = null;
-    bar.addEventListener("touchstart", function(ev){
-      var t = ev.touches[0];
-      baslangicX = t.clientX; baslangicY = t.clientY;
-    }, {passive:true});
-    bar.addEventListener("touchend", function(ev){
-      if(baslangicX == null) return;
-      var t = ev.changedTouches[0];
-      var dx = t.clientX - baslangicX, dy = t.clientY - baslangicY;
-      baslangicX = null; baslangicY = null;
-      if(Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)*1.5) return; // yatay kaydırma değilse yoksay
-      if(dx > 0){ document.getElementById("avDonemOncekiBtn").onclick(); }
-      else { avSonrakiAyaGec(); }
-    }, {passive:true});
-  })();
+  yatayKaydirmaBagla(document.getElementById("avDonemBar"), function(){ document.getElementById("avDonemOncekiBtn").onclick(); }, avSonrakiAyaGec);
 
   // TİP DÜĞMESİ (24.09.2026) — ayrı bir "İş/Özel" satırı yerine, giriş
   // satırının başındaki tek düğmeye dokununca küçük bir seçim popup'ı

@@ -1,5 +1,5 @@
 /*
-  odenebilir-komisyon-render.js — VERSİYON: TKP.04.12.26-15:50.1716
+  odenebilir-komisyon-render.js — VERSİYON: TKP.12.12.26-20:47.1852
   ================================================================
   04.11.2026 (Abdullah onayı — mockup üzerinden) YENİDEN TASARIM:
   1) FOTOĞRAF YÜKLEME / OCR KALDIRILDI (Tesseract, sıkıştırma, 1./2. Fotoğraf).
@@ -450,24 +450,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
   tikla("okDonemOncekiBtn", function(){ okGezinmeOfset++; okGorunumCiz(); });
   tikla("okDonemSonrakiBtn", function(){ okGezinmeOfset--; okGorunumCiz(); });
-  (function(){
-    var bar = el("okUstEtiket");
-    if(!bar) return;
-    var baslangicX = null, baslangicY = null;
-    bar.addEventListener("touchstart", function(ev){
-      var t = ev.touches[0];
-      baslangicX = t.clientX; baslangicY = t.clientY;
-    }, {passive:true});
-    bar.addEventListener("touchend", function(ev){
-      if(baslangicX == null) return;
-      var t = ev.changedTouches[0];
-      var dx = t.clientX - baslangicX, dy = t.clientY - baslangicY;
-      baslangicX = null; baslangicY = null;
-      if(Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)*1.5) return;
-      if(dx > 0){ okGezinmeOfset++; } else { okGezinmeOfset--; }
-      okGorunumCiz();
-    }, {passive:true});
-  })();
+  yatayKaydirmaBagla(el("okUstEtiket"), function(){ okGezinmeOfset++; okGorunumCiz(); }, function(){ okGezinmeOfset--; okGorunumCiz(); });
 
   try{ KomisyonDonemData.degistiginde(function(){ if(okGezinmeOfset===0) acikDonemiCiz(); }); }catch(e){}
   try{ MaasKayitData.degistiginde(function(){ okGorunumCiz(); }); }catch(e){}
