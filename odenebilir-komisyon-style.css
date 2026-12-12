@@ -1,4 +1,4 @@
-/* odenebilir-komisyon-style.css — TKP.04.12.26-15:50.1716
+/* odenebilir-komisyon-style.css — TKP.12.12.26-13:51.1846
    04.11.2026 (Abdullah onayı — mockup): fotoğraf/OCR stilleri kaldırıldı.
    Sayfa kenardan kenara (yan boşluk yok); küçük/ince kutu başlıkları;
    Ay Başı/Ay Sonu giriş kutuları ortalı, etiketsiz (ipucu yazısıyla);
@@ -168,3 +168,17 @@ main.sayfa.ok-sayfa { padding: 8px 0 24px; }
 .ok-fark-kutu--net { margin-top: 8px; background: #0B315F; border-color: #1a5aa8; }
 .ok-fark-kutu-ek { font-size: 11px; font-weight: 700; opacity: .95; margin: 0 0 4px; }
 .ok-fark-kutu-ek[hidden] { display: none; }
+
+/* =====================================================================================================
+   MADDE 4 / 7 — ÖDENEBİLİR KOMİSYON ORTAK KART (12.12.2026, Abdullah onayı: "ONAYLIYORUM")
+   Bölümler ortak kart (gri çerçeve, 14px köşe); bölüm başlıkları okunur (13px lacivert, eskiden 8px);
+   AY BAŞI / AY SONU kutuları çerçevesiz açık gri; Brüt paneli yeşil, Net paneli Genel Toplam lacivertinde.
+   Yalnız bu sayfa (.ok-sayfa) — aynı dosyayı yükleyen Avans sayfaları etkilenmez.
+   ===================================================================================================== */
+.ok-sayfa .ok-kutu{ border:1px solid #E3E8EF; border-radius:14px; padding:10px 10px 12px; margin:0 0 10px; }
+.ok-sayfa .ok-kutu-baslik{ font-size:13px; font-weight:800; color:#073B70; letter-spacing:.3px; margin-bottom:8px; text-transform:uppercase; }
+.ok-sayfa .ok-tutar-kutu{ background:#F3F5F9; border:0; border-radius:10px; }
+.ok-sayfa .ok-tutar-kutu--kilit{ background:#eceff3; border:1.5px dashed #cbd5e1; }
+.ok-sayfa .ok-fark-kutu{ background:linear-gradient(180deg,#11905a,#0b6b44); border:0; border-radius:14px; box-shadow:0 4px 14px rgba(11,107,68,.22); }
+.ok-sayfa .ok-fark-kutu--net{ background:linear-gradient(180deg,#0d477e 0%,#073b70 65%,#062d58 100%); box-shadow:0 4px 14px rgba(7,59,112,.25); }
+.ok-sayfa .ok-fark-kutu--eksi{ background:linear-gradient(180deg,#c8202a,#a01822); }
