@@ -3,20 +3,39 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.12.12.26-02:33.1835",
-    "timestamp": 1797032033956,
-    "dateTime": "12.12.2026 02:33",
-    "title": "Sepet müşteri paneli tasarımı her yerde ortak + Cari Kart adres kopyala tuşu kaldırıldı",
-    "summary": "Müşteri cari ismi paneli tüm sayfalarda ve Mail/WhatsApp görselinde Sepet’teki tasarımın aynısı: kırmızı cari kodu (varsa E.A.K), isim 20,15px, pin + İLÇE - İL satırı, sağda ›. Cari Kart fatura adresindeki kopyala tuşu kaldırıldı.",
+    "id": "TKP.12.12.26-10:33.1836",
+    "timestamp": 1797060822876,
+    "dateTime": "12.12.2026 10:33",
+    "title": "Tasarım sistemi temeli (Madde 2/7): tek dosyada renk, yazı ve ölçüler",
+    "summary": "Onaylanan tasarım sisteminin renkleri, yazı ölçeği, boşluk/köşe ölçüleri, Inter yazı tipi ve ortak bileşenleri tek dosyada (tasarim-temel.css) toplandı ve 46 sayfaya bağlandı. Görünüm değişmedi (54 sayfa piksel karşılaştırması aynı). Otomatik kontrol testi eklendi.",
     "changedFiles": [
-      "musteri-serit.js",
-      "cari-kart-render.js"
+      "tasarim-temel.css",
+      "fonts/inter-var-latin.woff2",
+      "fonts/inter-var-latin-ext.woff2",
+      "tests/tasarim-temel.test.js",
+      ".github/workflows/pwa-manifest-check.yml",
+      "46 sayfa (.html)"
     ],
-    "version": "TKP.12.12.26-02:33.1835",
-    "date": "12.12.2026 02:33",
+    "version": "TKP.12.12.26-10:33.1836",
+    "date": "12.12.2026 10:33",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-10:33.1836",
+      "timestamp": 1797060822876,
+      "dateTime": "12.12.2026 10:33",
+      "title": "Tasarım sistemi temeli (Madde 2/7): tek dosyada renk, yazı ve ölçüler",
+      "summary": "Onaylanan tasarım sisteminin renkleri, yazı ölçeği, boşluk/köşe ölçüleri, Inter yazı tipi ve ortak bileşenleri tek dosyada (tasarim-temel.css) toplandı ve 46 sayfaya bağlandı. Görünüm değişmedi (54 sayfa piksel karşılaştırması aynı). Otomatik kontrol testi eklendi.",
+      "changedFiles": [
+        "tasarim-temel.css",
+        "fonts/inter-var-latin.woff2",
+        "fonts/inter-var-latin-ext.woff2",
+        "tests/tasarim-temel.test.js",
+        ".github/workflows/pwa-manifest-check.yml",
+        "46 sayfa (.html)"
+      ]
+    },
     {
       "id": "TKP.12.12.26-02:33.1835",
       "timestamp": 1797032033956,
