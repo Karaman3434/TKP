@@ -1,5 +1,5 @@
 /*
-  auth.js — TKP.07.12.26-11:17.1762
+  auth.js — TKP.12.12.26-11:40.1839
   =======
   TÜM sayfalar tarafından paylaşılan tek görevi: Firebase oturumunun açık
   olup olmadığını kontrol etmek. Oturum yoksa login.html'e yönlendirir.
@@ -255,7 +255,6 @@
   // çalışan izin listesi artık cihaz-kullanici-render.js içinde.)
   var SAYFA_IZIN_ANAHTARI = {
     "calc.html": "hesapla",
-    "product.html": "urunBul",
     // 07.12.2026 (Abdullah: "kullanıcı hâlâ eski arayüzü kullanıyor"): eski bağımsız Hızlı Hesapla (calc.html)
     // emekli — Hızlı Hesapla artık yeni Ürün Bul / Hesapla / Sepet sayfasındaki pencere. "hesapla" izni de bu sayfayı açar.
     "cart.html": ["sepet", "hesapla", "urunBul"],
@@ -281,9 +280,7 @@
     "km.html": "kmTakip",
     "km-kayitlar.html": "kmTakip",
     "maas-hesaplama.html": "maasHesaplama",
-    "maas-menu.html": "maasHesaplama",
     "ay-detay.html": "maasHesaplama",
-    "net-maas-hesaplama.html": "netMaasHesaplama",
     "avans-takibi.html": "avansTakibi",
     "odenebilir-komisyon.html": "odenebilirKomisyon",
     "bildirimler.html": "bildirimler",
@@ -311,7 +308,7 @@
     musteriBul:"customer.html", islemGecmisi:"gecmis.html", raporlar:"raporlar.html",
     satisListesi:"satis-listesi.html", hareketler:"hareketler.html", ziyaret:"ziyaret.html",
     takipGerekenler:"takip-gerekenler.html", vadeTakip:"vade-takip.html",
-    maasHesaplama:"maas-hesaplama.html", netMaasHesaplama:"net-maas-hesaplama.html",
+    maasHesaplama:"maas-hesaplama.html", netMaasHesaplama:"maas-hesaplama.html",
     avansTakibi:"avans-takibi.html", odenebilirKomisyon:"odenebilir-komisyon.html",
     anaSayfa:"home.html", kmTakip:"km.html", bildirimler:"bildirimler.html",
     markaKarsilastirma:"marka-karsilastirma.html"
