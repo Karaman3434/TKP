@@ -1,9 +1,9 @@
-/* maas-hesaplama-style.css — TKP.02.11.26-15:02.1407 */
+/* maas-hesaplama-style.css — TKP.12.12.26-21:03.1853 */
 .mh-etiket {
   display: block;
   font-size: 11px;
   font-weight: 900;
-  color: #556170;
+  color: #5b6b7e;
   margin: 8px 0 4px;
 }
 .mh-input {
@@ -22,7 +22,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 8px 0;
-  border-bottom: 1px solid #d5e8dc;
+  border-bottom: 1px solid #ddf5e8;
   font-size: 12px;
   color: #0e6b34;
 }
@@ -44,7 +44,7 @@
   align-items: center;
   gap: 6px;
   background: #8e44ad;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 6px 8px;
   margin-bottom: 10px;
 }
@@ -73,10 +73,10 @@
   text-overflow: ellipsis;
 }
 .mh-kapali-serit {
-  background: #fff8e6;
+  background: #faeeda;
   border: 1.5px solid #f0dca0;
   color: #7a5b00;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 8px 12px;
   font-size: 11px;
   font-weight: 800;
@@ -85,8 +85,8 @@
 
 .mh-ust-bilgi-kutu {
   background: #fff;
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 10px 12px;
   margin-bottom: 10px;
 }
@@ -94,7 +94,7 @@
 .mh-guncelle-btn {
   background: none;
   border: none;
-  color: #003a70;
+  color: #073b70;
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
@@ -102,12 +102,12 @@
 .mh-ust-bilgi-deger { font-size: 19px; font-weight: 900; color: #111; margin-top: 2px; }
 .mh-ust-bilgi-deger--vurgu { color: #b7601f; }
 .mh-ust-bilgi-not { font-size: 10px; color: #8a8f98; margin-top: 2px; }
-.mh-ust-bilgi-ayrac { border-top: 1px solid #eef1f5; margin: 12px 0; }
+.mh-ust-bilgi-ayrac { border-top: 1px solid #e3e8ef; margin: 12px 0; }
 
 .mh-kutu-baslik-satir {
   font-size: 12px;
   font-weight: 900;
-  color: #003a70;
+  color: #073b70;
   margin-bottom: 8px;
 }
 .mh-not-kucuk {
@@ -117,7 +117,7 @@
 }
 
 .mh-avans-toplam-kutu {
-  background: #f4f7fb;
+  background: #ffffff;
   border-radius: 8px;
   padding: 8px 12px;
   margin-top: 6px;
@@ -125,13 +125,13 @@
 .mh-avans-durum-satir {
   font-size: 11px;
   font-weight: 700;
-  color: #556170;
+  color: #5b6b7e;
   margin-bottom: 4px;
 }
 .mh-tutar-kart {
   background: #fff;
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 10px 12px;
   margin-bottom: 8px;
 }
@@ -141,12 +141,12 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  border-top: 1px solid #eef1f5;
+  border-top: 1px solid #e3e8ef;
   margin-top: 6px;
   padding-top: 6px;
 }
 .mh-kesinti-oran { font-size: 11px; font-weight: 800; color: #c0392b; }
-.mh-net-deger { font-size: 12px; color: #556170; }
+.mh-net-deger { font-size: 12px; color: #5b6b7e; }
 .mh-net-deger b { font-size: 15px; font-weight: 900; color: #0e6b34; }
 
 .mh-toplam-kutu {
@@ -160,26 +160,26 @@
 
 .mh-komisyon-ozet-kutu {
   background: #fff;
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 10px 12px;
   margin-bottom: 12px;
 }
 .mh-komisyon-ozet-satir { display: flex; gap: 8px; margin-top: 4px; }
 .mh-komisyon-ozet-hucre {
   flex: 1;
-  background: #f4f7fb;
+  background: #ffffff;
   border-radius: 8px;
   padding: 6px 8px;
   text-align: center;
 }
-.mh-komisyon-ozet-etiket { font-size: 10px; color: #556170; font-weight: 700; }
+.mh-komisyon-ozet-etiket { font-size: 10px; color: #5b6b7e; font-weight: 700; }
 .mh-komisyon-ozet-deger { font-size: 15px; font-weight: 900; margin-top: 2px; }
 .mh-komisyon-ozet-deger--brut { color: #b7601f; }
 .mh-komisyon-ozet-deger--net { color: #0e6b34; }
 
 .mh-yatacak-kutu-standalone {
-  background: #003a70;
+  background: #073b70;
   border-radius: 12px;
   padding: 12px;
   text-align: center;
@@ -191,14 +191,14 @@
   background: #0e6b58;
   color: #fff;
   padding: 12px 14px;
-  border-radius: 10px 10px 0 0;
+  border-radius: 12px 12px 0 0;
   font-size: 14px;
-  font-weight: 900; border: 1.5px solid #12876f;}
+  font-weight: 900; border: 1.5px solid #128770;}
 .mh-kart-govde {
   background: #fff;
   border: 1px solid #0e6b34;
   border-top: none;
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 12px 12px;
   padding: 16px;
   margin-bottom: 20px;
 }
@@ -207,14 +207,14 @@
   justify-content: space-between;
   align-items: center;
   padding: 8px 0;
-  border-bottom: 1px solid #eef1f5;
+  border-bottom: 1px solid #e3e8ef;
   font-size: 13px;
-  color: #556170;
+  color: #5b6b7e;
 }
 .mh-kart-satir b { font-size: 15px; font-weight: 900; color: #111; }
 .mh-kart-yatacak-kutu {
   background: #eafaf0;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 12px;
   margin-top: 10px;
   text-align: center; border: 1.5px solid #0e6b34;}
@@ -261,9 +261,9 @@
 .mh-harcama-tablo td { border-bottom: var(--mh-td-border-bottom); padding: var(--mh-td-padding); }
 .mh-harcama-etiket-rozet {
   display: inline-block;
-  background: #eaf2fc;
-  color: #003a70;
-  border-radius: 5px;
+  background: #e3e8ef;
+  color: #073b70;
+  border-radius: 4px;
   padding: 2px 6px;
   font-size: 9px;
   font-weight: 800; border: 1.5px solid #95bdf0;}
@@ -277,7 +277,7 @@
   background: #c78a00;
   color: #fff;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 14px;
   font-size: 14px;
   font-weight: 900;
@@ -306,38 +306,38 @@
   justify-content: space-between;
   align-items: center;
   background: #fff;
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 12px 14px;
   margin-bottom: 8px;
   text-decoration: none;
 }
 .mh-ozet-satir-sol { display: flex; flex-direction: column; gap: 2px; }
-.mh-ozet-satir-etiket { font-size: 12px; font-weight: 900; color: #003a70; }
+.mh-ozet-satir-etiket { font-size: 12px; font-weight: 900; color: #073b70; }
 .mh-ozet-satir-alt { font-size: 10px; color: #8a8f98; }
 .mh-ozet-satir-sag { display: flex; align-items: center; gap: 8px; }
 .mh-ozet-satir-deger { font-size: 15px; font-weight: 900; color: #0e6b34; }
 .mh-ozet-satir-deger--kirmizi { color: #c0392b; }
-.mh-ozet-satir-ok { font-size: 18px; color: #b9c2cf; font-weight: 900; }
+.mh-ozet-satir-ok { font-size: 18px; color: #b9c1cc; font-weight: 900; }
 
 /* ---------- "Avans Seçimi" satırı + açılır pencere (02.10.2026,
    Abdullah'ın isteğiyle — bkz. maas-hesaplama-render.js) ---------- */
 .mh-ozet-satir--bekleyen {
   width: 100%;
-  border: 1.5px solid #e0a63a;
-  background: #fff9ee;
+  border: 1.5px solid #e0a43b;
+  background: #fffaf0;
   cursor: pointer;
   font-family: inherit;
   text-align: left;
 }
-.mh-ozet-satir--bekleyen .mh-ozet-satir-etiket { color: #9a6400; }
+.mh-ozet-satir--bekleyen .mh-ozet-satir-etiket { color: #a66a0a; }
 .mh-bekleyen-rozet {
   display: inline-block;
-  background: #e0730f;
+  background: #d9730b;
   color: #fff;
   font-size: 10px;
   font-weight: 900;
-  border-radius: 99px;
+  border-radius: 999px;
   padding: 1px 7px;
   margin-left: 6px;
   vertical-align: 1px;
@@ -355,13 +355,13 @@
 .sheet {
   background: #fff;
   width: 100%; max-width: none;
-  border-radius: 16px 16px 0 0;
+  border-radius: 18px 18px 0 0;
   padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
   max-height: 92%;
   overflow-y: auto;
   box-sizing: border-box;
 }
-.sheet-baslik { font-size: 15px; font-weight: 900; color: #003a70; margin-bottom: 4px; }
+.sheet-baslik { font-size: 15px; font-weight: 900; color: #073b70; margin-bottom: 4px; }
 .sheet-alt { font-size: 12px; color: #6b7684; margin-bottom: 12px; }
 
 .ba-donem-kart {
@@ -369,8 +369,8 @@
   align-items: center;
   justify-content: space-between;
   background: #fff;
-  border: 1.5px solid #e2e6ec;
-  border-radius: 10px;
+  border: 1.5px solid #e3e8ef;
+  border-radius: 12px;
   padding: 12px;
   margin-bottom: 8px;
 }
@@ -384,7 +384,7 @@
 .ba-secim-ozet {
   background: #eafaf0;
   border: 1.5px solid #0e6b34;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 10px 12px;
   display: flex;
   justify-content: space-between;
@@ -399,7 +399,7 @@
   background: #0e6b58;
   color: #fff;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 13px;
   font-size: 13.5px;
   font-weight: 900;
@@ -420,7 +420,7 @@
 .ba-bolum-baslik {
   font-size: 11px;
   font-weight: 900;
-  color: #8a94a6;
+  color: #8a96a3;
   letter-spacing: .3px;
   text-transform: uppercase;
   margin: 16px 2px 8px;
@@ -429,15 +429,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #f7f8fa;
-  border: 1px solid #e9ecf1;
-  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 10px 12px;
   margin-bottom: 6px;
 }
-.ba-gecmis-ay { font-size: 12.5px; font-weight: 800; color: #556170; }
+.ba-gecmis-ay { font-size: 12.5px; font-weight: 800; color: #5b6b7e; }
 .ba-gecmis-not { font-size: 10px; color: #9aa5b1; margin-top: 1px; }
-.ba-gecmis-tutar { font-size: 13px; font-weight: 800; color: #8a94a6; }
+.ba-gecmis-tutar { font-size: 13px; font-weight: 800; color: #8a96a3; }
 
 
 /* AVANS / KESİNTİ kartı — bu aya avans eklendiğinde YEŞİL (02.11.2026,
@@ -450,7 +450,7 @@
   color: #fff;
   font-size: 10px;
   font-weight: 900;
-  border-radius: 99px;
+  border-radius: 999px;
   padding: 1px 7px;
   margin-left: 6px;
   vertical-align: 1px;
@@ -464,28 +464,28 @@
    satıra dokununca altında sayfa içinde açılan panel (pencere değil). */
 .mh-ozet-satir--acilir { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
 .mh-ozet-satir--acilir[aria-expanded="true"] {
-  border-color: #b9cdea;
+  border-color: #b8c9df;
   border-bottom-color: transparent;
-  border-radius: 10px 10px 0 0;
+  border-radius: 12px 12px 0 0;
   margin-bottom: 0;
-  background: #f6f9ff;
+  background: #f3f5f9;
 }
 .mh-ozet-satir--acilir[aria-expanded="true"] .mh-ozet-satir-ok { transform: rotate(180deg); }
 .mh-ozet-satir--acilir.mh-ozet-satir--kilitli { cursor: default; }
 .mh-net-panel {
-  background: #f6f9ff;
-  border: 1px solid #b9cdea;
+  background: #f3f5f9;
+  border: 1px solid #b8c9df;
   border-top: none;
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 12px 12px;
   padding: 4px 12px 12px;
   margin-bottom: 8px;
 }
 .mh-net-panel[hidden] { display: none; }
-.mh-net-panel .mh-tutar-kart-alt { border-top-color: #dbe5f3; }
-.mh-net-panel .mh-ust-bilgi-ayrac { border-top-color: #dbe5f3; }
+.mh-net-panel .mh-tutar-kart-alt { border-top-color: #e3edfb; }
+.mh-net-panel .mh-ust-bilgi-ayrac { border-top-color: #e3edfb; }
 .mh-net-panel .mh-guncelle-btn {
-  background: #eaf1fb;
-  border: 1px solid #b9cdea;
+  background: #e3e8ef;
+  border: 1px solid #b8c9df;
   border-radius: 8px;
   padding: 7px 11px;
   font-size: 12px;

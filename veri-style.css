@@ -1,6 +1,6 @@
-/* veri-style.css — TKP.12.12.26-14:53.1847 */
+/* veri-style.css — TKP.12.12.26-21:03.1853 */
 .sayfa { padding: 4px 6px 16px; }
-.sayfa-baslik { font-size: 18px; font-weight: 900; color: #003a70; margin-bottom: 16px; }
+.sayfa-baslik { font-size: 18px; font-weight: 900; color: #073b70; margin-bottom: 16px; }
 
 .veri-buton-satir {
   display: flex;
@@ -10,7 +10,7 @@
 .veri-buton {
   width: 100%;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 16px;
   font-size: 14px;
   font-weight: 900;
@@ -18,8 +18,8 @@
   color: #ffffff;
   margin-bottom: 12px;
 }
-.veri-buton--yesil { background: #f0fdfa; border: 1.5px solid #0e6b58; color: #0e6b58;}  /* 08.12.2026: açık zeminde beyaz yazı okunmuyordu */
-.veri-buton--gri { background: #6c7a8a; border: 1.5px solid #56626e;}
+.veri-buton--yesil { background: #eafaf0; border: 1.5px solid #0e6b58; color: #0e6b58;}  /* 08.12.2026: açık zeminde beyaz yazı okunmuyordu */
+.veri-buton--gri { background: #6b7684; border: 1.5px solid #55606c;}
 
 .veri-uyari {
   font-size: 12px;

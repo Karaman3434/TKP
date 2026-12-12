@@ -1,4 +1,4 @@
-/* İŞ TAKİP V2 — VERSİYON: TKP.11.11.26-00:01.1559 — ust-bar-style.css
+/* İŞ TAKİP V2 — VERSİYON: TKP.12.12.26-21:03.1853 — ust-bar-style.css
    ===========================================================================
    GÜNCELLEME (03.11.2026, 14:45, Abdullah onayı — mockup v2 onaylandı):
    1) Sayfa adı etiketi (turuncu) artık Menü/Geri/Beklet/Kapat ile aynı
@@ -30,7 +30,7 @@
       renk oluyordu) kendi sabit lacivert tonunda bırakıldı.
    4) .ub-sayfa-etiket (sayfa adı) artık çerçeveli + turuncu zeminli bir
       "rozet" (pill), tam tuş yüksekliğinde (44px) — bugün onaylanan Gönder
-      ikonu turuncusuyla (#e0730f) aynı renk ailesi.
+      ikonu turuncusuyla (#d9730b) aynı renk ailesi.
 
    GÜNCELLEME (01.11.2026, 16:32): .ub-grup içi 4 ikon (Menü/Geri/Bekle/Kapat)
    arası boşluk 4px→8px (iki katına çıkarıldı) — dokunma alanları birbirine
@@ -70,7 +70,7 @@
 .ub-grup {
   display: flex;
   gap: 8px;
-  background: #eef2f8;
+  background: #e3e8ef;
   border-radius: 12px;
   padding: 4px;
   flex-shrink: 0;
@@ -79,7 +79,7 @@
   width: 48.4px;
   height: 44px;
   border: none;
-  border-radius: 9px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,10 +92,10 @@
   box-shadow: 0 2px 0 rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.3);
   -webkit-tap-highlight-color: transparent;
 }
-.ub-btn--menu  { width: 58.08px; background: linear-gradient(180deg,#1b3a66 0%, #0d3d8c 60%, #072b66 100%); }
+.ub-btn--menu  { width: 58.08px; background: linear-gradient(180deg,#123b63 0%, #0d3d8c 60%, #0c2f66 100%); }
 .ub-btn--geri  { background: linear-gradient(180deg,#4f8bf0 0%, #2a6bea 55%, #1452d6 100%); }
 .ub-btn--bekle { background: var(--renk-yesil,#22cc66); } /* 11.11.2026: standart yeşil (home-anasayfa-style.css değişkeni) */
-.ub-btn--kapat { background: linear-gradient(180deg,#e0485c 0%, #c1121f 55%, #9c0d17 100%); }
+.ub-btn--kapat { background: linear-gradient(180deg,#e0485c 0%, #c81e2a 55%, #9c0d17 100%); }
 .ub-btn[disabled] {
   filter: grayscale(75%);
   opacity: .38;
@@ -111,7 +111,7 @@
 .ub-btn--geri[disabled],
 .ub-btn--bekle[disabled],
 .ub-btn--kapat[disabled] {
-  background: linear-gradient(180deg,#c9ced6 0%, #aab2bf 55%, #8d96a6 100%);
+  background: linear-gradient(180deg,#cbd5e1 0%, #aab2bf 55%, #8a96a3 100%);
   filter: none;
   opacity: 1;
   box-shadow: 0 2px 0 rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.3);
@@ -121,11 +121,11 @@
 
 /* Menü ikonu (hamburger çizgileri) — eski .nav-menu-cizgiler ile aynı çizim mantığı */
 .ub-cizgiler { display:flex; flex-direction:column; gap:3.5px; width:20px; }
-.ub-cizgiler span { display:block; height:2.5px; background:#fff; border-radius:2px; }
+.ub-cizgiler span { display:block; height:2.5px; background:#fff; border-radius:4px; }
 
 /* Bekle ikonu (duraklat çubukları) — emoji yerine CSS ile çizildi (cihazlar arası tutarlı render) */
 .ub-bekle-cizgiler { display:flex; gap:4px; }
-.ub-bekle-cizgiler span { display:block; width:4px; height:16px; background:#fff; border-radius:1.5px; }
+.ub-bekle-cizgiler span { display:block; width:4px; height:16px; background:#fff; border-radius:4px; }
 
 /* Ana Sayfa'da: İş Takip logosu — buton boyunda (44px), gruptan 3mm, kenardan 3mm boşluk */
 .ub-logo {
@@ -155,15 +155,15 @@
      saran bir "rozet" (pill), tam tuş yüksekliğinde (44px) — "flex:1" ile
      sağa yaslanan ".ub-sayfa-etiket" kutusunun TAMAMI değil, sadece yazı
      kadar (aksi hâlde örn. iPad'de 810px geniş boş alanı da turuncuya
-     boyardı). Renk, Gönder ikonuyla aynı aile (#e0730f/#b7601f). */
+     boyardı). Renk, Gönder ikonuyla aynı aile (#d9730b/#b7601f). */
   display: inline-flex;
   align-items: center;
   height: 44px;
   box-sizing: border-box;
   max-width: 100%;
-  background: #e0730f;
+  background: #d9730b;
   border: 1.5px solid #b7601f;
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 0 10px;
   font-size: 15px;
   font-weight: 800;
@@ -233,7 +233,7 @@
   order: 2;
   display: flex;
   gap: 5px;
-  background: #eef2f8;
+  background: #e3e8ef;
   border-radius: 12px;
   padding: 4px 3px;
   flex-shrink: 0;
@@ -248,7 +248,7 @@
 }
 .ub-btn--kaydet[disabled],
 .ub-btn--gonder[disabled] {
-  background: linear-gradient(180deg,#c9ced6 0%, #aab2bf 55%, #8d96a6 100%);
+  background: linear-gradient(180deg,#cbd5e1 0%, #aab2bf 55%, #8a96a3 100%);
   filter: none;
   opacity: 1;
   box-shadow: 0 2px 0 rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.3);
@@ -317,9 +317,9 @@
   flex: 0 0 var(--ub-b,58.08px);
   width: var(--ub-b,58.08px);
   min-width: 0;
-  background: linear-gradient(180deg,#2785ed 0%,#0d62c7 58%,#084a9b 100%) !important;
+  background: linear-gradient(180deg,#4f8bf0 0%,#1769d2 58%,#084a9b 100%) !important;
   color: #fff !important;
-  border: 1px solid #0a4e9d;
+  border: 1px solid #004f99;
   font-family: Arial,sans-serif;
   font-size: 27px !important;
   font-weight: 800;

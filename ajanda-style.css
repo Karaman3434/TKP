@@ -1,3 +1,4 @@
+/* ajanda-style.css — TKP.12.12.26-21:03.1853 */
 /*
   ajanda-style.css — VERSİYON: WG.131026.1310.797
   ==================================================
@@ -58,7 +59,7 @@
   flex: 0 0 72%;
   scroll-snap-align: center;
   background: #fff;
-  border: 1.5px solid #e2e6ec;
+  border: 1.5px solid #e3e8ef;
   border-radius: 12px;
   padding: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,.06);
@@ -68,7 +69,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 3/4;
-  background-color: #dfe7f3;
+  background-color: #e3e8ef;
   background-size: cover;
   background-position: center;
   border-radius: 8px;
@@ -79,7 +80,7 @@
   text-align: center;
   font-size: 10.5px;
   font-weight: 800;
-  color: #556170;
+  color: #5b6b7e;
   margin-bottom: 6px;
 }
 .aj-film-sil {
@@ -126,7 +127,7 @@
 .aj-onizle-resim {
   width: 100%;
   aspect-ratio: 3/4;
-  background-color: #dfe7f3;
+  background-color: #e3e8ef;
   background-size: cover;
   background-position: center;
   border-radius: 8px;
@@ -197,10 +198,10 @@
 }
 .aj-onizle-vazgec-btn {
   flex: 1;
-  background: #f8fafc;
+  background: #ffffff;
   color: #c0392b;
   border: 1.5px solid #c0392b;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 11px 4px;
   font-size: 13px;
   font-weight: 800;
@@ -211,7 +212,7 @@
   background: #0e6b34;
   color: #fff;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 11px 4px;
   font-size: 13px;
   font-weight: 800;
@@ -219,7 +220,7 @@
 }
 .aj-onizle-kaydet-btn[disabled] { opacity: .6; pointer-events: none; }
 .aj-onizle-hata {
-  background: #fdeceb;
+  background: #fdeaea;
   border: 1px solid #c0392b;
   color: #c0392b;
   border-radius: 8px;

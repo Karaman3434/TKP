@@ -1,5 +1,5 @@
 /*
-  arama-stili.css — TKP.11.11.26-17:44.1575
+  arama-stili.css — TKP.12.12.26-21:03.1853
   =========================================
   TÜM ARAMA KUTULARI VE FİLTRELER İÇİN TEK, ORTAK GÖRÜNÜM (08.11.2026,
   Abdullah onayı — mockup üzerinden: "Tüm programdaki arama motoru ve
@@ -14,13 +14,13 @@
   koyu zemin uyarlaması olarak menu-cekmece-style.css'tedir.
 */
 :root{
-  --ak-zemin:#fff3f3;      /* çok hafif kırmızı zemin */
-  --ak-cerceve:#c4161f;    /* koyu kırmızı çerçeve */
+  --ak-zemin:#fdeaea;      /* çok hafif kırmızı zemin */
+  --ak-cerceve:#c81e2a;    /* koyu kırmızı çerçeve */
   --ak-kalinlik:1.6px;
   --ak-yazi:#3a0a0e;
   --ak-yer:#b0777c;        /* placeholder */
   --ak-odak:#8b0a14;       /* odaklanınca çerçeve */
-  --ak-aktif-zemin:#ffdcdc;/* seçili/aktif filtre düğmesi zemini */
+  --ak-aktif-zemin:#f3d0d3;/* seçili/aktif filtre düğmesi zemini */
 }
 
 /* ---- ARAMA KUTULARI + FİLTRE GİRİŞLERİ (input / select) ---- */
@@ -141,7 +141,7 @@
    Etiket metni her kutunun kendi placeholder'ındadır; büyüteç buradan, TEK yerden gelir.
    (Filtre düğmeleri/seçim kutuları eski hafif kırmızı zeminde kalır.)
    ============================================================================ */
-:root{ --ak-arama-zemin:#fff; --ak-arama-yer:#9aa3ae; }
+:root{ --ak-arama-zemin:#fff; --ak-arama-yer:#9aa5b1; }
 .arama-kutusu input,
 .musteri-sehir-filtre-kutu input,
 .gorev-arama-kutusu input,

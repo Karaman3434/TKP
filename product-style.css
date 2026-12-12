@@ -1,4 +1,4 @@
-/* product-style.css — TKP.09.12.26-02:14.1796 */
+/* product-style.css — TKP.12.12.26-21:03.1853 */
 /*
   product-style.css
   =================
@@ -15,7 +15,7 @@
 
 html, body {
   width: 100%;
-  background: #f5f7fa;
+  background: #ffffff;
 }
 
 body {
@@ -57,7 +57,7 @@ body {
   color: #c0392b;
 }
 .arama-kutusu input:focus {
-  border-color: #003a70;
+  border-color: #073b70;
 }
 .arama-kutusu input::placeholder {
   color: #94a3b8;
@@ -82,7 +82,7 @@ body {
 .mini-aksiyon-btn {
   width: 52px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 2px solid;
   display: flex;
   flex-direction: column;
@@ -97,7 +97,7 @@ body {
 .mini-aksiyon-btn .mini-aksiyon-ust-etiket { font-size: 8px; letter-spacing: .3px; opacity: .85; }
 .mini-aksiyon-btn .mini-aksiyon-ikon { font-size: 17px; line-height: 1; }
 .mini-aksiyon-btn--hit { background: #fdeaea; color: #c0392b; border-color: #c0392b; }
-.mini-aksiyon-btn--ekle { background: #f0fdfa; color: #0e6b58; border-color: #0e6b58; }
+.mini-aksiyon-btn--ekle { background: #eafaf0; color: #0e6b58; border-color: #0e6b58; }
 /* DÜZELTME (23.10.2026, "HİT/YENİ izni kapalı ama buton hâlâ çalışıyor"
    hatasının GERÇEK kök nedeni) — .mini-aksiyon-btn { display:flex } kuralı,
    tarayıcının yerleşik [hidden]{display:none} kuralını eziyordu (ikisi de
@@ -120,7 +120,7 @@ body {
   margin-bottom: 8px;
 }
 .ozel-liste-btn {
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 14px 6px;
   font-size: 13px;
   font-weight: 800;
@@ -131,7 +131,7 @@ body {
 
 .yeni-urun-ac-buton {
   width: 100%;
-  background: #f0fdfa;
+  background: #eafaf0;
   color: #0e6b58;
   border: 2px dashed #0e6b58;
   border-radius: 8px;
@@ -145,7 +145,7 @@ body {
   /* "Hit Ürünler" ile aynı satırda, .ozel-liste-satiri grid'i içinde */
   margin-bottom: 0;
   padding: 14px 6px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 .form-satir-2 {
   display: grid;
@@ -182,7 +182,7 @@ body {
 .yeni-urun-form-baslik {
   font-size: 15px;
   font-weight: 900;
-  color: #003a70;
+  color: #073b70;
 }
 .yeni-urun-form {
   border-radius: 0 0 14px 14px;
@@ -198,7 +198,7 @@ body {
 }
 .yeni-urun-form input {
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 10px 12px;
   font-size: 14px;
   box-sizing: border-box;
@@ -209,7 +209,7 @@ body {
   color: #c0392b;
   font-weight: 700;
   background: #fdeaea;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 8px 10px; border: 1.5px solid #c0392b;}
 .yeni-urun-kaydet-btn {
   flex: 1;
@@ -242,7 +242,7 @@ body {
 .sepet-satir-row .sepet-goster-buton { flex: 2; margin-bottom: 0; }
 .sepet-bosalt-buton {
   flex: 1;
-  background: #fdecec;
+  background: #fdeaea;
   color: #c0392b;
   border: 2.5px solid #c0392b;
   border-radius: 8px;
@@ -262,11 +262,11 @@ body {
 .sepet-cari-bilgi--tam[hidden] { display: none; }
 
 .acilir-liste-bolum {
-  border: 1px solid #e2e6ec;
-  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+  border-radius: 12px;
   padding: 14px;
   margin-bottom: 8px;
-  background: #fafbfc;
+  background: #ffffff;
 }
 .acilir-liste-baslik-satir {
   display: flex;
@@ -274,7 +274,7 @@ body {
   align-items: center;
   font-size: 15px;
   font-weight: 900;
-  color: #003a70;
+  color: #073b70;
   margin-bottom: 6px;
 }
 .acilir-liste-kapat { background: none; border: none; color: #c0392b; font-size: 18px; font-weight: 900; cursor: pointer; }
@@ -285,13 +285,13 @@ body {
 .hit-urun-adet { color: #0e6b34; font-weight: 900; }
 
 .urun-gecmis-bolum {
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   margin-bottom: 8px;
-  border: 1px solid #eef1f5;
+  border: 1px solid #e3e8ef;
 }
 .urun-gecmis-ust-serit {
-  background: #003a70;
+  background: #073b70;
   color: #ffffff;
   padding: 14px 16px; border: 1.5px solid #004f99;}
 .urun-gecmis-kod { font-size: 13px; font-weight: 800; color: #0e6b58; }
@@ -301,16 +301,16 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   padding: 12px;
-  background: #f7f9fc;
+  background: #ffffff;
 }
 .urun-gecmis-ozet-kutu { text-align: center; }
-.urun-gecmis-ozet-sayi { font-size: 20px; font-weight: 900; color: #003a70; }
+.urun-gecmis-ozet-sayi { font-size: 20px; font-weight: 900; color: #073b70; }
 .urun-gecmis-ozet-sayi--yesil { color: #0e6b34; }
 .urun-gecmis-ozet-etiket { font-size: 10px; font-weight: 800; color: #2d3540; }
 /* KIRMIZI GRADYAN + ORTAK BOYUT/TAM OVAL KÖŞE (01.11.2026, Abdullah onayı). */
 .urun-gecmis-kapat-btn {
   width: 100%;
-  background: linear-gradient(180deg, #e0485c 0%, #c1121f 55%, #9c0d17 100%);
+  background: linear-gradient(180deg, #e0485c 0%, #c81e2a 55%, #9c0d17 100%);
   color: #fff;
   border: none;
   padding: 13px 4px;
@@ -323,7 +323,7 @@ body {
 }
 .urun-gecmis-satir {
   padding: 11px 14px;
-  border-bottom: 1.5px solid #eef1f5;
+  border-bottom: 1.5px solid #e3e8ef;
   cursor: pointer;
 }
 .urun-gecmis-satir-ust {
@@ -337,20 +337,20 @@ body {
   font-weight: 500;
   color: #ffffff;
   padding: 2px 7px;
-  border-radius: 5px;
+  border-radius: 4px;
   flex-shrink: 0;
 }
 .urun-gecmis-musteri {
   font-size: 13.5px;
   font-weight: 500;
-  color: #111827;
+  color: #0f1b2d;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   flex: 1;
 }
-.urun-gecmis-tarih { font-size: 10px; font-weight: 500; color: #374151; flex-shrink: 0; }
-.urun-gecmis-detay { font-size: 11px; color: #374151; margin-top: 3px; padding-left: 34px; }
+.urun-gecmis-tarih { font-size: 10px; font-weight: 500; color: #334155; flex-shrink: 0; }
+.urun-gecmis-detay { font-size: 11px; color: #334155; margin-top: 3px; padding-left: 34px; }
 
 /* ---------- Ürün tablosu — eski uygulamanın ÜRÜN/EURO/İŞLEM tablosuyla
    AYNI yapı ve renk paleti, sadece gradyan yerine düz renk (paint hatası
@@ -410,7 +410,7 @@ body {
 .kod-blok--b { color: #c0392b; }
 /* BERTA kırmızı, ABAS mavi — ürün kodlarının tüm ürün listelerinde ortak renk standardı. */
 .kod-blok--a { color: #1769c2; }
-.kod-ayrac { display:inline-block; flex:0 0 2px; width:2px; height:1.15em; margin:0 7px; background:#64748b; vertical-align:middle; opacity:1; border-radius:2px; }
+.kod-ayrac { display:inline-block; flex:0 0 2px; width:2px; height:1.15em; margin:0 7px; background:#5b6b7e; vertical-align:middle; opacity:1; border-radius:4px; }
 .urun-adi {
   font-size: 11.7px; /* 06.10.2026, Abdullah'ın isteğiyle: İŞLEM sütunu (fiyat/H/SEÇ) büyüdüğü için ürün adı %20 küçültüldü (14.6px * 0.8) */
   font-weight: 500;
@@ -470,7 +470,7 @@ body {
   width: 34px;
   height: 28px;
   border: none;
-  border-radius: 7px;
+  border-radius: 8px;
   font-size: 15px;
   line-height: 1;
   cursor: pointer;
@@ -479,8 +479,8 @@ body {
   justify-content: center;
   flex-shrink: 0;
   padding: 0;
-  background: #eaf2fc;
-  color: #0c447c;
+  background: #e3e8ef;
+  color: #073b70;
 }
 .btn-link-ac:active { opacity: .6; }
 /* DEĞİŞİKLİK (01.10.2026, Abdullah'ın isteğiyle): "EKLENDİ" durumu
@@ -490,7 +490,7 @@ body {
   width: 50.54px; /* 06.10.2026, Abdullah'ın isteğiyle: %20 büyütüldü, sonra %10 küçültüldü, SEÇ ayrıca yatayda ekstra %10 küçültüldü (52*1.2*0.9*0.9) */
   height: 30.24px; /* 28*1.2*0.9 */
   border: none;
-  border-radius: 7px;
+  border-radius: 8px;
   font-size: 11.34px; /* 10.5*1.2*0.9 */
   font-weight: 700;
   cursor: pointer;
@@ -514,7 +514,7 @@ body {
   width: 93px; /* 26.10.2026: eski H (36.72) + boşluk (6) + SEÇ (50.54) yerini aldı */
   height: 30.24px; /* 28*1.2*0.9 — değişmedi */
   border: none;
-  border-radius: 7px;
+  border-radius: 8px;
   font-size: 13px; /* 26.10.2026: "HESAPLA" sığsın diye 16.2px'ten küçültüldü */
   font-weight: 900;
   letter-spacing: .3px;
@@ -525,11 +525,11 @@ body {
   justify-content: center;
   flex-shrink: 0;
   padding: 0;
-  background: #1a2b3c;
+  background: #1a2a3a;
   color: #ffffff;
 }
 /* 09.12.2026 (Abdullah onayı, B tasarımı): "SEÇ VE / HESAPLA" — yeşil zemin, beyaz, büyük harf, iki satır */
-.btn-hesapla-ac { width:84px; height:44px; border:0; border-radius:9px; font-size:14.5px; font-weight:900; letter-spacing:-.3px; line-height:1.05; white-space:normal; text-align:center; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; background:#1e8a3c; color:#fff; box-shadow:0 2px 0 #13612a; font-family:inherit; }
+.btn-hesapla-ac { width:84px; height:44px; border:0; border-radius:8px; font-size:14.5px; font-weight:900; letter-spacing:-.3px; line-height:1.05; white-space:normal; text-align:center; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; background:#249147; color:#fff; box-shadow:0 2px 0 #0e6b34; font-family:inherit; }
 .btn-hesapla-ac:active { opacity: .6; }
 
 .bos-mesaj, .yukleniyor-mesaj {
@@ -543,11 +543,11 @@ body {
 /* EKSTRA ÜRÜN LİSTESİ (04.11.2026, Abdullah onayı): ana listeye dokunmadan
    ayrı kaydedilen ürünler. Arama satırında mor "EKSTRA" etiketi (dokununca düzenle/sil formu açılır), formda bilgi notu ve Sil düğmesi. */
 .ek-not {
-  background: #f0fdfa; border: 1.5px solid #0e6b58; color: #0e6b58;
-  border-radius: 6px; padding: 8px 10px; font-size: 12px; font-weight: 700; line-height: 1.35;
+  background: #eafaf0; border: 1.5px solid #0e6b58; color: #0e6b58;
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 700; line-height: 1.35;
 }
 .ek-rozet {
-  display: inline-block; background: #efe3fa; color: #5b2a86; border: 1.5px solid #8e44ad;
+  display: inline-block; background: #f1eafd; color: #5b2a86; border: 1.5px solid #8e44ad;
   border-radius: 4px; font-size: 9.5px; font-weight: 900; padding: 0 4px; margin: 0 4px;
   line-height: 1.3; vertical-align: 1px; font-family: inherit; letter-spacing: .2px;
 }
@@ -580,7 +580,7 @@ button.ek-rozet { cursor: pointer; }
 }
 #uaAramaSonucAlani .urun-islem-grup { gap: 2px; }
 /* 09.12.2026 (Abdullah onayı, B tasarımı): "SEÇ VE / HESAPLA" — yeşil zemin, beyaz, büyük harf, iki satır */
-#uaAramaSonucAlani .btn-hesapla-ac { width:84px; height:44px; border:0; border-radius:9px; font-size:14.5px; font-weight:900; letter-spacing:-.3px; line-height:1.05; white-space:normal; text-align:center; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; background:#1e8a3c; color:#fff; box-shadow:0 2px 0 #13612a; font-family:inherit; }
+#uaAramaSonucAlani .btn-hesapla-ac { width:84px; height:44px; border:0; border-radius:8px; font-size:14.5px; font-weight:900; letter-spacing:-.3px; line-height:1.05; white-space:normal; text-align:center; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; background:#249147; color:#fff; box-shadow:0 2px 0 #0e6b34; font-family:inherit; }
 #uaAramaSonucAlani .data-table td { padding: 4.8px 3px; }  /* 08.11.2026: 6px → −%20 */
 #uaAramaSonucAlani .data-table th { padding: 10px 3px; }
 #uaAramaSonucAlani .tablo-kod { margin-bottom: 0; }

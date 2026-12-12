@@ -1,22 +1,22 @@
-/* odeme-vade-style.css — TKP.04.12.26-11:08.1710
+/* odeme-vade-style.css — TKP.12.12.26-21:03.1853
    ÖDEME · VADE müşteri alanı + küçük takvim açılır penceresi (10.11.2026, Abdullah onayı — mockup).
    Arama/giriş kutuları ortak oval-kırmızı dilini (arama-stili.css değişkenleri) kullanır. */
 
 .ov-ozet { display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; color:#55606c; margin-bottom:10px; }
 .ov-ozet b { color:#c0392b; }
-.ov-ozet em { font-style:normal; font-weight:800; color:#042c53; font-size:15px; }
+.ov-ozet em { font-style:normal; font-weight:800; color:#062d58; font-size:15px; }
 .ov-form { display:flex; gap:6px; align-items:center; }
 .ov-not {
   flex:1; min-width:0; height:40px; box-sizing:border-box; padding:0 14px; font-size:13px;
-  background:var(--ak-zemin,#fff3f3); border:var(--ak-kalinlik,1.6px) solid var(--ak-cerceve,#c4161f); border-radius:999px; color:var(--ak-yazi,#3a0a0e); outline:none;
+  background:var(--ak-zemin,#fdeaea); border:var(--ak-kalinlik,1.6px) solid var(--ak-cerceve,#c81e2a); border-radius:999px; color:var(--ak-yazi,#3a0a0e); outline:none;
 }
 .ov-not::placeholder { color:var(--ak-yer,#b0777c); opacity:1; }
 .ov-not:focus { border-color:var(--ak-odak,#8b0a14); }
 .ov-tarih {
-  height:40px; border-radius:999px; border:1.5px solid #003a70; background:#fff; color:#003a70;
+  height:40px; border-radius:999px; border:1.5px solid #073b70; background:#fff; color:#073b70;
   font-weight:800; font-size:12.5px; padding:0 12px; white-space:nowrap; box-sizing:border-box; cursor:pointer;
 }
-.ov-tarih--secili { background:#003a70; color:#fff; }
+.ov-tarih--secili { background:#073b70; color:#fff; }
 .ov-ok {
   width:40px; height:40px; border-radius:50%; border:none; background:#1257c7; color:#fff;
   font-weight:900; font-size:18px; flex-shrink:0; cursor:pointer; padding:0;
@@ -24,59 +24,59 @@
 .ov-ok[hidden] { display:none; }
 .ov-ok:disabled { opacity:.5; }
 .ov-gec { margin-top:10px; }
-.ov-b, .ov-fb { font-size:11.5px; font-weight:700; color:#6b7280; margin-bottom:2px; }
+.ov-b, .ov-fb { font-size:11.5px; font-weight:700; color:#6b7684; margin-bottom:2px; }
 .ov-fb { margin:12px 0 4px; }
-.ov-s { font-size:12.5px; color:#222; padding:5px 0; border-top:1px dashed #cfdcf3; line-height:1.35; word-break:break-word; }
-.ov-s i { color:#9aa6b6; }
-.ov-s small { display:block; color:#6b7280; font-size:10.5px; }
-.ov-od { font-size:12px; color:#111827; font-weight:700; white-space:nowrap; }
+.ov-s { font-size:12.5px; color:#222; padding:5px 0; border-top:1px dashed #c9d8ea; line-height:1.35; word-break:break-word; }
+.ov-s i { color:#9aa5b1; }
+.ov-s small { display:block; color:#6b7684; font-size:10.5px; }
+.ov-od { font-size:12px; color:#0f1b2d; font-weight:700; white-space:nowrap; }
 .ov-faturalar { margin-bottom:6px; }
-.ov-bos { font-size:12px; color:#6b7280; padding:8px 2px; }
+.ov-bos { font-size:12px; color:#6b7684; padding:8px 2px; }
 
 /* Son ödeme etiketi (İşlem Geçmişi satırı) */
-.ov-etiket { display:inline-flex; align-items:center; font-size:11px; font-weight:700; border-radius:10px; padding:2px 9px; white-space:nowrap; flex-basis:100%; justify-self:start; width:max-content; max-width:100%; }
-.ov-etiket--k { background:#fde3e1; color:#c0392b; }
+.ov-etiket { display:inline-flex; align-items:center; font-size:11px; font-weight:700; border-radius:12px; padding:2px 9px; white-space:nowrap; flex-basis:100%; justify-self:start; width:max-content; max-width:100%; }
+.ov-etiket--k { background:#fdeaea; color:#c0392b; }
 .ov-etiket--t { background:#fff1d6; color:#8a7209; }
-.ov-etiket--y { background:#dff3e4; color:#0f7a3d; }
-.ov-etiket--odendi { background:#eef1f5; color:#55606c; }
+.ov-etiket--y { background:#eafaf0; color:#15803d; }
+.ov-etiket--odendi { background:#e3e8ef; color:#55606c; }
 
 /* KÜÇÜK TAKVİM AÇILIR PENCERESİ (tarih-secici.js) */
 .ts-zemin { position:fixed; left:0; right:0; top:0; bottom:0; z-index:9000; background:transparent; }
 .ts-pop {
-  position:fixed; z-index:9001; background:#fff; border:1.5px solid #003a70; border-radius:12px;
+  position:fixed; z-index:9001; background:#fff; border:1.5px solid #073b70; border-radius:12px;
   box-shadow:0 6px 18px rgba(0,30,70,.25); padding:10px; box-sizing:border-box;
 }
 .ts-pop:before {
   content:''; position:absolute; top:-8px; left:var(--ts-ok,40px); width:12px; height:12px; background:#fff;
-  border-left:1.5px solid #003a70; border-top:1.5px solid #003a70; transform:rotate(45deg);
+  border-left:1.5px solid #073b70; border-top:1.5px solid #073b70; transform:rotate(45deg);
 }
-.ts-ust { display:flex; justify-content:space-between; align-items:center; font-weight:800; color:#0a2f5c; font-size:14px; padding:0 2px 6px; }
-.ts-ust i { font-style:normal; font-size:22px; color:#003a70; width:38px; text-align:center; cursor:pointer; user-select:none; }
+.ts-ust { display:flex; justify-content:space-between; align-items:center; font-weight:800; color:#062d58; font-size:14px; padding:0 2px 6px; }
+.ts-ust i { font-style:normal; font-size:22px; color:#073b70; width:38px; text-align:center; cursor:pointer; user-select:none; }
 .ts-hafta, .ts-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; text-align:center; }
 .ts-hafta { font-size:11px; font-weight:800; color:#2d3540; margin-bottom:3px; }
 .ts-hafta .ts-tatil { color:#c0392b; }
-.ts-gun, .ts-bos { height:34px; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:13px; font-weight:700; color:#0a2f5c; user-select:none; }
+.ts-gun, .ts-bos { height:34px; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:13px; font-weight:700; color:#062d58; user-select:none; }
 .ts-gun { cursor:pointer; }
 .ts-gun.ts-tatil { color:#c0392b; }
-.ts-gun.ts-gecmis { color:#b9c0cb; cursor:default; }
-.ts-gun.ts-bugun { border:2px solid #0a2f5c; }
-.ts-gun.ts-secili { background:#003a70; color:#fff; }
+.ts-gun.ts-gecmis { color:#b9c1cc; cursor:default; }
+.ts-gun.ts-bugun { border:2px solid #062d58; }
+.ts-gun.ts-secili { background:#073b70; color:#fff; }
 
 /* VADE panelindeki gecikmiş fatura sayısı (Cari Bilgi) + açılan pencere */
 .ov-rozet {
-  position:absolute; right:12px; top:50%; transform:translateY(-50%); min-width:26px; height:26px; border-radius:99px;
+  position:absolute; right:12px; top:50%; transform:translateY(-50%); min-width:26px; height:26px; border-radius:999px;
   background:#c0392b; color:#fff; font-weight:900; font-size:14px; display:flex; align-items:center; justify-content:center;
   padding:0 7px; box-sizing:border-box; box-shadow:0 0 0 2px #fff;
 }
 .ov-rozet[hidden] { display:none; }
 .ov-dim { position:fixed; left:0; right:0; top:0; bottom:0; background:rgba(10,30,60,.28); z-index:900; }
 .ov-pop {
-  position:absolute; z-index:901; background:#fff; border:1.5px solid #003a70; border-radius:16px;
+  position:absolute; z-index:901; background:#fff; border:1.5px solid #073b70; border-radius:18px;
   padding:12px 12px 8px; box-shadow:0 10px 26px rgba(0,30,70,.35); box-sizing:border-box;
 }
 .ov-pop:before {
   content:''; position:absolute; top:-8px; left:var(--ov-ok,70px); width:12px; height:12px; background:#fff;
-  border-left:1.5px solid #003a70; border-top:1.5px solid #003a70; transform:rotate(45deg);
+  border-left:1.5px solid #073b70; border-top:1.5px solid #073b70; transform:rotate(45deg);
 }
 .ozet-alan--vade { position: relative; }
 
@@ -84,35 +84,35 @@
 
 /* FATURA AÇIKLAMASI (10.11.2026, Abdullah isteği) — faturaya dokun → tek satır açıklama; girilen faturada 💬 + not satırı + hafif mavi zemin */
 .vt-satir.fn-tikla { cursor: pointer; }
-.vt-satir--notlu { background: #f3f7ff; }
+.vt-satir--notlu { background: #f3f5f9; }
 .fn-ikon { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%;
   background:#1257c7; color:#fff; font-size:11px; flex:none; }
 .fn-not { display:flex; align-items:flex-start; gap:8px; margin-top:4px; }
 .fn-not-y { flex:1; min-width:0; font-size:12.5px; color:#1257c7; line-height:1.3; word-break:break-word; }
-.fn-not-y small { color:#6b7280; font-size:10.5px; margin-left:2px; white-space:nowrap; }
+.fn-not-y small { color:#6b7684; font-size:10.5px; margin-left:2px; white-space:nowrap; }
 .fn-duzelt { flex:none; border:1.4px solid #1257c7; background:#fff; color:#1257c7; border-radius:999px; font-size:11.5px; font-weight:800; padding:3px 10px; cursor:pointer; }
 .fn-form { margin-top:6px; }
 .fn-input { width:100%; height:38px; box-sizing:border-box; padding:0 14px; font-size:13.5px; font-family:inherit;
-  background:var(--ak-zemin,#fff3f3); border:var(--ak-kalinlik,1.6px) solid var(--ak-cerceve,#c4161f); border-radius:999px; color:var(--ak-yazi,#3a0a0e); outline:none; }
+  background:var(--ak-zemin,#fdeaea); border:var(--ak-kalinlik,1.6px) solid var(--ak-cerceve,#c81e2a); border-radius:999px; color:var(--ak-yazi,#3a0a0e); outline:none; }
 .fn-input::placeholder { color:var(--ak-yer,#b0777c); }
 .fn-input:focus { border-color:var(--ak-odak,#8b0a14); }
 
 .vt-acilan .vt-satir.fn-tikla { cursor: pointer; }
 
 /* "Önceki görüşmeler": faturaya ait açıklamanın üstünde fatura etiketi + sağda Düzelt (10.11.2026) */
-.fn-chip { display:inline-block; font-size:11px; font-weight:800; color:#1257c7; background:#e6eefc; border-radius:999px; padding:2px 9px; margin-bottom:3px; }
+.fn-chip { display:inline-block; font-size:11px; font-weight:800; color:#1257c7; background:#e3edfb; border-radius:999px; padding:2px 9px; margin-bottom:3px; }
 .fn-liste-satir { display:flex; align-items:flex-start; gap:8px; }
 .fn-liste-y { flex:1; min-width:0; word-break:break-word; }
 .ov-s .fn-form { margin:2px 0 4px; }
 
 /* İşlem satırlarındaki fatura açıklaması (odemeEtiketiHTML) */
-.ov-etiket--not { background:#eaf1fe; color:#1257c7; font-weight:600; white-space:normal; width:auto; max-width:100%; line-height:1.3; }
+.ov-etiket--not { background:#f6f0fd; color:#1257c7; font-weight:600; white-space:normal; width:auto; max-width:100%; line-height:1.3; }
 
 /* Faturanın altındaki açıklama formu: açıklama + hatırlatma tarihi (10.11.2026); Düzelt + Sil */
 .fn-form { display:flex; gap:6px; align-items:center; }
 .fn-form .fn-input { flex:1; min-width:0; width:auto; }
-.fn-tarih { flex:none; height:38px; box-sizing:border-box; padding:0 12px; border-radius:999px; border:1.6px solid #003a70; background:#fff; color:#003a70; font-weight:800; font-size:12.5px; cursor:pointer; white-space:nowrap; }
-.fn-tarih--secili { background:#003a70; color:#fff; }
+.fn-tarih { flex:none; height:38px; box-sizing:border-box; padding:0 12px; border-radius:999px; border:1.6px solid #073b70; background:#fff; color:#073b70; font-weight:800; font-size:12.5px; cursor:pointer; white-space:nowrap; }
+.fn-tarih--secili { background:#073b70; color:#fff; }
 .fn-dugmeler { flex:none; display:flex; flex-direction:column; gap:4px; align-items:stretch; }
 .fn-sil { border:1.4px solid #c0392b; background:#fff; color:#c0392b; border-radius:999px; font-size:11.5px; font-weight:800; padding:3px 10px; cursor:pointer; }
 .fn-sil--onay { background:#c0392b; color:#fff; }
@@ -132,34 +132,34 @@
 /* ÖZET SATIRI (11.11.2026, Abdullah isteği): "N açık fatura ... KDV dahil 1.376,29 EURO (77.513,46 TL)" — tek satır; dar ekranda TL kendiliğinden alta iner */
 .ov-ozet { flex-wrap:wrap; gap:2px 10px; }
 .ov-ozet em { margin-left:auto; text-align:right; }
-.vt-tek small { font-size:10px; font-weight:700; color:#7a8797; margin-right:2px; }
+.vt-tek small { font-size:10px; font-weight:700; color:#7a8699; margin-right:2px; }
 .vt-tek b { font-weight:800; }
-.vt-tek i { font-style:normal; font-size:12px; font-weight:700; color:#5b6b7f; white-space:nowrap; }
-.ov-ozet .vt-tek b { color:#042c53; font-size:15px; }
+.vt-tek i { font-style:normal; font-size:12px; font-weight:700; color:#5b6b7e; white-space:nowrap; }
+.ov-ozet .vt-tek b { color:#062d58; font-size:15px; }
 
 
 /* =========================================================================
    04.12.2026 — VADE UZATMA / DOĞRUDAN ÖDENDİ (Abdullah onayı — mockup): rozete dokununca açılan pencere
    not + gün seçenekleri + "UZAT" + "ÖDENDİ OLARAK İŞARETLE"; uzatılmış fatura satırında "+N gün uzatıldı" etiketi.
    ========================================================================= */
-.od-bol { margin: 9px 0 0; padding-top: 9px; border-top: 1px dashed #c9d6ea; }
-.od-et { font-size: 11.5px; font-weight: 800; color: #4a5a6e; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+.od-bol { margin: 9px 0 0; padding-top: 9px; border-top: 1px dashed #c9d8ea; }
+.od-et { font-size: 11.5px; font-weight: 800; color: #475467; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
 .od-et em { font-style: normal; color: #e0680a; text-align: right; }
 .od-chip-satir { display: flex; gap: 6px; }
-.od-chip { flex: 1; min-width: 0; height: 34px; border: 1.5px solid #c9d6ea; border-radius: 10px; background: #f3f7ff; color: #0c2f66;
+.od-chip { flex: 1; min-width: 0; height: 34px; border: 1.5px solid #c9d8ea; border-radius: 12px; background: #f3f5f9; color: #0c2f66;
   font: 800 13.5px/1 inherit; font-family: inherit; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-sizing: border-box; }
-.od-chip--sec { background: #e0680a; border-color: #b9560a; color: #fff; }
+.od-chip--sec { background: #e0680a; border-color: #b45a00; color: #fff; }
 .od-chip--elle { cursor: text; }
 .od-chip input.od-gun { width: 100%; height: 100%; border: 0; background: transparent; text-align: center; font: 800 13.5px/1 inherit; font-family: inherit;
   color: inherit; outline: 0; padding: 0; min-width: 0; }
 .od-chip--sec input.od-gun::placeholder { color: rgba(255,255,255,.7); }
 .od-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 42px; border: 0; border-radius: 12px;
   font: 800 15px/1 inherit; font-family: inherit; color: #fff; cursor: pointer; }
-.od-btn--ok { background: linear-gradient(#18a352, #0f7a3d); box-shadow: 0 2px 0 #0a5a2c; }
-.od-btn--uz { background: linear-gradient(#f4801f, #e0680a); box-shadow: 0 2px 0 #b9560a; margin-top: 8px; }
+.od-btn--ok { background: linear-gradient(#169a4c, #15803d); box-shadow: 0 2px 0 #0b5a2e; }
+.od-btn--uz { background: linear-gradient(#f4801f, #e0680a); box-shadow: 0 2px 0 #b45a00; margin-top: 8px; }
 .od-btn[disabled] { opacity: .45; cursor: default; }
 .od-btn:active:not([disabled]) { transform: translateY(1px); }
-.uz-etiket { font-size: 10.5px; font-weight: 800; color: #e0680a; background: #fff1e3; border-radius: 8px; padding: 2px 6px; white-space: nowrap; }
+.uz-etiket { font-size: 10.5px; font-weight: 800; color: #e0680a; background: #faeeda; border-radius: 8px; padding: 2px 6px; white-space: nowrap; }
 
 /* Ödeme penceresi açıkken fatura listesi kırpmasın (pencere artık daha yüksek: gün seçenekleri + düğmeler) */
 .vt-grup.ov-faturalar:has(.vt-satir--odemepop) { overflow: visible !important; }

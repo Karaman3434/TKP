@@ -1,5 +1,5 @@
 /*
-  menu-cekmece-style.css — TKP.10.12.26-23:18.1822
+  menu-cekmece-style.css — TKP.12.12.26-21:03.1853
   ============================================================================
   "Menü her sayfada" (23.10.2026, Abdullah'ın isteğiyle — mockup onaylandı).
   Bu dosya SADECE net-yeni sınıfları içerir:
@@ -18,7 +18,7 @@
    kırmızı ve içeriği hamburger ikonu + "Menü" etiketi. */
 .nav-btn--menu {
   height: 49px;
-  background: linear-gradient(180deg, #e0485c 0%, #c1121f 55%, #9c0d17 100%);
+  background: linear-gradient(180deg, #e0485c 0%, #c81e2a 55%, #9c0d17 100%);
   color: #fff;
   border-radius: 12px;
   box-shadow: 0 3px 0 #7a0a12, 0 5px 12px rgba(120,10,15,.35), inset 0 1px 0 rgba(255,255,255,.35);
@@ -52,7 +52,7 @@
   height: 3px;
   width: 100%;
   background: #fff;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 .nav-btn--menu .nav-etiket {
   position: relative;
@@ -129,7 +129,7 @@
      kırmızı tonlu zemin, koyu kırmızı çerçeve (lacivert zemin uyarlaması;
      açık zeminli sayfalar için bkz. arama-stili.css). */
   background: rgba(255,92,92,.22);
-  border: 2px solid #d11d2a;   /* 11.11.2026: 1.6px → 2px — kesirli kalınlık oval kenarın alt çizgisini eksik/kaymış çiziyordu */
+  border: 2px solid #c81e2a;   /* 11.11.2026: 1.6px → 2px — kesirli kalınlık oval kenarın alt çizgisini eksik/kaymış çiziyordu */
   border-radius: 999px;
   /* 08.11.2026 (Abdullah): menüdeki Ürün/Müşteri arama kutuları +%20 daha büyük
      (yazı 12→14.4px, iç boşluk 6/14→7.2/16.8px) */
@@ -140,8 +140,8 @@
   font-weight: 600;
   outline: none;
 }
-.as-drawer-mini-arama-input-sabit::placeholder { color: #ffb3b3; font-weight: 600; }
-.as-drawer-mini-arama-input-sabit:focus { background: rgba(255,92,92,.32); border-color: #ff4d5a; }
+.as-drawer-mini-arama-input-sabit::placeholder { color: #ffb3ab; font-weight: 600; }
+.as-drawer-mini-arama-input-sabit:focus { background: rgba(255,92,92,.32); border-color: #ff4056; }
 
 /* Yüzen sonuç penceresi — altMenuAc'ın "yana açılan panel"iyle AYNI
    konumlandırma/kapanma dili (bkz. menu-cekmece.js mcMiniSonucKonumla),
@@ -161,7 +161,7 @@
   margin: 0;
   padding: 14px 6px;
   text-align: center;
-  color: #8a97a6;
+  color: #8a96a3;
   font-size: 12.5px;
   font-weight: 600;
 }
@@ -184,7 +184,7 @@
 .as-drawer-mini-sonuc-panel .urun-islem-grup { display: flex; align-items: center; gap: 2px; }
 .as-drawer-mini-sonuc-panel .urun-fiyat-yazi { display: inline-block; width: 80px; text-align: right; font-size: 19.44px; letter-spacing: -1px; font-weight: 700; color: #c0392b; margin-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; }
 /* 09.12.2026 (Abdullah onayı, B tasarımı): "SEÇ VE / HESAPLA" — yeşil zemin, beyaz, büyük harf, iki satır */
-.as-drawer-mini-sonuc-panel .btn-hesapla-ac { width:84px; height:44px; border:0; border-radius:9px; font-size:14.5px; font-weight:900; letter-spacing:-.3px; line-height:1.05; white-space:normal; text-align:center; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; background:#1e8a3c; color:#fff; box-shadow:0 2px 0 #13612a; font-family:inherit; }
+.as-drawer-mini-sonuc-panel .btn-hesapla-ac { width:84px; height:44px; border:0; border-radius:8px; font-size:14.5px; font-weight:900; letter-spacing:-.3px; line-height:1.05; white-space:normal; text-align:center; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; background:#249147; color:#fff; box-shadow:0 2px 0 #0e6b34; font-family:inherit; }
 .as-drawer-mini-sonuc-panel .data-table td { padding: 4.8px 3px; }
 .as-drawer-mini-sonuc-panel .btn-hesapla-ac:active { opacity: .6; }
 .as-drawer-mini-sonuc-panel .btn-hesapla-ac:active { opacity: .6; }
@@ -205,17 +205,17 @@
   gap: 6px;
   min-height: 40px;
   padding: 6px 2mm 6px calc(2mm + 6px);
-  border-bottom: 1px solid #eef0f3;
-  border-left: 3px solid #c3cad4;
+  border-bottom: 1px solid #e3e8ef;
+  border-left: 3px solid #cbd5e1;
 }
 .as-drawer-mini-sonuc-panel .musteri-karti:last-child { border-bottom: none; }
 .as-drawer-mini-sonuc-panel .musteri-kod-h { font-size: 14.3px; font-weight: 800; color: #c0392b; white-space: nowrap; }
-.as-drawer-mini-sonuc-panel .musteri-firma-h { font-size: 16.15px; /* Ürün arama listesindeki .urun-adi ile aynı ölçü */ font-weight: 700; color: #1f2430; line-height: 1.1; letter-spacing: -.6px; word-spacing: -2px; overflow-wrap: anywhere; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.as-drawer-mini-sonuc-panel .musteri-firma-h { font-size: 16.15px; /* Ürün arama listesindeki .urun-adi ile aynı ölçü */ font-weight: 700; color: #1c2430; line-height: 1.1; letter-spacing: -.6px; word-spacing: -2px; overflow-wrap: anywhere; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .as-drawer-mini-sonuc-panel .musteri-metin-h { min-width: 0; }
 .as-drawer-mini-sonuc-panel .musteri-konum-h { font-size: 12.7px; color: #1769c2; font-weight: 700; line-height: 1.15; margin-top: 1px; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-.as-drawer-mini-sonuc-panel .musteri-rozet-h { display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; padding: 2px 1px; border-radius: 5px; text-align: center; line-height: 1; }
-.as-drawer-mini-sonuc-panel .musteri-rozet-h--yok { color: #c3cad4; font-weight: 600; background: none; }
-.as-drawer-mini-sonuc-panel .musteri-tarih-h { font-size: 10px; color: #5f6b7a; font-weight: 600; text-align: right; white-space: nowrap; }
+.as-drawer-mini-sonuc-panel .musteri-rozet-h { display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; padding: 2px 1px; border-radius: 4px; text-align: center; line-height: 1; }
+.as-drawer-mini-sonuc-panel .musteri-rozet-h--yok { color: #cbd5e1; font-weight: 600; background: none; }
+.as-drawer-mini-sonuc-panel .musteri-tarih-h { font-size: 10px; color: #5b6b7e; font-weight: 600; text-align: right; white-space: nowrap; }
 .as-drawer-mini-sonuc-panel .musteri-ok-h { display: flex; align-items: center; justify-content: center; color: #E12626; font-size: 19px; font-weight: 900; line-height: 1; }
 
 /* ============================================================
@@ -240,14 +240,14 @@
   flex-direction: column;
   gap: 2px;
   padding: 10px 16px 10px;
-  border-bottom: 1px solid #eef1f5;
+  border-bottom: 1px solid #e3e8ef;
   margin-bottom: 4px;
-  background: #eaf1fa;
+  background: #e3e8ef;
   border-radius: 12px 12px 0 0;
 }
 .as-drawer-mini-sonuc-panel .cm-altmenu-musteri-baslik .ms-kod { color: #c0392b; font-weight: 800; font-size: 14.3px; }
-.as-drawer-mini-sonuc-panel .cm-altmenu-musteri-baslik .ms-ad { color: #0a2f5c; font-weight: 800; font-size: 15.4px; }
-.as-drawer-mini-sonuc-panel .cm-altmenu-musteri-baslik .ms-sehir { color: #556170; font-weight: 600; font-size: 12.7px; }
+.as-drawer-mini-sonuc-panel .cm-altmenu-musteri-baslik .ms-ad { color: #062d58; font-weight: 800; font-size: 15.4px; }
+.as-drawer-mini-sonuc-panel .cm-altmenu-musteri-baslik .ms-sehir { color: #5b6b7e; font-weight: 600; font-size: 12.7px; }
 .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
   display: flex;
   align-items: center;
@@ -264,7 +264,7 @@
   text-align: left;
   cursor: pointer;
 }
-.as-drawer-mini-sonuc-panel .cm-altmenu-oge:active { background: #f1f3f7; }
+.as-drawer-mini-sonuc-panel .cm-altmenu-oge:active { background: #ffffff; }
 .as-drawer-mini-sonuc-panel .cm-altmenu-oge-sol { display: flex; align-items: center; gap: 10px; }
 .as-drawer-mini-sonuc-panel .cm-altmenu-oge-ikon { font-size: 18.7px; width: 22px; text-align: center; flex-shrink: 0; }
 .as-drawer-mini-sonuc-panel .cm-altmenu-rozet {
@@ -297,7 +297,7 @@
 .as-drawer-mini-tipmenu .cm-tipmenu-baslik {
   font-size: 11.5px;
   font-weight: 800;
-  color: #556170;
+  color: #5b6b7e;
   padding: 4px 6px 8px;
 }
 .as-drawer-mini-tipmenu .cm-tipmenu-oge {
@@ -305,7 +305,7 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 10px 10px;
   margin-bottom: 6px;
   font-size: 12.5px;
@@ -319,7 +319,7 @@
 .as-drawer-mini-tipmenu .cm-tipmenu-oge--numune   { background: #faeeda; border: 2px solid #b7601f; color: #b7601f; }
 .as-drawer-mini-tipmenu .cm-tipmenu-oge--teklif   { background: #eafaf0; border: 2px solid #0e6b34; color: #0e6b34; }
 .as-drawer-mini-tipmenu .cm-tipmenu-oge--proforma { background: #f6f0fd; border: 2px solid #8e44ad; color: #8e44ad; }
-.as-drawer-mini-tipmenu .cm-tipmenu-oge--siparis  { background: #f0f7ff; border: 2px solid #3569b8; color: #003a70; }
+.as-drawer-mini-tipmenu .cm-tipmenu-oge--siparis  { background: #f3f5f9; border: 2px solid #3569b8; color: #073b70; }
 
 /* 11.11.2026 (Abdullah isteği): menüdeki Ürün/Müşteri arama kutuları — zemin BEYAZ, çerçeve kırmızı kalır,
    satır başında gri büyüteç + gri "Ürün ara / Müşteri ara" etiketi; yazınca kaybolur. */
@@ -332,7 +332,7 @@
   color:#3a0a0e;
 }
 .as-drawer-mini-arama-input-sabit:not(:placeholder-shown){ background-image:none; padding-left:16.8px; }
-.as-drawer-mini-arama-input-sabit::placeholder{ color:#9aa3ae; font-weight:500; }
+.as-drawer-mini-arama-input-sabit::placeholder{ color:#9aa5b1; font-weight:500; }
 .as-drawer-mini-arama-input-sabit:focus{ border-color:#8b0a14; }
 
 
@@ -345,7 +345,7 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panelbody:has(.as-sayfa) .as-drawer-mi
   overflow-x: hidden;
   padding: 0 9px 9px;
   border: 1.5px solid #b8c9df;
-  border-radius: 16px;
+  border-radius: 18px;
   box-sizing: border-box;
   background: #fff;
   box-shadow: 0 10px 28px rgba(0,0,0,.32);
@@ -358,7 +358,7 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-baslikbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(135deg,#1765bd,#073b78);
+  background: linear-gradient(135deg,#1769c2,#073b78);
   color: #fff;
   border-radius: 14px 14px 0 0;
   font-size: 15px;
@@ -369,7 +369,7 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-kapat {
   height: 38px;
   flex: 0 0 38px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   background: rgba(255,255,255,.14);
   color: #fff;
   font-size: 25px;
@@ -380,31 +380,31 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-kapat {
 body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-musteri-baslik {
   margin: 0 0 7px;
   padding: 10px 12px;
-  border: 1px solid #d5e1f0;
-  border-radius: 11px;
-  background: #eaf2fd;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #e3e8ef;
 }
 body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
   min-height: 58px;
   margin: 0 0 7px;
   padding: 9px 10px;
-  border: 1px solid #d5e1f0;
-  border-radius: 11px;
-  background: #f5f8fd;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
   box-sizing: border-box;
   font-size: 15px;
   font-weight: 750;
   touch-action: manipulation;
 }
 body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge:active {
-  background: #e4effd;
+  background: #e3edfb;
   border-color: #78a9e5;
 }
 body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge-sol { min-width: 0; gap: 11px; }
 body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge-ikon { width: 28px; font-size: 21px; }
 body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge-ok {
   flex: 0 0 auto;
-  color: #102b55;
+  color: #062d58;
   font-size: 25px;
   line-height: 1;
   font-weight: 700;
@@ -416,7 +416,7 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu {
   width: min(236px,calc(100vw - 16px));
   padding: 0 8px 8px;
   border: 1.5px solid #b8c9df;
-  border-radius: 15px;
+  border-radius: 14px;
   box-sizing: border-box;
   overflow: hidden;
   background: #fff;
@@ -425,7 +425,7 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu {
 body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-baslik {
   margin: 0 -8px 8px;
   padding: 13px 12px;
-  background: linear-gradient(135deg,#1765bd,#073b78);
+  background: linear-gradient(135deg,#1769c2,#073b78);
   color: #fff;
   font-size: 14px;
   font-weight: 800;
@@ -434,7 +434,7 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
   min-height: 62px;
   margin-bottom: 7px;
   padding: 11px 12px;
-  border-radius: 11px;
+  border-radius: 12px;
   font-size: 14px;
   touch-action: manipulation;
 }
@@ -450,7 +450,7 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
   width:min(75vw,380px)!important;
   max-width:380px!important;
   box-sizing:border-box!important;
-  background:linear-gradient(180deg,#062b59 0%,#082653 48%,#061d3e 100%)!important;
+  background:linear-gradient(180deg,#062d58 0%,#062d58 48%,#031a36 100%)!important;
   border-right:1px solid rgba(24,164,255,.65)!important;
   box-shadow:10px 0 28px rgba(0,0,0,.38),inset -1px 0 0 rgba(110,196,255,.12)!important;
   overflow:hidden!important;
@@ -460,7 +460,7 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
   min-height:58px!important;
   padding:10px 16px 9px!important;
   border-bottom:1px solid rgba(24,163,255,.42)!important;
-  background:linear-gradient(110deg,#06264f 0%,#07356d 68%,#075ca8 100%)!important;
+  background:linear-gradient(110deg,#062d58 0%,#073b70 68%,#185fa5 100%)!important;
 }
 .as-drawer-ustbar::before{
   right:70px!important;top:-32px!important;width:72px!important;height:112px!important;
@@ -469,28 +469,28 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
 }
 .as-drawer-logo{font-size:22px!important;font-weight:900!important;letter-spacing:.35px!important;text-shadow:0 1px 5px rgba(0,0,0,.25)!important;}
 .as-drawer-kapat{
-  width:34px!important;height:34px!important;padding:0!important;border-radius:9px!important;
+  width:34px!important;height:34px!important;padding:0!important;border-radius:8px!important;
   font-size:27px!important;display:flex!important;align-items:center!important;justify-content:center!important;
 }
 .as-drawer-profil{
   margin:10px 14px 9px!important;padding:9px 11px!important;min-height:62px!important;
   border:1px solid rgba(48,157,231,.48)!important;border-radius:14px!important;
-  background:linear-gradient(110deg,#0b3d78 0%,#0b2d5a 100%)!important;
+  background:linear-gradient(110deg,#073b70 0%,#062d58 100%)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 10px rgba(0,0,0,.16)!important;
   gap:10px!important;
 }
 .as-drawer-avatar{
   width:38px!important;height:38px!important;border:1px solid rgba(99,196,255,.5)!important;
-  background:linear-gradient(145deg,#168ff0,#0752bb)!important;color:#fff!important;font-size:19px!important;
+  background:linear-gradient(145deg,#168ff0,#1257c7)!important;color:#fff!important;font-size:19px!important;
 }
 .as-drawer-isim{font-size:14px!important;font-weight:850!important;color:#fff!important;}
 .as-drawer-isim::after{content:"  ✏️";font-size:12px;}
-.as-drawer-eposta{font-size:10.5px!important;color:#c0d7f2!important;}
+.as-drawer-eposta{font-size:10.5px!important;color:#c3dcf4!important;}
 .as-drawer-profil::after{content:"›";font-size:27px;font-weight:400;color:#fff;line-height:1;padding:0 2px;}
 .as-drawer-anasayfa{
   margin:0 14px 8px!important;padding:9px 10px!important;min-height:52px!important;
-  border:1px solid rgba(77,190,255,.75)!important;border-radius:13px!important;
-  background:linear-gradient(110deg,#1679ed 0%,#0755dc 100%)!important;
+  border:1px solid rgba(77,190,255,.75)!important;border-radius:14px!important;
+  background:linear-gradient(110deg,#1679ed 0%,#1452d6 100%)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 10px rgba(0,0,0,.2)!important;
 }
 .as-drawer-anasayfa .as-drawer-ikon{font-size:27px!important;width:34px!important;}
@@ -501,23 +501,23 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
 }
 .as-drawer-oge{
   min-height:47px!important;padding:7px 9px!important;gap:9px!important;
-  border:1px solid rgba(38,137,203,.52)!important;border-radius:13px!important;
-  background:linear-gradient(110deg,#0a376c 0%,#092951 100%)!important;
+  border:1px solid rgba(38,137,203,.52)!important;border-radius:14px!important;
+  background:linear-gradient(110deg,#073b70 0%,#062d58 100%)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 7px rgba(0,0,0,.15)!important;
-  font-size:15px!important;font-weight:800!important;color:#f7fbff!important;
+  font-size:15px!important;font-weight:800!important;color:#ffffff!important;
   box-sizing:border-box!important;
 }
 .as-drawer-oge:active,.as-drawer-oge--buton:active{
-  background:linear-gradient(110deg,#104b88,#0a3565)!important;
+  background:linear-gradient(110deg,#0d477e,#073b70)!important;
 }
 .as-drawer-oge .as-drawer-ikon{width:31px!important;font-size:25px!important;transform:none!important;}
-.as-drawer-oge .as-drawer-etiket{font-size:15px!important;font-weight:800!important;color:#f7fbff!important;}
-.as-drawer-oge .as-drawer-ok{font-size:25px!important;color:#f4f8ff!important;}
+.as-drawer-oge .as-drawer-etiket{font-size:15px!important;font-weight:800!important;color:#ffffff!important;}
+.as-drawer-oge .as-drawer-ok{font-size:25px!important;color:#f3f5f9!important;}
 .as-drawer-oge--kilitli{opacity:.43!important;}
 .as-drawer-oge--miniarama{
   min-height:48px!important;padding:6px 8px!important;gap:7px!important;
-  border:1px solid rgba(38,137,203,.52)!important;border-radius:13px!important;
-  background:linear-gradient(110deg,#0a376c 0%,#092951 100%)!important;
+  border:1px solid rgba(38,137,203,.52)!important;border-radius:14px!important;
+  background:linear-gradient(110deg,#073b70 0%,#062d58 100%)!important;
 }
 .as-drawer-oge--miniarama .as-drawer-ikon{width:31px!important;font-size:25px!important;}
 .as-drawer-mini-etiket{
@@ -526,18 +526,18 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
 }
 .as-drawer-mini-arama-input-sabit{
   height:36px!important;min-width:0!important;flex:1 1 auto!important;
-  border:2px solid #e32636!important;border-radius:999px!important;
+  border:2px solid #f0303f!important;border-radius:999px!important;
   background-color:#fff!important;color:#25354a!important;
   font-size:15.6px!important;padding-left:35px!important;
   box-shadow:0 0 0 1px rgba(255,255,255,.12)!important;
 }
-.as-drawer-mini-arama-input-sabit::placeholder{color:#8793a1!important;}
+.as-drawer-mini-arama-input-sabit::placeholder{color:#8a96a3!important;}
 .as-drawer-etiket-blok{gap:1px!important;}
 .as-drawer-km-durum{font-size:11px!important;color:#9be85d!important;}
 .as-drawer-versiyon{
   margin:3px 14px 0!important;padding:7px 4px 8px!important;
   border-bottom:1px solid rgba(127,177,220,.28)!important;
-  color:#a9c5e6!important;font-size:9.5px!important;letter-spacing:.15px!important;
+  color:#9db9dc!important;font-size:9.5px!important;letter-spacing:.15px!important;
 }
 .as-drawer-ayarlar-blok{padding:8px 14px 2px!important;}
 .as-drawer-ayarlar-blok .as-drawer-oge{
@@ -547,7 +547,7 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
 .as-drawer-cikis{
   min-height:48px!important;margin:5px 14px 12px!important;padding:9px 13px!important;
   border:1px solid rgba(255,150,150,.45)!important;border-radius:12px!important;
-  background:linear-gradient(180deg,#ff3535 0%,#e50916 100%)!important;
+  background:linear-gradient(180deg,#ff3b3b 0%,#e20e19 100%)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 3px 8px rgba(0,0,0,.22)!important;
   font-size:16px!important;font-weight:900!important;
 }
@@ -564,7 +564,7 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
 .as-drawer{
   top:2mm!important;
   bottom:2mm!important;
-  border-radius:16px!important;
+  border-radius:18px!important;
 }
 
 
@@ -591,7 +591,7 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
   overflow:visible!important;
   position:relative!important;
   z-index:3!important;
-  background:linear-gradient(110deg,#0a376c 0%,#092951 100%)!important;
+  background:linear-gradient(110deg,#073b70 0%,#062d58 100%)!important;
 }
 .as-drawer-oge--miniarama .as-drawer-ikon{flex:0 0 31px!important;}
 .as-drawer-oge--miniarama .as-drawer-mini-etiket{flex:0 0 58px!important;width:58px!important;}
@@ -603,7 +603,7 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
   background:#fff!important;
   color:#25354a!important;
 }
-.as-drawer-oge--miniarama .as-drawer-mini-arama-input-sabit::placeholder{color:#8793a1!important;}
+.as-drawer-oge--miniarama .as-drawer-mini-arama-input-sabit::placeholder{color:#8a96a3!important;}
 .as-drawer-cikis{min-height:53px!important;}
 @media(max-height:720px){
   .as-drawer-liste{gap:5px!important;}
@@ -619,7 +619,7 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
  position:relative!important;display:block!important;flex:0 0 auto!important;
  width:100%!important;max-width:100%!important;min-width:0!important;
  box-sizing:border-box!important;margin:24px 0 16px!important;padding:30px 10px 12px!important;
- border:2px solid #08c7f1!important;border-radius:25px!important;
+ border:2px solid #08c7f1!important;border-radius:18px!important;
  background:linear-gradient(160deg,rgba(2,44,91,.94),rgba(1,24,56,.97))!important;
  box-shadow:0 0 12px rgba(0,172,255,.14),inset 0 1px 5px rgba(56,192,255,.12)!important;
 }
@@ -627,8 +627,8 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
  position:absolute!important;top:-21px!important;left:50%!important;transform:translateX(-50%)!important;
  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
  height:42px!important;min-width:68%!important;padding:0 20px!important;box-sizing:border-box!important;
- border:2px solid #2bd5f5!important;border-radius:999px!important;
- background:linear-gradient(105deg,#05b6ed,#0876dc)!important;color:#fff!important;
+ border:2px solid #00c8e8!important;border-radius:999px!important;
+ background:linear-gradient(105deg,#05b6ed,#0879d8)!important;color:#fff!important;
  font-size:18px!important;font-weight:900!important;white-space:nowrap!important;
  box-shadow:0 3px 10px rgba(0,0,0,.25)!important;
 }
@@ -641,22 +641,22 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
  display:flex!important;flex:0 0 auto!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;
  width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;
  margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
- border:2px solid #168ce6!important;border-radius:24px!important;
- background:linear-gradient(160deg,#064b91,#032b59)!important;
+ border:2px solid #1689df!important;border-radius:18px!important;
+ background:linear-gradient(160deg,#004f99,#062d58)!important;
  box-shadow:0 4px 10px rgba(0,0,0,.24)!important;
 }
 .as-drawer-overlay .as-drawer-oge--miniarama-yeni:nth-child(2){
- border-color:#10c14b!important;background:linear-gradient(160deg,#087b32,#03451f)!important;
+ border-color:#10c14b!important;background:linear-gradient(160deg,#15803d,#03451f)!important;
 }
 .as-drawer-overlay .as-drawer-mini-etiket-satir{
  display:flex!important;position:static!important;align-items:center!important;gap:0!important;
  flex:0 0 72px!important;width:100%!important;max-width:100%!important;height:72px!important;min-height:72px!important;
  margin:0!important;padding:0 9px 0 12px!important;box-sizing:border-box!important;
  border:0!important;border-bottom:1px solid rgba(255,255,255,.23)!important;border-radius:0!important;
- background:linear-gradient(100deg,#087ee8,#06427f)!important;
+ background:linear-gradient(100deg,#3e81ee,#0d477e)!important;
 }
 .as-drawer-overlay .as-drawer-oge--miniarama-yeni:nth-child(2) .as-drawer-mini-etiket-satir{
- background:linear-gradient(100deg,#08c54c,#06752f)!important;
+ background:linear-gradient(100deg,#10c14b,#15803d)!important;
 }
 .as-drawer-overlay .as-drawer-mini-etiket-satir .as-drawer-ikon{
  display:flex!important;align-items:center!important;justify-content:center!important;
@@ -671,7 +671,7 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
 .as-drawer-overlay .as-drawer-mini-islem{
  display:flex!important;align-items:center!important;justify-content:center!important;
  flex:0 0 104px!important;width:104px!important;min-width:104px!important;height:58px!important;
- margin:0!important;padding:0!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:22px!important;
+ margin:0!important;padding:0!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:18px!important;
  background:rgba(0,39,91,.32)!important;color:#fff!important;font-size:31px!important;font-weight:900!important;letter-spacing:4px!important;line-height:1!important;
 }
 .as-drawer-overlay .as-drawer-mini-islem:active,.as-drawer-overlay .as-drawer-mini-islem.as-drawer-oge--acik{background:rgba(255,255,255,.16)!important}
@@ -684,16 +684,16 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
  display:block!important;position:static!important;flex:0 0 auto!important;
  width:100%!important;max-width:100%!important;min-width:0!important;height:68px!important;min-height:68px!important;
  margin:0!important;padding:0 120px 0 26px!important;box-sizing:border-box!important;
- border:2px solid rgba(255,255,255,.94)!important;border-radius:28px!important;background:#fff!important;
- color:#163d6d!important;font-size:22px!important;font-weight:750!important;outline:none!important;
+ border:2px solid rgba(255,255,255,.94)!important;border-radius:18px!important;background:#fff!important;
+ color:#073b70!important;font-size:22px!important;font-weight:750!important;outline:none!important;
  box-shadow:0 2px 6px rgba(0,0,0,.18)!important;
 }
-.as-drawer-overlay .as-drawer-mini-arama-input-sabit::placeholder{color:#7e8998!important;font-weight:750!important;opacity:1!important}
-.as-drawer-overlay .as-drawer-mini-arama-input-sabit:focus{border-color:#20bdf2!important;box-shadow:0 0 0 2px rgba(20,183,239,.2),0 2px 6px rgba(0,0,0,.18)!important}
+.as-drawer-overlay .as-drawer-mini-arama-input-sabit::placeholder{color:#7a8699!important;font-weight:750!important;opacity:1!important}
+.as-drawer-overlay .as-drawer-mini-arama-input-sabit:focus{border-color:#05b6ed!important;box-shadow:0 0 0 2px rgba(20,183,239,.2),0 2px 6px rgba(0,0,0,.18)!important}
 .as-drawer-overlay .as-drawer-mini-arama-ikon{
  position:absolute!important;right:16px!important;top:50%!important;transform:translateY(-50%)!important;
  display:flex!important;align-items:center!important;justify-content:center!important;z-index:2!important;
- width:96px!important;height:58px!important;border-radius:23px!important;background:#087be0!important;
+ width:96px!important;height:58px!important;border-radius:18px!important;background:#0879d8!important;
  color:#fff!important;font-size:38px!important;font-weight:900!important;line-height:1!important;pointer-events:none!important;
 }
 .as-drawer-overlay .as-drawer-oge--miniarama-yeni:nth-child(2) .as-drawer-mini-arama-ikon{background:#08ad43!important}
@@ -748,17 +748,17 @@ body:has(.as-sayfa) .as-drawer-mini-tipmenu .cm-tipmenu-oge {
 .as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--aksiyon{
  position:fixed!important;z-index:2205!important;width:min(75vw,380px)!important;max-width:calc(100vw - 16px)!important;
  max-height:calc(100vh - 24px)!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0 9px 9px!important;
- box-sizing:border-box!important;border:1.5px solid #b8c9df!important;border-radius:16px!important;background:#fff!important;
+ box-sizing:border-box!important;border:1.5px solid #b8c9df!important;border-radius:18px!important;background:#fff!important;
  box-shadow:0 10px 28px rgba(0,0,0,.34)!important;transform:translateY(-50%)!important;-webkit-overflow-scrolling:touch!important;
 }
-.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-baslikbar{min-height:48px;margin:0 -9px 8px;padding:0 9px 0 14px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#1765bd,#073b78);color:#fff;border-radius:14px 14px 0 0;font-size:15px;font-weight:800;}
-.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-kapat{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:25px;font-weight:700;cursor:pointer;touch-action:manipulation;}
-.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-musteri-baslik{margin:0 0 7px;padding:10px 12px;border:1px solid #d5e1f0;border-radius:11px;background:#eaf2fd;}
-.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-oge{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:58px;margin:0 0 7px;padding:9px 10px;border:1px solid #d5e1f0;border-radius:11px;background:#f5f8fd;box-sizing:border-box;font-size:15px;font-weight:750;text-align:left;cursor:pointer;touch-action:manipulation;}
-.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-oge:active{background:#e4effd;border-color:#78a9e5;}
+.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-baslikbar{min-height:48px;margin:0 -9px 8px;padding:0 9px 0 14px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#1769c2,#073b78);color:#fff;border-radius:14px 14px 0 0;font-size:15px;font-weight:800;}
+.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-kapat{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:25px;font-weight:700;cursor:pointer;touch-action:manipulation;}
+.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-musteri-baslik{margin:0 0 7px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:12px;background:#e3e8ef;}
+.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-oge{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:58px;margin:0 0 7px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:12px;background:#ffffff;box-sizing:border-box;font-size:15px;font-weight:750;text-align:left;cursor:pointer;touch-action:manipulation;}
+.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-oge:active{background:#e3edfb;border-color:#78a9e5;}
 .as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-oge-sol{min-width:0;display:flex;align-items:center;gap:11px;}
 .as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-oge-ikon{width:28px;font-size:21px;flex-shrink:0;text-align:center;}
-.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-oge-ok{flex:0 0 auto;color:#102b55;font-size:25px;line-height:1;font-weight:700;}
+.as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-oge-ok{flex:0 0 auto;color:#062d58;font-size:25px;line-height:1;font-weight:700;}
 .as-drawer-mini-sonuc-panel--aksiyon .cm-altmenu-oge:last-child{margin-bottom:0;}
 
 
@@ -779,7 +779,7 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
   font-family: inherit;
   font-size: 18px;
   font-weight: 600;
-  color: #123B70;
+  color: #073b70;
   text-transform: capitalize;
 }
 
@@ -788,7 +788,7 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 
 /* 25.11.2026 — ONAYLI KOMPAKT HIZLI ARAMA: menüde tüm sekmelerin görünmesi */
 .as-drawer-overlay .as-drawer-hizli-arama{
- margin:18px 0 10px!important;padding:23px 8px 8px!important;border-radius:22px!important;
+ margin:18px 0 10px!important;padding:23px 8px 8px!important;border-radius:18px!important;
 }
 .as-drawer-overlay .as-drawer-hizli-arama-baslik{height:38px!important;top:-19px!important;font-size:17px!important}
 .as-drawer-overlay .as-drawer-hizli-arama-icerik{gap:10px!important}
@@ -803,16 +803,16 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 .as-drawer-overlay .as-drawer-mini-etiket-metin{font-size:19px!important}
 .as-drawer-overlay .as-drawer-mini-islem{
  height:40px!important;min-width:60px!important;width:60px!important;flex-basis:60px!important;
- font-size:23px!important;letter-spacing:1px!important;border-radius:16px!important;
+ font-size:23px!important;letter-spacing:1px!important;border-radius:18px!important;
 }
 .as-drawer-overlay .as-drawer-mini-arama-kutu{padding:7px!important}
 .as-drawer-overlay .as-drawer-mini-arama-input-sabit,
 .as-drawer-overlay .as-drawer-mini-arama-input-sabit:focus{
- height:52px!important;min-height:52px!important;border-radius:20px!important;font-size:18px!important;
+ height:52px!important;min-height:52px!important;border-radius:18px!important;font-size:18px!important;
  padding-left:14px!important;padding-right:78px!important;
 }
 .as-drawer-overlay .as-drawer-mini-arama-ikon{
- width:62px!important;max-width:62px!important;height:44px!important;right:11px!important;border-radius:16px!important;font-size:29px!important;
+ width:62px!important;max-width:62px!important;height:44px!important;right:11px!important;border-radius:18px!important;font-size:29px!important;
 }
 @media(max-width:430px){
  .as-drawer-overlay .as-drawer-hizli-arama{margin:16px 0 8px!important;padding:22px 7px 7px!important}
@@ -834,9 +834,9 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 .as-drawer-overlay .as-drawer-mini-arama-kutu{padding:5px!important}
 .as-drawer-overlay .as-drawer-mini-arama-input-sabit,
 .as-drawer-overlay .as-drawer-mini-arama-input-sabit:focus{
- height:40px!important;min-height:40px!important;border-radius:16px!important;
+ height:40px!important;min-height:40px!important;border-radius:18px!important;
 }
-.as-drawer-overlay .as-drawer-mini-arama-ikon{height:34px!important;border-radius:13px!important;font-size:26px!important}
+.as-drawer-overlay .as-drawer-mini-arama-ikon{height:34px!important;border-radius:14px!important;font-size:26px!important}
 @media(max-width:430px){
  .as-drawer-overlay .as-drawer-mini-etiket-satir{height:37px!important;min-height:37px!important;flex-basis:37px!important}
  .as-drawer-overlay .as-drawer-mini-etiket-ayrac{height:24px!important}
@@ -851,7 +851,7 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
    Yandan açılan çekmecenin yerine: üst barın HEMEN ALTINDAN aşağı açılır.
    Düz renk (degrade/gölge yok — Abdullah'ın "düz renk" tercihi). HTML'i
    menu-cekmece.js (mcMenuKur) üretir; sayfalarda kopya yok.
-   Renkler: lacivert #073B70 · mavi tuş #0a56a8 · kırmızı #c8202a · yeşil #188a3c
+   Renkler: lacivert #073B70 · mavi tuş #0a56a8 · kırmızı #c81e2a · yeşil #249147
    ============================================================================ */
 .mm-overlay{
   position:fixed; left:0; right:0; bottom:0; top:80px; /* top: JS (mcMenuUstKonumla) üst barın alt kenarına eşitler */
@@ -869,23 +869,23 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 .mm-ic{max-width:640px; margin:0 auto; padding:0 10px 10px;}
 
 /* Profil satırı */
-.mm-profil{display:flex; align-items:center; gap:10px; padding:10px 2px 9px; border-bottom:1px solid #dfe6f1; margin-bottom:9px;}
-.mm-avatar{width:44px; height:44px; border-radius:50%; background:#dbe7f7; border:2px solid #073B70; display:flex; align-items:center; justify-content:center; font-size:22px; flex:none;}
+.mm-profil{display:flex; align-items:center; gap:10px; padding:10px 2px 9px; border-bottom:1px solid #e3e8ef; margin-bottom:9px;}
+.mm-avatar{width:44px; height:44px; border-radius:50%; background:#e3edfb; border:2px solid #073B70; display:flex; align-items:center; justify-content:center; font-size:22px; flex:none;}
 .mm-isim-blok{flex:1; min-width:0;}
 .mm-isim-satir{display:flex; align-items:center; gap:6px; min-width:0;}
 .mm-isim{font-size:16px; font-weight:800; color:#073B70; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.mm-duzenle{flex:none; border:1px solid #cfd8e6; background:#fff; color:#5b6b82; border-radius:6px; font-size:12px; font-weight:700; padding:1px 6px; line-height:1.4; cursor:pointer;}
-.mm-eposta{font-size:12px; color:#5b6b82; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-.mm-ev{width:40px; height:40px; border-radius:10px; border:1.5px solid #b8c9df; background:#fff; display:flex; align-items:center; justify-content:center; flex:none;}
+.mm-duzenle{flex:none; border:1px solid #cbd5e1; background:#fff; color:#5b6b7e; border-radius:8px; font-size:12px; font-weight:700; padding:1px 6px; line-height:1.4; cursor:pointer;}
+.mm-eposta{font-size:12px; color:#5b6b7e; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.mm-ev{width:40px; height:40px; border-radius:12px; border:1.5px solid #b8c9df; background:#fff; display:flex; align-items:center; justify-content:center; flex:none;}
 .mm-ev svg{width:22px; height:22px; stroke:#073B70; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
 
 /* Arama satırı: [ikon ▾ | kutu | 🔍] */
-.mm-ara{display:flex; height:58px; /* 08.12.2026: 44 → 48 → 53; 10.12.2026: 53 → 58 (+%10, Abdullah) */ border:1.5px solid #3569b8; border-radius:11px; overflow:hidden; margin-bottom:8px; /* 08.12.2026: 7 → 8, menüde bütün boşluklar 8px */ background:#fff;}
-.mm-ara-sol{width:65px; /* 10.12.2026: 54 → 65 (+%20, Abdullah) */ flex:none; display:flex; align-items:center; justify-content:center; gap:2px; border:0; border-right:1.5px solid #cfd8e6; background:#f0f5fc; padding:0; cursor:pointer; color:#3569b8;}
+.mm-ara{display:flex; height:58px; /* 08.12.2026: 44 → 48 → 53; 10.12.2026: 53 → 58 (+%10, Abdullah) */ border:1.5px solid #3569b8; border-radius:12px; overflow:hidden; margin-bottom:8px; /* 08.12.2026: 7 → 8, menüde bütün boşluklar 8px */ background:#fff;}
+.mm-ara-sol{width:65px; /* 10.12.2026: 54 → 65 (+%20, Abdullah) */ flex:none; display:flex; align-items:center; justify-content:center; gap:2px; border:0; border-right:1.5px solid #cbd5e1; background:#e3e8ef; padding:0; cursor:pointer; color:#3569b8;}
 .mm-ara-sol svg{width:22px; height:22px; stroke:#073B70; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
 .mm-ara-sol u{text-decoration:none; font-size:12px; font-weight:800;}
-.mm-ara-sol.mm-acik{background:#dbe7f7;}
-.mm-ara-input{flex:1; min-width:0; border:0; outline:0; background:#fff; padding:0 12px; font-size:14px; font-weight:700; color:#17365d; font-family:inherit; -webkit-appearance:none; appearance:none; border-radius:0;}
+.mm-ara-sol.mm-acik{background:#e3edfb;}
+.mm-ara-input{flex:1; min-width:0; border:0; outline:0; background:#fff; padding:0 12px; font-size:14px; font-weight:700; color:#123b63; font-family:inherit; -webkit-appearance:none; appearance:none; border-radius:0;}
 .mm-ara-input::placeholder{color:#8793a6; font-weight:700; font-size:14px; text-transform:none; letter-spacing:0;}
 .mm-ara-input::-webkit-search-cancel-button{-webkit-appearance:none;}
 .mm-ara-git{width:50px; flex:none; border:0; background:#073B70; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer;}
@@ -897,18 +897,18 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 .mm-tus{height:66px; border:0; border-radius:12px; background:#0a56a8; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; font-family:inherit; font-size:12px; font-weight:800; text-align:center; line-height:1.1; position:relative; text-decoration:none; padding:0 4px; cursor:pointer; -webkit-tap-highlight-color:transparent;}
 .mm-tus svg{width:24px; height:24px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none;}
 .mm-tus em{position:absolute; right:6px; top:4px; font-style:normal; font-size:13px; opacity:.85;}
-.mm-tus--kirmizi{background:#c8202a;}
+.mm-tus--kirmizi{background:#c81e2a;}
 .mm-tus.mm-acik{outline:3px solid #f5b041; outline-offset:-1px;}
 .mm-tus:active,.mm-km:active,.mm-ara-git:active{opacity:.85;}
-.mm-rozet{position:absolute; right:6px; top:5px; min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:#fff; color:#c8202a; font-size:12px; font-weight:900; display:flex; align-items:center; justify-content:center;}
+.mm-rozet{position:absolute; right:6px; top:5px; min-width:20px; height:20px; padding:0 5px; border-radius:12px; background:#fff; color:#c81e2a; font-size:12px; font-weight:900; display:flex; align-items:center; justify-content:center;}
 .mm-rozet[hidden]{display:none;}
 
 /* KM kartı */
 .mm-km{margin-top:7px; width:100%; min-height:64px; border:0; border-radius:12px; background:#0a56a8; color:#fff; display:flex; align-items:center; gap:10px; padding:6px 12px; text-align:left; font-family:inherit; cursor:pointer; position:relative; -webkit-tap-highlight-color:transparent;}
 .mm-km-e{font-size:22px; font-weight:900; width:44px; flex:none; border-right:1.5px solid rgba(255,255,255,.4); height:36px; display:flex; align-items:center;}
 .mm-km-d{flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;}
-.mm-km-y{background:#188a3c; border-radius:7px; font-size:11px; font-weight:800; padding:2px 8px; align-self:flex-start; white-space:nowrap;}
-.mm-km-a{background:#fff; color:#17365d; border-radius:7px; font-size:11px; font-weight:800; padding:3px 8px; display:flex; gap:7px; align-self:flex-start; max-width:100%; white-space:nowrap;}
+.mm-km-y{background:#249147; border-radius:8px; font-size:11px; font-weight:800; padding:2px 8px; align-self:flex-start; white-space:nowrap;}
+.mm-km-a{background:#fff; color:#123b63; border-radius:8px; font-size:11px; font-weight:800; padding:3px 8px; display:flex; gap:7px; align-self:flex-start; max-width:100%; white-space:nowrap;}
 .mm-km-a span+span{border-left:1px solid #b8c9df; padding-left:7px;}
 .mm-km em{font-style:normal; font-size:13px; opacity:.85; flex:none;}
 .mm-km.mm-acik{outline:3px solid #f5b041; outline-offset:-1px;}
@@ -917,20 +917,20 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 .mm-kilitli{opacity:.43; cursor:not-allowed; pointer-events:none;}
 
 /* Alt çizgi: sürüm + çıkış */
-.mm-alt{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:9px; padding-top:8px; border-top:1px solid #dfe6f1;}
+.mm-alt{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:9px; padding-top:8px; border-top:1px solid #e3e8ef;}
 .mm-versiyon{font-size:11px; color:#8793a6; font-weight:700; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:none; border:0; padding:0; margin:0;}
-.mm-cikis{display:flex; align-items:center; gap:6px; height:34px; padding:0 12px; border:1.5px solid #c8202a; border-radius:9px; background:#fff; color:#c8202a; font-family:inherit; font-weight:800; font-size:13px; cursor:pointer; flex:none;}
-.mm-cikis svg{width:16px; height:16px; stroke:#c8202a; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;}
+.mm-cikis{display:flex; align-items:center; gap:6px; height:34px; padding:0 12px; border:1.5px solid #c81e2a; border-radius:8px; background:#fff; color:#c81e2a; font-family:inherit; font-weight:800; font-size:13px; cursor:pointer; flex:none;}
+.mm-cikis svg{width:16px; height:16px; stroke:#c81e2a; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;}
 
 /* Alt menü: dokunulan tuşun altında küçük açılır liste */
 .mm-pop{position:fixed; z-index:2300; background:#fff; border:1.5px solid #b8c9df; border-radius:12px; padding:6px; display:flex; flex-direction:column; gap:6px; min-width:200px; max-width:calc(100vw - 16px);}
 .mm-pop[hidden]{display:none;}
 .mm-pop::before{content:""; position:absolute; top:-8px; left:var(--mm-ok,24px); width:14px; height:14px; background:#fff; border:solid #b8c9df; border-width:1.5px 0 0 1.5px; transform:rotate(45deg);}
 .mm-pop > div{display:flex; flex-direction:column; gap:6px;}
-.mm-pop-oge{height:40px; border:1.5px solid #b8c9df; border-radius:10px; display:flex; align-items:center; gap:10px; padding:0 12px; font-weight:800; font-size:14px; color:#073B70; text-decoration:none; background:#fff; white-space:nowrap; position:relative;}
-.mm-pop-oge:active{background:#eef3fa;}
+.mm-pop-oge{height:40px; border:1.5px solid #b8c9df; border-radius:12px; display:flex; align-items:center; gap:10px; padding:0 12px; font-weight:800; font-size:14px; color:#073B70; text-decoration:none; background:#fff; white-space:nowrap; position:relative;}
+.mm-pop-oge:active{background:#e3e8ef;}
 .mm-pop-ikon{width:22px; text-align:center; flex:none;}
-.mm-pop-oge.as-drawer-altmenu-oge--yesil{border-color:#188a3c; color:#188a3c;}
+.mm-pop-oge.as-drawer-altmenu-oge--yesil{border-color:#249147; color:#249147;}
 
 /* Dar telefon (≤380px): tuş yazıları küçülür, taşma olmaz */
 @media (max-width:380px){
@@ -950,18 +950,18 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
    rengi, her sonuç beyaz kart. Müşteri kartında üstte müşteri satırı, altında son 5 işlem (Son İşlemler gibi).
    ============================================================================ */
 .mm-ara--urun{border-color:#1257c7;}
-.mm-ara--urun .mm-ara-sol{background:#e3edfb; border-right-color:#9fb8e6; color:#1257c7;}
-.mm-ara--urun .mm-ara-sol svg{stroke:#0b3d91;}
-.mm-ara--urun .mm-ara-sol.mm-acik{background:#cfe0f8;}
-.mm-ara--urun .mm-ara-input{color:#0b3d91; background:#eaf2ff;}
-.mm-ara--urun{background:#eaf2ff;} /* 05.12.2026 (Abdullah onayı): çok açık mavi zemin */
+.mm-ara--urun .mm-ara-sol{background:#e3edfb; border-right-color:#95bdf0; color:#1257c7;}
+.mm-ara--urun .mm-ara-sol svg{stroke:#0d3d8c;}
+.mm-ara--urun .mm-ara-sol.mm-acik{background:#c9d8ea;}
+.mm-ara--urun .mm-ara-input{color:#0d3d8c; background:#f6f0fd;}
+.mm-ara--urun{background:#f6f0fd;} /* 05.12.2026 (Abdullah onayı): çok açık mavi zemin */
 .mm-ara--urun .mm-ara-git{background:#1257c7;}
 .mm-ara--musteri{border-color:#169a4c;}
-.mm-ara--musteri .mm-ara-sol{background:#e3f6ea; border-right-color:#9bd3b0; color:#0f7a3a;}
-.mm-ara--musteri .mm-ara-sol svg{stroke:#0f7a3a;}
+.mm-ara--musteri .mm-ara-sol{background:#eafaf0; border-right-color:#9bd3b0; color:#15803d;}
+.mm-ara--musteri .mm-ara-sol svg{stroke:#15803d;}
 .mm-ara--musteri .mm-ara-sol.mm-acik{background:#cdeedb;}
-.mm-ara--musteri .mm-ara-input{color:#0f5e2e; background:#e9f8ee;}
-.mm-ara--musteri{background:#e9f8ee;} /* 05.12.2026 (Abdullah onayı): çok açık yeşil zemin */
+.mm-ara--musteri .mm-ara-input{color:#0b5a2e; background:#eafaf0;}
+.mm-ara--musteri{background:#eafaf0;} /* 05.12.2026 (Abdullah onayı): çok açık yeşil zemin */
 .mm-ara--musteri .mm-ara-git{background:#169a4c;}
 /* 08.12.2026 (Abdullah onayı): ürün ve müşteri arama yazısı her zaman BÜYÜK harf,
    kalın, %20 büyük (14 → 17 px) ve kırmızı. Aramanın kendisi büyük/küçük harf ve
@@ -973,14 +973,14 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 .as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--musteri{
   left:0; width:100vw; max-width:100vw; box-sizing:border-box; border-radius:0; padding:8px; box-shadow:0 8px 24px rgba(0,0,0,.3);
 }
-.as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--urun{background:#1257c7; border-top:2px solid #0b3d91; border-bottom:2px solid #0b3d91;}
-.as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--musteri{background:#169a4c; border-top:2px solid #0f7a3a; border-bottom:2px solid #0f7a3a;}
+.as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--urun{background:#1257c7; border-top:2px solid #0d3d8c; border-bottom:2px solid #0d3d8c;}
+.as-drawer-mini-sonuc-panel.as-drawer-mini-sonuc-panel--musteri{background:#169a4c; border-top:2px solid #15803d; border-bottom:2px solid #15803d;}
 .as-drawer-mini-sonuc-panel--urun .as-drawer-mini-bos,
 .as-drawer-mini-sonuc-panel--musteri .as-drawer-mini-bos{color:#fff;}
 
 .as-drawer-mini-sonuc-panel .mc-liste{display:flex; flex-direction:column; gap:8px;}
-.as-drawer-mini-sonuc-panel .mc-kart{background:#fff; border:1.5px solid #0b3d91; border-radius:12px; overflow:hidden;}
-.as-drawer-mini-sonuc-panel--musteri .mc-kart{border-color:#0f7a3a;}
+.as-drawer-mini-sonuc-panel .mc-kart{background:#fff; border:1.5px solid #0d3d8c; border-radius:12px; overflow:hidden;}
+.as-drawer-mini-sonuc-panel--musteri .mc-kart{border-color:#15803d;}
 
 /* Ürün kartı */
 .as-drawer-mini-sonuc-panel .mc-urun{display:flex; align-items:center; gap:8px; padding:8px 10px;}
@@ -990,29 +990,29 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 /* Müşteri kartı: üst satır */
 .as-drawer-mini-sonuc-panel .mc-musteri .musteri-karti{
   display:flex; align-items:center; gap:10px; min-height:0; padding:8px 10px;
-  background:#e3f6ea; border:0; border-left:0; border-bottom:1.5px solid #9bd3b0; cursor:pointer;
+  background:#eafaf0; border:0; border-left:0; border-bottom:1.5px solid #9bd3b0; cursor:pointer;
 }
-.as-drawer-mini-sonuc-panel .mc-musteri .musteri-kod-h{flex:none; background:#c8202a; border:1.5px solid #9d1820; color:#fff; border-radius:999px; padding:3px 10px; font-size:14px; font-weight:800; line-height:1.2;}
+.as-drawer-mini-sonuc-panel .mc-musteri .musteri-kod-h{flex:none; background:#c81e2a; border:1.5px solid #9c0d17; color:#fff; border-radius:999px; padding:3px 10px; font-size:14px; font-weight:800; line-height:1.2;}
 .as-drawer-mini-sonuc-panel .mc-musteri .musteri-metin-h{flex:1; min-width:0;}
 .as-drawer-mini-sonuc-panel .mc-musteri .musteri-firma-h{white-space:normal; font-size:16.15px; line-height:1.15; word-spacing:0; letter-spacing:-.3px;}
 .as-drawer-mini-sonuc-panel .mc-musteri .musteri-konum-h{color:#1257c7; font-weight:800;}
-.as-drawer-mini-sonuc-panel .mc-musteri .musteri-ok-h{flex:none; color:#c8202a; font-size:22px;}
+.as-drawer-mini-sonuc-panel .mc-musteri .musteri-ok-h{flex:none; color:#c81e2a; font-size:22px;}
 
 /* Müşteri kartı: son 5 işlem satırları (Son İşlemler satırının sadeleşmiş hâli) */
-.as-drawer-mini-sonuc-panel .mc-isl{display:flex; align-items:center; gap:8px; padding:6px 10px 6px 0; border-top:1px solid #e1e7ef; font-size:13.5px; cursor:pointer;}
+.as-drawer-mini-sonuc-panel .mc-isl{display:flex; align-items:center; gap:8px; padding:6px 10px 6px 0; border-top:1px solid #e3e8ef; font-size:13.5px; cursor:pointer;}
 .as-drawer-mini-sonuc-panel .mc-isl:first-of-type{border-top:0;}
-.as-drawer-mini-sonuc-panel .mc-isl:active{background:#f1f5fa;}
-.as-drawer-mini-sonuc-panel .mc-isl-bar{flex:none; width:5px; align-self:stretch; border-radius:0 3px 3px 0; background:var(--bar,#999);}
-.as-drawer-mini-sonuc-panel .mc-isl-pil{flex:none; width:52px; text-align:center; border-radius:6px; padding:2px 0; font-weight:800; font-size:12.5px;}
+.as-drawer-mini-sonuc-panel .mc-isl:active{background:#ffffff;}
+.as-drawer-mini-sonuc-panel .mc-isl-bar{flex:none; width:5px; align-self:stretch; border-radius:0 4px 4px 0; background:var(--bar,#999);}
+.as-drawer-mini-sonuc-panel .mc-isl-pil{flex:none; width:52px; text-align:center; border-radius:8px; padding:2px 0; font-weight:800; font-size:12.5px;}
 .as-drawer-mini-sonuc-panel .mc-isl-kod{flex:1; min-width:0; font-weight:700; color:#334155; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-.as-drawer-mini-sonuc-panel .mc-isl-tarih{flex:none; color:#64748b; font-weight:700;}
-.as-drawer-mini-sonuc-panel .mc-isl-tutar{flex:none; width:82px; text-align:right; font-weight:800; color:#111827; white-space:nowrap;}
-.as-drawer-mini-sonuc-panel .mc-isl-yok{padding:7px 10px 9px; color:#7a8799; font-size:13px; font-style:italic;}
+.as-drawer-mini-sonuc-panel .mc-isl-tarih{flex:none; color:#5b6b7e; font-weight:700;}
+.as-drawer-mini-sonuc-panel .mc-isl-tutar{flex:none; width:82px; text-align:right; font-weight:800; color:#0f1b2d; white-space:nowrap;}
+.as-drawer-mini-sonuc-panel .mc-isl-yok{padding:7px 10px 9px; color:#7a8699; font-size:13px; font-style:italic;}
 
 /* 06.12.2026 — Araç KM, menü ızgarasında tuş (Ödeme Takip'in eski yeri). */
 .mm-tus--km{gap:2px;}
 .mm-tus-km-e{font-size:20px; font-weight:900; line-height:1; letter-spacing:.5px;}
-.mm-tus-km-son{display:block; max-width:100%; font-size:9.5px; font-weight:800; line-height:1.1; background:#188a3c; border-radius:6px; padding:1px 5px; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.mm-tus-km-son{display:block; max-width:100%; font-size:9.5px; font-weight:800; line-height:1.1; background:#249147; border-radius:8px; padding:1px 5px; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 
 /* AÇILIR MENÜ — YENİ TASARIM (09.12.2026, Abdullah onayı — "A · Kare tuşlar"): Gönder penceresiyle aynı dil —
    kenardan kenara, lacivert başlık şeridi + ✕, seçenekler yan yana büyük simgeli kare tuşlar. */
@@ -1020,14 +1020,14 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
   padding:10px; gap:10px; border:0; border-radius:18px; box-shadow:0 14px 40px rgba(0,0,0,.42);}
 #asDrawerAltMenu.mm-pop::before{border:0; top:-7px;}
 #asDrawerAltMenu > .mm-pop-bas{display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:8px;
-  background:#0d2f63; color:#fff; border-radius:12px; padding:9px 10px 9px 14px; font-weight:900; font-size:17px; letter-spacing:.2px;}
+  background:#0c2f66; color:#fff; border-radius:12px; padding:9px 10px 9px 14px; font-weight:900; font-size:17px; letter-spacing:.2px;}
 #asDrawerAltMenu .mm-pop-x{width:34px; height:34px; flex:none; border:0; border-radius:50%; background:rgba(255,255,255,.16);
   color:#fff; font-size:17px; font-weight:900; cursor:pointer; font-family:inherit; padding:0;}
 #asDrawerAltMenu > #asDrawerAltMenuListe{display:grid; grid-template-columns:repeat(var(--mm-n,3), minmax(0,1fr)); gap:8px;}
 #asDrawerAltMenu .mm-pop-oge{height:auto; min-height:88px; flex-direction:column; justify-content:center; gap:6px; padding:10px 6px;
   font-size:15.5px; font-weight:900; line-height:1.15; white-space:normal; text-align:center; overflow-wrap:anywhere;
-  border:2px solid #cfdcf3; background:#f6f9fd; border-radius:14px; color:#0d2f63;}
-#asDrawerAltMenu .mm-pop-oge:active{background:#e6eefa;}
+  border:2px solid #c9d8ea; background:#ffffff; border-radius:14px; color:#0c2f66;}
+#asDrawerAltMenu .mm-pop-oge:active{background:#e3e8ef;}
 #asDrawerAltMenu .mm-pop-ikon{font-size:29px; width:auto; line-height:1;}
-#asDrawerAltMenu .mm-pop-oge.as-drawer-altmenu-oge--yesil{border-color:#188a3c; background:#eafaf0; color:#0e6b34;}
+#asDrawerAltMenu .mm-pop-oge.as-drawer-altmenu-oge--yesil{border-color:#249147; background:#eafaf0; color:#0e6b34;}
 @media (max-width:380px){ #asDrawerAltMenu .mm-pop-oge{font-size:14.5px; min-height:84px;} }

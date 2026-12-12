@@ -1,10 +1,11 @@
+/* surum-takip.js — TKP.12.12.26-21:03.1853 */
 /* İŞ TAKİP — merkezi sürüm/kodlama geçmişi arayüzü.
    Sadece çekmecedeki mevcut sürüm etiketini etkinleştirir; iş verilerine,
    Firebase'e ve diğer uygulama işlevlerine dokunmaz. */
 (function(){
   "use strict";
   var KAYIT_URL = "surum-kaydi.json?v=TKP.06.12.26-22:07.1751";
-  var CSS_URL = "surum-takip.css?v=TKP.17.11.26-13:31.1658";
+  var CSS_URL = "surum-takip.css?v=TKP.12.12.26-21:03.1853";
   var YEDEK_SURUM = "TKP.06.12.26-22:07.1751";
   var veri = null;
   var overlay = null;

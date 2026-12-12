@@ -1,8 +1,9 @@
+/* customer-hub-style.css — TKP.12.12.26-21:03.1853 */
 /* customer-hub-style.css — WG.220926.2158.601
    Müşteri arama sonucundan bir müşteriye dokununca açılan, "CARİ" ve
    "İŞLEMLER" kutucuklarının bulunduğu ara ekran. Kutucuklar, İşlemler
    sayfasındaki (.islemler-tile, detail-style.css) kutucuklarla BİREBİR
    AYNI boyutta — alt alta iki satır. */
 
-#hubCariBtn { background: #eaf2fc; border: 2.5px solid #1a4d9e; }
+#hubCariBtn { background: #e3e8ef; border: 2.5px solid #0a56a8; }
 #hubIslemlerBtn { background: #eafaf0; border: 2.5px solid #0e6b34; }

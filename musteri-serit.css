@@ -1,4 +1,4 @@
-/* musteri-serit.css — TKP.08.11.26-13:14.1505
+/* musteri-serit.css — TKP.12.12.26-21:03.1853
    ============================================================
    TEK KURAL (22.09.2026): Müşteri adının (ticari unvan) göründüğü HER
    yerde — Sepet, Ürün Bul, Müşteri Hub, Cari Bilgi, İşlemler, Gönder
@@ -19,10 +19,10 @@
    (ozet-alan/belge-form-baslik/belge-adres-yetkili-cerceve) aynı lacivert
    tona getirildi. Kutular arası boşluk kuralı (18.10.2026): 1mm. */
 .musteri-serit {
-  /* GRİ ZEMİN (05.11.2026, Abdullah onayı): tüm tablolarda VADE/FATURA/KARGO ve işlem etiketiyle aynı gri (#E7E9EE) — eski mavi (#c3dcf4) kaldırıldı. */
-  background: #E7E9EE;
+  /* GRİ ZEMİN (05.11.2026, Abdullah onayı): tüm tablolarda VADE/FATURA/KARGO ve işlem etiketiyle aynı gri (#e3e8ef) — eski mavi (#c3dcf4) kaldırıldı. */
+  background: #e3e8ef;
   border: 1.5px solid #073B70;
-  border-radius: 10px;
+  border-radius: 12px;
   /* PADDING %50 AZALTILDI (01.11.2026, Abdullah onayı — "etiket panelleri
      sıkılaştırma" turu): dikey padding 6px -> 3px. Yatay değişmedi. */
   padding: 3px 12px;
@@ -43,7 +43,7 @@
   font-size: calc(var(--serit-yazi, 14.04px) * 1.2);
   font-weight: var(--etiket-agirlik, 700);
   letter-spacing: var(--etiket-harf-araligi, .2px);
-  color: #0a2f5c;
+  color: #062d58;
   flex: 1;
   min-width: 0;
   white-space: nowrap;
@@ -54,13 +54,13 @@
 /* DEĞİŞİKLİK (12.10.2026, Abdullah onayı — mockup üzerinden): isim ile
    ilçe/il artık AYRI bir flex eleman değil, ms-ad'ın İÇİNDE tek satırda
    ("İsim - İlçe, İl") — uzunsa hepsi birlikte ellipsis ile kesilir. */
-.musteri-serit .ms-ayrac { color: #0a2f5c; font-weight: var(--etiket-agirlik, 700); font-size: var(--serit-yazi, 14.04px); margin: 0 3px; }
+.musteri-serit .ms-ayrac { color: #062d58; font-weight: var(--etiket-agirlik, 700); font-size: var(--serit-yazi, 14.04px); margin: 0 3px; }
 .musteri-serit .ms-sehir {
   /* %20 KÜÇÜLTME (01.11.2026, Abdullah onayı): 13px -> 10.4px. */
   font-size: var(--serit-yazi, 14.04px);
   font-weight: var(--etiket-agirlik, 700);
   letter-spacing: var(--etiket-harf-araligi, .2px);
-  color: #556170;
+  color: #5b6b7e;
 }
 /* Bazı sayfalarda bu şerit koşullu olarak gizlenir (örn. müşteri seçili
    değilken). display:flex, tarayıcının varsayılan [hidden] davranışını
@@ -84,8 +84,8 @@
   height: 28.6px;
   padding: 0 11px;
   background: #fff;
-  color: #0a2f5c;
-  border: 1.5px solid #b7d3ef;
+  color: #062d58;
+  border: 1.5px solid #c3dcf4;
   border-radius: 999px;
   font-size: 14.4px;
   font-weight: 800;
@@ -105,7 +105,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #e0730f;
+  background: #d9730b;
   color: #fff;
   /* ÇERÇEVE EKLENDİ (01.11.2026, Abdullah onayı): "border:none" + tarayıcının
      dokununca gösterdiği varsayılan oval odak halkası (outline) yerine net
@@ -144,7 +144,7 @@
   padding: 0 12.4px;
   font-size: 14.5px;
   font-weight: 700;
-  color: #0a2f5c;
+  color: #062d58;
   background: #fff;
   border: 1.8px solid #073B70;
   border-radius: 999px;

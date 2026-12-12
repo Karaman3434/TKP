@@ -1,3 +1,4 @@
+/* ust-bar-b2.css — TKP.12.12.26-21:03.1853 */
 /* İŞ TAKİP — ÜST BAR B2 "KOMPAKT" (05.12.2026, Abdullah onayı)
    Ana Sayfa hariç tüm sayfalar. ust-islem-cubugu.css'ten SONRA yüklenir
    (ust-bar-davranis.js ekler) ve onun görünümünü geçersiz kılar.
@@ -76,7 +77,7 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn{
   align-items:center!important;
   justify-content:center!important;
   border:0!important;
-  border-radius:11px!important;
+  border-radius:12px!important;
   color:#fff!important;
   box-shadow:0 3px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.3)!important;
   filter:none!important;
@@ -86,21 +87,21 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn:active:not(:disabled){
   transform:translateY(2px)!important;
   box-shadow:0 1px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.3)!important;
 }
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--menu{background:linear-gradient(#1d4e8f,#0a2f63)!important;}
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--geri{background:linear-gradient(#4b8df5,#1f5fd6)!important;font-size:30px!important;line-height:1!important;padding-bottom:4px!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--menu{background:linear-gradient(#2a5493,#0c2f66)!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--geri{background:linear-gradient(#4f8bf0,#1257c7)!important;font-size:30px!important;line-height:1!important;padding-bottom:4px!important;}
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle{background:linear-gradient(#33d07a,#16a755)!important;}
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle.ub-btn--bekle-dolu:not(:disabled){background:linear-gradient(#9a63f5,#6d28d9)!important;}
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kapat{background:linear-gradient(#e0414a,#b3121c)!important;font-size:19px!important;line-height:1!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kapat{background:linear-gradient(#e64b52,#bd2525)!important;font-size:19px!important;line-height:1!important;}
 /* Pasif üst tuşlar: soluk gri zemin, gri ikon */
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--geri:disabled,
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle:disabled,
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kapat:disabled{
-  background:#eef1f5!important;
-  color:#c0c7d2!important;
+  background:#e3e8ef!important;
+  color:#cbd5e1!important;
   box-shadow:none!important;
   cursor:not-allowed!important;
 }
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle:disabled .ub-bekle-cizgiler span{background:#c0c7d2!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle:disabled .ub-bekle-cizgiler span{background:#cbd5e1!important;}
 
 /* ---- Turuncu rota kutusu ---- */
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup > .ub-b2-hap-kutu{
@@ -119,8 +120,8 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup > .ub-b2-hap-kutu{
   padding:0 6px 0 10px!important;
   box-sizing:border-box!important;
   border:0!important;
-  border-radius:11px!important;
-  background:linear-gradient(#f08a2a,#d8650a)!important;
+  border-radius:12px!important;
+  background:linear-gradient(#fc8d33,#e0680a)!important;
   color:#fff!important;
   box-shadow:0 3px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.3)!important;
   font-family:inherit!important;
@@ -147,7 +148,7 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup > .ub-b2-hap-kutu{
   right:52px!important;
   z-index:10000!important;
   background:#fff!important;
-  border:1.5px solid #e0730f!important;
+  border:1.5px solid #d9730b!important;
   border-radius:12px!important;
   box-shadow:0 10px 28px rgba(7,59,112,.22)!important;
   overflow:hidden!important;
@@ -156,27 +157,27 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup > .ub-b2-hap-kutu{
   text-align:left!important;
 }
 .ub-b2-rota-liste[hidden]{display:none!important;}
-.ub-b2-rota-baslik{font-size:10.5px;font-weight:900;color:#8a95a8;letter-spacing:.5px;padding:8px 12px 2px;}
+.ub-b2-rota-baslik{font-size:10.5px;font-weight:900;color:#8a96a3;letter-spacing:.5px;padding:8px 12px 2px;}
 .ub-b2-rota-durak{
   display:flex!important;align-items:center!important;gap:10px!important;
   padding:10px 12px!important;margin:0!important;
-  border-top:1px solid #eef1f5!important;
-  color:#1b2533!important;text-decoration:none!important;
+  border-top:1px solid #e3e8ef!important;
+  color:#1a2a3a!important;text-decoration:none!important;
   font-size:13.5px!important;font-weight:700!important;
   background:#fff!important;
 }
 .ub-b2-rota-baslik + .ub-b2-rota-durak{border-top:0!important;}
-a.ub-b2-rota-durak:active{background:#f3f6fb!important;}
+a.ub-b2-rota-durak:active{background:#ffffff!important;}
 .ub-b2-rota-no{
   flex:0 0 22px;width:22px;height:22px;border-radius:50%;
-  background:#e8eff9;color:#073B70;
+  background:#e3e8ef;color:#073B70;
   display:flex;align-items:center;justify-content:center;
   font-size:11px;font-weight:900;
 }
 .ub-b2-rota-ad{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.ub-b2-rota-git{flex:0 0 auto;font-size:11px;font-weight:800;color:#8a95a8;}
-.ub-b2-rota-durak--aktif{background:#fff4e8!important;color:#b45a00!important;font-weight:900!important;}
-.ub-b2-rota-durak--aktif .ub-b2-rota-no{background:#e0730f;color:#fff;}
+.ub-b2-rota-git{flex:0 0 auto;font-size:11px;font-weight:800;color:#8a96a3;}
+.ub-b2-rota-durak--aktif{background:#fffaf0!important;color:#b45a00!important;font-weight:900!important;}
+.ub-b2-rota-durak--aktif .ub-b2-rota-no{background:#d9730b;color:#fff;}
 .ub-b2-rota-durak--aktif .ub-b2-rota-git{color:#b45a00;}
 
 /* Eski turuncu rota şeridi: bilgisi turuncu kutuya taşındı */
@@ -208,11 +209,11 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder{
   font-weight:900!important;
 }
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bilgi{
-  background:linear-gradient(#2f7de6,#0b4fb8)!important;
+  background:linear-gradient(#3e81ee,#1257c7)!important;
   font-size:20px!important;
 }
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kaydet{background:linear-gradient(#8b5cf6,#6331d1)!important;}
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder{background:linear-gradient(#16b8b0,#0a8a84)!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder{background:linear-gradient(#16b8b0,#128c7e)!important;}
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bilgi svg,
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kaydet svg,
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder svg{width:19px!important;height:19px!important;flex:0 0 auto!important;}
@@ -245,13 +246,13 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-eylem-secili{
    Yalnız görünüm: yerleşim ve ölçüler aynı. Her tuş kendi rengini 3 tonla verir (--u üst, --o orta, --k kenar);
    üstte yumuşak cam parlaması, altta ışık yansıması, ince beyaz kenar ve 5px renkli 3D alt kenar.
    Basınca tuş aşağı iner (kenar incelir). Pasif (disabled) tuşlar eski gri görünümünde kalır. */
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--menu{--u:#3a6fd8;--o:#14358a;--k:#0b2363;}
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--geri{--u:#2fa8ff;--o:#0a6fe0;--k:#064aa0;}
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle{--u:#38e07c;--o:#0fae4c;--k:#087a34;}
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle.ub-btn--bekle-dolu{--u:#b48bff;--o:#7a3be6;--k:#4f1fa6;}
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kapat{--u:#ff5866;--o:#df1426;--k:#9c0a17;}
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bilgi{--u:#4a86ff;--o:#1a50db;--k:#0f3399;}
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kaydet{--u:#a57bff;--o:#7038e0;--k:#4a1fa3;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--menu{--u:#1769d2;--o:#14358a;--k:#0b2363;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--geri{--u:#20a8ff;--o:#1769d2;--k:#084a9b;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle{--u:#42df81;--o:#13a84a;--k:#15803d;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bekle.ub-btn--bekle-dolu{--u:#b48bff;--o:#7c3aed;--k:#4f1fa6;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kapat{--u:#ff5967;--o:#e12626;--k:#9c0d17;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--bilgi{--u:#1684ff;--o:#1452d6;--k:#0f3399;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--kaydet{--u:#a57bff;--o:#7038e0;--k:#4f1fa6;}
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn--gonder{--u:#1fe0cc;--o:#06a191;--k:#046b60;}
 /* 07.12.2026 — ABDULLAH ONAYI: 3D kaldırıldı, standart DÜZ tasarım. Renkler aynı (--o ana renk);
    cam parlaması, 3D alt kenar, gölgeler ve basınca aşağı inme yok. Basınca yalnız hafif koyulaşır. */
@@ -259,18 +260,18 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn:not(:disabled),
 html body .ub-b2-hap.ub-b2-hap{
   background:var(--o)!important;
   border:0!important;
-  border-radius:16px!important;
+  border-radius:18px!important;
   /* 07.12.2026 — A: içte beyaz ikinci çizgi (tuş renginde 2px kenar + ince beyaz çizgi) */
   box-shadow:inset 0 0 0 2px var(--o),inset 0 0 0 3.5px rgba(255,255,255,.85)!important;
   text-shadow:none!important;
   transform:none!important;
   transition:filter .08s!important;
 }
-html body .ub-b2-hap.ub-b2-hap{--u:#ffae3a;--o:#f36a06;--k:#b04a00;}
+html body .ub-b2-hap.ub-b2-hap{--u:#ffad32;--o:#f26b0f;--k:#b45309;}
 html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn:not(:disabled):active,
 html body .ub-b2-hap.ub-b2-hap:active{filter:brightness(.9)!important;}
 /* Pasif tuşlar: köşe yuvarlaklığı uyumlu, gri görünüm aynı */
-html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn:disabled{border-radius:16px!important;}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn:disabled{border-radius:18px!important;}
 /* 07.12.2026 — ABDULLAH ONAYI: üst şerit ile altındaki ilk satır arası TÜM sayfalarda EŞİT (12px).
    Sayfaların kendi üst boşlukları (4px / 3mm / ilk öğe margin'i) sıfırlanıp tek değere bağlandı. */
 html body:not(:has(.as-sayfa)) main.sayfa{padding-top:12px!important;}

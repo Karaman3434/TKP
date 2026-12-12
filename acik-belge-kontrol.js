@@ -1,6 +1,6 @@
 /*
-  acik-belge-kontrol.js — TKP.12.12.26-20:14.1850 (YENİ DOSYA, 27.10.2026)
-  (önceki: TKP.12.12.26-20:14.1850) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
+  acik-belge-kontrol.js — TKP.12.12.26-21:03.1853 (YENİ DOSYA, 27.10.2026)
+  (önceki: TKP.12.12.26-21:03.1853) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
   ============================================================
   ROTA DEĞİŞİKLİĞİ (Abdullah onayı): "İşlem Yap" → tip seç akışı artık
   Cari Kart'a UĞRAMADAN direkt cart.html'e (Ürün Bul/Sepet) gidiyor. Bu
@@ -54,11 +54,11 @@ var AcikBelgeKontrol = (function(){
     bekleyenler.push(hazirOlunca);
     if(kaynaklarYukleniyor) return;
     kaynaklarYukleniyor = true;
-    cssEkle("detail-style.css?v=TKP.10.12.26-00:21.1804", ".tip-secim-overlay");
-    cssEkle("cari-kart-style.css?v=TKP.11.12.26-14:24.1827", ".ck-sil-uyari-notu");
-    cssEkle("belge-style.css?v=TKP.12.12.26-20:36.1851", ".belge-urun-tablo");
-    cssEkle("belge-urun-kart.css?v=TKP.12.12.26-19:57.1849");
-    cssEkle("belge-sayisal-hucre-ortak.css?v=TKP.03.12.26-00:30.1679");
+    cssEkle("detail-style.css?v=TKP.12.12.26-21:03.1853", ".tip-secim-overlay");
+    cssEkle("cari-kart-style.css?v=TKP.12.12.26-21:03.1853", ".ck-sil-uyari-notu");
+    cssEkle("belge-style.css?v=TKP.12.12.26-21:03.1853", ".belge-urun-tablo");
+    cssEkle("belge-urun-kart.css?v=TKP.12.12.26-21:03.1853");
+    cssEkle("belge-sayisal-hucre-ortak.css?v=TKP.12.12.26-21:03.1853");
     if(typeof HareketTablo !== "undefined"){
       kaynaklarHazir = true;
       kaynaklarYukleniyor = false;

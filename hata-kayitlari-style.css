@@ -1,11 +1,11 @@
-/* hata-kayitlari-style.css — TKP.12.12.26-17:44.1848 */
+/* hata-kayitlari-style.css — TKP.12.12.26-21:03.1853 */
 .sayfa { padding: 4px 6px 20px; }
 
 .hk-baslik-serit {
   background: #b7601f;
   color: #fff;
   padding: 12px 14px;
-  border-radius: 10px 10px 0 0;
+  border-radius: 12px 12px 0 0;
   font-size: 15px;
   font-weight: 900;
   display: flex;
@@ -15,14 +15,14 @@
 .hk-sayac {
   background: rgba(255,255,255,.2);
   padding: 3px 10px;
-  border-radius: 20px;
+  border-radius: 18px;
   font-size: 13px;
 }
 .hk-aciklama {
   background: #faeeda;
   border: 1.5px solid #b7601f;
   border-top: none;
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 12px 12px;
   padding: 10px 14px;
   font-size: 12px;
   color: #b7601f;
@@ -43,7 +43,7 @@
   padding: 10px;
   font-size: 13px;
   font-weight: 700;
-  color: #003a70;
+  color: #073b70;
   background: #fff;
 }
 .hk-hepsini-sil-btn {
@@ -85,14 +85,14 @@
 .hk-kart-sayfa {
   font-size: 10px;
   font-weight: 500;
-  color: #003a70;
-  background: #eaf2fc;
+  color: #073b70;
+  background: #e3e8ef;
   padding: 2px 7px;
-  border-radius: 10px;
+  border-radius: 12px;
   flex-shrink: 0; border: 1.5px solid #95bdf0;}
-.hk-kart-saat { font-size: 10px; color: #8a94a3; font-weight: 500; flex-shrink: 0; }
-.hk-kart-mesaj { font-size: 13.5px; color: #1a1a1a; font-weight: 500; line-height: 1.4; word-break: break-word; }
-.hk-kart-ek { font-size: 10px; color: #556170; margin-top: 4px; font-style: italic; }
+.hk-kart-saat { font-size: 10px; color: #8a96a3; font-weight: 500; flex-shrink: 0; }
+.hk-kart-mesaj { font-size: 13.5px; color: #111111; font-weight: 500; line-height: 1.4; word-break: break-word; }
+.hk-kart-ek { font-size: 10px; color: #5b6b7e; margin-top: 4px; font-style: italic; }
 .hk-kart-sil-btn {
   background: none;
   border: none;

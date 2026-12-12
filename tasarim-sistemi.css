@@ -1,4 +1,4 @@
-/* tasarim-sistemi.css — TKP.04.12.26-14:01.1712
+/* tasarim-sistemi.css — TKP.12.12.26-21:03.1853
    =====================================================================
    TABLO TASARIMI — TEK KONTROL NOKTASI (02.11.2026, Abdullah onayı)
    Programdaki tüm tabloların renk / çizgi / yazı boyu / iç boşluk değerleri
@@ -33,13 +33,13 @@
   /* ---- ORTAK (birden çok tablo türünün AYNI değeri paylaştığı — burayı değiştirince hepsi birden değişir) ---- */
   --tbl-kutu-cerceve: 1px solid #3569b8;
   --tbl-kutu-radius: 8px;
-  --tbl-baslik-bg: #EEF0F3;
-  --tbl-baslik-renk: #0c447c;
+  --tbl-baslik-bg: #e3e8ef;
+  --tbl-baslik-renk: #073b70;
   --tbl-baslik-alt-cizgi: 2px solid #3569b8;
-  --tbl-hucre-alt-cizgi: 1px solid #e2e6ec;
-  --tbl-hucre-renk: #1a1a1a;
-  --tbl-dikey-cizgi: 1px solid #e2e6ec;
-  --tbl-zebra: #f7f9fc;
+  --tbl-hucre-alt-cizgi: 1px solid #e3e8ef;
+  --tbl-hucre-renk: #111111;
+  --tbl-dikey-cizgi: 1px solid #e3e8ef;
+  --tbl-zebra: #ffffff;
 
   /* ---- VERİ TABLOSU (.data-table — Ürün Bul, arama sonuçları, detay, çekmece) ---- */
   --vt-th-font-size: 11.7px;
@@ -52,12 +52,12 @@
   /* ---- BELGE/ÜRÜN TABLOSU (.belge-urun-tablo — Sepet, Belge Önizleme, Gönder, Cari Kart) ---- */
   --bu-tablo-font-size: 11.25px;
   --bu-th-border: none;
-  --bu-th-border-bottom: 1px solid #f0f2f5;
+  --bu-th-border-bottom: 1px solid #ffffff;
   --bu-th-padding: 8px 3px;
   --bu-th-font-size: 11px;
   --bu-th-font-weight: 800;
   --bu-td-border: none;
-  --bu-td-border-top: 1px solid #f0f2f5;
+  --bu-td-border-top: 1px solid #ffffff;
   --bu-td-padding: 8px 4px;
   --bu-td-font-weight: 600;
   --bu-td-color: #1a2a3a;
@@ -72,7 +72,7 @@
   --kv-container-border-radius: 0 0 8px 8px;
   --kv-tablo-font-size: 10px;
   --kv-th-background: #faeeda;
-  --kv-th-color: #003a70;
+  --kv-th-color: #073b70;
   --kv-th-font-weight: 900;
   --kv-th-padding: 6px 3px;
   --kv-th-border: 1px solid #333;
@@ -113,28 +113,28 @@
 
   /* ---- ÖDENEBİLİR KOMİSYON — giriş tablosu ---- */
   --okg-tablo-font-size: 11px;
-  --okg-td-border-bottom: 1px solid #eef1f5;
+  --okg-td-border-bottom: 1px solid #e3e8ef;
   --okg-td-padding: 5px 4px;
 
   /* ---- ÖDENEBİLİR KOMİSYON — fark tablosu ---- */
   --okf-tablo-font-size: 11px;
-  --okf-td-border-bottom: 1px solid #eef1f5;
+  --okf-td-border-bottom: 1px solid #e3e8ef;
   --okf-td-padding: 6px 4px;
   --okf-td-font-weight: 800;
 
   /* ---- ZİYARET İŞLEM TABLOSU (.ziy-islem-tablo) ---- */
   --zi-tablo-font-size: 11.5px;
-  --zi-thtd-border: 1px solid #e8ecf1;
+  --zi-thtd-border: 1px solid #e3e8ef;
   --zi-thtd-padding: 6px;
-  --zi-th-background: #f4f6f9;
-  --zi-th-color: #556170;
+  --zi-th-background: #ffffff;
+  --zi-th-color: #5b6b7e;
   --zi-th-font-weight: 700;
 
   /* ---- MENÜ ÇEKMECESİ mini arama sonucu tablosu ---- */
   --mc-td-padding: 8px 6px;
   --mc-td-font-weight: 500;
   --mc-td-font-size: 11px;
-  --mc-ilk-border-right: 1px solid #e2e6ec;
+  --mc-ilk-border-right: 1px solid #e3e8ef;
 }
 
 /* =====================================================================
@@ -147,7 +147,7 @@
    Gönder/Mail'de .belge-form-baslik). Arama kutularıyla aynı koyu kırmızı.
    ===================================================================== */
 :root{
-  --panel-cerceve: #c4161f;
+  --panel-cerceve: #c81e2a;
   --panel-cerceve-kalinlik: 1.8px;
 }
 .musteri-serit,
@@ -167,13 +167,13 @@
 :root {
   --tbl-kutu-cerceve: 1.5px solid #0d3d8c;
   --tbl-kutu-radius: 12px;
-  --tbl-baslik-bg: #e9eff7;
+  --tbl-baslik-bg: #e3e8ef;
   --tbl-baslik-renk: #0d3d8c;
   --tbl-baslik-alt-cizgi: 1.5px solid #0d3d8c;
-  --tbl-hucre-alt-cizgi: 1px solid #d8e1ee;
-  --tbl-hucre-renk: #172033;
-  --tbl-dikey-cizgi: 1px solid #d8e1ee;
-  --tbl-zebra: #f7f9fc;
+  --tbl-hucre-alt-cizgi: 1px solid #cbd5e1;
+  --tbl-hucre-renk: #0f1b2d;
+  --tbl-dikey-cizgi: 1px solid #cbd5e1;
+  --tbl-zebra: #ffffff;
 
   --vt-th-font-size: 11.5px;
   --vt-th-font-weight: 900;
@@ -184,57 +184,57 @@
 
   --bu-tablo-font-size: 11.5px;
   --bu-th-border: none;
-  --bu-th-border-bottom: 1px solid #d8e1ee;
+  --bu-th-border-bottom: 1px solid #cbd5e1;
   --bu-th-padding: 6px 3px;
   --bu-th-font-size: 11px;
   --bu-th-font-weight: 900;
   --bu-td-border: none;
-  --bu-td-border-top: 1px solid #d8e1ee;
+  --bu-td-border-top: 1px solid #cbd5e1;
   --bu-td-padding: 7px 4px;
   --bu-td-font-weight: 700;
-  --bu-td-color: #172033;
+  --bu-td-color: #0f1b2d;
   --bu-td-font-size: 12.5px;
 
   --kv-container-border: 1.5px solid #0d3d8c;
   --kv-container-border-top: 1.5px solid #0d3d8c;
   --kv-container-border-radius: 0 0 12px 12px;
-  --kv-th-background: #e9eff7;
+  --kv-th-background: #e3e8ef;
   --kv-th-color: #0d3d8c;
   --kv-th-font-weight: 900;
   --kv-th-padding: 6px 3px;
-  --kv-th-border: 1px solid #d8e1ee;
+  --kv-th-border: 1px solid #cbd5e1;
   --kv-td-padding: 6px 3px;
-  --kv-td-border: 1px solid #d8e1ee;
+  --kv-td-border: 1px solid #cbd5e1;
 
-  --ao-th-border: 1px solid #d8e1ee;
+  --ao-th-border: 1px solid #cbd5e1;
   --ao-th-padding: 6px 3px;
   --ao-th-font-size: 10px;
-  --ao-td-border: 1px solid #d8e1ee;
+  --ao-td-border: 1px solid #cbd5e1;
   --ao-td-padding: 6px 3px;
   --ao-td-font-weight: 700;
   --ao-td-font-size: 11px;
 
-  --mh-th-background: #e9eff7;
+  --mh-th-background: #e3e8ef;
   --mh-th-color: #0d3d8c;
   --mh-th-padding: 6px 4px;
   --mh-th-font-size: 10px;
   --mh-th-font-weight: 900;
-  --mh-th-border: 1px solid #d8e1ee;
-  --mh-td-border-bottom: 1px solid #d8e1ee;
+  --mh-th-border: 1px solid #cbd5e1;
+  --mh-td-border-bottom: 1px solid #cbd5e1;
   --mh-td-padding: 6px 4px;
 
   --ok-th-padding: 6px 4px;
   --ok-th-font-size: 10px;
   --ok-th-font-weight: 900;
-  --ok-th-border: 1px solid #d8e1ee;
-  --okg-td-border-bottom: 1px solid #d8e1ee;
+  --ok-th-border: 1px solid #cbd5e1;
+  --okg-td-border-bottom: 1px solid #cbd5e1;
   --okg-td-padding: 6px 4px;
-  --okf-td-border-bottom: 1px solid #d8e1ee;
+  --okf-td-border-bottom: 1px solid #cbd5e1;
   --okf-td-padding: 6px 4px;
 
-  --zi-thtd-border: 1px solid #d8e1ee;
+  --zi-thtd-border: 1px solid #cbd5e1;
   --zi-thtd-padding: 6px;
-  --zi-th-background: #e9eff7;
+  --zi-th-background: #e3e8ef;
   --zi-th-color: #0d3d8c;
 }
 
@@ -242,7 +242,7 @@
 .musteri-serit {
   background: #0d3d8c !important;
   border: 1.5px solid #0d3d8c !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
 }
 .musteri-serit .ms-ad,
 .musteri-serit .ms-kod,
@@ -255,7 +255,7 @@
 .ozet-alan {
   background: #ffffff !important;
   border: 1.5px solid #0d3d8c !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
   padding: 2px 7px !important;
   gap: 5px !important;
   min-height: 30px;
@@ -290,7 +290,7 @@
   margin: 0 !important;
   white-space: nowrap;
 }
-.ozet-deger { color: #172033 !important; }
+.ozet-deger { color: #0f1b2d !important; }
 
 /* Ortak tablo yüzeyi ve başlık/hücre standardı. */
 .data-table-container {
@@ -304,9 +304,9 @@
 .km-veri-tablo th,
 .mh-harcama-tablo th,
 .ziy-islem-tablo th {
-  background: #e9eff7 !important;
+  background: #e3e8ef !important;
   color: #0d3d8c !important;
-  border-color: #d8e1ee !important;
+  border-color: #cbd5e1 !important;
   font-weight: 900 !important;
 }
 .data-table td,
@@ -316,8 +316,8 @@
 .km-veri-tablo td,
 .mh-harcama-tablo td,
 .ziy-islem-tablo td {
-  border-color: #d8e1ee !important;
-  color: #172033;
+  border-color: #cbd5e1 !important;
+  color: #0f1b2d;
 }
 .data-table th,
 .data-table td,
@@ -342,7 +342,7 @@
 
 /* Son İşlemler hareket satırları da aynı lacivert / açık mavi çizgi ailesinde. */
 #islemlerListesi .sr-satir {
-  border-bottom-color: #d8e1ee !important;
+  border-bottom-color: #cbd5e1 !important;
 }
 #islemlerListesi .sr-grup-baslik {
   background: #0d3d8c !important;
@@ -351,7 +351,7 @@
 #islemlerListesi .sr-firma-h,
 #islemlerListesi .sr-belge-h,
 #islemlerListesi .sr-tutar-h {
-  color: #172033 !important;
+  color: #0f1b2d !important;
 }
 
 

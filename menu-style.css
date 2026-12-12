@@ -1,4 +1,4 @@
-/* menu-style.css — TKP.12.12.26-20:14.1850 */
+/* menu-style.css — TKP.12.12.26-21:03.1853 */
 /* menu-style.css — eski uygulamanın açılır menü listesiyle BİREBİR aynı:
    satır satır, sol hizalı, alt çizgi ayraçlı, her satır kendi rengi. */
 
@@ -6,8 +6,8 @@
 
 .menu-liste {
   background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid #eef1f5;
+  border-radius: 12px;
+  border: 1px solid #e3e8ef;
   overflow: hidden;
 }
 .menu-satir {
@@ -18,7 +18,7 @@
   text-align: left;
   background: #ffffff;
   border: none;
-  border-bottom: 1px solid #eef1f5;
+  border-bottom: 1px solid #e3e8ef;
   padding: 16px 14px;
   font-size: 16px;
   font-weight: 800;
@@ -31,11 +31,11 @@
 .menu-satir:last-child { border-bottom: none; }
 
 .menu-satir--veri { color: #0e6b58; }
-.menu-satir--pin { color: #003a70; }
+.menu-satir--pin { color: #073b70; }
 .menu-satir--yedek { color: #0e6b58; }
 .menu-satir--sablon { color: #0e6b58; }
 .menu-satir--ayarlar { color: #2d3540; }
-.menu-satir--cihaz { color: #003a70; }
+.menu-satir--cihaz { color: #073b70; }
 .menu-satir--hata { color: #b7601f; }
 .menu-satir--komisyon { color: #0e6b58; }
 .menu-satir--cikis { color: #c0392b; }
@@ -55,15 +55,15 @@
 .ym-baslik{font-size:12px;font-weight:800;color:#5B6B7E;letter-spacing:.6px;margin:14px 4px 6px;text-transform:uppercase}
 .ym-baslik:first-child{margin-top:4px}
 .ym-liste{background:#fff;border:1px solid #E3E8EF;border-radius:14px;overflow:hidden}
-.ym-satir{display:flex;align-items:center;gap:12px;padding:11px 12px;border-bottom:1px solid #EEF1F5;text-decoration:none;color:inherit;background:#fff;width:100%;font:inherit;text-align:left;border-left:0;border-right:0;border-top:0}
+.ym-satir{display:flex;align-items:center;gap:12px;padding:11px 12px;border-bottom:1px solid #e3e8ef;text-decoration:none;color:inherit;background:#fff;width:100%;font:inherit;text-align:left;border-left:0;border-right:0;border-top:0}
 .ym-satir:last-child{border-bottom:0}
-.ym-ikon{flex:0 0 38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.ym-ikon{flex:0 0 38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px}
 .ym-metin{flex:1;min-width:0;display:flex;flex-direction:column}
 .ym-ad{font-size:15px;font-weight:800;color:#0F1B2D}
 .ym-alt{font-size:12px;font-weight:600;color:#5B6B7E;margin-top:1px}
-.ym-ok{color:#9AA5B4;font-size:20px;font-weight:700}
+.ym-ok{color:#9aa5b1;font-size:20px;font-weight:700}
 .ym-cikis{margin-top:14px;justify-content:center;border:1px solid #E3E8EF;border-radius:14px;color:#C81E2A;font-weight:800;font-size:15px}
-.i-mavi{background:#E8F1FD}.i-yesil{background:#E7F6EC}.i-turuncu{background:#FDF0E3}.i-mor{background:#F1EAFD}.i-kirmizi{background:#FDECEC}.i-gri{background:#F3F5F9}
+.i-mavi{background:#e3e8ef}.i-yesil{background:#eafaf0}.i-turuncu{background:#fffaf0}.i-mor{background:#F1EAFD}.i-kirmizi{background:#fdeaea}.i-gri{background:#F3F5F9}
 
 /* MADDE 6a / 7 (12.12.2026, Abdullah onayı) — FİRMA AYARLARI sayfası + alttan açılan değiştirme penceresi */
 .fa-sayfa .ym-satir{cursor:pointer}
@@ -92,10 +92,10 @@
 .fa-pb-liste[hidden]{display:none}
 .fa-pb-secenek{display:flex;align-items:center;gap:12px;padding:13px 14px;background:#fff;border:0;border-bottom:1px solid #E3E8EF;font-family:inherit;text-align:left;cursor:pointer;width:100%}
 .fa-pb-secenek:last-child{border-bottom:0}
-.fa-pb-sem{width:34px;height:34px;border-radius:10px;background:#F3F5F9;color:#073B70;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;flex:none}
+.fa-pb-sem{width:34px;height:34px;border-radius:12px;background:#F3F5F9;color:#073B70;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;flex:none}
 .fa-pb-ad{flex:1;font-size:15px;font-weight:800;color:#0F1B2D}
 .fa-pb-ad small{display:block;font-size:12px;font-weight:600;color:#5B6B7E}
-.fa-pb-radyo{width:22px;height:22px;border-radius:50%;border:2px solid #C5CFDB;flex:none;box-sizing:border-box}
-.fa-pb-secenek--secili{background:#EEF4FC}
+.fa-pb-radyo{width:22px;height:22px;border-radius:50%;border:2px solid #cbd5e1;flex:none;box-sizing:border-box}
+.fa-pb-secenek--secili{background:#e3e8ef}
 .fa-pb-secenek--secili .fa-pb-radyo{border:7px solid #073B70}
 .fa-pb-secenek:disabled{opacity:.4;cursor:default}

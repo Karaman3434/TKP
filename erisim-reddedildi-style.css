@@ -1,3 +1,4 @@
+/* erisim-reddedildi-style.css — TKP.12.12.26-21:03.1853 */
 /* erisim-reddedildi-style.css */
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -5,7 +6,7 @@
 html, body {
   width: 100%;
   min-height: 100vh;
-  background: #003a70;
+  background: #073b70;
 }
 
 .red-kutu {
@@ -39,7 +40,7 @@ h1 {
 
 p {
   font-size: 14px;
-  color: #556170;
+  color: #5b6b7e;
   line-height: 1.5;
   margin-bottom: 8px;
 }

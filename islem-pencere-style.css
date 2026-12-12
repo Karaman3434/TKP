@@ -1,4 +1,4 @@
-/* islem-pencere-style.css — TKP.03.12.26-TKP.10.12.26-08:42.1806
+/* islem-pencere-style.css — TKP.03.12.26-TKP.12.12.26-21:03.1853
    YATAY İŞLEM PENCERELERİ (03.12.2026, Abdullah onayı — mockup 4/8-9): üst barın hemen altında, kenardan kenara.
    Kullananlar: Belge Önizleme (#belgeBilgiMenu, #ayrintiAcilir, #ilerletAcilir, #cikarAcilir) ve Gönder (#mailBilgiMenu).
    Görünümün TEK kaynağı: bu dosya + islem-pencere.js. Eski küçük açılır liste kuralları (.acilir-menu*, .bo-bilgi-menu*, .ck-bilgi-menu*)
@@ -7,20 +7,20 @@
 html body .ip-zemin > .ip-pencere{
   position:fixed!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;
   margin:0!important;padding:0!important;box-sizing:border-box!important;
-  background:#fff!important;border:0!important;border-bottom:2px solid #052a52!important;border-radius:0!important;
+  background:#fff!important;border:0!important;border-bottom:2px solid #062d58!important;border-radius:0!important;
   box-shadow:0 12px 26px rgba(0,0,0,.32)!important;overflow-x:hidden!important;overflow-y:auto!important;
 }
 html body .ip-zemin > .ip-pencere::before,
 html body .ip-zemin > .ip-pencere::after{display:none!important;content:none!important}
 
-.ip-bas{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:#073B70;color:#fff;padding:10px 12px;border-bottom:2px solid #052a52}
+.ip-bas{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:#073B70;color:#fff;padding:10px 12px;border-bottom:2px solid #062d58}
 .ip-bas-ik{flex:none;display:block;width:28px;height:28px}
 .ip-bas-ik svg{display:block;width:100%;height:100%}
 .ip-bas-ad{flex:1;min-width:0;font-size:22px;font-weight:800;line-height:1.1}
 .ip-x{flex:none;width:38px;height:38px;padding:7px;box-sizing:border-box;border:0;background:transparent;color:#fff;cursor:pointer;touch-action:manipulation}
 .ip-x svg{display:block;width:100%;height:100%}
 
-.ip-serit{margin:10px 8px 0;padding:10px 14px;background:#073B70;border:1.5px solid #052a52;border-radius:14px;color:#fff}
+.ip-serit{margin:10px 8px 0;padding:10px 14px;background:#073B70;border:1.5px solid #062d58;border-radius:14px;color:#fff}
 .ip-serit[hidden]{display:none!important}
 .ip-serit-ust{font-size:20px;font-weight:800;line-height:1.2}
 .ip-serit-alt{margin-top:3px;font-size:14px;font-weight:800;line-height:1.2}
@@ -31,7 +31,7 @@ html body .ip-pencere .bo-bilgi-menu-oge,
 html body .ip-pencere .ck-bilgi-menu-oge{
   display:flex!important;align-items:center!important;gap:12px!important;width:calc(100% - 16px)!important;min-height:72px!important;
   margin:10px 8px 0!important;padding:10px 12px!important;box-sizing:border-box!important;text-align:left!important;
-  border:1.5px solid #0b3d91!important;border-radius:14px!important;background:#1257c7!important;color:#fff!important;
+  border:1.5px solid #0d3d8c!important;border-radius:14px!important;background:#1257c7!important;color:#fff!important;
   font-family:inherit;cursor:pointer;touch-action:manipulation;
 }
 html body .ip-pencere .acilir-menu-oge:last-child,
@@ -44,7 +44,7 @@ html body .ip-pencere .acilir-menu-oge:disabled{opacity:.5}
 html body .ip-pencere .acilir-menu-oge:active,
 html body .ip-pencere .bo-bilgi-menu-oge:active,
 html body .ip-pencere .ck-bilgi-menu-oge:active{opacity:.9}
-.ip-ik{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.2);color:#fff}
+.ip-ik{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.2);color:#fff}
 .ip-ik svg{display:block;width:26px;height:26px}
 .ip-met{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .ip-met strong{font-size:22px;font-weight:800;line-height:1.15;color:#fff}
@@ -53,22 +53,22 @@ html body .ip-pencere .ck-bilgi-menu-oge:active{opacity:.9}
 .ip-ok svg{display:block;width:100%;height:100%}
 
 /* Renkler */
-html body .ip-pencere .acilir-menu-oge--notr{background:#1257c7!important;border-color:#0b3d91!important}
+html body .ip-pencere .acilir-menu-oge--notr{background:#1257c7!important;border-color:#0d3d8c!important}
 html body .ip-pencere .acilir-menu-oge--ilerlet,
-html body .ip-pencere .acilir-menu-oge--teklif{background:#169a4c!important;border-color:#0f7a3a!important}
+html body .ip-pencere .acilir-menu-oge--teklif{background:#169a4c!important;border-color:#15803d!important}
 html body .ip-pencere .acilir-menu-oge--proforma{background:#e8820c!important;border-color:#b8650a!important}
-html body .ip-pencere .acilir-menu-oge--siparis{background:#1257c7!important;border-color:#0b3d91!important}
-html body .ip-pencere .acilir-menu-oge--numune{background:#c2185b!important;border-color:#8e1244!important}
-html body .ip-pencere .acilir-menu-oge--sil{background:#c8202a!important;border-color:#9d1820!important}
-html body .ip-pencere #btnCariDuzenleBilgi,html body .ip-pencere #btnMailCariDuzenle{background:#1257c7!important;border-color:#0b3d91!important}
+html body .ip-pencere .acilir-menu-oge--siparis{background:#1257c7!important;border-color:#0d3d8c!important}
+html body .ip-pencere .acilir-menu-oge--numune{background:#c2185b!important;border-color:#8e0e45!important}
+html body .ip-pencere .acilir-menu-oge--sil{background:#c81e2a!important;border-color:#9c0d17!important}
+html body .ip-pencere #btnCariDuzenleBilgi,html body .ip-pencere #btnMailCariDuzenle{background:#1257c7!important;border-color:#0d3d8c!important}
 html body .ip-pencere #btnIslemAyrintiBilgi,html body .ip-pencere #btnMailIslemAyrinti{background:#e8820c!important;border-color:#b8650a!important}
 /* GÖNDER + GÖNDERİM DURUMU (10.12.2026, Abdullah onayı): Gönder turuncu (her yerde kağıt uçak), durum mor; seçenekler yeşil/mor/turuncu */
 html body .ip-pencere .acilir-menu-oge--gonder,
-html body .ip-pencere .acilir-menu-oge--gd-gnd{background:#f26b0f!important;border-color:#c4520a!important}
+html body .ip-pencere .acilir-menu-oge--gd-gnd{background:#f26b0f!important;border-color:#c25508!important}
 html body .ip-pencere .acilir-menu-oge--durum,
-html body .ip-pencere .acilir-menu-oge--gd-zin{background:#6d3fc0!important;border-color:#52289e!important}
-html body .ip-pencere .acilir-menu-oge--gd-mus{background:#169a4c!important;border-color:#0f7a3a!important}
-html body .ip-pencere .acilir-menu-oge.gd-secili{outline:4px solid #ffd400!important;outline-offset:2px}
+html body .ip-pencere .acilir-menu-oge--gd-zin{background:#6d3fc0!important;border-color:#4b2fa0!important}
+html body .ip-pencere .acilir-menu-oge--gd-mus{background:#169a4c!important;border-color:#15803d!important}
+html body .ip-pencere .acilir-menu-oge.gd-secili{outline:4px solid #ffd600!important;outline-offset:2px}
 .gd-zemin{z-index:1000!important}
-.ip-ipucu{margin:10px 12px 12px;font-size:14px;line-height:1.35;color:#5b6b82}
+.ip-ipucu{margin:10px 12px 12px;font-size:14px;line-height:1.35;color:#5b6b7e}
 @media (max-width:380px){.ip-bas-ad{font-size:20px}.ip-met strong{font-size:20px}.ip-met small{font-size:14px}}
