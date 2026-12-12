@@ -8,7 +8,26 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - run: python3 .github/scripts/maas-parametre-guncelle.py --yil 2026 --test
+      - name: Teşhis
+        run: |
+          python3 - <<'PY'
+          import urllib.request, re, time
+          UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36","Accept-Language":"tr-TR,tr;q=0.9"}
+          for u in ["https://www.resmigazete.gov.tr/","https://www.resmigazete.gov.tr/eskiler/2025/12/20251224.htm","https://www.resmigazete.gov.tr/eskiler/2025/12/20251230.htm","https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm","https://www.gib.gov.tr/","https://www.csgb.gov.tr/"]:
+              t=time.time()
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40); b=r.read()
+                  s=b.decode("utf-8","ignore")
+                  if "ğ" not in s and "ı" not in s: s=b.decode("cp1254","ignore")
+                  title=re.search(r"(?is)<title>(.*?)</title>",s)
+                  links=re.findall(r'(?is)<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',s)
+                  print(f"OK {r.status} {len(b)}B {time.time()-t:.1f}s {u} title={title.group(1).strip()[:60] if title else None} links={len(links)}")
+                  for h,x in links[:400]:
+                      x=re.sub(r"<[^>]+>|\s+"," ",x).strip()
+                      if re.search(r"(?i)gelir vergisi|asgari",x): print("   ",h,"|",x[:120])
+                  if len(b)<3000: print("   GOVDE:",s[:500].replace("\n"," "))
+              except Exception as e:
+                  print(f"HATA {time.time()-t:.1f}s {u} -> {e}")
+          PY
