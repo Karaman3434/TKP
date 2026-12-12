@@ -1,5 +1,5 @@
 /*
-  metin-belge.js — TKP.12.12.26-19:57.1849
+  metin-belge.js — TKP.12.12.26-20:14.1850
   ======================================
   📝 METİN İLE GÖNDERİM (07.12.2026, Abdullah onayı — "B" düzeni + kapanış, akış görseli onaylandı)
 
@@ -85,17 +85,17 @@ var MetinBelge = (function(){
       if(bedelsiz){
         s.push("   " + etiket("Toplam") + "BEDELSİZ (numune)");
       } else {
-        s.push("   " + etiket("Liste fiyatı") + f2(u.listeFiyat) + " €");
+        s.push("   " + etiket("Liste fiyatı") + f2(u.listeFiyat) + (" " + PB_FS()));
         if((parseFloat(u.iskonto)||0) > 0) s.push("   " + etiket("İskonto") + "%" + sayi(u.iskonto));
-        s.push("   " + etiket("Net fiyat") + f2(net) + " €" + (sec.tl && kur ? "   (≈ " + f2(net * kur) + " TL)" : ""));
-        s.push("   " + etiket("Toplam") + f2(top) + " €" + (sec.tl && kur ? "   (≈ " + f2(top * kur) + " TL)" : ""));
+        s.push("   " + etiket("Net fiyat") + f2(net) + (" " + PB_FS()) + (sec.tl && kur ? "   (≈ " + f2(net * kur) + (" " + PB_YY() + ")") : ""));
+        s.push("   " + etiket("Toplam") + f2(top) + (" " + PB_FS()) + (sec.tl && kur ? "   (≈ " + f2(top * kur) + (" " + PB_YY() + ")") : ""));
       }
       s.push(CIZGI);
     });
     var kdvT = ara * kdv / 100, genel = ara + kdvT;
-    s.push("ARA TOPLAM   : " + f2(ara) + " €");
-    s.push(("KDV (%" + sayi(kdv) + ")" + "             ").slice(0, 13) + ": " + f2(kdvT) + " €");
-    s.push("GENEL TOPLAM : " + f2(genel) + " €" + (kur ? "   (≈ " + f2(genel * kur) + " TL · kur " + f2(kur) + ")" : ""));
+    s.push("ARA TOPLAM   : " + f2(ara) + (" " + PB_FS()));
+    s.push(("KDV (%" + sayi(kdv) + ")" + "             ").slice(0, 13) + ": " + f2(kdvT) + (" " + PB_FS()));
+    s.push("GENEL TOPLAM : " + f2(genel) + (" " + PB_FS()) + (kur ? "   (≈ " + f2(genel * kur) + (" " + PB_YY() + " · kur ") + f2(kur) + ")" : ""));
     s.push(CIZGI);
     return s.join("\n");
   }
@@ -146,7 +146,7 @@ var MetinBelge = (function(){
     var waVar = kanalVar("whatsapp"), mailVar = kanalVar("mail");
     dim.innerHTML = "<div id='mbPop' role='dialog' aria-modal='true' aria-label='Metin ile gönder'>"
       + "<div class='mb-bas'><div class='mb-kutu'>📝<i>METİN</i></div><div class='mb-bas-yazi'><b>" + esc(TIP[o.tip] || "FİYAT BİLGİSİ") + " · METİN</b><small>"
-      +   esc(((o.musteri && o.musteri.ad) ? o.musteri.ad + " · " : "") + o.urunler.length + " ürün · " + f2(toplam * (1 + kdv/100)) + " € KDV dahil") + "</small></div>"
+      +   esc(((o.musteri && o.musteri.ad) ? o.musteri.ad + " · " : "") + o.urunler.length + " ürün · " + f2(toplam * (1 + kdv/100)) + (" " + PB_FS() + " KDV dahil")) + "</small></div>"
       +   "<button type='button' class='mb-x' id='mbKapat' aria-label='Kapat'>✕</button></div>"
       + "<textarea id='mbMetin' spellcheck='false' autocomplete='off'></textarea>"
       + "<div class='mb-not'>Metne dokunup düzeltebilirsin · düzeltme yalnız bu gönderim için</div>"

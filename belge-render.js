@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.10.12.26-14:45.1818
+  belge-render.js — TKP.12.12.26-20:14.1850
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -293,7 +293,7 @@ function belgeyiCiz(kayit, musteri){
       + "</table></div>"
       + "<div class='belge-bakiye-toplam-serit'>"
       + "<span class='belge-bakiye-toplam-etiket'>📦 BAKİYE ÜRÜN TOPLAMI</span>"
-      + "<span class='belge-bakiye-toplam-deger'>" + fmt(bakiyeToplamEuro) + " EURO</span>"
+      + "<span class='belge-bakiye-toplam-deger'>" + fmt(bakiyeToplamEuro) + (" " + PB_FY() + "</span>")
       + "</div>"
       + "</div>"
       + "</div>"
@@ -482,7 +482,7 @@ function bhpAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(bhpAbkModulYukleniyor) return;
   bhpAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-19:57.1849";
+  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-20:14.1850";
   s.onload = function(){
     bhpAbkModulYukleniyor = false;
     bhpAbkModulBekleyenler.forEach(function(fn){ fn(); });
@@ -876,7 +876,7 @@ function duzenlemeAc(k){
         aramaCache[sIdx] = b;
         return "<div class='duzenle-urun-arama-satir' data-sidx='" + sIdx + "'>"
           + "<div class='duzenle-urun-arama-ad'>" + htmlEsc(b.ad) + "</div>"
-          + "<div class='duzenle-urun-arama-kod'>" + htmlEsc(b.berta) + " - " + htmlEsc(b.abas) + " · Liste: " + fmt(b.fiyat) + " EURO</div>"
+          + "<div class='duzenle-urun-arama-kod'>" + htmlEsc(b.berta) + " - " + htmlEsc(b.abas) + " · Liste: " + fmt(b.fiyat) + (" " + PB_FY() + "</div>")
           + "</div>";
       }).join("") || "<div class='duzenle-urun-arama-bos'>Sonuç yok.</div>";
       sonucKutusu.querySelectorAll(".duzenle-urun-arama-satir").forEach(function(satir){

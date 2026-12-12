@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.12.12.26-19:57.1849 — firma-ayarlari.html -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.12.12.26-20:14.1850 — firma-ayarlari.html -->
 <!--
   FİRMA AYARLARI (MADDE 6a / 7 — 12.12.2026, Abdullah onayı: "ONAYLIYORUM kodlayalım")
   Firma adı, logo, ürün web sayfası ve iki ürün kodunun adı. Değerler
@@ -18,12 +18,13 @@
 <meta name="apple-mobile-web-app-title" content="İş Takip">
 <title>İş Takip — Firma Ayarları</title>
 <script>document.documentElement.style.visibility='hidden';</script>
+<script src="firma-ayar.js?v=TKP.12.12.26-20:14.1850"></script>
 <link rel="stylesheet" href="tasarim-temel.css?v=TKP.12.12.26-10:33.1836">
 <link rel="stylesheet" href="tasarim-sistemi.css?v=TKP.04.12.26-14:01.1712">
 <link rel="stylesheet" href="home-style.css?v=TKP.01.11.26-22:45.1344">
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
-<link rel="stylesheet" href="menu-style.css?v=TKP.12.12.26-19:57.1849">
+<link rel="stylesheet" href="menu-style.css?v=TKP.12.12.26-20:14.1850">
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.08.12.26-18:51.1790">
 <link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.10.12.26-23:18.1822">
@@ -64,6 +65,11 @@
   <button type="button" class="ym-satir" data-alan="kod1"><span class="ym-ikon i-mavi">🔖</span><span class="ym-metin"><span class="ym-ad">1. Kod Adı</span><span class="ym-alt fa-deger" id="faDeger-kod1"></span></span><span class="ym-ok">›</span></button>
   <button type="button" class="ym-satir" data-alan="kod2"><span class="ym-ikon i-mor">🔖</span><span class="ym-metin"><span class="ym-ad">2. Kod Adı</span><span class="ym-alt fa-deger" id="faDeger-kod2"></span></span><span class="ym-ok">›</span></button>
 </div>
+<div class="ym-baslik">Para Birimi</div>
+<div class="ym-liste">
+  <button type="button" class="ym-satir" data-alan="fiyatPB"><span class="ym-ikon i-yesil">💶</span><span class="ym-metin"><span class="ym-ad">Fiyat Listesi Para Birimi</span><span class="ym-alt fa-deger" id="faDeger-fiyatPB"></span></span><span class="ym-ok">›</span></button>
+  <button type="button" class="ym-satir" data-alan="yerelPB"><span class="ym-ikon i-turuncu">💴</span><span class="ym-metin"><span class="ym-ad">Yerel Para Birimi</span><span class="ym-alt fa-deger" id="faDeger-yerelPB"></span></span><span class="ym-ok">›</span></button>
+</div>
 <p class="fa-not">Boş bırakılan alan varsayılana döner. Sadece ekranda görünen adlar değişir; kayıtlı veriler değişmez.</p>
 </main>
 
@@ -72,6 +78,7 @@
   <div class="fa-pencere" role="dialog" aria-modal="true" aria-labelledby="faPencereBaslik">
     <div class="fa-pencere-baslik" id="faPencereBaslik"></div>
     <input type="text" class="fa-girdi" id="faGirdi" autocomplete="off">
+    <div class="fa-pb-liste" id="faPbListe" role="radiogroup" hidden></div>
     <div class="fa-logo-alan" id="faLogoAlan" hidden>
       <img class="fa-logo-buyuk" id="faLogoBuyuk" alt="">
       <label class="fa-dosya-btn">Yeni logo seç<input type="file" id="faLogoDosya" accept="image/*" hidden></label>
@@ -89,7 +96,6 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="firebase-config.js?v=WG.271026.2238.1121"></script>
-<script src="firma-ayar.js?v=TKP.12.12.26-19:57.1849"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script src="auth.js?v=TKP.12.12.26-11:40.1839"></script>
 <script src="ust-sabit-olcum.js?v=WG.271026.2238.1146"></script>
@@ -98,10 +104,10 @@
 <script src="ust-bar-davranis.js?v=TKP.10.12.26-00:38.1805"></script>
 <script src="hata-log.js?v=WG.271026.2238.1128"></script>
 <script src="ortak-yardimci.js?v=TKP.10.12.26-14:12.1816"></script>
-<script src="firma-ayarlari-render.js?v=TKP.12.12.26-19:57.1849"></script>
+<script src="firma-ayarlari-render.js?v=TKP.12.12.26-20:14.1850"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.12.12.26-17:44.1848"></script>
+<script src="menu-cekmece.js?v=TKP.12.12.26-20:14.1850"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /*
-  teklif-pdf.js — TKP.12.12.26-19:57.1849
+  teklif-pdf.js — TKP.12.12.26-20:14.1850
   ===================================
   14.10.2026 (Abdullah'ın isteğiyle, mockup üzerinden onaylandı): müşteriye
   giden TEKLİF/SİPARİŞ/PROFORMA/NUMUNE kayıtları için gerçek, biçimlendirilmiş
@@ -86,7 +86,7 @@
       iskontoMetni: iskYuz100 ? "-" : ("%" + (item.iskonto||0)),
       net: netBirim,
       toplamEuro: toplamEuro,
-      toplamMetni: bedelsizMi ? "NUMUNE" : (fmt(toplamEuro) + " €"),
+      toplamMetni: bedelsizMi ? "NUMUNE" : (fmt(toplamEuro) + (" " + PB_FS())),
       primMetni: primMetni
     };
   }
@@ -150,7 +150,7 @@
       tarih: tarihFormatlaUzun(kayit.ts),
       satirlar: satirlar,
       primGizli: !!secenekler.primGizli,
-      genelToplamMetni: fmt(genelToplam) + " €",
+      genelToplamMetni: fmt(genelToplam) + (" " + PB_FS()),
       vade: vadeFormatla(musteri && musteri.vade),
       faturaTuru: (musteri && musteri.fatura) || "",
       kargo: (musteri && musteri.kargo) || ""

@@ -1,5 +1,5 @@
 /*
-  detail-render.js — TKP.10.12.26-00:21.1804
+  detail-render.js — TKP.12.12.26-20:14.1850
   ================
   Seçili müşterinin bilgilerini, sipariş geçmişini (ReportsData.sonIslemler
   üzerinden filtrelenmiş) ve ziyaret geçmişini gösterir.
@@ -217,7 +217,7 @@ function ugKartHtml(g, i){
     + "<div class='ug-orta'><div class='ug-ad'>" + htmlEsc(g.ad) + "</div>"
     +   (kod ? "<div class='ug-kod'>" + kod + "</div>" : (izin ? "<div class='ug-kod'>Kodu yok — sepete eklenemez</div>" : ""))
     +   "<div class='ug-son'>SON: " + htmlEsc(ugTarihKisa(son.tarih)) + (tip ? " <u>(" + htmlEsc(tip) + ")</u>" : "") + "</div></div>"
-    + "<div class='ug-sag'><span class='ug-alt'>SON NET</span><span class='ug-net'>" + fmtG(son.netFiyat) + " €</span>"
+    + "<div class='ug-sag'><span class='ug-alt'>SON NET</span><span class='ug-net'>" + fmtG(son.netFiyat) + (" " + PB_FS() + "</span>")
     +   ((son.iskonto||0) > 0 ? "<span class='ug-isk'>%" + son.iskonto + "</span>" : "") + "</div>"
     + "</div>";
 }

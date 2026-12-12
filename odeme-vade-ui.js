@@ -1,5 +1,5 @@
 /*
-  odeme-vade-ui.js — TKP.11.12.26-20:39.1830
+  odeme-vade-ui.js — TKP.12.12.26-20:14.1850
   ===========================================
   ÖDEME · VADE müşteri alanı (10.11.2026, Abdullah onayı — mockup). TEK YERDE:
   Vade Takip sayfasında bir müşteriye dokununca açılan alan VE Cari Bilgi
@@ -535,8 +535,8 @@ var OdemeVadeUI = (function(){
     var h = "<div class='ft-ozet'>"
       + "<div class='ft-ozet-kutu" + (gecikmis ? " ft-ozet-kutu--gecti" : (acik.length ? "" : " ft-ozet-kutu--temiz")) + "'><b>" + acik.length + "</b><i>AÇIK<br>FATURA</i></div>"
       + "<div class='ft-ozet-orta'><span class='ft-ozet-et'>AÇIK BAKİYE <small>· KDV dahil</small></span>"
-      +   "<b class='ft-ozet-euro'>" + f2(kdvliToplam) + " EURO</b>"
-      +   (kur ? "<span class='ft-ozet-tl'>≈ " + Math.round(kdvliToplam * kur).toLocaleString("tr-TR") + " TL</span>" : "") + "</div>"
+      +   "<b class='ft-ozet-euro'>" + f2(kdvliToplam) + (" " + PB_FY() + "</b>")
+      +   (kur ? "<span class='ft-ozet-tl'>≈ " + Math.round(kdvliToplam * kur).toLocaleString("tr-TR") + (" " + PB_YY() + "</span>") : "") + "</div>"
       + "<div class='ft-ozet-sag'>"
       +   (vadeGun != null ? "<span class='ft-cip'>VADE " + vadeGun + " GÜN</span>" : "")
       +   (gecikmis ? "<span class='ft-cip ft-cip--gecti'>" + gecikmis + " GECİKMİŞ</span>" : "")

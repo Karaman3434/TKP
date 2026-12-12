@@ -1,3 +1,4 @@
+/* ayarlar-render.js — TKP.12.12.26-20:14.1850 */
 // Sürüm bilgisi surum-kaydi.json dosyasından surum-takip.js tarafından yüklenir.
 // Bu değişken geriye dönük uyumluluk için korunur; tek kaynak JSON kayıt dosyasıdır.
 var APP_VERSION = null;
@@ -30,7 +31,7 @@ function ayOzetleriGuncelle(){
     var kurOzetEl = document.getElementById("ayKurOzet");
     if(kurOzetEl) kurOzetEl.textContent = isNaN(kur) || !kur
       ? "Henüz girilmedi"
-      : kur.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:4}) + " ₺";
+      : kur.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:4}) + (" " + PB_YS());
 
     var kdvOzetEl = document.getElementById("ayKdvOzet");
     if(kdvOzetEl) kdvOzetEl.textContent = isNaN(kdv) ? "%20" : ("%" + kdv);
@@ -38,7 +39,7 @@ function ayOzetleriGuncelle(){
     var hedefOzetEl = document.getElementById("ayHedefOzet");
     if(hedefOzetEl) hedefOzetEl.textContent = (isNaN(hedef) || !hedef)
       ? "Girilmedi"
-      : hedef.toLocaleString("tr-TR",{minimumFractionDigits:2}) + " EUR";
+      : hedef.toLocaleString("tr-TR",{minimumFractionDigits:2}) + (" " + PB_FK());
   }catch(e){}
 }
 

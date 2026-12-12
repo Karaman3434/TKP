@@ -1,5 +1,5 @@
 /*
-  vade-takip-data.js — TKP.04.12.26-11:08.1710
+  vade-takip-data.js — TKP.12.12.26-20:14.1850
   (04.12.2026: fatura bazlı VADE UZATMA — kayıtta vadeUzatGun/vadeUzatmalar; vade tarihi = kesim + vade + uzatma)
   (30.11.2026: işleme özel vade — snapshot.ozelKosul.vade varsa vade günü o işlemin snapshot'ından okunur)
   (önceki: TKP.11.11.26-18:32.1577)
@@ -243,19 +243,19 @@ var VadeTakip = (function(){
   function tutarHTML(euroHaric){
     var v = kdvli(euroHaric), kur = kurDegeri();
     return "<span style='display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1.25;'>"
-      + "<span><small style='font-size:10px;font-weight:700;color:#7a8797;margin-right:5px;'>KDV dahil</small>" + tutarFmt(v) + " EURO</span>"
-      + (kur ? "<span style='font-size:11.5px;font-weight:700;color:#5b6b7f;'>" + tutarFmt(v * kur) + " TL</span>" : "")
+      + "<span><small style='font-size:10px;font-weight:700;color:#7a8797;margin-right:5px;'>KDV dahil</small>" + tutarFmt(v) + (" " + PB_FY() + "</span>")
+      + (kur ? "<span style='font-size:11.5px;font-weight:700;color:#5b6b7f;'>" + tutarFmt(v * kur) + (" " + PB_YY() + "</span>") : "")
       + "</span>";
   }
   // TEK SATIR tutar (11.11.2026, Abdullah isteği): "KDV dahil 1.376,29 EURO (77.513,46 TL)" — özet satırları için.
   function tutarSatirHTML(euroHaric){
     var v = kdvli(euroHaric), kur = kurDegeri();
-    return "<span class='vt-tek'><small>KDV dahil</small> <b>" + tutarFmt(v) + " EURO</b>"
-      + (kur ? " <i>(" + tutarFmt(v * kur) + " TL)</i>" : "") + "</span>";
+    return "<span class='vt-tek'><small>KDV dahil</small> <b>" + tutarFmt(v) + (" " + PB_FY() + "</b>")
+      + (kur ? " <i>(" + tutarFmt(v * kur) + (" " + PB_YY() + ")</i>") : "") + "</span>";
   }
   function kdvNotu(){
     var kur = kurDegeri();
-    return "Tüm tutarlar %" + tutarFmt(kdvOrani()).replace(/,00$/, "") + " KDV dahil" + (kur ? " · TL karşılığı günün kuruyla (" + tutarFmt(kur) + ")" : "");
+    return "Tüm tutarlar %" + tutarFmt(kdvOrani()).replace(/,00$/, "") + " KDV dahil" + (kur ? (" · " + PB_YY() + " karşılığı günün kuruyla (") + tutarFmt(kur) + ")" : "");
   }
 
   function gecikmisSayisi(musteriId, musteriAd){

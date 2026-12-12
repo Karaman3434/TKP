@@ -1,4 +1,4 @@
-/* menu-style.css — TKP.12.12.26-19:57.1849 */
+/* menu-style.css — TKP.12.12.26-20:14.1850 */
 /* menu-style.css — eski uygulamanın açılır menü listesiyle BİREBİR aynı:
    satır satır, sol hizalı, alt çizgi ayraçlı, her satır kendi rengi. */
 
@@ -87,3 +87,15 @@
 .fa-logo-buyuk{max-height:70px;max-width:100%;object-fit:contain;align-self:center;background:#F3F5F9;border-radius:12px;padding:10px}
 .fa-dosya-btn{display:block;text-align:center;border-radius:12px;padding:13px;background:#1257C7;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
 .fa-sifirla-btn{border:1px solid #E3E8EF;background:#fff;border-radius:12px;padding:12px;font-weight:700;color:#5B6B7E;font-size:14px;font-family:inherit}
+/* Madde 6b: para birimi seçici */
+.fa-pb-liste{display:flex;flex-direction:column;border:1px solid #E3E8EF;border-radius:14px;overflow:hidden}
+.fa-pb-liste[hidden]{display:none}
+.fa-pb-secenek{display:flex;align-items:center;gap:12px;padding:13px 14px;background:#fff;border:0;border-bottom:1px solid #E3E8EF;font-family:inherit;text-align:left;cursor:pointer;width:100%}
+.fa-pb-secenek:last-child{border-bottom:0}
+.fa-pb-sem{width:34px;height:34px;border-radius:10px;background:#F3F5F9;color:#073B70;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;flex:none}
+.fa-pb-ad{flex:1;font-size:15px;font-weight:800;color:#0F1B2D}
+.fa-pb-ad small{display:block;font-size:12px;font-weight:600;color:#5B6B7E}
+.fa-pb-radyo{width:22px;height:22px;border-radius:50%;border:2px solid #C5CFDB;flex:none;box-sizing:border-box}
+.fa-pb-secenek--secili{background:#EEF4FC}
+.fa-pb-secenek--secili .fa-pb-radyo{border:7px solid #073B70}
+.fa-pb-secenek:disabled{opacity:.4;cursor:default}

@@ -1,4 +1,4 @@
-/* firma-ayar.js — TKP.12.12.26-19:57.1849
+/* firma-ayar.js — TKP.12.12.26-20:14.1850
   =====================================================================
   MADDE 6a / 7 (12.12.2026, Abdullah onayı: "ONAYLIYORUM kodlayalım") —
   FİRMA AYARLARI: firma adı, logo, ürün web sayfası ve iki ürün kodunun
@@ -32,7 +32,19 @@ var FirmaAyar = (function(){
     web: "https://www.weicon.com.tr",
     kod1: "BERTA",
     kod2: "ABAS",
-    logo: ""
+    logo: "",
+    fiyatPB: "EUR",   // MADDE 6b: fiyat listesi para birimi
+    yerelPB: "TRY"    // MADDE 6b: yerel para birimi
+  };
+  // MADDE 6b / 7 (12.12.2026, Abdullah onayı) — seçilebilen para birimleri.
+  // "yazi" = programın rakam yanında kullandığı kelime (EUR için bugünkü "EURO",
+  // TRY için bugünkü "TL" korunur).
+  var PARA_BIRIMLERI = {
+    EUR: {sem: "€",  yazi: "EURO", ad: "Euro"},
+    USD: {sem: "$",  yazi: "USD",  ad: "ABD Doları"},
+    GBP: {sem: "£",  yazi: "GBP",  ad: "İngiliz Sterlini"},
+    CHF: {sem: "Fr", yazi: "CHF",  ad: "İsviçre Frangı"},
+    TRY: {sem: "₺",  yazi: "TL",   ad: "Türk Lirası"}
   };
   var dinleyiciler = [];
 
@@ -44,6 +56,9 @@ var FirmaAyar = (function(){
       var v = o[k];
       r[k] = (v != null && String(v).trim() !== "") ? String(v).trim() : VARSAYILAN[k];
     });
+    if(!PARA_BIRIMLERI[r.fiyatPB]) r.fiyatPB = VARSAYILAN.fiyatPB;
+    if(!PARA_BIRIMLERI[r.yerelPB]) r.yerelPB = VARSAYILAN.yerelPB;
+    if(r.fiyatPB === r.yerelPB){ r.fiyatPB = VARSAYILAN.fiyatPB; r.yerelPB = VARSAYILAN.yerelPB; }
     return r;
   }
   var A = oku();
@@ -63,6 +78,10 @@ var FirmaAyar = (function(){
       var st = document.documentElement.style;
       st.setProperty("--firma-kod1", JSON.stringify(A.kod1));
       st.setProperty("--firma-kod2", JSON.stringify(A.kod2));
+      st.setProperty("--firma-fiyat-sem", JSON.stringify(PARA_BIRIMLERI[A.fiyatPB].sem));
+      st.setProperty("--firma-yerel-sem", JSON.stringify(PARA_BIRIMLERI[A.yerelPB].sem));
+      st.setProperty("--firma-fiyat-yazi", JSON.stringify(PARA_BIRIMLERI[A.fiyatPB].yazi));
+      st.setProperty("--firma-yerel-yazi", JSON.stringify(PARA_BIRIMLERI[A.yerelPB].yazi));
     }catch(e){}
   }
   function domUygula(kok){
@@ -71,6 +90,12 @@ var FirmaAyar = (function(){
       kok.querySelectorAll("[data-firma-metin]").forEach(function(el){
         var k = el.getAttribute("data-firma-metin");
         if(k === "web") el.textContent = api.webKisa();
+        else if(k === "fs") el.textContent = api.fiyatSem();
+        else if(k === "fk") el.textContent = api.fiyatKod();
+        else if(k === "yk") el.textContent = api.yerelYazi();
+        else if(k === "fy") el.textContent = api.fiyatYazi();
+        else if(k === "ys") el.textContent = api.yerelSem();
+        else if(k === "yy") el.textContent = api.yerelYazi();
         else if(A[k] != null) el.textContent = A[k];
       });
       kok.querySelectorAll("[data-firma-ph]").forEach(function(el){
@@ -117,12 +142,25 @@ var FirmaAyar = (function(){
     webAra: function(q){ return webTemiz(A.web) + "/search?search=" + encodeURIComponent(q || ""); },
     logo: function(){ return A.logo || "is-takip-logo.png"; },
     logoOzelMi: function(){ return !!A.logo; },
+    // ---- MADDE 6b: para birimleri (sadece etiket/sembol; rakamlar çevrilmez) ----
+    PARA_BIRIMLERI: PARA_BIRIMLERI,
+    fiyatKod: function(){ return A.fiyatPB; },          // "EUR"
+    fiyatSem: function(){ return PARA_BIRIMLERI[A.fiyatPB].sem; },   // "€"
+    fiyatYazi: function(){ return PARA_BIRIMLERI[A.fiyatPB].yazi; }, // "EURO"
+    yerelKod: function(){ return A.yerelPB; },          // "TRY"
+    yerelSem: function(){ return PARA_BIRIMLERI[A.yerelPB].sem; },   // "₺"
+    yerelYazi: function(){ return PARA_BIRIMLERI[A.yerelPB].yazi; }, // "TL"
     dosyaAdi: function(){ return String(A.ad).replace(/[^\wÇĞİÖŞÜçğıöşü-]+/g, "_").replace(/^_+|_+$/g, "") || "Firma"; },
     // Bir alanı kaydeder: boş değer = varsayılana dön. Promise döner.
     kaydet: function(alan, deger){
       if(!(alan in VARSAYILAN)) return Promise.reject(new Error("Bilinmeyen alan: " + alan));
       var v = (deger == null) ? "" : String(deger).trim();
       if(alan === "web" && v) v = webTemiz(v);
+      if(alan === "fiyatPB" || alan === "yerelPB"){
+        if(v && !PARA_BIRIMLERI[v]) return Promise.reject(new Error("Geçersiz para birimi: " + v));
+        var diger = alan === "fiyatPB" ? A.yerelPB : A.fiyatPB;
+        if(v && v === diger) return Promise.reject(new Error("Fiyat listesi ve yerel para birimi aynı olamaz."));
+      }
       var ham = {};
       try{ ham = JSON.parse(localStorage.getItem(ANAHTAR) || "{}") || {}; }catch(e){}
       if(v) ham[alan] = v; else delete ham[alan];
@@ -163,3 +201,12 @@ var FirmaAyar = (function(){
 
   return api;
 })();
+
+/* Kısa yardımcılar (MADDE 6b) — rakam yanındaki para birimi etiketleri için.
+   firma-ayar.js her sayfada <head>'de ilk yüklenir; yine de tanımsızsa
+   bugünkü değerlere düşer. */
+function PB_FS(){ return typeof FirmaAyar !== "undefined" ? FirmaAyar.fiyatSem()  : "€"; }    // fiyat sembolü
+function PB_FY(){ return typeof FirmaAyar !== "undefined" ? FirmaAyar.fiyatYazi() : "EURO"; } // fiyat yazısı
+function PB_YS(){ return typeof FirmaAyar !== "undefined" ? FirmaAyar.yerelSem()  : "₺"; }    // yerel sembol
+function PB_FK(){ return typeof FirmaAyar !== "undefined" ? FirmaAyar.fiyatKod()  : "EUR"; }  // fiyat kodu (EUR)
+function PB_YY(){ return typeof FirmaAyar !== "undefined" ? FirmaAyar.yerelYazi() : "TL"; }   // yerel yazı

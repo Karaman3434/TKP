@@ -1,4 +1,4 @@
-/* vade-takip-render.js — TKP.06.12.26-23:02.1756 */
+/* vade-takip-render.js — TKP.12.12.26-20:14.1850 */
 // MÜŞTERİ-BAZLI LİSTE (10.11.2026, Abdullah onayı — mockup): her müşteri tek satır;
 // dokununca altında ortak "Ödeme · Vade" alanı (odeme-vade-ui.js) açılır.
 var GRUP_BASLIK = {
@@ -67,8 +67,8 @@ function musteriSatiri(m, grupId){
     + "<div class='vt-a-govde'>"
     +   "<div class='vt-a-ad'><span class='vt-a-firma'>" + (m.musteriId ? "<i>" + esc(m.musteriId) + "</i> " : "") + esc(m.musteri) + "</span>" + (konum ? "<span class='vt-a-konum'>" + esc(konum) + "</span>" : "") + "</div>"
     +   "<div class='vt-a-kutular'>"
-    +     "<div class='vt-a-kv vt-a-kv--eur'><span>EURO · KDV DAHİL</span><b>" + fmtTutar(euro) + " €</b></div>"
-    +     "<div class='vt-a-kv vt-a-kv--tl'><span>TL</span><b>" + (kur ? Math.round(euro * kur).toLocaleString("tr-TR") + " TL" : "—") + "</b></div>"
+    +     ("<div class='vt-a-kv vt-a-kv--eur'><span>" + PB_FY() + " · KDV DAHİL</span><b>") + fmtTutar(euro) + (" " + PB_FS() + "</b></div>")
+    +     ("<div class='vt-a-kv vt-a-kv--tl'><span>" + PB_YY() + "</span><b>") + (kur ? Math.round(euro * kur).toLocaleString("tr-TR") + (" " + PB_YY()) : "—") + "</b></div>"
     +     "<div class='vt-a-kv vt-a-kv--fat'><span>FATURA</span><b>" + m.kayitlar.length + "</b></div>"
     +   "</div>"
     +   "<div class='vt-a-alt'>" + alt.join("") + "</div>"
@@ -104,7 +104,7 @@ function listeyiCiz(){
       var b = GRUP_BASLIK[g.id];
       var top = g.musteriler.reduce(function(t, m){ return t + VadeTakip.kdvli(m.toplam); }, 0);
       // 06.12.2026: grup başlığı işlem listesindeki gün şeridi gibi dolu renkli şerit (emoji yok): ad + müşteri sayısı, sağda grup toplamı
-      html += "<div class='vt-a-baslik' style='background:" + KUTU_RENK[g.id] + ";'><span>" + esc(String(b.yazi).replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, "")) + "<small>" + g.musteriler.length + " müşteri</small></span><span class='vt-a-baslik-top'>" + fmtTutar(top) + " €</span></div>";
+      html += "<div class='vt-a-baslik' style='background:" + KUTU_RENK[g.id] + ";'><span>" + esc(String(b.yazi).replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü]+/, "")) + "<small>" + g.musteriler.length + " müşteri</small></span><span class='vt-a-baslik-top'>" + fmtTutar(top) + (" " + PB_FS() + "</span></div>");
       html += "<div class='vt-grup vt-grup--m'>";
       g.musteriler.forEach(function(m){ html += musteriSatiri(m, g.id); });
       html += "</div>";

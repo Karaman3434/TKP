@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.12.12.26-19:57.1849
+  send-render.js — TKP.12.12.26-20:14.1850
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -664,7 +664,7 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
     : "<div class='belge-genel-toplam-serit'>"
       + "<span class='belge-gt-etiket-deger-grup'>"
       + "<span class='belge-gt-etiket'>GENEL TOPLAM</span>"
-      + "<span class='belge-gt-deger'>" + fmtG2(netEuro) + " EURO</span>"
+      + "<span class='belge-gt-deger'>" + fmtG2(netEuro) + (" " + PB_FY() + "</span>")
       + "</span></div>";
   // Mail'e kopyalanan görselde Mail Önizleme'nin aynı CSS hedefi/yerleşimi
   // kullanılsın diye içerik aynı #mailOnizlemeTablo sarmalayıcısına alınır.

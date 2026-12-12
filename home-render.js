@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.12.12.26-11:43.1840
+  home-render.js — TKP.12.12.26-20:14.1850
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -61,7 +61,7 @@ function kartlariGuncelle(){
     setText("anaSayfaAyEtiketi", ay.ayAd + " " + ay.yil + " satışı");
     setText("anaSayfaPrimEtiketi", ay.ayAd + " " + ay.yil + " primi");
 
-    setText("anaSayfaBugunSatis", IsTakipData.fmt(bugun.toplamEuro) + " EURO");
+    setText("anaSayfaBugunSatis", IsTakipData.fmt(bugun.toplamEuro) + (" " + PB_FY()));
     setText("anaSayfaBugunPrim", IsTakipData.fmt(bugun.toplamPrim) + " TL");
 
     satisRakamlariniSigdir();
@@ -134,7 +134,7 @@ function hedefGostergesiniGuncelle(satisToplamEuro){
     var hane = String(yuzde).length;
     daire.className = "as-hedef-daire" + (hane >= 4 ? " as-hedef-daire--dort" : hane === 3 ? " as-hedef-daire--uc" : "");
     rozet.hidden = false;
-    rozet.textContent = "Hedef: " + IsTakipData.fmt(hedef) + " EURO";
+    rozet.textContent = "Hedef: " + IsTakipData.fmt(hedef) + (" " + PB_FY());
   }catch(e){ hataGoster("Hedef göstergesi güncellenemedi: " + e.message); }
 }
 

@@ -1,4 +1,4 @@
-/* marka-karsilastirma-render.js — TKP.12.12.26-19:57.1849 */
+/* marka-karsilastirma-render.js — TKP.12.12.26-20:14.1850 */
 /*
   marka-karsilastirma-render.js
   ==============================
@@ -152,7 +152,7 @@ function mkBoylarHtml(weiconAdi){
           +   '<div class="mk-boy-kod">' + htmlEsc(b.abas ? "A " + b.abas : (b.berta ? "B " + b.berta : "")) + '</div>'
           +   '<div class="mk-boy-adi">' + htmlEsc(b.ad) + '</div>'
           + '</div>'
-          + '<div class="mk-boy-sag"><span class="mk-boy-fiyat">' + (b.fiyat || 0).toFixed(2) + ' €</span>'
+          + '<div class="mk-boy-sag"><span class="mk-boy-fiyat">' + (b.fiyat || 0).toFixed(2) + (' ' + PB_FS() + '</span>')
           + (hesapla && (b.abas || b.berta) ? '<button type="button" class="btn-hesapla-ac mk-hesapla" data-i="' + i + '" aria-label="Seç ve Hesapla">SEÇ VE<br>HESAPLA</button>' : '')
           + '</div></div>';
       }).join("")
