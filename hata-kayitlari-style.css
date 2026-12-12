@@ -1,3 +1,4 @@
+/* hata-kayitlari-style.css — TKP.12.12.26-17:44.1848 */
 .sayfa { padding: 4px 6px 20px; }
 
 .hk-baslik-serit {
@@ -101,3 +102,17 @@
   padding: 2px 4px;
   float: right;
 }
+
+/* MADDE 5/7 (12.12.2026, Abdullah onayı) — ORTAK TASARIM: lacivert şerit,
+   gri açıklama kutusu, lacivert gün başlıkları, ortak kart (14 köşe). */
+.hk-baslik-serit { background: linear-gradient(180deg,#0d477e 0%,#073b70 65%,#062d58 100%); border-radius: 14px 14px 0 0; padding: 10px 14px; }
+.hk-sayac { background: #C81E2A; color: #fff; font-weight: 900; }
+.hk-aciklama { background: #F3F5F9; border: 1px solid #E3E8EF; border-top: none; border-radius: 0 0 14px 14px; color: #5B6B7E; font-weight: 600; }
+.hk-hepsini-sil-btn { background: #C81E2A; color: #fff; border: 0; border-radius: 12px; }
+.hk-gun-baslik { background: linear-gradient(180deg,#0d477e 0%,#073b70 65%,#062d58 100%); color: #fff; border-radius: 12px; padding: 9px 12px; font-size: 12px; margin: 16px 0 8px; }
+.hk-gun-baslik:first-child { margin-top: 0; }
+.hk-kart { border: 1px solid #E3E8EF; border-left: 4px solid #C81E2A; border-radius: 14px; padding: 10px 12px; }
+.hk-kart-sayfa { background: #1257C7; color: #fff; border: 0; font-weight: 800; padding: 3px 8px; }
+.hk-kart-saat { color: #5B6B7E; font-weight: 700; }
+.hk-kart-mesaj { color: #0F1B2D; font-weight: 600; }
+.hk-kart-ek { color: #5B6B7E; }

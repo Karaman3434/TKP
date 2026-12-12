@@ -1,4 +1,4 @@
-/* send-style.css — TKP.12.12.26-02:27.1834 — aynı kural: gradyan/gölge yığılması yok.
+/* send-style.css — TKP.12.12.26-17:44.1848 — aynı kural: gradyan/gölge yığılması yok.
    GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim açılır listesi + Mail/WhatsApp/Tablo
    önizleme pencereleri kenardan kenara (dosya sonundaki iki blok). */
 
@@ -155,7 +155,7 @@ body.as-drawer-kilit { overflow: hidden; }
   margin-bottom: 16px;
 }
 .tip-btn {
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 14px 4px;
   font-size: 12px;
   font-weight: 900;
@@ -167,11 +167,13 @@ body.as-drawer-kilit { overflow: hidden; }
 }
 .tip-btn--secili { opacity: 1; }
 
-/* Eski uygulamanın "İşlem Türü Seçim" renkleriyle BİREBİR aynı */
-.tip-btn--numune { background: #faeeda; border: 2.5px solid #b7601f; color: #b7601f; }
-.tip-btn--teklif { background: #eafaf0; border: 2.5px solid #0e6b34; color: #0e6b34; }
-.tip-btn--proforma { background: #f6f0fd; border: 2.5px solid #8e44ad; color: #8e44ad; }
-.tip-btn--siparis { background: #f0f7ff; border: 2.5px solid #3569b8; color: #003a70; }
+/* MADDE 5/7 (12.12.2026, Abdullah onayı) — tür seçimi ortak "B" renkleri:
+   koyu dolu zemin + beyaz yazı; seçili olan lacivert halkalı. */
+.tip-btn--numune { background: #B51C70; border: 0; color: #fff; }
+.tip-btn--teklif { background: #15803D; border: 0; color: #fff; }
+.tip-btn--proforma { background: #D9730B; border: 0; color: #fff; }
+.tip-btn--siparis { background: #1257C7; border: 0; color: #fff; }
+.tip-btn--secili { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #073B70; }
 
 .ilerlet-bilgi-kutu {
   background: #eaf2fc;

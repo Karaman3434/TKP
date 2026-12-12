@@ -3,24 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.12.12.26-14:53.1847",
-    "timestamp": 1797076457068,
-    "dateTime": "12.12.2026 14:54",
-    "title": "Ayarlar menüsü gruplu kart + yönetim sayfaları",
-    "summary": "Ayarlar menüsü VERİ / AYARLAR / YÖNETİM gruplu kart oldu, Çıkış Yap altta ayrı. Veri, Ürün Kataloğu Yükle ve Katalog Güncelle butonları dolu renk, bilgi/uyarı kutuları ortak görünüm. Mesaj Ayarları tür seçimi işlem etiketi renkleriyle aynı.",
+    "id": "TKP.12.12.26-17:44.1848",
+    "timestamp": 1797086710017,
+    "dateTime": "12.12.2026 17:45",
+    "title": "Madde 5/7 — Hata Kayıtları ortak tasarım + tür seçim butonları B renkleri",
+    "summary": "Hata Kayıtları: lacivert başlık ve gün şeritleri, gri açıklama kutusu, ortak kart (14 köşe), kırmızı sayaç ve Hepsini Temizle (gün seçim kutusu programdaki ortak filtre kutusu stilinde kaldı). Sepet/Cari Kart işlem türü seçim butonları koyu dolu B renklerine (Numune pembe, Teklif yeşil, Proforma turuncu, Sipariş mavi) geçti; seçili olan lacivert halkalı.",
     "changedFiles": [
-      "menu.html",
-      "menu-style.css",
-      "veri-style.css",
-      "ayarlar-style.css",
-      "mesaj-sablonlari.html",
-      "belge-onizleme.html"
+      "hata-kayitlari-style.css",
+      "hata-kayitlari.html",
+      "send-style.css"
     ],
-    "version": "TKP.12.12.26-14:53.1847",
-    "date": "12.12.2026 14:54",
+    "version": "TKP.12.12.26-17:44.1848",
+    "date": "12.12.2026 17:45",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-17:44.1848",
+      "timestamp": 1797086710017,
+      "dateTime": "12.12.2026 17:45",
+      "title": "Madde 5/7 — Hata Kayıtları ortak tasarım + tür seçim butonları B renkleri",
+      "summary": "Hata Kayıtları: lacivert başlık ve gün şeritleri, gri açıklama kutusu, ortak kart (14 köşe), kırmızı sayaç ve Hepsini Temizle (gün seçim kutusu programdaki ortak filtre kutusu stilinde kaldı). Sepet/Cari Kart işlem türü seçim butonları koyu dolu B renklerine (Numune pembe, Teklif yeşil, Proforma turuncu, Sipariş mavi) geçti; seçili olan lacivert halkalı.",
+      "changedFiles": [
+        "hata-kayitlari-style.css",
+        "hata-kayitlari.html",
+        "send-style.css"
+      ]
+    },
     {
       "id": "TKP.12.12.26-14:53.1847",
       "timestamp": 1797076457068,
