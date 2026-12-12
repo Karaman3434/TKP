@@ -1,4 +1,4 @@
-/* islem-liste-style.css — TKP.12.12.26-10:54.1837
+/* islem-liste-style.css — TKP.12.12.26-12:32.1842
    ORTAK İŞLEM LİSTESİ STİLİ (02.11.2026, Abdullah onayı): Son İşlemler,
    Satış Listesi, Ay Detay ve Kaçan Satışlar artık bu TEK dosyadan stillenir
    (islem-liste.js). Satır / gün bandı / rozet kuralları, onaylı "Son
@@ -425,3 +425,14 @@
   #islemlerListesi .sr-kart .sr-kv--prim b { font-size:12px; }
   #islemlerListesi .sr-kart .sr-firma-h { font-size:14px !important; }
 }
+
+/* =====================================================================================================
+   MADDE 4 / 7 — GÜN BAŞLIĞI "A" KOYU LACİVERT BANT (12.12.2026, Abdullah seçimi: "A")
+   Abdullah: "işlemler arasındaki tarihler hiç belli olmuyor … eskisi gibi koyu lacivert yap".
+   Tüm işlem listelerinde (Son İşlemler, İşlem Geçmişi, Satışlarım, Kaçan Satışlar, Ay Detayı) aynı:
+   tam genişlik lacivert bant (Genel Toplam ile aynı ton), tarih + gün toplamı beyaz, işlem sayısı / TL açık mavi-gri.
+   ===================================================================================================== */
+#islemlerListesi .sr-grup-baslik{ background:linear-gradient(180deg,#0d477e,#073b70) !important; color:#fff !important; border-radius:12px !important; padding:9px 12px !important; margin:16px 0 8px !important; align-items:center !important; font-size:15px !important; }
+#islemlerListesi .sr-grup-baslik .sr-gun-say{ color:#C9D8EA !important; }
+#islemlerListesi .sr-grup-baslik span.sr-gun-top{ color:#fff !important; }
+#islemlerListesi .sr-grup-baslik .sr-gun-tl{ color:#C9D8EA !important; }

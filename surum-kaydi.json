@@ -3,20 +3,29 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.12.12.26-12:13.1841",
-    "timestamp": 1797066788343,
-    "dateTime": "12.12.2026 12:13",
-    "title": "Ortak ürün kartı ve lacivert Genel Toplam",
-    "summary": "İSK ve NET kutu zeminleri daha koyu; ürün bilgi panelindeki rakam ve yazılar %10 büyük (SR kutusu hariç); Genel Toplam paneli tüm sayfalarda Sepet düzeninde ve koyu lacivert zeminde (Sepet, Belge Önizleme, Gönder, cari sayfaları, işlem listesi, Mail/WhatsApp görseli).",
+    "id": "TKP.12.12.26-12:32.1842",
+    "timestamp": 1797067978614,
+    "dateTime": "12.12.2026 12:32",
+    "title": "İşlem listelerinde gün başlığı koyu lacivert",
+    "summary": "Son İşlemler, İşlem Geçmişi, Satışlarım, Kaçan Satışlar ve Ay Detayı listelerinde günler arası tarih başlığı tam genişlik koyu lacivert bant oldu (seçenek A); tarih ve gün toplamı beyaz, belirgin.",
     "changedFiles": [
-      "belge-urun-kart.css",
-      "sepet-toplam.css"
+      "islem-liste-style.css"
     ],
-    "version": "TKP.12.12.26-12:13.1841",
-    "date": "12.12.2026 12:13",
+    "version": "TKP.12.12.26-12:32.1842",
+    "date": "12.12.2026 12:32",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-12:32.1842",
+      "timestamp": 1797067978614,
+      "dateTime": "12.12.2026 12:32",
+      "title": "İşlem listelerinde gün başlığı koyu lacivert",
+      "summary": "Son İşlemler, İşlem Geçmişi, Satışlarım, Kaçan Satışlar ve Ay Detayı listelerinde günler arası tarih başlığı tam genişlik koyu lacivert bant oldu (seçenek A); tarih ve gün toplamı beyaz, belirgin.",
+      "changedFiles": [
+        "islem-liste-style.css"
+      ]
+    },
     {
       "id": "TKP.12.12.26-12:13.1841",
       "timestamp": 1797066788343,
