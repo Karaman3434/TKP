@@ -1,5 +1,5 @@
 /*
-  detail-render.js — TKP.12.12.26-20:14.1850
+  detail-render.js — TKP.12.12.26-20:36.1851
   ================
   Seçili müşterinin bilgilerini, sipariş geçmişini (ReportsData.sonIslemler
   üzerinden filtrelenmiş) ve ziyaret geçmişini gösterir.
@@ -59,31 +59,6 @@ function siparisGecmisiniCiz(){
 // pencerelerinin barındırıcısı (08.11.2026). Pencere kapanınca arkada eski
 // "İşlemler" kartı AÇILMAZ: geldiği yere (popover'ın açıldığı sayfaya) dönülür;
 // geçmiş yoksa Ana Sayfa'ya (10.11.2026: müşteri penceresi artık yeniden açılmaz).
-// GERİ / KAPAT KURALI (10.11.2026, Abdullah'ın isteği): bu sayfada
-//  • GERİ (‹) = rotada BİR ÖNCEKİ sayfaya (ör. Sepet) döner — Ana Sayfa'ya atlayıp rotayı
-//    atlamaz. Önceki durak rota yığınından (RotaTakip) okunur; yığında yoksa tarayıcı geçmişi,
-//    o da yoksa Ana Sayfa.
-//  • KAPAT (✕ ve alttaki Kapat) = her zaman Ana Sayfa (çekmece kapalı, arama boş).
-function detayOncekiSayfaHedefi(){
-  try{
-    var yigin = JSON.parse(sessionStorage.getItem("weiconv2_rota_yigin") || "[]");
-    for(var i = yigin.length - 1; i >= 0; i--){
-      if(yigin[i].href === "customer-detail.html"){
-        return i > 0 ? yigin[i-1].href : null;
-      }
-    }
-  }catch(e){}
-  return null;
-}
-function detayGeriDon(){
-  try{
-    var hedef = detayOncekiSayfaHedefi();
-    if(hedef){ window.location.href = hedef; return; }
-    var ref = document.referrer || "";
-    if(ref.indexOf(window.location.origin) === 0 && window.history.length > 1){ window.history.back(); return; }
-    window.location.href = "home.html";
-  }catch(e){ window.location.href = "home.html"; }
-}
 
 function tilelariBagla(){
   // Geri (‹): menu-cekmece.js'in genel "geldiğin yere dön" dinleyicisinden ÖNCE devreye girer.

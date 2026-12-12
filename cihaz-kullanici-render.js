@@ -1,5 +1,5 @@
 /*
-  cihaz-kullanici-render.js — VERSİYON: TKP.12.12.26-19:57.1849
+  cihaz-kullanici-render.js — VERSİYON: TKP.12.12.26-20:36.1851
   ============================================================
   "Cihazlar ve Kullanıcılar" sayfasının TEK render dosyası — eski
   cihazlar-render.js (cihaz listesi/engelleme) ve calisan-erisim-render.js
@@ -51,43 +51,7 @@ function tarihSaatGoster(ms){
 /* ========================================================================
    "Bu Cihaz" kartı — cihazlar.html'den BİREBİR taşındı, değişmedi.
    ======================================================================== */
-function cihazAdiniGercektenKaydet(ad){
-  CihazData.adiKaydet(ad, function(basarili){
-    if(basarili){
-      var ok = document.getElementById("czAdKaydedildi");
-      if(ok){ ok.hidden = false; setTimeout(function(){ ok.hidden = true; }, 2500); }
-    }
-    ckErisimKontrolEt();
-  });
-}
 
-// AYNI İSİMLİ KOPYA KARAR EKRANI (10.10.2026) — bkz. cihaz-data.js
-// aktifAyniIsimdeBaskaCihazBulAsync üstündeki açıklama.
-function czAyniIsimOverlayAc(ad, bulunan){
-  var overlay = document.getElementById("czAyniIsimOverlay");
-  var aciklama = document.getElementById("czAyniIsimAciklama");
-  if(!overlay || !aciklama) { cihazAdiniGercektenKaydet(ad); return; } // overlay yoksa eski davranışa düş
-
-  aciklama.textContent = "\"" + ad + "\" adında, hâlâ aktif (engellenmemiş) başka bir cihaz kaydı var (son görülme: "
-    + zamanGoster(bulunan.sonGorulme) + "). Bu büyük ihtimalle BU telefonun önceki kaydı — cihaz verisi bir "
-    + "şekilde temizlendiği için program bu telefonu yeni bir cihaz sanıp yeniden kaydetti.";
-  overlay.hidden = false;
-
-  document.getElementById("btnCzAyniIsimDegistir").onclick = function(){
-    overlay.hidden = true;
-    CihazData.cihaziSil(bulunan.id, function(basarili, hata){
-      if(!basarili){ hataGoster(hata || "Eski kayıt silinemedi, yeniden dene."); return; }
-      cihazAdiniGercektenKaydet(ad);
-    });
-  };
-  document.getElementById("btnCzAyniIsimFarkli").onclick = function(){
-    overlay.hidden = true;
-    cihazAdiniGercektenKaydet(ad);
-  };
-  document.getElementById("btnCzAyniIsimVazgec").onclick = function(){
-    overlay.hidden = true;
-  };
-}
 
 // 04.11.2026 (Abdullah onayı): "Bu cihaz" isim kutusu kalktı. Cihaz adı ilk
 // girişte (şifreden sonra) bir kez verilir; burada sadece gösterilir.
@@ -1066,14 +1030,6 @@ function ceGrupHtml(uid, izinler, aktifMi){
   }).join("");
 }
 
-function ceAcikSayfaSayisi(izinler){
-  var sayac = 0;
-  IZIN_TANIMLARI.forEach(function(grup){
-    if(grup.varsayilanAcik || grup.yetki) return;
-    grup.sayfalar.forEach(function(sayfa){ if(izinler[sayfa.anahtar] === true) sayac++; });
-  });
-  return sayac;
-}
 
 // EKLENDİ (25.10.2026, "cihaz sınırı" özelliği, Abdullah'ın isteğiyle) —
 // bu hesapla (kullaniciAdi = auth.js'teki sonGirisHesabi) giriş yapmış,
@@ -1098,30 +1054,6 @@ function ceGirisLinkiOlustur(kullaniciAdi){
   return window.location.origin + klasorYolu + "login.html?kullanici=" + encodeURIComponent(kullaniciAdi || "");
 }
 
-// Bir "Giriş Linki" kutusunun 📋 Kopyala düğmesini bağlar — hem kullanıcı
-// kartlarında hem de "➕ Yeni Kullanıcı" formunun altındaki tek seferlik
-// onay kutusunda AYNI fonksiyon kullanılıyor.
-function ceLinkKopyalaBtnBagla(kopyalaBtn, linkInput, kopyalandiEl){
-  if(!kopyalaBtn || !linkInput || !kopyalandiEl) return;
-  kopyalaBtn.onclick = function(){
-    var kopyalaBasarili = function(){
-      kopyalandiEl.hidden = false;
-      setTimeout(function(){ kopyalandiEl.hidden = true; }, 2000);
-    };
-    var yedekYontem = function(){
-      try{
-        linkInput.select();
-        document.execCommand("copy");
-        kopyalaBasarili();
-      }catch(e){ hataGoster("Link kopyalanamadı: " + e.message); }
-    };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(linkInput.value).then(kopyalaBasarili).catch(yedekYontem);
-    } else {
-      yedekYontem();
-    }
-  };
-}
 
 // 04.11.2026 (Abdullah onayı — mockup A/B/C/D): kullanıcı kartı yerinde
 // açılır. Kapalıyken tek satır (ad + "2/3 cihaz · 1 onay bekliyor");

@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.12.12.26-20:14.1850
+  belge-render.js — TKP.12.12.26-20:36.1851
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -61,19 +61,6 @@ var ONEK_RENK_BELGE = {
   "P.FAT": {yazi:"#8a4306", bg:"#ffe4cc"},
   "NUM": {yazi:"#8e0e45", bg:"#fce4ec"}
 };
-// RENK GÜNCELLEMESİ (12.10.2026): kod formatı değişti (v3 — artık önek
-// hemen ardından 3 haneli günlük sıra, "FT001   12.10.2026   15:45" gibi;
-// eskiden "F.TEK.010126.1300" gibi nokta ayraçlıydı). Nokta sayarak önek
-// ayıklamak yerine, önek HER ZAMAN baştaki harflerden oluştuğu için onu
-// regex ile alıyoruz — hem eski hem yeni formatla çalışır.
-function kodOnekiAyiklaBelge(kod){
-  if(!kod) return null;
-  var m = kod.match(/^[A-ZÇĞİÖŞÜ.]+?(?=[0-9])/);
-  if(m && m[0]){
-    return m[0].replace(/\.+$/, ""); // sondaki olası tek noktayı at ("F.TEK." gibi eski önekler)
-  }
-  return kod;
-}
 // gecmisCipSatiriHtml KALDIRILDI (18.10.2026) — eski inline "önceki→şimdi"
 // çipi (alt satırda ham alert() açan btnGecmisCip ile) artık hiç
 // çağrılmıyor; yerini surecBandiHtml (aşağıda, belgeyiCiz'den önce)
@@ -107,15 +94,6 @@ function yetkiliSatiriHtml(isim, tel, eposta){
     + "</div>";
 }
 
-// Rakamın altına küçük birim satırı ekler (€ / TL) — sayı ile birim aynı
-// hücrede iki satıra ayrılır, sütun bu sayede daralabilir (07.09.2026).
-// KURAL (23.09.2026): 1000 ve üzeri sayılarda (Türkçe biçimde binler
-// ayracı "." olduğu için sayının içinde "." varsa) otomatik olarak biraz
-// küçük yazılır — büyük tutarlar sütun çizgisine yapışmasın/taşmasın diye.
-function paraHtml(sayiStr, birim){
-  var buyukMu = String(sayiStr).indexOf(".") > -1;
-  return "<span class='belge-para-sayi" + (buyukMu ? " belge-para-sayi--buyuk" : "") + "'>" + sayiStr + "</span><span class='belge-para-birim'>" + birim + "</span>";
-}
 
 // TEK ÜRÜN TABLOSU (19.10.2026, Abdullah onayı — "cari kart ve ürün bilgi
 // tablosu tek tasarım, tek yerden kontrol" isteği): satır HTML'i artık
@@ -455,9 +433,6 @@ function bhpRozetSayilariniHesapla(m){
   return sonuc;
 }
 
-function bhpRozetHTML(sayi){
-  return sayi > 0 ? "<span class='cm-altmenu-rozet'>" + sayi + "</span>" : "";
-}
 
 // Panel ve tip-seçim yan penceresi tek sefer oluşturulur (belgeyiCiz her
 // yeniden çizimde #belgeIcerik'i SIFIRLIYOR, bu yüzden bunlar #belgeIcerik
@@ -482,7 +457,7 @@ function bhpAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(bhpAbkModulYukleniyor) return;
   bhpAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-20:14.1850";
+  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-20:36.1851";
   s.onload = function(){
     bhpAbkModulYukleniyor = false;
     bhpAbkModulBekleyenler.forEach(function(fn){ fn(); });

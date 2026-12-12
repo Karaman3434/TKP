@@ -1,7 +1,7 @@
-/* belge-style.css — TKP.06.12.26-12:32.1731
+/* belge-style.css — TKP.12.12.26-20:36.1851
    GÜNCELLEME (04.11.2026, Abdullah onayı): BEDELSİZ satır — .belge-bdl-yazi
    (kırmızı BEDELSİZ) ve .belge-td-bdl-iptal/.belge-bdl-cizgi (boş hücre + kırmızı çizgi).
-   (önceki: TKP.11.11.26-19:45.1581)
+   (önceki: TKP.12.12.26-20:36.1851)
    GÜNCELLEME (02.11.2026): PRİM, GENEL TOPLAM kutusunun içine alındı (ortak
    .belge-gt-prim-* kuralları); eski .belge-prim-toplam-serit/.belge-prim-serit/
    .belge-pt-etiket/-deger ve .belge-prim-etiket/-deger kuralları kaldırıldı.
@@ -463,7 +463,7 @@
 .belge-para-sayi { white-space: nowrap; font-size: 13px; }
 /* TEK İSTİSNA #2 (14.10.2026, Abdullah onayı): 1000+ sayılar otomatik
    biraz küçülür — dikey sütun çizgisine yapışmasın/komşu sütunla
-   karışmasın diye (bkz. paraHtml/sayiDivHtml). */
+   karışmasın diye (bkz. belge para hücreleri). */
 .belge-para-sayi--buyuk { font-size: .82em; }
 .belge-td-sira { color: #8a96a3; font-weight: 600; font-size: 11px; }
 .belge-td-urun { text-align: left; white-space: normal; }
@@ -595,7 +595,7 @@
 .belge-td-fiyat { line-height: 1.25; }
 .belge-td-sayi { font-size: 13px; font-weight: 700; color: #101828; }
 /* KURAL (23.09.2026): send-render.js'in kendi sayı gösterimi için aynı
-   otomatik küçülme — bkz. sayiDivHtml() ve .belge-para-sayi--buyuk. */
+   otomatik küçülme — bkz. .belge-para-sayi--buyuk. */
 .belge-td-sayi--buyuk { font-size: .82em; }
 .belge-td-birim { font-size: 8px; font-weight: 700; color: #98a2b3; letter-spacing: .2px; }
 .belge-td-fiyat--net .belge-td-sayi { color: #0e6b58; }

@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.12.12.26-20:14.1850
+// menu-cekmece.js — TKP.12.12.26-20:36.1851
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.12.12.26-20:14.1850";
+  var D = "TKP.12.12.26-20:36.1851";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -514,13 +514,6 @@ function mcUrunSecenekAc(bilgi){
     if(typeof UrunSecenek !== "undefined") UrunSecenek.ac(bilgi);
   });
 }
-function mcKatalogDugmesi(bilgi, katVar, idx){
-  if(!katVar || bilgi.ekstra) return "";
-  var e = null;
-  try{ e = KatalogData.eslestir({ad:bilgi.ad, berta:bilgi.berta, abas:bilgi.abas}); }catch(err){ e = null; }
-  if(!e) return "";
-  return "<button type='button' class='kat-ac-btn" + (e.yontem === "ABAS" ? "" : " kat-ac-btn--isim") + "' data-idx='" + idx + "' title='Katalog sayfasını aç' aria-label='Katalog sayfa " + e.sayfalar[0] + " — aç'>📖 s." + e.sayfalar[0] + "</button>";
-}
 
 function mcUrunSonuclariniCiz(q, panel, katalogTekrar){
   var webAcVarMi = window.izinVarMi("sepetWebAc");
@@ -624,19 +617,6 @@ var MC_MUSTERI_TIP_ROZET = {
   proforma: {kisa:TipEtiket.kisa.proforma, bg:"#D9730B", fg:"#FFFFFF"},
   siparis:  {kisa:TipEtiket.kisa.siparis, bg:"#1257C7", fg:"#FFFFFF"}
 };
-function mcMusteriSonIslemBilgisi(m){
-  try{
-    if(typeof ReportsData === "undefined") return null;
-    var en = null;
-    ReportsData.sonIslemler().forEach(function(k){
-      if(!MC_MUSTERI_TIP_ROZET[k.tip]) return;
-      var eslesir = (m.id && k.musteriId) ? (k.musteriId === m.id) : ((k.musteri||"").toLocaleLowerCase("tr-TR") === (m.ad||"").toLocaleLowerCase("tr-TR"));
-      if(!eslesir) return;
-      if(!en || k.ts > en.ts) en = {tip:k.tip, ts:k.ts};
-    });
-    return en;
-  }catch(e){ return null; }
-}
 // 03.12.2026: müşteri kartındaki "son 5 işlem" — Son İşlemler listesiyle AYNI kaynak (ReportsData.islemSorgula, en yeni önce).
 var MC_ISLEM_TIP = {
   teklif:   {kisa:TipEtiket.kisa.teklif,   bar:"#15803D", bg:"#15803D", fg:"#FFFFFF"},
@@ -816,9 +796,6 @@ function mcMusteriRozetSayilariniHesapla(m){
   return sonuc;
 }
 
-function mcMusteriRozetHTML(sayi){
-  return sayi > 0 ? "<span class='cm-altmenu-rozet'>" + sayi + "</span>" : "";
-}
 
 function mcMusteriTipMenuOlustur(){
   if(document.getElementById("mcMusteriTipMenu")) return document.getElementById("mcMusteriTipMenu");
@@ -887,7 +864,7 @@ function mcAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(mcAbkModulYukleniyor) return;
   mcAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-20:14.1850";
+  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-20:36.1851";
   s.onload = function(){
     mcAbkModulYukleniyor = false;
     mcAbkModulBekleyenler.forEach(function(fn){ fn(); });

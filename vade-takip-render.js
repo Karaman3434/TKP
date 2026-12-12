@@ -1,4 +1,4 @@
-/* vade-takip-render.js — TKP.12.12.26-20:14.1850 */
+/* vade-takip-render.js — TKP.12.12.26-20:36.1851 */
 // MÜŞTERİ-BAZLI LİSTE (10.11.2026, Abdullah onayı — mockup): her müşteri tek satır;
 // dokununca altında ortak "Ödeme · Vade" alanı (odeme-vade-ui.js) açılır.
 var GRUP_BASLIK = {
@@ -16,18 +16,6 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ re
 function fmtTutar(n){ return (n||0).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function trKucuk(s){ return String(s||"").toLocaleLowerCase("tr-TR"); }
 
-function planRozeti(m){
-  if(m.planFark === 0) return {yazi:"🔔 BUGÜN ↗", bg:"#e6efff", renk:"#1257c7"};
-  if(m.planFark > 0)   return {yazi:"PLAN GEÇTİ · " + m.planFark + " GÜN ↗", bg:"#fbe4e1", renk:"#c0392b"};
-  var d = OdemeVadeUI.anahtarTs(m.plan.tarih);
-  var gunAd = ["PAZAR","PAZARTESİ","SALI","ÇARŞAMBA","PERŞEMBE","CUMA","CUMARTESİ"][d.getDay()];
-  return {yazi: d.getDate() + " " + OdemeVadeUI.tarihKisa(d).split(" ")[1].toLocaleUpperCase("tr-TR") + " " + gunAd + " ↗", bg:"#e6efff", renk:"#1257c7"};
-}
-function durumRozeti(m){
-  var meta = VadeTakipUI.ROZET_META[m.durum] || VadeTakipUI.ROZET_META.vadesiz;
-  var yazi = m.durum === "gecti" ? (m.maxFark + " GÜN GECİKTİ") : (m.durum === "bugun" ? "BUGÜN" : (-m.maxFark) + " GÜN KALDI");
-  return {yazi: yazi, bg: meta.bg, renk: meta.renk};
-}
 
 // SATIR TASARIMI A (06.12.2026, Abdullah isteği — "yeni tasarıma uyarla"): işlem listesindeki gibi
 // solda büyük renkli DURUM kutusu (112 GÜN / GECİKTİ), ortada müşteri adı + konum, altında
