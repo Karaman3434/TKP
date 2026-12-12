@@ -1,4 +1,4 @@
-/* firma-ayarlari-render.js — TKP.12.12.26-20:14.1850
+/* firma-ayarlari-render.js — TKP.12.12.26-21:26.1854
    Firma Ayarları sayfası (MADDE 6a / 7, 12.12.2026, Abdullah onayı).
    Satıra dokun → alttan değiştirme penceresi → Kaydet: FirmaAyar.kaydet(). */
 

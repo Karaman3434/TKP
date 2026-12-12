@@ -1,4 +1,4 @@
-/* firma-ayar.js — TKP.12.12.26-20:14.1850
+/* firma-ayar.js — TKP.12.12.26-21:26.1854
   =====================================================================
   MADDE 6a / 7 (12.12.2026, Abdullah onayı: "ONAYLIYORUM kodlayalım") —
   FİRMA AYARLARI: firma adı, logo, ürün web sayfası ve iki ürün kodunun
