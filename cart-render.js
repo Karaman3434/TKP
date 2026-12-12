@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.12.12.26-19:57.1849
+  cart-render.js — TKP.12.12.26-20:14.1850
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -503,9 +503,9 @@ function musteriGecmisiniAc(){
           + "<div class='mg-olcu'>"
             + sayiBlok("TARİH", tarihFormatli, htmlEsc(tipEtiket).toLocaleUpperCase("tr-TR"), "mg-ol--tarih")
             + sayiBlok("ADET", (k.adet||0), "")
-            + sayiBlok("LİSTE", CartData.fmt(k.listeFiyat), "EURO")
+            + sayiBlok("LİSTE", CartData.fmt(k.listeFiyat), (PB_FY()))
             + sayiBlok("İSK", String(Math.round((k.iskonto||0)*100)/100).replace(".", ","), "%", "mg-ol--isk")
-            + sayiBlok("NET", CartData.fmt(k.netFiyat), "EURO", "mg-ol--net")
+            + sayiBlok("NET", CartData.fmt(k.netFiyat), (PB_FY()), "mg-ol--net")
           + "</div></div>";
       }).join("");
       if(uyariEl){
@@ -856,7 +856,7 @@ function kurTazeligeGetir(devamFn){
   // kur geçerliyse onunla devam et, değilse kullanıcıdan elle iste.
   if(typeof AyarlarSync === "undefined" || typeof AyarlarSync.kurBayatMi !== "function"){
     if(CartData.kurOku() > 0){ devamFn(); return; }
-    hataGoster("EUR/TL kuru bulunamadı. Ayarlar sayfasından kur girin.");
+    hataGoster((PB_FK() + "/" + PB_YY() + " kuru bulunamadı. Ayarlar sayfasından kur girin."));
     return;
   }
   if(!AyarlarSync.kurBayatMi()){ devamFn(); return; }
@@ -871,7 +871,7 @@ function kurTazeligeGetir(devamFn){
 }
 
 function kurElleSorVeDevamEt(devamFn){
-  var girilen = prompt("⚠️ Güncel kur otomatik çekilemedi (internet bağlantısını kontrol et).\n\nBu satışın merkez ofisle tutarlı olması için bugünün EUR→TL kurunu elle gir:", CartData.kurOku()||"");
+  var girilen = prompt(("⚠️ Güncel kur otomatik çekilemedi (internet bağlantısını kontrol et).\n\nBu satışın merkez ofisle tutarlı olması için bugünün " + PB_FK() + "→" + PB_YY() + " kurunu elle gir:"), CartData.kurOku()||"");
   var sayisalDeger = parseFloat((girilen||"").replace(",","."));
   if(!girilen || isNaN(sayisalDeger) || sayisalDeger<=0){
     hataGoster("Geçerli bir kur girilmeden kayıt/gönderim yapılamaz.");
@@ -932,7 +932,7 @@ function ilerletKaynagiVarsaSekmeAyarla(){
     var fiy = document.createElement("div");
     fiy.style.cssText = "margin-top:6px;font-size:12px;font-weight:600;line-height:1.5;";
     fiy.innerHTML = kaynak.eskiFiyatlar.map(function(f){
-      return "• " + htmlEsc(f.ad) + " — önceki: liste " + CartData.fmt(f.liste) + " · isk. %" + CartData.fmt(f.iskonto) + " · dip " + CartData.fmt(f.dip) + " EURO";
+      return "• " + htmlEsc(f.ad) + " — önceki: liste " + CartData.fmt(f.liste) + " · isk. %" + CartData.fmt(f.iskonto) + " · dip " + CartData.fmt(f.dip) + (" " + PB_FY());
     }).join("<br>");
     uyari.appendChild(fiy);
   } else if(kaynak.bakiyeKaynak){

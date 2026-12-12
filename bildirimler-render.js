@@ -1,5 +1,5 @@
 /*
-  bildirimler-render.js — TKP.11.11.26-14:20.1566
+  bildirimler-render.js — TKP.12.12.26-20:14.1850
   bildirimler-render.js
   ======================
   Eski uygulamanın bildirimListesiAc() ile BİREBİR aynı 3 bölüm:
@@ -67,7 +67,7 @@ function bildirimleriCiz(){
           + "</div>"
           + "<div class='acik-surec-detay'>"
           + "<span style='font-weight:800;color:#003a70;'>" + kanalHarfHTML(b.kanal) + htmlEsc(b.kod||TipEtiket.kisa.siparis) + "</span>"
-          + " · <b>" + fmt(b.tutar) + " EURO</b> stok bekliyor</div>"
+          + " · <b>" + fmt(b.tutar) + (" " + PB_FY() + "</b> stok bekliyor</div>")
           + (b.beklemedeNot ? "<div class='beklemede-hatirlat-not'>" + htmlEsc(b.beklemedeNot) + "</div>" : "")
           + "</div>";
       });
@@ -135,7 +135,7 @@ function bildirimleriCiz(){
         document.getElementById("sdBaslik").innerHTML = CustomerData.kodAdHtml(veri.musteriId, veri.musteri);
         var kodLink = document.getElementById("sdKodLink");
         kodLink.textContent = (veri.kod||"") + " ↗";
-        document.getElementById("sdTutar").textContent = fmt(veri.tutar) + " EURO";
+        document.getElementById("sdTutar").textContent = fmt(veri.tutar) + (" " + PB_FY());
         document.getElementById("sdSure").textContent = veri.gun + " gün önce";
         document.getElementById("sdIlerlet").onclick = function(){ ilerletTiklandi({tip:veri.tip, ts:veri.ts}); };
         var sdSil = document.getElementById("sdSil");

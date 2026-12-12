@@ -1,4 +1,4 @@
-/* firma-ayarlari-render.js — TKP.12.12.26-19:57.1849
+/* firma-ayarlari-render.js — TKP.12.12.26-20:14.1850
    Firma Ayarları sayfası (MADDE 6a / 7, 12.12.2026, Abdullah onayı).
    Satıra dokun → alttan değiştirme penceresi → Kaydet: FirmaAyar.kaydet(). */
 
@@ -12,9 +12,28 @@ window.addEventListener("error", function(ev){
     web:  { baslik: "ÜRÜN WEB SAYFASI", aciklama: function(){ return "Ürünün “Web Sayfası” seçeneği bu sitede arama yapar. Örnek: www.firma.com"; } },
     kod1: { baslik: "1. KOD ADI", aciklama: function(v){ return "Sepet, belgeler, ürün tabloları ve aramada <b>" + esc(v) + "</b> yazan her yerde bu ad görünür. Kayıtlı veriler değişmez."; } },
     kod2: { baslik: "2. KOD ADI", aciklama: function(v){ return "Sepet, belgeler, ürün tabloları ve aramada <b>" + esc(v) + "</b> yazan her yerde bu ad görünür. Kayıtlı veriler değişmez."; } },
+    fiyatPB: { baslik: "FİYAT LİSTESİ PARA BİRİMİ", pb: true, aciklama: function(){ return "Fiyat listesi, sepet ve belgelerdeki fiyat etiketleri (€ / EURO) bu para birimiyle görünür. Sadece etiket ve kur değişir; kayıtlı fiyatlar çevrilmez."; } },
+    yerelPB: { baslik: "YEREL PARA BİRİMİ", pb: true, aciklama: function(){ return "Fatura toplamı ve yerel tutarlar (₺ / TL) bu para birimiyle görünür. Kur, fiyat listesi para biriminden buna göre çekilir."; } },
     logo: { baslik: "LOGO", aciklama: function(){ return "PDF belgelerinin üstünde görünür. Küçük ve yatay bir resim seçin; en fazla 600×200 piksele küçültülür."; } }
   };
-  var aktif = null, yeniLogo = null;
+  var aktif = null, yeniLogo = null, secilenPB = null;
+  function pbMetin(kod){ var p = FirmaAyar.PARA_BIRIMLERI[kod]; return kod + " · " + (p ? p.sem : ""); }
+  function pbListeCiz(alan){
+    var A = FirmaAyar.hepsi(), diger = alan === "fiyatPB" ? A.yerelPB : A.fiyatPB;
+    var kutu = $("faPbListe"); kutu.innerHTML = "";
+    Object.keys(FirmaAyar.PARA_BIRIMLERI).forEach(function(kod){
+      var p = FirmaAyar.PARA_BIRIMLERI[kod];
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "radio");
+      b.className = "fa-pb-secenek" + (kod === secilenPB ? " fa-pb-secenek--secili" : "");
+      b.setAttribute("aria-checked", kod === secilenPB ? "true" : "false");
+      b.disabled = kod === diger;
+      b.innerHTML = '<span class="fa-pb-sem">' + esc(p.sem) + '</span><span class="fa-pb-ad">' + esc(kod) + " · " + esc(p.ad) +
+        (kod === diger ? "<small>Diğer para birimi olarak seçili</small>" : "") + '</span><span class="fa-pb-radyo"></span>';
+      b.onclick = function(){ secilenPB = kod; pbListeCiz(alan); };
+      kutu.appendChild(b);
+    });
+  }
 
   function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function $(id){ return document.getElementById(id); }
@@ -25,6 +44,8 @@ window.addEventListener("error", function(ev){
     $("faDeger-web").textContent = FirmaAyar.webKisa();
     $("faDeger-kod1").textContent = A.kod1;
     $("faDeger-kod2").textContent = A.kod2;
+    $("faDeger-fiyatPB").textContent = pbMetin(A.fiyatPB);
+    $("faDeger-yerelPB").textContent = pbMetin(A.yerelPB);
     $("faDeger-logo").textContent = FirmaAyar.logoOzelMi() ? "Yüklenen logo" : "Varsayılan logo";
     $("faLogoOnizleme").src = FirmaAyar.logo();
   }
@@ -33,18 +54,20 @@ window.addEventListener("error", function(ev){
     aktif = alan; yeniLogo = null;
     var A = FirmaAyar.hepsi(), tanim = ALANLAR[alan];
     $("faPencereBaslik").textContent = tanim.baslik;
-    var logoMu = alan === "logo";
-    $("faGirdi").hidden = logoMu;
+    var logoMu = alan === "logo", pbMu = !!tanim.pb;
+    $("faGirdi").hidden = logoMu || pbMu;
+    $("faPbListe").hidden = !pbMu;
+    if(pbMu){ secilenPB = A[alan]; pbListeCiz(alan); }
     $("faLogoAlan").hidden = !logoMu;
     if(logoMu){
       $("faLogoBuyuk").src = FirmaAyar.logo();
-    }else{
+    }else if(!pbMu){
       $("faGirdi").value = alan === "web" ? FirmaAyar.webKisa() : A[alan];
       $("faGirdi").placeholder = alan === "web" ? FirmaAyar.VARSAYILAN.web.replace(/^https?:\/\//, "") : FirmaAyar.VARSAYILAN[alan];
     }
     $("faAciklama").innerHTML = tanim.aciklama(alan === "web" ? "" : FirmaAyar.VARSAYILAN[alan]);
     $("faPerde").hidden = false;
-    if(!logoMu) setTimeout(function(){ $("faGirdi").focus(); }, 50);
+    if(!logoMu && !pbMu) setTimeout(function(){ $("faGirdi").focus(); }, 50);
   }
   function pencereKapat(){ $("faPerde").hidden = true; aktif = null; yeniLogo = null; }
 
@@ -76,6 +99,8 @@ window.addEventListener("error", function(ev){
     if(alan === "logo"){
       if(yeniLogo === null){ pencereKapat(); return; }
       deger = yeniLogo; // "" = varsayılana dön
+    }else if(ALANLAR[alan].pb){
+      deger = secilenPB;
     }else{
       deger = $("faGirdi").value.trim();
     }

@@ -1,5 +1,5 @@
 /*
-  ayarlar-sync.js — TKP.04.11.26-19:30.1474 (04.11.2026: otomatik kur +0,10 düzeltmesi kaldırıldı)
+  ayarlar-sync.js — TKP.12.12.26-20:14.1850 (04.11.2026: otomatik kur +0,10 düzeltmesi kaldırıldı)
   ===============
   27.10.2026 PERFORMANS KAZANIMI: otomatik kur çekme zincirindeki her
   denemeye (TCMB/Frankfurter/yedek) 5 saniyelik zaman aşımı eklendi — bkz.
@@ -99,12 +99,23 @@ var AyarlarSync = (function(){
       });
   }
 
+  // Madde 6b: kur çifti Firma Ayarları'ndaki para birimlerinden gelir
+  // (varsayılan EUR → TRY). FirmaAyar yüklenmemişse eski davranış korunur.
+  function kurCifti(){
+    var fa = window.FirmaAyar;
+    return {
+      fiyat: (fa && fa.fiyatKod) ? fa.fiyatKod() : "EUR",
+      yerel: (fa && fa.yerelKod) ? fa.yerelKod() : "TRY"
+    };
+  }
+
   function tcmbXmldenKurAyikla(xmlMetin){
     var dp = new DOMParser();
     var dom = dp.parseFromString(xmlMetin, "text/xml");
     if(dom.querySelector("parsererror")) return null;
     var currencyNode = Array.prototype.find.call(dom.getElementsByTagName("Currency"), function(n){
-      return n.getAttribute("Kod") === "EUR" || n.getAttribute("CurrencyCode") === "EUR";
+      var k = kurCifti().fiyat;
+      return n.getAttribute("Kod") === k || n.getAttribute("CurrencyCode") === k;
     });
     if(!currencyNode) return null;
     var satisNode = currencyNode.getElementsByTagName("ForexSelling")[0];
@@ -126,21 +137,23 @@ var AyarlarSync = (function(){
 
   function otomatikKurGetir(zorlaMi, geriBildir){
     if(!zorlaMi && !kurBayatMi()){ if(geriBildir) geriBildir(true); return; }
-    tekKaynaktanDene(
+    var cift = kurCifti();
+    var tcmbUygun = cift.yerel === "TRY";
+    (tcmbUygun ? tekKaynaktanDene : function(u, c, ok, hata){ hata("TCMB yalnız TRY karşılığı verir"); })(
       "https://www.tcmb.gov.tr/kurlar/today.xml",
       {xml: tcmbXmldenKurAyikla},
       function(kur){ kur = kur + OTOMATIK_KUR_DUZELTME; kurKaydet(kur,"tcmb"); if(geriBildir) geriBildir(true, kur, "tcmb"); },
       function(errTcmb){
         console.error("TCMB'den kur çekilemedi (CORS/ağ olabilir), Frankfurter deneniyor:", errTcmb);
         tekKaynaktanDene(
-          "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=TRY",
-          function(v){ return v && v.rates && v.rates.TRY; },
+          "https://api.frankfurter.dev/v1/latest?base=" + cift.fiyat + "&symbols=" + cift.yerel,
+          function(v){ return v && v.rates && v.rates[cift.yerel]; },
           function(kur){ kur = kur + OTOMATIK_KUR_DUZELTME; kurKaydet(kur,"frankfurter"); if(geriBildir) geriBildir(true, kur, "frankfurter"); },
           function(err1){
             console.error("Frankfurter'dan da kur çekilemedi, yedek kaynak deneniyor:", err1);
             tekKaynaktanDene(
-              "https://open.er-api.com/v6/latest/EUR",
-              function(v){ return v && v.rates && v.rates.TRY; },
+              "https://open.er-api.com/v6/latest/" + cift.fiyat,
+              function(v){ return v && v.rates && v.rates[cift.yerel]; },
               function(kur){ kur = kur + OTOMATIK_KUR_DUZELTME; kurKaydet(kur,"yedek"); if(geriBildir) geriBildir(true, kur, "yedek"); },
               function(err2){
                 console.error("Yedek kaynaktan da kur çekilemedi:", err2);
@@ -154,6 +167,14 @@ var AyarlarSync = (function(){
   }
 
   function otomatikKurGuncellemeyiBaslat(){
+    // Para birimi çifti değişince kuru hemen yeniden çek.
+    if(window.FirmaAyar && FirmaAyar.degisince){
+      var sonCift = kurCifti().fiyat + kurCifti().yerel;
+      FirmaAyar.degisince(function(){
+        var c = kurCifti().fiyat + kurCifti().yerel;
+        if(c !== sonCift){ sonCift = c; otomatikKurGetir(true); }
+      });
+    }
     otomatikKurGetir(false);
     setInterval(function(){ otomatikKurGetir(false); }, IKI_SAAT_MS);
   }

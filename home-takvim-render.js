@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.10.12.26-23:05.1821
+  home-takvim-render.js — TKP.12.12.26-20:14.1850
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -327,7 +327,7 @@
   // Üst: tür logoları (aynı zamanda yeni kaydın türü). Çizgili kâğıtta günün temas satırları
   // (+ eski serbest defter satırları), "İŞLEMLER" ve altta "YENİ KAYIT": firma ara, not, hatırlatma, Kaydet.
   // Kayıt müşterinin temas geçmişine CustomerData.ziyaretEkle ile yazılır (Ziyaret Takvimi ile aynı kaynak).
-  function tutarYaz(v){ return (Math.round((v || 0) * 100) / 100).toLocaleString("tr-TR", {minimumFractionDigits:2, maximumFractionDigits:2}) + " €"; }
+  function tutarYaz(v){ return (Math.round((v || 0) * 100) / 100).toLocaleString("tr-TR", {minimumFractionDigits:2, maximumFractionDigits:2}) + (" " + PB_FS()); }
   function hhmm(ts){ var d = new Date(ts); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
   function miniIk(t){ return "<span class='ht-mk' style='background:" + TUR_T[t].bg + "'><svg viewBox='0 0 24 24' aria-hidden='true'>" + TUR_T[t].svg + "</svg></span>"; }
   function yarinAnahtar(a){ var p = a.split("-"); var d = new Date(+p[0], +p[1]-1, +p[2]+1); return anahtar(d.getFullYear(), d.getMonth(), d.getDate()); }

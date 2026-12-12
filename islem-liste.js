@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.12.12.26-13:00.1844
+  islem-liste.js — TKP.12.12.26-20:14.1850
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -209,7 +209,7 @@ var IslemListesi = (function(){
     konum = String(konum || "").replace(/\s*\/\s*/g, " - ").toLocaleUpperCase("tr-TR");
     var euro;
     if(k._beklemede) euro = "<b class='sr-kv-yazi'>⏳ " + TipEtiket.kisa.stok + "</b>";
-    else euro = k._tutar > 0 ? "<b>" + fmt(k._tutar) + " €</b>" : "<b class='sr-kv-yok'>—</b>";
+    else euro = k._tutar > 0 ? "<b>" + fmt(k._tutar) + (" " + PB_FS() + "</b>") : "<b class='sr-kv-yok'>—</b>";
     var tl = tlDeger(k, kdvDahilGoster);
     var prim = primTlHesapla(k);
     return "<div class='sr-satir sr-kart" + (k._beklemede ? " sr-satir--beklemede" : "") + (kacanMi ? " sr-kart--kacan" : "") + "' data-i='" + i + "'>"
@@ -218,8 +218,8 @@ var IslemListesi = (function(){
       +   "<div class='sr-ad-satir'><span class='sr-firma-h'>" + musteri + "</span></div>"
       +   (konum ? "<div class='sr-konum-alt'>" + ((typeof IkonSvg !== "undefined") ? "<span class='sr-konum-ik' aria-hidden='true'>" + IkonSvg.svg("pin") + "</span>" : "") + htmlEsc(konum) + "</div>" : "")
       +   "<div class='sr-kutular'>"
-      +     "<div class='sr-kv sr-kv--eur'><span>EURO</span><div class='sr-tutar-h'>" + euro + "</div></div>"
-      +     "<div class='sr-kv sr-kv--tl'><span>TL</span>" + (tl > 0 ? "<b>" + Math.round(tl).toLocaleString("tr-TR") + " TL</b>" : "<b class='sr-kv-yok'>—</b>") + "</div>"
+      +     ("<div class='sr-kv sr-kv--eur'><span>" + PB_FY() + "</span><div class='sr-tutar-h'>") + euro + "</div></div>"
+      +     ("<div class='sr-kv sr-kv--tl'><span>" + PB_YY() + "</span>") + (tl > 0 ? "<b>" + Math.round(tl).toLocaleString("tr-TR") + (" " + PB_YY() + "</b>") : "<b class='sr-kv-yok'>—</b>") + "</div>"
       +     (primSatiriGoster ? primKutusuHTML(k, prim, kacanMi) : "")
       +   "</div>"
       +   yeniRotaHTML(k)
@@ -236,7 +236,7 @@ var IslemListesi = (function(){
     });
     return gruplar.map(function(g){
       // 06.12.2026 (Tasarım A): gün şeridinde işlem sayısı ve günün TL toplamı (her işlem kendi kuruyla)
-      return "<div class='sr-grup-baslik'><span>" + gunBasligi(g.ts) + "<small class='sr-gun-say'>" + g.satirlar.length + " işlem</small></span><span class='sr-gun-top'>" + fmt(g.toplam) + " €" + (g.tl > 0 ? "<small class='sr-gun-tl'>" + Math.round(g.tl).toLocaleString("tr-TR") + " TL</small>" : "") + "</span></div>"
+      return "<div class='sr-grup-baslik'><span>" + gunBasligi(g.ts) + "<small class='sr-gun-say'>" + g.satirlar.length + " işlem</small></span><span class='sr-gun-top'>" + fmt(g.toplam) + (" " + PB_FS()) + (g.tl > 0 ? "<small class='sr-gun-tl'>" + Math.round(g.tl).toLocaleString("tr-TR") + (" " + PB_YY() + "</small>") : "") + "</span></div>"
         + "<div class='sr-liste-kutu'>" + g.satirlar.join("") + "</div>";
     }).join("");
   }
@@ -502,7 +502,7 @@ var IslemListesi = (function(){
       // Toplam SADECE tür "Sipariş" iken gösterilir — numune/teklif/proforma
       // tutarlarını sipariş toplamına katmak yanıltıcı olurdu.
       var toplam = etkinTip === "siparis"
-        ? "<div class='il-oz-s'>" + fmt(o.toplamEuro) + " €<small>≈ " + Math.round(o.toplamTl).toLocaleString("tr-TR") + " TL</small></div>" : "";
+        ? "<div class='il-oz-s'>" + fmt(o.toplamEuro) + (" " + PB_FS() + "<small>≈ ") + Math.round(o.toplamTl).toLocaleString("tr-TR") + (" " + PB_YY() + "</small></div>") : "";
       var h = "<div class='il-oz'><div class='il-oz-t'>" + htmlEsc(ozetMetni()) + "<small>" + alt + "</small></div>" + toplam
         + (filtreVarMi() ? "<button type='button' class='il-temizle' data-act='temizle'>✕ Temizle</button>" : "") + "</div>";
 

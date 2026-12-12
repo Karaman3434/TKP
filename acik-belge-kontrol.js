@@ -1,6 +1,6 @@
 /*
-  acik-belge-kontrol.js — TKP.10.12.26-00:21.1804 (YENİ DOSYA, 27.10.2026)
-  (önceki: TKP.10.12.26-00:21.1804) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
+  acik-belge-kontrol.js — TKP.12.12.26-20:14.1850 (YENİ DOSYA, 27.10.2026)
+  (önceki: TKP.12.12.26-20:14.1850) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
   ============================================================
   ROTA DEĞİŞİKLİĞİ (Abdullah onayı): "İşlem Yap" → tip seç akışı artık
   Cari Kart'a UĞRAMADAN direkt cart.html'e (Ürün Bul/Sepet) gidiyor. Bu
@@ -67,7 +67,7 @@ var AcikBelgeKontrol = (function(){
       return;
     }
     var s = document.createElement("script");
-    s.src = "hareket-tablo.js?v=TKP.12.12.26-19:57.1849";
+    s.src = "hareket-tablo.js?v=TKP.12.12.26-20:14.1850";
     s.onload = function(){
       kaynaklarHazir = true;
       kaynaklarYukleniyor = false;
@@ -167,7 +167,7 @@ var AcikBelgeKontrol = (function(){
     document.getElementById("abkMetin").textContent =
       musteri.ad + " için, henüz siparişe dönüşmemiş bir " + (etiket||acikBelge.tip) + " bulundu:";
     document.getElementById("abkKayitMetin").textContent =
-      (acikBelge.kod||"") + " · " + (acikBelge.tarih||"") + " · " + fmt(acikBelge.tutar) + " EURO";
+      (acikBelge.kod||"") + " · " + (acikBelge.tarih||"") + " · " + fmt(acikBelge.tutar) + (" " + PB_FY());
     var onizlemeAlani = document.getElementById("abkOnizlemeAlani");
     onizlemeAlani.hidden = true;
     onizlemeAlani.innerHTML = "";

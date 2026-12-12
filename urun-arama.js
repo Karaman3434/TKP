@@ -1,5 +1,5 @@
 /*
-  urun-arama.js — TKP.09.12.26-02:14.1796
+  urun-arama.js — TKP.12.12.26-20:14.1850
   GÜNCELLEME (04.11.2026, Abdullah onayı): arama bölümü ikiye bölündü; müşteri paneli
   arama kutusu ile sonuç listesi arasında (uaIzinleriUygula iki bölümü birden gizler).
   GÜNCELLEME (27.10.2026, Abdullah onayı — mini arama özelliği): aşağıdaki
@@ -165,7 +165,7 @@ function uaSonuclariCiz(){
         + "<div class='urun-adi'>" + htmlEsc(bilgi.ad) + "</div>"
         + "</td>"
         + "<td class='urun-islem-hucre'><div class='urun-islem-grup'>"
-        + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + " €</span>"
+        + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + (" " + PB_FS() + "</span>")
         + (hesaplaVarMi ? "<button class='btn-hesapla-ac' data-idx='" + idx + "' title='Seç ve Hesapla' aria-label='Seç ve Hesapla'>SEÇ VE<br>HESAPLA</button>" : "")
         + "</div></td>"
         + "</tr>";
@@ -292,7 +292,7 @@ function uaUrunSatisGecmisiniAc(berta, abas, ad){
           + "<span class='urun-gecmis-musteri'>" + (typeof CustomerData !== "undefined" && CustomerData.kodAdHtml ? CustomerData.kodAdHtml(g.musteriId, g.musteri) : htmlEsc(g.musteri)) + "</span>"
           + "<span class='urun-gecmis-tarih'>" + htmlEsc(g.tarih) + "</span>"
           + "</div>"
-          + "<div class='urun-gecmis-detay'>" + g.adet + " adet · " + g.iskBirim.toFixed(2) + " EURO/birim · %" + g.iskonto + " iskonto</div>"
+          + "<div class='urun-gecmis-detay'>" + g.adet + " adet · " + g.iskBirim.toFixed(2) + (" " + PB_FY() + "/birim · %") + g.iskonto + " iskonto</div>"
           + "</div>";
       }).join("");
     }

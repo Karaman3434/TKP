@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.12.12.26-02:33.1835
+  cari-kart-render.js — TKP.12.12.26-20:14.1850
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -698,7 +698,7 @@ document.addEventListener("DOMContentLoaded", function(){
       document.getElementById("acikBelgeUyariMetin").textContent =
         musteriVerisi.ad + " için, henüz siparişe dönüşmemiş bir " + (etiket||acikBelge.tip) + " bulundu:";
       document.getElementById("acikBelgeUyariKayitMetin").textContent =
-        (acikBelge.kod||"") + " · " + (acikBelge.tarih||"") + " · " + fmt(acikBelge.tutar) + " EURO";
+        (acikBelge.kod||"") + " · " + (acikBelge.tarih||"") + " · " + fmt(acikBelge.tutar) + (" " + PB_FY());
       // EKLENDİ (27.10.2026, Abdullah onayı): satıra dokununca, aynı pencere
       // içinde, belgenin gerçek ürün tablosu açılır — bkz.
       // acikBelgeOnizlemeAcKapat. Her yeni uyarı gösteriminde önizleme alanı

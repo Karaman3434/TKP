@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.12.12.26-19:57.1849
-  (önceki: TKP.12.12.26-19:57.1849)
+  hareket-tablo.js — TKP.12.12.26-20:14.1850
+  (önceki: TKP.12.12.26-20:14.1850)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -117,7 +117,7 @@ var HareketTablo = (function(){
   // sınıfı) — kopyalanan/gönderilen tabloda yalnızca EURO kalır.
   function netTlHtml(netEuro, kur){
     if(!kur) return "";
-    return "<span class='belge-net-tl'>≈ " + Math.round(netEuro*kur).toLocaleString("tr-TR") + " TL</span>";
+    return "<span class='belge-net-tl'>≈ " + Math.round(netEuro*kur).toLocaleString("tr-TR") + (" " + PB_YY() + "</span>");
   }
 
   // BAKİYE NOTU (07.10.2026 → 21.10.2026 güncellemesi, Abdullah'ın isteğiyle)
@@ -155,7 +155,7 @@ var HareketTablo = (function(){
       // Bedelsizde LİSTE/İSK/NET hücreleri boş; sadece kırmızı çizgi (gerçek
       // eleman — ::after değil — çünkü Gönder'deki html2canvas görseli de çizsin).
       var bdlCizgiTd = "<td class='belge-td-bdl-iptal belge-bdl-beyaz-hucre' style='background:#fff!important;background-color:#fff!important;color:#fff!important;" + BDL_ORTA_STIL + "'><span class='belge-bdl-cizgi' style='display:block;width:100%;height:2px;background:#d62828!important;margin:0;padding:0;'></span></td>";
-      var toplamHucreIcerik = !toplamVarMi ? "-" : (bedelsizMi ? bdlYazi : birimHucresiHtml(fmt(h.toplamEuro),"EURO"));
+      var toplamHucreIcerik = !toplamVarMi ? "-" : (bedelsizMi ? bdlYazi : birimHucresiHtml(fmt(h.toplamEuro),(PB_FY())));
       var netTl = toplamVarMi ? netTlHtml(h.iskontoluFiyat, kur) : "";
       // DÜZELTME (15.10.2026, Abdullah onayı): harf (B/A) ile kod arasındaki
       // boşluk kaldırıldı — "B11550400 - A1000912233" gibi bitişik.
@@ -183,13 +183,13 @@ var HareketTablo = (function(){
       // olduğu için yalnız ADET | NET € (≈ TL) | TOPLAM €; LİSTE/İSK/PRİM yine hiç üretilmez.
       if(basit){
         var etB = function(t, ik){ return "<span class='bk-et'>" + (ik || "") + t + "</span>"; };
-        var bdlB = "<td class='belge-td-net belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + etB("NET €", bkIk("net", "#5b6b7e")) + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:6px 4px 0;'></span></td>";
+        var bdlB = "<td class='belge-td-net belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + etB(("NET " + PB_FS()), bkIk("net", "#5b6b7e")) + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:6px 4px 0;'></span></td>";
         return "<tr class='" + (zeminSinifi||"") + "'>"
           + "<td class='belge-td-sira'>" + (i+1) + "</td>"
           + urunHucre
           + "<td class='belge-rakam-hucre belge-td-adet'>" + etB("ADET", bkIk("adet", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
-          + (bedelsizMi ? bdlB : "<td class='belge-rakam-hucre belge-td-net'>" + etB("NET €", bkIk("net", "#ffffff")) + "<span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</span></td>")
-          + "<td class='belge-td-toplam belge-rakam-hucre'>" + etB("TOPLAM €", bkIk("toplam", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
+          + (bedelsizMi ? bdlB : "<td class='belge-rakam-hucre belge-td-net'>" + etB(("NET " + PB_FS()), bkIk("net", "#ffffff")) + "<span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),(PB_FY()),netTl,true)+"</span>" : "-") + "</span></td>")
+          + "<td class='belge-td-toplam belge-rakam-hucre'>" + etB(("TOPLAM " + PB_FS()), bkIk("toplam", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
           + "</tr>";
       }
       var primHucre;
@@ -212,11 +212,11 @@ var HareketTablo = (function(){
         + "<td class='belge-td-sira'>" + (i+1) + "</td>"
         + urunHucre
         + "<td class='belge-rakam-hucre belge-td-adet'>" + et("ADET", bkIk("adet", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + birimHucresiHtml((u.adet!=null ? u.adet : "-"), "") + "</span></td>"
-        + (bedelsizMi ? bdlTd("belge-td-liste", "LİSTE €", "liste") + bdlTd("belge-td-isk", "İSK", "isk") + bdlTd("belge-td-net", "NET €", "net") : (
-            "<td class='belge-rakam-hucre belge-td-liste'>" + et("LİSTE €", bkIk("liste", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + (u.listeFiyat!=null ? birimHucresiHtml(fmt(u.listeFiyat),"EURO") : "-") + "</span></td>"
+        + (bedelsizMi ? bdlTd("belge-td-liste", ("LİSTE " + PB_FS()), "liste") + bdlTd("belge-td-isk", "İSK", "isk") + bdlTd("belge-td-net", ("NET " + PB_FS()), "net") : (
+            "<td class='belge-rakam-hucre belge-td-liste'>" + et(("LİSTE " + PB_FS()), bkIk("liste", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + (u.listeFiyat!=null ? birimHucresiHtml(fmt(u.listeFiyat),(PB_FY())) : "-") + "</span></td>"
           + "<td class='belge-rakam-hucre belge-td-isk'>" + et("İSK", bkIk("isk", "#ffffff")) + "<span class='belge-mail-rakam-stack'>" + (iskYuz100 ? "-" : (u.iskonto!=null ? "<span class='belge-isk-metin'>"+birimHucresiHtml(u.iskonto,"%","",true)+"</span>" : "-")) + "</span></td>"
-          + "<td class='belge-rakam-hucre belge-td-net'>" + et("NET €", bkIk("net", "#ffffff")) + "<span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),"EURO",netTl,true)+"</span>" : "-") + "</span></td>"))
-        + "<td class='belge-td-toplam belge-rakam-hucre'>" + et("TOPLAM €", bkIk("toplam", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
+          + "<td class='belge-rakam-hucre belge-td-net'>" + et(("NET " + PB_FS()), bkIk("net", "#ffffff")) + "<span class='belge-mail-rakam-stack'>" + (toplamVarMi ? "<span class='rozet-net'>"+birimHucresiHtml(fmt(h.iskontoluFiyat),(PB_FY()),netTl,true)+"</span>" : "-") + "</span></td>"))
+        + "<td class='belge-td-toplam belge-rakam-hucre'>" + et(("TOPLAM " + PB_FS()), bkIk("toplam", "#14243a")) + "<span class='belge-mail-rakam-stack'>" + toplamHucreIcerik + "</span></td>"
         + (primGizli ? "" : "<td class='belge-td-prim'>" + et("PRİM ₺") + primHucre + "</td>")
         + "</tr>";
     }).join("");
@@ -279,7 +279,7 @@ var HareketTablo = (function(){
     var primVar = (o.primTl != null) || !!o.primMetni;
     var kurPanelVar = !!o.kur && !o.kurPanelGizli;
     var kurIcSinifi = "belge-gt-kur-ic" + (o.kurManuelMi ? " belge-gt-kur-ic--manuel" : "") + (o.kurTiklanabilir ? " belge-gt-kur-ic--tiklanabilir" : "");
-    var kurEtiketMetni = "<span class='belge-gt-kur-etiket'>" + (o.kurManuelMi ? "✏️ Bu işlem kuru" : "Bu işlem kuru") + "</span><br><span class='belge-gt-kur-deger'>" + fmt(o.kur) + " EURO</span>";
+    var kurEtiketMetni = "<span class='belge-gt-kur-etiket'>" + (o.kurManuelMi ? "✏️ Bu işlem kuru" : "Bu işlem kuru") + "</span><br><span class='belge-gt-kur-deger'>" + fmt(o.kur) + (" " + PB_FY() + "</span>");
     var primDeger = o.primMetni ? o.primMetni : (Math.round(o.primTl||0).toLocaleString("tr-TR") + " TL");
     return "<div class='belge-gt-kutu'>"
       + "<div class='belge-gt-satir" + (primVar ? " belge-gt-satir--uclu" : "") + (o.kur ? " belge-gt-satir--yeni" : "") + "'>"
@@ -292,14 +292,14 @@ var HareketTablo = (function(){
         ? "<span class='belge-gt-grup2'>"
           + "<span class='belge-gt-etiket2'>GENEL TOPLAM</span>"
           + "<span class='belge-gt-yigin2'>"
-          +   "<b class='belge-gt-euro2'>" + fmt(o.genelToplam) + " EURO</b>"
-          +   "<span class='belge-gt-tl2'>≈ " + Math.round(o.genelToplam*o.kur).toLocaleString("tr-TR") + " TL</span>"
-          +   "<span class='belge-gt-kdv2'><small>KDV DAHİL</small> <b>" + Math.round(o.genelToplam*o.kur*1.2).toLocaleString("tr-TR") + " TL</b></span>"
+          +   "<b class='belge-gt-euro2'>" + fmt(o.genelToplam) + (" " + PB_FY() + "</b>")
+          +   "<span class='belge-gt-tl2'>≈ " + Math.round(o.genelToplam*o.kur).toLocaleString("tr-TR") + (" " + PB_YY() + "</span>")
+          +   "<span class='belge-gt-kdv2'><small>KDV DAHİL</small> <b>" + Math.round(o.genelToplam*o.kur*1.2).toLocaleString("tr-TR") + (" " + PB_YY() + "</b></span>")
           + "</span>"
           + "</span>"
         : "<span class='belge-gt-etiket-deger-grup'>"
           + "<span class='belge-gt-etiket'>GENEL TOPLAM</span>"
-          + "<span class='belge-gt-deger'>" + fmt(o.genelToplam) + " EURO</span>"
+          + "<span class='belge-gt-deger'>" + fmt(o.genelToplam) + (" " + PB_FY() + "</span>")
           + "</span>")
       + "</div>"
       + "</div>";

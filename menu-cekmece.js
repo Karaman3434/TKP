@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.12.12.26-19:57.1849
+// menu-cekmece.js — TKP.12.12.26-20:14.1850
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.12.12.26-19:57.1849";
+  var D = "TKP.12.12.26-20:14.1850";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -559,7 +559,7 @@ function mcUrunSonuclariniCiz(q, panel, katalogTekrar){
       + "<div class='urun-adi'>" + mcHtmlEsc(bilgi.ad) + "</div>"
       + "</div>"
       + "<div class='urun-islem-grup'>"
-      + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + " €</span>"
+      + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + (" " + PB_FS() + "</span>")
       + (hesaplaVarMi ? "<button class='btn-hesapla-ac' data-idx='" + idx + "' title='Seç ve Hesapla' aria-label='Seç ve Hesapla'>SEÇ VE<br>HESAPLA</button>" : "")
       + "</div>"
       + "</div>";
@@ -709,7 +709,7 @@ function mcMusteriSonuclariniCiz(q, panel){
             + "<span class='mc-isl-pil' style='background:" + tm.bg + ";color:" + tm.fg + ";'>" + mcHtmlEsc(tm.kisa) + "</span>"
             + "<span class='mc-isl-kod'>" + mcHtmlEsc(k.kod || "—") + "</span>"
             + "<span class='mc-isl-tarih'>" + mcMusteriTarihKisaYil(k.ts) + "</span>"
-            + "<span class='mc-isl-tutar'>" + (k._tutar > 0 ? mcTutarMetni(k._tutar) + " €" : "—") + "</span>"
+            + "<span class='mc-isl-tutar'>" + (k._tutar > 0 ? mcTutarMetni(k._tutar) + (" " + PB_FS()) : "—") + "</span>"
             + "</div>";
         });
       }
@@ -887,7 +887,7 @@ function mcAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(mcAbkModulYukleniyor) return;
   mcAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-19:57.1849";
+  s.src = "acik-belge-kontrol.js?v=TKP.12.12.26-20:14.1850";
   s.onload = function(){
     mcAbkModulYukleniyor = false;
     mcAbkModulBekleyenler.forEach(function(fn){ fn(); });

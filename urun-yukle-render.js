@@ -1,3 +1,4 @@
+/* urun-yukle-render.js — TKP.12.12.26-20:14.1850 */
 /*
   urun-yukle-render.js (21.09.2026)
   ==================================
@@ -55,7 +56,7 @@ function dosyaSecildi(dosya){
     secilenUrunler = veri;
     document.getElementById("onizlemeOzet").textContent = veri.length + " ürün bulundu.";
     var ilkUc = veri.slice(0, 3).map(function(u){
-      return "• " + (u.urun||"") + " — " + (u.fiyat!=null?u.fiyat.toFixed(2):"?") + " EUR (Berta: " + (u.berta||"-") + ", Abas: " + (u.abas||"-") + ")";
+      return "• " + (u.urun||"") + " — " + (u.fiyat!=null?u.fiyat.toFixed(2):"?") + (" " + PB_FK() + " (Berta: ") + (u.berta||"-") + ", Abas: " + (u.abas||"-") + ")";
     }).join("<br>");
     document.getElementById("onizlemeListe").innerHTML = ilkUc + (veri.length>3 ? "<br>…ve " + (veri.length-3) + " ürün daha" : "");
     document.getElementById("onizlemeKutu").hidden = false;

@@ -1,5 +1,5 @@
 /*
-  calc-render.js — TKP.12.12.26-19:57.1849
+  calc-render.js — TKP.12.12.26-20:14.1850
   ====================================
   04.10.2026 (Abdullah'ın isteğiyle, İKİNCİ büyük değişiklik) — bu sayfanın
   KENDİ hesaplama kopyası (eski hesaplaVeGoster/kur seçimi/geçmiş alım
@@ -52,7 +52,7 @@ function aramaSonuclariniCiz(){
         + "<div class='urun-adi'>" + htmlEsc(bilgi.ad) + "</div>"
         + "</td>"
         + "<td class='urun-islem-hucre'><div class='urun-islem-grup'>"
-        + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + " €</span>"
+        + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + (" " + PB_FS() + "</span>")
         + "<button class='btn-add' data-idx='" + idx + "'>SEÇ</button>"
         + "</div></td>"
         + "</tr>";

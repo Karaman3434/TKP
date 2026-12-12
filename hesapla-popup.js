@@ -1,5 +1,5 @@
 /*
-  hesapla-popup.js — TKP.12.12.26-19:57.1849
+  hesapla-popup.js — TKP.12.12.26-20:14.1850
   =======================================
   GÜNCELLENDİ (02.11.2026, Abdullah onayı — mockup onaylandı: "Ok tmm
   kodlayalım"): cart.html'de alttaki "Kapat" ve "SEPETE EKLE" butonları
@@ -138,7 +138,7 @@ var HesaplaPopup = (function(){
       // kayıtları da gelebildiği için, ipucunda hangi tür olduğu da
       // gösteriliyor (sipariş değilse "kesinleşmiş satış" ile karıştırılmasın).
       var sonTipEtiket = TIP_ETIKET_KISA[son.tip] || "";
-      kutu.innerHTML = "🕓 Bu müşteriye en son: <b>" + (son.tarih||"-") + (sonTipEtiket ? " (" + sonTipEtiket + ")" : "") + " · %" + CartData.fmt(son.iskonto) + " isk. · " + CartData.fmt(son.netFiyat) + " EUR net · " + CartData.fmt(son.adet) + " adet</b>"
+      kutu.innerHTML = "🕓 Bu müşteriye en son: <b>" + (son.tarih||"-") + (sonTipEtiket ? " (" + sonTipEtiket + ")" : "") + " · %" + CartData.fmt(son.iskonto) + " isk. · " + CartData.fmt(son.netFiyat) + (" " + PB_FK() + " net · ") + CartData.fmt(son.adet) + " adet</b>"
         + (kayitlar.length > 1 ? " — diğer kayıtlar için dokun" : "");
       kutu.hidden = false;
       otomatikKucultSatira(kutu);
@@ -173,10 +173,10 @@ var HesaplaPopup = (function(){
       var kdv = CartData.kdvOku();
       var h = CartData.hesapla(urun, kur, kdv);
 
-      document.getElementById("hpIskontoluFiyat").innerHTML = CartData.fmt(h.iskontoluFiyat) + "<span class='hc-turuncu-birim'>EURO</span>";
-      document.getElementById("hpTlBirimFiyat").innerHTML = CartData.fmt(h.tlBirimFiyat) + "<span class='hc-turuncu-birim'> TL</span>";
-      document.getElementById("hpToplamEuro").textContent = CartData.fmt(h.toplamEuro) + " EURO";
-      document.getElementById("hpFaturaToplam").textContent = CartData.fmt(h.faturaToplam) + " TL";
+      document.getElementById("hpIskontoluFiyat").innerHTML = CartData.fmt(h.iskontoluFiyat) + ("<span class='hc-turuncu-birim'>" + PB_FY() + "</span>");
+      document.getElementById("hpTlBirimFiyat").innerHTML = CartData.fmt(h.tlBirimFiyat) + ("<span class='hc-turuncu-birim'> " + PB_YY() + "</span>");
+      document.getElementById("hpToplamEuro").textContent = CartData.fmt(h.toplamEuro) + (" " + PB_FY());
+      document.getElementById("hpFaturaToplam").textContent = CartData.fmt(h.faturaToplam) + (" " + PB_YY());
       var kur2 = kur||0;
       var primTL = h.mudurPrim*kur2;
       var primKutu = document.getElementById("hpPrimTL");
@@ -350,7 +350,7 @@ var HesaplaPopup = (function(){
     if(!gecmisAlimKayitlari || !gecmisAlimKayitlari.length) return;
     var html = gecmisAlimKayitlari.map(function(k){
       var tipEtiket = TIP_ETIKET_KISA[k.tip] || "";
-      return "<div class='gecmis-alim-satir'>" + (k.tarih||"-") + (tipEtiket ? " (" + tipEtiket + ")" : "") + " · " + CartData.fmt(k.adet) + " adet · %" + CartData.fmt(k.iskonto) + " isk. · " + CartData.fmt(k.netFiyat) + " EUR net</div>";
+      return "<div class='gecmis-alim-satir'>" + (k.tarih||"-") + (tipEtiket ? " (" + tipEtiket + ")" : "") + " · " + CartData.fmt(k.adet) + " adet · %" + CartData.fmt(k.iskonto) + " isk. · " + CartData.fmt(k.netFiyat) + (" " + PB_FK() + " net</div>");
     }).join("");
     document.getElementById("hpGecmisAlimListesi").innerHTML = html;
     document.getElementById("hpGecmisAlimOverlay").hidden = false;

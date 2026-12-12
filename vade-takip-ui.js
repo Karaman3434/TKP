@@ -1,5 +1,5 @@
 /*
-  vade-takip-ui.js — TKP.11.11.26-16:29.1574
+  vade-takip-ui.js — TKP.12.12.26-20:14.1850
   ======================================
   Fatura Vade Takip satırının HTML'i (Ana Sayfa'dan açılan liste VE Müşteri
   Kartı aynı satır görünümünü kullanır) + rozete dokununca ödendi/geri al.
@@ -65,7 +65,7 @@ var VadeTakipUI = (function(){
       + "<div class='vt-ust'>" + ustSol
       + "<span class='vt-rozet" + (o.odendi ? " vt-rozet--odendi" : "") + "' data-ts='" + o.ts + "' data-odendi='" + (o.odendi?"1":"0") + "' style='background:" + meta.bg + ";color:" + meta.renk + ";'>" + rozetYazisi(o) + "</span>"
       + "</div>"
-      + "<div class='vt-alt'><span class='vt-kod'>" + esc(o.kod) + " · " + tarihKisa(o.kesimTs) + "</span><span class='vt-tutar'>" + (typeof VadeTakip !== "undefined" ? VadeTakip.tutarHTML(o.tutar) : fmt(o.tutar) + " EURO") + "</span></div>"
+      + "<div class='vt-alt'><span class='vt-kod'>" + esc(o.kod) + " · " + tarihKisa(o.kesimTs) + "</span><span class='vt-tutar'>" + (typeof VadeTakip !== "undefined" ? VadeTakip.tutarHTML(o.tutar) : fmt(o.tutar) + (" " + PB_FY())) + "</span></div>"
       + "</div></div>";
   }
 

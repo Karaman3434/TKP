@@ -1,5 +1,5 @@
 /*
-  reports-render.js — TKP.06.12.26-11:00.1730
+  reports-render.js — TKP.12.12.26-20:14.1850
   =================
   Aylık Sipariş & Prim Özeti tablosunu çizer: "Son 12 Ay" ya da seçilen yıl
   (06.12.2026 yıl seçici; yıllar kendiliğinden oluşur). Bir aya
@@ -58,23 +58,23 @@ function istatistikleriCiz(){
       var mevcutAySinifi = (mevcutMi && i===0) ? " aylik-ozet-satir--mevcut-ay" : "";
       return "<tr class='" + mevcutAySinifi.trim() + "'>"
         + "<td class='aylik-ozet-ay-hucre'>" + a.ayAd + " " + a.yil + "</td>"
-        + "<td>" + fmt(a.toplam) + " EURO</td>"
-        + "<td class='aylik-ozet-satirtl-hucre'>" + fmt(a.toplamTl) + " ₺</td>"
-        + "<td class='aylik-ozet-prim-hucre'>" + fmt(a.prim) + " EURO</td>"
+        + "<td>" + fmt(a.toplam) + (" " + PB_FY() + "</td>")
+        + "<td class='aylik-ozet-satirtl-hucre'>" + fmt(a.toplamTl) + (" " + PB_YS() + "</td>")
+        + "<td class='aylik-ozet-prim-hucre'>" + fmt(a.prim) + (" " + PB_FY() + "</td>")
         + "<td class='aylik-ozet-primtl-hucre'>" + fmt(a.primTl) + " ₺</td>"
         + "</tr>";
     }).join("");
     if(!ozet.aylar.length){
       document.getElementById("istAylikListe").innerHTML = "<tr><td colspan='5' class='aylik-ozet-bos'>Bu yıl için henüz ay yok.</td></tr>";
     }
-    document.getElementById("istAylikGenelToplam").textContent = fmt(genelToplam) + " EURO";
-    document.getElementById("istAylikGenelToplamTl").textContent = fmt(genelToplamTl) + " ₺";
-    document.getElementById("istAylikGenelPrim").textContent = fmt(genelPrim) + " EURO";
+    document.getElementById("istAylikGenelToplam").textContent = fmt(genelToplam) + (" " + PB_FY());
+    document.getElementById("istAylikGenelToplamTl").textContent = fmt(genelToplamTl) + (" " + PB_YS());
+    document.getElementById("istAylikGenelPrim").textContent = fmt(genelPrim) + (" " + PB_FY());
     document.getElementById("istAylikGenelPrimTl").textContent = fmt(genelPrimTl) + " ₺";
     var kurNotuEl = document.getElementById("istAylikKurNotu");
     if(ozet.kur){
       kurNotuEl.className = "aylik-ozet-kur-notu";
-      kurNotuEl.textContent = "Her kayıt kendi işlem gününün kuruyla hesaplanır; kuru eksik olan eski kayıtlarda yedek olarak bugünün kuru (1 EURO = " + fmt(ozet.kur) + " ₺) kullanılır.";
+      kurNotuEl.textContent = ("Her kayıt kendi işlem gününün kuruyla hesaplanır; kuru eksik olan eski kayıtlarda yedek olarak bugünün kuru (1 " + PB_FY() + " = ") + fmt(ozet.kur) + (" " + PB_YS() + ") kullanılır.");
     } else {
       kurNotuEl.className = "aylik-ozet-kur-notu aylik-ozet-kur-notu--hata";
       kurNotuEl.textContent = "⚠️ Güncel kur bulunamadı, TL Prim hesaplanamadı";
