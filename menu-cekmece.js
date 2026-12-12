@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.12.12.26-12:32.1842
+// menu-cekmece.js — TKP.12.12.26-13:00.1844
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.12.12.26-12:32.1842";
+  var D = "TKP.12.12.26-13:00.1844";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -619,10 +619,10 @@ function mcUrunSonuclariniCiz(q, panel, katalogTekrar){
 // şekilde nötr gösterilir; bu özellik için reports-data.js'i TÜM 42
 // sayfaya ekstra yüklemek kapsam dışı tutuldu. ----
 var MC_MUSTERI_TIP_ROZET = {
-  numune:   {kisa:TipEtiket.kisa.numune, bg:"#FFF0D9", fg:"#b7601f"},
-  teklif:   {kisa:TipEtiket.kisa.teklif, bg:"#DDF5E9", fg:"#0e6b34"},
-  proforma: {kisa:TipEtiket.kisa.proforma, bg:"#f3e8fb", fg:"#6a1b9a"},
-  siparis:  {kisa:TipEtiket.kisa.siparis, bg:"#DCEEFF", fg:"#0c447c"}
+  numune:   {kisa:TipEtiket.kisa.numune, bg:"#B51C70", fg:"#FFFFFF"},
+  teklif:   {kisa:TipEtiket.kisa.teklif, bg:"#15803D", fg:"#FFFFFF"},
+  proforma: {kisa:TipEtiket.kisa.proforma, bg:"#D9730B", fg:"#FFFFFF"},
+  siparis:  {kisa:TipEtiket.kisa.siparis, bg:"#1257C7", fg:"#FFFFFF"}
 };
 function mcMusteriSonIslemBilgisi(m){
   try{
@@ -639,10 +639,10 @@ function mcMusteriSonIslemBilgisi(m){
 }
 // 03.12.2026: müşteri kartındaki "son 5 işlem" — Son İşlemler listesiyle AYNI kaynak (ReportsData.islemSorgula, en yeni önce).
 var MC_ISLEM_TIP = {
-  teklif:   {kisa:TipEtiket.kisa.teklif,   bar:"#28a745", bg:"#b9e6c4", fg:"#14572a"},
-  numune:   {kisa:TipEtiket.kisa.numune,   bar:"#c2185b", bg:"#f6c1d6", fg:"#8e1244"},
-  proforma: {kisa:TipEtiket.kisa.proforma, bar:"#e8820c", bg:"#fbd5a6", fg:"#8f4d04"},
-  siparis:  {kisa:TipEtiket.kisa.siparis,  bar:"#1257c7", bg:"#c3d6f7", fg:"#0b3d91"}
+  teklif:   {kisa:TipEtiket.kisa.teklif,   bar:"#15803D", bg:"#15803D", fg:"#FFFFFF"},
+  numune:   {kisa:TipEtiket.kisa.numune,   bar:"#B51C70", bg:"#B51C70", fg:"#FFFFFF"},
+  proforma: {kisa:TipEtiket.kisa.proforma, bar:"#D9730B", bg:"#D9730B", fg:"#FFFFFF"},
+  siparis:  {kisa:TipEtiket.kisa.siparis,  bar:"#1257C7", bg:"#1257C7", fg:"#FFFFFF"}
 };
 function mcIslemSatirlariGosterilsinMi(){
   try{

@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.12.12.26-10:54.1837
+  islem-liste.js — TKP.12.12.26-13:00.1844
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -127,10 +127,10 @@ var IslemListesi = (function(){
   //   aşamalar (tarih + kod) › … + REVİZE + B.BAK + gönderim kanalı (WhatsApp / Mail).
   //   Sınıflar korunur: .sr-satir (data-i) ve .sr-firma-h (dokununca ürün penceresi), .sr-tutar-h (eski stil kancaları).
   var YENI_TUR = {
-    siparis:  {k:TipEtiket.kisa.siparis,  ad:"Sipariş",  renk:"#1257c7", zemin:"#e3edfc"},
-    teklif:   {k:TipEtiket.kisa.teklif,   ad:"Teklif",   renk:"#169a4c", zemin:"#e2f6ea"},
-    proforma: {k:TipEtiket.kisa.proforma, ad:"Proforma", renk:"#e8820c", zemin:"#fdefdc"},
-    numune:   {k:TipEtiket.kisa.numune,   ad:"Numune",   renk:"#b51c70", zemin:"#fbe4f0"}
+    siparis:  {k:TipEtiket.kisa.siparis,  ad:"Sipariş",  renk:"#FFFFFF", zemin:"#1257C7"},
+    teklif:   {k:TipEtiket.kisa.teklif,   ad:"Teklif",   renk:"#FFFFFF", zemin:"#15803D"},
+    proforma: {k:TipEtiket.kisa.proforma, ad:"Proforma", renk:"#FFFFFF", zemin:"#D9730B"},
+    numune:   {k:TipEtiket.kisa.numune,   ad:"Numune",   renk:"#FFFFFF", zemin:"#B51C70"}
   };
   var KANAL_AD = {whatsapp:"WhatsApp", mail:"Mail"};
   // olasi=true: teklif/proforma için siparişe dönerse alınacak OLASI prim (06.12.2026)
@@ -193,8 +193,8 @@ var IslemListesi = (function(){
   function satirHTML(k, i, primSatiriGoster, kdvDahilGoster){
     var kacanMi = k.durum === "kacan";
     var m = YENI_TUR[k.tip] || YENI_TUR.siparis;
-    var kutuRenk = kacanMi ? "#c0392b" : m.renk;
-    var kutuZemin = kacanMi ? "#fdecea" : m.zemin;   // 12.12.2026 (Madde 3/7, Kart A): tür kutusu açık zemin + renkli yazı
+    var kutuRenk = kacanMi ? "#FFFFFF" : m.renk;
+    var kutuZemin = kacanMi ? "#C81E2A" : m.zemin;   // 12.12.2026 (Madde 3/7, Kart A): tür kutusu açık zemin + renkli yazı
     var musteri = k.transactionCustomerInfo && k.transactionCustomerInfo.musteriAdi
       ? ((k.transactionCustomerInfo.musteriKodu||k.musteriId) ? "<b class='mk-kod'>" + htmlEsc(k.transactionCustomerInfo.musteriKodu||k.musteriId) + "</b> · " : "") + htmlEsc(k.transactionCustomerInfo.musteriAdi)
       : (typeof CustomerData !== "undefined" && CustomerData.kodAdHtml ? CustomerData.kodAdHtml(k.musteriId, k.musteri).replace("</b> - ", "</b> · ") : htmlEsc(k.musteri||""));

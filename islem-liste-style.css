@@ -1,4 +1,4 @@
-/* islem-liste-style.css — TKP.12.12.26-12:32.1842
+/* islem-liste-style.css — TKP.12.12.26-13:00.1844
    ORTAK İŞLEM LİSTESİ STİLİ (02.11.2026, Abdullah onayı): Son İşlemler,
    Satış Listesi, Ay Detay ve Kaçan Satışlar artık bu TEK dosyadan stillenir
    (islem-liste.js). Satır / gün bandı / rozet kuralları, onaylı "Son
@@ -436,3 +436,18 @@
 #islemlerListesi .sr-grup-baslik .sr-gun-say{ color:#C9D8EA !important; }
 #islemlerListesi .sr-grup-baslik span.sr-gun-top{ color:#fff !important; }
 #islemlerListesi .sr-grup-baslik .sr-gun-tl{ color:#C9D8EA !important; }
+
+/* MADDE 4 / 7 — ETİKETLER "B" DOLU RENK + BEYAZ YAZI (12.12.2026, Abdullah seçimi: "B" — "bazı işlemlerin fark edilmesi")
+   Tür kutusu (SİP/F.TEK/P.FAT/NUM/KAÇTI) ve ROTA etiketleri islem-liste.js YENI_TUR'dan, durum etiketleri burada.
+   Aynı renkler: customer-render.js MUSTERI_TIP_ROZET, menu-cekmece.js MC_MUSTERI_TIP_ROZET / MC_ISLEM_TIP. */
+#islemlerListesi .sr-kart .sr-rh{ font-weight:900 !important; }
+#islemlerListesi .sr-kart .sr-rh--kacan{ color:#FFFFFF !important; background:#C81E2A !important; }
+#islemlerListesi .sr-kart .sr-rh--rvz{ color:#FFFFFF !important; background:#C2410C !important; }
+#islemlerListesi .sr-kart .sr-rh--bak{ color:#FFFFFF !important; background:#A16207 !important; }
+#islemlerListesi .sr-kart .sr-rh.sr-rh--gd-mus{ color:#FFFFFF !important; background:#15803D !important; }
+#islemlerListesi .sr-kart .sr-rh.sr-rh--gd-zin{ color:#FFFFFF !important; background:#6D28D9 !important; }
+#islemlerListesi .sr-kart .sr-rh.sr-rh--gd-gnd{ color:#FFFFFF !important; background:#D97706 !important; }
+#islemlerListesi .sr-kart .sr-rh--gd .sr-gd-ik svg{ stroke:currentColor !important; }
+#islemlerListesi .sr-kart .sr-kanal{ color:#1F2A3A !important; font-weight:800 !important; }
+#islemlerListesi .sr-kart .sr-tur{ font-weight:900 !important; }
+#islemlerListesi .sr-kart .sr-tur small{ font-weight:800 !important; }

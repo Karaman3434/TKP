@@ -1,5 +1,5 @@
 /*
-  customer-render.js — TKP.10.12.26-14:17.1817
+  customer-render.js — TKP.12.12.26-13:00.1844
   GÜNCELLEME (27.10.2026, Abdullah onayı — ana sayfa mini arama özelliği):
   "?musteriAc=<id-veya-ad>" parametresiyle buraya gelinirse, ilgili müşteri
   bulunup GERÇEK hızlı pencere (hizliPencereyiAc) otomatik açılır — bkz.
@@ -149,10 +149,10 @@ function sonIslemBilgisi(m){
 // TABLO TASARIMI (13.10.2026) — rozet renkleri referans paletiyle (sp mavi,
 // ft yeşil, pf mor, nm turuncu) ve uygulamanın kendi tutarlı renk kuralıyla.
 var MUSTERI_TIP_ROZET = {
-  numune:   {kisa:TipEtiket.kisa.numune, bg:"#FFF0D9", fg:"#b7601f"},
-  teklif:   {kisa:TipEtiket.kisa.teklif, bg:"#DDF5E9", fg:"#0e6b34"},
-  proforma: {kisa:TipEtiket.kisa.proforma, bg:"#f3e8fb", fg:"#6a1b9a"},
-  siparis:  {kisa:TipEtiket.kisa.siparis, bg:"#DCEEFF", fg:"#0c447c"}
+  numune:   {kisa:TipEtiket.kisa.numune, bg:"#B51C70", fg:"#FFFFFF"},
+  teklif:   {kisa:TipEtiket.kisa.teklif, bg:"#15803D", fg:"#FFFFFF"},
+  proforma: {kisa:TipEtiket.kisa.proforma, bg:"#D9730B", fg:"#FFFFFF"},
+  siparis:  {kisa:TipEtiket.kisa.siparis, bg:"#1257C7", fg:"#FFFFFF"}
 };
 
 // Satırın solundaki renkli şerit + tür rozeti — işlem türüne göre ANLAMLI

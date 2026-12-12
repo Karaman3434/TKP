@@ -1,3 +1,4 @@
+/* takip-gerekenler-style.css — TKP.12.12.26-12:44.1843 */
 .sayfa { padding: 4px 6px 16px; }
 .tg-aciklama { font-size: 12px; color: #556170; line-height: 1.5; margin-bottom: 12px; }
 
@@ -63,3 +64,20 @@
   padding: 30px 0;
   font-style: italic;
 }
+
+/* =====================================================================================================
+   MADDE 4 / 7 — TAKİP GEREKENLER ORTAK KART (12.12.2026, Abdullah: "tüm listeler ortak tasarım")
+   İşlem listesi / Müşteri listesi kartıyla AYNI: beyaz kart, 1px #E3E8EF, 14px köşe, 10px iç boşluk, 8px aralık.
+   Bilgiler AYNI (kod · ad - şehir, "… gün önce"); gün bilgisi turuncu yumuşak etiket.
+   ===================================================================================================== */
+.tg-liste-kutu{ border:0; border-radius:0; overflow:visible; display:flex; flex-direction:column; gap:8px; }
+.tg-satir, .tg-satir:nth-child(even), .tg-satir:last-child{ background:#fff; border:1px solid #E3E8EF; border-radius:14px; padding:10px 12px; }
+.tg-cari-metin{ white-space:normal; overflow:visible; font-size:15px; line-height:1.3; }
+.tg-cari-metin .cari-kod{ color:#C81E2A; font-size:13px; font-weight:800; }
+.tg-cari-metin .cari-ayrac, .tg-cari-metin .cari-sehir{ color:#5B6B7E; font-size:12px; font-weight:600; }
+.tg-cari-metin .cari-isim{ color:#0F1B2D; font-size:15px; font-weight:700; }
+.tg-gun-etiket{ display:inline-block; margin-top:6px; font-size:11.5px; font-weight:800; color:#B45309; background:#FEF3E2; border-radius:6px; padding:3px 8px; }
+/* Müşteri listesiyle aynı yerleşim: üstte kod, altında ad, altında şehir */
+.tg-cari-metin .cari-kod, .tg-cari-metin .cari-isim, .tg-cari-metin .cari-sehir{ display:block; }
+.tg-cari-metin .cari-ayrac{ display:none; }
+.tg-cari-metin .cari-sehir{ margin-top:2px; }
