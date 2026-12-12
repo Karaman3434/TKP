@@ -35,5 +35,16 @@ seciciler.forEach(s => s.split(",").map(x => x.trim()).forEach(x => {
   if(!fs.existsSync(path.join(kok, f))) hataVer("dosya yok: " + f);
 });
 
+// 4) Madde 4/7 kabuk: üst barı (.ub-bar) olan her sayfa (Ana Sayfa hariç) kabuk.css + kabuk.js bağlar
+let kabukSayfa = 0;
+fs.readdirSync(kok).filter(f => f.endsWith(".html") && f !== "home.html").forEach(f => {
+  const t = fs.readFileSync(path.join(kok, f), "utf8");
+  if(t.indexOf('class="ub-bar"') === -1) return;
+  kabukSayfa++;
+  if(!/kabuk\.css\?v=TKP\.[0-9.:\-]+\.\d{4}/.test(t)) hataVer(f + ": kabuk.css bağlı değil");
+  if(!/<script src="kabuk\.js\?v=TKP\.[0-9.:\-]+\.\d{4}"><\/script>\s*<\/body>/.test(t)) hataVer(f + ": kabuk.js </body> önünde değil");
+});
+if(kabukSayfa < 30) hataVer("kabuk bağlı sayfa sayısı beklenenden az: " + kabukSayfa);
+
 if(hata){ console.error(hata + " hata"); process.exit(1); }
-console.log("PASS: tasarım sistemi temeli (" + seciciler.length + " kural, sayfalar bağlı)");
+console.log("PASS: tasarım sistemi temeli (" + seciciler.length + " kural, sayfalar bağlı, kabuk " + kabukSayfa + " sayfa)");

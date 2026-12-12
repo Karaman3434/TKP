@@ -1,0 +1,89 @@
+/* kabuk.css — TKP.12.12.26-11:10.1838
+   MADDE 4 / 7 — YENİ KABUK (12.12.2026, Abdullah onayı)
+   Üst bar: ‹ Geri · ROTA paneli · Beklet · Kapat   |   Alt: işlem tuşları (Bilgi/Kaydet/Önizleme) + 5 sekme.
+   Yalnız görünüm + yerleşim: tuşların id'leri, tıklama işlevleri, yetki/disabled mantığı DEĞİŞMEDİ.
+   @layer içinde: katmanlı !important eski katmansız !important kurallarını (ust-bar-b2.css) geçer. */
+@layer kabuk {
+  body.tk-kabuk { --tk-alt-yuk: 64px; --tk-eylem-yuk: 0px; padding-bottom: calc(var(--tk-alt-yuk) + var(--tk-eylem-yuk) + env(safe-area-inset-bottom,0px)) !important; }
+  body.tk-kabuk.tk-kabuk--eylem { --tk-eylem-yuk: 64px; }
+
+  /* ---------- ÜST BAR ---------- */
+  body.tk-kabuk .ub-bar { padding: 6px 8px !important; background:#fff !important; border-bottom:1px solid #E3E8EF !important; }
+  body.tk-kabuk .ub-bar .ub-grup { gap:6px !important; flex-wrap:nowrap !important; }
+  body.tk-kabuk .ub-bar .ub-grup::after { display:none !important; }
+  body.tk-kabuk .ub-bar .ub-tus-kutu:has(> .ub-btn--menu) { display:none !important; }
+  body.tk-kabuk .ub-bar .ub-tus-kutu:has(> .ub-btn--geri) { flex:0 0 40px !important; min-width:0 !important; }
+  body.tk-kabuk .ub-bar .ub-tus-kutu:has(> .ub-btn--bekle),
+  body.tk-kabuk .ub-bar .ub-tus-kutu:has(> .ub-btn--kapat) { flex:0 0 48px !important; min-width:0 !important; }
+  body.tk-kabuk .ub-bar .ub-btn {
+    height:48px !important; border-radius:12px !important; box-shadow:none !important; border:0 !important;
+    filter:none !important; transform:none !important;
+  }
+  body.tk-kabuk .ub-bar .ub-btn--geri { background:transparent !important; color:#0F1B2D !important; font-size:34px !important; font-weight:400 !important; line-height:1 !important; padding-bottom:4px !important; }
+  body.tk-kabuk .ub-bar .ub-btn--bekle { background:#E7F6EC !important; color:#15803D !important; }
+  body.tk-kabuk .ub-bar .ub-btn--bekle .ub-bekle-cizgiler span { background:#15803D !important; }
+  body.tk-kabuk .ub-bar .ub-btn--bekle.ub-btn--bekle-dolu { background:#F1EAFD !important; }
+  body.tk-kabuk .ub-bar .ub-btn--bekle.ub-btn--bekle-dolu .ub-bekle-cizgiler span { background:#6D28D9 !important; }
+  body.tk-kabuk .ub-bar .ub-btn--kapat { background:#FDECEC !important; color:#C81E2A !important; font-size:20px !important; }
+  body.tk-kabuk .ub-bar .ub-btn:disabled { background:#F3F5F9 !important; color:#8A97A8 !important; }
+  body.tk-kabuk .ub-bar .ub-btn:disabled .ub-bekle-cizgiler span { background:#B8C2CF !important; }
+  /* Beklet / Kapat: ikon + altında küçük yazı (yazı ust-bar-b2.css ::after'tan gelir); Geri yazısız ‹ */
+  body.tk-kabuk .ub-bar .ub-btn-etiket { display:none !important; }
+  body.tk-kabuk .ub-bar .ub-btn:is(.ub-btn--bekle,.ub-btn--kapat) { padding:0 0 13px !important; }
+  body.tk-kabuk .ub-bar .ub-btn:is(.ub-btn--bekle,.ub-btn--kapat)::after {
+    bottom:6px !important; font:700 10px/1 "TKP Inter",system-ui,sans-serif !important; letter-spacing:0 !important;
+  }
+  body.tk-kabuk .ub-bar .ub-btn--geri::after { content:none !important; display:none !important; }
+  /* ROTA paneli: beyaz, ince çerçeve — küçük mavi yol + kalın sayfa adı (rota içeriği aynen) */
+  body.tk-kabuk .ub-bar .ub-b2-hap-kutu { flex:1 1 auto !important; min-width:0 !important; }
+  body.tk-kabuk .ub-bar .ub-b2-hap {
+    height:48px !important; background:#fff !important; border:1.5px solid #E3E8EF !important; border-radius:12px !important;
+    box-shadow:none !important; color:#0F1B2D !important; padding:0 8px 0 10px !important;
+  }
+  body.tk-kabuk .ub-bar .ub-b2-hap-yol { color:#1769D2 !important; font:600 11px/1.2 "TKP Inter",system-ui,sans-serif !important; opacity:1 !important; }
+  body.tk-kabuk .ub-bar .ub-b2-hap-ad { color:#0F1B2D !important; font:800 15.5px/1.2 "TKP Inter",system-ui,sans-serif !important; }
+  body.tk-kabuk .ub-bar .ub-b2-hap-ok { color:#5B6B7E !important; }
+  body.tk-kabuk .ub-bar .ub-b2-hap-ok svg { stroke:#5B6B7E !important; }
+}
+
+/* Yeni öğeler (alt işlem tuşları + alt sekmeler) katman DIŞINDA: katmansız genel sıfırlama kuralları (*{padding:0}) katmanlı normal kuralları ezdiği için. */
+/* ---------- ALT: İŞLEM TUŞLARI ---------- */
+.tk-eylem-alt {
+  position:fixed; left:0; right:0; bottom:calc(var(--tk-alt-yuk) + env(safe-area-inset-bottom,0px)); z-index:9000;
+  display:flex; gap:8px; padding:8px; background:#fff; border-top:1px solid #E3E8EF;
+}
+.tk-eylem-alt .ub-tus-kutu { flex:1 1 0; min-width:0; position:relative; display:block !important; margin:0 !important; }
+.tk-eylem-alt .ub-tus-kutu:has(> .ub-btn:disabled),
+.tk-eylem-alt .ub-tus-kutu:has(> .ub-btn[hidden]) { display:none !important; }
+.tk-eylem-alt .ub-btn {
+  width:100% !important; height:48px !important; border-radius:12px !important; border:0 !important; box-shadow:none !important;
+  display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:center !important; gap:7px !important;
+  padding:0 !important; font:800 15px/1 "TKP Inter",system-ui,sans-serif !important; filter:none !important;
+}
+.tk-eylem-alt .ub-btn svg { width:20px !important; height:20px !important; display:block !important; flex:none; fill:none !important; stroke:currentColor !important; stroke-width:2 !important; stroke-linecap:round; stroke-linejoin:round; }
+.tk-eylem-alt .ub-btn-etiket { display:none !important; }
+/* yazı: tuşun kendi adı (aria-label) — Önizleme/Gönder adı sayfa kodunca değiştirildiğinde kendiliğinden güncellenir */
+.tk-eylem-alt .ub-btn::after { content:attr(aria-label) !important; position:static !important; display:block !important; font:800 15px/1 "TKP Inter",system-ui,sans-serif !important; color:inherit !important; }
+.tk-eylem-alt .ub-btn--bilgi::after { content:"Bilgi" !important; }
+.tk-eylem-alt .ub-btn--gonder.ub-btn--onizleme::after { content:"Önizleme" !important; }
+.tk-eylem-alt .ub-btn--bilgi  { background:#E8F1FD !important; color:#1769D2 !important; font-size:20px !important; border:0 !important; }
+.tk-eylem-alt .ub-btn--kaydet { background:#F1EAFD !important; color:#6D28D9 !important; }
+.tk-eylem-alt .ub-btn--gonder { background:#073B70 !important; color:#fff !important; }
+
+/* ---------- ALT SEKMELER ---------- */
+.tk-alt-sekmeler {
+  position:fixed; left:0; right:0; bottom:0; z-index:9001; height:calc(var(--tk-alt-yuk) + env(safe-area-inset-bottom,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px); display:flex; background:#fff; border-top:1px solid #E3E8EF;
+}
+.tk-alt-sekmeler a {
+  flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; position:relative;
+  color:#5B6B7E; text-decoration:none; font:600 11px/1 "TKP Inter",system-ui,sans-serif; -webkit-tap-highlight-color:transparent;
+}
+.tk-alt-sekmeler a svg { width:24px; height:24px; }
+.tk-alt-sekmeler a.tk-on { color:#1769D2; font-weight:800; }
+.tk-alt-sekmeler a.tk-on::before { content:""; position:absolute; top:0; left:30%; right:30%; height:3px; border-radius:0 0 3px 3px; background:#1769D2; }
+.tk-alt-sekmeler .tk-rozet {
+  position:absolute; top:7px; left:calc(50% + 6px); min-width:17px; height:17px; padding:0 4px; border-radius:999px;
+  background:#C81E2A; color:#fff; font:800 10.5px/17px "TKP Inter",system-ui,sans-serif; text-align:center;
+}
+.tk-alt-sekmeler .tk-rozet[hidden] { display:none; }
