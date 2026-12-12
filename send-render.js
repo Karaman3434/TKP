@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.11.12.26-15:45.1828
+  send-render.js — TKP.12.12.26-19:57.1849
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1395,7 +1395,7 @@ function metinTabanliGonder(kanal, ozelKonu){
     window.open(url, "_blank");
   } else {
     var eposta = document.getElementById("gonderEposta").value.trim();
-    var konu = ozelKonu || "WEICON";
+    var konu = ozelKonu || (typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON');
     // Madde 7 (22.09.2026): iOS/iPadOS Mail, mailto: gövdesindeki her \n'i
     // ayrı bir paragraf gibi işleyip aralarına fazladan boşluk ekliyor.
     // Unicode Line Separator (U+2028) bunu önlüyor — aynı görünür satır
@@ -1797,7 +1797,7 @@ document.addEventListener("DOMContentLoaded", function(){
     var mailGovde = document.getElementById("mailOnizlemeMetin");
     var anaGovde = document.getElementById("gonderMetin");
     if(mailGovde && anaGovde){ anaGovde.value = mailGovde.textContent || mailGovde.value || ""; metinKutusuBoyutlandir(anaGovde); }
-    var konu = document.getElementById("mailOnizlemeKonu").value.trim() || "WEICON";
+    var konu = document.getElementById("mailOnizlemeKonu").value.trim() || (typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON');
     // GÜVENLİK AĞI (28.09.2026, Abdullah'ın bildirdiği hata): bazı mail
     // uygulamaları (Outlook Android vb. — bkz. mailKonuKopyalaBtn'in
     // yorumu) paylaşımdaki KONU'yu görmezden gelip konu kutusuna mesaj

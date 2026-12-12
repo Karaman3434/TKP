@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.12.12.26-02:13.1832
-  (önceki: TKP.12.12.26-02:13.1832)
+  hareket-tablo.js — TKP.12.12.26-19:57.1849
+  (önceki: TKP.12.12.26-19:57.1849)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -160,7 +160,7 @@ var HareketTablo = (function(){
       // DÜZELTME (15.10.2026, Abdullah onayı): harf (B/A) ile kod arasındaki
       // boşluk kaldırıldı — "B11550400 - A1000912233" gibi bitişik.
       var urunAdiHtml = weiconLink
-        ? "<a class='belge-td-urun-ad' href='https://www.weicon.com.tr/search?search=" + encodeURIComponent(u.abas || u.berta || u.ad || "") + "' target='_blank' rel='noopener noreferrer' title='WEİCON ürün sayfasını aç' style='color:inherit;text-decoration:none;cursor:pointer;'>" + htmlEsc(u.ad) + "</a>"
+        ? "<a class='belge-td-urun-ad' href='" + htmlEsc((typeof FirmaAyar!=='undefined'?FirmaAyar.webAra(u.abas || u.berta || u.ad || ""):'https://www.weicon.com.tr/search?search='+encodeURIComponent(u.abas || u.berta || u.ad || ""))) + "' target='_blank' rel='noopener noreferrer' title='" + htmlEsc((typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON')) + " ürün sayfasını aç' style='color:inherit;text-decoration:none;cursor:pointer;'>" + htmlEsc(u.ad) + "</a>"
         : "<div class='belge-td-urun-ad'>" + htmlEsc(u.ad) + "</div>";
       // TASARIM 4 (11.12.2026, Abdullah onayı): kutucuk etiketlerinde küçük simge. Satır içi SVG ve sabit renk —
       // Mail/WhatsApp PNG'si (html2canvas) CSS sözde öğe görsellerini ve currentColor'ı çizemiyor.

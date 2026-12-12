@@ -1,5 +1,5 @@
 /*
-  katalog-goruntuleyici.js — VERSİYON: TKP.03.12.26-19:50.1700 — Katalog sayfa görüntüleyici
+  katalog-goruntuleyici.js — VERSİYON: TKP.12.12.26-19:57.1849 — Katalog sayfa görüntüleyici
   ======================================================
   EKLENDİ (03.12.2026, Abdullah onayı — "katalog tuşuna basınca programın
   içinde eşleşen ürünün sayfası açılsın"). Tam ekran katman: PDF.js ile
@@ -146,7 +146,7 @@ var KatalogGoruntuleyici = (function(){
     var meta = KatalogData.ozet() || {};
     var yil = (String(meta.ad || "").match(/20\d\d/) || [""])[0];
     adEl.textContent = urun ? (urun.ad || "") : "";
-    altEl.textContent = "KATALOG" + (yil ? " " + yil : "") + " · Sayfa " + sayfaNo + " / " + toplam + (urun && urun.abas ? " · ABAS " + urun.abas : "");
+    altEl.textContent = "KATALOG" + (yil ? " " + yil : "") + " · Sayfa " + sayfaNo + " / " + toplam + (urun && urun.abas ? " · " + (typeof FirmaAyar!=='undefined'?FirmaAyar.kod2():'ABAS') + " " + urun.abas : "");
     btnOnce.disabled = sayfaNo <= 1;
     btnSonra.disabled = sayfaNo >= toplam;
     var vurgu = isaret.style.display === "block";

@@ -1,4 +1,4 @@
-/* belge-urun-kart.css — TKP.12.12.26-12:13.1841
+/* belge-urun-kart.css — TKP.12.12.26-19:57.1849
    =====================================================================================================
    ÜRÜN TABLOSU "B" — HER ÜRÜN İKİ SATIRLI KART (06.12.2026, Abdullah onayı — birleşik form taslağı)
    1. satır: lacivert yuvarlak sıra no + ürün adı; altında BERTA · ABAS kodları.
@@ -80,7 +80,7 @@
   .belge-urun-tablo .belge-td-urun-kod .kod-blok--b{ color:#1769d2 !important; }
   .belge-urun-tablo .belge-td-urun-kod .kod-blok--a{ color:#c4161f !important; }
   .belge-urun-tablo .belge-td-urun-kod .kod-harf{ display:none !important; }
-  .belge-urun-tablo .belge-td-urun-kod .kod-blok--b::before{ content:"BERTA " !important; }
+  .belge-urun-tablo .belge-td-urun-kod .kod-blok--b::before{ content:var(--firma-kod1,"BERTA") " " !important; }
   .belge-urun-tablo .belge-td-urun-kod .kod-blok--a::before{ content:"· ABAS " !important; }
   .belge-urun-tablo .belge-td-urun-kod .kod-ayrac{ display:none !important; }
 
@@ -184,9 +184,9 @@
   .belge-urun-tablo .belge-td-urun-kod{ order:1 !important; margin:0 0 2px !important; gap:0 !important; }
   .belge-urun-tablo .belge-td-urun-ad{ order:2 !important; font-size:16.5px !important; font-weight:800 !important; color:#0b1b33 !important; }
   .belge-urun-tablo .belge-td-urun-kod .kod-blok{ color:#14243a !important; font-size:12px !important; font-weight:700 !important; }
-  .belge-urun-tablo .belge-td-urun-kod .kod-blok--b::before{ content:"BERTA: " !important; color:#1769d2 !important; font-weight:900 !important; }
+  .belge-urun-tablo .belge-td-urun-kod .kod-blok--b::before{ content:var(--firma-kod1,"BERTA") ": " !important; color:#1769d2 !important; font-weight:900 !important; }
   .belge-urun-tablo .belge-td-urun-kod .kod-blok--a{ border-left:1.5px solid #14243a !important; margin-left:8px !important; padding-left:8px !important; }
-  .belge-urun-tablo .belge-td-urun-kod .kod-blok--a::before{ content:"ABAS: " !important; color:#d4141f !important; font-weight:900 !important; }
+  .belge-urun-tablo .belge-td-urun-kod .kod-blok--a::before{ content:var(--firma-kod2,"ABAS") ": " !important; color:#d4141f !important; font-weight:900 !important; }
   .belge-urun-tablo tbody td.belge-rakam-hucre, .belge-urun-tablo tbody td.belge-td-toplam, .belge-urun-tablo tbody td.belge-td-prim, .belge-urun-tablo tbody td.belge-td-bdl-iptal{ border-radius:9px !important; box-shadow:0 1px 2px rgba(0,0,0,.08) !important; }
   .belge-urun-tablo tbody td.belge-td-adet{ background:linear-gradient(#eef6fd,#d9eafa) !important; border-color:#9fbbe0 !important; }
   .belge-urun-tablo td.belge-td-adet .bk-et{ color:#1769d2 !important; }

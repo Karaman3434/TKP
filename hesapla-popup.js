@@ -1,5 +1,5 @@
 /*
-  hesapla-popup.js — TKP.10.12.26-09:59.1809
+  hesapla-popup.js — TKP.12.12.26-19:57.1849
   =======================================
   GÜNCELLENDİ (02.11.2026, Abdullah onayı — mockup onaylandı: "Ok tmm
   kodlayalım"): cart.html'de alttaki "Kapat" ve "SEPETE EKLE" butonları
@@ -317,8 +317,8 @@ var HesaplaPopup = (function(){
       // Berta/Abas kodları kendi renginde (ürün tablosundaki gibi — renkler cart-style.css'te,
       // yalnız cart.html penceresinde; calc.html'de span'lar renksiz kalır) — 04.12.2026
       var kodParcalari = [];
-      if(urun.berta) kodParcalari.push("Berta: <span class='hp-kod-b'>" + htmlKacisi(urun.berta) + "</span>");
-      if(urun.abas) kodParcalari.push("Abas: <span class='hp-kod-a'>" + htmlKacisi(urun.abas) + "</span>");
+      if(urun.berta) kodParcalari.push((typeof FirmaAyar!=='undefined'?FirmaAyar.kod1Baslik():'Berta') + ": <span class='hp-kod-b'>" + htmlKacisi(urun.berta) + "</span>");
+      if(urun.abas) kodParcalari.push((typeof FirmaAyar!=='undefined'?FirmaAyar.kod2Baslik():'Abas') + ": <span class='hp-kod-a'>" + htmlKacisi(urun.abas) + "</span>");
       document.getElementById("hpUrunKod").innerHTML = kodParcalari.join("   │   ");
 
       var listeFiyat = (duzenlenenIdx !== null) ? (urun.listeFiyat||0) : (urun.fiyat||0);
@@ -423,7 +423,7 @@ var HesaplaPopup = (function(){
       if(typeof UrunSecenek !== "undefined" && UrunSecenek.ac(Object.assign({}, seciliUrunBilgi))) return;
       var aramaKodu = seciliUrunBilgi.abas || seciliUrunBilgi.berta || seciliUrunBilgi.ad;
       if(!aramaKodu) return;
-      window.open("https://www.weicon.com.tr/search?search=" + encodeURIComponent(aramaKodu), "_blank");
+      window.open((typeof FirmaAyar!=='undefined'?FirmaAyar.webAra(aramaKodu):'https://www.weicon.com.tr/search?search='+encodeURIComponent(aramaKodu)), "_blank");
     }
     ["hpUrunAd","hpUrunKod"].forEach(function(id){
       var el = document.getElementById(id);

@@ -257,9 +257,9 @@ var IslemListesi = (function(){
     "islem-tablosu.css?v=TKP.08.12.26-16:07.1789",
     "belge-onizleme-style-v2.css?v=TKP.06.12.26-12:32.1731CARI-REF-02",
     "belge-sayisal-hucre-ortak.css?v=TKP.03.12.26-00:30.1679",
-    "belge-urun-kart.css?v=TKP.12.12.26-12:13.1841",
+    "belge-urun-kart.css?v=TKP.12.12.26-19:57.1849",
     "islem-formu-ortak-style.css?v=TKP.06.12.26-12:32.1731",
-    "onayli-panel-standardi.css?v=TKP.15.11.26-23:14.1652"
+    "onayli-panel-standardi.css?v=TKP.12.12.26-19:57.1849"
   ];
   var ustHtmlUret = null;   // listedeki gün şeridi + müşteri satırını tek kayıt için aynı kodla üretir (ciz() doldurur)
   var pencereKatmanEklendi = false;

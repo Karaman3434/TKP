@@ -1,4 +1,4 @@
-/* menu-style.css — TKP.12.12.26-14:53.1847 */
+/* menu-style.css — TKP.12.12.26-19:57.1849 */
 /* menu-style.css — eski uygulamanın açılır menü listesiyle BİREBİR aynı:
    satır satır, sol hizalı, alt çizgi ayraçlı, her satır kendi rengi. */
 
@@ -64,3 +64,26 @@
 .ym-ok{color:#9AA5B4;font-size:20px;font-weight:700}
 .ym-cikis{margin-top:14px;justify-content:center;border:1px solid #E3E8EF;border-radius:14px;color:#C81E2A;font-weight:800;font-size:15px}
 .i-mavi{background:#E8F1FD}.i-yesil{background:#E7F6EC}.i-turuncu{background:#FDF0E3}.i-mor{background:#F1EAFD}.i-kirmizi{background:#FDECEC}.i-gri{background:#F3F5F9}
+
+/* MADDE 6a / 7 (12.12.2026, Abdullah onayı) — FİRMA AYARLARI sayfası + alttan açılan değiştirme penceresi */
+.fa-sayfa .ym-satir{cursor:pointer}
+.fa-deger{color:#073B70;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fa-logo-onizleme{max-height:26px;max-width:110px;object-fit:contain;margin-right:2px}
+.fa-not{font-size:12px;color:#5B6B7E;margin:12px 6px 0;line-height:1.45}
+.fa-perde{position:fixed;inset:0;background:rgba(6,45,88,.45);display:flex;align-items:flex-end;z-index:200}
+.fa-perde[hidden]{display:none}
+.fa-pencere{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom))}
+.fa-pencere-baslik{font-size:13px;font-weight:900;color:#5B6B7E;letter-spacing:.4px;margin-bottom:10px}
+.fa-girdi{width:100%;box-sizing:border-box;border:1px solid #E3E8EF;border-radius:12px;padding:14px;font-size:17px;font-weight:800;color:#0F1B2D;font-family:inherit}
+.fa-girdi[hidden]{display:none}
+.fa-pencere-aciklama{font-size:12.5px;color:#5B6B7E;margin:10px 2px 16px;line-height:1.45}
+.fa-pencere-butonlar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fa-vazgec,.fa-kaydet{border-radius:12px;padding:14px;font-size:15px;font-family:inherit;cursor:pointer}
+.fa-vazgec{border:1px solid #E3E8EF;background:#fff;font-weight:800;color:#0F1B2D}
+.fa-kaydet{border:0;background:linear-gradient(180deg,#0d477e 0%,#073b70 65%,#062d58 100%);color:#fff;font-weight:900}
+.fa-kaydet:disabled{opacity:.6}
+.fa-logo-alan{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.fa-logo-alan[hidden]{display:none}
+.fa-logo-buyuk{max-height:70px;max-width:100%;object-fit:contain;align-self:center;background:#F3F5F9;border-radius:12px;padding:10px}
+.fa-dosya-btn{display:block;text-align:center;border-radius:12px;padding:13px;background:#1257C7;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.fa-sifirla-btn{border:1px solid #E3E8EF;background:#fff;border-radius:12px;padding:12px;font-weight:700;color:#5B6B7E;font-size:14px;font-family:inherit}

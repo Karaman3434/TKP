@@ -1,4 +1,4 @@
-/* onayli-panel-standardi.css — TKP.15.11.26-23:14.1652 — Abdullah onayı, 14.11.2026
+/* onayli-panel-standardi.css — TKP.12.12.26-19:57.1849 — Abdullah onayı, 14.11.2026
    Ortak kompakt panel standardı: yalnız görünüm; işlev/veri/hesaplama değişmez. */
 :root{
   --onayli-panel-ic:1mm;
@@ -188,12 +188,12 @@ body:not(.as-drawer) .tarih-filtre-input{
 }
 .tablo-kod .kod-blok--b .kod-harf::after,
 .belge-td-urun-kod .kod-blok--b .kod-harf::after{
-  content:"BERTA ";
+  content:var(--firma-kod1,"BERTA") " ";
   font-size:11px;
 }
 .tablo-kod .kod-blok--a .kod-harf::after,
 .belge-td-urun-kod .kod-blok--a .kod-harf::after{
-  content:"ABAS ";
+  content:var(--firma-kod2,"ABAS") " ";
   font-size:11px;
 }
 .tablo-kod .kod-ayrac,

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.12.12.26-19:57.1849 — firma-ayarlari.html -->
+<!--
+  FİRMA AYARLARI (MADDE 6a / 7 — 12.12.2026, Abdullah onayı: "ONAYLIYORUM kodlayalım")
+  Firma adı, logo, ürün web sayfası ve iki ürün kodunun adı. Değerler
+  firma-ayar.js (FirmaAyar) üzerinden Firebase "ayarlar/firma"ya yazılır.
+  Boş bırakılan alan varsayılana (WEICON / BERTA / ABAS ...) döner.
+-->
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="manifest" href="manifest.json?v=TKP.17.11.26-20:20.1662">
+<meta name="theme-color" content="#0d3d8c">
+<link rel="apple-touch-icon" href="icon-192.png?v=WG.221026.0755.937">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="İş Takip">
+<title>İş Takip — Firma Ayarları</title>
+<script>document.documentElement.style.visibility='hidden';</script>
+<link rel="stylesheet" href="tasarim-temel.css?v=TKP.12.12.26-10:33.1836">
+<link rel="stylesheet" href="tasarim-sistemi.css?v=TKP.04.12.26-14:01.1712">
+<link rel="stylesheet" href="home-style.css?v=TKP.01.11.26-22:45.1344">
+<!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
+<link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
+<link rel="stylesheet" href="menu-style.css?v=TKP.12.12.26-19:57.1849">
+<!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
+<link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.08.12.26-18:51.1790">
+<link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.10.12.26-23:18.1822">
+<link rel="stylesheet" href="ust-bar-style.css?v=TKP.21.11.26-21:35.1671">
+</head>
+<body>
+
+<!-- GUNCELLENDI (01.11.2026, Abdullah onayi - mockup onaylandi) - birlesik ust bar: Menu/Geri/Bekle/Kapat ikon grubu + sayfa etiketi/logo tek satirda. Eski ayri turuncu "sayfa-rota-serit" seridi kaldirildi, etiketi bu satira tasindi. -->
+<div class="app-ust-sabit">
+<div class="ub-bar">
+  <div class="ub-grup">
+    <button type="button" class="ub-btn ub-btn--menu" id="btnAsMenuAc" aria-label="Menüyü aç"><span class="ub-cizgiler" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <a class="ub-btn ub-btn--geri" href="menu.html" aria-label="Geri">‹</a>
+    <button type="button" class="ub-btn ub-btn--bekle" id="btnUstBeklet" disabled aria-label="Beklet"><span class="ub-bekle-cizgiler"><span></span><span></span></span></button>
+    <button type="button" class="ub-btn ub-btn--kapat" id="btnUstKapat" disabled aria-label="Kapat">✕</button>
+  </div>
+  <div class="ub-sayfa-etiket"><span>Firma Ayarları</span></div>
+</div>
+</div>
+<!-- EKLENDİ (23.10.2026, "Menü her sayfada" — Abdullah'ın isteğiyle, mockup
+     onaylandı: "Okey tamam kodlayalım") — çekmece menü artık SADECE Ana
+     Sayfa'da değil, bu sayfada da var. İçerik (hangi satır kilitli/açık)
+     sayfa yüklenirken DEĞİL, izinler Firebase'den çözüldükten SONRA
+     menu-cekmece.js tarafından TEK bir yerden (MC_OGELER tablosu)
+     dinamik oluşturulur — bkz. menu-cekmece.js. Yapı ve stil home.html
+     ile BİREBİR aynı (home-anasayfa-style.css + menu-cekmece-style.css). -->
+<!-- Menü paneli (üstten açılan) — HTML'i menu-cekmece.js (mcMenuKur) üretir; sayfalarda kopya YOK (tek kaynak). -->
+
+<main class="sayfa fa-sayfa">
+<div class="ym-baslik">Firma</div>
+<div class="ym-liste">
+  <button type="button" class="ym-satir" data-alan="ad"><span class="ym-ikon i-mavi">🏷️</span><span class="ym-metin"><span class="ym-ad">Firma Adı</span><span class="ym-alt fa-deger" id="faDeger-ad"></span></span><span class="ym-ok">›</span></button>
+  <button type="button" class="ym-satir" data-alan="logo"><span class="ym-ikon i-turuncu">🖼️</span><span class="ym-metin"><span class="ym-ad">Logo</span><span class="ym-alt fa-deger" id="faDeger-logo"></span></span><img class="fa-logo-onizleme" id="faLogoOnizleme" alt=""><span class="ym-ok">›</span></button>
+  <button type="button" class="ym-satir" data-alan="web"><span class="ym-ikon i-yesil">🌐</span><span class="ym-metin"><span class="ym-ad">Ürün Web Sayfası</span><span class="ym-alt fa-deger" id="faDeger-web"></span></span><span class="ym-ok">›</span></button>
+</div>
+<div class="ym-baslik">Ürün Kodları</div>
+<div class="ym-liste">
+  <button type="button" class="ym-satir" data-alan="kod1"><span class="ym-ikon i-mavi">🔖</span><span class="ym-metin"><span class="ym-ad">1. Kod Adı</span><span class="ym-alt fa-deger" id="faDeger-kod1"></span></span><span class="ym-ok">›</span></button>
+  <button type="button" class="ym-satir" data-alan="kod2"><span class="ym-ikon i-mor">🔖</span><span class="ym-metin"><span class="ym-ad">2. Kod Adı</span><span class="ym-alt fa-deger" id="faDeger-kod2"></span></span><span class="ym-ok">›</span></button>
+</div>
+<p class="fa-not">Boş bırakılan alan varsayılana döner. Sadece ekranda görünen adlar değişir; kayıtlı veriler değişmez.</p>
+</main>
+
+<!-- Değiştirme penceresi (alttan açılır) -->
+<div class="fa-perde" id="faPerde" hidden>
+  <div class="fa-pencere" role="dialog" aria-modal="true" aria-labelledby="faPencereBaslik">
+    <div class="fa-pencere-baslik" id="faPencereBaslik"></div>
+    <input type="text" class="fa-girdi" id="faGirdi" autocomplete="off">
+    <div class="fa-logo-alan" id="faLogoAlan" hidden>
+      <img class="fa-logo-buyuk" id="faLogoBuyuk" alt="">
+      <label class="fa-dosya-btn">Yeni logo seç<input type="file" id="faLogoDosya" accept="image/*" hidden></label>
+      <button type="button" class="fa-sifirla-btn" id="faLogoSifirla">Varsayılan logoya dön</button>
+    </div>
+    <div class="fa-pencere-aciklama" id="faAciklama"></div>
+    <div class="fa-pencere-butonlar">
+      <button type="button" class="fa-vazgec" id="faVazgec">Vazgeç</button>
+      <button type="button" class="fa-kaydet" id="faKaydet">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<script src="tip-etiketleri.js?v=TKP.21.11.26-21:35.1671"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="firebase-config.js?v=WG.271026.2238.1121"></script>
+<script src="firma-ayar.js?v=TKP.12.12.26-19:57.1849"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="auth.js?v=TKP.12.12.26-11:40.1839"></script>
+<script src="ust-sabit-olcum.js?v=WG.271026.2238.1146"></script>
+<script src="cihaz-data.js?v=WG.271026.2238.1122"></script>
+<script src="cihaz-isim-zorunlu.js?v=TKP.01.11.26-22:45.1346"></script>
+<script src="ust-bar-davranis.js?v=TKP.10.12.26-00:38.1805"></script>
+<script src="hata-log.js?v=WG.271026.2238.1128"></script>
+<script src="ortak-yardimci.js?v=TKP.10.12.26-14:12.1816"></script>
+<script src="firma-ayarlari-render.js?v=TKP.12.12.26-19:57.1849"></script>
+<!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
+<script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
+<!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
+<script src="menu-cekmece.js?v=TKP.12.12.26-17:44.1848"></script>
+</body>
+</html>
