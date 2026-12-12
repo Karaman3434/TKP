@@ -1,8 +1,7 @@
 /*
-  home-takip-buton.js — TKP.12.12.26-11:29.1838
+  home-takip-buton.js — TKP.12.12.26-11:43.1840
   ===========================================
   ANA SAYFA "Ziyaret ve Ödeme Takip" butonu (10.11.2026, Abdullah isteği).
-  - 12.12.2026 (Madde 4/7): iki yan yana kutu (Vadesi geçen / Ziyaret bekleyen), başlık tuşu gizli.
   - 06.12.2026: liste artık başlığın altında hep açık ve sabit (popover değil). Satırlar: Vadesi geçen ödemeler →
     vade-takip.html, Ziyaret bekleyenler → takip-gerekenler.html. Satırların
     sağında kendi sayıları; butondaki rozet toplam sayı.
@@ -12,9 +11,6 @@
 */
 (function(){
   var blok, btn, rozet, pop;
-  // 12.12.2026 (Madde 4/7, Ana Sayfa tek ekran): iki kutu — ikonlar çizgi SVG
-  var IKON_UYARI = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l10 18H2z'/><path d='M12 10v4M12 17.5v.5'/></svg>";
-  var IKON_PIN = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z'/><circle cx='12' cy='9.5' r='2.5'/></svg>";
 
   function izin(anahtar){
     return (typeof window.izinVarMi !== "function") ? true : !!window.izinVarMi(anahtar);
@@ -37,15 +33,15 @@
     if(odemeIzin){
       var o = TakipOzet.odemeOzeti();
       toplam += o.musteriSayisi;
-      html += satir(IKON_UYARI, "Vadesi geçen",
-        o.musteriSayisi ? ("en uzun " + o.enUzunGun + " gün") : "ödeme yok",
+      html += satir("💳", "Vadesi geçen ödemeler",
+        o.musteriSayisi ? (o.musteriSayisi + " müşteri · en uzun " + o.enUzunGun + " gün") : "Vadesi geçen ödeme yok",
         o.musteriSayisi, "kirmizi", "vade-takip.html");
     }
     if(ziyaretIzin){
       var z = TakipOzet.ziyaretBekleyenler().length;
       toplam += z;
-      html += satir(IKON_PIN, "Ziyaret",
-        "bekleyen · " + TakipOzet.ZIYARET_ESIK_GUN + "+ gün", z, "turuncu", "takip-gerekenler.html");
+      html += satir("🚶", "Ziyaret bekleyenler",
+        TakipOzet.ZIYARET_ESIK_GUN + " gündür uğranmayan müşteriler", z, "mavi", "takip-gerekenler.html");
     }
     pop.innerHTML = html;
     rozet.textContent = toplam;

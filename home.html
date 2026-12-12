@@ -64,7 +64,6 @@
 <link rel="stylesheet" href="arama-stili.css?v=TKP.14.11.26-SEARCH40-01">
 <link rel="stylesheet" href="tarih-panel-ortak.css?v=TKP.05.12.26-23:50.1729">
 <link rel="stylesheet" href="home-b-tasarim.css?v=TKP.10.12.26-21:48.1820">
-<link rel="stylesheet" href="home-c-tasarim.css?v=TKP.12.12.26-11:29.1838">
 </head>
 <body>
 
@@ -87,12 +86,12 @@
   </div>
 </div>
 
-<main class="sayfa as-sayfa hc" id="page8">
-  <!-- MADDE 4 / 7 — ANA SAYFA TEK EKRAN (12.12.2026, Abdullah onayı — görsel "ana5"):
-       üst bar AYNEN; altında tarih+kur, BUGÜN kartı, ay satışı kartı, Vadesi geçen / Ziyaret kutuları, takvim.
-       Kaydırma yok: takvim kalan yüksekliği doldurur (home-c-tasarim.css). Tüm id'ler ve veri kaynakları AYNEN
-       (home-render.js, home-takvim-render.js, home-takip-buton.js, kur-panel.js, tarih-panel-ortak.js). -->
+<main class="sayfa as-sayfa" id="page8">
 
+  <!-- 04.12.2026 (Abdullah onayı — mockup B): Günün döviz kurları (EUR/USD) artık ayrı satır değil; tarih panelinin içinde, tarihin sağında. Kod değişmedi: kur-panel.js yine #dovizSabitPanel içine çizer. -->
+
+  <!-- TARİH + SAAT + KUR PANELİ (04.12.2026, Abdullah onayı): tek mavi panel — bkz. tarih-panel-ortak.css/js.
+       Kur kutularını KurPanel (kur-panel.js) #dovizSabitPanel içine çizer. -->
   <div class="as-tarih-satir" id="asTarihSatir">
     <div class="tp-panel" id="asTarihPanel">
       <span class="tp-gun-sayi" id="asTarihGunSayi">-</span>
@@ -105,67 +104,87 @@
     </div>
   </div>
 
-  <!-- BUGÜN: satış + prim (her zaman) ve işlem / sipariş / temas sayıları (takvimle aynı "ziyaret" izni) -->
-  <section class="hc-kart hc-bugun">
-    <div class="hc-bas"><b class="hc-baslik hc-baslik--bugun" id="htOzetBugun" role="button" tabindex="0">Bugün</b></div>
-    <div class="hc-bugun-ic">
-      <div class="hc-kutu hc-kutu--satis" role="button" tabindex="0" onclick="window.location.href='satis-listesi.html?kapsam=bugun'">
-        <span class="hc-etiket">Satış</span>
-        <span class="hc-deger"><span id="anaSayfaBugunSatis">0,00</span><small>€</small></span>
-      </div>
-      <div class="hc-kutu hc-kutu--prim">
-        <span class="hc-etiket">Prim</span>
-        <span class="hc-deger"><span id="anaSayfaBugunPrim">0,00</span><small>TL</small></span>
-      </div>
-      <div class="hc-sayilar" id="htOzet" hidden>
-        <span class="ht-ozet-oge ht-ozet-oge--islem"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M13.4 15.6a1 1 0 1 0-3-3l-5 5a2 2 0 0 0-.5.9l-.8 2.9a.5.5 0 0 0 .6.6l2.9-.8a2 2 0 0 0 .9-.5z"/></svg></i><span id="htOzetIslem">0</span> işlem</span>
-        <span class="ht-ozet-oge ht-ozet-oge--siparis"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 21.7a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7z"/><path d="M12 22V12M3.3 7l7.7 4.7a2 2 0 0 0 2 0L20.7 7M7.5 4.3l9 5.1"/></svg></i><span id="htOzetSiparis">0</span> sipariş</span>
-        <span class="ht-ozet-oge ht-ozet-oge--temas"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i><span id="htOzetTemas">0</span> temas</span>
-      </div>
-    </div>
-  </section>
+  <!-- 09.11.2026 (Abdullah onayı — mockup): Bugün / işlem / sipariş / temas / iş günü özeti (04.12.2026, Abdullah onayı: tarih+kur panelinin hemen altına taşındı, yükseklik +%15, bant şeritle birlikte)
+       leştirildi.
+       Görünürlüğü takvimle aynı ("ziyaret" izni) — home-takvim-render.js erisimUygula. -->
+  <div class="ht-ozet" id="htOzet" hidden>
+    <b class="ht-ozet-bugun" id="htOzetBugun" role="button" tabindex="0">Bugün</b>
+    <span class="ht-ozet-oge ht-ozet-oge--islem"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M13.4 15.6a1 1 0 1 0-3-3l-5 5a2 2 0 0 0-.5.9l-.8 2.9a.5.5 0 0 0 .6.6l2.9-.8a2 2 0 0 0 .9-.5z"/></svg></i><span id="htOzetIslem">0</span> işlem</span>
+    <span class="ht-ozet-oge ht-ozet-oge--siparis"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 21.7a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7z"/><path d="M12 22V12M3.3 7l7.7 4.7a2 2 0 0 0 2 0L20.7 7M7.5 4.3l9 5.1"/></svg></i><span id="htOzetSiparis">0</span> sipariş</span>
+    <span class="ht-ozet-oge ht-ozet-oge--temas"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i><span id="htOzetTemas">0</span> temas</span>
+  </div>
+  <!-- 04.12.2026 (Abdullah onayı — mockup B): "iş günü kaldı" bilgisi Bugün şeridinden çıktı; şeridin hemen altında kırmızı çerçeveli bantta.
+       #isGunuDeger aynı kaldı (home-render.js doldurur). Görünürlük takvim/şeritle aynı izin (home-takvim-render.js erisimUygula). -->
+  <div class="ht-kalan-serit" id="htKalanSerit" hidden><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></i><span>Ayın bitmesine</span><b id="isGunuDeger">-</b><span>çalışma günü kaldı</span></div>
 
-  <!-- AY SATIŞI: EURO + TL, hedef oranı ve çubuğu, prim, ödenebilir, ay sonuna kalan çalışma günü -->
-  <section class="hc-kart hc-ay" role="button" tabindex="0" onclick="window.location.href='satis-listesi.html?kapsam=ay'">
-    <div class="hc-bas"><span class="hc-baslik" id="anaSayfaAyEtiketi">Eylül 2026 satışı</span><span class="hc-ok" aria-hidden="true">›</span></div>
-    <div class="hc-ay-ust">
-      <div class="hc-ay-tutar">
-        <div class="as-satis-tut as-satis-tut--eur"><span id="anaSayfaSatisToplam">0,00</span><small>€</small></div>
-        <div class="as-satis-tut as-satis-tut--tl"><span id="anaSayfaSatisToplamTl">0,00</span><small>TL</small></div>
+  <div class="as-hedef-blok">
+    <div class="as-hedef-kart" onclick="window.location.href='satis-listesi.html?kapsam=ay'">
+      <div class="as-hedef-ust-satir as-hedef-ust-satir--orta">
+        <span class="as-hedef-ay-etiket" id="anaSayfaAyEtiketi">Eylül 2026 satışı</span>
       </div>
-      <div class="hc-hedef">
+      <!-- YENİ DÜZEN (05.11.2026, Abdullah onayı — mockup): solda TL karşılığı
+           (mavi), sağda toplam EURO (yeşil); para birimi rakamın SONUNDA, ikisi
+           aynı sayı boyunda. Eski "EURO" etiketi ve "≈ TL" satırı kaldırıldı. -->
+      <div class="as-hedef-deger-satir as-hedef-satis-satir">
+        <span class="as-satis-tut as-satis-tut--tl"><span id="anaSayfaSatisToplamTl">0,00</span><small>TL</small></span>
+        <span class="as-satis-tut as-satis-tut--eur"><span id="anaSayfaSatisToplam">0,00</span><small>EURO</small></span>
+      </div>
+      <!-- 08.11.2026 (Abdullah onayı — mockup): %hedef oranı bar üzerindeki DAİRENİN içinde; daire
+           gerçekleşmeye göre bar boyunca ilerler (konum: --p). "Hedef: … EURO" yazısı barın altında
+           ORTADA hap içinde, ayırıcı çizgi hapın iki yanında devam eder. Hedef yoksa bar+daire gizli,
+           hap "Hedef belirle" bağlantısı olur. Kod: home-render.js hedefGostergesiniGuncelle(). -->
+      <div class="as-hedef-bar-sarmal" id="asHedefBarSarmal" hidden>
+        <div class="as-hedef-bar-track" id="asHedefBarTrack">
+          <div class="as-hedef-bar-dolu" id="asHedefBarDolu"></div>
+        </div>
         <div class="as-hedef-daire" id="asHedefDaire">%0</div>
+      </div>
+      <div class="as-hedef-ayrac-satir">
+        <span class="as-hedef-cizgi"></span>
         <span class="as-hedef-rozet" id="asHedefRozet" onclick="event.stopPropagation(); window.location.href='ayarlar.html';" hidden>-</span>
+        <span class="as-hedef-cizgi"></span>
+      </div>
+      <!-- (05.11.2026, Abdullah): satır başında "Kas 2026 ödenebilir" (komisyon), karşısında
+           "Kas 2026 primi"; ikisi aynı sayı boyu/renginde, TL rakamın SONUNDA. -->
+      <div class="as-prim-iki" id="asPrimIki">
+        <div class="as-prim-sutun" id="asOdenebilirSutun" hidden>
+          <div class="as-prim-etiket" id="anaSayfaOdenebilirEtiketi">Eylül 2026 ödenebilir</div>
+          <div class="as-prim-tut"><span id="anaSayfaOdenebilirToplam">—</span><small>TL</small></div>
+        </div>
+        <!-- 13.11.2026 (Abdullah): "<Ay> primi" toplamına dokunmak, bu ayın SADECE primli satışlarını açar (ay otomatik = ana sayfada gösterilen ay) -->
+        <div class="as-prim-sutun as-prim-sutun--sag" id="asPrimSutunSag" role="button" tabindex="0" style="cursor:pointer" onclick="event.stopPropagation(); window.location.href='satis-listesi.html?kapsam=ay&amp;prim=1'">
+          <div class="as-prim-etiket" id="anaSayfaPrimEtiketi">Eylül 2026 primi</div>
+          <div class="as-prim-tut"><span id="anaSayfaPrimToplam">0,00</span><small>TL</small></div>
+        </div>
       </div>
     </div>
-    <div class="as-hedef-bar-sarmal" id="asHedefBarSarmal" hidden>
-      <div class="as-hedef-bar-track" id="asHedefBarTrack"><div class="as-hedef-bar-dolu" id="asHedefBarDolu"></div></div>
+  </div>
+  <!-- 09.11.2026 (Abdullah onayı — mockup): Bugün satış / Bugün prim kutuları Kasım satış kartının ÜST satırına taşındı (kartın içinde değil, hemen üstünde). -->
+  <div class="as-kart-satir">
+    <div class="as-kart as-kart--satis" onclick="window.location.href='satis-listesi.html?kapsam=bugun'">
+      <div class="as-kart-etiket">Bugün satış</div>
+      <div class="as-kart-deger" id="anaSayfaBugunSatis">0,00 EURO</div>
     </div>
-    <div class="hc-ay-alt" id="asPrimIki">
-      <div class="hc-kutu hc-kutu--aprim" id="asPrimSutunSag" role="button" tabindex="0" onclick="event.stopPropagation(); window.location.href='satis-listesi.html?kapsam=ay&amp;prim=1'">
-        <span class="hc-etiket" id="anaSayfaPrimEtiketi">Eylül 2026 primi</span>
-        <span class="hc-deger"><span id="anaSayfaPrimToplam">0,00</span><small>TL</small></span>
-      </div>
-      <div class="hc-kutu" id="asOdenebilirSutun" hidden>
-        <span class="hc-etiket" id="anaSayfaOdenebilirEtiketi">Eylül 2026 ödenebilir</span>
-        <span class="hc-deger"><span id="anaSayfaOdenebilirToplam">—</span><small>TL</small></span>
-      </div>
-      <div class="hc-kutu hc-kutu--kalan" id="htKalanSerit" hidden>
-        <span class="hc-etiket">Ay sonuna</span>
-        <span class="hc-deger"><b id="isGunuDeger">-</b><small>çalışma günü</small></span>
-      </div>
+    <div class="as-kart as-kart--prim">
+      <div class="as-kart-etiket">Bugün prim</div>
+      <div class="as-kart-deger" id="anaSayfaBugunPrim">0,00 TL</div>
     </div>
-  </section>
-
-  <!-- VADESİ GEÇEN / ZİYARET: home-takip-buton.js satırları iki kutu olarak (izinler aynen) -->
-  <div class="as-tak-blok hc-takip" id="asTakipBlok" hidden>
-    <button type="button" class="as-tak-btn" id="asTakipBtn" hidden><span>Ziyaret ve Ödeme Takip</span><b class="as-tak-rozet" id="asTakipToplam" hidden>0</b></button>
-    <div class="as-tak-pop" id="asTakipPop" hidden></div>
   </div>
 
-  <!-- TAKVİM: home-takvim-render.js ("ziyaret" izni yoksa gizli); kalan yüksekliği doldurur -->
-  <div class="ht-blok hc-takvim" id="anaTakvimBlok" hidden>
+
+  <!-- ANA SAYFA TAKVİMİ: aylık görünüm, tarih ve satış özetlerinin altında.
+       Kod: home-takvim-render.js. "ziyaret" izni yoksa bölüm gizlenir. -->
+  <div class="ht-blok" id="anaTakvimBlok" hidden>
     <div class="ht-kapsayici" id="anaTakvimAlan"></div>
+  </div>
+
+
+
+  <!-- 10.11.2026 (Abdullah isteği): "Ziyaret ve Ödeme Takip" butonu — vadesi geçen ödemeler ve
+       ziyaret bekleyenler tek dokunuşla. Kod: home-takip-buton.js (sayılar TakipOzet'ten). Yetkisiz kullanıcıda gizli. -->
+  <div class="as-tak-blok" id="asTakipBlok" hidden>
+    <button type="button" class="as-tak-btn" id="asTakipBtn" aria-expanded="false"><span>Ziyaret ve Ödeme Takip</span><b class="as-tak-rozet" id="asTakipToplam" hidden>0</b></button>
+    <div class="as-tak-pop" id="asTakipPop" hidden></div>
   </div>
 
 </main>
@@ -194,7 +213,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="firebase-config.js?v=WG.271026.2238.1121"></script>
-<script src="auth.js?v=TKP.12.12.26-11:40.1839"></script>
+<script src="auth.js?v=TKP.07.12.26-11:17.1762"></script>
 <script src="ust-sabit-olcum.js?v=WG.271026.2238.1146"></script>
 <script src="ayarlar-sync.js?v=WG.271026.2238.1132"></script>
 <script src="cihaz-data.js?v=WG.271026.2238.1122"></script>
@@ -213,18 +232,18 @@
 <script src="ajanda-data.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="gun-notlari-data.js?v=TKP.06.11.26-10:17.1495"></script>
 <script src="ust-bar-davranis.js?v=TKP.10.12.26-00:38.1805"></script>
-<script src="menu-cekmece.js?v=TKP.12.12.26-11:40.1839"></script>
+<script src="menu-cekmece.js?v=TKP.12.12.26-11:43.1840"></script>
 <script src="ajanda-foto.js?v=TKP.06.11.26-10:17.1495"></script>
 <script src="resmi-tatiller.js?v=TKP.10.12.26-21:48.1820"></script>
 <script src="home-takvim-render.js?v=TKP.10.12.26-23:05.1821"></script>
-<script src="home-takip-buton.js?v=TKP.12.12.26-11:29.1838"></script>
+<script src="home-takip-buton.js?v=TKP.12.12.26-11:43.1840"></script>
 <script src="ortak-yardimci.js?v=TKP.10.12.26-14:12.1816"></script>
-<script src="home-render.js?v=TKP.12.12.26-11:29.1838"></script>
+<script src="home-render.js?v=TKP.12.12.26-11:43.1840"></script>
 <!-- EKLENDİ (04.11.2026, Abdullah onayı — mockup): EUR kuruna dokununca TCMB kur kartı. -->
 <script src="kur-panel.js?v=TKP.04.12.26-13:39.1711"></script>
 <script src="tarih-panel-ortak.js?v=TKP.04.12.26-18:16.1717"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
-<script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
+<script src="bekleyen-islemler.js?v=TKP.07.12.26-00:31.1758"></script>
 <script src="performans-olcum.js?v=TKP.21.11.26-PERF-REBASE-01"></script>
 </body>
 </html>
