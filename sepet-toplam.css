@@ -11,7 +11,7 @@
    ===================================================================== */
 @layer sepetToplam {
   body.cart-sayfa .belge-gt-kutu{
-    position:sticky !important; bottom:0 !important; z-index:5 !important;
+    position:sticky !important; bottom:calc(var(--tk-alt-yuk,0px) + var(--tk-eylem-yuk,0px) + env(safe-area-inset-bottom,0px)) !important; z-index:5 !important;
     background:#fff !important; border:1px solid #E3E8EF !important; border-radius:14px !important;
     box-shadow:0 -6px 16px rgba(15,27,45,.08) !important; padding:8px 10px !important; margin:8px 0 0 !important;
     color:#0F1B2D !important; overflow:visible !important; width:auto !important; max-width:none !important; height:auto !important;
