@@ -34,8 +34,10 @@ var FirmaAyar = (function(){
     kod2: "ABAS",
     logo: "",
     fiyatPB: "EUR",   // MADDE 6b: fiyat listesi para birimi
-    yerelPB: "TRY"    // MADDE 6b: yerel para birimi
+    yerelPB: "TRY",   // MADDE 6b: yerel para birimi
+    dil: "tr"         // MADDE 6c-1: uygulama dili ("tr" | "en")
   };
+  var DILLER = { tr: "Türkçe", en: "English" };
   // MADDE 6b / 7 (12.12.2026, Abdullah onayı) — seçilebilen para birimleri.
   // "yazi" = programın rakam yanında kullandığı kelime (EUR için bugünkü "EURO",
   // TRY için bugünkü "TL" korunur).
@@ -59,6 +61,7 @@ var FirmaAyar = (function(){
     if(!PARA_BIRIMLERI[r.fiyatPB]) r.fiyatPB = VARSAYILAN.fiyatPB;
     if(!PARA_BIRIMLERI[r.yerelPB]) r.yerelPB = VARSAYILAN.yerelPB;
     if(r.fiyatPB === r.yerelPB){ r.fiyatPB = VARSAYILAN.fiyatPB; r.yerelPB = VARSAYILAN.yerelPB; }
+    if(!DILLER[r.dil]) r.dil = VARSAYILAN.dil;
     return r;
   }
   var A = oku();
@@ -75,7 +78,9 @@ var FirmaAyar = (function(){
 
   function cssUygula(){
     try{
-      var st = document.documentElement.style;
+      var kok = document.documentElement, st = kok.style;
+      // Dil: lang özniteliği büyük harf dönüşümünü (İ/I) doğru yapar; data-dil CSS etiketleri içindir.
+      kok.lang = A.dil; kok.setAttribute("data-dil", A.dil);
       st.setProperty("--firma-kod1", JSON.stringify(A.kod1));
       st.setProperty("--firma-kod2", JSON.stringify(A.kod2));
       st.setProperty("--firma-fiyat-sem", JSON.stringify(PARA_BIRIMLERI[A.fiyatPB].sem));
@@ -147,6 +152,8 @@ var FirmaAyar = (function(){
     fiyatKod: function(){ return A.fiyatPB; },          // "EUR"
     fiyatSem: function(){ return PARA_BIRIMLERI[A.fiyatPB].sem; },   // "€"
     fiyatYazi: function(){ return PARA_BIRIMLERI[A.fiyatPB].yazi; }, // "EURO"
+    DILLER: DILLER,
+    dil: function(){ return A.dil; },                   // "tr" | "en"
     yerelKod: function(){ return A.yerelPB; },          // "TRY"
     yerelSem: function(){ return PARA_BIRIMLERI[A.yerelPB].sem; },   // "₺"
     yerelYazi: function(){ return PARA_BIRIMLERI[A.yerelPB].yazi; }, // "TL"
@@ -161,6 +168,7 @@ var FirmaAyar = (function(){
         var diger = alan === "fiyatPB" ? A.yerelPB : A.fiyatPB;
         if(v && v === diger) return Promise.reject(new Error("Fiyat listesi ve yerel para birimi aynı olamaz."));
       }
+      if(alan === "dil" && v && !DILLER[v]) return Promise.reject(new Error("Geçersiz dil: " + v));
       var ham = {};
       try{ ham = JSON.parse(localStorage.getItem(ANAHTAR) || "{}") || {}; }catch(e){}
       if(v) ham[alan] = v; else delete ham[alan];
