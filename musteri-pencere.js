@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.10.12.26-00:21.1804 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.12.12.26-20:47.1852 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -195,22 +195,7 @@ var MusteriPencere = (function(){
     }catch(e){ console.warn("Müşteri kaydı güncel listeden çözülemedi:", e); }
     return m;
   }
-  function vadeParse(v){
-    var e = /^(\d{1,3})\s*(?:g[üu]n(?:l[üu]k)?)?\s*(?:vade)?$/i.exec(String(v == null ? "" : v).trim());
-    return e ? parseInt(e[1], 10) : null;
-  }
-  function faturaAnahtar(v){
-    v = String(v || "").toLocaleLowerCase("tr-TR");
-    if(/eur|€/.test(v)) return "EURO";
-    if(/(^|[^a-zçğıöşü])tl([^a-zçğıöşü]|$)|try|türk/.test(v)) return "TL";
-    return null;
-  }
-  function kargoAnahtar(v){
-    v = String(v || "").toLocaleLowerCase("tr-TR");
-    if(/müşteri|musteri|alıcı|alici|ödemeli|odemeli/.test(v)) return "MUSTERI";
-    if(/bize|bizden|ücretsiz|ucretsiz|satıcı|gönderici|firma/.test(v)) return "BIZ";
-    return null;
-  }
+  var vadeParse = KosulOkuma.vadeParse, faturaAnahtar = KosulOkuma.faturaAnahtar, kargoAnahtar = KosulOkuma.kargoAnahtar; // → ortak-araclar.js (Madde 7c)
   // Çubukta görünecek metinler. Okunamayan eski serbest metin (ör. "A.Ö") olduğu gibi gösterilir; boşsa "—".
   function kosulDegerleri(m){
     m = m || {};

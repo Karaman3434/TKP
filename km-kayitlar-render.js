@@ -1,3 +1,4 @@
+/* km-kayitlar-render.js — TKP.12.12.26-20:47.1852 */
 /*
   km-kayitlar-render.js
   ======================
@@ -266,11 +267,7 @@ function excelAktar(){
     var KENAR_INCE = { style:"thin", color:{rgb:"333333"} };
     var SUTUN_ILK = 1, SUTUN_SON = 8; // B..I
 
-    function hucreAyarla(r, c, style){
-      var adr = XLSX.utils.encode_cell({r:r, c:c});
-      if(!ws[adr]) ws[adr] = {t:"s", v:""};
-      ws[adr].s = style;
-    }
+    function hucreAyarla(r, c, style){ excelHucreAyarla(ws, r, c, style); } // → ortak-araclar.js
 
     // BİLGİ satırı — tüm hücreler medium top/bottom, medium sadece dış
     // kenarlarda (sol B, sağ I), aradaki hücreler ince ayraç. Hizalama,

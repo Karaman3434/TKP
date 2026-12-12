@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.11.12.26-14:24.1827
+  customer-data.js — TKP.12.12.26-20:47.1852
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -66,14 +66,7 @@ var CustomerData = (function(){
 
   function listeDegistiginde(fn){ dinleyiciler.push(fn); }
 
-  // 08.12.2026 (Abdullah onayı): Türkçe/İngilizce uyumlu arama — "celik" = "ÇELİK",
-  // "sisli" = "ŞİŞLİ", "weicon" = "WEICON"/"WEİCON". Büyük/küçük harf ve ı/i, ş/s,
-  // ğ/g, ü/u, ö/o, ç/c farkı aramada yok sayılır (hem sorguda hem kayıtta).
-  function katla(s){
-    return String(s==null ? "" : s).toLocaleLowerCase("tr-TR")
-      .replace(/ı/g,"i").replace(/\u0307/g,"").replace(/ş/g,"s").replace(/ğ/g,"g")
-      .replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c");
-  }
+  var katla = trKatla; // Türkçe uyumlu arama anahtarı → ortak-araclar.js (Madde 7c)
 
   function ara(sorgu){
     var q = katla((sorgu||"").trim());

@@ -1,5 +1,5 @@
 /*
-  maas-hesaplama-render.js — TKP.09.11.26-12:06.1522
+  maas-hesaplama-render.js — TKP.12.12.26-20:47.1852
   ==========================================================
   MAAŞ HESAPLAMA (ÖZET) sayfası — 27.09.2026 mimari bölünmesi. Bu sayfa
   artık kendi Brüt Sabit Maaş / Brüt Prim hesaplamasını yapmıyor; Net
@@ -185,23 +185,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
   document.getElementById("mhDonemOncekiBtn").onclick = function(){ mhGezinmeOfset++; mhGorunumCiz(); };
   document.getElementById("mhDonemSonrakiBtn").onclick = function(){ mhGezinmeOfset--; mhGorunumCiz(); };
-  (function(){
-    var bar = document.getElementById("mhDonemBar");
-    var baslangicX = null, baslangicY = null;
-    bar.addEventListener("touchstart", function(ev){
-      var t = ev.touches[0];
-      baslangicX = t.clientX; baslangicY = t.clientY;
-    }, {passive:true});
-    bar.addEventListener("touchend", function(ev){
-      if(baslangicX == null) return;
-      var t = ev.changedTouches[0];
-      var dx = t.clientX - baslangicX, dy = t.clientY - baslangicY;
-      baslangicX = null; baslangicY = null;
-      if(Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)*1.5) return;
-      if(dx > 0){ mhGezinmeOfset++; } else { mhGezinmeOfset--; }
-      mhGorunumCiz();
-    }, {passive:true});
-  })();
+  yatayKaydirmaBagla(document.getElementById("mhDonemBar"), function(){ mhGezinmeOfset++; mhGorunumCiz(); }, function(){ mhGezinmeOfset--; mhGorunumCiz(); });
 
 
   document.getElementById("btnMhKapaliKaydiSil").onclick = function(){
