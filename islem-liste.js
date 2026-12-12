@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.11.12.26-10:15.1823
+  islem-liste.js — TKP.12.12.26-10:54.1837
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -194,9 +194,10 @@ var IslemListesi = (function(){
     var kacanMi = k.durum === "kacan";
     var m = YENI_TUR[k.tip] || YENI_TUR.siparis;
     var kutuRenk = kacanMi ? "#c0392b" : m.renk;
+    var kutuZemin = kacanMi ? "#fdecea" : m.zemin;   // 12.12.2026 (Madde 3/7, Kart A): tür kutusu açık zemin + renkli yazı
     var musteri = k.transactionCustomerInfo && k.transactionCustomerInfo.musteriAdi
-      ? ((k.transactionCustomerInfo.musteriKodu||k.musteriId) ? "<b class='mk-kod'>" + htmlEsc(k.transactionCustomerInfo.musteriKodu||k.musteriId) + "</b> " : "") + htmlEsc(k.transactionCustomerInfo.musteriAdi)
-      : (typeof CustomerData !== "undefined" && CustomerData.kodAdHtml ? CustomerData.kodAdHtml(k.musteriId, k.musteri) : htmlEsc(k.musteri||""));
+      ? ((k.transactionCustomerInfo.musteriKodu||k.musteriId) ? "<b class='mk-kod'>" + htmlEsc(k.transactionCustomerInfo.musteriKodu||k.musteriId) + "</b> · " : "") + htmlEsc(k.transactionCustomerInfo.musteriAdi)
+      : (typeof CustomerData !== "undefined" && CustomerData.kodAdHtml ? CustomerData.kodAdHtml(k.musteriId, k.musteri).replace("</b> - ", "</b> · ") : htmlEsc(k.musteri||""));
     var konum = k.transactionCustomerInfo ? [k.transactionCustomerInfo.ilce,k.transactionCustomerInfo.sehir].filter(Boolean).join(" / ") : (k.sehir||"");
     // 10.12.2026 (Abdullah isteği): ilçe-il isim ALTINDA, kesilmeden, "İLÇE - İL" biçiminde; cari kaydı varsa güncel bilgisi.
     try{
@@ -212,7 +213,7 @@ var IslemListesi = (function(){
     var tl = tlDeger(k, kdvDahilGoster);
     var prim = primTlHesapla(k);
     return "<div class='sr-satir sr-kart" + (k._beklemede ? " sr-satir--beklemede" : "") + (kacanMi ? " sr-kart--kacan" : "") + "' data-i='" + i + "'>"
-      + "<div class='sr-tur' style='background:" + kutuRenk + ";'>" + (kacanMi ? "KAÇTI<small>" + htmlEsc(m.k) + "</small>" : htmlEsc(m.k) + "<small>" + m.ad + "</small>") + "</div>"
+      + "<div class='sr-tur' style='background:" + kutuZemin + ";color:" + kutuRenk + ";'>" + (kacanMi ? "KAÇTI<small>" + htmlEsc(m.k) + "</small>" : htmlEsc(m.k) + "<small>" + m.ad + "</small>") + "</div>"
       + "<div class='sr-govde'>"
       +   "<div class='sr-ad-satir'><span class='sr-firma-h'>" + musteri + "</span></div>"
       +   (konum ? "<div class='sr-konum-alt'>" + ((typeof IkonSvg !== "undefined") ? "<span class='sr-konum-ik' aria-hidden='true'>" + IkonSvg.svg("pin") + "</span>" : "") + htmlEsc(konum) + "</div>" : "")
@@ -256,7 +257,7 @@ var IslemListesi = (function(){
     "islem-tablosu.css?v=TKP.08.12.26-16:07.1789",
     "belge-onizleme-style-v2.css?v=TKP.06.12.26-12:32.1731CARI-REF-02",
     "belge-sayisal-hucre-ortak.css?v=TKP.03.12.26-00:30.1679",
-    "belge-urun-kart.css?v=TKP.11.12.26-21:01.1831",
+    "belge-urun-kart.css?v=TKP.12.12.26-10:54.1837",
     "islem-formu-ortak-style.css?v=TKP.06.12.26-12:32.1731",
     "onayli-panel-standardi.css?v=TKP.15.11.26-23:14.1652"
   ];
