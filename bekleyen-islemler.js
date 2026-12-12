@@ -1,5 +1,5 @@
 /*
-  bekleyen-islemler.js — TKP.11.11.26-20:38.1583
+  bekleyen-islemler.js — TKP.12.12.26-11:40.1839
   ==========================================
   GÜNCELLEME (01.11.2026, Abdullah onayı — "Beklet tuşu çalışmıyor" hata
   bildirimi): Bu dosya eskiden KENDİ yuvarlak düğmesini ".app-nav" içine
@@ -331,9 +331,7 @@ var BekleyenIslemler = (function(){
     "km.html": "bekletKm",
     "km-kayitlar.html": "bekletKm",
     "maas-hesaplama.html": "bekletMaasHesaplama",
-    "maas-menu.html": "bekletMaasHesaplama",
     "ay-detay.html": "bekletMaasHesaplama",
-    "net-maas-hesaplama.html": "bekletNetMaas",
     "avans-takibi.html": "bekletAvans",
     "odenebilir-komisyon.html": "bekletKomisyon",
     "bildirimler.html": "bekletBildirimler",
