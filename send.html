@@ -24,8 +24,7 @@
 <meta name="apple-mobile-web-app-title" content="İş Takip">
 <title>İş Takip — Gönder</title>
 <script>document.documentElement.style.visibility='hidden';</script>
-<script src="firma-ayar.js?v=TKP.12.12.26-22:03.1855"></script>
-<script src="dil.js?v=TKP.12.12.26-22:03.1855"></script>
+<script src="firma-ayar.js?v=TKP.12.12.26-22:23.1856"></script>
 <script src="ortak-araclar.js?v=TKP.12.12.26-20:47.1852"></script>
 <link rel="stylesheet" href="tasarim-temel.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="tasarim-sistemi.css?v=TKP.12.12.26-21:03.1853">
@@ -36,7 +35,7 @@
 <link rel="stylesheet" href="cari-kart-style.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="cari-blok-style.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="islem-pencere-style.css?v=TKP.12.12.26-21:03.1853">
-<link rel="stylesheet" href="send-style.css?v=TKP.12.12.26-22:03.1855">
+<link rel="stylesheet" href="send-style.css?v=TKP.12.12.26-22:23.1856">
 <link rel="stylesheet" href="belge-style.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="belge-urun-kart.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="islem-formu-ortak-style.css?v=TKP.12.12.26-21:03.1853">
@@ -86,14 +85,12 @@
     <!-- "✓ Kaydedildi — İstersen müşteriye gönder" başlığı (19.10.2026,
          Abdullah onayı) kaldırıldı. -->
 
-    <!-- MADDE 6c-2 (12.12.2026, Abdullah onayı): müşteriye giden belge/mail dili — müşteri başına hatırlanır (dil.js BelgeDil). -->
-    <div id="belgeDilSatiri" class="belge-dil-satiri"><div class="belge-dil-etiket">BELGE DİLİ</div><div class="belge-dil-secim" role="group" aria-label="Belge dili"><button type="button" data-belge-dil="tr">🇹🇷 TR</button><button type="button" data-belge-dil="en">🇬🇧 EN</button></div></div>
     <div id="gonderKonuSatiri" class="gonder-konu-satiri"><div class="gonder-konu-etiket">KONU</div><div id="gonderKonuMetni" class="gonder-konu-metni" aria-live="polite"></div><button type="button" id="gonderKonuKopyala" class="gonder-konu-kopyala">📋 Kopyala</button></div>
     <textarea id="gonderMetin" rows="2"></textarea>
     <input type="tel" id="gonderTelefon" hidden>
     <input type="email" id="gonderEposta" hidden>
 
-    <div id="tamOnizlemeAlani" data-belge-alan></div>
+    <div id="tamOnizlemeAlani"></div>
 
     <!-- ALT BUTON SATIRI (02.10.2026, Abdullah'ın isteğiyle) — eskiden tek
          başına tam genişlik "Geri" butonu vardı; artık yarı yarıya "Geri
@@ -181,7 +178,7 @@
   <div class="overlay" id="tabloSadeceOverlay" hidden>
     <div class="sheet">
       <div class="sheet-baslik">Sadece Tablo</div>
-      <div id="tabloSadeceAlan" data-belge-alan></div>
+      <div id="tabloSadeceAlan"></div>
       <button type="button" class="tablo-kopyala-btn" id="tabloSadeceKopyalaBtn" style="width:100%; margin-top:10px;">📷 Kopyala</button>
       <button class="gonder-bitir-buton" id="tabloSadeceAnaSayfaBtn" style="margin-top:8px;">Ana Sayfa'ya Dön</button>
       <button class="sheet-secenek sheet-secenek--vazgec" id="tabloSadeceKapatBtn" style="margin-top:8px;">Kapat</button>
@@ -217,7 +214,7 @@
       <div class="mail-onizleme-metin" id="mailOnizlemeMetin"></div>
 
       <div class="form-etiket">SİPARİŞ TABLOSU (otomatik ek olarak gidecek)</div>
-      <div id="mailOnizlemeTablo" data-belge-alan></div>
+      <div id="mailOnizlemeTablo"></div>
       <!-- NOT (01.10.2026): devam eden bir yazışmaya yapıştırma ihtiyacı artık
            üst satırdaki "Mail" tuşunun "Zinciri Cevapla" seçeneğiyle tek
            dokunuşta karşılanıyor — bu önizleme ekranındaki ayrı kopyalama
@@ -254,7 +251,7 @@
       <textarea class="form-input" id="whatsappOnizlemeMetin" rows="6" style="resize:vertical;"></textarea>
 
       <div class="form-etiket">SİPARİŞ TABLOSU (ekte / görsel olarak gidecek — fiyat detayı içermez)</div>
-      <div id="whatsappOnizlemeTablo" data-belge-alan></div>
+      <div id="whatsappOnizlemeTablo"></div>
       <button type="button" class="tablo-kopyala-btn" id="whatsappTabloKopyalaBtn">📷 Kopyala ve Kaydet</button>
       <div class="tablo-kopyala-not">Devam eden bir WhatsApp sohbetine yapıştırmak için kopyala — bu buton yeni bir sohbet açmaz.</div>
 
@@ -268,7 +265,7 @@
   <!-- Görsel oluşturma için ekran dışına gizlenmiş belge alanı — html2canvas
        bunu PNG'ye çevirip WhatsApp/Mail ile paylaşacak. Kullanıcı bunu
        görmez, sadece render için var. -->
-  <div id="belgeGorselAlani" data-belge-alan style="position:fixed; left:-9999px; top:0; width:600px;"></div>
+  <div id="belgeGorselAlani" style="position:fixed; left:-9999px; top:0; width:600px;"></div>
 
 </main>
 
@@ -308,24 +305,24 @@
      MusteriSeridi.html() çağırıyor, bu yüzden bu sayfada da yüklü olmalı. -->
 <script src="musteri-serit.js?v=TKP.12.12.26-02:33.1835"></script>
 <script>document.addEventListener("DOMContentLoaded", function(){ RotaTakip.kaydet("send.html", "Gönder"); RotaTakip.ciz("rotaSeridi"); });</script>
-<script src="mesaj-data.js?v=TKP.12.12.26-22:03.1855"></script>
+<script src="mesaj-data.js?v=TKP.12.12.26-22:23.1856"></script>
 <!-- PDF (19.10.2026, Abdullah onayı) — belge-onizleme.html ile AYNI jsPDF/
      autotable sürümü + teklif-pdf.js (zaten var olan, önceden onaylanmış
      PDF üreticisi) — artık Gönder ekranındaki "PDF" düğmesi için de yüklü. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="teklif-pdf.js?v=TKP.12.12.26-22:03.1855"></script>
+<script src="teklif-pdf.js?v=TKP.12.12.26-22:23.1856"></script>
 <script src="ortak-yardimci.js?v=TKP.10.12.26-14:12.1816"></script>
-<script src="metin-belge.js?v=TKP.12.12.26-22:03.1855"></script>
+<script src="metin-belge.js?v=TKP.12.12.26-22:23.1856"></script>
 <script src="gonder-secim.js?v=TKP.10.12.26-13:52.1815"></script>
 <script src="gonderim-durumu.js?v=TKP.10.12.26-08:54.1806"></script>
-<script src="send-render.js?v=TKP.12.12.26-22:03.1855"></script>
+<script src="send-render.js?v=TKP.12.12.26-22:23.1856"></script>
 <!-- yarim-kalan-uyari.js KALDIRILDI (01.11.2026) — bkz. cart.html'deki aynı
      yorum: bugünkü üst-bar birleştirmesiyle kırıldı, yerine cart.html'deki
      10 dakikalık oto-sıfırlama geldi. -->
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.12.12.26-22:03.1855"></script>
+<script src="menu-cekmece.js?v=TKP.12.12.26-22:23.1856"></script>
 </body>
 </html>
