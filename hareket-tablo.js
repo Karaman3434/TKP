@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.12.12.26-20:14.1850
-  (önceki: TKP.12.12.26-20:14.1850)
+  hareket-tablo.js — TKP.13.12.26-00:42.1857
+  (önceki: TKP.13.12.26-00:42.1857)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -467,10 +467,11 @@ var HareketTablo = (function(){
     proforma: ["PROFORMA FATURA ÜRÜNLERİ", "#e8690a", "rgba(232,105,10,.30)"],
     numune:   ["NUMUNE ÜRÜNLERİ", "#d92d3a", "rgba(217,45,58,.30)"]
   };
+  // 13.12.2026 (Abdullah onayı): ürün etiketi %10 büyük (11,5→12,65px); ürünler ortak dış çerçevede (belge-urun-kart.css).
   function urunAyracHtml(tip){
     var a = URUN_AYRAC[tip] || URUN_AYRAC.siparis;
     return "<div class='urun-ayrac' style='display:flex;align-items:center;gap:8px;margin:10px 4px 6px'>"
-      + "<span style='font-size:11.5px;font-weight:800;letter-spacing:1px;line-height:1.2;white-space:nowrap;color:" + a[1] + "'>" + a[0] + "</span>"
+      + "<span style='font-size:12.65px;font-weight:800;letter-spacing:1px;line-height:1.2;white-space:nowrap;color:" + a[1] + "'>" + a[0] + "</span>"
       + "<span style='flex:1;height:1px;background:" + a[2] + "'></span></div>";
   }
   function cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, yetkiliListesi, koduGizle, teslimatBossaGizle, bosBlokGizle, ekKosulHtml, islemTablosu, ustKod){

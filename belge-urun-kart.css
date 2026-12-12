@@ -1,4 +1,4 @@
-/* belge-urun-kart.css — TKP.12.12.26-21:03.1853
+/* belge-urun-kart.css — TKP.13.12.26-00:42.1857
    =====================================================================================================
    ÜRÜN TABLOSU "B" — HER ÜRÜN İKİ SATIRLI KART (06.12.2026, Abdullah onayı — birleşik form taslağı)
    1. satır: lacivert yuvarlak sıra no + ürün adı; altında BERTA · ABAS kodları.
@@ -194,9 +194,16 @@
   .belge-urun-tablo tbody td.belge-td-net:not(.belge-td-bdl-iptal){ background:linear-gradient(#13a84a,#15803d) !important; }
   .belge-urun-tablo .bk-et{ display:flex !important; align-items:center !important; justify-content:center !important; gap:2px !important; }
   .belge-urun-tablo .bk-et .bk-ik{ display:block !important; flex:none !important; width:10px !important; height:10px !important; }
-  /* dış lacivert çerçeve yok: her ürün kendi kartında */
-  .belge-kart--urun-cerceveli, .data-table-container:has(> .belge-urun-tablo), *:has(> table.belge-urun-tablo--giden){
+  /* ORTAK ÜRÜN ÇERÇEVESİ (13.12.2026, Abdullah onayı: "ONAYLIYORUM kodla"): ürün kartlarının hepsi tek bir dış
+     çerçevenin içinde — cari bilgisi kutusuyla (cari-blok-style.css .cb-tek) BİREBİR aynı çizgi: 1,5px #1257c7, 12px köşe.
+     Tek kaynak: her ürün tablosu .data-table-container > table.belge-urun-tablo olarak basılır (Gönder, mail/WhatsApp PNG,
+     İşlem Önizleme, Sepet, Cari Kart, açık belge kontrolü). Dıştaki eski sarmalayıcılar çerçevesiz kalır (çift çizgi olmasın). */
+  .belge-kart--urun-cerceveli{
     border:0 !important; background:transparent !important; box-shadow:none !important; padding:0 !important; border-radius:0 !important; overflow:visible !important;
+  }
+  .data-table-container:has(> .belge-urun-tablo), *:has(> table.belge-urun-tablo--giden){
+    border:1.5px solid #1257c7 !important; border-radius:12px !important; background:#fff !important; padding:6px !important;
+    box-shadow:none !important; overflow:visible !important; box-sizing:border-box !important;
   }
   @media (max-width:380px){
     .belge-urun-tablo .bk-et{ gap:1px !important; }
