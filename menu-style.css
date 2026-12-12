@@ -1,3 +1,4 @@
+/* menu-style.css — TKP.12.12.26-14:53.1847 */
 /* menu-style.css — eski uygulamanın açılır menü listesiyle BİREBİR aynı:
    satır satır, sol hizalı, alt çizgi ayraçlı, her satır kendi rengi. */
 
@@ -45,3 +46,21 @@
   color: #44494f;
   margin-top: 16px;
 }
+
+/* =====================================================================
+   MADDE 5 / 7 — AYARLAR MENÜSÜ GRUPLU KART (12.12.2026, Abdullah onayı: "ONAYLIYORUM")
+   Finansal Ayarlar (ayarlar.html) ile aynı dil: gri grup başlığı + gri çerçeveli 14px köşeli kart,
+   satırda renkli simge kutusu + kalın başlık + gri açıklama + ok. Eski .menu-satir kuralları artık kullanılmıyor.
+   ===================================================================== */
+.ym-baslik{font-size:12px;font-weight:800;color:#5B6B7E;letter-spacing:.6px;margin:14px 4px 6px;text-transform:uppercase}
+.ym-baslik:first-child{margin-top:4px}
+.ym-liste{background:#fff;border:1px solid #E3E8EF;border-radius:14px;overflow:hidden}
+.ym-satir{display:flex;align-items:center;gap:12px;padding:11px 12px;border-bottom:1px solid #EEF1F5;text-decoration:none;color:inherit;background:#fff;width:100%;font:inherit;text-align:left;border-left:0;border-right:0;border-top:0}
+.ym-satir:last-child{border-bottom:0}
+.ym-ikon{flex:0 0 38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.ym-metin{flex:1;min-width:0;display:flex;flex-direction:column}
+.ym-ad{font-size:15px;font-weight:800;color:#0F1B2D}
+.ym-alt{font-size:12px;font-weight:600;color:#5B6B7E;margin-top:1px}
+.ym-ok{color:#9AA5B4;font-size:20px;font-weight:700}
+.ym-cikis{margin-top:14px;justify-content:center;border:1px solid #E3E8EF;border-radius:14px;color:#C81E2A;font-weight:800;font-size:15px}
+.i-mavi{background:#E8F1FD}.i-yesil{background:#E7F6EC}.i-turuncu{background:#FDF0E3}.i-mor{background:#F1EAFD}.i-kirmizi{background:#FDECEC}.i-gri{background:#F3F5F9}

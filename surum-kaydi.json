@@ -3,20 +3,39 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.12.12.26-13:51.1846",
-    "timestamp": 1797072695867,
-    "dateTime": "12.12.2026 13:51",
-    "title": "Fatura Vade Takip ve Ödenebilir Komisyon ortak kart",
-    "summary": "Fatura Vade Takip kartı işlem kartıyla aynı (gri çerçeve, çerçevesiz gri tutar kutuları, temas etiketi dolu renk). Ödenebilir Komisyon bölümleri ortak kart, başlıklar okunur; Brüt paneli yeşil, Net paneli Genel Toplam lacivertinde.",
+    "id": "TKP.12.12.26-14:53.1847",
+    "timestamp": 1797076457068,
+    "dateTime": "12.12.2026 14:54",
+    "title": "Ayarlar menüsü gruplu kart + yönetim sayfaları",
+    "summary": "Ayarlar menüsü VERİ / AYARLAR / YÖNETİM gruplu kart oldu, Çıkış Yap altta ayrı. Veri, Ürün Kataloğu Yükle ve Katalog Güncelle butonları dolu renk, bilgi/uyarı kutuları ortak görünüm. Mesaj Ayarları tür seçimi işlem etiketi renkleriyle aynı.",
     "changedFiles": [
-      "vade-takip-style.css",
-      "odenebilir-komisyon-style.css"
+      "menu.html",
+      "menu-style.css",
+      "veri-style.css",
+      "ayarlar-style.css",
+      "mesaj-sablonlari.html",
+      "belge-onizleme.html"
     ],
-    "version": "TKP.12.12.26-13:51.1846",
-    "date": "12.12.2026 13:51",
+    "version": "TKP.12.12.26-14:53.1847",
+    "date": "12.12.2026 14:54",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.12.12.26-14:53.1847",
+      "timestamp": 1797076457068,
+      "dateTime": "12.12.2026 14:54",
+      "title": "Ayarlar menüsü gruplu kart + yönetim sayfaları",
+      "summary": "Ayarlar menüsü VERİ / AYARLAR / YÖNETİM gruplu kart oldu, Çıkış Yap altta ayrı. Veri, Ürün Kataloğu Yükle ve Katalog Güncelle butonları dolu renk, bilgi/uyarı kutuları ortak görünüm. Mesaj Ayarları tür seçimi işlem etiketi renkleriyle aynı.",
+      "changedFiles": [
+        "menu.html",
+        "menu-style.css",
+        "veri-style.css",
+        "ayarlar-style.css",
+        "mesaj-sablonlari.html",
+        "belge-onizleme.html"
+      ]
+    },
     {
       "id": "TKP.12.12.26-13:51.1846",
       "timestamp": 1797072695867,
