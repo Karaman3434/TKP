@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.10.12.26-21:48.1820
+  home-render.js — TKP.12.12.26-11:29.1838
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -61,8 +61,9 @@ function kartlariGuncelle(){
     setText("anaSayfaAyEtiketi", ay.ayAd + " " + ay.yil + " satışı");
     setText("anaSayfaPrimEtiketi", ay.ayAd + " " + ay.yil + " primi");
 
-    setText("anaSayfaBugunSatis", IsTakipData.fmt(bugun.toplamEuro) + " EURO");
-    setText("anaSayfaBugunPrim", IsTakipData.fmt(bugun.toplamPrim) + " TL");
+    // 12.12.2026 (Madde 4/7): birim (€ / TL) artık HTML'de küçük etiket
+    setText("anaSayfaBugunSatis", IsTakipData.fmt(bugun.toplamEuro));
+    setText("anaSayfaBugunPrim", IsTakipData.fmt(bugun.toplamPrim));
 
     satisRakamlariniSigdir();
     hedefGostergesiniGuncelle(ay.toplamEuro);
