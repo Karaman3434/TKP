@@ -1,0 +1,63 @@
+name: Yıllık Maaş Parametreleri Hatırlatma
+
+# Her yıl 20 Aralık'tan 31 Ocak'a kadar günde bir kez, yeni yılın ücretli gelir
+# vergisi dilimleri ve brüt asgari ücreti maas-hesaplama-data.js →
+# YIL_PARAMETRELERI tablosunda var mı diye bakar. Yoksa GitHub'da bir uyarı
+# (issue) açar; bildirim kullanıcıya gelir. Kullanıcı "2027 rakamlarını bul"
+# deyince değerler resmî kaynaktan bulunup onayla eklenir. Bu iş akışı HİÇBİR
+# dosyayı değiştirmez.
+
+on:
+  schedule:
+    - cron: "41 5 20-31 12 *"   # 20–31 Aralık, her gün 08:41 (İstanbul)
+    - cron: "41 5 * 1 *"        # Ocak boyunca, her gün 08:41 (İstanbul)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  hatirlat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Yeni yılın değerleri tabloda var mı?
+        id: kontrol
+        run: |
+          python3 - <<'PY'
+          import datetime, os, re
+          bugun = datetime.datetime.utcnow() + datetime.timedelta(hours=3)
+          yil = bugun.year + 1 if bugun.month == 12 else bugun.year
+          js = open("maas-hesaplama-data.js", encoding="utf-8").read()
+          var = re.search(rf"\n\s*{yil}\s*:\s*\{{", js) is not None
+          print(f"yil={yil} tabloda={'evet' if var else 'hayir'}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"yil={yil}\neksik={'0' if var else '1'}\n")
+          PY
+
+      - name: Uyarı aç
+        if: steps.kontrol.outputs.eksik == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YIL: ${{ steps.kontrol.outputs.yil }}
+        run: |
+          BASLIK="$YIL maaş parametreleri eklenmeli (gelir vergisi dilimleri + brüt asgari ücret)"
+          VAR=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq "[.[]|select(.title==\"$BASLIK\")]|length")
+          if [ "$VAR" != "0" ]; then echo "Uyarı zaten açık."; exit 0; fi
+          cat > govde.md <<EOF
+          Net Maaş hesabı için **$YIL** yılının resmî değerleri programda henüz yok:
+
+          - Ücretliler için gelir vergisi dilimleri
+          - Brüt asgari ücret
+
+          Eklenene kadar Net Maaş ekranı bir önceki yılın değerleriyle, uyarı göstererek hesaplar.
+
+          **Ne yapmalı:** Claude'a **"$YIL rakamlarını bul"** yaz. Rakamlar resmî kaynaktan bulunup sana gösterilir; onaylayınca \`maas-hesaplama-data.js\` → \`YIL_PARAMETRELERI\` tablosuna eklenir.
+
+          Değerler eklenince bu uyarıyı kapatabilirsin.
+          EOF
+          sed -i 's/^          //' govde.md
+          gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$BASLIK" -F body=@govde.md --jq .html_url
