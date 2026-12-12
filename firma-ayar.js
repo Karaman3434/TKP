@@ -1,4 +1,4 @@
-/* firma-ayar.js — TKP.12.12.26-21:26.1854
+/* firma-ayar.js — TKP.12.12.26-22:03.1855
   =====================================================================
   MADDE 6a / 7 (12.12.2026, Abdullah onayı: "ONAYLIYORUM kodlayalım") —
   FİRMA AYARLARI: firma adı, logo, ürün web sayfası ve iki ürün kodunun
@@ -35,7 +35,8 @@ var FirmaAyar = (function(){
     logo: "",
     fiyatPB: "EUR",   // MADDE 6b: fiyat listesi para birimi
     yerelPB: "TRY",   // MADDE 6b: yerel para birimi
-    dil: "tr"         // MADDE 6c-1: uygulama dili ("tr" | "en")
+    dil: "tr",        // MADDE 6c-1: uygulama dili ("tr" | "en")
+    belgeDil: "tr"    // MADDE 6c-2: belge/mail varsayılan dili ("tr" | "en")
   };
   var DILLER = { tr: "Türkçe", en: "English" };
   // MADDE 6b / 7 (12.12.2026, Abdullah onayı) — seçilebilen para birimleri.
@@ -62,6 +63,7 @@ var FirmaAyar = (function(){
     if(!PARA_BIRIMLERI[r.yerelPB]) r.yerelPB = VARSAYILAN.yerelPB;
     if(r.fiyatPB === r.yerelPB){ r.fiyatPB = VARSAYILAN.fiyatPB; r.yerelPB = VARSAYILAN.yerelPB; }
     if(!DILLER[r.dil]) r.dil = VARSAYILAN.dil;
+    if(!DILLER[r.belgeDil]) r.belgeDil = VARSAYILAN.belgeDil;
     return r;
   }
   var A = oku();
@@ -154,6 +156,7 @@ var FirmaAyar = (function(){
     fiyatYazi: function(){ return PARA_BIRIMLERI[A.fiyatPB].yazi; }, // "EURO"
     DILLER: DILLER,
     dil: function(){ return A.dil; },                   // "tr" | "en"
+    belgeDil: function(){ return A.belgeDil; },         // "tr" | "en" (MADDE 6c-2)
     yerelKod: function(){ return A.yerelPB; },          // "TRY"
     yerelSem: function(){ return PARA_BIRIMLERI[A.yerelPB].sem; },   // "₺"
     yerelYazi: function(){ return PARA_BIRIMLERI[A.yerelPB].yazi; }, // "TL"
@@ -168,7 +171,7 @@ var FirmaAyar = (function(){
         var diger = alan === "fiyatPB" ? A.yerelPB : A.fiyatPB;
         if(v && v === diger) return Promise.reject(new Error("Fiyat listesi ve yerel para birimi aynı olamaz."));
       }
-      if(alan === "dil" && v && !DILLER[v]) return Promise.reject(new Error("Geçersiz dil: " + v));
+      if((alan === "dil" || alan === "belgeDil") && v && !DILLER[v]) return Promise.reject(new Error("Geçersiz dil: " + v));
       var ham = {};
       try{ ham = JSON.parse(localStorage.getItem(ANAHTAR) || "{}") || {}; }catch(e){}
       if(v) ham[alan] = v; else delete ham[alan];

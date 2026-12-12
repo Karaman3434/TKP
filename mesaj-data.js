@@ -1,3 +1,4 @@
+/* mesaj-data.js — TKP.12.12.26-22:03.1855 */
 /*
   mesaj-data.js
   =============
@@ -28,7 +29,8 @@ var MesajData = (function(){
 
   var ANAHTAR = "weiconv2_mesaj_metinleri";
   var YOL = "mesajSablonlari/metinler";
-  var KANALLAR = ["mail", "whatsapp"];
+  // MADDE 6c-2 (12.12.2026): İngilizce metinler ayrı kanal adıyla ("mail_en", "whatsapp_en") aynı yapıda saklanır.
+  var KANALLAR = ["mail", "whatsapp", "mail_en", "whatsapp_en"];
   var TIPLER = ["numune", "teklif", "proforma", "siparis"];
 
   // Hiç kayıt yapılmamışken başlangıç metni — sadece bir başlangıç noktası,
@@ -37,7 +39,10 @@ var MesajData = (function(){
   // bağımsız şekilde değiştirilebilir.
   var VARSAYILAN = {
     mail: "Merhaba,\nBilgilerini paylaştığım Firma için HAREKET göndermenizi rica ederim. BELGE formu ektedir.",
-    whatsapp: "Merhaba,\nİstediğiniz ürün için fiyat bilgisi ektedir."
+    whatsapp: "Merhaba,\nİstediğiniz ürün için fiyat bilgisi ektedir.",
+    // MADDE 6c-2: İngilizce başlangıç metinleri
+    mail_en: "Hello,\nPlease send HAREKET for the company whose details I have shared. The BELGE form is attached.",
+    whatsapp_en: "Hello,\nPlease find attached the price information for the product you requested."
   };
 
   function yerelOkuHam(){
@@ -85,11 +90,14 @@ var MesajData = (function(){
   // BELGE   = yalın hâl     ("BELGE formu ektedir" -> "Sipariş formu ektedir")
   var HAREKET_ADLARI = {siparis:"Siparişi", teklif:"Fiyat teklifini", proforma:"Proforma faturayı", numune:"Numuneyi"};
   var BELGE_ADLARI = {siparis:"Sipariş", teklif:"Fiyat teklifi", proforma:"Proforma fatura", numune:"Numune"};
+  var HAREKET_ADLARI_EN = {siparis:"the order", teklif:"the quotation", proforma:"the proforma invoice", numune:"the sample"};
+  var BELGE_ADLARI_EN = {siparis:"Order", teklif:"Quotation", proforma:"Proforma invoice", numune:"Sample"};
+  function kanalAdi(kanal, dil){ return dil === "en" ? kanal + "_en" : kanal; }
 
   // Metindeki (büyük harf, birebir) HAREKET/BELGE kelimelerini işlem adıyla değiştirir.
-  function uygula(metin, tip){
-    var hareket = HAREKET_ADLARI[tip];
-    var belge = BELGE_ADLARI[tip];
+  function uygula(metin, tip, dil){
+    var hareket = (dil === "en" ? HAREKET_ADLARI_EN : HAREKET_ADLARI)[tip];
+    var belge = (dil === "en" ? BELGE_ADLARI_EN : BELGE_ADLARI)[tip];
     var sonuc = String(metin);
     if(hareket) sonuc = sonuc.split("HAREKET").join(hareket);
     if(belge) sonuc = sonuc.split("BELGE").join(belge);
@@ -99,7 +107,8 @@ var MesajData = (function(){
   // Kaydedilmiş metin varsa (boş bile olsa) onu, hiç kayıt yoksa başlangıç
   // metnini döndürür. tip verilmezse (eski çağrı biçimiyle uyumluluk için)
   // "siparis" varsayılır.
-  function oku(kanal, tip){
+  function oku(kanal, tip, dil){
+    kanal = kanalAdi(kanal, dil);
     var t = tip || "siparis";
     var y = yerelOku();
     var tipVerisi = y[t] || {};
@@ -107,7 +116,8 @@ var MesajData = (function(){
   }
 
   // Metni OLDUĞU GİBİ (kırpmadan, değiştirmeden) kaydeder. sonuc(fbBasarili, hata)
-  function kaydet(kanal, tip, metin, sonuc){
+  function kaydet(kanal, tip, metin, sonuc, dil){
+    kanal = kanalAdi(kanal, dil);
     var t = tip || "siparis";
     var y = yerelOku();
     if(!y[t] || typeof y[t] !== "object") y[t] = {};

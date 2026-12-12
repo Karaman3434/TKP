@@ -1,4 +1,4 @@
-/* dil.js — TKP.12.12.26-21:26.1854
+/* dil.js — TKP.12.12.26-22:03.1855
    MADDE 6c-1 / 7 (12.12.2026, Abdullah onayı: "ONAYLIYORUM 6c-1'den başla")
    Uygulama dili. Firma Ayarları › Dil › Uygulama Dili = English seçilince ekrandaki
    Türkçe metinler bu sözlükle İngilizceye çevrilir. Türkçe (varsayılan) seçiliyken bu
@@ -11,7 +11,8 @@
    Üst bardaki CSS etiketleri (Menü/Geri/Beklet/Kapat…) aşağıdaki stil ile değişir.
 
    Kapsam 6c-1: üst bar, rota, çekmece üst düzeyi, Menü, Firma Ayarları, Finansal Ayarlar,
-   Mesaj Ayarları ekranları ve tüm sayfa adları. Diğer ekranlar 6c-2 / 6c-3'te eklenecek. */
+   Mesaj Ayarları ekranları ve tüm sayfa adları. Diğer ekranlar 6c-3'te eklenecek.
+   6c-2: müşteriye giden belge/mail dili ayrı — aşağıdaki BelgeDil. [data-belge-alan] içine Dil dokunmaz. */
 
 var Dil = (function(){
   // Birebir metin → İngilizce (baştaki/sondaki boşluk korunur).
@@ -59,7 +60,8 @@ var Dil = (function(){
     "Firma": "Company", "Firma Adı": "Company Name", "Logo": "Logo", "Ürün Web Sayfası": "Product Web Page",
     "Ürün Kodları": "Product Codes", "1. Kod Adı": "1st Code Name", "2. Kod Adı": "2nd Code Name",
     "Para Birimi": "Currency", "Fiyat Listesi Para Birimi": "Price List Currency", "Yerel Para Birimi": "Local Currency",
-    "Dil": "Language", "Uygulama Dili": "App Language",
+    "Dil": "Language", "Uygulama Dili": "App Language", "Belge Dili (varsayılan)": "Document Language (default)", "BELGE DİLİ (VARSAYILAN)": "DOCUMENT LANGUAGE (DEFAULT)",
+    "BELGE DİLİ": "DOCUMENT LANGUAGE", "METİN DİLİ": "TEXT LANGUAGE", "Belge dili": "Document language",
     "Varsayılan logo": "Default logo", "Yüklenen logo": "Uploaded logo",
     "Yeni logo seç": "Choose new logo", "Varsayılan logoya dön": "Back to default logo",
     "Boş bırakılan alan varsayılana döner. Sadece ekranda görünen adlar değişir; kayıtlı veriler değişmez.":
@@ -102,7 +104,7 @@ var Dil = (function(){
     "🎁 NUMUNE metinleri": "🎁 SAMPLE texts", "💰 FİYAT TEKLİFİ metinleri": "💰 QUOTATION texts",
     "🧾 PROFORMA FATURA metinleri": "🧾 PROFORMA INVOICE texts", "📦 SİPARİŞ metinleri": "📦 ORDER texts",
     // Mesaj Ayarları açıklaması (<b> ile bölünmüş parçalar). Yer tutucular ve örnek Türkçe kalır:
-    // belgeler şimdilik Türkçe gönderiliyor (belge dili 6c-2'de gelecek).
+    // (Yer tutucu kelimeler büyük harfle aynı kalır; İngilizce metinlerde de HAREKET / BELGE yazılır.)
     "Her hareketin (NUMUNE / FİYAT TEKLİFİ / PROFORMA FATURA / SİPARİŞ) kendi mail ve WhatsApp metni ayrı ayrı kaydedilir — biri değişince diğerleri etkilenmez. Yazdığın metin olduğu gibi gönderilir. İki özel yer tutucu var (büyük harfle):":
       "Each transaction type (SAMPLE / QUOTATION / PROFORMA INVOICE / ORDER) has its own e-mail and WhatsApp text, saved separately — changing one does not affect the others. Your text is sent exactly as written. There are two special placeholders (in capitals):",
     "— gönderirken işleme göre \"Siparişi / Fiyat teklifini / Proforma faturayı / Numuneyi\" olur.":
@@ -151,14 +153,17 @@ var Dil = (function(){
     if(n.nodeType === 3){
       var p = n.parentNode;
       if(p && (p.nodeName === "SCRIPT" || p.nodeName === "STYLE" || p.nodeName === "TEXTAREA")) return;
+      if(p && p.closest && p.closest("[data-belge-alan]")) return;   // 6c-2: belge alanı BelgeDil'e ait
       var y = t(n.nodeValue);
       if(y !== n.nodeValue) n.nodeValue = y;
       return;
     }
     if(n.nodeType !== 1 || n.nodeName === "SCRIPT" || n.nodeName === "STYLE") return;
+    if(n.closest && n.closest("[data-belge-alan]")) return;   // 6c-2: belge alanı BelgeDil'e ait
     oznitelikCevir(n);
     if(n.querySelectorAll) n.querySelectorAll("[placeholder],[title],[aria-label]").forEach(oznitelikCevir);
-    var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), d;
+    var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, {acceptNode: function(x){
+      return (x.parentNode && x.parentNode.closest && x.parentNode.closest("[data-belge-alan]")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }}), d;
     while((d = w.nextNode())) dugumCevir(d);
   }
   function oznitelikCevir(el){
@@ -197,4 +202,143 @@ var Dil = (function(){
   document.addEventListener("DOMContentLoaded", function(){ if(enMi() && document.body) dugumCevir(document.body); });
 
   return { t: t, en: enMi, sozluk: S };
+})();
+
+
+/* =====================================================================
+   BelgeDil — MADDE 6c-2 / 7 (12.12.2026, Abdullah onayı: "ONAYLIYORUM 6c-2'yi kodla")
+   Müşteriye giden belgenin (teklif / sipariş / proforma / numune: ekran önizlemesi,
+   mail/WhatsApp görseli, PDF, metin) ve mail konusu/metninin dili. Uygulama dilinden
+   BAĞIMSIZDIR: uygulama Türkçe iken belge İngilizce gidebilir.
+   - Varsayılan: Firma Ayarları › Dil › Belge Dili (FirmaAyar.belgeDil()).
+   - Gönder ekranındaki TR | EN seçimi MÜŞTERİ BAŞINA hatırlanır (bu cihazda anında,
+     Firebase "ayarlar/belgeDilMusteri" ile tüm cihazlarda).
+   - Türkçe seçiliyken HİÇBİR ŞEY değişmez (sözlük uygulanmaz).
+   - Ekranda belge çizilen kutulara data-belge-alan yazılır; BelgeDil.izle(kutu)
+     içine gelen her metni belge diline çevirir. Müşteri/ürün adları sözlükte
+     olmadığı için çevrilmez.
+   ===================================================================== */
+var BelgeDil = (function(){
+  var ANAHTAR = "weicon_belge_dil_musteri", YOL = "ayarlar/belgeDilMusteri";
+  var aktifMusteri = null;
+  var S = {
+    // Tür adları (başlık, ürün ayracı, konu)
+    "SİPARİŞ": "ORDER", "FİYAT TEKLİFİ": "QUOTATION", "PROFORMA FATURA": "PROFORMA INVOICE", "NUMUNE": "SAMPLE",
+    "P.FATURA": "PRO.INV", "KAÇAN İŞLEM": "LOST SALE", "KAÇAN SATIŞ": "LOST SALE",
+    "Sipariş": "Order", "Fiyat Teklifi": "Quotation", "Proforma Fatura": "Proforma Invoice", "Numune": "Sample",
+    "SİP": "ORD", "F.TEK": "QUO", "P.FAT": "PRO", "NUM": "SMP",
+    "SİPARİŞ EDİLEN ÜRÜNLER": "ORDERED PRODUCTS", "TEKLİF EDİLEN ÜRÜNLER": "QUOTED PRODUCTS",
+    "PROFORMA FATURA ÜRÜNLERİ": "PROFORMA INVOICE PRODUCTS", "NUMUNE ÜRÜNLERİ": "SAMPLE PRODUCTS",
+    "İşlem türü, tarih ve saat": "Transaction type, date and time",
+    // Cari blok
+    "VADE": "TERM", "FATURA": "INVOICE", "KARGO": "SHIPPING", "FATURA ADRESİ": "BILLING ADDRESS",
+    "TESLİMAT ADRESİ": "DELIVERY ADDRESS", "YETKİLİ": "CONTACT", "👤 YETKİLİ": "👤 CONTACT", "NOT": "NOTE",
+    "Girilmemiş": "Not entered", "Peşin": "Prepayment", "peşin": "prepayment",
+    "Bize ait": "Paid by Seller", "Müşteriye ait": "Paid by Buyer", "Alıcı Ödemeli": "Paid by Buyer", "Satıcı Ödemeli": "Paid by Seller",
+    "A.Ö": "Paid by Buyer", "Ekle": "Add", "Düzenle": "Edit", "Değiştir": "Change", "ŞEHİR": "CITY", "İLÇE - İL": "DISTRICT - CITY",
+    // Ürün tablosu
+    "ADET": "QTY", "LİSTE": "LIST", "İSK": "DISC", "NET": "NET", "TOPLAM": "TOTAL", "PRİM": "BONUS",
+    "BİRİM FİYAT": "UNIT PRICE", "ÜRÜN BİLGİSİ": "PRODUCT", "SR": "NO", "Ö.F": "S.P", "BEDELSİZ": "FREE", "BDLSİZ": "FREE",
+    "Bu işlem kuru": "Rate for this order", "İşlem kuru": "Order rate", "Günün kuru": "Today's rate",
+    "GENEL TOPLAM": "GRAND TOTAL", "KDV DAHİL": "INCL. VAT", "KDV HARİÇ": "EXCL. VAT", "ARA TOPLAM": "SUBTOTAL", "KDV": "VAT"
+  };
+  var K = [
+    [/^(\d+) [Gg]ün$/, function(m){ return m[1] + (m[1] === "1" ? " Day" : " Days"); }],
+    [/^(.+) [Ff]atura$/, function(m){ return m[1] + " Invoice"; }],
+    [/^(LİSTE|NET|TOPLAM|PRİM) (.+)$/, function(m){ return S[m[1]] + " " + m[2]; }],
+    [/^%(\d+(?:[.,]\d+)?)$/, function(m){ return m[1] + "%"; }],
+    [/^(.+) KODU:$/, function(m){ return m[1] + " CODE:"; }],
+    [/^(.+) KODU$/, function(m){ return m[1] + " CODE"; }],
+    [/^KDV \(%(\d+(?:[.,]\d+)?)\)$/, function(m){ return "VAT (" + m[1] + "%)"; }]
+  ];
+
+  function anahtar(m){
+    if(!m) return "";
+    var k = String(m.id || m.kod || m.ad || "").trim();
+    return k.replace(/[.#$\[\]\/]/g, "_");
+  }
+  function hafiza(){ try{ return JSON.parse(localStorage.getItem(ANAHTAR) || "{}") || {}; }catch(e){ return {}; } }
+  function varsayilan(){ return (typeof FirmaAyar !== "undefined" && FirmaAyar.belgeDil) ? FirmaAyar.belgeDil() : "tr"; }
+  function dilAl(m){
+    var k = anahtar(m === undefined ? aktifMusteri : m), v = k ? hafiza()[k] : null;
+    return (v === "tr" || v === "en") ? v : varsayilan();
+  }
+  function enMi(m){ return dilAl(m) === "en"; }
+
+  function cevirZorla(metin){
+    if(metin == null) return metin;
+    var ham = String(metin), cekirdek = ham.trim();
+    if(!cekirdek) return ham;
+    var ceviri = S[cekirdek];
+    if(ceviri == null){
+      for(var i = 0; i < K.length; i++){ var m = K[i][0].exec(cekirdek); if(m){ ceviri = K[i][1](m); break; } }
+    }
+    return ceviri == null ? ham : ham.replace(cekirdek, ceviri);
+  }
+  // Tek metin: belge dili İngilizce ise çevirir, değilse aynen döner.
+  function t(metin, m){ return enMi(m) ? cevirZorla(metin) : metin; }
+
+  function cevir(kok){
+    if(kok && kok.nodeType === 1 && kok.hasAttribute("data-belge-alan")) isaretle(kok);   // görsel hemen yakalanırsa da doğru dil
+    if(!kok || !enMi()) return;
+    if(kok.nodeType === 3){ var y = cevirZorla(kok.nodeValue); if(y !== kok.nodeValue) kok.nodeValue = y; return; }
+    if(kok.nodeType !== 1 || kok.nodeName === "SCRIPT" || kok.nodeName === "STYLE") return;
+    var w = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT), d;
+    while((d = w.nextNode())){
+      var p = d.parentNode;
+      if(p && (p.nodeName === "SCRIPT" || p.nodeName === "STYLE" || p.nodeName === "TEXTAREA")) continue;
+      var z = cevirZorla(d.nodeValue); if(z !== d.nodeValue) d.nodeValue = z;
+    }
+  }
+  var izlenen = [];
+  // İngilizce yazım farkları (CSS ile basılan "%" önde → sonda; uzun "BONUS ₺" başlığı sığsın).
+  function stilEkle(){
+    if(document.getElementById("belgeDilStil")) return;
+    var on = "[data-belge-dil-aktif=\"en\"] .belge-urun-tablo tbody td.belge-td-", st = document.createElement("style");
+    st.id = "belgeDilStil";
+    // belge-urun-kart.css kuralları "@layer urunKart" içinde: aynı katmana yazılır ki !important öncelik kazansın.
+    st.textContent = "@layer urunKart{" + on + "isk .belge-birim-deger::before{content:none!important}"
+      + on + "isk .belge-birim-deger::after{content:\"%\"}"
+      + on + "prim .bk-et{letter-spacing:-.3px!important;font-size:9px!important}}";
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function isaretle(el){ el.setAttribute("data-belge-dil-aktif", dilAl()); }
+  function izle(el){
+    if(!el || izlenen.indexOf(el) !== -1) return;
+    izlenen.push(el);
+    stilEkle(); isaretle(el);
+    cevir(el);
+    new MutationObserver(function(kayitlar){
+      if(el.getAttribute("data-belge-dil-aktif") !== dilAl()) isaretle(el);
+      if(!enMi()) return;
+      kayitlar.forEach(function(k){ if(k.type === "characterData") cevir(k.target); else k.addedNodes.forEach(cevir); });
+    }).observe(el, {childList: true, subtree: true, characterData: true});
+  }
+
+  function ayarla(m, dil){
+    var k = anahtar(m); if(!k || (dil !== "tr" && dil !== "en")) return Promise.resolve();
+    var h = hafiza(); h[k] = dil;
+    try{ localStorage.setItem(ANAHTAR, JSON.stringify(h)); }catch(e){}
+    try{
+      if(typeof firebase !== "undefined" && firebase.apps.length && firebase.database)
+        return firebase.database().ref(YOL + "/" + k).set(dil);
+    }catch(e){}
+    return Promise.resolve();
+  }
+  // Başka cihazda seçilen müşteri dilini getir (giriş yapılmışsa).
+  function tazele(bitince){
+    try{
+      if(typeof firebase === "undefined" || !firebase.apps.length || !firebase.database) return;
+      firebase.database().ref(YOL).once("value").then(function(snap){
+        var v = snap.val() || {}, h = hafiza(), once = JSON.stringify(h);
+        Object.keys(v).forEach(function(k){ if(v[k] === "tr" || v[k] === "en") h[k] = v[k]; });
+        if(JSON.stringify(h) !== once){ try{ localStorage.setItem(ANAHTAR, JSON.stringify(h)); }catch(e){} if(bitince) bitince(); }
+      }).catch(function(){});
+    }catch(e){}
+  }
+
+  return {
+    dil: dilAl, en: enMi, t: t, cevir: cevir, izle: izle, ayarla: ayarla, tazele: tazele, sozluk: S,
+    musteri: function(m){ aktifMusteri = m || null; }
+  };
 })();

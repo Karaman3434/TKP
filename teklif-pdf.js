@@ -1,5 +1,5 @@
 /*
-  teklif-pdf.js — TKP.12.12.26-20:14.1850
+  teklif-pdf.js — TKP.12.12.26-22:03.1855
   ===================================
   14.10.2026 (Abdullah'ın isteğiyle, mockup üzerinden onaylandı): müşteriye
   giden TEKLİF/SİPARİŞ/PROFORMA/NUMUNE kayıtları için gerçek, biçimlendirilmiş
@@ -38,6 +38,10 @@
     yesil: [7, 131, 79]
   };
 
+  // MADDE 6c-2 (12.12.2026): belge dili İngilizce ise (dil.js BelgeDil, müşteri başına) PDF yazıları İngilizce.
+  var EN = false;
+  function L(tr, en){ return EN ? en : tr; }
+  var TEKLIF_BASLIK_EN = {numune: "SAMPLE FORM", teklif: "QUOTATION FORM", proforma: "PROFORMA INVOICE FORM", siparis: "ORDER FORM"};
   var TEKLIF_BASLIK = {
     numune: "NUMUNE FORMU",
     teklif: "FİYAT TEKLİFİ FORMU",
@@ -61,7 +65,7 @@
     var s = String(v||"").trim();
     if(s === "") return "";
     var n = parseInt(s, 10);
-    return (!isNaN(n) && n >= 0 && String(n) === s) ? (n + " gün") : s;
+    return (!isNaN(n) && n >= 0 && String(n) === s) ? (n + L(" gün", n === 1 ? " day" : " days")) : s;
   }
 
   // belgeSatirHtmlVeDeger()'deki prim formülüyle BİREBİR AYNI — iki yerde
@@ -78,15 +82,15 @@
     var bedelsizMi = item.ozelEtiket === "bedelsiz";
     // DEĞİŞİKLİK (14.10.2026, Abdullah'ın isteğiyle): "Bedelsiz" -> kısa kod
     // "BDLSİZ" (bkz. hareket-tablo.js / belge-render.js, aynı kısaltma).
-    var primMetni = bedelsizMi ? "BDLSİZ" : (ozelFiyatMi ? "Ö.F" : (satirPrim < 0 ? "Yok" : (fmt(satirPrimTl) + " TL")));
+    var primMetni = bedelsizMi ? L("BDLSİZ", "FREE") : (ozelFiyatMi ? L("Ö.F", "S.P") : (satirPrim < 0 ? L("Yok", "None") : (fmt(satirPrimTl) + " TL")));
     var iskYuz100 = (item.iskonto||0) === 100;
     return {
       adet: adet,
       listeFiyat: item.listeFiyat || 0,
-      iskontoMetni: iskYuz100 ? "-" : ("%" + (item.iskonto||0)),
+      iskontoMetni: iskYuz100 ? "-" : (EN ? (item.iskonto||0) + "%" : ("%" + (item.iskonto||0))),
       net: netBirim,
       toplamEuro: toplamEuro,
-      toplamMetni: bedelsizMi ? "NUMUNE" : (fmt(toplamEuro) + (" " + PB_FS())),
+      toplamMetni: bedelsizMi ? L("NUMUNE", "SAMPLE") : (fmt(toplamEuro) + (" " + PB_FS())),
       primMetni: primMetni
     };
   }
@@ -105,6 +109,7 @@
   // doğrulanabilir).
   function teklifVerisiHazirla(kayit, musteri, secenekler){
     secenekler = secenekler || {};
+    EN = (typeof BelgeDil !== "undefined") && BelgeDil.en(musteri || null);
     var kaydinKuru = kayit.kur || (parseFloat(localStorage.getItem("weicon_kur"))||0);
     var urunler = kayit.urunler || [];
 
@@ -139,7 +144,7 @@
     var genelToplam = satirlar.reduce(function(s, r){ return s + r.toplamEuro; }, 0);
 
     return {
-      baslik: TEKLIF_BASLIK[kayit.tip] || TEKLIF_BASLIK.siparis,
+      baslik: (EN ? TEKLIF_BASLIK_EN : TEKLIF_BASLIK)[kayit.tip] || (EN ? TEKLIF_BASLIK_EN : TEKLIF_BASLIK).siparis,
       musteriAdi: kayit.musteri || "",
       musteriAdres: faturaAdr,
       musteriSehir: sehir,
@@ -208,7 +213,7 @@
       doc.setFont("times", "bold");
       doc.setFontSize(9.5);
       doc.setTextColor.apply(doc, RENK.metin);
-      doc.text("Yetkili Kişi: " + (veri.yetkili.isim || "-"), SOL, y);
+      doc.text(L("Yetkili Kişi: ", "Contact: ") + (veri.yetkili.isim || "-"), SOL, y);
       var iletisimParca = [veri.yetkili.telefon, veri.yetkili.eposta].filter(Boolean).join(" · ");
       if(iletisimParca){
         y += 4.2;
@@ -226,11 +231,11 @@
     doc.setFont("times", "normal");
     doc.setFontSize(9.5);
     doc.setTextColor.apply(doc, RENK.metin);
-    doc.text("V.D. No", SOL, y);
+    doc.text(L("V.D. No", "Tax No"), SOL, y);
     doc.text(": " + (veri.vdNo || "—"), SOL + 28, y);
     if(veri.musteriKodu){
       y += 4.5;
-      doc.text("Müşteri Kodu", SOL, y);
+      doc.text(L("Müşteri Kodu", "Customer Code"), SOL, y);
       doc.text(": " + veri.musteriKodu, SOL + 28, y);
     }
     y += 9;
@@ -238,13 +243,13 @@
     // Tarih · Teklif No (sağa yaslı)
     doc.setFontSize(9.5);
     doc.setTextColor.apply(doc, RENK.gri);
-    var ustBilgi = veri.tarih + "  ·  Teklif No: " + veri.teklifNo;
+    var ustBilgi = veri.tarih + L("  ·  Teklif No: ", "  ·  Ref No: ") + veri.teklifNo;
     doc.text(ustBilgi, 210 - SAG, y, { align: "right" });
     y += 5;
 
     // Ürün tablosu
-    var basliklar = ["Ürün No", "Ürün-Adı", "Adet", "Liste Fiyatı", "İskonto", "Net", "Toplam"];
-    if(!veri.primGizli) basliklar.push("Prim");
+    var basliklar = EN ? ["Product No", "Product Name", "Qty", "List Price", "Discount", "Net", "Total"] : ["Ürün No", "Ürün-Adı", "Adet", "Liste Fiyatı", "İskonto", "Net", "Toplam"];
+    if(!veri.primGizli) basliklar.push(L("Prim", "Bonus"));
     var govde = veri.satirlar.map(function(r){
       var satir = ["", r.urunAdi, String(r.adet), r.listeFiyat, r.iskontoMetni, r.net, r.toplamMetni];
       if(!veri.primGizli) satir.push(r.primMetni);
@@ -306,7 +311,7 @@
     doc.setFont("times", "bold");
     doc.setFontSize(9.75);
     doc.setTextColor.apply(doc, RENK.metin);
-    doc.text("GENEL TOPLAM", SOL + 4, y + 0.8);
+    doc.text(L("GENEL TOPLAM", "GRAND TOTAL"), SOL + 4, y + 0.8);
     doc.setFontSize(11.25);
     doc.text(veri.genelToplamMetni, 210 - SAG - 4, y + 0.8, { align: "right" });
     y += 14;
@@ -315,7 +320,7 @@
     doc.setFont("times", "normal");
     doc.setFontSize(9.5);
     doc.setTextColor.apply(doc, RENK.metin);
-    [["Vade", veri.vade], ["Fatura Türü", veri.faturaTuru], ["Teslimat", veri.kargo]]
+    [[L("Vade", "Term"), veri.vade], [L("Fatura Türü", "Invoice Type"), EN && typeof BelgeDil !== "undefined" ? BelgeDil.t(veri.faturaTuru, musteri || null) : veri.faturaTuru], [L("Teslimat", "Shipping"), EN && typeof BelgeDil !== "undefined" ? BelgeDil.t(veri.kargo, musteri || null) : veri.kargo]]
       .filter(function(satir){ return satir[1]; })
       .forEach(function(satir){
         doc.text(satir[0], SOL, y);

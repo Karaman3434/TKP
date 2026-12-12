@@ -1,4 +1,4 @@
-/* firma-ayarlari-render.js — TKP.12.12.26-21:26.1854
+/* firma-ayarlari-render.js — TKP.12.12.26-22:03.1855
    Firma Ayarları sayfası (MADDE 6a / 7, 12.12.2026, Abdullah onayı).
    Satıra dokun → alttan değiştirme penceresi → Kaydet: FirmaAyar.kaydet(). */
 
@@ -17,6 +17,9 @@ window.addEventListener("error", function(ev){
     dil: { baslik: "UYGULAMA DİLİ", secim: "dil", aciklama: function(){ return Dil.en()
       ? "Menus, buttons, titles and messages are shown in this language. Customer names, product names and saved notes are <b>not translated</b>."
       : "Menüler, düğmeler, başlıklar ve uyarılar bu dilde görünür. Müşteri adları, ürün adları ve kayıtlı notlar <b>çevrilmez</b>."; } },
+    belgeDil: { baslik: "BELGE DİLİ (VARSAYILAN)", secim: "dil", aciklama: function(){ return Dil.en()
+      ? "Quotations, orders, proformas, samples and their e-mail subject/text are prepared in this language. On the Send screen it can be changed per customer (TR | EN); the choice is remembered for that customer."
+      : "Teklif, sipariş, proforma, numune belgeleri ile mail konusu/metni bu dilde hazırlanır. Gönder ekranında müşteri başına değiştirilebilir (TR | EN); seçim o müşteri için hatırlanır."; } },
     logo: { baslik: "LOGO", aciklama: function(){ return Dil.en() ? "Shown at the top of PDF documents. Choose a small, wide image; it is reduced to at most 600×200 pixels." : "PDF belgelerinin üstünde görünür. Küçük ve yatay bir resim seçin; en fazla 600×200 piksele küçültülür."; } }
   };
   var aktif = null, yeniLogo = null, secilenPB = null;
@@ -66,6 +69,7 @@ window.addEventListener("error", function(ev){
     $("faDeger-fiyatPB").textContent = pbMetin(A.fiyatPB);
     $("faDeger-yerelPB").textContent = pbMetin(A.yerelPB);
     $("faDeger-dil").textContent = FirmaAyar.DILLER[A.dil];
+    $("faDeger-belgeDil").textContent = FirmaAyar.DILLER[A.belgeDil] + (Dil.en() ? " · quotation, order, proforma, sample, e-mail" : " · teklif, sipariş, proforma, numune, mail");
     $("faDeger-logo").textContent = FirmaAyar.logoOzelMi() ? "Yüklenen logo" : "Varsayılan logo";
     $("faLogoOnizleme").src = FirmaAyar.logo();
   }

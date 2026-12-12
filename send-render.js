@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.12.12.26-20:47.1852
+  send-render.js — TKP.12.12.26-22:03.1855
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -129,10 +129,25 @@ function adresleriBelirle(musteri){
 function mesajMetniOlustur(musteri, sepet, tip, kanal){
   // 26.11.2026 Abdullah onayı: WhatsApp mesajı için tek ve sabit metin.
   // Mail şablonlarına ve diğer kanallara müdahale edilmez.
+  // MADDE 6c-2 (12.12.2026): belge dili İngilizce ise İngilizce metin (müşteri başına, bkz. dil.js BelgeDil).
+  var dil = (typeof BelgeDil !== "undefined") ? BelgeDil.dil(musteri) : "tr";
   if(kanal === "whatsapp"){
-    return "Merhaba,\nİstediğiniz ürün için FİYAT BİLGİSİ ektedir.";
+    return whatsappSabitMetni(dil);
   }
-  return MesajData.uygula(MesajData.oku("mail", tip), tip);
+  return MesajData.uygula(MesajData.oku("mail", tip, dil), tip, dil);
+}
+function whatsappSabitMetni(dil){
+  return dil === "en" ? "Hello,\nPlease find attached the PRICE INFORMATION for the product you requested."
+                      : "Merhaba,\nİstediğiniz ürün için FİYAT BİLGİSİ ektedir.";
+}
+// MADDE 6c-2: mail konusu / PNG dosya adı türü — belge diline göre.
+var KONU_ETIKET = {
+  tr: {numune:"NUMUNE", teklif:"FİYAT TEKLİFİ", proforma:"PROFORMA FATURA", siparis:"SİPARİŞ", kacan:"KAÇAN İŞLEM"},
+  en: {numune:"SAMPLE", teklif:"QUOTATION", proforma:"PROFORMA INVOICE", siparis:"ORDER", kacan:"LOST SALE"}
+};
+function konuEtiketi(tip, musteri){
+  var d = (typeof BelgeDil !== "undefined" && BelgeDil.dil(musteri) === "en") ? "en" : "tr";
+  return KONU_ETIKET[d][tip] || KONU_ETIKET[d].siparis;
 }
 
 // Gönder ekranı yeniden düzeni (WG.210926.1512.583): 1) Cari Bilgi üst şeridi
@@ -185,6 +200,8 @@ function vadeGosterimMetni(v){
 
 // Tek satıra sığmazsa yazı satır atlamaz, küçülür (en fazla 7px'e kadar).
 function kosulSatirlariniSigdir(kok){
+  // MADDE 6c-2: ölçmeden önce belge dili İngilizce ise yazıları çevir (dil.js BelgeDil).
+  if(kok && typeof BelgeDil !== "undefined") BelgeDil.cevir(kok);
   try{
     var satirlar = (kok||document).querySelectorAll(".belge-kosul-satir");
     for(var i=0;i<satirlar.length;i++){
@@ -453,18 +470,21 @@ function gonderKutusunuGoster(musteri, sepet, tip, kur, kdv, kod){
   try{
     gonderBaglam = {musteri:musteri, sepet:sepet, tip:tip, kur:kur, kdv:kdv, kod:kod};
     var metinKutusu = document.getElementById("gonderMetin");
-    var konuEtiketleri={numune:"NUMUNE",teklif:"FİYAT TEKLİFİ",proforma:"PROFORMA FATURA",siparis:"SİPARİŞ",kacan:"KAÇAN İŞLEM"};
-    var gonderKonuMetni="*** "+(konuEtiketleri[tip]||"SİPARİŞ")+" *** "+musteri.ad+(musteri.sehir?" - "+musteri.sehir:"");
+    if(typeof BelgeDil !== "undefined") BelgeDil.musteri(musteri);
+    belgeDilSeciminiGuncelle();
+    var gonderKonuMetni="*** "+konuEtiketi(tip, musteri)+" *** "+musteri.ad+(musteri.sehir?" - "+musteri.sehir:"");
     var konuGorunum=document.getElementById("gonderKonuMetni");if(konuGorunum) konuGorunum.textContent=gonderKonuMetni;
     var konuKopyaBtn=document.getElementById("gonderKonuKopyala");if(konuKopyaBtn) konuKopyaBtn.onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(gonderKonuMetni).then(function(){bilgiGoster("Mail konusu panoya kopyalandı");}).catch(function(){hataGoster("Konu panoya kopyalanamadı");});}else{var tmp=document.createElement("textarea");tmp.value=gonderKonuMetni;document.body.appendChild(tmp);tmp.select();try{document.execCommand("copy");bilgiGoster("Mail konusu panoya kopyalandı");}catch(e){hataGoster("Konu kopyalanamadı");}tmp.remove();}};
     metinKutusu.value = mesajMetniOlustur(musteri, sepet, tip, null);
     metinKutusuBoyutlandir(metinKutusu);
     // Başka cihazda (S22/iPhone/iPad) Mesaj Ayarları'nda yapılan son kayıt
     // varsa getir — ama bu ekranda elle yazmaya başlanmışsa metne dokunma.
-    var elleDegisti = false;
-    metinKutusu.addEventListener("input", function(){ elleDegisti = true; metinKutusuBoyutlandir(this); });
+    if(!metinKutusu._dinleniyor){
+      metinKutusu._dinleniyor = true;
+      metinKutusu.addEventListener("input", function(){ this._elleDegisti = true; metinKutusuBoyutlandir(this); });
+    }
     MesajData.tazele(function(){
-      if(!elleDegisti){ metinKutusu.value = mesajMetniOlustur(musteri, sepet, tip, null); metinKutusuBoyutlandir(metinKutusu); }
+      if(!metinKutusu._elleDegisti){ metinKutusu.value = mesajMetniOlustur(musteri, sepet, tip, null); metinKutusuBoyutlandir(metinKutusu); }
     });
 
     // İŞLEM İÇİN SEÇİM (WG.090926.196): Yetkili kişi artık burada
@@ -476,6 +496,30 @@ function gonderKutusunuGoster(musteri, sepet, tip, kur, kdv, kod){
     var kisi0 = CustomerData.seciliYetkilileriCoz({iletisimler: kisiler}, secim)[0] || kisiler[0];   // 12.11.2026: önce ada göre
     kisiAlanlariniDoldur(kisi0 || {});
   }catch(e){ hataGoster("Gönderim alanı hazırlanamadı: " + e.message); }
+}
+
+// MADDE 6c-2 (12.12.2026, Abdullah onayı): BELGE DİLİ TR | EN — seçim müşteri başına hatırlanır;
+// değişince konu, mesaj metni ve belge önizlemesi yeniden çizilir.
+function belgeDilSeciminiGuncelle(){
+  var kutu = document.getElementById("belgeDilSatiri");
+  if(!kutu || typeof BelgeDil === "undefined") return;
+  var d = BelgeDil.dil(gonderBaglam && gonderBaglam.musteri);
+  kutu.querySelectorAll("[data-belge-dil]").forEach(function(b){
+    var on = b.getAttribute("data-belge-dil") === d;
+    b.classList.toggle("secili", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    if(!b._bagli){
+      b._bagli = true;
+      b.addEventListener("click", function(){
+        var g = gonderBaglam; if(!g || !g.musteri) return;
+        var yeni = this.getAttribute("data-belge-dil");
+        if(BelgeDil.dil(g.musteri) === yeni) return;
+        BelgeDil.ayarla(g.musteri, yeni);
+        var mk = document.getElementById("gonderMetin"); if(mk) mk._elleDegisti = false;
+        gonderKutusunuGoster(g.musteri, g.sepet, g.tip, g.kur, g.kdv, g.kod);
+        if(typeof window.sendBelgeDilYenile === "function") window.sendBelgeDilYenile();
+      });
+    }
+  });
 }
 
 function kisiAlanlariniDoldur(kisi){
@@ -781,9 +825,8 @@ function tabloyuPanoyaKopyala(kanal, btnEl){
 // mailOnizlemeGonderBtn.onclick bunu kullanıyor.
 function mailKonuOlustur(){
   var g = gonderBaglam;
-  var TIP_ETIKET5 = {numune:"NUMUNE", teklif:"FİYAT TEKLİFİ", proforma:"PROFORMA FATURA", siparis:"SİPARİŞ"};
   var sehirEk = (g.musteri.sehir && g.musteri.sehir.trim()) ? (" - " + g.musteri.sehir.trim()) : "";
-  return "*** " + TIP_ETIKET5[g.tip] + " *** " + g.musteri.ad + sehirEk;
+  return "*** " + konuEtiketi(g.tip, g.musteri) + " *** " + g.musteri.ad + sehirEk;
 }
 
 // Mail önizlemesindeki Kaydet: zaten arşivlenmiş işlem kaydını,
@@ -1158,9 +1201,9 @@ function gonderTiklandi(kanal, ozelKonu, ekler){
     // düzeltme yapmak isteyebilir. Sepet/müşteri sadece "✓ Gönderimi
     // Bitir"e basılınca veya Ana Sayfa/Menü'ye gidilince temizlenir
     // (bkz. İletişim - Gönder popup'ındaki "Kaydet çık" ve yarim-kalan-uyari.js).
-    var metin = kanal === "whatsapp" ? "Merhaba,\nİstediğiniz ürün için FİYAT BİLGİSİ ektedir." : document.getElementById("gonderMetin").value;
     var g = gonderBaglam;
-    var TIP_ETIKET4 = {numune:"NUMUNE", teklif:"FİYAT TEKLİFİ", proforma:"PROFORMA FATURA", siparis:"SİPARİŞ"};
+    var metin = kanal === "whatsapp" ? whatsappSabitMetni(typeof BelgeDil !== "undefined" ? BelgeDil.dil(g.musteri) : "tr") : document.getElementById("gonderMetin").value;
+    var TIP_ETIKET4 = {}; TIP_ETIKET4[g.tip] = konuEtiketi(g.tip, g.musteri);
 
     var dosyaAdi = TIP_ETIKET4[g.tip].replace(/\s/g,"_") + "_" + g.musteri.ad.replace(/[^a-zA-Z0-9]+/g,"_") + ".png";
     var konuMetni = ozelKonu || ("*** " + TIP_ETIKET4[g.tip] + " *** " + g.musteri.ad + (g.musteri.sehir ? " - " + g.musteri.sehir : ""));
@@ -1449,6 +1492,7 @@ document.addEventListener("DOMContentLoaded", function(){
   // DÜZELTME (07.10.2026): artık tek seferlik bir IIFE değil, adlandırılmış
   // bir fonksiyon — musteriyleDevamEt() taze müşteri verisi geldiğinde bunu
   // tekrar çağırıyor (yukarıdaki yorum).
+  window.sendBelgeDilYenile = function(){ tamOnizlemeyiCiz(); };   // MADDE 6c-2: belge dili değişince
   function tamOnizlemeyiCiz(){
     var g = gonderBaglam;
     document.getElementById("tamOnizlemeAlani").innerHTML = tamOnizlemeHtmlOlustur(g.musteri, g.sepet, g.tip, g.kur, g.kdv, null, g.kod);
@@ -1963,3 +2007,20 @@ document.addEventListener("DOMContentLoaded", function(){
   }catch(e){}
 });
 
+
+// MADDE 6c-2 (12.12.2026): belge çizilen kutular belge diline çevrilir (dil.js BelgeDil.izle);
+// başka cihazda bu müşteri için seçilen dil gelirse ekran yenilenir.
+(function(){
+  function kur(){
+    if(typeof BelgeDil === "undefined") return;
+    document.querySelectorAll("[data-belge-alan]").forEach(BelgeDil.izle);
+    BelgeDil.tazele(yenile);
+    window.addEventListener("istakipAuthHazir", function(){ BelgeDil.tazele(yenile); });
+  }
+  function yenile(){
+      var g = gonderBaglam; if(!g || !g.musteri) return;
+      gonderKutusunuGoster(g.musteri, g.sepet, g.tip, g.kur, g.kdv, g.kod);
+      if(typeof window.sendBelgeDilYenile === "function") window.sendBelgeDilYenile();
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", kur); else kur();
+})();

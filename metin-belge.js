@@ -1,5 +1,5 @@
 /*
-  metin-belge.js — TKP.12.12.26-20:14.1850
+  metin-belge.js — TKP.12.12.26-22:03.1855
   ======================================
   📝 METİN İLE GÖNDERİM (07.12.2026, Abdullah onayı — "B" düzeni + kapanış, akış görseli onaylandı)
 
@@ -29,6 +29,10 @@
 */
 var MetinBelge = (function(){
   var TIP = {teklif:"FİYAT TEKLİFİ", siparis:"SİPARİŞ", proforma:"PROFORMA FATURA", numune:"NUMUNE"};
+  var TIP_EN = {teklif:"QUOTATION", siparis:"ORDER", proforma:"PROFORMA INVOICE", numune:"SAMPLE"};
+  var EN = false;
+  function L(tr, en){ return EN ? en : tr; }
+  function enAyarla(o){ EN = (typeof BelgeDil !== "undefined") && BelgeDil.en((o && o.musteri) || null); }
   var CIZGI = "----------------------------------------";
 
   function izinVar(){ try{ return typeof izinVarMi !== "function" || izinVarMi("metinGonder"); }catch(e){ return true; } }
@@ -49,23 +53,26 @@ var MetinBelge = (function(){
   // sec: {kodlar, tl}; baslikSatiri: false ise ilk satır (işlem türü · kod · tarih) yazılmaz (PDF başlıkta gösterir)
   function metinUret(o, sec, baslikSatiri){
     sec = sec || secimOku();
+    // MADDE 6c-2 (12.12.2026): belge dili İngilizce ise (dil.js BelgeDil, müşteri başına) metin İngilizce.
+    enAyarla(o);
+    function bt(v){ return EN ? BelgeDil.t(v, o.musteri || null) : v; }
     var s = [];
     var kur = parseFloat(o.kur) || 0, kdv = (o.kdv == null ? 20 : parseFloat(o.kdv)) || 0;
     if(baslikSatiri !== false){
-      s.push((TIP[o.tip] || "FİYAT BİLGİSİ") + (o.kod ? " – " + o.kod : "") + " – " + tarihSaat(o.tarih));
+      s.push(((EN ? TIP_EN : TIP)[o.tip] || L("FİYAT BİLGİSİ", "PRICE INFORMATION")) + (o.kod ? " – " + o.kod : "") + " – " + tarihSaat(o.tarih));
       s.push("");
     }
     var m = o.musteri, c = o.cari || {};
     if(m && m.ad){
-      s.push("FİRMA     : " + m.ad + (m.kod ? " (" + m.kod + ")" : ""));
-      if(c.adres) s.push("ADRES     : " + c.adres);
-      if(c.teslimat && c.teslimat !== c.adres) s.push("TESLİMAT  : " + c.teslimat);
+      s.push(L("FİRMA     : ", "COMPANY   : ") + m.ad + (m.kod ? " (" + m.kod + ")" : ""));
+      if(c.adres) s.push(L("ADRES     : ", "ADDRESS   : ") + c.adres);
+      if(c.teslimat && c.teslimat !== c.adres) s.push(L("TESLİMAT  : ", "DELIVERY  : ") + c.teslimat);
       var y = c.yetkili;
-      if(y && (y.isim || y.telefon || y.eposta)) s.push("YETKİLİ   : " + [y.isim, y.telefon, y.eposta].filter(Boolean).join(" – "));
+      if(y && (y.isim || y.telefon || y.eposta)) s.push(L("YETKİLİ   : ", "CONTACT   : ") + [y.isim, y.telefon, y.eposta].filter(Boolean).join(" – "));
       var kosul = [];
-      if(c.vade) kosul.push("VADE      : " + c.vade);
-      if(c.fatura) kosul.push((kosul.length ? "FATURA: " : "FATURA    : ") + c.fatura);
-      if(c.kargo) kosul.push((kosul.length ? "KARGO: " : "KARGO     : ") + c.kargo);
+      if(c.vade) kosul.push(L("VADE      : ", "TERM      : ") + bt(c.vade));
+      if(c.fatura) kosul.push((kosul.length ? L("FATURA: ", "INVOICE: ") : L("FATURA    : ", "INVOICE   : ")) + bt(c.fatura));
+      if(c.kargo) kosul.push((kosul.length ? L("KARGO: ", "SHIPPING: ") : L("KARGO     : ", "SHIPPING  : ")) + bt(c.kargo));
       if(kosul.length) s.push(kosul.join("   "));
       s.push("");
     }
@@ -79,23 +86,23 @@ var MetinBelge = (function(){
       // Toplam, uygulamanın tablosuyla AYNI hesaptan (CartData.hesapla toplamEuro) — mail/WhatsApp tablosuyla kuruşu kuruşuna aynı
       var top = bedelsiz ? 0 : (h.toplamEuro != null ? h.toplamEuro : net * adet);
       ara += top;
-      s.push((i+1) + ". " + (u.ad || "Ürün"));
+      s.push((i+1) + ". " + (u.ad || L("Ürün", "Product")));
       if(sec.kodlar && (u.berta || u.abas)) s.push("   " + [u.berta ? (typeof FirmaAyar!=='undefined'?FirmaAyar.kod1Baslik():'Berta') + ": " + u.berta : "", u.abas ? (typeof FirmaAyar!=='undefined'?FirmaAyar.kod2Baslik():'Abas') + ": " + u.abas : ""].filter(Boolean).join("   "));
-      s.push("   " + etiket("Adet") + sayi(adet));
+      s.push("   " + etiket(L("Adet", "Qty")) + sayi(adet));
       if(bedelsiz){
-        s.push("   " + etiket("Toplam") + "BEDELSİZ (numune)");
+        s.push("   " + etiket(L("Toplam", "Total")) + L("BEDELSİZ (numune)", "FREE (sample)"));
       } else {
-        s.push("   " + etiket("Liste fiyatı") + f2(u.listeFiyat) + (" " + PB_FS()));
-        if((parseFloat(u.iskonto)||0) > 0) s.push("   " + etiket("İskonto") + "%" + sayi(u.iskonto));
-        s.push("   " + etiket("Net fiyat") + f2(net) + (" " + PB_FS()) + (sec.tl && kur ? "   (≈ " + f2(net * kur) + (" " + PB_YY() + ")") : ""));
-        s.push("   " + etiket("Toplam") + f2(top) + (" " + PB_FS()) + (sec.tl && kur ? "   (≈ " + f2(top * kur) + (" " + PB_YY() + ")") : ""));
+        s.push("   " + etiket(L("Liste fiyatı", "List price")) + f2(u.listeFiyat) + (" " + PB_FS()));
+        if((parseFloat(u.iskonto)||0) > 0) s.push("   " + etiket(L("İskonto", "Discount")) + (EN ? sayi(u.iskonto) + "%" : "%" + sayi(u.iskonto)));
+        s.push("   " + etiket(L("Net fiyat", "Net price")) + f2(net) + (" " + PB_FS()) + (sec.tl && kur ? "   (≈ " + f2(net * kur) + (" " + PB_YY() + ")") : ""));
+        s.push("   " + etiket(L("Toplam", "Total")) + f2(top) + (" " + PB_FS()) + (sec.tl && kur ? "   (≈ " + f2(top * kur) + (" " + PB_YY() + ")") : ""));
       }
       s.push(CIZGI);
     });
     var kdvT = ara * kdv / 100, genel = ara + kdvT;
-    s.push("ARA TOPLAM   : " + f2(ara) + (" " + PB_FS()));
-    s.push(("KDV (%" + sayi(kdv) + ")" + "             ").slice(0, 13) + ": " + f2(kdvT) + (" " + PB_FS()));
-    s.push("GENEL TOPLAM : " + f2(genel) + (" " + PB_FS()) + (kur ? "   (≈ " + f2(genel * kur) + (" " + PB_YY() + " · kur ") + f2(kur) + ")" : ""));
+    s.push(L("ARA TOPLAM   : ", "SUBTOTAL     : ") + f2(ara) + (" " + PB_FS()));
+    s.push(((EN ? "VAT (" + sayi(kdv) + "%)" : "KDV (%" + sayi(kdv) + ")") + "             ").slice(0, 13) + ": " + f2(kdvT) + (" " + PB_FS()));
+    s.push(L("GENEL TOPLAM : ", "GRAND TOTAL  : ") + f2(genel) + (" " + PB_FS()) + (kur ? "   (≈ " + f2(genel * kur) + (" " + PB_YY() + L(" · kur ", " · rate ")) + f2(kur) + ")" : ""));
     s.push(CIZGI);
     return s.join("\n");
   }
@@ -196,7 +203,7 @@ var MetinBelge = (function(){
   }
   function mailGonder(o, metin){
     if(!kanalVar("mail")){ if(typeof kanalIzniVarMi === "function") kanalIzniVarMi("mail", true); return; }
-    var konu = o.mailKonu || ((TIP[o.tip] || "FİYAT BİLGİSİ") + (o.musteri && o.musteri.ad ? " – " + o.musteri.ad : ""));
+    enAyarla(o); var konu = o.mailKonu || (((EN ? TIP_EN : TIP)[o.tip] || L("FİYAT BİLGİSİ", "PRICE INFORMATION")) + (o.musteri && o.musteri.ad ? " – " + o.musteri.ad : ""));
     // iOS Mail mailto gövdesindeki \n'i paragraf yapıyor — U+2028 aynı satır sonunu boşluksuz verir (send-render.js ile aynı)
     var govde = metin.replace(/\n/g, " ");
     window.location.href = "mailto:" + encodeURIComponent(o.eposta || "") + "?subject=" + encodeURIComponent(konu) + "&body=" + encodeURIComponent(govde);
@@ -214,7 +221,7 @@ var MetinBelge = (function(){
     document.head.appendChild(s);
   }
   function dosyaAdi(o){
-    var ad = (TIP[o.tip] || "BELGE") + "_" + ((o.musteri && o.musteri.ad) || (typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON'));
+    enAyarla(o); var ad = ((EN ? TIP_EN : TIP)[o.tip] || L("BELGE", "DOCUMENT")) + "_" + ((o.musteri && o.musteri.ad) || (typeof FirmaAyar!=='undefined'?FirmaAyar.ad():'WEICON'));
     var tr = {"ç":"c","Ç":"C","ğ":"g","Ğ":"G","ı":"i","İ":"I","ö":"o","Ö":"O","ş":"s","Ş":"S","ü":"u","Ü":"U"};
     return ad.replace(/[çÇğĞıİöÖşŞüÜ]/g, function(c){ return tr[c]; }).replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60) + ".pdf";
   }
@@ -222,7 +229,7 @@ var MetinBelge = (function(){
   function pdfGonder(o, metin, btn){
     // PDF başlığı işlem etiketini ve tarihi zaten gösterir → metnin ilk satırı (başlık) ve ardındaki boşluk atlanır
     var satirlar = metin.split("\n");
-    var ilk = TIP[o.tip] || "FİYAT BİLGİSİ";
+    enAyarla(o); var ilk = (EN ? TIP_EN : TIP)[o.tip] || L("FİYAT BİLGİSİ", "PRICE INFORMATION");
     if(satirlar.length && satirlar[0].indexOf(ilk) === 0){ satirlar.shift(); if(satirlar.length && !satirlar[0].trim()) satirlar.shift(); }
     var sayfalar = [];
     for(var i = 0; i < satirlar.length; i += SATIR_SAYFA) sayfalar.push(satirlar.slice(i, i + SATIR_SAYFA).join("\n"));
