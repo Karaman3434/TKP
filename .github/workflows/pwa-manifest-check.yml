@@ -91,6 +91,9 @@ jobs:
       - name: İşlem Cari snapshot izole regresyon testini çalıştır
         run: node tests/islem-cari-snapshot.test.js
 
+      - name: Tasarım sistemi temeli (tasarim-temel.css) kontrolü
+        run: node tests/tasarim-temel.test.js
+
       - name: Tüm JavaScript dosyalarının sözdizimini doğrula
         run: |
           set -e
