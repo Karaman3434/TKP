@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="home-style.css?v=TKP.01.11.26-22:45.1344">
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.21.11.26-21:35.1671">
-<link rel="stylesheet" href="menu-style.css?v=WG.011026.2210.702">
+<link rel="stylesheet" href="menu-style.css?v=TKP.12.12.26-14:53.1847">
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.08.12.26-18:51.1790">
 <link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.10.12.26-23:18.1822">
@@ -57,20 +57,27 @@
 <!-- Menü paneli (üstten açılan) — HTML'i menu-cekmece.js (mcMenuKur) üretir; sayfalarda kopya YOK (tek kaynak). -->
 
 <main class="sayfa">
+<!-- MADDE 5 / 7 (12.12.2026, Abdullah onayı: "ONAYLIYORUM") — Ayarlar menüsü Finansal Ayarlar gibi gruplu kart:
+     VERİ / AYARLAR / YÖNETİM + altta ayrı Çıkış Yap. Satır açıklamaları o sayfalarda zaten yazan bilgilerden. -->
 
-  <div class="menu-liste">
-    <a class="menu-satir menu-satir--veri" href="veri.html"><span class="menu-satir-etiket">📁 Veri</span><span class="menu-satir-ok"><svg width="8" height="12" viewBox="0 0 20 32" fill="none"><path d="M4 4 L16 16 L4 28" stroke="#e24b4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <a class="menu-satir menu-satir--veri" href="urun-yukle.html"><span class="menu-satir-etiket">📦 Ürün Kataloğu Yükle</span><span class="menu-satir-ok"><svg width="8" height="12" viewBox="0 0 20 32" fill="none"><path d="M4 4 L16 16 L4 28" stroke="#e24b4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <a class="menu-satir menu-satir--veri" href="katalog-yukle.html"><span class="menu-satir-etiket">📖 Katalog Güncelle</span><span class="menu-satir-ok"><svg width="8" height="12" viewBox="0 0 20 32" fill="none"><path d="M4 4 L16 16 L4 28" stroke="#e24b4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <a class="menu-satir menu-satir--sablon" href="mesaj-sablonlari.html"><span class="menu-satir-etiket">✉️ Mesaj Ayarları</span><span class="menu-satir-ok"><svg width="8" height="12" viewBox="0 0 20 32" fill="none"><path d="M4 4 L16 16 L4 28" stroke="#e24b4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <a class="menu-satir menu-satir--ayarlar" href="ayarlar.html"><span class="menu-satir-etiket">💱 Finansal Ayarlar</span><span class="menu-satir-ok"><svg width="8" height="12" viewBox="0 0 20 32" fill="none"><path d="M4 4 L16 16 L4 28" stroke="#e24b4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <a class="menu-satir menu-satir--cihaz" href="cihaz-kullanici.html?v=TKP.06.12.26-14:48.1737"><span class="menu-satir-etiket">📡 Cihazlar ve Kullanıcılar</span><span class="menu-satir-ok"><svg width="8" height="12" viewBox="0 0 20 32" fill="none"><path d="M4 4 L16 16 L4 28" stroke="#e24b4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <a class="menu-satir menu-satir--hata" href="hata-kayitlari.html"><span class="menu-satir-etiket">🐞 Hata Kayıtları</span><span class="menu-satir-ok"><svg width="8" height="12" viewBox="0 0 20 32" fill="none"><path d="M4 4 L16 16 L4 28" stroke="#e24b4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <button class="menu-satir menu-satir--cikis" id="btnCikis">🔒 Çıkış Yap</button>
-  </div>
-
-  <div class="kullanici-bilgi" id="kullaniciBilgi"></div>
-
+<div class="ym-baslik">Veri</div>
+<div class="ym-liste">
+  <a class="ym-satir" href="veri.html"><span class="ym-ikon i-mavi">📁</span><span class="ym-metin"><span class="ym-ad">Veri Yönetimi</span><span class="ym-alt">Tüm veriyi yedekle · JSON yükle</span></span><span class="ym-ok">›</span></a>
+  <a class="ym-satir" href="urun-yukle.html"><span class="ym-ikon i-turuncu">📦</span><span class="ym-metin"><span class="ym-ad">Ürün Kataloğu Yükle</span><span class="ym-alt">Fiyat listesi JSON dosyası</span></span><span class="ym-ok">›</span></a>
+  <a class="ym-satir" href="katalog-yukle.html"><span class="ym-ikon i-yesil">📖</span><span class="ym-metin"><span class="ym-ad">Katalog Güncelle</span><span class="ym-alt">Katalog PDF dosyası</span></span><span class="ym-ok">›</span></a>
+</div>
+<div class="ym-baslik">Ayarlar</div>
+<div class="ym-liste">
+  <a class="ym-satir" href="ayarlar.html"><span class="ym-ikon i-yesil">💱</span><span class="ym-metin"><span class="ym-ad">Finansal Ayarlar</span><span class="ym-alt">Güncel kur · KDV oranı · Aylık satış hedefi</span></span><span class="ym-ok">›</span></a>
+  <a class="ym-satir" href="mesaj-sablonlari.html"><span class="ym-ikon i-mavi">✉️</span><span class="ym-metin"><span class="ym-ad">Mesaj Ayarları</span><span class="ym-alt">E-posta ve WhatsApp metinleri</span></span><span class="ym-ok">›</span></a>
+</div>
+<div class="ym-baslik">Yönetim</div>
+<div class="ym-liste">
+  <a class="ym-satir" href="cihaz-kullanici.html?v=TKP.06.12.26-14:48.1737"><span class="ym-ikon i-mor">📡</span><span class="ym-metin"><span class="ym-ad">Cihazlar ve Kullanıcılar</span><span class="ym-alt">Kullanıcı bilgisi · yönetici paneli</span></span><span class="ym-ok">›</span></a>
+  <a class="ym-satir" href="hata-kayitlari.html"><span class="ym-ikon i-kirmizi">🐞</span><span class="ym-metin"><span class="ym-ad">Hata Kayıtları</span><span class="ym-alt">Programda oluşan hatalar</span></span><span class="ym-ok">›</span></a>
+</div>
+<button class="ym-satir ym-cikis" type="button" id="btnCikis">🔒 Çıkış Yap</button>
+<div class="kullanici-bilgi" id="kullaniciBilgi"></div>
 </main>
 
 <script src="tip-etiketleri.js?v=TKP.21.11.26-21:35.1671"></script>
@@ -93,6 +100,6 @@
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.12.12.26-13:51.1846"></script>
+<script src="menu-cekmece.js?v=TKP.12.12.26-14:53.1847"></script>
 </body>
 </html>

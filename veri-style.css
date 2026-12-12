@@ -1,3 +1,4 @@
+/* veri-style.css — TKP.12.12.26-14:53.1847 */
 .sayfa { padding: 4px 6px 16px; }
 .sayfa-baslik { font-size: 18px; font-weight: 900; color: #003a70; margin-bottom: 16px; }
 
@@ -29,3 +30,11 @@
   padding: 10px 12px;
   margin-top: 8px;
 }
+
+/* MADDE 5 / 7 (12.12.2026, Abdullah onayı) — butonlar dolu renk (gri pasif görünüm kalktı: lacivert / yeşil),
+   bilgi-uyarı kutuları ortak: 12px köşe, solda renkli şerit. Veri, Ürün Kataloğu Yükle, Katalog Güncelle. */
+.veri-buton{ border-radius:12px !important; font-weight:800 !important; box-shadow:none !important; }
+.veri-buton--gri{ background:linear-gradient(180deg,#0d477e,#073b70) !important; border:0 !important; color:#fff !important; }
+.veri-buton--yesil{ background:#15803D !important; border:0 !important; color:#fff !important; }
+.veri-buton:not(.veri-buton--gri):not(.veri-buton--yesil){ background:#073B70 !important; color:#fff !important; border:0 !important; }
+.veri-uyari{ border-radius:12px !important; border:0 !important; border-left:4px solid currentColor !important; }
