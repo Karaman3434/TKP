@@ -1,4 +1,4 @@
-/* sesli-siparis.js — TKP.13.12.26-20:20.1860 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.js — TKP.13.12.26-20:37.1861 (YENİ DOSYA, 13.12.2026)
   ============================================================
   SESLİ SİPARİŞ (13.12.2026, Abdullah onayı — 5 ekranlı tasarım):
     1) Ana Sayfa'da kırmızı "SESLİ SİPARİŞ" tuşu → cart.html açılır, panel kendiliğinden gelir.
@@ -14,7 +14,7 @@
 var SesliSiparis = (function(){
 
   var MIK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg>';
-  var HOP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+  var HOP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>';   // bilgi (i) simgesi — sesli yanıt yok
 
   function katla(s){
     if(typeof trKatla === "function") return trKatla(s);
@@ -53,6 +53,20 @@ var SesliSiparis = (function(){
     return "";
   }
 
+  // Bitişik yazılmış sayı sözcüklerini ayırır: "beşyüz" → ["bes","yuz"], "ikiyüzelli" → ["iki","yuz","elli"].
+  var SAYI_PARCA = ["altmis","yetmis","seksen","doksan","sekiz","dokuz","yirmi","otuz","elli","kirk","dort","alti","yedi","iki","bes","bir","uc","on","yuz","bin"];
+  function sayiKelimeAyir(t){
+    if(!/^[a-z]{5,}$/.test(t) || SAYI_KELIME.hasOwnProperty(t)) return [t];
+    var parca = [], i = 0;
+    while(i < t.length){
+      var bul = "";
+      for(var k = 0; k < SAYI_PARCA.length; k++){ if(t.substr(i, SAYI_PARCA[k].length) === SAYI_PARCA[k]){ bul = SAYI_PARCA[k]; break; } }
+      if(!bul) return [t];
+      parca.push(bul); i += bul.length;
+    }
+    return parca.length > 1 ? parca : [t];
+  }
+
   function belirtecle(metin){
     var s = katla(metin)
       .replace(/(\d)\.(\d{3})(?!\d)/g, "$1$2")          // 1.000 → 1000
@@ -61,23 +75,32 @@ var SesliSiparis = (function(){
       .replace(/[,;:!?]/g, " , ")
       .replace(/\.(?!\d)/g, " , ")
       .replace(/[“”"'’()]/g, " ");
-    var ham = s.split(/\s+/).filter(Boolean);
+    var ham = [];
+    s.split(/\s+/).filter(Boolean).forEach(function(t){ ham.push.apply(ham, sayiKelimeAyir(t)); });
     // Yazıyla söylenen sayıları rakama çevir: "yüz altmış" → 160, "iki yüz" → 200, "bin iki yüz" → 1200
     var cikti = [], i = 0;
     while(i < ham.length){
       var t = ham[i];
       if(SAYI_KELIME.hasOwnProperty(t) || t === "yuz" || t === "bin"){
-        var top = 0, cur = 0, j = i, gordu = false;
+        // Sayı sözcükleri: "yüz altmış" → 160, "bin iki yüz" → 1200; ama kod gibi rakam rakam söylenen
+        // diziler ayrı parçalara bölünüp yan yana yazılır: "seksen dört sıfır altı" → 8406.
+        var parcalar = [], top = 0, cur = 0, son = 0, j = i;
         while(j < ham.length && (SAYI_KELIME.hasOwnProperty(ham[j]) || ham[j] === "yuz" || ham[j] === "bin")){
-          var w = ham[j];
-          // "bir" tek başına ve arkasında sayı/birim yoksa sayı değildir ("bir de", "bir ürün")
+          var w = ham[j], v = SAYI_KELIME[w];
+          var basamak = w === "yuz" ? 3 : (w === "bin" ? 4 : (v >= 10 ? 2 : 1));
+          if(basamak <= 2 && son && (son <= basamak || (son === 2 && v === 0)) && !(son === 3 || son === 4)){
+            parcalar.push(top + cur); top = 0; cur = 0;
+          } else if(basamak <= 2 && son === 1 && basamak === 1){
+            parcalar.push(top + cur); top = 0; cur = 0;
+          }
           if(w === "yuz") cur = (cur || 1) * 100;
           else if(w === "bin"){ top += (cur || 1) * 1000; cur = 0; }
-          else cur += SAYI_KELIME[w];
-          gordu = true; j++;
+          else cur += v;
+          son = basamak; j++;
         }
+        parcalar.push(top + cur);
         var tekBir = (j - i === 1 && t === "bir" && !(ham[j] && BIRIM.test(ham[j])));
-        if(gordu && !tekBir){ cikti.push(String(top + cur)); i = j; continue; }
+        if(!tekBir){ cikti.push(parcalar.map(String).join("")); i = j; continue; }
       }
       cikti.push(t); i++;
     }
@@ -132,8 +155,7 @@ var SesliSiparis = (function(){
       } else {
         for(var y = adBas; y < adBas + ad.length; y++) kul[y] = true;
       }
-      var adTemiz = ad.filter(function(t){ return !DOLGU.test(t); });
-      sonuc.kalemler.push({adet: adet, sorgu: adTemiz.join(" "), duyulan: tk[i] + " adet " + ad.join(" ")});
+      sonuc.kalemler.push({adet: adet, sorgu: urunSorgusuHazirla(ad).join(" "), duyulanAd: ad.join(" "), duyulan: tk[i] + " adet " + ad.join(" ")});
     }
     // Firma: ilk kalemden önce kalan, dolgu olmayan sözcükler
     var sinir = ilkKalem < 0 ? tk.length : ilkKalem;
@@ -150,33 +172,146 @@ var SesliSiparis = (function(){
   // ============================================================
   // EŞLEŞTİRME — ürün kataloğu ve cari listesi
   // ============================================================
-  function sikistir(s){ return String(s || "").replace(/[\s\-\/.]/g, ""); }
+  // ---- ÜRÜN SORGUSU: söyleyiş varyasyonlarını kataloğun yazımına yaklaştırır ----
+  // (14.12.2026, Abdullah: "W44T'yi bulamadı — harfler arasında boşluk, büyük/küçük harf… ürün adını birebir söyleyemem")
+  //  • Harf harf söylenen kodlar birleşir: "w 44 t", "ve 44 te", "dabılyu kırk dört te", "ve a 8406" → w44t / va8406
+  //  • W ile V aynı sayılır (Türkçe tanıma W'yi çoğu zaman V yazar)
+  //  • Birim sözcükleri kısalır: gram → g, litre → l, mililitre → ml, kilogram → kg
+  //  • Uzun sözcüklerde 1-2 harflik söyleyiş/yazım farkı tolere edilir ("temizliyici", "başlıklı")
+  var HARF_ADI = {a:"a", be:"b", ce:"c", de:"d", e:"e", fe:"f", ge:"g", he:"h", i:"i", je:"j", ka:"k", le:"l", me:"m", ne:"n", o:"o", pe:"p", re:"r", se:"s", te:"t", u:"u", ve:"v", ye:"y", ze:"z",
+    dabilyu:"w", dablyu:"w", dabilyu_:"w", dubleve:"w", dabil:"w", w:"w", v:"v", x:"x", iks:"x", q:"q", ku:"q"};
+  var BIRIM_ADI = {gram:"g", gr:"g", gramlik:"g", litre:"l", lt:"l", litrelik:"l", mililitre:"ml", mililitrelik:"ml", mlt:"ml", kilogram:"kg", kilo:"kg", kiloluk:"kg", santim:"cm", milim:"mm", metre:"m"};
 
-  function urunAdaylari(sorgu){
-    var q = katla(sorgu).split(/\s+/).filter(function(t){ return t && !DOLGU.test(t); });
-    if(!q.length || typeof ProductData === "undefined") return [];
+  function harfMi(t){ return HARF_ADI.hasOwnProperty(t) || /^[a-z]$/.test(t); }
+  function urunSorgusuHazirla(ham){
+    var t = [];
+    ham.forEach(function(x){ String(x || "").split(/\s+/).forEach(function(y){ if(y) t.push(y); }); });
+    t = t.map(function(x){ return BIRIM_ADI[x] || x; });
+    // "çift ve" → w
+    for(var c = 0; c < t.length - 1; c++){ if(t[c] === "cift" && t[c+1] === "ve"){ t.splice(c, 2, "w"); } }
+    // Harf/rakam dizilerini KOD olarak birleştir: "ve 44 te" → v44t, "ve a 8406" → va8406.
+    // Ölçü (sayı + birim: "500 ml", "200 g") hiçbir zaman koda katılmaz.
+    var BIRIM = /^(ml|l|g|kg|mm|cm|m|lt|gr)$/;
+    var out = [], i = 0;
+    while(i < t.length){
+      var kod = [], j = i, rakamGordu = false, rakamSonrasiHarf = false;
+      while(j < t.length){
+        var d = t[j];
+        var saf = /^\d+$/.test(d);
+        var karma = /^[a-z]{1,2}\d+[a-z]{0,2}$/.test(d) || /^\d+[a-z]{1,2}$/.test(d);
+        if(!(saf || karma || harfMi(d))) break;
+        if(saf && BIRIM.test(t[j+1] || "")) break;              // ölçü başlıyor
+        if(saf && rakamSonrasiHarf) break;                      // yeni bir sayı: kod bitti
+        if(BIRIM.test(d) && rakamGordu && kod.length && /^\d+$/.test(t[j-1] || "")) break;
+        var harf = HARF_ADI.hasOwnProperty(d) ? HARF_ADI[d] : d;
+        if(/\d/.test(harf)) rakamGordu = true;
+        else if(rakamGordu) rakamSonrasiHarf = true;
+        kod.push(harf); j++;
+      }
+      var kj = kod.join("");
+      if(kod.length >= 2 && /[a-z]/.test(kj) && /\d/.test(kj)){ out.push(kj); i = j; continue; }
+      if(!DOLGU.test(t[i]) || /\d/.test(t[i])) out.push(t[i]);
+      i++;
+    }
+    return out;
+  }
+
+  function sikistir(s){ return String(s || "").replace(/[^a-z0-9]/g, ""); }
+  // Söyleyiş eşitlemesi (sorguya ve ürün adına aynı uygulanır): W=V, C=K ("kontakt" ≈ "Contact"), Q=K
+  function vw(s){ return String(s || "").replace(/w/g, "v").replace(/[cq]/g, "k"); }
+  function mesafe(a, b){
+    if(Math.abs(a.length - b.length) > 2) return 9;
+    var p = [], i, j;
+    for(j = 0; j <= b.length; j++) p[j] = j;
+    for(i = 1; i <= a.length; i++){
+      var onceki = p[0]; p[0] = i;
+      for(j = 1; j <= b.length; j++){
+        var g = p[j];
+        p[j] = Math.min(p[j] + 1, p[j-1] + 1, onceki + (a[i-1] === b[j-1] ? 0 : 1));
+        onceki = g;
+      }
+    }
+    return p[b.length];
+  }
+
+  var urunIndeks = null, urunIndeksBoy = -1;
+  function urunIndeksi(){
     var tum = ProductData.ara("");
-    var qSik = sikistir(q.join(""));
-    var enIyi = 0, adaylar = [];
-    tum.forEach(function(r){
+    if(urunIndeks && urunIndeksBoy === tum.length) return urunIndeks;
+    urunIndeks = tum.map(function(r){
       var bilgi = ProductData.urunBilgisi(r.item);
-      var ad = katla(bilgi.ad), kod = katla(bilgi.berta + " " + bilgi.abas);
-      var adSik = sikistir(ad);
-      var puan = 0;
-      q.forEach(function(t){
-        if(/^\d+$/.test(t)){
-          if(new RegExp("(^|[^0-9])" + t + "([^0-9]|$)").test(ad)) puan++;
-          else if(t.length >= 5 && kod.indexOf(t) >= 0) puan++;
-        } else if(ad.indexOf(t) >= 0 || adSik.indexOf(t) >= 0) puan++;
-      });
-      if(qSik.length >= 3 && adSik.indexOf(qSik) >= 0) puan += 0.5;
-      if(puan <= 0) return;
-      if(puan > enIyi){ enIyi = puan; adaylar = []; }
-      if(puan === enIyi) adaylar.push({idx: r.idx, item: r.item, bilgi: bilgi});
+      var ad = vw(katla(bilgi.ad).replace(/(\d)(ml|l|g|kg|mm|cm|lt|gr)\b/g, "$1 $2"));
+      var kelime = ad.split(/[^a-z0-9]+/).filter(Boolean);
+      // ardışık harf/rakam kelimeleri birleşik hâlleriyle de eklenir: "w 44 t" → "v44t", "va 8406" → "va8406"
+      var ek = [];
+      for(var i = 0; i < kelime.length; i++){
+        var birl = kelime[i];
+        for(var j = i + 1; j < Math.min(kelime.length, i + 4); j++){ birl += kelime[j]; if(/\d/.test(birl) && /[a-z]/.test(birl)) ek.push(birl); }
+      }
+      return {idx: r.idx, item: r.item, bilgi: bilgi, ad: ad, sik: sikistir(ad), kelime: kelime.concat(ek),
+        kod: katla(String(bilgi.berta || "") + " " + String(bilgi.abas || ""))};
     });
-    if(enIyi < Math.max(1, Math.ceil(q.length / 2))) return [];
-    adaylar.sort(function(a, b){ return a.bilgi.ad.localeCompare(b.bilgi.ad, "tr"); });
-    return adaylar;
+    urunIndeksBoy = tum.length;
+    return urunIndeks;
+  }
+
+  function tokenPuani(t, u){
+    if(/^\d+$/.test(t)){
+      if(u.kelime.indexOf(t) >= 0) return 1;
+      if(t.length >= 5 && u.kod.replace(/[^0-9 ]/g, "").split(" ").some(function(k){ return k && k.indexOf(t) === 0; })) return 1.5;
+      return 0;
+    }
+    if(t.length === 1) return u.kelime.indexOf(t) >= 0 ? 1 : 0;
+    if(u.kelime.indexOf(t) >= 0) return 1;
+    if(t.length >= 3 && u.sik.indexOf(t) >= 0) return 0.9;
+    // Ürün kodu (harf+rakam) tek harf yanlış duyulmuşsa: "w44d" ≈ "w44t"
+    if(/[a-z]/.test(t) && /\d/.test(t) && t.length >= 3){
+      for(var c = 0; c < u.kelime.length; c++){
+        var kw = u.kelime[c];
+        if(/[a-z]/.test(kw) && /\d/.test(kw) && kw.replace(/\D/g, "") === t.replace(/\D/g, "") && mesafe(t, kw) <= 1) return 0.8;
+      }
+      return 0;
+    }
+    if(t.length >= 4){
+      var izin = t.length >= 8 ? 2 : 1;
+      for(var i = 0; i < u.kelime.length; i++){
+        var w = u.kelime[i];
+        if(w.length >= 4 && mesafe(t, w) <= izin) return 0.8;
+        if(w.length > t.length && mesafe(t, w.slice(0, t.length)) <= izin - 1 + (t.length >= 6 ? 1 : 0) && t.length >= 6) return 0.7;
+      }
+    }
+    return 0;
+  }
+
+  // Dönen dizi: en iyi adaylar. .yakin = true → tam eşleşme yok, en yakın ürünler (kullanıcı seçmeli).
+  function urunAdaylari(sorgu){
+    var q = vw(katla(sorgu)).split(/\s+/).filter(Boolean);
+    q = urunSorgusuHazirla(q).map(vw);
+    var bos = []; bos.yakin = false;
+    if(!q.length || typeof ProductData === "undefined") return bos;
+    var qSik = sikistir(q.join(""));
+    var enIyi = 0, adaylar = [], puanlar = [];
+    urunIndeksi().forEach(function(u){
+      var puan = 0, isabet = 0;
+      q.forEach(function(t){ var p = tokenPuani(t, u); puan += p; if(p > 0) isabet++; });
+      if(qSik.length >= 4 && u.sik.indexOf(qSik) >= 0) puan += 1;
+      if(puan <= 0) return;
+      puanlar.push({u: u, puan: puan, isabet: isabet});
+      if(puan > enIyi + 1e-9){ enIyi = puan; adaylar = []; }
+      if(Math.abs(puan - enIyi) < 1e-9) adaylar.push(u);
+    });
+    var esik = Math.max(1, q.length * 0.6);
+    var sonuc;
+    if(enIyi >= esik){
+      sonuc = adaylar.slice(); sonuc.yakin = false;
+    } else {
+      // Tam eşleşme yok: en yakın 8 ürün seçime sunulur (program kendi seçmez).
+      puanlar.sort(function(a, b){ return b.puan - a.puan; });
+      sonuc = puanlar.filter(function(p){ return p.puan >= 0.7; }).slice(0, 8).map(function(p){ return p.u; });
+      sonuc.yakin = true;
+    }
+    if(!sonuc.yakin) sonuc.sort(function(a, b){ return a.bilgi.ad.localeCompare(b.bilgi.ad, "tr"); });
+    return sonuc;
   }
 
   function firmaAdaylari(sorgu){
@@ -187,7 +322,12 @@ var SesliSiparis = (function(){
     var enIyi = 0, adaylar = [];
     CustomerData.ara("").forEach(function(m){
       var metin = katla((m.id || "") + " " + (m.ad || "") + " " + (m.sehir || ""));
-      var p = 0; q.forEach(function(t){ if(metin.indexOf(t) >= 0) p++; });
+      var kel = metin.split(/[^a-z0-9]+/).filter(Boolean);
+      // Tek harf farkı tolere edilir ("makine" ≈ "makina", "hidrolik" ≈ "hidirolik")
+      var p = 0; q.forEach(function(t){
+        if(metin.indexOf(t) >= 0) p++;
+        else if(t.length >= 4 && kel.some(function(w){ return w.length >= 4 && mesafe(t, w) <= (t.length >= 8 ? 2 : 1); })) p += 0.8;
+      });
       if(!p) return;
       if(p > enIyi){ enIyi = p; adaylar = []; }
       if(p === enIyi) adaylar.push(m);
@@ -201,20 +341,9 @@ var SesliSiparis = (function(){
   var TanimaSinifi = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var tanima = null, dinliyor = false;
 
-  function konus(metin, bitince){
-    try{
-      if(!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined"){ if(bitince) bitince(); return; }
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(metin);
-      u.lang = "tr-TR"; u.rate = 1.05;
-      try{
-        var tr = window.speechSynthesis.getVoices().filter(function(v){ return /^tr/i.test(v.lang); })[0];
-        if(tr) u.voice = tr;
-      }catch(e){}
-      if(bitince){ var bitti = false; var b = function(){ if(!bitti){ bitti = true; bitince(); } }; u.onend = b; u.onerror = b; }
-      window.speechSynthesis.speak(u);
-    }catch(e){ if(bitince) bitince(); }
-  }
+  // 14.12.2026 (Abdullah): "İşlem sonrası sesli geri bildirim istemiyorum" — program artık KONUŞMAZ;
+  // bilgi yalnız ekrandaki kutuda yazılı gösterilir. (konus() bilerek boş bırakıldı.)
+  function konus(metin, bitince){ if(bitince) bitince(); }
   function sustur(){ try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){} }
 
   function dinlemeyiDurdur(){
@@ -468,7 +597,7 @@ var SesliSiparis = (function(){
     }
     c.kalemler.forEach(function(k){
       var a = urunAdaylari(k.sorgu);
-      D.kalemler.push({adet: k.adet, sorgu: k.sorgu, duyulan: k.duyulan, adaylar: a, secili: a.length === 1 ? a[0] : null});
+      D.kalemler.push({adet: k.adet, sorgu: k.sorgu, duyulanAd: k.duyulanAd, duyulan: k.duyulan, adaylar: a, secili: (a.length === 1 && !a.yakin) ? a[0] : null});
     });
     ozetEkrani(true);
   }
@@ -512,11 +641,11 @@ var SesliSiparis = (function(){
       var h = hesap(k);
       if(k.secili) toplam += h.toplam;
       if(!k.secili){
-        var cok = k.adaylar.length > 1;
+        var cok = k.adaylar.length > 0, yakin = !!k.adaylar.yakin;
         return '<button type="button" class="ss-ur ss-ur--' + (cok ? 'sec' : 'yok') + '" data-i="' + i + '">'
-          + '<div class="ss-ur-ust"><span class="ss-ur-duy-b">' + esc(k.adet) + ' ADET</span><span class="ss-d">' + (cok ? k.adaylar.length + ' ÜRÜN · SEÇ ›' : 'BULUNAMADI · ÇIKAR') + '</span></div>'
-          + '<div class="ss-ur-ad">“' + esc(k.sorgu || "—") + '”</div>'
-          + '<div class="ss-ur-duy">' + (cok ? 'Birden çok ürün uyuyor — dokunup hangisi olduğunu seçin' : 'Ürün listesinde bulunamadı — dokununca listeden çıkar') + '</div></button>';
+          + '<div class="ss-ur-ust"><span class="ss-ur-duy-b">' + esc(k.adet) + ' ADET</span><span class="ss-d">' + (cok ? k.adaylar.length + (yakin ? ' YAKIN ÜRÜN' : ' ÜRÜN') + ' · SEÇ ›' : 'BULUNAMADI · ÇIKAR') + '</span></div>'
+          + '<div class="ss-ur-ad">“' + esc(k.duyulanAd || k.sorgu || "—") + '”</div>'
+          + '<div class="ss-ur-duy">' + (cok ? (yakin ? 'Tam eşleşme yok — dokunup en yakın ürünlerden seçin' : 'Birden çok ürün uyuyor — dokunup hangisi olduğunu seçin') : 'Ürün listesinde bulunamadı — dokununca listeden çıkar') + '</div></button>';
       }
       var b = k.secili.bilgi;
       return '<div class="ss-ur">'
@@ -533,7 +662,7 @@ var SesliSiparis = (function(){
     var ses = ozetSesMetni(toplam, eks);
     goster(
       '<div class="ss-baslik">🎤 ANLAŞILANLAR</div>'
-      + '<div class="ss-ses">' + HOP_SVG + '<span>“' + esc(ses) + '”</span></div>'
+      + '<div class="ss-ses">' + HOP_SVG + '<span>' + esc(ses) + '</span></div>'
       + firmaHtml
       + '<div class="ss-rozetler"><div class="ss-rz ss-rz--k"><small>İŞLEM</small>' + esc(D.tip ? tipAdi(D.tip).toLocaleUpperCase("tr-TR") : "ÖNİZLEMEDE SEÇ") + '</div>'
       + '<div class="ss-rz ss-rz--t"><small>İSKONTO</small>%' + esc(sesSayi(D.iskonto || 0)) + '</div>'
@@ -551,20 +680,10 @@ var SesliSiparis = (function(){
     kok.querySelectorAll(".ss-ur[data-i]").forEach(function(el){
       el.onclick = function(){
         var i = +el.getAttribute("data-i"), k = D.kalemler[i];
-        if(k.adaylar.length > 1) urunHangisi(i);
+        if(k.adaylar.length > 0) urunHangisi(i);
         else { D.kalemler.splice(i, 1); ozetEkrani(false); }
       };
     });
-    if(sesliOku){
-      konus(ses, function(){
-        if(!hazir || !document.getElementById("ssGec")) return;
-        kisaDinle(function(alt){
-          var s = katla(alt.join(" "));
-          if(/\b(evet|gec|tamam|olur|onay|devam)/.test(s)) onizlemeyeGec();
-          else if(/\b(hayir|tekrar|yeniden)/.test(s)) dinleEkrani("", true);
-        });
-      });
-    }
   }
 
   function ozetSesMetni(toplam, eks){
@@ -573,13 +692,13 @@ var SesliSiparis = (function(){
     else if(D.firmaSorgu) p.push(D.firmaAdaylar.length > 1 ? buyukBas(D.firmaSorgu) + " için " + D.firmaAdaylar.length + " firma buldum, seçmeniz gerekiyor." : buyukBas(D.firmaSorgu) + " adında firma bulamadım.");
     var esl = D.kalemler.filter(function(k){ return k.secili; }).length;
     if(esl) p.push((D.tip ? tipAdi(D.tip) + " için " : "") + esl + " ürün eklendi" + (D.iskonto ? ", yüzde " + sesSayi(D.iskonto) + " iskonto uygulandı." : "."));
-    var sec = D.kalemler.filter(function(k){ return !k.secili && k.adaylar.length > 1; }).length;
-    var yok = D.kalemler.filter(function(k){ return !k.secili && k.adaylar.length <= 1; }).length;
+    var sec = D.kalemler.filter(function(k){ return !k.secili && k.adaylar.length > 0; }).length;
+    var yok = D.kalemler.filter(function(k){ return !k.secili && !k.adaylar.length; }).length;
     if(sec) p.push(sec + " ürün için seçim gerekiyor.");
     if(yok) p.push(yok + " ürün bulunamadı.");
     if(!D.kalemler.length) p.push("Ürün anlaşılamadı.");
     if(esl) p.push("Toplam " + sesSayi(toplam) + " Euro.");
-    if(D.kalemler.length && !eks.length) p.push("Önizlemeye geçeyim mi?");
+    if(D.kalemler.length && !eks.length) p.push("Kontrol edip “Önizlemeye Geç”e dokunun.");
     return p.join(" ");
   }
 
@@ -599,7 +718,7 @@ var SesliSiparis = (function(){
     var secim = -1;
     goster(
       '<div class="ss-baslik">❓ ' + esc(o.baslik) + (o.rozet ? '<span class="ss-rozet ss-rozet--t">' + esc(o.rozet) + '</span>' : '') + '</div>'
-      + '<div class="ss-ses">' + HOP_SVG + '<span>“' + esc(o.ses) + '”</span></div>'
+      + '<div class="ss-ses">' + HOP_SVG + '<span>' + esc(o.ses) + '</span></div>'
       + '<div class="ss-adaylar">' + o.satirlar.map(function(h, i){ return '<button type="button" class="ss-aday" data-i="' + i + '"><span class="ss-no">' + (i + 1) + '</span>' + h + '</button>'; }).join("") + '</div>'
       + '<div class="ss-tuslar"><button type="button" class="ss-t ss-t--gri" id="ssCikar">' + esc(o.cikarYazi) + '</button><button type="button" class="ss-t ss-t--yesil" id="ssSec" disabled>Seç ✓</button></div>'
     );
@@ -614,11 +733,10 @@ var SesliSiparis = (function(){
     kok.querySelectorAll(".ss-aday").forEach(function(el){ el.onclick = function(){ isaretle(+el.getAttribute("data-i")); }; });
     secBtn.onclick = function(){ if(secim >= 0){ dinlemeyiDurdur(); sustur(); o.sec(secim); } };
     document.getElementById("ssCikar").onclick = function(){ dinlemeyiDurdur(); sustur(); o.cikar(); };
-    konus(o.ses, function(){
-      kisaDinle(function(alt){
-        var n = sayiyiBul(alt);
-        if(n >= 1 && n <= o.satirlar.length){ isaretle(n - 1); konus(n + " numara seçildi."); }
-      });
+    // Sesli geri bildirim YOK (14.12.2026, Abdullah): yalnız numara sesle söylenebilir.
+    kisaDinle(function(alt){
+      var n = sayiyiBul(alt);
+      if(n >= 1 && n <= o.satirlar.length) isaretle(n - 1);
     });
   }
 
@@ -627,7 +745,9 @@ var SesliSiparis = (function(){
     var liste = k.adaylar.slice(0, 12);
     hangisiEkrani({
       baslik: "HANGİ ÜRÜN?", rozet: k.adet + " ADET",
-      ses: k.sorgu + " için " + k.adaylar.length + " ürün buldum. Numarasını söyleyin ya da dokunun." + (k.adaylar.length > 12 ? " İlk 12 tanesi listede." : ""),
+      ses: (k.adaylar.yakin
+          ? "“" + (k.duyulanAd || k.sorgu) + "” için tam eşleşme yok. En yakın " + k.adaylar.length + " ürün aşağıda; numarasını söyleyin ya da dokunun."
+          : "“" + (k.duyulanAd || k.sorgu) + "” için " + k.adaylar.length + " ürün buldum. Numarasını söyleyin ya da dokunun.") + (k.adaylar.length > 12 ? " İlk 12 tanesi listede." : ""),
       satirlar: liste.map(function(a){
         var b = a.bilgi;
         return '<span class="ss-aday-ic"><span class="ss-aday-ad">' + esc(b.ad) + '</span><span class="ss-aday-kd">' + (b.berta ? '<span class="ss-b">BERTA: ' + esc(b.berta) + '</span>' : '') + (b.berta && b.abas ? ' · ' : '') + (b.abas ? '<span class="ss-a">ABAS: ' + esc(b.abas) + '</span>' : '') + '</span></span>'
