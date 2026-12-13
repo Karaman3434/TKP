@@ -1,15 +1,13 @@
-/* sesli-siparis.js — TKP.13.12.26-20:51.1862 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.js — TKP.14.12.26-00:13.1863 (YENİ DOSYA, 13.12.2026)
   ============================================================
-  SESLİ SİPARİŞ (13.12.2026, Abdullah onayı — 5 ekranlı tasarım):
-    1) Ana Sayfa'da kırmızı "SESLİ SİPARİŞ" tuşu → cart.html açılır, panel kendiliğinden gelir.
-    2) Sepet'te arama kutusunun solunda mikrofon tuşu.
-    3) "Dinliyorum" paneli: telefonun kendi ses tanıması (Web Speech API, tr-TR) söyleneni anında
-       yazıya döker. Yazı kutusu düzenlenebilir; ses tanıma yoksa klavyedeki 🎤 dikte ile yazılır.
-    4) "Anlaşılanlar": firma, işlem türü, iskonto ve ürünler; program özeti sesli okur.
-    5) Bir ad birden çok kayda uyarsa "Hangisi?" listesi — program KENDİ SEÇMEZ.
-  "Önizlemeye Geç" ürünleri sepete işler ve Sepet'in kendi ÖNİZLEME akışını çalıştırır (kayıt + Gönder
-  ekranı). Mail/WhatsApp gönderimi her zamanki gibi kullanıcının elindedir; bu dosya hiçbir şey göndermez.
-  Programda olmayan alan uydurulmaz: yalnız firma, tür, ürün, adet, iskonto anlaşılır.
+  SESLİ SİPARİŞ — CANLI (14.12.2026, Abdullah: "arama motoru gibi, söyledikçe eşleşsin; 1-2 harfte öneri;
+  karışık söyleyeyim, gerekli yerleri tahmin etsin, doldursun").
+    • Ana Sayfa logo satırındaki 🎤 ve Sepet'teki 🎤 aynı tek popup'ı açar; program konuşmaz.
+    • Söylenen ya da yazılan metin her değişimde yeniden çözülür: firma, ürün, adet, iskonto, işlem türü
+      sırası serbest. Adet söylenmezse 1 (turuncu), iskonto söylenmezse %0.
+    • Tahmin yanlışsa öneri çiplerine dokunulur; eşleşmeyen son sözler için firma/ürün önerisi gösterilir.
+    • "Önizlemeye Geç" ürünleri sepete işler ve Sepet'in kendi ÖNİZLEME akışını çalıştırır (Ana Sayfa'da
+      plan Sepet'e taşınır). Mail/WhatsApp gönderimi kullanıcının elindedir; bu dosya hiçbir şey göndermez.
 */
 var SesliSiparis = (function(){
 
@@ -201,6 +199,8 @@ var SesliSiparis = (function(){
         var karma = /^[a-z]{1,2}\d+[a-z]{0,2}$/.test(d) || /^\d+[a-z]{1,2}$/.test(d);
         if(!(saf || karma || harfMi(d))) break;
         if(saf && BIRIM.test(t[j+1] || "")) break;              // ölçü başlıyor
+        if(saf && !kod.length) break;                           // kod sayıyla başlamaz: "60 w44t" → adet 60 + w44t
+        if(saf && /\d[a-z]+$/.test(kod[kod.length - 1] || "")) break;   // tamamlanmış koddan sonra sayı: "w44t 500"
         if(saf && rakamSonrasiHarf) break;                      // yeni bir sayı: kod bitti
         if(BIRIM.test(d) && rakamGordu && kod.length && /^\d+$/.test(t[j-1] || "")) break;
         var harf = HARF_ADI.hasOwnProperty(d) ? HARF_ADI[d] : d;
@@ -248,7 +248,7 @@ var SesliSiparis = (function(){
         var birl = kelime[i];
         for(var j = i + 1; j < Math.min(kelime.length, i + 4); j++){ birl += kelime[j]; if(/\d/.test(birl) && /[a-z]/.test(birl)) ek.push(birl); }
       }
-      return {idx: r.idx, item: r.item, bilgi: bilgi, ad: ad, sik: sikistir(ad), kelime: kelime.concat(ek),
+      return {idx: r.idx, item: r.item, bilgi: bilgi, ad: ad, sik: sikistir(ad), kelime: kelime.concat(ek), asil: kelime.length,
         kod: katla(String(bilgi.berta || "") + " " + String(bilgi.abas || ""))};
     });
     urunIndeksBoy = tum.length;
@@ -259,10 +259,14 @@ var SesliSiparis = (function(){
     if(/^\d+$/.test(t)){
       if(u.kelime.indexOf(t) >= 0) return 1;
       if(t.length >= 5 && u.kod.replace(/[^0-9 ]/g, "").split(" ").some(function(k){ return k && k.indexOf(t) === 0; })) return 1.5;
+      // Canlı yazım: söylenmekte/yazılmakta olan sayı ("72" → "7200") — zayıf öneri puanı
+      if(t.length >= 2 && u.kelime.some(function(w){ return w.length > t.length && w.indexOf(t) === 0; })) return 0.5;
       return 0;
     }
-    if(t.length === 1) return u.kelime.indexOf(t) >= 0 ? 1 : 0;
+    // 1-2 harf (canlı yazım): söz başlangıcı eşleşmesi zayıf puan alır — öneri listesi için
+    if(t.length === 1) return u.kelime.indexOf(t) >= 0 ? 1 : (u.kelime.some(function(w){ return w.indexOf(t) === 0; }) ? 0.4 : 0);
     if(u.kelime.indexOf(t) >= 0) return 1;
+    if(t.length === 2) return u.kelime.some(function(w){ return w.indexOf(t) === 0; }) ? 0.55 : 0;
     if(t.length >= 3 && u.sik.indexOf(t) >= 0) return 0.9;
     // Ürün kodu (harf+rakam) tek harf yanlış duyulmuşsa: "w44d" ≈ "w44t"
     if(/[a-z]/.test(t) && /\d/.test(t) && t.length >= 3){
@@ -347,28 +351,8 @@ var SesliSiparis = (function(){
   function sustur(){ try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){} }
 
   function dinlemeyiDurdur(){
-    if(sessizlikZaman){ clearTimeout(sessizlikZaman); sessizlikZaman = null; }
     if(tanima){ try{ tanima.onend = null; tanima.onresult = null; tanima.onerror = null; tanima.abort(); }catch(e){} }
     tanima = null; dinliyor = false;
-  }
-
-  // Kısa dinleme (Hangisi? numarası, "evet / hayır"). Ses tanıma yoksa hiçbir şey yapmaz.
-  function kisaDinle(sonucFn){
-    if(!TanimaSinifi) return;
-    dinlemeyiDurdur();
-    try{
-      var r = new TanimaSinifi();
-      r.lang = "tr-TR"; r.interimResults = false; r.continuous = false; r.maxAlternatives = 3;
-      r.onresult = function(ev){
-        var alt = [];
-        try{ for(var a = 0; a < ev.results[0].length; a++) alt.push(ev.results[0][a].transcript); }catch(e){}
-        dinlemeyiDurdur();
-        sonucFn(alt);
-      };
-      r.onerror = function(){ dinlemeyiDurdur(); };
-      r.onend = function(){ tanima = null; dinliyor = false; };
-      tanima = r; dinliyor = true; r.start();
-    }catch(e){ dinlemeyiDurdur(); }
   }
 
   // ============================================================
@@ -383,14 +367,16 @@ var SesliSiparis = (function(){
     kok.className = "ss-ortu";
     kok.id = "ssOrtu";
     kok.hidden = true;
-    kok.addEventListener("click", function(ev){ if(ev.target === kok) kapat(); });
+    kok.addEventListener("click", function(ev){ if(ev.target === kok && !(C && C.acik)) kapat(); });
     document.body.appendChild(kok);
     return kok;
   }
 
   function kapat(){
     dinlemeyiDurdur(); sustur();
-    sonucKapat();
+    if(C){ C.acik = false; }
+    canliDurdur();
+    clearTimeout(hesapZaman);
     if(kok){ kok.hidden = true; kok.innerHTML = ""; }
     document.documentElement.classList.remove("ss-acik");
   }
@@ -406,201 +392,578 @@ var SesliSiparis = (function(){
     document.documentElement.classList.add("ss-acik");
   }
 
-  // ---- 3) DİNLİYORUM — ortada büyük popup (13.12.2026, Abdullah onayı "A") ----
-  // Konuşulanlar alt alta (her söz ayrı numaralı satır) yazılır; 2 saniye sessizlikte
-  // kendiliğinden işleme geçilir. duzenle = true → satırlar elle düzeltilebilir yazı kutusunda.
-  var SESSIZLIK_MS = 2000;
-  var satirlar = [], gecici = "", sessizlikZaman = null;
+  // ============================================================
+  // CANLI SESLİ SİPARİŞ (14.12.2026, Abdullah: "arama motoru gibi… söyledikçe popup'ta hemen eşleşsin,
+  // 1-2 harfte öneride bulunsun; karışık söyleyeyim, gerekli yerleri tahmin etsin, doldursun")
+  //  • Söylenen/yazılan metin her değişimde yeniden çözülür; sıra önemli değil.
+  //  • Her söz parçası hem firma listesinde hem ürün kataloğunda puanlanır, en iyi uyduğu yere konur.
+  //  • Adet söylenmezse 1 yazılır (turuncu "ADET SÖYLENMEDİ"); iskonto söylenmezse %0.
+  //  • Tahmin yanlışsa altındaki öneri çiplerine dokunulur; her dokunuş o ana kadarkini sabitler.
+  // ============================================================
+  var FIRMA_KELIME = /^(firma|firmasi|firmasina|firmaya|firmanin|firmasinin|firmamiz|sirket|sirketi|sirketine|sirketinin|musteri|musterisi|musteriye|musterimiz|cari|carisi|cariye|adina|kodlu)$/;
+  var ISK_KELIME = /^(iskonto|iskontolu|iskontoyla|iskontoile|indirim|indirimli|indirimle)$/;
+  var OLCU = /^(ml|l|g|kg|mm|cm|m|lt|gr)$/;
 
-  function dinleEkrani(baslangicMetni, kendiliginden, duzenle){
-    dinlemeyiDurdur(); sustur();
-    var destek = !!TanimaSinifi;
-    if(!destek) duzenle = true;
-    satirlar = String(baslangicMetni || "").split(/\s*,\s*|\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
-    gecici = "";
+  function tipIskontoAyikla(tk, kul, s){
+    for(var i = 0; i < tk.length; i++){
+      var tp = tipBul(tk[i]);
+      if(tp){ s.tip = tp; kul[i] = true; continue; }
+      if(tk[i] === "yuzde" && sayiMi(tk[i+1] || "")){
+        s.iskonto = sayiDeger(tk[i+1]); kul[i] = kul[i+1] = true;
+        var k = i + 2;
+        while(tk[k] && ISK_KELIME.test(tk[k])){ kul[k] = true; k++; }
+        continue;
+      }
+      if(tk[i] === "yuzde"){ kul[i] = true; continue; }
+      if(/^(iskonto|indirim)/.test(tk[i])){
+        kul[i] = true;
+        if(s.iskonto === null && sayiMi(tk[i+1] || "") && !BIRIM.test(tk[i+2] || "")){ s.iskonto = sayiDeger(tk[i+1]); kul[i+1] = true; }
+        else if(s.iskonto === null && i > 0 && sayiMi(tk[i-1]) && !kul[i-1]){ s.iskonto = sayiDeger(tk[i-1]); kul[i-1] = true; }
+      }
+    }
+    if(s.iskonto !== null && (s.iskonto < 0 || s.iskonto > 100)) s.iskonto = null;
+  }
+
+  // ---- Ürün puanı: söz başına tüm katalog dizisi bir kez hesaplanır (canlı yazımda hızlı) ----
+  var tokenOnbellek = {}, onbellekIndeks = null;
+  function urunTokenDizi(t){
+    var ind = urunIndeksi();
+    if(onbellekIndeks !== ind){ tokenOnbellek = {}; onbellekIndeks = ind; }
+    if(!tokenOnbellek[t]){
+      var a = new Float32Array(ind.length);
+      for(var i = 0; i < ind.length; i++) a[i] = tokenPuani(t, ind[i]);
+      tokenOnbellek[t] = a;
+    }
+    return tokenOnbellek[t];
+  }
+  // tokens: söz parçası → [{u, p, guclu}] en iyiden kötüye (her söz ürünün adında/kodunda bulunmalı)
+  function urunParca(tokens){
+    var ind = urunIndeksi();
+    var q = tokens.map(vw);
+    var diz = q.map(urunTokenDizi);
+    var qSik = sikistir(q.join(""));
+    var liste = [];
+    for(var i = 0; i < ind.length; i++){
+      var p = 0, ok = true, guclu = false;
+      for(var k = 0; k < diz.length; k++){
+        var v = diz[k][i];
+        if(v <= 0){ ok = false; break; }
+        p += v; if(v >= 0.75) guclu = true;
+      }
+      if(!ok) continue;
+      if(qSik.length >= 4 && ind[i].sik.indexOf(qSik) >= 0) p += 0.5;
+      // Eşitlikte adında kod aynen yazan ürün öne ("w44t" → "W44T Sprey", "W 44 T 1 L" değil)
+      for(k = 0; k < q.length; k++){ var yer = ind[i].kelime.indexOf(q[k]); if(yer >= 0 && yer < ind[i].asil) p += 0.01; }
+      liste.push({u: ind[i], p: p, guclu: guclu});
+    }
+    liste.sort(function(a, b){ return (b.p - a.p) || (a.u.bilgi.ad.length - b.u.bilgi.ad.length); });
+    return liste;
+  }
+
+  // ---- Firma puanı ----
+  var firmaIndeks = null, firmaIndeksBoy = -1;
+  function firmaIndeksi(){
+    if(typeof CustomerData === "undefined") return [];
+    var tum = CustomerData.ara("") || [];
+    if(firmaIndeks && firmaIndeksBoy === tum.length) return firmaIndeks;
+    firmaIndeks = tum.map(function(m){
+      var ad = katla(m.ad || "");
+      return {m: m, kelime: ad.split(/[^a-z0-9]+/).filter(Boolean), sik: sikistir(ad), id: katla(m.id || "").replace(/[^0-9]/g, "")};
+    });
+    firmaIndeksBoy = tum.length;
+    return firmaIndeks;
+  }
+  function firmaTokenPuani(t, f){
+    if(/^\d+$/.test(t)) return (f.id && t.replace(/^0+/, "") && f.id.replace(/^0+/, "") === t.replace(/^0+/, "")) ? 1 : 0;
+    if(f.kelime.indexOf(t) >= 0) return 1;
+    var i, w;
+    for(i = 0; i < f.kelime.length; i++){
+      w = f.kelime[i];
+      if(w.length > t.length && w.indexOf(t) === 0) return t.length >= 3 ? 0.85 : (t.length === 2 ? 0.6 : 0.35);
+    }
+    if(t.length >= 3 && f.sik.indexOf(t) >= 0) return 0.6;
+    if(t.length >= 4){
+      for(i = 0; i < f.kelime.length; i++){
+        w = f.kelime[i];
+        if(w.length >= 4 && mesafe(t, w) <= (t.length >= 8 ? 2 : 1)) return 0.8;
+      }
+    }
+    return 0;
+  }
+  function firmaParca(tokens){
+    var liste = [];
+    firmaIndeksi().forEach(function(f){
+      var p = 0, guclu = false;
+      for(var k = 0; k < tokens.length; k++){
+        var v = firmaTokenPuani(tokens[k], f);
+        if(v <= 0) return;
+        p += v; if(v >= 0.8) guclu = true;
+      }
+      liste.push({m: f.m, p: p, guclu: guclu});
+    });
+    liste.sort(function(a, b){ return (b.p - a.p) || String(a.m.ad).localeCompare(String(b.m.ad), "tr"); });
+    return liste;
+  }
+
+  // Uzun parça bölünmüş parçalardan değerli: "w44t 500 ml" tek ürün, "w44t" + "500 ml" iki ürün değil.
+  function parcaDegeri(p, uzunluk){ return p * (1 + 0.3 * (uzunluk - 1)) - 0.5; }
+
+  // ---- Metni çöz: tür, iskonto, firma ve ürünler (sıra serbest) ----
+  function canliCozumle(metin){
+    var tk = belirtecle(metin);
+    var kul = tk.map(function(){ return false; });
+    var s = {tip: "", iskonto: null, firma: null, urunler: [], oneri: ""};
+    tipIskontoAyikla(tk, kul, s);
+    // Elemanlar: {tur:"tok", t} | {tur:"adet", n} | {tur:"sinir", firma}
+    var el = [], parca = [];
+    function bosalt(){
+      if(parca.length){ urunSorgusuHazirla(parca).forEach(function(t){ el.push({tur: "tok", t: t}); }); parca = []; }
+    }
+    for(var i = 0; i < tk.length; i++){
+      if(kul[i] || tk[i] === ","){ bosalt(); el.push({tur: "sinir"}); continue; }
+      if(sayiMi(tk[i]) && BIRIM.test(tk[i+1] || "")){ bosalt(); el.push({tur: "adet", n: sayiDeger(tk[i])}); i++; continue; }
+      if(FIRMA_KELIME.test(tk[i])){ bosalt(); el.push({tur: "sinir", firma: true}); continue; }
+      if(BIRIM.test(tk[i])){ bosalt(); el.push({tur: "sinir"}); continue; }
+      parca.push(tk[i]);
+    }
+    bosalt();
+
+    // En iyi bölüşüm (dinamik programlama): her söz dizisi ürün mü, firma mı, boş mu?
+    var N = el.length, YOK = -1e9;
+    var en = [], geri = [];
+    for(i = 0; i <= N; i++){ en.push([YOK, YOK]); geri.push([null, null]); }
+    en[0][0] = 0;
+    var urunOnb = {}, firmaOnb = {};
+    function rahatla(j, f, deger, kayit){ if(deger > en[j][f] + 1e-9){ en[j][f] = deger; geri[j][f] = kayit; } }
+    for(i = 0; i < N; i++){
+      for(var f = 0; f < 2; f++){
+        if(en[i][f] === YOK) continue;
+        if(el[i].tur !== "tok"){ rahatla(i + 1, f, en[i][f], {i: i, f: f, tur: "gec"}); continue; }
+        rahatla(i + 1, f, en[i][f] - 0.05, {i: i, f: f, tur: "atla"});
+        var toks = [];
+        for(var j = i + 1; j <= Math.min(N, i + 6); j++){
+          if(el[j-1].tur !== "tok") break;
+          toks.push(el[j-1].t);
+          var anahtar = toks.join(" ");
+          var hepSayi = toks.every(function(t){ return /^\d+$/.test(t); });
+          var hepOlcu = toks.every(function(t){ return OLCU.test(t); });
+          // Ürün: en az bir güçlü eşleşme; yalnız kısa sayı (adet olabilir) ya da yalnız birim ürün sayılmaz
+          if(!hepOlcu && !(hepSayi && toks.every(function(t){ return t.length < 4; }))){
+            if(!urunOnb.hasOwnProperty(anahtar)) urunOnb[anahtar] = urunParca(toks);
+            var ul = urunOnb[anahtar];
+            // Sonu kısa sayıyla biten parça ("plastik 60") çoğunlukla sonraki ürünün adetidir: düşük değer
+            var sondaAdet = toks.length > 1 && /^\d{1,3}$/.test(toks[toks.length - 1]) ? 0.8 : 0;
+            if(ul.length && ul[0].guclu) rahatla(j, f, en[i][f] + parcaDegeri(ul[0].p, toks.length) - sondaAdet, {i: i, f: f, tur: "urun", liste: ul, toks: toks.slice()});
+          }
+          if(f === 0 && !hepOlcu){
+            if(!firmaOnb.hasOwnProperty(anahtar)) firmaOnb[anahtar] = firmaParca(toks);
+            var fl = firmaOnb[anahtar];
+            if(fl.length && fl[0].guclu){
+              var bonus = (el[j] && el[j].tur === "sinir" && el[j].firma) ? 0.6 : 0;
+              rahatla(j, 1, en[i][f] + parcaDegeri(fl[0].p, toks.length) + bonus, {i: i, f: f, tur: "firma", liste: fl, toks: toks.slice()});
+            }
+          }
+        }
+      }
+    }
+    var son = en[N][1] > en[N][0] ? 1 : 0;
+    var dizi = [], konum = N, fs = son;
+    while(konum > 0){
+      var g = geri[konum][fs];
+      if(!g) break;
+      if(g.tur === "gec") dizi.unshift(el[g.i]);
+      else if(g.tur === "atla") dizi.unshift({tur: /^\d+$/.test(el[g.i].t) ? "sayi" : "kalan", t: el[g.i].t});
+      else dizi.unshift({tur: g.tur, liste: g.liste, toks: g.toks});
+      konum = g.i; fs = g.f;
+    }
+
+    // Adetler: "60 adet w44t" → sonraki ürüne, "w44t 60 adet" → önceki ürüne. Her iki yanında ürün varsa
+    // konuşmanın genel düzenine bakılır (ilk adet ilk üründen önce söylendiyse ileri).
+    var ilkAdet = -1, ilkUrun = -1;
+    dizi.forEach(function(d, n){
+      if(d.tur === "adet" && ilkAdet < 0) ilkAdet = n;
+      if(d.tur === "urun" && ilkUrun < 0) ilkUrun = n;
+    });
+    var ileri = ilkAdet >= 0 && (ilkUrun < 0 || ilkAdet < ilkUrun);
+    function komsu(n, yon){
+      for(var x = n + yon; x >= 0 && x < dizi.length; x += yon){
+        var t = dizi[x].tur;
+        if(t === "urun") return x;
+        if(t === "kalan" && DOLGU.test(dizi[x].t)) continue;
+        return -1;
+      }
+      return -1;
+    }
+    var adetIcin = {};
+    dizi.forEach(function(d, n){
+      if(d.tur !== "adet" && !(d.tur === "sayi" && +d.t > 0 && +d.t <= 100000)) return;
+      var once = komsu(n, -1), sonra = komsu(n, 1);
+      if(d.tur === "sayi"){ if(sonra >= 0 && !adetIcin.hasOwnProperty(sonra)) adetIcin[sonra] = +d.t; return; }
+      var hedef = (sonra >= 0 && once < 0) ? sonra : (once >= 0 && sonra < 0) ? once : (sonra >= 0 ? (ileri ? sonra : once) : -1);
+      if(hedef < 0){
+        // Yanında ürün yok: düzene göre en yakın adetsiz ürün
+        for(var x = n + (ileri ? 1 : -1); x >= 0 && x < dizi.length; x += (ileri ? 1 : -1)){
+          if(dizi[x].tur === "urun" && !adetIcin.hasOwnProperty(x)){ hedef = x; break; }
+        }
+      }
+      if(hedef >= 0 && !adetIcin.hasOwnProperty(hedef)) adetIcin[hedef] = d.n;
+    });
+    var urunler = [];
+    dizi.forEach(function(d, n){
+      if(d.tur === "urun"){
+        var l = d.liste, en0 = l[0];
+        var esit = l.filter(function(x){ return Math.abs(x.p - en0.p) < 1e-6; }).length;
+        urunler.push({u: en0.u, alt: l.slice(1, 5).map(function(x){ return x.u; }), belirsiz: esit > 1, duyulan: d.toks.join(" "),
+          adet: adetIcin.hasOwnProperty(n) ? adetIcin[n] : null});
+      } else if(d.tur === "firma"){
+        var fl0 = d.liste;
+        s.firma = {m: fl0[0].m, alt: fl0.slice(1, 4).map(function(x){ return x.m; }), belirsiz: fl0.length > 1 && Math.abs(fl0[1].p - fl0[0].p) < 1e-6, duyulan: d.toks.join(" ")};
+      }
+    });
+    urunler.forEach(function(k){ if(k.adet === null){ k.adet = 1; k.adetYok = true; } });
+    s.urunler = urunler;
+    // Öneri: sondaki eşleşmeyen sözler (yazılmakta/söylenmekte olan) — 1-2 harfte bile öneri
+    var kalan = [];
+    for(var z = dizi.length - 1; z >= 0; z--){
+      if(dizi[z].tur === "kalan") kalan.unshift(dizi[z].t);
+      else if(dizi[z].tur === "sayi" || dizi[z].tur === "sinir") continue;
+      else break;
+    }
+    s.oneri = kalan.filter(function(t){ return !DOLGU.test(t) || t.length > 2; }).join(" ");
+    return s;
+  }
+
+  // Öneri listeleri (1-2 harf de olabilir): ürünlerde söz başı/içinde, firmalarda ad başlangıcı
+  function oneriBul(q){
+    var toks = q.split(/\s+/).filter(Boolean);
+    var u = toks.length ? urunParca(toks).slice(0, 5).map(function(x){ return x.u; }) : [];
+    var f = toks.length ? firmaParca(toks).slice(0, 3).map(function(x){ return x.m; }) : [];
+    return {urun: u, firma: f};
+  }
+
+  // ---- CANLI EKRAN ----
+  var C = null;
+  var canliTanima = null, canliIstek = false, hesapZaman = null;
+
+  function bosSabit(){ return {firma: null, firmaYok: false, tip: "", iskonto: null, urunler: []}; }
+
+  function birlesik(){
+    var s = C.sonuc || {tip: "", iskonto: null, firma: null, urunler: [], oneri: ""};
+    var firma = null, kaynak = "";
+    if(C.sabit.firma){ firma = C.sabit.firma; kaynak = C.sabit.firmaKaynak || "secim"; }
+    else if(s.firma && !C.sabit.firmaYok){ firma = s.firma; kaynak = "tahmin"; }
+    else if(!C.sabit.firmaYok && C.secili){ firma = {m: C.secili, alt: []}; kaynak = "secili"; }
+    return {
+      firma: firma, firmaKaynak: kaynak,
+      tip: s.tip || C.sabit.tip,
+      iskonto: s.iskonto !== null ? s.iskonto : (C.sabit.iskonto !== null ? C.sabit.iskonto : 0),
+      urunler: C.sabit.urunler.concat(s.urunler),
+      oneri: s.oneri
+    };
+  }
+
+  // Dokunulan her düzeltme o ana kadar anlaşılanı sabitler; metin kutusu boşalır, söylemeye devam edilir.
+  function sabitle(){
+    var b = birlesik();
+    if(b.firma && !C.sabit.firma && b.firmaKaynak === "tahmin"){ C.sabit.firma = b.firma; C.sabit.firmaKaynak = "tahmin"; }
+    C.sabit.tip = b.tip;
+    C.sabit.iskonto = b.iskonto;
+    C.sabit.urunler = b.urunler;
+    C.metin = ""; C.taban = ""; C.sonuc = null;
+    var ta = document.getElementById("ssCMetin");
+    if(ta){ ta.value = ""; boyutla(ta); }
+    if(canliIstek && canliTanima){ try{ canliTanima.abort(); }catch(e){} }   // onend yeniden başlatır (eski sonuçlar sıfırlanır)
+  }
+
+  function boyutla(ta){
+    if(!ta) return;
+    ta.style.height = "auto";
+    ta.style.height = Math.min(Math.max(ta.scrollHeight, 54), 130) + "px";
+  }
+
+  function canliAc(){
+    dinlemeyiDurdur();
+    var secili = null;
+    try{ secili = (typeof CustomerData !== "undefined") ? CustomerData.seciliyiOku() : null; }catch(e){}
+    C = {acik: true, sabit: bosSabit(), metin: "", taban: "", sonuc: null, secili: (secili && secili.ad) ? secili : null, hata: ""};
+    urunVerisiYukle();
     goster(
-      '<div class="ss-baslik ss-baslik--pop">🎤 SESLİ SİPARİŞ<span class="ss-rozet" id="ssKayitRozet" hidden>● KAYIT</span></div>'
-      + '<div class="ss-pp-ust">'
-      +   '<button type="button" class="ss-pp-mik" id="ssMikBtn" aria-label="Dinlemeyi başlat / durdur"><span>' + MIK_SVG + '</span></button>'
-      +   '<div class="ss-pp-durum"><b id="ssDurum"></b><small id="ssAlt"></small>'
-      +   '<div class="ss-dalga" id="ssDalga" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'
-      + '</div>'
-      + '<div class="ss-pp-liste"><div class="ss-et">KONUŞULANLAR</div>'
-      +   (duzenle
-          ? '<textarea class="ss-canli" id="ssMetin" rows="6" placeholder="Her bilgiyi ayrı satıra yazın ya da klavyedeki 🎤 ile söyleyin. Örnek:&#10;Deneme firması&#10;Sipariş&#10;100 adet genel temizleyici&#10;Yüzde 50 iskonto">' + esc(satirlar.join("\n")) + '</textarea>'
-          : '<div class="ss-pp-satirlar" id="ssSatirlar"></div>')
-      + '</div>'
-      + (duzenle
-          ? '<div class="ss-pp-not ss-pp-not--mavi"><b>✎</b><span>Düzeltip <u>Bitir</u>’e basın.' + (destek ? ' Mikrofona dokunursanız eklemeye devam eder.' : ' Bu cihazda ses tanıma yok; klavyedeki mikrofonla yazdırabilirsiniz.') + '</span></div>'
-          : '<div class="ss-pp-not"><b>⏱</b><span>Konuşma bitince (2 saniye sessizlik) <u>otomatik</u> işleme başlar — tuşa basmanız gerekmez.</span></div>')
-      + '<div class="ss-tuslar ss-tuslar--pop"><button type="button" class="ss-t ss-t--gri" id="ssVazgec">Vazgeç</button><button type="button" class="ss-t ss-t--yesil" id="ssBitir">■ Bitir</button></div>',
+      '<div class="ss-baslik ss-baslik--pop">🎤 SESLİ SİPARİŞ<span class="ss-rozet" id="ssCRozet" hidden>● DİNLİYOR</span></div>'
+      + '<div class="ss-c-gir"><button type="button" class="ss-c-mik" id="ssCMik" aria-label="Dinle / durdur"><span>' + MIK_SVG + '</span></button>'
+      + '<textarea class="ss-c-kutu" id="ssCMetin" rows="1" placeholder="Söyleyin ya da yazın…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></div>'
+      + '<div class="ss-c-ipucu" id="ssCIpucu"></div>'
+      + '<div id="ssCGovde"></div>'
+      + '<div class="ss-tuslar ss-tuslar--pop"><button type="button" class="ss-t ss-t--gri" id="ssCVazgec">Vazgeç</button><button type="button" class="ss-t ss-t--yesil ss-t--genis" id="ssCGec" disabled>Önizlemeye Geç ›</button></div>',
       true
     );
-    satirlariCiz();
-    dinlemeGorunumu(false);
-    document.getElementById("ssVazgec").onclick = kapat;
-    document.getElementById("ssBitir").onclick = function(){ bitir(); };
-    document.getElementById("ssMikBtn").onclick = function(){
-      if(!destek) return;
-      if(dinliyor){ dinlemeyiDurdur(); dinlemeGorunumu(false); } else dinlemeyeBasla();
-    };
-    if(duzenle){
-      var ta = document.getElementById("ssMetin");
-      if(!destek) setTimeout(function(){ try{ ta.focus(); }catch(e){} }, 150);
-      if(destek && kendiliginden) dinlemeyeBasla();
-      return;
+    kok.querySelector(".ss-pop").classList.add("ss-pop--canli");
+    var ta = document.getElementById("ssCMetin");
+    ta.addEventListener("focus", function(){ if(canliIstek) canliDurdur(); });
+    ta.addEventListener("input", function(){ C.metin = ta.value; C.taban = ta.value; boyutla(ta); hesaplaGecikmeli(); });
+    document.getElementById("ssCMik").onclick = function(){ if(canliIstek) canliDurdur(); else { ta.blur(); canliDinle(); } };
+    document.getElementById("ssCVazgec").onclick = kapat;
+    document.getElementById("ssCGec").onclick = function(){ if(!this.disabled) canliOnizleme(); };
+    document.getElementById("ssCGovde").addEventListener("click", govdeTik);
+    hesapla();
+    if(TanimaSinifi) canliDinle();
+    else { C.hata = "Bu tarayıcıda ses tanıma yok — yazın ya da klavyedeki 🎤 ile söyleyin."; durumCiz(); }
+  }
+
+  function durumCiz(){
+    var r = document.getElementById("ssCRozet"), m = document.getElementById("ssCMik"), ip = document.getElementById("ssCIpucu");
+    if(!r) return;
+    var acik = !!(canliIstek && canliTanima);
+    r.hidden = !acik;
+    m.classList.toggle("ss-c-mik--canli", acik);
+    m.classList.toggle("ss-c-mik--kapali", !acik);
+    ip.textContent = C.hata || (acik ? "Karışık söyleyin — firma, ürün, adet ve iskonto kendiliğinden yerleşir."
+      : "Mikrofona dokunup söyleyin ya da yazın — 1-2 harf yeter, sıra önemli değil.");
+  }
+
+  function canliDurdur(){
+    canliIstek = false;
+    var r = canliTanima; canliTanima = null;
+    if(r){ try{ r.abort(); }catch(e){} }
+    durumCiz();
+  }
+
+  // Android'de aynı söz büyüyerek tekrar "kesin" gelebilir: öncekinin devamıysa yerine konur.
+  function sonucMetni(ev){
+    var kesin = [], ara = "";
+    for(var i = 0; i < ev.results.length; i++){
+      var t = String(ev.results[i][0].transcript || "").trim();
+      if(!t) continue;
+      if(ev.results[i].isFinal){
+        var son = kesin[kesin.length - 1];
+        if(son && katla(t).indexOf(katla(son)) === 0) kesin[kesin.length - 1] = t;
+        else if(son !== t) kesin.push(t);
+      } else ara += " " + t;
     }
-    if(kendiliginden) dinlemeyeBasla();
+    return (kesin.join(" ") + ara).trim();
   }
 
-  function metniAl(){
-    var ta = document.getElementById("ssMetin");
-    var l = ta ? ta.value.split(/\n+/) : satirlar.concat(gecici ? [gecici] : []);
-    return l.map(function(x){ return x.trim(); }).filter(Boolean).join(", ");
-  }
-
-  function satirlariCiz(){
-    var ta = document.getElementById("ssMetin");
-    if(ta){
-      // Düzenleme kutusunda: dinlenen yeni satırlar kutunun sonuna eklenir.
-      ta.value = satirlar.join("\n") + (gecici ? (satirlar.length ? "\n" : "") + gecici : "");
-      return;
-    }
-    var k = document.getElementById("ssSatirlar");
-    if(!k) return;
-    var h = satirlar.map(function(t, i){ return '<div class="ss-pp-sat"><i>' + (i + 1) + '</i><span>' + esc(t) + '</span></div>'; }).join("");
-    if(gecici) h += '<div class="ss-pp-sat ss-pp-sat--canli"><i>' + (satirlar.length + 1) + '</i><span>' + esc(gecici) + '…</span></div>';
-    if(!h) h = '<div class="ss-pp-bos">Örnek: “Deneme firması, sipariş, 100 adet genel temizleyici, yüzde 50 iskonto”</div>';
-    k.innerHTML = h;
-    k.scrollTop = k.scrollHeight;
-  }
-
-  function dinlemeGorunumu(acik, mesaj){
-    var r = document.getElementById("ssKayitRozet"), d = document.getElementById("ssDalga");
-    var s = document.getElementById("ssDurum"), a = document.getElementById("ssAlt");
-    var m = document.getElementById("ssMikBtn");
-    if(r) r.hidden = !acik;
-    if(d) d.hidden = !acik;
-    if(m) m.classList.toggle("ss-pp-mik--canli", !!acik);
-    if(s) s.textContent = acik ? "Dinliyorum…" : (TanimaSinifi ? "Mikrofona dokunun" : "Klavyeyle söyleyin");
-    if(a) a.textContent = mesaj || (acik ? "Konuşun; her söylediğiniz alt alta yazılır" : (TanimaSinifi ? "Dokununca dinlemeye başlar" : "Klavyedeki 🎤 ile yazdırabilirsiniz"));
-  }
-
-  function sessizlikKur(){
-    if(sessizlikZaman) clearTimeout(sessizlikZaman);
-    sessizlikZaman = null;
-    if(!satirlar.length && !gecici) return;
-    sessizlikZaman = setTimeout(function(){ sessizlikZaman = null; if(dinliyor) bitir(); }, SESSIZLIK_MS);
-  }
-
-  function bitir(){
-    if(sessizlikZaman){ clearTimeout(sessizlikZaman); sessizlikZaman = null; }
-    var ta = document.getElementById("ssMetin");
-    if(!ta && gecici){ satirlar.push(gecici); gecici = ""; }
-    var metin = metniAl();
-    dinlemeyiDurdur();
-    if(!metin){ dinlemeGorunumu(false, "Bir şey duyulmadı — mikrofona dokunup tekrar söyleyin"); return; }
-    sonMetinIsle(metin);
-  }
-
-  function satirEkle(t){
-    t = String(t || "").trim();
-    if(!t) return;
-    var son = satirlar[satirlar.length - 1];
-    // Bazı Android sürümleri aynı sözü büyüyerek tekrar "kesin" verir — öncekini genişlet.
-    if(son && katla(t).indexOf(katla(son)) === 0) satirlar[satirlar.length - 1] = t;
-    else if(son !== t) satirlar.push(t);
-  }
-
-  function dinlemeyeBasla(){
-    if(!TanimaSinifi) return;
-    dinlemeyiDurdur(); sustur();
-    var ta = document.getElementById("ssMetin");
-    if(ta) satirlar = ta.value.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
-    gecici = "";
+  function canliDinle(){
+    if(!TanimaSinifi || !C || !C.acik) return;
+    var eski = canliTanima; canliTanima = null;
+    if(eski){ try{ eski.abort(); }catch(e){} }
+    C.hata = "";
+    C.taban = C.metin;
     try{
       var r = new TanimaSinifi();
       r.lang = "tr-TR"; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
       r.onresult = function(ev){
-        var g = "";
-        for(var i = ev.resultIndex; i < ev.results.length; i++){
-          var t = ev.results[i][0].transcript;
-          if(ev.results[i].isFinal) satirEkle(t);
-          else g += t;
-        }
-        gecici = g.trim();
-        satirlariCiz();
-        sessizlikKur();
+        if(canliTanima !== r || !C) return;
+        var yeni = sonucMetni(ev);
+        C.metin = (C.taban ? C.taban + " " : "") + yeni;
+        var ta = document.getElementById("ssCMetin");
+        if(ta){ ta.value = C.metin; boyutla(ta); ta.scrollTop = ta.scrollHeight; }
+        hesaplaGecikmeli();
       };
       r.onerror = function(ev){
-        var hata = ev && ev.error;
-        if(hata === "no-speech" && (satirlar.length || gecici)) return;   // söylenen var: onend işler
-        dinlemeyiDurdur();
-        dinlemeGorunumu(false, hata === "not-allowed" || hata === "service-not-allowed"
-          ? "Mikrofon izni yok — klavyedeki 🎤 ile söyleyin"
-          : (hata === "no-speech" ? "Ses duyulmadı — mikrofona dokunup tekrar söyleyin" : "Dinleme durdu — mikrofona dokunun"));
+        var h = ev && ev.error;
+        if(h === "not-allowed" || h === "service-not-allowed"){ canliIstek = false; if(C) C.hata = "Mikrofon izni yok — yazın ya da klavyedeki 🎤 ile söyleyin."; }
       };
       r.onend = function(){
-        // Tarayıcı dinlemeyi kendisi bitirdi (uzun sessizlik / süre): söylenen varsa işle.
-        var vardi = dinliyor;
-        tanima = null; dinliyor = false;
-        if(vardi && (satirlar.length || gecici)) bitir();
-        else dinlemeGorunumu(false);
+        if(canliTanima !== r) return;
+        canliTanima = null;
+        // Tarayıcı sessizlikte dinlemeyi kendisi bitirir: popup açıksa yeniden başlar (söylenenler korunur).
+        if(canliIstek && C && C.acik) setTimeout(function(){ if(canliIstek && C && C.acik && !canliTanima) canliDinle(); }, 250);
+        else durumCiz();
       };
-      tanima = r; dinliyor = true;
+      canliTanima = r; canliIstek = true;
       r.start();
-      dinlemeGorunumu(true);
     }catch(e){
-      dinlemeyiDurdur();
-      dinlemeGorunumu(false, "Ses tanıma başlatılamadı — klavyedeki 🎤 ile söyleyin");
+      canliTanima = null; canliIstek = false;
+      C.hata = "Ses tanıma başlatılamadı — yazın ya da klavyedeki 🎤 ile söyleyin.";
     }
+    durumCiz();
   }
 
-  // Ana Sayfa'da ürün listesi yüklü değil: söylenen metin Sepet'e taşınır, orada işlenir.
-  var METIN_KEY = "weiconv2_sesli_metin";
-  function sonMetinIsle(metin){
-    if(typeof ProductData !== "undefined" && typeof CartData !== "undefined" && document.getElementById("uaAramaBolumu")){
-      anlaVeGoster(metin);
+  function hesaplaGecikmeli(){
+    clearTimeout(hesapZaman);
+    hesapZaman = setTimeout(hesapla, 120);
+  }
+
+  function hesapla(){
+    if(!C || !C.acik) return;
+    if(!verilerHazir()){
+      var g = document.getElementById("ssCGovde");
+      if(g) g.innerHTML = '<div class="ss-bekle">Ürün listesi yükleniyor…</div>';
+      clearTimeout(hesapZaman);
+      hesapZaman = setTimeout(hesapla, 300);
       return;
     }
-    try{ localStorage.setItem(METIN_KEY, JSON.stringify({t: metin, z: Date.now()})); }catch(e){}
+    C.sonuc = C.metin.trim() ? canliCozumle(C.metin) : null;
+    canliCiz();
+  }
+
+  function isaretle(ad, q){
+    // q'daki sözlerin ad içindeki başlangıçlarını sarıyla işaretler
+    var h = esc(ad);
+    if(!q) return h;
+    var adK = katla(ad);
+    var araliklar = [];
+    q.split(/\s+/).filter(Boolean).forEach(function(t){
+      var re = new RegExp("(^|[^a-z0-9])(" + t.replace(/[^a-z0-9]/g, "") + ")", "g"), m;
+      if(!t.replace(/[^a-z0-9]/g, "")) return;
+      while((m = re.exec(adK))){ araliklar.push([m.index + m[1].length, m.index + m[1].length + m[2].length]); if(re.lastIndex === m.index) re.lastIndex++; }
+    });
+    if(!araliklar.length || adK.length !== ad.length) return h;
+    araliklar.sort(function(a, b){ return a[0] - b[0]; });
+    var out = "", p = 0;
+    araliklar.forEach(function(a){ if(a[0] < p) return; out += esc(ad.slice(p, a[0])) + "<mark>" + esc(ad.slice(a[0], a[1])) + "</mark>"; p = a[1]; });
+    return out + esc(ad.slice(p));
+  }
+
+  function kodSatiri(b){
+    return (b.berta ? '<span class="ss-b">BERTA: ' + esc(b.berta) + '</span>' : '') + (b.berta && b.abas ? ' · ' : '') + (b.abas ? '<span class="ss-a">ABAS: ' + esc(b.abas) + '</span>' : '');
+  }
+  function firmaAlt(m){
+    var konum = ""; try{ konum = CustomerData.konumEtiket(m) || ""; }catch(e){}
+    return '<span class="ss-a">' + esc(m.id || "") + '</span>' + (konum ? ' · 📍 ' + esc(konum) : '');
+  }
+
+  var TIPLER = ["siparis", "teklif", "proforma", "numune"];
+  var TIP_KISA = {siparis: "Sipariş", teklif: "Teklif", proforma: "Proforma", numune: "Numune"};
+
+  function canliCiz(){
+    var g = document.getElementById("ssCGovde");
+    if(!g) return;
+    var b = birlesik();
+    C.son = b;
+    var h = "";
+    // FİRMA
+    h += '<div class="ss-c-et">FİRMA</div>';
+    if(b.firma){
+      var rz = b.firmaKaynak === "secili" ? '<span class="ss-c-rz ss-c-rz--m">SEÇİLİ MÜŞTERİ</span>'
+        : (b.firma.belirsiz ? '<span class="ss-c-rz ss-c-rz--t">BİRDEN ÇOK UYUYOR</span>' : '<span class="ss-c-rz">' + (b.firmaKaynak === "secim" ? "✓ SEÇİLDİ" : "✓ TAHMİN") + '</span>');
+      h += '<div class="ss-c-kart ss-c-kart--on' + (b.firma.belirsiz ? ' ss-c-kart--t' : '') + '"><div class="ss-c-ic"><b>' + esc(b.firma.m.ad) + '</b><small>' + firmaAlt(b.firma.m) + '</small></div>' + rz
+        + '<button type="button" class="ss-c-sil" data-e="firmaSil" aria-label="Firmayı kaldır">✕</button></div>';
+      if(b.firma.alt && b.firma.alt.length) h += '<div class="ss-c-cipler">' + b.firma.alt.map(function(m, i){ return '<button type="button" class="ss-c-cip" data-e="firmaAlt" data-i="' + i + '">' + esc(m.ad) + '</button>'; }).join("") + '</div>';
+    } else {
+      h += '<div class="ss-c-kart ss-c-kart--bos"><div class="ss-c-ic"><b>Firma söylenmedi</b><small>Müşterisiz devam edilir (önizlemede seçilebilir)</small></div></div>';
+    }
+    // İŞLEM · İSKONTO
+    h += '<div class="ss-c-et">İŞLEM · İSKONTO</div><div class="ss-c-tip">'
+      + TIPLER.map(function(t){ return '<button type="button" class="ss-c-cip' + (b.tip === t ? ' ss-c-cip--on' : '') + '" data-e="tip" data-t="' + t + '">' + TIP_KISA[t] + '</button>'; }).join("")
+      + '<button type="button" class="ss-c-isk" data-e="isk">İSK %' + esc(sesSayi(b.iskonto)) + '</button></div>';
+    // ÖNERİLER (yazılan/söylenen son sözler için, 1-2 harften itibaren)
+    if(b.oneri){
+      var o = oneriBul(b.oneri);
+      h += '<div class="ss-c-et">“' + esc(b.oneri) + '” İÇİN ÖNERİLER<span>dokunup seçin</span></div>';
+      if(!o.urun.length && !o.firma.length) h += '<div class="ss-c-yok">Eşleşen firma ya da ürün yok — söylemeye/yazmaya devam edin.</div>';
+      o.firma.forEach(function(m, i){
+        h += '<button type="button" class="ss-c-kart ss-c-oneri" data-e="oneriFirma" data-i="' + i + '"><div class="ss-c-ic"><b>' + isaretle(m.ad, b.oneri) + '</b><small>' + firmaAlt(m) + '</small></div><span class="ss-c-rz ss-c-rz--m">FİRMA</span></button>';
+      });
+      o.urun.forEach(function(u, i){
+        h += '<button type="button" class="ss-c-kart ss-c-oneri" data-e="oneriUrun" data-i="' + i + '"><div class="ss-c-ic"><b>' + isaretle(u.bilgi.ad, b.oneri) + '</b><small>' + kodSatiri(u.bilgi) + '</small></div><div class="ss-c-f"><small>LİSTE €</small>' + fmt(u.bilgi.fiyat) + '</div></button>';
+      });
+      C.oneriler = o;
+    } else C.oneriler = null;
+    // ÜRÜNLER
+    var toplam = 0;
+    if(b.urunler.length){
+      h += '<div class="ss-c-et">ÜRÜNLER (' + b.urunler.length + ')<span>yanlışsa alttaki önerilere dokunun</span></div>';
+      b.urunler.forEach(function(k, i){
+        var bi = k.u.bilgi, liste = bi.fiyat || 0, net = liste * (1 - (b.iskonto || 0) / 100);
+        toplam += net * k.adet;
+        var uyari = k.adetYok ? "ADET SÖYLENMEDİ" : (k.belirsiz ? "BİRDEN ÇOK UYUYOR" : "");
+        h += '<div class="ss-c-ur' + (uyari ? ' ss-c-ur--t' : '') + '">'
+          + '<div class="ss-c-duy"><span>' + (k.duyulan ? 'Duyulan: “' + esc(k.duyulan) + '”' : 'Listeden seçildi') + '</span>'
+          + '<span class="ss-c-rz' + (uyari ? ' ss-c-rz--t' : '') + '">' + (uyari || '✓ TAHMİN') + '</span>'
+          + '<button type="button" class="ss-c-sil" data-e="urunSil" data-i="' + i + '" aria-label="Ürünü çıkar">✕</button></div>'
+          + '<div class="ss-c-ad">' + esc(bi.ad) + '</div><div class="ss-c-kod">' + kodSatiri(bi) + '</div>'
+          + '<div class="ss-c-alt"><div class="ss-c-adet' + (k.adetYok ? ' ss-c-adet--t' : '') + '"><button type="button" data-e="eksi" data-i="' + i + '" aria-label="Azalt">−</button><button type="button" class="ss-c-adet-n" data-e="adet" data-i="' + i + '">' + esc(sesSayi(k.adet)) + '</button><button type="button" data-e="arti" data-i="' + i + '" aria-label="Artır">+</button></div>'
+          + '<div class="ss-c-f"><small>LİSTE ' + fmt(liste) + ' · NET €</small>' + fmt(net * k.adet) + '</div></div>'
+          + (k.alt && k.alt.length ? '<div class="ss-c-cipler">' + k.alt.map(function(a, n){ return '<button type="button" class="ss-c-cip" data-e="urunAlt" data-i="' + i + '" data-n="' + n + '">' + esc(a.bilgi.ad) + '</button>'; }).join("") + '</div>' : '')
+          + '</div>';
+      });
+      h += '<div class="ss-top ss-c-top"><small>GENEL TOPLAM</small><b>' + fmt(toplam) + ' EURO</b></div>';
+    } else if(!b.oneri){
+      h += '<div class="ss-c-et">ÜRÜNLER</div><div class="ss-c-yok">Örnek: “Hitit, 100 adet genel temizleyici, 60 adet W44T 500 ml, yüzde 50 iskonto, sipariş”</div>';
+    }
+    g.innerHTML = h;
+    var gec = document.getElementById("ssCGec");
+    if(gec) gec.disabled = !b.urunler.length;
+  }
+
+  function govdeTik(ev){
+    var el = ev.target.closest ? ev.target.closest("[data-e]") : null;
+    if(!el || !C) return;
+    var e = el.getAttribute("data-e"), i = +el.getAttribute("data-i");
+    var b = C.son || birlesik();
+    if(e === "oneriFirma" || e === "oneriUrun"){
+      var o = C.oneriler;
+      sabitle();
+      if(e === "oneriFirma"){ C.sabit.firma = {m: o.firma[i], alt: []}; C.sabit.firmaKaynak = "secim"; C.sabit.firmaYok = false; }
+      else C.sabit.urunler.push({u: o.urun[i], alt: [], adet: 1, adetYok: true, duyulan: ""});
+      canliCiz(); return;
+    }
+    sabitle();
+    var k = C.sabit.urunler[i];
+    if(e === "firmaSil"){ C.sabit.firma = null; C.sabit.firmaYok = true; }
+    else if(e === "firmaAlt"){ var f = b.firma, yeni = f.alt[i]; C.sabit.firma = {m: yeni, alt: [f.m].concat(f.alt.filter(function(x){ return x !== yeni; }))}; C.sabit.firmaKaynak = "secim"; C.sabit.firmaYok = false; }
+    else if(e === "tip"){ var t = el.getAttribute("data-t"); C.sabit.tip = C.sabit.tip === t ? "" : t; }
+    else if(e === "isk"){
+      var v = window.prompt("İskonto (%)", sesSayi(C.sabit.iskonto || 0));
+      if(v !== null){ var n = parseFloat(String(v).replace(",", ".")); if(!isNaN(n) && n >= 0 && n <= 100) C.sabit.iskonto = n; }
+    }
+    else if(e === "urunSil"){ C.sabit.urunler.splice(i, 1); }
+    else if(e === "urunAlt" && k){ var n2 = +el.getAttribute("data-n"), yeniU = k.alt[n2]; k.alt = [k.u].concat(k.alt.filter(function(x){ return x !== yeniU; })); k.u = yeniU; k.belirsiz = false; }
+    else if((e === "eksi" || e === "arti") && k){ k.adet = Math.max(1, (k.adet || 1) + (e === "arti" ? 1 : -1)); k.adetYok = false; }
+    else if(e === "adet" && k){
+      var a = window.prompt("Adet", sesSayi(k.adet));
+      if(a !== null){ var an = parseFloat(String(a).replace(",", ".")); if(!isNaN(an) && an > 0){ k.adet = an; k.adetYok = false; } }
+    }
+    canliCiz();
+  }
+
+  // ---- Önizlemeye Geç: Sepet'te doğrudan; Ana Sayfa'da plan Sepet'e taşınır ----
+  var PLAN_KEY = "weiconv2_sesli_plan";
+  function canliOnizleme(){
+    var b = birlesik();
+    if(!b.urunler.length) return;
+    canliDurdur();
+    var musteri = b.firma ? b.firma.m : null;
+    var plan = {musteri: musteri, firmaHazir: b.firmaKaynak === "secili", tip: b.tip, iskonto: b.iskonto || 0,
+      kalemler: b.urunler.map(function(k){ return {adet: k.adet, idx: k.u.idx, berta: k.u.bilgi.berta || "", abas: k.u.bilgi.abas || "", ad: k.u.bilgi.ad}; })};
+    if(typeof CartData !== "undefined" && document.getElementById("uaAramaBolumu")){ planUygula(plan); return; }
+    try{ localStorage.setItem(PLAN_KEY, JSON.stringify(Object.assign({z: Date.now()}, plan))); }catch(e){}
+    C.acik = false;
     goster('<div class="ss-baslik ss-baslik--pop">🎤 SESLİ SİPARİŞ</div><div class="ss-bekle">Sepet açılıyor…</div>', true);
     window.location.href = "cart.html";
   }
 
+  function planUygula(plan){
+    var ind = urunIndeksi();
+    var kalemler = [];
+    plan.kalemler.forEach(function(p){
+      var u = null;
+      for(var i = 0; i < ind.length; i++){
+        var bi = ind[i].bilgi;
+        if(String(bi.berta || "") === p.berta && String(bi.abas || "") === p.abas && bi.ad === p.ad){ u = ind[i]; break; }
+      }
+      if(u) kalemler.push({adet: p.adet, secili: u});
+    });
+    if(!kalemler.length) return;
+    D = {musteri: plan.musteri, firmaHazir: !!plan.firmaHazir, tip: plan.tip || "", iskonto: plan.iskonto || 0, firmaSorgu: "", kalemler: kalemler};
+    onizlemeyeGec();
+  }
+
+  // Ana Sayfa'da ürün kataloğu yüklü değil: mikrofona basılınca product-data.js arkadan yüklenir.
+  function urunVerisiYukle(){
+    if(typeof ProductData !== "undefined" || document.getElementById("ssUrunJs")) return;
+    var v = "";
+    var ben = document.querySelector('script[src*="sesli-siparis.js"]');
+    if(ben){ var m = (ben.getAttribute("src") || "").match(/\?v=.*$/); if(m) v = m[0]; }
+    var s = document.createElement("script");
+    s.id = "ssUrunJs"; s.src = "product-data.js" + v;
+    document.head.appendChild(s);
+  }
   // ---- Veriler hazır mı? (katalog ve cari listesi Firebase'den gelir) ----
   function verilerHazir(){
     var u = (typeof ProductData !== "undefined" && ProductData.katalogUzunluk) ? ProductData.katalogUzunluk() : 0;
     return u > 0;
-  }
-
-  function anlaVeGoster(metin){
-    metin = String(metin || "").trim();
-    if(!metin){ dinleEkrani("", false, true); return; }
-    if(!verilerHazir()){
-      goster('<div class="ss-baslik">🎤 SESLİ SİPARİŞ</div><div class="ss-bekle">Ürün listesi yükleniyor…</div>');
-      var denendi = 0;
-      var t = setInterval(function(){
-        denendi++;
-        if(verilerHazir()){ clearInterval(t); anlaVeGoster(metin); }
-        else if(denendi > 40){ clearInterval(t); goster('<div class="ss-baslik">🎤 SESLİ SİPARİŞ</div><div class="ss-bekle">Ürün listesi yüklenemedi. Bağlantıyı kontrol edip tekrar deneyin.</div><div class="ss-tuslar"><button type="button" class="ss-t ss-t--gri" id="ssVazgec">Kapat</button></div>'); document.getElementById("ssVazgec").onclick = kapat; }
-      }, 250);
-      return;
-    }
-    var c = cozumle(metin);
-    var secili = (typeof CustomerData !== "undefined") ? CustomerData.seciliyiOku() : null;
-    D = {metin: metin, tip: c.tip, iskonto: c.iskonto, firmaSorgu: c.firmaSorgu, musteri: null, firmaAdaylar: [], kalemler: []};
-    if(c.firmaSorgu){
-      D.firmaAdaylar = firmaAdaylari(c.firmaSorgu);
-      if(D.firmaAdaylar.length === 1) D.musteri = D.firmaAdaylar[0];
-    } else if(secili && secili.ad){
-      D.musteri = secili; D.firmaHazir = true;
-    }
-    c.kalemler.forEach(function(k){
-      var a = urunAdaylari(k.sorgu);
-      D.kalemler.push({adet: k.adet, sorgu: k.sorgu, duyulanAd: k.duyulanAd, duyulan: k.duyulan, adaylar: a, secili: (a.length === 1 && !a.yakin) ? a[0] : null});
-    });
-    ozetEkrani(true);
   }
 
   function tipAdi(tip){
@@ -608,273 +971,11 @@ var SesliSiparis = (function(){
     return {siparis:"Sipariş", teklif:"Teklif", proforma:"Proforma", numune:"Numune"}[tip] || "";
   }
 
-  function hesap(k){
-    var liste = k.secili ? (k.secili.bilgi.fiyat || 0) : 0;
-    var isk = D.iskonto || 0;
-    var net = liste * (1 - isk / 100);
-    return {liste: liste, isk: isk, net: net, toplam: net * k.adet};
-  }
-
   function eksikler(){
     var e = [];
     if(D.firmaSorgu && !D.musteri) e.push("firma");
     D.kalemler.forEach(function(k){ if(!k.secili) e.push("urun"); });
     return e;
-  }
-
-  // ---- 4) ANLAŞILANLAR ----
-  function ozetEkrani(sesliOku){
-    dinlemeyiDurdur();
-    var m = D.musteri;
-    var firmaHtml;
-    if(m){
-      var konum = "";
-      try{ konum = CustomerData.konumEtiket(m) || ""; }catch(e){}
-      firmaHtml = '<div class="ss-msk"><span class="ss-kod">' + esc(m.id || "—") + '</span><div class="ss-msk-ad"><b>' + esc(m.ad) + '</b>' + (konum ? '<small>📍 ' + esc(konum) + '</small>' : '') + '</div><span class="ss-ok">' + (D.firmaHazir ? 'SEÇİLİ' : '✓ BULUNDU') + '</span></div>';
-    } else if(D.firmaSorgu){
-      var cok = D.firmaAdaylar.length > 1;
-      firmaHtml = '<button type="button" class="ss-msk ss-msk--' + (cok ? 'sec' : 'yok') + '" id="ssFirmaSec"><div class="ss-msk-ad"><b>“' + esc(buyukBas(D.firmaSorgu)) + '”</b><small>' + (cok ? D.firmaAdaylar.length + ' firma uyuyor — dokunup seçin' : 'Bu adla firma bulunamadı') + '</small></div><span class="ss-ok">' + (cok ? 'SEÇ ›' : 'YOK') + '</span></button>';
-    } else {
-      firmaHtml = '<div class="ss-msk ss-msk--bos"><div class="ss-msk-ad"><b>Firma söylenmedi</b><small>Müşterisiz devam edilir (önizlemede seçilebilir)</small></div></div>';
-    }
-    var toplam = 0;
-    var kalemHtml = D.kalemler.map(function(k, i){
-      var h = hesap(k);
-      if(k.secili) toplam += h.toplam;
-      if(!k.secili){
-        var cok = k.adaylar.length > 0, yakin = !!k.adaylar.yakin;
-        return '<button type="button" class="ss-ur ss-ur--' + (cok ? 'sec' : 'yok') + '" data-i="' + i + '">'
-          + '<div class="ss-ur-ust"><span class="ss-ur-duy-b">' + esc(k.adet) + ' ADET</span><span class="ss-d">' + (cok ? k.adaylar.length + (yakin ? ' YAKIN ÜRÜN' : ' ÜRÜN') + ' · SEÇ ›' : 'BULUNAMADI · ÇIKAR') + '</span></div>'
-          + '<div class="ss-ur-ad">“' + esc(k.duyulanAd || k.sorgu || "—") + '”</div>'
-          + '<div class="ss-ur-duy">' + (cok ? (yakin ? 'Tam eşleşme yok — dokunup en yakın ürünlerden seçin' : 'Birden çok ürün uyuyor — dokunup hangisi olduğunu seçin') : 'Ürün listesinde bulunamadı — dokununca listeden çıkar') + '</div></button>';
-      }
-      var b = k.secili.bilgi;
-      return '<div class="ss-ur">'
-        + '<div class="ss-ur-ust">' + (b.berta ? '<span class="ss-b">BERTA: ' + esc(b.berta) + '</span>' : '') + (b.abas ? '<span class="ss-a">ABAS: ' + esc(b.abas) + '</span>' : '') + '<span class="ss-d">✓ EŞLEŞTİ</span></div>'
-        + '<div class="ss-ur-ad">' + esc(b.ad) + '</div>'
-        + '<div class="ss-ur-duy">Duyulan: “' + esc(k.duyulan) + '”</div>'
-        + '<div class="ss-hc"><div class="ss-h"><small>ADET</small>' + esc(k.adet) + '</div><div class="ss-h"><small>LİSTE €</small>' + fmt(h.liste) + '</div>'
-        + '<div class="ss-h ss-h--r"><small>İSK</small>%' + esc(sesSayi(h.isk)) + '</div><div class="ss-h ss-h--n"><small>NET €</small>' + fmt(h.net) + '</div>'
-        + '<div class="ss-h"><small>TOPLAM €</small>' + fmt(h.toplam) + '</div></div></div>';
-    }).join("");
-    if(!D.kalemler.length) kalemHtml = '<div class="ss-bos">Ürün anlaşılamadı. Ürünü “100 adet genel temizleyici” gibi adetiyle söyleyin.</div>';
-    var eks = eksikler();
-    var hazir = D.kalemler.length > 0 && eks.length === 0;
-    goster(
-      '<div class="ss-baslik">🎤 ANLAŞILANLAR</div>'
-      + firmaHtml
-      + '<div class="ss-rozetler"><div class="ss-rz ss-rz--k"><small>İŞLEM</small>' + esc(D.tip ? tipAdi(D.tip).toLocaleUpperCase("tr-TR") : "ÖNİZLEMEDE SEÇ") + '</div>'
-      + '<div class="ss-rz ss-rz--t"><small>İSKONTO</small>%' + esc(sesSayi(D.iskonto || 0)) + '</div>'
-      + '<div class="ss-rz ss-rz--m"><small>ÜRÜN</small>' + D.kalemler.length + ' kalem</div></div>'
-      + '<div class="ss-uk">' + kalemHtml + '</div>'
-      + '<div class="ss-top"><small>GENEL TOPLAM</small><b>' + fmt(toplam) + ' EURO</b></div>'
-      + '<div class="ss-tuslar"><button type="button" class="ss-t ss-t--kirmizi" id="ssTekrar">🎤 Tekrar</button><button type="button" class="ss-t ss-t--mavi" id="ssDuzelt">✎ Düzelt</button>'
-      + '<button type="button" class="ss-t ss-t--yesil ss-t--genis" id="ssGec"' + (hazir ? '' : ' disabled') + '>Önizlemeye Geç ›</button></div>'
-    );
-    document.getElementById("ssTekrar").onclick = function(){ dinleEkrani("", true); };
-    document.getElementById("ssDuzelt").onclick = function(){ dinleEkrani(D.metin, false, true); };
-    document.getElementById("ssGec").onclick = function(){ if(!this.disabled) onizlemeyeGec(); };
-    var fs = document.getElementById("ssFirmaSec");
-    if(fs) fs.onclick = function(){ if(D.firmaAdaylar.length > 1) firmaHangisi(); };
-    kok.querySelectorAll(".ss-ur[data-i]").forEach(function(el){
-      el.onclick = function(){
-        var i = +el.getAttribute("data-i"), k = D.kalemler[i];
-        if(k.adaylar.length > 0) urunHangisi(i);
-        else { D.kalemler.splice(i, 1); ozetEkrani(false); }
-      };
-    });
-    if(sesliOku) sonucPopup(toplam);
-  }
-
-  // ---- İŞLEM SONUCU popup'ı (14.12.2026, Abdullah onayı) ----
-  // Sesli yanıt yerine: işlem bitince ekranın ortasında sonuç. Yeşil = hazır,
-  // turuncu = seçim gerekiyor, kırmızı = firma/ürün bulunamadı.
-  var sonucKok = null;
-  function sonucKapat(){ if(sonucKok){ sonucKok.remove(); sonucKok = null; } }
-  function snSatir(tur, baslik, alt){
-    var sim = {ok:"✓", uy:"!", hata:"✕"}[tur];
-    return '<div class="ss-sn-sat ss-sn-sat--' + tur + '"><i>' + sim + '</i><div>' + baslik + (alt ? '<small>' + alt + '</small>' : '') + '</div></div>';
-  }
-  function bekleyenVarMi(){
-    if(D.firmaSorgu && !D.musteri && D.firmaAdaylar.length > 1) return true;
-    return D.kalemler.some(function(k){ return !k.secili && k.adaylar.length > 0; });
-  }
-  function sonucPopup(toplam){
-    sonucKapat();
-    var m = D.musteri, satir = [], kirmizi = false, turuncu = false;
-    var firmaYok = !!(D.firmaSorgu && !m && !D.firmaAdaylar.length);
-    if(m){
-      var konum = ""; try{ konum = CustomerData.konumEtiket(m) || ""; }catch(e){}
-      satir.push(snSatir("ok", esc(m.ad), esc([m.id, konum].filter(Boolean).join(" · ")) + (D.firmaHazir ? (m.id || konum ? " · " : "") + "Seçili müşteri" : "")));
-    } else if(D.firmaSorgu){
-      if(D.firmaAdaylar.length > 1){ turuncu = true; satir.push(snSatir("uy", "“" + esc(buyukBas(D.firmaSorgu)) + "” — " + D.firmaAdaylar.length + " firma uyuyor", "Hangisi olduğunu seçin")); }
-      else { kirmizi = true; satir.push(snSatir("hata", "“" + esc(buyukBas(D.firmaSorgu)) + "” — kayıtlı firma yok", "Tekrar söyleyin ya da listeden seçin")); }
-    } else {
-      satir.push(snSatir("ok", "Firma söylenmedi", "Müşterisiz devam edilir (önizlemede seçilebilir)"));
-    }
-    var tipIsk = [];
-    if(D.tip) tipIsk.push(esc(tipAdi(D.tip)));
-    tipIsk.push("İskonto %" + esc(sesSayi(D.iskonto || 0)));
-    satir.push(snSatir("ok", tipIsk.join(" · "), D.tip ? "" : "İşlem türü önizlemede seçilir"));
-    var esl = D.kalemler.filter(function(k){ return k.secili; });
-    if(esl.length) satir.push(snSatir("ok", esl.length + " ürün eklendi", esl.map(function(k){ return esc(k.secili.bilgi.ad) + " × " + esc(k.adet); }).join("<br>")));
-    D.kalemler.forEach(function(k){
-      if(k.secili) return;
-      var ad = "“" + esc(k.duyulanAd || k.sorgu || "—") + "”";
-      if(k.adaylar.length){ turuncu = true; satir.push(snSatir("uy", ad + " — " + k.adaylar.length + (k.adaylar.yakin ? " yakın ürün" : " ürün uyuyor"), esc(k.adet) + " adet · hangisi olduğunu seçin")); }
-      else { kirmizi = true; satir.push(snSatir("hata", ad + " — ürün bulunamadı", esc(k.adet) + " adet · Anlaşılanlar'da dokunup çıkarın")); }
-    });
-    if(!D.kalemler.length){ kirmizi = true; satir.push(snSatir("hata", "Ürün anlaşılamadı", "“100 adet genel temizleyici” gibi adetiyle söyleyin")); }
-
-    var secimSay = (D.firmaSorgu && !m && D.firmaAdaylar.length > 1 ? 1 : 0) + D.kalemler.filter(function(k){ return !k.secili && k.adaylar.length; }).length;
-    var durum, simge, baslik, alt, tuslar;
-    if(firmaYok){
-      durum = "k"; simge = "✕"; baslik = "Firma bulunamadı";
-      alt = esl.length ? "Ürünler eklendi; firmayı seçmeniz gerekiyor." : "Firmayı seçmeniz gerekiyor.";
-      tuslar = '<button type="button" class="ss-t ss-t--kirmizi" id="ssSnTekrar">🎤 Tekrar Söyle</button><button type="button" class="ss-t ss-t--mavi" id="ssSnFirma">Firma Seç ›</button>';
-    } else if(!D.kalemler.length){
-      durum = "k"; simge = "✕"; baslik = "Ürün anlaşılamadı"; alt = "Tekrar söyleyin ya da yazarak düzeltin.";
-      tuslar = '<button type="button" class="ss-t ss-t--kirmizi" id="ssSnTekrar">🎤 Tekrar Söyle</button><button type="button" class="ss-t ss-t--mavi" id="ssSnDuzelt">✎ Düzelt</button>';
-    } else if(turuncu){
-      durum = "t"; simge = "!";
-      baslik = (D.firmaSorgu && !m && secimSay === 1) ? "Firma seçimi gerekiyor" : (D.firmaSorgu && !m ? secimSay + " seçim gerekiyor" : secimSay + " ürün için seçim gerekiyor");
-      alt = "Diğer bilgiler bulundu ve eklendi.";
-      tuslar = '<button type="button" class="ss-t ss-t--gri" id="ssSnKapat">Sonra</button><button type="button" class="ss-t ss-t--turuncu" id="ssSnSec">Seçime Başla ›</button>';
-    } else if(kirmizi){
-      durum = "k"; simge = "✕"; baslik = "Bazı ürünler bulunamadı"; alt = "Bulunamayanları Anlaşılanlar'da dokunup çıkarın.";
-      tuslar = '<button type="button" class="ss-t ss-t--kirmizi" id="ssSnTekrar">🎤 Tekrar Söyle</button><button type="button" class="ss-t ss-t--mavi" id="ssSnKapat">Kontrol Et</button>';
-    } else {
-      durum = "y"; simge = "✓"; baslik = (D.tip ? tipAdi(D.tip) : "Liste") + " hazır"; alt = "Söylediklerinizin hepsi bulundu.";
-      tuslar = '<button type="button" class="ss-t ss-t--gri" id="ssSnKapat">Kontrol Et</button><button type="button" class="ss-t ss-t--yesil ss-t--genis" id="ssSnGec">Önizlemeye Geç ›</button>';
-    }
-    var topHtml = esl.length ? '<div class="ss-sn-top"><small>' + (turuncu || kirmizi ? "ŞİMDİLİK TOPLAM" : "GENEL TOPLAM") + '</small><b>' + fmt(toplam) + ' EURO</b></div>' : '';
-    sonucKok = document.createElement("div");
-    sonucKok.className = "ss-ortu ss-ortu--orta ss-ortu--sonuc";
-    sonucKok.innerHTML = '<div class="ss-pop" role="dialog" aria-modal="true"><div class="ss-baslik ss-baslik--pop">ⓘ İŞLEM SONUCU</div>'
-      + '<div class="ss-sn-ust"><div class="ss-sn-sim ss-sn-sim--' + durum + '">' + simge + '</div><div class="ss-sn-bas">' + esc(baslik) + '</div><div class="ss-sn-alt">' + esc(alt) + '</div></div>'
-      + '<div class="ss-sn-liste">' + satir.join("") + '</div>' + topHtml
-      + '<div class="ss-tuslar ss-tuslar--pop">' + tuslar + '</div></div>';
-    sonucKok.addEventListener("click", function(ev){ if(ev.target === sonucKok) sonucKapat(); });
-    document.body.appendChild(sonucKok);
-    function bag(id, fn){ var el = document.getElementById(id); if(el) el.onclick = fn; }
-    bag("ssSnKapat", sonucKapat);
-    bag("ssSnGec", function(){ sonucKapat(); onizlemeyeGec(); });
-    bag("ssSnTekrar", function(){ sonucKapat(); dinleEkrani("", true); });
-    bag("ssSnDuzelt", function(){ sonucKapat(); dinleEkrani(D.metin, false, true); });
-    bag("ssSnSec", function(){ sonucKapat(); D.sirali = true; siradakiSecim(); });
-    bag("ssSnFirma", function(){ sonucKapat(); firmaAraEkrani(); });
-  }
-
-  // "Seçime Başla": bekleyen seçimler (önce firma, sonra ürünler) sırayla açılır;
-  // hepsi bitince Anlaşılanlar ve yeniden İşlem Sonucu gösterilir.
-  function siradakiSecim(){
-    if(D.firmaSorgu && !D.musteri && D.firmaAdaylar.length > 1){ firmaHangisi(); return; }
-    for(var i = 0; i < D.kalemler.length; i++){
-      var k = D.kalemler[i];
-      if(!k.secili && k.adaylar.length){ urunHangisi(i); return; }
-    }
-    D.sirali = false;
-    ozetEkrani(true);
-  }
-  function secimSonrasi(){ if(D.sirali) siradakiSecim(); else ozetEkrani(false); }
-
-  // ---- 5) HANGİSİ? ----
-  function sayiyiBul(alt){
-    var s = alt.join(" ");
-    var t = belirtecle(s);
-    for(var i = 0; i < t.length; i++){ if(/^\d+$/.test(t[i])) return parseInt(t[i], 10); }
-    var sira = {birinci:1, ilk:1, ikinci:2, ucuncu:3, dorduncu:4, besinci:5, altinci:6, yedinci:7, sekizinci:8, dokuzuncu:9, onuncu:10};
-    for(i = 0; i < t.length; i++){ if(sira[t[i]]) return sira[t[i]]; }
-    var b = katla(s).trim(); if(b === "bir") return 1;
-    return 0;
-  }
-
-  function hangisiEkrani(o){
-    // o: {baslik, rozet, ses, satirlar:[html], secTus, cikarYazi, sec(i), cikar()}
-    var secim = -1;
-    goster(
-      '<div class="ss-baslik">❓ ' + esc(o.baslik) + (o.rozet ? '<span class="ss-rozet ss-rozet--t">' + esc(o.rozet) + '</span>' : '') + '</div>'
-      + '<div class="ss-ses">' + HOP_SVG + '<span>' + esc(o.ses) + '</span></div>'
-      + '<div class="ss-adaylar">' + o.satirlar.map(function(h, i){ return '<button type="button" class="ss-aday" data-i="' + i + '"><span class="ss-no">' + (i + 1) + '</span>' + h + '</button>'; }).join("") + '</div>'
-      + '<div class="ss-tuslar"><button type="button" class="ss-t ss-t--gri" id="ssCikar">' + esc(o.cikarYazi) + '</button><button type="button" class="ss-t ss-t--yesil" id="ssSec" disabled>Seç ✓</button></div>'
-    );
-    var secBtn = document.getElementById("ssSec");
-    function isaretle(i){
-      secim = i;
-      kok.querySelectorAll(".ss-aday").forEach(function(el, n){ el.classList.toggle("ss-aday--on", n === i); });
-      secBtn.disabled = false;
-      var el = kok.querySelectorAll(".ss-aday")[i];
-      if(el && el.scrollIntoView) try{ el.scrollIntoView({block:"nearest"}); }catch(e){}
-    }
-    kok.querySelectorAll(".ss-aday").forEach(function(el){ el.onclick = function(){ isaretle(+el.getAttribute("data-i")); }; });
-    secBtn.onclick = function(){ if(secim >= 0){ dinlemeyiDurdur(); sustur(); o.sec(secim); } };
-    document.getElementById("ssCikar").onclick = function(){ dinlemeyiDurdur(); sustur(); o.cikar(); };
-    // Sesli geri bildirim YOK (14.12.2026, Abdullah): yalnız numara sesle söylenebilir.
-    kisaDinle(function(alt){
-      var n = sayiyiBul(alt);
-      if(n >= 1 && n <= o.satirlar.length) isaretle(n - 1);
-    });
-  }
-
-  function urunHangisi(i){
-    var k = D.kalemler[i];
-    var liste = k.adaylar.slice(0, 12);
-    hangisiEkrani({
-      baslik: "HANGİ ÜRÜN?", rozet: k.adet + " ADET",
-      ses: (k.adaylar.yakin
-          ? "“" + (k.duyulanAd || k.sorgu) + "” için tam eşleşme yok. En yakın " + k.adaylar.length + " ürün aşağıda; numarasını söyleyin ya da dokunun."
-          : "“" + (k.duyulanAd || k.sorgu) + "” için " + k.adaylar.length + " ürün buldum. Numarasını söyleyin ya da dokunun.") + (k.adaylar.length > 12 ? " İlk 12 tanesi listede." : ""),
-      satirlar: liste.map(function(a){
-        var b = a.bilgi;
-        return '<span class="ss-aday-ic"><span class="ss-aday-ad">' + esc(b.ad) + '</span><span class="ss-aday-kd">' + (b.berta ? '<span class="ss-b">BERTA: ' + esc(b.berta) + '</span>' : '') + (b.berta && b.abas ? ' · ' : '') + (b.abas ? '<span class="ss-a">ABAS: ' + esc(b.abas) + '</span>' : '') + '</span></span>'
-          + '<span class="ss-aday-f"><small>LİSTE €</small>' + fmt(b.fiyat) + '</span>';
-      }),
-      cikarYazi: "Bu ürünü çıkar",
-      sec: function(n){ k.secili = liste[n]; secimSonrasi(); },
-      cikar: function(){ D.kalemler.splice(i, 1); secimSonrasi(); }
-    });
-  }
-
-  function firmaHangisi(){
-    var liste = D.firmaAdaylar.slice(0, 12);
-    hangisiEkrani({
-      baslik: "HANGİ FİRMA?", rozet: "",
-      ses: buyukBas(D.firmaSorgu) + " için " + D.firmaAdaylar.length + " firma buldum. Numarasını söyleyin ya da dokunun.",
-      satirlar: liste.map(function(m){
-        var konum = ""; try{ konum = CustomerData.konumEtiket(m) || ""; }catch(e){}
-        return '<span class="ss-aday-ic"><span class="ss-aday-ad">' + esc(m.ad) + '</span><span class="ss-aday-kd"><span class="ss-a">' + esc(m.id || "") + '</span>' + (konum ? ' · 📍 ' + esc(konum) : '') + '</span></span>';
-      }),
-      cikarYazi: "Vazgeç",
-      sec: function(n){ D.musteri = liste[n]; secimSonrasi(); },
-      cikar: function(){ D.sirali = false; ozetEkrani(false); }
-    });
-  }
-
-  // Firma bulunamadığında "Firma Seç": kayıtlı firmalar içinde yazarak arama.
-  function firmaAraEkrani(){
-    dinlemeyiDurdur();
-    goster(
-      '<div class="ss-baslik">❓ FİRMA SEÇ</div>'
-      + '<input type="search" class="ss-ara" id="ssFirmaAra" placeholder="Firma adı veya kodu yazın" autocomplete="off" value="' + esc(D.firmaSorgu ? buyukBas(D.firmaSorgu).split(" ")[0] : "") + '">'
-      + '<div class="ss-adaylar" id="ssFirmaListe"></div>'
-      + '<div class="ss-tuslar"><button type="button" class="ss-t ss-t--gri" id="ssCikar">Vazgeç</button></div>'
-    );
-    var giris = document.getElementById("ssFirmaAra"), kutu = document.getElementById("ssFirmaListe"), liste = [];
-    function ciz(){
-      var q = giris.value.trim();
-      liste = (q ? firmaAdaylari(q) : []).slice(0, 12);
-      if(q && !liste.length){ try{ liste = CustomerData.ara(q).slice(0, 12); }catch(e){} }
-      kutu.innerHTML = liste.length ? liste.map(function(m, i){
-        var konum = ""; try{ konum = CustomerData.konumEtiket(m) || ""; }catch(e){}
-        return '<button type="button" class="ss-aday" data-i="' + i + '"><span class="ss-no">' + (i + 1) + '</span><span class="ss-aday-ic"><span class="ss-aday-ad">' + esc(m.ad) + '</span><span class="ss-aday-kd"><span class="ss-a">' + esc(m.id || "") + '</span>' + (konum ? ' · 📍 ' + esc(konum) : '') + '</span></span></button>';
-      }).join("") : '<div class="ss-bos">' + (q ? "Bu adla kayıtlı firma yok." : "Aramak için firma adını yazın.") + '</div>';
-      kutu.querySelectorAll(".ss-aday").forEach(function(el){
-        el.onclick = function(){ D.musteri = liste[+el.getAttribute("data-i")]; D.firmaAdaylar = [D.musteri]; ozetEkrani(true); };
-      });
-    }
-    giris.addEventListener("input", ciz);
-    ciz();
-    document.getElementById("ssCikar").onclick = function(){ ozetEkrani(false); };
   }
 
   // ============================================================
@@ -929,12 +1030,12 @@ var SesliSiparis = (function(){
   }
 
   // ============================================================
-  // BAĞLAMA — Ana Sayfa tuşu ve Sepet mikrofonu
+  // BAĞLAMA — Ana Sayfa logo satırındaki mikrofon ve Sepet mikrofonu
   // ============================================================
   function anaSayfaBagla(){
     var t = document.getElementById("ssAnaTus");
     if(!t) return;
-    t.onclick = function(){ dinleEkrani("", true); };
+    t.onclick = canliAc;
   }
 
   function sepetBagla(){
@@ -944,13 +1045,19 @@ var SesliSiparis = (function(){
     b.type = "button"; b.id = "ssSepetMik"; b.className = "ss-sepet-mik";
     b.setAttribute("aria-label", "Sesli sipariş");
     b.innerHTML = MIK_SVG;
-    b.onclick = function(){ dinleEkrani("", true); };
+    b.onclick = canliAc;
     satir.insertBefore(b, satir.firstChild);
-    // Ana Sayfa'da söylenen metin: Sepet açılınca işlenir (2 dakikadan eskiyse yok sayılır).
-    var k = null;
-    try{ k = JSON.parse(localStorage.getItem(METIN_KEY) || "null"); localStorage.removeItem(METIN_KEY); }catch(e){}
-    if(k && k.t && Date.now() - (k.z || 0) < 120000){
-      setTimeout(function(){ anlaVeGoster(k.t); }, 300);
+    // Ana Sayfa'da hazırlanan plan: Sepet açılınca ürün listesi hazır olunca işlenir (5 dakikadan eskiyse yok sayılır).
+    var plan = null;
+    try{ plan = JSON.parse(localStorage.getItem(PLAN_KEY) || "null"); localStorage.removeItem(PLAN_KEY); }catch(e){}
+    if(plan && plan.kalemler && Date.now() - (plan.z || 0) < 300000){
+      goster('<div class="ss-baslik ss-baslik--pop">🎤 SESLİ SİPARİŞ</div><div class="ss-bekle">Sepet hazırlanıyor…</div>', true);
+      var deneme = 0;
+      (function bekle(){
+        if(verilerHazir()){ planUygula(plan); return; }
+        if(++deneme > 80){ kapat(); return; }
+        setTimeout(bekle, 250);
+      })();
     }
   }
 
@@ -961,6 +1068,6 @@ var SesliSiparis = (function(){
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", baslat);
   else baslat();
 
-  return {ac: function(){ dinleEkrani("", true); }, cozumle: cozumle, urunAdaylari: urunAdaylari, firmaAdaylari: firmaAdaylari, anla: anlaVeGoster};
+  return {ac: canliAc, cozumle: canliCozumle, oneri: oneriBul};
 
 })();
