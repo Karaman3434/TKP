@@ -1,4 +1,4 @@
-/* onayli-panel-standardi.css — TKP.12.12.26-21:03.1853 — Abdullah onayı, 14.11.2026
+/* onayli-panel-standardi.css — TKP.13.12.26-10:23.1858 — Abdullah onayı, 14.11.2026
    Ortak kompakt panel standardı: yalnız görünüm; işlev/veri/hesaplama değişmez. */
 :root{
   --onayli-panel-ic:1mm;
@@ -35,13 +35,18 @@
 .musteri-serit .ms-ayrac{font-size:var(--onayli-sehir-yazi) !important;}
 
 /* İşlem başlıkları — Sepet, Gönder/Mail ve Belge Önizleme */
-.cart-sayfa .ub-sayfa-etiket.cart-islem-etiketi,
-.belge-form-baslik,
-.belge-onizleme-sayfa .bo-teklif-baslik{
+.cart-sayfa .ub-sayfa-etiket.cart-islem-etiketi,.belge-onizleme-sayfa .bo-teklif-baslik{
   font-size:var(--onayli-islem-yazi) !important;
   line-height:1.05 !important;
   padding:var(--onayli-panel-ic) !important;
   margin-bottom:var(--onayli-panel-aralik) !important;
+  box-sizing:border-box !important;
+}
+.belge-form-baslik{
+  font-size:var(--onayli-islem-yazi) !important;
+  line-height:0.945 !important;
+  padding:calc(var(--onayli-panel-ic) * 0.9) var(--onayli-panel-ic) !important;
+  margin-bottom:calc(var(--onayli-panel-aralik) * 0.9) !important;
   box-sizing:border-box !important;
 }
 .cart-sayfa .ub-sayfa-etiket.cart-islem-etiketi{
@@ -49,20 +54,17 @@
   min-height:32px !important;
 }
 .belge-form-baslik{
-  min-height:32px !important;
+  min-height:28.8px !important;
   height:32px !important;
   gap:1mm !important;
 }
 .belge-form-baslik-etiket{
   font-size:var(--onayli-islem-yazi) !important;
-  line-height:1 !important;
+  line-height:0.9 !important;
 }
 
 /* Tarih / saat panelleri — bütün önizleme kanalları */
-.cart-sayfa .cart-tarih-paneli,
-#mailOnizlemeTablo .mail-onizleme-tarih-saat, #tamOnizlemeAlani .mail-onizleme-tarih-saat,
-#belgeGorselAlani .mail-onizleme-tarih-saat,
-.belge-onizleme-sayfa .bo-teklif-tarih-saat{
+#mailOnizlemeTablo .mail-onizleme-tarih-saat,#tamOnizlemeAlani .mail-onizleme-tarih-saat,#belgeGorselAlani .mail-onizleme-tarih-saat,.belge-onizleme-sayfa .bo-teklif-tarih-saat{
   background:#ffffff !important;
   box-sizing:border-box !important;
   height:var(--onayli-tarih-yukseklik) !important;
@@ -73,6 +75,18 @@
   gap:2mm !important;
   font-size:var(--onayli-tarih-yazi) !important;
   line-height:1 !important;
+}
+.cart-sayfa .cart-tarih-paneli{
+  background:#ffffff !important;
+  box-sizing:border-box !important;
+  height:var(--onayli-tarih-yukseklik) !important;
+  min-height:calc(var(--onayli-tarih-yukseklik) * 0.9) !important;
+  max-height:var(--onayli-tarih-yukseklik) !important;
+  padding:calc(var(--onayli-panel-ic) * 0.9) var(--onayli-panel-ic) !important;
+  margin:0 0 calc(var(--onayli-panel-aralik) * 0.9) !important;
+  gap:2mm !important;
+  font-size:var(--onayli-tarih-yazi) !important;
+  line-height:0.9 !important;
 }
 #mailOnizlemeTablo .mail-onizleme-tarih-grup, #tamOnizlemeAlani .mail-onizleme-tarih-grup,
 #mailOnizlemeTablo .mail-onizleme-saat-grup, #tamOnizlemeAlani .mail-onizleme-saat-grup,
@@ -108,14 +122,14 @@
   height:auto !important;
   min-height:0 !important;
   padding:0 !important;
-  margin:0 0 var(--onayli-panel-aralik) !important;
+  margin:0 0 calc(var(--onayli-panel-aralik) * 0.9) !important;
   font-size:var(--onayli-islem-yazi) !important;
-  line-height:1.05 !important;
+  line-height:0.945 !important;
 }
 #mailOnizlemeTablo .mail-onizleme-belge-baslik .belge-form-baslik-etiket, #tamOnizlemeAlani .mail-onizleme-belge-baslik .belge-form-baslik-etiket,
 #belgeGorselAlani .mail-giden-belge-baslik .belge-form-baslik-etiket{
   font-size:var(--onayli-islem-yazi) !important;
-  line-height:1.05 !important;
+  line-height:0.945 !important;
 }
 .belge-onizleme-sayfa .bo-teklif-ust{
   padding:0 !important;
@@ -153,8 +167,7 @@ body:not(.as-drawer) .tarih-filtre-input{
 
 /* BERTA / ABAS kodları: ürün adının ÜSTÜNDE, alt alta, düz yazı.
    BERTA mavi, ABAS kırmızı. Renkli zemin/etiket/kutu yok. */
-.tablo-kod,
-.belge-td-urun-kod{
+.tablo-kod{
   display:flex !important;
   flex-direction:column !important;
   align-items:flex-start !important;
@@ -164,12 +177,32 @@ body:not(.as-drawer) .tarih-filtre-input{
   line-height:1.05 !important;
   white-space:normal !important;
 }
-.tablo-kod .kod-blok,
-.belge-td-urun-kod .kod-blok{
+.belge-td-urun-kod{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  gap:0 !important;
+  margin:0 0 0.9px !important;
+  line-height:0.945 !important;
+  white-space:normal !important;
+}
+.tablo-kod .kod-blok{
   display:block !important;
   white-space:nowrap !important;
   font-size:11px !important;
   line-height:1.05 !important;
+  font-weight:800 !important;
+  background:transparent !important;
+  border:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+.belge-td-urun-kod .kod-blok{
+  display:block !important;
+  white-space:nowrap !important;
+  font-size:11px !important;
+  line-height:0.945 !important;
   font-weight:800 !important;
   background:transparent !important;
   border:0 !important;

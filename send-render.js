@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.12.12.26-22:23.1856
+  send-render.js — TKP.13.12.26-10:23.1858
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -48,7 +48,7 @@ var mailOnizlemeBimModu = false;
 function mailNotHtml(metin){
   var t = String(metin||"").trim();
   if(!t) return "";
-  return "<div class='mail-not-giden' style=\"background:#fff8dc;border:1px solid #e7c34a;border-radius:12px;padding:10px 12px;margin:0 0 8px;color:#101820;font-family:Arial,sans-serif;font-size:15px;line-height:1.35;\"><span class='mail-not-giden-baslik' style=\"font-weight:800;color:#173a78;\">📝 NOT</span><span class='mail-not-giden-metin'>" + htmlEsc(t).replace(/\n/g,"<br>") + "</span></div>";
+  return "<div class='mail-not-giden' style=\"background:#fff8dc;border:1px solid #e7c34a;border-radius:12px;padding:9px 12px;margin:0 0 7.2px;color:#101820;font-family:Arial,sans-serif;font-size:15px;line-height:1.215;\"><span class='mail-not-giden-baslik' style=\"font-weight:800;color:#173a78;\">📝 NOT</span><span class='mail-not-giden-metin'>" + htmlEsc(t).replace(/\n/g,"<br>") + "</span></div>";
 }
 function mailNotPaneliniKapat(){var o=document.getElementById("mailNotOverlay");if(o)o.hidden=true;}
 function mailNotunuKaydet(){

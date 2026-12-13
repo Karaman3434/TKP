@@ -1,7 +1,7 @@
-/* belge-style.css — TKP.12.12.26-21:03.1853
+/* belge-style.css — TKP.13.12.26-10:23.1858
    GÜNCELLEME (04.11.2026, Abdullah onayı): BEDELSİZ satır — .belge-bdl-yazi
    (kırmızı BEDELSİZ) ve .belge-td-bdl-iptal/.belge-bdl-cizgi (boş hücre + kırmızı çizgi).
-   (önceki: TKP.12.12.26-21:03.1853)
+   (önceki: TKP.13.12.26-10:23.1858)
    GÜNCELLEME (02.11.2026): PRİM, GENEL TOPLAM kutusunun içine alındı (ortak
    .belge-gt-prim-* kuralları); eski .belge-prim-toplam-serit/.belge-prim-serit/
    .belge-pt-etiket/-deger ve .belge-prim-etiket/-deger kuralları kaldırıldı.
@@ -101,12 +101,12 @@
   border-radius: 12px;
   overflow: hidden;
   box-sizing: border-box;
-  margin-bottom: 8px;
+  margin-bottom: 7.2px;
 }
 .belge-kutu--sorunlu { border: 2px solid #c0392b; }
 
 .belge-durum-rozet {
-  padding: 10px 16px;
+  padding: 9px 16px;
   font-size: 12px;
   font-weight: 800;
   text-align: center;
@@ -122,24 +122,24 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0;
-  margin-top: 3px;
+  margin-top: 2.7px;
   opacity: .9;
 }
 
 .belge-ust-baslik {
-  padding: 12px 14px;
+  padding: 10.8px 14px;
   display: flex;
   flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 7.2px 8px;
   border-bottom: 1px solid #ffffff;
 }
 .belge-ust-baslik--logo-tek {
   justify-content: center;
   border-bottom: 1px solid #ffffff;
 }
-.belge-logo-satir { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+.belge-logo-satir { display: flex; align-items: center; gap: 7.2px 8px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
 /* TEK BOY (26.09.2026) — tüm WEICON rozetleri (bu ve
    .hareket-grup-etiket-rozet--weicon) artık aynı, daha büyük tek ölçüde;
    başka boy kullanılmaz. */
@@ -149,7 +149,7 @@
   font-weight: 900;
   font-size: 13px;
   letter-spacing: 1px;
-  padding: 7px 16px;
+  padding: 6.3px 16px;
   border-radius: 8px;
   flex-shrink: 0;
 }
@@ -163,9 +163,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 7.2px 8px;
   /* PADDING %50 AZALTILDI (01.11.2026, Abdullah onayı): dikey 5px -> 2.5px. */
-  padding: 2.5px 16px;
+  padding: 2.25px 16px;
   /* DÜZELTME (14.10.2026, Abdullah'ın isteğiyle): yazı boyu artık tablo
      üstündeki şeritle (.belge-belge-baslik-serit--mavi) BİREBİR aynı
      (13.2px) — WEICON rozetinin kendi font-size'ı (.belge-logo-mini,
@@ -191,16 +191,16 @@
    KURAL, iki farklı görünüm yerine tek bir WEICON rozeti tüm belgede. */
 /* DÜZELTME (18.10.2026): yatay boşluk kaldırıldı — bkz. belge-onizleme-
    style-v2.css'teki aynı isimli kuralın notu (hizasızlık düzeltmesi). */
-.belge-musteri-govde { padding: 7px 0; }
-.belge-musteri-ad { font-size: 17px; font-weight: 700; color: #1a2a3a; margin-bottom: 8px; padding-left: 10px; }
+.belge-musteri-govde { padding: 6.3px 0; }
+.belge-musteri-ad { font-size: 17px; font-weight: 700; color: #1a2a3a; margin-bottom: 7.2px; padding-left: 10px; }
 /* İsim başındaki • işareti (07.10.2026) — ayrı elemanda, metinle hizalı. */
 .ck-isim-nokta { margin-right: 2px; color: #1a2a3a; }
 /* Adres/ünvan DEĞER metni (07.10.2026) — etiket (📄 FATURA ADRESİ vb.)
    satır başında sabit kalırken, altındaki açık adres/ünvan metni satır
    başından ~3mm (≈10px) daha içeriden başlar. */
 .belge-adres-govde { display: block; padding-left: 10px; }
-.belge-musteri-ad--sade { margin-bottom: 2px; }
-.belge-musteri-sehir { font-size: 11px; color: #8a96a3; margin-bottom: 4px; }
+.belge-musteri-ad--sade { margin-bottom: 1.8px; }
+.belge-musteri-sehir { font-size: 11px; color: #8a96a3; margin-bottom: 3.6px; }
 /* NOT: üstteki ince border-top çizgiler KASITLI korunuyor — bunlar bölüm
    ARASI tek çizgilik bir AYRAÇ, "çerçeve/kutu" değil (teklif PDF'inde zaten
    onaylanan aynı ilke — kutu değil, sadece alt/üst çizgi). */
@@ -208,38 +208,38 @@
   font-size: 13px;
   color: #0f1b2d;
   font-weight: 700;
-  line-height: 1.5;
-  padding-top: 10px;
-  padding-bottom: 4px;
+  line-height: 1.35;
+  padding-top: 9px;
+  padding-bottom: 3.6px;
   border-top: 1px solid #ffffff;
 }
-.belge-adres-etiket-fatura { color: var(--brand-primary); font-size: 11px; display: block; margin-bottom: 4px; font-weight: 700; letter-spacing: .3px; }
+.belge-adres-etiket-fatura { color: var(--brand-primary); font-size: 11px; display: block; margin-bottom: 3.6px; font-weight: 700; letter-spacing: .3px; }
 .belge-adres-bos { color: #9aa5b1; font-style: italic; font-weight: 500; }
-.belge-adres-etiket-teslimat { color: var(--brand-primary); font-size: 11px; display: block; margin-bottom: 4px; font-weight: 700; letter-spacing: .3px; }
+.belge-adres-etiket-teslimat { color: var(--brand-primary); font-size: 11px; display: block; margin-bottom: 3.6px; font-weight: 700; letter-spacing: .3px; }
 .belge-adres-blok-teslimat {
   font-size: 13px;
   color: #0f1b2d;
   font-weight: 700;
-  line-height: 1.5;
-  margin-top: 4px;
-  padding-top: 10px;
+  line-height: 1.35;
+  margin-top: 3.6px;
+  padding-top: 9px;
   border-top: 1px solid #ffffff;
 }
-.belge-adres-etiket-yetkili { color: var(--brand-primary); font-size: 11px; display: block; margin-bottom: 4px; font-weight: 700; letter-spacing: .3px; }
+.belge-adres-etiket-yetkili { color: var(--brand-primary); font-size: 11px; display: block; margin-bottom: 3.6px; font-weight: 700; letter-spacing: .3px; }
 .belge-yetkili-blok {
   font-size: 13px;
   color: #0f1b2d;
   font-weight: 700;
-  margin-top: 4px;
-  padding-top: 10px;
+  margin-top: 3.6px;
+  padding-top: 9px;
   border-top: 1px solid #ffffff;
 }
 
 .belge-kosul-grid {
   display: flex;
-  gap: 8px;
-  padding-bottom: 10px;
-  margin-bottom: 4px;
+  gap: 7.2px 8px;
+  padding-bottom: 9px;
+  margin-bottom: 3.6px;
 }
 /* GRİ KUTU TASARIMI (14.10.2026, Abdullah onayı — tablo üstü şeridin
    ["SİPARİŞ · SP..."] kutu tasarımı ÖRNEK ALINDI): VADE/FATURA/KARGO artık
@@ -251,14 +251,14 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4.5px 5px;
   text-align: left;
   background: #e3e8ef;
   border: 1.5px solid var(--brand-primary);
   border-radius: 12px;
-  padding: 7px 8px;
+  padding: 6.3px 8px;
 }
-.belge-kosul-ikon { display: block; font-size: 12px; line-height: 1; flex-shrink: 0; }
+.belge-kosul-ikon { display: block; font-size: 12px; line-height: 0.9; flex-shrink: 0; }
 /* Etiket + değer artık dikey değil, yan yana (ikon ile AYNI satır) —
    JS'teki markup değişmedi (etiket/değer ayrı iki div), bunları saran
    tanımsız (class'sız) kapsayıcı div burada flex satırına çevriliyor. */
@@ -288,7 +288,7 @@
   font-size: 12.5px;
   color: #1a2a3a;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 /* YETKİLİ değeri (07.10.2026): belge-onizleme.html yolunda (.belge-yetkili-blok
    içinde) kendi 10px girintisini burada alır. Sepet/Mail-WhatsApp yolunda
@@ -304,12 +304,12 @@
 .belge-yetkili-detay .ck-iletisim-parca:last-child { flex-shrink: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 /* HİZALAMA (05.11.2026, Abdullah isteği): isim + telefon/mail ikonları aynı
    dikey eksende (ortalı) dursun. */
-.belge-yetkili-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.belge-yetkili-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 1.8px 6px; }
 
 .belge-belge-baslik-serit {
   background: #eafaf0;
   color: #0e6b34;
-  padding: 10px 16px;
+  padding: 9px 16px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0;
@@ -317,7 +317,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 7.2px 8px;
 }
 .belge-belge-baslik-serit-metin { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* ÜRÜN TABLOSUNUN HEMEN ÜSTÜNDEKİ ŞERİT (14.10.2026, Abdullah onayı — v5
@@ -336,7 +336,7 @@
   margin: 1mm 0;
   /* 40PX KURAL (18.10.2026, Abdullah onayı): "etiket kutuları" ailesiyle
      (musteri-serit/belge-form-baslik/belge-prim-serit) eşit yükseklik. */
-  min-height: 40px;
+  min-height: 36px;
   box-sizing: border-box;
   /* DÜZELTME (14.10.2026, Abdullah'ın isteğiyle): metin artık ortalı değil,
      satırın BAŞINDAN başlıyor.
@@ -359,7 +359,7 @@
      (4px/16px) FARKLIYDI. Artık taban burada doğrudan 4px/16px, cart-
      sayfa'daki ezen kural kaldırıldı — 3 ekranda da birebir aynı. */
   /* PADDING %50 AZALTILDI (01.11.2026, Abdullah onayı): dikey 4px -> 2px. */
-  padding: 2px 16px;
+  padding: 1.8px 16px;
 }
 /* TEK TASARIM — KESİN KURAL (19.10.2026): etiket/tarih kalınlığı eskiden
    üstteki .belge-belge-baslik-serit'in taban font-weight'ından (700) miras
@@ -380,16 +380,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 5px 16px;
-  gap: 8px;
+  padding: 4.5px 16px;
+  gap: 7.2px 8px;
 }
 .belge-ust-bilgi-metin { min-width: 0; }
 .belge-ust-bilgi-baslik {
-  font-size: 12px; font-weight: 700; color: #0e6b34; line-height: 1.15;
+  font-size: 12px; font-weight: 700; color: #0e6b34; line-height: 1.035;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .belge-ust-kur-notu {
-  margin-top: 1px; line-height: 1.1; white-space: nowrap;
+  margin-top: 0.9px; line-height: 0.99; white-space: nowrap;
   font-size: 10px; font-weight: 700; color: #185fa5;
 }
 .belge-ust-kur-birim { display: inline; font-size: 8px; font-weight: 700; margin: 0 1px; }
@@ -459,7 +459,7 @@
 /* TEK İSTİSNA #1 (14.10.2026, Abdullah onayı): EURO/TL birim etiketi 3-boy
    kuralına dahil değil — dar tablo sütununa sığması için küçük kalıyor
    (11px'te "EUR/O" diye satır bölünüyordu). */
-.belge-para-birim { display: block; font-size: 8px; font-weight: 700; color: #5b6b7e; line-height: 1.15; }
+.belge-para-birim { display: block; font-size: 8px; font-weight: 700; color: #5b6b7e; line-height: 1.035; }
 .belge-para-sayi { white-space: nowrap; font-size: 13px; }
 /* TEK İSTİSNA #2 (14.10.2026, Abdullah onayı): 1000+ sayılar otomatik
    biraz küçülür — dikey sütun çizgisine yapışmasın/komşu sütunla
@@ -492,19 +492,19 @@
    dışına taşar ama görünmez olmaz); white-space nowrap kalıyor, ASLA
    alt satıra sarmıyor (Abdullah'ın isteği). Harf ile sayı arasındaki
    boşluk da kaldırıldı — "B11550400" gibi bitişik (bkz. hareket-tablo.js). */
-.belge-td-urun-kod { font-size: 9.6px; color: #1a2a3a; line-height: 1.3; white-space: nowrap; overflow: visible; font-weight: 800; }
+.belge-td-urun-kod { font-size: 9.6px; color: #1a2a3a; line-height: 1.17; white-space: nowrap; overflow: visible; font-weight: 800; }
 .kod-harf { font-weight: 900; font-size: 1.15em; padding: 0 1px; }
 .kod-blok--b { color: #c0392b; }
 .kod-blok--a { color: #073b70; }
-.belge-td-urun-ad { font-weight: 700; color: #0f1b2d; margin-top: 2px; font-size: 14.3px; line-height: 1.25; }
+.belge-td-urun-ad { font-weight: 700; color: #0f1b2d; margin-top: 1.8px; font-size: 12.87px; line-height: 1.125; }
 .belge-td-toplam { color: #0f1b2d; font-weight: 700; }
 /* BAKİYE NOTU (07.10.2026, Abdullah'ın isteğiyle) — artık ürün satırının
    altında DEĞİL, TÜM tablonun altında tek bir uyarı (bkz. hareket-tablo.js
    bakiyeNotuHtml / belge-render.js / send-render.js — üç yerde de aynı sınıf). */
 .belge-siparis-bakiye-not {
-  margin: 8px 10px 0 10px;
+  margin: 7.2px 10px 0 10px;
   background: #faeeda; color: #b7601f; border: 1px solid #b7601f;
-  border-radius: 8px; padding: 7px 10px; font-size: 11.5px; font-weight: 800;
+  border-radius: 8px; padding: 6.3px 10px; font-size: 11.5px; font-weight: 800;
 }
 /* 3-BOY KURALI (14.10.2026): PRİM sütunu artık ayrı bir ekstra-küçük boy
    KULLANMIYOR — "Ö.F"/"Yok" gibi kısa metin küçük (11px), rakam+birim
@@ -543,8 +543,8 @@
    bakmadan HER ZAMAN aynı boyda çıkar — eskiden .belge-para-sayi'nin kendi
    boyutu yoktu, üst elemandan (rozet-net 11px, rozet-isk 12px, düz td 12.5px
    vb.) miras alıyordu, bu da her sütunu farklı gösteriyordu. */
-.belge-para-birim { display: block; font-size: 8px; font-weight: 700; color: #5b6b7e; line-height: 1.15; }
-.belge-para-sayi { display: block; white-space: nowrap; font-size: 13px; font-weight: 700; line-height: 1.25; }
+.belge-para-birim { display: block; font-size: 8px; font-weight: 700; color: #5b6b7e; line-height: 1.035; }
+.belge-para-sayi { display: block; white-space: nowrap; font-size: 13px; font-weight: 700; line-height: 1.125; }
 /* İSK ve NET artık ayrı bir rozet/kutu DEĞİL — sadece renk taşıyor, LİSTE ve
    TOPLAM ile birebir aynı yapı/boyut/hiza. % işareti, EURO/TL gibi rakamın
    ALTINDA küçük birim satırı. */
@@ -583,7 +583,7 @@
   font-size: 9px;
   font-weight: 500;
   color: #8a96a3;
-  margin-top: 2px;
+  margin-top: 1.8px;
 }
 .net-tl-gizle .belge-net-tl { display: none; }
 /* Geriye dönük isimler — eski kod hâlâ bu sınıfları kullanıyor olabilir,
@@ -592,7 +592,7 @@
 /* Sayı üstte, para birimi altında ikinci satırda (LİSTE / NET / TOPLAM / PRİM)
    — send-render.js'in Gönder ekranı önizlemesi/gönderilen görseli bu ikinci
    sınıf çiftini kullanır. Aynı 22.09.2026 düzeltmesi: hepsi aynı boyut. */
-.belge-td-fiyat { line-height: 1.25; }
+.belge-td-fiyat { line-height: 1.125; }
 .belge-td-sayi { font-size: 13px; font-weight: 700; color: #0f1b2d; }
 /* KURAL (23.09.2026): send-render.js'in kendi sayı gösterimi için aynı
    otomatik küçülme — bkz. .belge-para-sayi--buyuk. */
@@ -732,8 +732,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px;
-  gap: 10px;
+  padding: 10.8px 16px;
+  gap: 9px 10px;
   border-top: none;
   border-radius: 12px;
   /* 1mm KURAL (18.10.2026, Abdullah onayı): ürün tablosuna yapışık değil,
@@ -771,7 +771,7 @@
   white-space: nowrap;
   border: 1.5px solid rgba(255,255,255,.45);
   border-radius: 8px;
-  padding: 4px 10px;
+  padding: 3.6px 10px;
 }
 /* KISALTMA (12.10.2026, Abdullah'ın isteğiyle): "Bu işlem kuru" artık iki
    satır — üstte küçük/soluk etiket, altta kalın rakam+EURO (eskiden tek
@@ -800,27 +800,27 @@
   justify-content: flex-start;
   align-items: center;
   /* PADDING %50 AZALTILDI (01.11.2026, Abdullah onayı): dikey 12px -> 6px. */
-  padding: 6px 16px;
-  gap: 14px;
+  padding: 5.4px 16px;
+  gap: 12.6px 14px;
   color: #ffffff;
 }
 /* DÜZELTME (15.10.2026, Abdullah onayı): "GENEL TOPLAM" etiketi artık
    değerin YANINDA değil, ÜST SATIRINDA — dikey blok, sağa hizalı (satır
    sırası HTML'de zaten etiket->değer, bkz. hareket-tablo.js grupHtml). */
-.belge-gt-etiket-deger-grup { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex-shrink: 0; margin-left: auto; }
+.belge-gt-etiket-deger-grup { display: flex; flex-direction: column; align-items: flex-end; gap: 0.9px 1px; flex-shrink: 0; margin-left: auto; }
 .belge-gt-etiket { font-size: 11px; font-weight: 700; letter-spacing: .3px; color: #ffffff; }
-.belge-gt-deger { font-size: 17px; font-weight: 800; flex-shrink: 0; text-align: right; white-space: nowrap; color: #ffffff; display: flex; align-items: baseline; gap: 6px; }
+.belge-gt-deger { font-size: 17px; font-weight: 800; flex-shrink: 0; text-align: right; white-space: nowrap; color: #ffffff; display: flex; align-items: baseline; gap: 5.4px 6px; }
 /* GENEL TOPLAM — YENİ DÜZEN (11.11.2026, Abdullah onayı — mockup 4. tur; SADECE kur varsa, bkz. hareket-tablo.js
    genelToplamHtml): sağda "GENEL TOPLAM" etiketi (dikeyde ortalı) + rakamlarla arasında 5 mm + 3 satırlık yığın:
    EURO toplam (en büyük) / ≈ TL toplam / KDV DAHİL <tutar> TL. Hepsi beyaz (kırmızı + beyaz kontur kaldırıldı).
    PRİM ve "Bu işlem kuru" kutuları solda yan yana; yığın ve etiket sağa yaslı (margin-left:auto). */
-.belge-gt-satir.belge-gt-satir--yeni { justify-content: flex-start; gap: 10px; }
+.belge-gt-satir.belge-gt-satir--yeni { justify-content: flex-start; gap: 9px 10px; }
 .belge-gt-grup2 { margin-left: auto; display: flex; align-items: center; gap: 5mm; }
 .belge-gt-etiket2 { font-size: 14.55px; font-weight: 700; letter-spacing: .3px; color: #ffffff; text-align: right; }
-.belge-gt-yigin2 { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; white-space: nowrap; color: #ffffff; }
-.belge-gt-euro2 { font-size: 21px; font-weight: 800; line-height: 1.15; }
-.belge-gt-tl2 { font-size: 13px; font-weight: 600; line-height: 1.2; }
-.belge-gt-kdv2 { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.belge-gt-yigin2 { display: flex; flex-direction: column; align-items: flex-end; gap: 0.9px 1px; white-space: nowrap; color: #ffffff; }
+.belge-gt-euro2 { font-size: 21px; font-weight: 800; line-height: 1.035; }
+.belge-gt-tl2 { font-size: 13px; font-weight: 600; line-height: 1.08; }
+.belge-gt-kdv2 { font-size: 13px; font-weight: 600; line-height: 1.08; }
 .belge-gt-kdv2 small { font-size: 11px; font-weight: 600; }
 .belge-gt-kdv2 b { font-weight: 700; margin-left: 3px; }
 /* PRİM, GENEL TOPLAM KUTUSUNUN İÇİNDE (02.11.2026, Abdullah onayı — mockup
@@ -838,7 +838,7 @@
   white-space: nowrap;
   border: 1.5px solid rgba(255,255,255,.6);
   border-radius: 8px;
-  padding: 4px 10px;
+  padding: 3.6px 10px;
 }
 .belge-gt-prim-etiket { font-size: 11px; font-weight: 600; color: #d3fff0; }
 .belge-gt-prim-deger { font-size: 13px; font-weight: 800; color: #ffffff; }
@@ -847,11 +847,11 @@
    altında, kendi içinde bütün: küçük etiket + ana tabloyla birebir aynı
    sütunlarda ikinci bir tablo (sadece zemin rengi .hareket-satir--sari) +
    kendi toplam şeridi. SADECE belge-render.js'in belgeyiCiz() çıktısında. */
-.belge-bakiye-disblok { margin-top: 6px; }
+.belge-bakiye-disblok { margin-top: 5.4px; }
 .belge-bakiye-kucuk-etiket {
   display: block;
   background: #faeeda; color: #b7601f;
-  padding: 8px 10px;
+  padding: 7.2px 10px;
   font-size: 10.35px; font-weight: 800;
 }
 .belge-bakiye-blok { margin: 0 10px; border-radius: 8px; overflow: hidden; }
@@ -866,7 +866,7 @@
 .belge-bakiye-toplam-serit {
   background: #faeeda; color: #b7601f;
   display: flex; justify-content: space-between; align-items: center;
-  padding: 6px 10px;
+  padding: 5.4px 10px;
 }
 .belge-bakiye-toplam-etiket { font-size: 10.5px; font-weight: 800; }
 .belge-bakiye-toplam-deger { font-size: 11.5px; font-weight: 900; }
@@ -887,8 +887,8 @@
   color: #fff;
   border: none;
   border-radius: 999px;
-  padding: 13px 4px;
-  min-height: 44px;
+  padding: 11.7px 4px;
+  min-height: 39.6px;
   font-size: 13px;
   font-weight: 900;
   cursor: pointer;
@@ -1018,7 +1018,7 @@
      YATAY asgari boşluk büyüdü. */
   gap: 3mm;
   /* PADDING %50 AZALTILDI (01.11.2026, Abdullah onayı): dikey 4px -> 2px. */
-  padding: 2px 16px;
+  padding: 1.8px 16px;
   font-size: 13.2px;
   font-weight: 700;
   letter-spacing: .5px;
@@ -1026,7 +1026,7 @@
   background: #e3e8ef;
   border: 1.5px solid var(--brand-primary);
   border-radius: 12px;
-  min-height: 40px;
+  min-height: 36px;
   box-sizing: border-box;
 }
 /* TEK TASARIM — KESİN KURAL (19.10.2026, Abdullah onayı — "amina koyayım"
@@ -1045,7 +1045,7 @@
      .belge-form-baslik'in taban font-weight'ından (700) miras alınıyordu —
      Belge Önizleme/Sepet'in etiketi (800) ile FARKLIYDI. Artık açıkça 800. */
   font-weight: var(--etiket-agirlik, 700);
-  line-height: 1.4; /* 05.11.2026: 1 iken overflow:hidden yüzünden iPad'de harflerin alt yarısı kesiliyordu */
+  line-height: 1.26; /* 05.11.2026: 1 iken overflow:hidden yüzünden iPad'de harflerin alt yarısı kesiliyordu */
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -1055,7 +1055,7 @@
 .belge-form-baslik-tarih {
   font-size: var(--serit-yazi, 14.04px);
   letter-spacing: var(--etiket-harf-araligi, .2px);
-  line-height: 1.4; /* 05.11.2026: 1 iken overflow:hidden yüzünden iPad'de harflerin alt yarısı kesiliyordu */
+  line-height: 1.26; /* 05.11.2026: 1 iken overflow:hidden yüzünden iPad'de harflerin alt yarısı kesiliyordu */
   font-weight: var(--etiket-agirlik, 700);
   opacity: 1;
   white-space: nowrap;
@@ -1066,7 +1066,7 @@
 }
 .belge-form-baslik-kod {
   font-size: 9.54px;
-  line-height: 1.4; /* 05.11.2026: 1 iken overflow:hidden yüzünden iPad'de harflerin alt yarısı kesiliyordu */
+  line-height: 1.26; /* 05.11.2026: 1 iken overflow:hidden yüzünden iPad'de harflerin alt yarısı kesiliyordu */
   font-weight: 700;
   opacity: .75;
   white-space: nowrap;
@@ -1084,8 +1084,8 @@
   overflow: hidden;
   background: #ffffff;
   border-radius: 8px;
-  padding: 7px 6px;
-  margin: 8px 0 4px;
+  padding: 6.3px 6px;
+  margin: 7.2px 0 3.6px;
   font-size: 11px;
   font-weight: 700;
   color: #0f1b2d;
@@ -1157,7 +1157,7 @@
 }
 
 /* BEKLEYEN BİLGİ ŞERİDİ (08.11.2026, Abdullah onayı) — termin / teklif verildi / geldi geçmişi. */
-.belge-bekleyen-bilgi { margin: 6px 4px 2px; padding: 7px 9px; border: 1.5px solid #e7c89a; background: #fffaf0; border-radius: 8px; }
+.belge-bekleyen-bilgi { margin: 5.4px 4px 1.8px; padding: 6.3px 9px; border: 1.5px solid #e7c89a; background: #fffaf0; border-radius: 8px; }
 .belge-bekleyen-bilgi .bb-satir { font-size: 12px; font-weight: 600; color: #6b5a43; line-height: 1.55; }
 .belge-bekleyen-bilgi .bb-satir--uyari { color: #c0392b; font-weight: 800; }
 .belge-bekleyen-bilgi .bb-satir--tamam { color: #15803d; font-weight: 700; }
@@ -1177,18 +1177,18 @@
 }
 .belge-urun-tablo .belge-td-urun-kod {
   font-size: 11.52px !important;      /* 9.6px -> +%20 */
-  line-height: 1.15 !important;
+  line-height: 1.035 !important;
   letter-spacing: -0.15px;
 }
 .belge-urun-tablo .belge-td-urun-ad {
-  font-size: 17.16px !important;      /* 14.3px -> +%20 */
-  line-height: 1.15 !important;
-  margin-top: 1px !important;
+  font-size: 15.44px !important;      /* 14.3px -> +%20 */
+  line-height: 1.035 !important;
+  margin-top: 0.9px !important;
 }
 .belge-urun-tablo .belge-para-sayi,
 .belge-urun-tablo .belge-td-sayi {
   font-size: 15.6px !important;       /* 13px -> +%20 */
-  line-height: 1.15 !important;
+  line-height: 1.035 !important;
   font-variant-numeric: tabular-nums;
 }
 .belge-urun-tablo .belge-para-sayi--buyuk,
@@ -1198,7 +1198,7 @@
 .belge-urun-tablo .belge-para-birim,
 .belge-urun-tablo .belge-td-birim {
   font-size: 9.6px !important;        /* 8px -> +%20 */
-  line-height: 1.1 !important;
+  line-height: 0.99 !important;
 }
 .belge-urun-tablo .belge-td-prim,
 .belge-urun-tablo .belge-td-prim-tek {
@@ -1229,7 +1229,7 @@
 .belge-urun-tablo .belge-td-prim,
 .belge-urun-tablo .belge-td-prim-tek {
   font-size: 14px !important;
-  line-height: 1.12 !important;
+  line-height: 1.008 !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1286,7 +1286,7 @@
 }
 .belge-urun-tablo tbody td:nth-child(6) .rozet-net .belge-net-tl {
   font-size: 9px !important;
-  line-height: 1.1 !important;
+  line-height: 0.99 !important;
   opacity: .96 !important;
 }
 /* TESLİMAT ADRESİ VURGUSU (23.11.2026): teslimat mevcutsa başlık ve adres kırmızı çerçeve. */
@@ -1480,16 +1480,16 @@
 #belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-urun-tablo tbody td:nth-child(5) .belge-isk-metin{
   display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
   gap:0!important;width:100%!important;margin:0!important;padding:0!important;text-align:center!important;
-  line-height:1.05!important;background:transparent!important;border:0!important;border-radius:0!important;
+  line-height:0.945!important;background:transparent!important;border:0!important;border-radius:0!important;
 }
 #belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-urun-tablo tbody td:nth-child(5) .belge-para-sayi,
 #belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-urun-tablo tbody td:nth-child(5) .belge-rakam-sayi{
-  display:block!important;line-height:1.15!important;font-size:16px!important;font-weight:800!important;
+  display:block!important;line-height:1.035!important;font-size:16px!important;font-weight:800!important;
   margin:0!important;padding:0!important;height:auto!important;min-height:0!important;text-align:center!important;
   white-space:nowrap!important;font-variant-numeric:tabular-nums!important;
 }
 #belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-urun-tablo tbody td:nth-child(5) .belge-para-birim{
-  display:block!important;line-height:1.05!important;font-size:10px!important;font-weight:800!important;
+  display:block!important;line-height:0.945!important;font-size:10px!important;font-weight:800!important;
   margin:0!important;padding:0!important;height:auto!important;min-height:0!important;text-align:center!important;white-space:nowrap!important;
 }
 
@@ -1584,8 +1584,8 @@
 .belge-urun-tablo--basit thead th:nth-child(3){background:#07852e!important;color:#fff!important;}
 
 /* 26.11.2026 — Abdullah onayı: NOT paneli ortak düzeltme; sarı zemin korunur, kırmızı çerçeve, NOT etiketi hemen yanında, metin doğal satır kırılımıyla paneli büyütür. */
-.belge-not-cerceve{border:1.5px solid #d62828!important;background:#faeeda!important;border-radius:14px!important;padding:8px 10px!important;margin:6px 0 8px!important;box-sizing:border-box!important;width:100%!important;}
-.belge-not-cerceve .belge-not-satir{display:flex!important;flex-flow:row wrap!important;align-items:flex-start!important;gap:4px!important;width:100%!important;box-sizing:border-box!important;}
+.belge-not-cerceve{border:1.5px solid #d62828!important;background:#faeeda!important;border-radius:14px!important;padding:7.2px 10px!important;margin:5.4px 0 7.2px!important;box-sizing:border-box!important;width:100%!important;}
+.belge-not-cerceve .belge-not-satir{display:flex!important;flex-flow:row wrap!important;align-items:flex-start!important;gap:3.6px 4px!important;width:100%!important;box-sizing:border-box!important;}
 .belge-not-cerceve .belge-not-etiket{display:inline-flex!important;flex:0 0 auto!important;margin:0!important;padding:0!important;white-space:nowrap!important;}
 .belge-not-cerceve .belge-not-metin{display:block!important;flex:1 1 0%!important;min-width:0!important;margin:0!important;padding:0!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;}
 /* BEDELSİZ etiketi TOPLAM hücresinin yatay ve dikey merkezinde. */
@@ -1607,4 +1607,4 @@
 /* NET BAŞLIĞI ALT ETİKETİ (03.12.2026, Abdullah onayı — mockup 17, Öneri B): NET'in altında, NET puntosunun %60'ı kadar "BİRİM FİYAT" —
    müşteri NET rakamının birim fiyat olduğunu anlasın. Tüm tablolarda (Son İşlemler, Ürün Bul, Sepet, Hesapla, Gönder, Mail/WhatsApp önizleme ve PNG)
    tek kaynaktan (hareket-tablo.js urunTablosuHtml) gelir; punto em ile başlığa bağlıdır. */
-.belge-urun-tablo thead th .belge-net-alt{display:block;font-size:.6em;font-weight:800;line-height:1.1;margin-top:2px;letter-spacing:-.1px;white-space:nowrap;color:#fff}
+.belge-urun-tablo thead th .belge-net-alt{display:block;font-size:.6em;font-weight:800;line-height:0.99;margin-top:1.8px;letter-spacing:-.1px;white-space:nowrap;color:#fff}

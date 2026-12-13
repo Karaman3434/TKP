@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.13.12.26-00:42.1857
+  islem-liste.js — TKP.13.12.26-10:23.1858
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -252,14 +252,14 @@ var IslemListesi = (function(){
     window.location.href = "belge-onizleme.html";
   }
   var POP_CSS = [
-    "tasarim-sistemi.css?v=TKP.12.12.26-21:03.1853",
-    "belge-style.css?v=TKP.12.12.26-21:03.1853",
-    "islem-tablosu.css?v=TKP.12.12.26-21:03.1853",
-    "belge-onizleme-style-v2.css?v=TKP.12.12.26-21:03.1853CARI-REF-02",
-    "belge-sayisal-hucre-ortak.css?v=TKP.12.12.26-21:03.1853",
-    "belge-urun-kart.css?v=TKP.13.12.26-00:42.1857",
-    "islem-formu-ortak-style.css?v=TKP.12.12.26-21:03.1853",
-    "onayli-panel-standardi.css?v=TKP.12.12.26-21:03.1853"
+    "tasarim-sistemi.css?v=TKP.13.12.26-10:23.1858",
+    "belge-style.css?v=TKP.13.12.26-10:23.1858",
+    "islem-tablosu.css?v=TKP.13.12.26-10:23.1858",
+    "belge-onizleme-style-v2.css?v=TKP.13.12.26-10:23.1858CARI-REF-02",
+    "belge-sayisal-hucre-ortak.css?v=TKP.13.12.26-10:23.1858",
+    "belge-urun-kart.css?v=TKP.13.12.26-10:23.1858",
+    "islem-formu-ortak-style.css?v=TKP.13.12.26-10:23.1858",
+    "onayli-panel-standardi.css?v=TKP.13.12.26-10:23.1858"
   ];
   var ustHtmlUret = null;   // listedeki gün şeridi + müşteri satırını tek kayıt için aynı kodla üretir (ciz() doldurur)
   var pencereKatmanEklendi = false;
@@ -341,16 +341,16 @@ var IslemListesi = (function(){
   var ILPOP_KENDI_CSS =
     ".il-pop-kap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box;}"
     + ".il-pop{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:6px;box-sizing:border-box;font-family:inherit;}"
-    + ".il-pop .belge-kart--urun-cerceveli{margin:0 0 6px;}"
+    + ".il-pop .belge-kart--urun-cerceveli{margin:0 0 5.4px;}"
     // 04.12.2026 (Abdullah onayı): genel toplam kutusu içeriğe göre sıkı (alt boşluk yok), Ayrıntılar tuşu tamamen turuncu
     + ".il-pop .belge-gt-kutu{min-height:0 !important;margin-bottom:0 !important;}"
-    + ".il-pop .belge-gt-satir{padding:3px 6px !important;}"
-    + ".il-pop .belge-gt-prim-ic,.il-pop .belge-gt-kur-ic{padding:4px 6px !important;}"
+    + ".il-pop .belge-gt-satir{padding:2.7px 6px !important;}"
+    + ".il-pop .belge-gt-prim-ic,.il-pop .belge-gt-kur-ic{padding:3.6px 6px !important;}"
     + ".il-pop-btn{display:block;width:100%;margin:8px 0 0 !important;padding:12px;border:0;border-radius:12px;cursor:pointer;background:#e8791d !important;color:#fff;font-size:16px;font-weight:900;font-family:inherit;-webkit-tap-highlight-color:transparent;}"
     // 07.12.2026: dar ekranda (≤380px) GENEL TOPLAM tutarları kutudan taşmasın
     + "@media (max-width:380px){.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-euro2{font-size:16px !important;}.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-tl2,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-kdv2{font-size:11.5px !important;}"
     + ".il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-etiket2{font-size:10px !important;}.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-kur-deger,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-prim-deger{font-size:11px !important;}.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-kur-etiket,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-prim-etiket{font-size:9px !important;}"
-    + ".il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-satir,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-grup2{gap:4px !important;}.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-prim-ic,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-kur-ic{padding:4px 5px !important;}}"
+    + ".il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-satir,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-grup2{gap:4px !important;}.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-prim-ic,.il-pop-kap.belge-onizleme-sayfa .il-pop .belge-gt-kur-ic{padding:3.6px 5px !important;}}"
     + ".il-pop-bos{margin:10px;padding:14px;text-align:center;font-size:13px;font-weight:700;color:#667;border:2px dashed #cfd8e6;border-radius:10px;}";
 
   var FILTRE_IKONU = "<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 5h18l-7 8.5V20l-4-2v-4.5z'/></svg>";

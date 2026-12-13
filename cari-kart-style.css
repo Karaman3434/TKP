@@ -1,4 +1,4 @@
-/* cari-kart-style.css — TKP.12.12.26-21:03.1853 */
+/* cari-kart-style.css — TKP.13.12.26-10:23.1858 */
 .cari-baslik-serit {
   background: #073b70;
   color: #ffffff;
@@ -211,7 +211,7 @@
 .belge-adres-yetkili-cerceve {
   border: 1.5px solid #073B70;
   border-radius: 12px;
-  padding: 2px 10px 8px;
+  padding: 1.8px 10px 7.2px;
   margin-bottom: 1mm;
 }
 .belge-adres-yetkili-cerceve .ck-blok:last-child { margin-bottom: 0; border-bottom: none; }
@@ -800,18 +800,18 @@
 .belge-not-cerceve {
   border: 1.5px solid #073B70;
   border-radius: 12px;
-  padding: 2px 10px 8px;
+  padding: 1.8px 10px 7.2px;
   margin-bottom: 1mm;
 }
 .belge-not-cerceve .ck-blok-etiket { margin-top: 0; }
 .belge-not-cerceve .ck-blok { margin-bottom: 0; border-bottom: none; }
 
 /* 24.11.2026 — NOT paneli: kompakt, dinamik satır ve kırmızı etiket */
-.belge-not-cerceve{padding:3px 8px!important;margin:4px 0 6px!important;}
-.belge-not-satir{display:flex;align-items:flex-start;gap:7px;padding:0;margin:0;}
-.belge-not-satir+.belge-not-satir{margin-top:3px;}
-.belge-not-etiket{flex:0 0 auto;color:#d62828;font-weight:900;font-size:12px;line-height:1.4;}
-.belge-not-metin{flex:1;min-width:0;font-size:12px;line-height:1.4;color:#1a2a3a;white-space:pre-line;overflow-wrap:anywhere;}
+.belge-not-cerceve{padding:2.7px 8px!important;margin:3.6px 0 5.4px!important;}
+.belge-not-satir{display:flex;align-items:flex-start;gap:6.3px 7px;padding:0;margin:0;}
+.belge-not-satir+.belge-not-satir{margin-top:2.7px;}
+.belge-not-etiket{flex:0 0 auto;color:#d62828;font-weight:900;font-size:12px;line-height:1.26;}
+.belge-not-metin{flex:1;min-width:0;font-size:12px;line-height:1.26;color:#1a2a3a;white-space:pre-line;overflow-wrap:anywhere;}
 
 /* ============================================================================================================
    CARİ KART PENCERESİ (02.12.2026, Abdullah'ın fotoğraflı tasarımı) — sınıflar .ckp-* (eski .ck-* kuralları kullanılmıyor)

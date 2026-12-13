@@ -1,4 +1,4 @@
-/* tasarim-sistemi.css — TKP.12.12.26-21:03.1853
+/* tasarim-sistemi.css — TKP.13.12.26-10:23.1858
    =====================================================================
    TABLO TASARIMI — TEK KONTROL NOKTASI (02.11.2026, Abdullah onayı)
    Programdaki tüm tabloların renk / çizgi / yazı boyu / iç boşluk değerleri
@@ -356,20 +356,13 @@
 
 
 /* ABDULLAH ONAYI — tüm sayfalarda müşteri adı 26px standardı. */
-.musteri-serit .ms-ad,
-.sepet-cari-bilgi-ad,
-.musteri-ozet-ad,
-.belge-musteri-ad,
-.cari-ad,
-.ck-isim-satir,
-.belge-onizleme-sayfa .ck-isim-satir,
-.sr-firma-h,
-#islemlerListesi .sr-firma-h,
-#ayDetayListesi .sr-firma-h,
-#slListe .sr-firma-h,
-#ksListe .sr-firma-h {
+.musteri-serit .ms-ad,.sepet-cari-bilgi-ad,.musteri-ozet-ad,.cari-ad,.ck-isim-satir,.belge-onizleme-sayfa .ck-isim-satir,.sr-firma-h,#islemlerListesi .sr-firma-h,#ayDetayListesi .sr-firma-h,#slListe .sr-firma-h,#ksListe .sr-firma-h{
   font-size: 26px !important;
   line-height: 1 !important;
+}
+.belge-musteri-ad{
+  font-size: 26px !important;
+  line-height: 0.9 !important;
 }
 
 
@@ -418,19 +411,14 @@ body:has(.vt-grup) .vt-ad,
 .sepet-tablo .belge-td-urun-kod,
 .sepet-tablo .belge-td-urun-kod *,
 .sepet-tablo .belge-td-kod { font-size:11px !important; }
-.sepet-tablo .belge-para-sayi,
-.sepet-tablo .belge-td-sayi,
-.sepet-tablo .belge-para-sayi--buyuk,
-.sepet-tablo .belge-td-sayi--buyuk,
-.sepet-tablo .belge-td-adet,
-.sepet-tablo .belge-td-fiyat,
-.sepet-tablo .belge-td-isk,
-.sepet-tablo .belge-td-net,
-.sepet-tablo .belge-td-toplam,
-.sepet-tablo .sepet-net-deger,
-.data-table .tablo-fiyat {
+.sepet-tablo .sepet-net-deger,.data-table .tablo-fiyat{
  font-size:14px !important;
  line-height:1.12 !important;
+ font-variant-numeric:tabular-nums;
+}
+.sepet-tablo .belge-para-sayi,.sepet-tablo .belge-td-sayi,.sepet-tablo .belge-para-sayi--buyuk,.sepet-tablo .belge-td-sayi--buyuk,.sepet-tablo .belge-td-adet,.sepet-tablo .belge-td-fiyat,.sepet-tablo .belge-td-isk,.sepet-tablo .belge-td-net,.sepet-tablo .belge-td-toplam{
+ font-size:14px !important;
+ line-height:1.008 !important;
  font-variant-numeric:tabular-nums;
 }
 
