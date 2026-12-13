@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.12.12.26-20:47.1852
+  cart-render.js — TKP.13.12.26-19:21.1859
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -885,7 +885,7 @@ function kurElleSorVeDevamEt(devamFn){
       if(!basarili){
         hataGoster("⚠️ Kur bu cihazda kaydedildi ama merkez sunucuya yazılamadı (bağlantı sorunu olabilir) — diğer cihazlar henüz bu kuru görmeyebilir.");
       }
-    }, false, kayitSecenekleri);
+    });
   }catch(e){
     hataGoster("Kur kaydedilemedi: " + e.message);
     return;
