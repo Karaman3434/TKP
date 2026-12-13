@@ -1,4 +1,4 @@
-/* sesli-siparis.js — TKP.13.12.26-19:21.1859 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.js — TKP.13.12.26-20:20.1860 (YENİ DOSYA, 13.12.2026)
   ============================================================
   SESLİ SİPARİŞ (13.12.2026, Abdullah onayı — 5 ekranlı tasarım):
     1) Ana Sayfa'da kırmızı "SESLİ SİPARİŞ" tuşu → cart.html açılır, panel kendiliğinden gelir.
@@ -13,7 +13,6 @@
 */
 var SesliSiparis = (function(){
 
-  var BASLAT_KEY = "weiconv2_sesli_baslat";
   var MIK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg>';
   var HOP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
@@ -219,6 +218,7 @@ var SesliSiparis = (function(){
   function sustur(){ try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){} }
 
   function dinlemeyiDurdur(){
+    if(sessizlikZaman){ clearTimeout(sessizlikZaman); sessizlikZaman = null; }
     if(tanima){ try{ tanima.onend = null; tanima.onresult = null; tanima.onerror = null; tanima.abort(); }catch(e){} }
     tanima = null; dinliyor = false;
   }
@@ -265,77 +265,157 @@ var SesliSiparis = (function(){
     document.documentElement.classList.remove("ss-acik");
   }
 
-  function goster(html){
+  // orta = true → ekranın ortasında büyük popup (Dinliyorum); değilse alttan açılan panel.
+  function goster(html, orta){
     kokHazirla();
-    kok.innerHTML = '<div class="ss-alt" role="dialog" aria-modal="true"><div class="ss-tutac"></div>' + html + '</div>';
+    kok.className = "ss-ortu" + (orta ? " ss-ortu--orta" : "");
+    kok.innerHTML = orta
+      ? '<div class="ss-pop" role="dialog" aria-modal="true">' + html + '</div>'
+      : '<div class="ss-alt" role="dialog" aria-modal="true"><div class="ss-tutac"></div>' + html + '</div>';
     kok.hidden = false;
     document.documentElement.classList.add("ss-acik");
   }
 
-  // ---- 3) DİNLİYORUM ----
-  function dinleEkrani(baslangicMetni, kendiliginden){
+  // ---- 3) DİNLİYORUM — ortada büyük popup (13.12.2026, Abdullah onayı "A") ----
+  // Konuşulanlar alt alta (her söz ayrı numaralı satır) yazılır; 2 saniye sessizlikte
+  // kendiliğinden işleme geçilir. duzenle = true → satırlar elle düzeltilebilir yazı kutusunda.
+  var SESSIZLIK_MS = 2000;
+  var satirlar = [], gecici = "", sessizlikZaman = null;
+
+  function dinleEkrani(baslangicMetni, kendiliginden, duzenle){
     dinlemeyiDurdur(); sustur();
     var destek = !!TanimaSinifi;
+    if(!destek) duzenle = true;
+    satirlar = String(baslangicMetni || "").split(/\s*,\s*|\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    gecici = "";
     goster(
-      '<div class="ss-baslik">🎤 SESLİ SİPARİŞ<span class="ss-rozet" id="ssKayitRozet" hidden>● KAYIT</span></div>'
-      + '<div class="ss-dinle">'
-      +   '<button type="button" class="ss-halka" id="ssMikBtn" aria-label="Dinlemeyi başlat / durdur"><span class="ss-halka2"><span class="ss-mbuyuk">' + MIK_SVG + '</span></span></button>'
-      +   '<div class="ss-dalga" id="ssDalga" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'
-      +   '<div class="ss-dlab" id="ssDurum">' + (destek ? "Başlamak için mikrofona dokunun" : "Klavyedeki 🎤 ile söyleyin") + '</div>'
+      '<div class="ss-baslik ss-baslik--pop">🎤 SESLİ SİPARİŞ<span class="ss-rozet" id="ssKayitRozet" hidden>● KAYIT</span></div>'
+      + '<div class="ss-pp-ust">'
+      +   '<button type="button" class="ss-pp-mik" id="ssMikBtn" aria-label="Dinlemeyi başlat / durdur"><span>' + MIK_SVG + '</span></button>'
+      +   '<div class="ss-pp-durum"><b id="ssDurum"></b><small id="ssAlt"></small>'
+      +   '<div class="ss-dalga" id="ssDalga" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'
       + '</div>'
-      + '<div class="ss-kutu"><div class="ss-et">DUYULAN</div>'
-      +   '<textarea class="ss-canli" id="ssMetin" rows="3" placeholder="Örnek: Deneme firması, sipariş, 100 adet genel temizleyici, yüzde 50 iskonto">' + esc(baslangicMetni || "") + '</textarea></div>'
-      + '<div class="ss-ipucu">Söyleyebilecekleriniz: <b>firma adı</b> · <b>sipariş / teklif / proforma / numune</b> · <b>ürün + adet</b> · <b>yüzde … iskonto</b>.'
-      +   (destek ? ' Sustuğunuzda kendiliğinden durur.' : ' Bu cihazda ses tanıma yok; klavyedeki mikrofonla yazdırabilirsiniz.') + '</div>'
-      + '<div class="ss-tuslar"><button type="button" class="ss-t ss-t--gri" id="ssVazgec">Vazgeç</button><button type="button" class="ss-t ss-t--yesil" id="ssBitir">■ Bitir</button></div>'
+      + '<div class="ss-pp-liste"><div class="ss-et">KONUŞULANLAR</div>'
+      +   (duzenle
+          ? '<textarea class="ss-canli" id="ssMetin" rows="6" placeholder="Her bilgiyi ayrı satıra yazın ya da klavyedeki 🎤 ile söyleyin. Örnek:&#10;Deneme firması&#10;Sipariş&#10;100 adet genel temizleyici&#10;Yüzde 50 iskonto">' + esc(satirlar.join("\n")) + '</textarea>'
+          : '<div class="ss-pp-satirlar" id="ssSatirlar"></div>')
+      + '</div>'
+      + (duzenle
+          ? '<div class="ss-pp-not ss-pp-not--mavi"><b>✎</b><span>Düzeltip <u>Bitir</u>’e basın.' + (destek ? ' Mikrofona dokunursanız eklemeye devam eder.' : ' Bu cihazda ses tanıma yok; klavyedeki mikrofonla yazdırabilirsiniz.') + '</span></div>'
+          : '<div class="ss-pp-not"><b>⏱</b><span>Konuşma bitince (2 saniye sessizlik) <u>otomatik</u> işleme başlar — tuşa basmanız gerekmez.</span></div>')
+      + '<div class="ss-tuslar ss-tuslar--pop"><button type="button" class="ss-t ss-t--gri" id="ssVazgec">Vazgeç</button><button type="button" class="ss-t ss-t--yesil" id="ssBitir">■ Bitir</button></div>',
+      true
     );
-    var metin = document.getElementById("ssMetin");
+    satirlariCiz();
+    dinlemeGorunumu(false);
     document.getElementById("ssVazgec").onclick = kapat;
-    document.getElementById("ssBitir").onclick = function(){ dinlemeyiDurdur(); anlaVeGoster(metin.value); };
-    document.getElementById("ssMikBtn").onclick = function(){ if(dinliyor) { dinlemeyiDurdur(); dinlemeGorunumu(false); } else dinlemeyeBasla(); };
-    if(!destek){ setTimeout(function(){ try{ metin.focus(); }catch(e){} }, 150); return; }
+    document.getElementById("ssBitir").onclick = function(){ bitir(); };
+    document.getElementById("ssMikBtn").onclick = function(){
+      if(!destek) return;
+      if(dinliyor){ dinlemeyiDurdur(); dinlemeGorunumu(false); } else dinlemeyeBasla();
+    };
+    if(duzenle){
+      var ta = document.getElementById("ssMetin");
+      if(!destek) setTimeout(function(){ try{ ta.focus(); }catch(e){} }, 150);
+      if(destek && kendiliginden) dinlemeyeBasla();
+      return;
+    }
     if(kendiliginden) dinlemeyeBasla();
   }
 
+  function metniAl(){
+    var ta = document.getElementById("ssMetin");
+    var l = ta ? ta.value.split(/\n+/) : satirlar.concat(gecici ? [gecici] : []);
+    return l.map(function(x){ return x.trim(); }).filter(Boolean).join(", ");
+  }
+
+  function satirlariCiz(){
+    var ta = document.getElementById("ssMetin");
+    if(ta){
+      // Düzenleme kutusunda: dinlenen yeni satırlar kutunun sonuna eklenir.
+      ta.value = satirlar.join("\n") + (gecici ? (satirlar.length ? "\n" : "") + gecici : "");
+      return;
+    }
+    var k = document.getElementById("ssSatirlar");
+    if(!k) return;
+    var h = satirlar.map(function(t, i){ return '<div class="ss-pp-sat"><i>' + (i + 1) + '</i><span>' + esc(t) + '</span></div>'; }).join("");
+    if(gecici) h += '<div class="ss-pp-sat ss-pp-sat--canli"><i>' + (satirlar.length + 1) + '</i><span>' + esc(gecici) + '…</span></div>';
+    if(!h) h = '<div class="ss-pp-bos">Örnek: “Deneme firması, sipariş, 100 adet genel temizleyici, yüzde 50 iskonto”</div>';
+    k.innerHTML = h;
+    k.scrollTop = k.scrollHeight;
+  }
+
   function dinlemeGorunumu(acik, mesaj){
-    var r = document.getElementById("ssKayitRozet"), d = document.getElementById("ssDalga"), s = document.getElementById("ssDurum");
+    var r = document.getElementById("ssKayitRozet"), d = document.getElementById("ssDalga");
+    var s = document.getElementById("ssDurum"), a = document.getElementById("ssAlt");
     var m = document.getElementById("ssMikBtn");
     if(r) r.hidden = !acik;
     if(d) d.hidden = !acik;
-    if(m) m.classList.toggle("ss-halka--canli", !!acik);
-    if(s) s.textContent = mesaj || (acik ? "Dinliyorum…" : "Başlamak için mikrofona dokunun");
+    if(m) m.classList.toggle("ss-pp-mik--canli", !!acik);
+    if(s) s.textContent = acik ? "Dinliyorum…" : (TanimaSinifi ? "Mikrofona dokunun" : "Klavyeyle söyleyin");
+    if(a) a.textContent = mesaj || (acik ? "Konuşun; her söylediğiniz alt alta yazılır" : (TanimaSinifi ? "Dokununca dinlemeye başlar" : "Klavyedeki 🎤 ile yazdırabilirsiniz"));
+  }
+
+  function sessizlikKur(){
+    if(sessizlikZaman) clearTimeout(sessizlikZaman);
+    sessizlikZaman = null;
+    if(!satirlar.length && !gecici) return;
+    sessizlikZaman = setTimeout(function(){ sessizlikZaman = null; if(dinliyor) bitir(); }, SESSIZLIK_MS);
+  }
+
+  function bitir(){
+    if(sessizlikZaman){ clearTimeout(sessizlikZaman); sessizlikZaman = null; }
+    var ta = document.getElementById("ssMetin");
+    if(!ta && gecici){ satirlar.push(gecici); gecici = ""; }
+    var metin = metniAl();
+    dinlemeyiDurdur();
+    if(!metin){ dinlemeGorunumu(false, "Bir şey duyulmadı — mikrofona dokunup tekrar söyleyin"); return; }
+    sonMetinIsle(metin);
+  }
+
+  function satirEkle(t){
+    t = String(t || "").trim();
+    if(!t) return;
+    var son = satirlar[satirlar.length - 1];
+    // Bazı Android sürümleri aynı sözü büyüyerek tekrar "kesin" verir — öncekini genişlet.
+    if(son && katla(t).indexOf(katla(son)) === 0) satirlar[satirlar.length - 1] = t;
+    else if(son !== t) satirlar.push(t);
   }
 
   function dinlemeyeBasla(){
-    var metin = document.getElementById("ssMetin");
-    if(!TanimaSinifi || !metin) return;
+    if(!TanimaSinifi) return;
     dinlemeyiDurdur(); sustur();
-    var onceki = metin.value ? metin.value.replace(/\s+$/, "") + " " : "";
-    var sonMetin = "";
+    var ta = document.getElementById("ssMetin");
+    if(ta) satirlar = ta.value.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    gecici = "";
     try{
       var r = new TanimaSinifi();
-      r.lang = "tr-TR"; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+      r.lang = "tr-TR"; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
       r.onresult = function(ev){
-        var kesin = "", gecici = "";
-        for(var i = 0; i < ev.results.length; i++){
-          if(ev.results[i].isFinal) kesin += ev.results[i][0].transcript;
-          else gecici += ev.results[i][0].transcript;
+        var g = "";
+        for(var i = ev.resultIndex; i < ev.results.length; i++){
+          var t = ev.results[i][0].transcript;
+          if(ev.results[i].isFinal) satirEkle(t);
+          else g += t;
         }
-        sonMetin = (kesin + gecici).trim();
-        metin.value = onceki + sonMetin;
+        gecici = g.trim();
+        satirlariCiz();
+        sessizlikKur();
       };
       r.onerror = function(ev){
         var hata = ev && ev.error;
+        if(hata === "no-speech" && (satirlar.length || gecici)) return;   // söylenen var: onend işler
         dinlemeyiDurdur();
         dinlemeGorunumu(false, hata === "not-allowed" || hata === "service-not-allowed"
           ? "Mikrofon izni yok — klavyedeki 🎤 ile söyleyin"
-          : (hata === "no-speech" ? "Ses duyulmadı — tekrar dokunun" : "Başlamak için mikrofona dokunun"));
+          : (hata === "no-speech" ? "Ses duyulmadı — mikrofona dokunup tekrar söyleyin" : "Dinleme durdu — mikrofona dokunun"));
       };
       r.onend = function(){
+        // Tarayıcı dinlemeyi kendisi bitirdi (uzun sessizlik / süre): söylenen varsa işle.
         var vardi = dinliyor;
         tanima = null; dinliyor = false;
-        dinlemeGorunumu(false);
-        if(vardi && sonMetin) anlaVeGoster(metin.value);
+        if(vardi && (satirlar.length || gecici)) bitir();
+        else dinlemeGorunumu(false);
       };
       tanima = r; dinliyor = true;
       r.start();
@@ -346,6 +426,18 @@ var SesliSiparis = (function(){
     }
   }
 
+  // Ana Sayfa'da ürün listesi yüklü değil: söylenen metin Sepet'e taşınır, orada işlenir.
+  var METIN_KEY = "weiconv2_sesli_metin";
+  function sonMetinIsle(metin){
+    if(typeof ProductData !== "undefined" && typeof CartData !== "undefined" && document.getElementById("uaAramaBolumu")){
+      anlaVeGoster(metin);
+      return;
+    }
+    try{ localStorage.setItem(METIN_KEY, JSON.stringify({t: metin, z: Date.now()})); }catch(e){}
+    goster('<div class="ss-baslik ss-baslik--pop">🎤 SESLİ SİPARİŞ</div><div class="ss-bekle">Sepet açılıyor…</div>', true);
+    window.location.href = "cart.html";
+  }
+
   // ---- Veriler hazır mı? (katalog ve cari listesi Firebase'den gelir) ----
   function verilerHazir(){
     var u = (typeof ProductData !== "undefined" && ProductData.katalogUzunluk) ? ProductData.katalogUzunluk() : 0;
@@ -354,7 +446,7 @@ var SesliSiparis = (function(){
 
   function anlaVeGoster(metin){
     metin = String(metin || "").trim();
-    if(!metin){ dinleEkrani("", false); return; }
+    if(!metin){ dinleEkrani("", false, true); return; }
     if(!verilerHazir()){
       goster('<div class="ss-baslik">🎤 SESLİ SİPARİŞ</div><div class="ss-bekle">Ürün listesi yükleniyor…</div>');
       var denendi = 0;
@@ -452,7 +544,7 @@ var SesliSiparis = (function(){
       + '<button type="button" class="ss-t ss-t--yesil ss-t--genis" id="ssGec"' + (hazir ? '' : ' disabled') + '>Önizlemeye Geç ›</button></div>'
     );
     document.getElementById("ssTekrar").onclick = function(){ dinleEkrani("", true); };
-    document.getElementById("ssDuzelt").onclick = function(){ dinleEkrani(D.metin, false); };
+    document.getElementById("ssDuzelt").onclick = function(){ dinleEkrani(D.metin, false, true); };
     document.getElementById("ssGec").onclick = function(){ if(!this.disabled) onizlemeyeGec(); };
     var fs = document.getElementById("ssFirmaSec");
     if(fs) fs.onclick = function(){ if(D.firmaAdaylar.length > 1) firmaHangisi(); };
@@ -619,10 +711,7 @@ var SesliSiparis = (function(){
   function anaSayfaBagla(){
     var t = document.getElementById("ssAnaTus");
     if(!t) return;
-    t.onclick = function(){
-      try{ localStorage.setItem(BASLAT_KEY, String(Date.now())); }catch(e){}
-      window.location.href = "cart.html";
-    };
+    t.onclick = function(){ dinleEkrani("", true); };
   }
 
   function sepetBagla(){
@@ -634,12 +723,11 @@ var SesliSiparis = (function(){
     b.innerHTML = MIK_SVG;
     b.onclick = function(){ dinleEkrani("", true); };
     satir.insertBefore(b, satir.firstChild);
-    var bas = 0;
-    try{ bas = parseInt(localStorage.getItem(BASLAT_KEY), 10) || 0; localStorage.removeItem(BASLAT_KEY); }catch(e){}
-    if(bas && Date.now() - bas < 60000){
-      // Sayfa açılışında kullanıcı dokunuşu olmadığından bazı telefonlar mikrofonu başlatmaz:
-      // panel "mikrofona dokunun" durumunda açılır; destekleyen cihazda dinleme hemen başlar.
-      setTimeout(function(){ dinleEkrani("", true); }, 300);
+    // Ana Sayfa'da söylenen metin: Sepet açılınca işlenir (2 dakikadan eskiyse yok sayılır).
+    var k = null;
+    try{ k = JSON.parse(localStorage.getItem(METIN_KEY) || "null"); localStorage.removeItem(METIN_KEY); }catch(e){}
+    if(k && k.t && Date.now() - (k.z || 0) < 120000){
+      setTimeout(function(){ anlaVeGoster(k.t); }, 300);
     }
   }
 
