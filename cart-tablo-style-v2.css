@@ -1,5 +1,5 @@
 /*
-  cart-tablo-style-v2.css — TKP.12.12.26-21:03.1853
+  cart-tablo-style-v2.css — TKP.13.12.26-10:23.1858
   ================================================================
   Belge Önizleme'de onaylanan tasarım dili (açık gri zemin + türün
   rengi SADECE kendi rozetinde) Sepet/Hesapla tablosuna taşındı
@@ -202,14 +202,14 @@ body.cart-sayfa .cart-tarih-paneli {
 body.cart-sayfa .cart-islem-hareket-host .belge-belge-baslik-serit,
 body.cart-sayfa .cart-islem-hareket-host .belge-belge-baslik-serit--mavi {
   box-sizing: border-box !important;
-  min-height: 40px !important;
-  padding: 4px 12px !important;
+  min-height: 36px !important;
+  padding: 3.6px 12px !important;
   margin: 1mm 0 !important;
   border-radius: 12px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 8px !important;
+  gap: 7.2px 8px !important;
 }
 
 /* 2) Cari adı + il/ilçe paneli */

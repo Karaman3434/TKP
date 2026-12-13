@@ -1,4 +1,4 @@
-/* islem-formu-ortak-style.css — TKP.12.12.26-21:03.1853 */
+/* islem-formu-ortak-style.css — TKP.13.12.26-10:23.1858 */
 /* islem-formu-ortak-style.css — Ortak işlem formu tasarım katmanı (Aşama 1)
    Yalnızca belge-onizleme-sayfa kapsamındadır. İş mantığı ve veri akışına dokunmaz.
    Bu aşamada token altyapısı kurulur; görünüm değişiklikleri kontrollü olarak sonraki adımlarda yapılır. */
@@ -136,30 +136,30 @@
 
 /* İşlem başlık paneli */
 .belge-onizleme-sayfa .belge-belge-baslik-serit--mavi {
-  min-height: var(--islem-formu-baslik-yukseklik);
+  min-height: calc(var(--islem-formu-baslik-yukseklik) * 0.9);
   box-sizing: border-box;
 }
 
 /* Müşteri başlığı: referans 56 px, içerik taşarsa güvenli büyüme */
 .belge-onizleme-sayfa .belge-musteri-baslik {
-  min-height: var(--islem-formu-musteri-yukseklik);
+  min-height: calc(var(--islem-formu-musteri-yukseklik) * 0.9);
   box-sizing: border-box;
 }
 
 /* Vade / fatura / kargo satırı */
 .belge-onizleme-sayfa .belge-kosul-grid {
-  min-height: var(--islem-formu-bilgi-yukseklik);
+  min-height: calc(var(--islem-formu-bilgi-yukseklik) * 0.9);
   box-sizing: border-box;
   align-items: stretch;
 }
 .belge-onizleme-sayfa .belge-kosul-alan {
-  min-height: var(--islem-formu-bilgi-yukseklik);
+  min-height: calc(var(--islem-formu-bilgi-yukseklik) * 0.9);
   box-sizing: border-box;
 }
 
 /* Cari adres ve yetkili paneli: 128 px adres alanı içerik nedeniyle gerektiğinde büyüyebilir. */
 .belge-onizleme-sayfa .belge-adres-yetkili-cerceve {
-  min-height: calc(var(--islem-formu-adres-yukseklik) + var(--islem-formu-yetkili-yukseklik));
+  min-height: calc(calc(var(--islem-formu-adres-yukseklik) + var(--islem-formu-yetkili-yukseklik)) * 0.9);
   box-sizing: border-box;
 }
 
@@ -183,7 +183,7 @@
 
 /* Genel toplam paneli: 88 px taban; içerik taşması kesilmez. */
 .belge-onizleme-sayfa .belge-gt-kutu {
-  min-height: var(--islem-formu-toplam-yukseklik);
+  min-height: calc(var(--islem-formu-toplam-yukseklik) * 0.9);
   box-sizing: border-box;
 }
 
@@ -289,7 +289,7 @@ body.gonder-sayfa .belge-urun-tablo tbody tr { min-height:var(--islem-formu-tabl
 body.gonder-sayfa .belge-urun-tablo tbody td { box-sizing:border-box;border-color:var(--islem-formu-ayrac)!important; }
 body.gonder-sayfa .belge-urun-tablo tbody td:nth-child(5) .belge-isk-metin { background:var(--urun-isk-bg,#ed394b)!important;color:var(--islem-formu-beyaz)!important; }
 body.gonder-sayfa .belge-urun-tablo tbody td:nth-child(6) .rozet-net { background:#15803d!important;color:var(--islem-formu-beyaz)!important; }
-body.gonder-sayfa .belge-gt-kutu { min-height:var(--islem-formu-toplam-yukseklik);box-sizing:border-box;background:var(--islem-formu-mavi)!important;border-color:var(--islem-formu-mavi)!important; }
+body.gonder-sayfa .belge-gt-kutu { min-height:calc(var(--islem-formu-toplam-yukseklik) * 0.9);box-sizing:border-box;background:var(--islem-formu-mavi)!important;border-color:var(--islem-formu-mavi)!important; }
 body.gonder-sayfa .belge-gt-prim-ic { background:var(--islem-formu-yesil)!important;color:var(--islem-formu-beyaz)!important;box-sizing:border-box; }
 body.gonder-sayfa .belge-gt-kur-ic { color:var(--islem-formu-beyaz)!important;border-color:rgba(255,255,255,.5)!important;box-sizing:border-box; }
 body.gonder-sayfa .belge-gt-etiket2,
@@ -362,11 +362,11 @@ html body[class] .islem-hareket-paneli,
 html body[class] .belge-kart--cari-ust,
 html body[class] .belge-kart--urun-cerceveli,
 html body[class] .belge-gt-kutu,
-html body[class] .belge-not-cerceve{margin-top:0!important;margin-bottom:3.78px!important;}
+html body[class] .belge-not-cerceve{margin-top:0!important;margin-bottom:3.4px!important;}
 html body[class] .belge-gt-kutu + .ozet-satir-3,
-html body[class] .ozet-satir-3.bo-odeme-gunu{margin-top:0!important;margin-bottom:3.78px!important;}
-html body[class] .belge-gt-satir{padding-top:3px!important;padding-bottom:3px!important;}
+html body[class] .ozet-satir-3.bo-odeme-gunu{margin-top:0!important;margin-bottom:3.4px!important;}
+html body[class] .belge-gt-satir{padding-top:2.7px!important;padding-bottom:2.7px!important;}
 html body[class] .belge-gt-kutu{min-height:0!important;}
 /* Sepet/Hesapla sayfası: Tarih paneli ve müşteri şeridi de aynı 1 mm standardında */
-html body[class] .cart-tarih-paneli{margin-bottom:3.78px!important;}
-html body[class] #cariBilgiAlani .cart-cari-kart{margin:0 0 3.78px!important;}
+html body[class] .cart-tarih-paneli{margin-bottom:3.4px!important;}
+html body[class] #cariBilgiAlani .cart-cari-kart{margin:0 0 3.4px!important;}

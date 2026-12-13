@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.13.12.26-00:42.1857
-  (önceki: TKP.13.12.26-00:42.1857)
+  hareket-tablo.js — TKP.13.12.26-10:23.1858
+  (önceki: TKP.13.12.26-10:23.1858)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -83,7 +83,7 @@ var HareketTablo = (function(){
   // kurallar bunu ezemez. Rakam boyutu --rakam-boyut değişkeninden (ekran 13px, ≤380px 12px, PNG 16px;
   // belge-sayisal-hucre-ortak.css), hücre üst çizgisinden 8px, üstten hizalı.
   var RAKAM_BOYUT_STIL = "font-size:var(--rakam-boyut,13px)!important;";
-  var RAKAM_HUCRE_STIL = "vertical-align:top!important;padding-top:8px!important;";
+  var RAKAM_HUCRE_STIL = "vertical-align:top!important;padding-top:7.2px!important;";
   // BEDELSİZ hücreleri (kırmızı çizgiler + "BEDELSİZ" yazısı) hücrenin dikey ortasında durur (03.12.2026, Abdullah onayı).
   var BDL_ORTA_STIL = "vertical-align:middle!important;padding-top:0!important;padding-bottom:0!important;";
 
@@ -183,7 +183,7 @@ var HareketTablo = (function(){
       // olduğu için yalnız ADET | NET € (≈ TL) | TOPLAM €; LİSTE/İSK/PRİM yine hiç üretilmez.
       if(basit){
         var etB = function(t, ik){ return "<span class='bk-et'>" + (ik || "") + t + "</span>"; };
-        var bdlB = "<td class='belge-td-net belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + etB(("NET " + PB_FS()), bkIk("net", "#5b6b7e")) + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:6px 4px 0;'></span></td>";
+        var bdlB = "<td class='belge-td-net belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + etB(("NET " + PB_FS()), bkIk("net", "#5b6b7e")) + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:5.4px 4px 0;'></span></td>";
         return "<tr class='" + (zeminSinifi||"") + "'>"
           + "<td class='belge-td-sira'>" + (i+1) + "</td>"
           + urunHucre
@@ -206,7 +206,7 @@ var HareketTablo = (function(){
       // küçük etiketi (.bk-et) burada; satır içi !important stil YOK (yoksa kart stili ezilemez).
       function et(t, ik){ return "<span class='bk-et'>" + (ik || "") + t + "</span>"; }
       function bdlTd(sinif, t, ik){
-        return "<td class='" + sinif + " belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + et(t, ik ? bkIk(ik, "#5b6b7e") : "") + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:6px 4px 0;'></span></td>";
+        return "<td class='" + sinif + " belge-td-bdl-iptal belge-bdl-beyaz-hucre'>" + et(t, ik ? bkIk(ik, "#5b6b7e") : "") + "<span class='belge-bdl-cizgi' style='display:block;height:2px;background:#d62828;margin:5.4px 4px 0;'></span></td>";
       }
       return "<tr class='" + (zeminSinifi||"") + "'>"
         + "<td class='belge-td-sira'>" + (i+1) + "</td>"
@@ -470,8 +470,8 @@ var HareketTablo = (function(){
   // 13.12.2026 (Abdullah onayı): ürün etiketi %10 büyük (11,5→12,65px); ürünler ortak dış çerçevede (belge-urun-kart.css).
   function urunAyracHtml(tip){
     var a = URUN_AYRAC[tip] || URUN_AYRAC.siparis;
-    return "<div class='urun-ayrac' style='display:flex;align-items:center;gap:8px;margin:10px 4px 6px'>"
-      + "<span style='font-size:12.65px;font-weight:800;letter-spacing:1px;line-height:1.2;white-space:nowrap;color:" + a[1] + "'>" + a[0] + "</span>"
+    return "<div class='urun-ayrac' style='display:flex;align-items:center;gap:8px;margin:9px 4px 5.4px'>"
+      + "<span style='font-size:12.65px;font-weight:800;letter-spacing:1px;line-height:1.08;white-space:nowrap;color:" + a[1] + "'>" + a[0] + "</span>"
       + "<span style='flex:1;height:1px;background:" + a[2] + "'></span></div>";
   }
   function cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, yetkiliListesi, koduGizle, teslimatBossaGizle, bosBlokGizle, ekKosulHtml, islemTablosu, ustKod){

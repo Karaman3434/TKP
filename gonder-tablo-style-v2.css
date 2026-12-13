@@ -1,5 +1,5 @@
 /*
-  gonder-tablo-style-v2.css — TKP.12.12.26-21:03.1853
+  gonder-tablo-style-v2.css — TKP.13.12.26-10:23.1858
   ================================================================
   Belge Önizleme/Sepet'te onaylanan açık gri zemin dili Gönder
   ekranının ürün tablosuna da taşındı (12.10.2026, Abdullah onayı).
@@ -84,7 +84,7 @@ body.gonder-sayfa .belge-belge-baslik-serit--mavi.tip-numune   { color: #8e0e45;
    diye overflow görünür bırakıldı, dikey iç boşluk yok. */
 .gonder-sayfa .belge-form-baslik-etiket {
   font-size: calc(var(--serit-yazi, 14.04px) * 1.2);
-  line-height: 1.15;
+  line-height: 1.035;
   padding: 0;
   overflow: visible;
 }

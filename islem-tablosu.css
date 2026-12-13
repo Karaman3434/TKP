@@ -1,14 +1,14 @@
-/* islem-tablosu.css — TKP.12.12.26-21:03.1853 */
+/* islem-tablosu.css — TKP.13.12.26-10:23.1858 */
 /* islem-tablosu.css — Abdullah onaylı ortak İşlem Tablosu görünümü.
    Yalnızca islem-hareket-paneli ve musteri-serit--islem sınıflarını etkiler.
    GENEL TOPLAM alanına renk kuralı koymaz; mevcut lacivert standardı korunur. */
 .islem-hareket-paneli{
-  width:100%;min-height:48px;box-sizing:border-box;display:flex;align-items:center;
-  gap:clamp(7px,2vw,18px);padding:5px 10px;margin:0 0 1mm;
+  width:100%;min-height:43.2px;box-sizing:border-box;display:flex;align-items:center;
+  gap:calc(clamp(7px,2vw,18px) * 0.9) clamp(7px,2vw,18px);padding:4.5px 10px;margin:0 0 1mm;
   background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;color:#101820;
   font-family:inherit;overflow:hidden;
 }
-.islem-hareket-etiket{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;white-space:nowrap;}
+.islem-hareket-etiket{display:flex;align-items:center;gap:7.2px 8px;min-width:0;flex:1 1 auto;white-space:nowrap;}
 .islem-hareket-etiket svg{width:34px;height:34px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .islem-hareket-etiket b{font-size:clamp(22px,5.75vw,31px);font-weight:850;line-height:1;letter-spacing:.1px;} /* 08.12.2026: +%15 (Abdullah isteği; eski clamp(19px,5vw,27px)) */
 .islem-hareket-paneli.tip-siparis .islem-hareket-etiket{color:#0756b9;}
@@ -16,7 +16,7 @@
 .islem-hareket-paneli.tip-proforma .islem-hareket-etiket{color:#e0680a;}
 .islem-hareket-paneli.tip-numune .islem-hareket-etiket{color:#e0293b;}
 .islem-hareket-ayrac{height:32px;width:1.5px;flex:0 0 1.5px;background:#062d58;opacity:.85;}
-.islem-hareket-tarih,.islem-hareket-saat{display:flex;align-items:center;gap:6px;flex:0 0 auto;white-space:nowrap;}
+.islem-hareket-tarih,.islem-hareket-saat{display:flex;align-items:center;gap:5.4px 6px;flex:0 0 auto;white-space:nowrap;}
 .islem-hareket-tarih svg,.islem-hareket-saat svg{width:24px;height:24px;fill:none;stroke:#101820;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .islem-hareket-tarih b,.islem-hareket-saat b{font-size:clamp(13px,3.5vw,17px);font-weight:750;line-height:1;}
 /* Fotoğrafta onaylanan kompakt müşteri cari paneli.
@@ -52,12 +52,12 @@
 .cart-islem-hareket-host{margin:0 0 1mm;padding:0;background:none;border:0;}
 .cart-islem-hareket-host .islem-hareket-paneli{margin-bottom:0;}
 @media(max-width:380px){
- .islem-hareket-paneli{gap:5px;padding:4px 6px;min-height:44px;}
- .islem-hareket-etiket{gap:5px;}
+ .islem-hareket-paneli{gap:4.5px 5px;padding:3.6px 6px;min-height:39.6px;}
+ .islem-hareket-etiket{gap:4.5px 5px;}
  .islem-hareket-etiket svg{width:27px;height:27px;}
  .islem-hareket-etiket b{font-size:clamp(18.4px,5.2vw,23px);} /* 08.12.2026: +%15 (eski clamp(16px,4.5vw,20px)) */
  .islem-hareket-ayrac{height:26px;}
- .islem-hareket-tarih,.islem-hareket-saat{gap:3px;}
+ .islem-hareket-tarih,.islem-hareket-saat{gap:2.7px 3px;}
  .islem-hareket-tarih svg,.islem-hareket-saat svg{width:19px;height:19px;}
  .islem-hareket-tarih b,.islem-hareket-saat b{font-size:12px;}
  .musteri-serit.musteri-serit--islem{height:auto;min-height:58px!important;gap:6px;padding:2mm 1mm!important;}
@@ -75,7 +75,7 @@ body.cart-sayfa #cariBilgiAlani .musteri-serit--islem{margin-top:0!important;mar
 
 
 /* 23.11.2026 — Abdullah onaylı kompakt başlık panelleri (%20 yükseklik, %50 iç boşluk azaltma). */
-.islem-hareket-paneli{min-height:38.4px!important;padding:2.5px 5px!important;box-sizing:border-box!important;}
+.islem-hareket-paneli{min-height:34.56px!important;padding:2.25px 5px!important;box-sizing:border-box!important;}
 .islem-hareket-etiket svg{width:27.2px!important;height:27.2px!important;}
 .islem-hareket-ayrac{height:25.6px!important;}
 .islem-hareket-tarih svg,.islem-hareket-saat svg{width:19.2px!important;height:19.2px!important;}
