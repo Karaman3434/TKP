@@ -1,4 +1,4 @@
-/* sesli-siparis.css — TKP.13.12.26-20:20.1860 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.css — TKP.13.12.26-20:51.1862 (YENİ DOSYA, 13.12.2026)
    SESLİ SİPARİŞ (Abdullah onayı — 5 ekranlı tasarım): Ana Sayfa tuşu, Sepet mikrofonu ve alt panel.
    Renkler programın ortak paletinden: lacivert degrade, #1257c7 çerçeve, kırmızı #e0262b. */
 
@@ -171,3 +171,28 @@ html.ss-acik, html.ss-acik body{ overflow:hidden; }
   .ss-t--genis{ font-size:13.5px; white-space:nowrap; padding:0 4px; }
   .ss-msk-ad b{ font-size:16.5px; }
 }
+
+/* İŞLEM SONUCU popup'ı (14.12.2026, Abdullah onayı) — Anlaşılanlar panelinin üstünde ortada */
+.ss-ortu--sonuc{ z-index:10060; }
+.ss-sn-ust{ display:flex; flex-direction:column; align-items:center; text-align:center; padding:18px 16px 10px; }
+.ss-sn-sim{ width:72px; height:72px; border-radius:50%; border:3px solid #fff; box-sizing:border-box; display:flex; align-items:center; justify-content:center; font-size:38px; font-weight:900; color:#fff; }
+.ss-sn-sim--y{ background:#16a34a; box-shadow:0 0 0 3px #86d3a0; }
+.ss-sn-sim--t{ background:#ff9800; box-shadow:0 0 0 3px #ffd59a; }
+.ss-sn-sim--k{ background:#e0262b; box-shadow:0 0 0 3px #f5a3a5; }
+.ss-sn-bas{ font-size:21px; font-weight:900; color:#0d2a55; margin-top:10px; line-height:1.2; }
+.ss-sn-alt{ font-size:13px; font-weight:700; color:#55657e; margin-top:3px; line-height:1.35; }
+.ss-sn-liste{ margin:4px 14px 0; border:1.5px solid #1257c7; border-radius:14px; padding:2px 10px; }
+.ss-sn-sat{ display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid #e3e9f2; font-size:15px; font-weight:800; line-height:1.3; color:#0d2a55; }
+.ss-sn-sat:last-child{ border-bottom:0; }
+.ss-sn-sat > div{ min-width:0; overflow-wrap:anywhere; }
+.ss-sn-sat i{ flex:none; width:24px; height:24px; border-radius:7px; color:#fff; font-style:normal; font-size:14px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+.ss-sn-sat small{ display:block; font-size:12.5px; font-weight:700; color:#55657e; margin-top:2px; }
+.ss-sn-sat--ok i{ background:#16a34a; }
+.ss-sn-sat--uy{ color:#9a5a00; } .ss-sn-sat--uy i{ background:#ff9800; }
+.ss-sn-sat--hata{ color:#b3141a; } .ss-sn-sat--hata i{ background:#e0262b; }
+.ss-sn-top{ margin:10px 14px 0; background:#0d2a55; color:#fff; border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.ss-sn-top small{ font-size:13px; font-weight:900; }
+.ss-sn-top b{ font-size:20px; font-weight:900; white-space:nowrap; }
+.ss-ortu--sonuc .ss-tuslar--pop{ padding-top:2px; }
+.ss-t--turuncu{ background:#ff9800; box-shadow:0 0 0 1.5px #e08600; }
+.ss-ara{ display:block; width:100%; box-sizing:border-box; min-height:48px; margin:10px 0 8px; padding:0 14px; border:2px solid #1257c7; border-radius:14px; font-family:inherit; font-size:16px; font-weight:700; color:#0d2a55; background:#fff; }
