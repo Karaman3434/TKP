@@ -1,19 +1,18 @@
-/* sesli-siparis.css — TKP.13.12.26-19:21.1859 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.css — TKP.13.12.26-20:20.1860 (YENİ DOSYA, 13.12.2026)
    SESLİ SİPARİŞ (Abdullah onayı — 5 ekranlı tasarım): Ana Sayfa tuşu, Sepet mikrofonu ve alt panel.
    Renkler programın ortak paletinden: lacivert degrade, #1257c7 çerçeve, kırmızı #e0262b. */
 
-/* 1) Ana Sayfa — SESLİ SİPARİŞ tuşu */
-.ss-ana-tus{
-  display:flex; align-items:center; gap:14px; width:calc(100% - 4px); margin:10px 2px 0; min-height:86px;
-  padding:0 18px; border-radius:16px; border:2.5px solid #fff; box-shadow:0 0 0 2px #c3161b;
-  background:linear-gradient(180deg,#e0262b 0%,#c3161b 100%); color:#fff; text-align:left;
-  font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; box-sizing:border-box;
+/* 1) Ana Sayfa — logo satırının sonunda kare mikrofon tuşu (13.12.2026, Abdullah onayı "A"):
+   Menü · İş Takip logosu · 🎤 — Menü tuşu ve logo paneliyle aynı boy (70px), yalnız simge. */
+body:has(.as-sayfa) .app-ust-sabit .ub-bar:has(> .ss-ust-mik){ flex-wrap:nowrap !important; }
+body:has(.as-sayfa) .app-ust-sabit .ub-bar:has(> .ss-ust-mik) > .ub-logo{ flex:1 1 0 !important; min-width:0 !important; }
+.ss-ust-mik{
+  order:3; flex:0 0 70px; width:70px; height:70px; padding:0; border:0; border-radius:18px; align-self:center;
+  background:#e0262b; box-shadow:inset 0 0 0 2px #b3141a, inset 0 0 0 3.5px rgba(255,255,255,.85);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent;
 }
-.ss-ana-tus:active{ transform:scale(.985); }
-.ss-ana-mik{ width:56px; height:56px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; flex:none; }
-.ss-ana-mik svg{ width:30px; height:30px; fill:#e0262b; }
-.ss-ana-yazi b{ display:block; font-size:22px; font-weight:900; letter-spacing:.3px; line-height:1.15; }
-.ss-ana-yazi span{ font-size:12.5px; line-height:1.25; font-weight:600; opacity:.95; }
+.ss-ust-mik:active{ filter:brightness(.9); }
+.ss-ust-mik svg{ width:36px; height:36px; fill:#fff; }
 
 /* 2) Sepet — arama kutusunun solundaki mikrofon */
 .ss-sepet-mik{
@@ -43,7 +42,39 @@ html.ss-acik, html.ss-acik body{ overflow:hidden; }
 .ss-rozet--t{ background:#ff9800; }
 .ss-rozet[hidden]{ display:none; }
 
-/* 3) Dinliyorum */
+/* 3) Dinliyorum — ekranın ortasında büyük popup */
+.ss-ortu--orta{ align-items:center; padding:16px; box-sizing:border-box; }
+.ss-pop{
+  width:100%; max-width:460px; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow-y:auto;
+  background:#fff; border-radius:24px; box-shadow:0 0 0 2.5px #1257c7, 0 20px 50px rgba(0,0,0,.35);
+  font-family:inherit; color:#0d2a55; box-sizing:border-box;
+}
+.ss-baslik--pop{ border-radius:0; padding:12px 14px; font-size:18px; }
+.ss-pp-ust{ display:flex; align-items:center; gap:14px; padding:16px 16px 8px; }
+.ss-pp-mik{ width:84px; height:84px; border-radius:50%; border:0; padding:0; background:rgba(224,38,43,.16); display:flex; align-items:center; justify-content:center; flex:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ss-pp-mik > span{ width:62px; height:62px; border-radius:50%; background:#e0262b; border:3px solid #fff; box-shadow:0 0 0 2px #c3161b; display:flex; align-items:center; justify-content:center; box-sizing:border-box; }
+.ss-pp-mik svg{ width:30px; height:30px; fill:#fff; }
+.ss-pp-mik--canli{ animation:ss-nabiz 1.3s ease-in-out infinite; }
+.ss-pp-durum{ min-width:0; }
+.ss-pp-durum b{ display:block; font-size:20px; font-weight:900; color:#c3161b; }
+.ss-pp-durum small{ display:block; font-size:12.5px; font-weight:700; color:#55657e; margin-top:2px; line-height:1.3; }
+.ss-pp-durum .ss-dalga{ height:26px; margin-top:6px; }
+.ss-pp-liste{ margin:6px 14px 0; border:1.5px solid #1257c7; border-radius:14px; padding:6px 10px; }
+.ss-pp-liste .ss-et{ margin:4px 0 2px; }
+.ss-pp-satirlar{ min-height:200px; max-height:42vh; overflow-y:auto; }
+.ss-pp-sat{ display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid #e3e9f2; font-size:18px; font-weight:800; color:#0d2a55; line-height:1.25; }
+.ss-pp-sat:last-child{ border-bottom:0; }
+.ss-pp-sat i{ flex:none; width:24px; height:24px; border-radius:7px; background:#1257c7; color:#fff; font-style:normal; font-size:13px; font-weight:900; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+.ss-pp-sat--canli{ color:#8a96a8; }
+.ss-pp-sat--canli i{ background:#e0262b; }
+.ss-pp-bos{ padding:14px 2px; font-size:14px; font-weight:600; color:#8a96a8; line-height:1.4; }
+.ss-pp-liste .ss-canli{ min-height:200px; font-size:18px; font-weight:800; line-height:1.6; }
+.ss-pp-not{ margin:10px 14px 0; background:#effaf2; border:1.5px solid #86d3a0; border-radius:12px; padding:8px 10px; font-size:12.5px; font-weight:700; color:#15603a; line-height:1.35; display:flex; gap:8px; align-items:center; }
+.ss-pp-not b{ font-size:18px; }
+.ss-pp-not--mavi{ background:#eef6ff; border-color:#9cc3f5; color:#0d2a55; }
+.ss-tuslar--pop{ padding:0 14px 14px; }
+
+/* (eski alttan panel düzeni — Anlaşılanlar / Hangisi? hâlâ bunu kullanır) */
 .ss-dinle{ display:flex; flex-direction:column; align-items:center; margin:16px 0 10px; }
 .ss-halka{ width:128px; height:128px; border-radius:50%; border:0; padding:0; background:rgba(224,38,43,.12); display:flex; align-items:center; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .ss-halka2{ width:100px; height:100px; border-radius:50%; background:rgba(224,38,43,.22); display:flex; align-items:center; justify-content:center; }
@@ -138,6 +169,5 @@ html.ss-acik, html.ss-acik body{ overflow:hidden; }
   .ss-h{ font-size:13.5px; }
   .ss-t{ font-size:15px; }
   .ss-t--genis{ font-size:13.5px; white-space:nowrap; padding:0 4px; }
-  .ss-ana-yazi b{ font-size:20px; }
   .ss-msk-ad b{ font-size:16.5px; }
 }
