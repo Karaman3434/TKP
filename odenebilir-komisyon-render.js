@@ -1,5 +1,5 @@
 /*
-  odenebilir-komisyon-render.js — VERSİYON: TKP.20.12.26-19:41.1865
+  odenebilir-komisyon-render.js — VERSİYON: TKP.20.12.26-20:20.1866
   ================================================================
   04.11.2026 (Abdullah onayı — mockup üzerinden) YENİDEN TASARIM:
   1) FOTOĞRAF YÜKLEME / OCR KALDIRILDI (Tesseract, sıkıştırma, 1./2. Fotoğraf).
@@ -17,7 +17,7 @@
      okunur görülür), yeni aya geçer; yeni Ay Başı = kapanan Ay Sonu.
   7) 20.12.2026 (Abdullah onayı — mockup): "Komisyon Bilgileri" tablosu (AY BAŞI / AY SONU
      sütunları; Tarih · Ödenebilir Komisyon · Komisyon satırları) + "Komisyon Kontrolü":
-     merkez ofis Ay Sonu komisyonu ↔ programın aynı tarihler arası satış primi. Komisyon
+     merkez ofis (Ay Sonu − Ay Başı) komisyonu ↔ programın aynı tarihler arası satış primi. Komisyon
      HESAPLAMAYA GİRMEZ (yalnız doğruluk kontrolü); brüt/net hesabı DEĞİŞMEDİ.
 */
 
@@ -215,7 +215,7 @@ function tumunuKaydetDene(){ slotKaydetDene("birinci"); slotKaydetDene("ikinci")
    MERKEZ OFİS KOMİSYONU (20.12.2026, Abdullah onayı — mockup)
    Ay Başı / Ay Sonu "Komisyon" satırı. HESAPLAMAYA GİRMEZ; yalnız
    "Komisyon Kontrolü"nde programın kendi primiyle karşılaştırılır
-   (Ay Sonu komisyonu tek başına alınır). Her ay elle girilir (devretmez).
+   (Ay Sonu − Ay Başı komisyonu). Her ay elle girilir (devretmez).
    --------------------------------------------------------------------- */
 var KOMISYON_GIRIS = {birinci: "okBasiKomisyon", ikinci: "okSonuKomisyon"};
 
@@ -253,7 +253,14 @@ function komisyonKaydetDene(slot){
   }catch(e){ hataGoster("Komisyon kaydı başarısız: " + e.message); }
 }
 
-/* Komisyon Kontrolü: merkez ofis (Ay Sonu komisyonu) ↔ program (aynı ayın 1'inden
+/* 20.12.2026 (Abdullah): merkez ofis komisyonu = Ay Sonu komisyonu − Ay Başı komisyonu
+   (Ay Başı boşsa 0 sayılır); Ay Sonu yoksa null. */
+function merkezKomisyonu(basi, sonu){
+  if(sonu === null || sonu === undefined) return null;
+  return Math.round((sonu - (basi || 0)) * 100) / 100;
+}
+
+/* Komisyon Kontrolü: merkez ofis (Ay Sonu − Ay Başı komisyonu) ↔ program (aynı ayın 1'inden
    Ay Sonu tarihine kadar yapılan satışların primi — Ana Sayfa "ay primi" ile aynı hesap).
    ay/yil: dönem; sonuTarihIso: Ay Sonu okuma tarihi (yoksa bugün / ay sonu); merkez: sayı ya da null. */
 function kontrolCiz(ay, yil, sonuTarihIso, merkez){
@@ -279,6 +286,7 @@ function kontrolCiz(ay, yil, sonuTarihIso, merkez){
 
     var kutu = el("okKontrolFark"), deger = el("okKontrolFarkDeger"), metin = el("okKontrolFarkMetin");
     kutu.classList.remove("okk-fark--var", "okk-fark--esit");
+    el("okKontrolFarkBaslik").textContent = "FARK";
     if(merkez === null){
       deger.textContent = "—"; metin.textContent = "Ay sonu komisyonunu yazınca karşılaştırılır";
       return;
@@ -294,9 +302,9 @@ function kontrolCiz(ay, yil, sonuTarihIso, merkez){
     } else {
       kutu.classList.add("okk-fark--var");
       deger.textContent = fmtTL_BN(Math.abs(fark));
-      metin.textContent = fark > 0
-        ? "Merkez ofis, programdan " + fmtTL_BN(fark) + " fazla gösteriyor"
-        : "Program, merkez ofisten " + fmtTL_BN(-fark) + " fazla gösteriyor";
+      // 20.12.2026 (Abdullah): "fazla / az" ifadesiyle etiket + kontrol uyarısı (turuncu zemin).
+      el("okKontrolFarkBaslik").textContent = fark > 0 ? "FARK · MERKEZ OFİS FAZLA" : "FARK · MERKEZ OFİS AZ";
+      metin.textContent = "Merkez ofis primi programdan " + fmtTL_BN(Math.abs(fark)) + (fark > 0 ? " fazla" : " az") + "\nKontrol edin";
     }
   }catch(e){ hataGoster("Komisyon kontrolü gösterilemedi: " + e.message); }
 }
@@ -441,7 +449,7 @@ function acikDonemiCiz(){
     var devir = !!(basi && basi.devir);
     girisleriDoldur(basi, sonu, devir, false);
     komisyonGirisleriDoldur(KomisyonDonemData.komisyonOku("birinci"), KomisyonDonemData.komisyonOku("ikinci"), false);
-    kontrolCiz(acik.ay, acik.yil, sonu && sonu.tarih, KomisyonDonemData.komisyonOku("ikinci"));
+    kontrolCiz(acik.ay, acik.yil, sonu && sonu.tarih, merkezKomisyonu(KomisyonDonemData.komisyonOku("birinci"), KomisyonDonemData.komisyonOku("ikinci")));
     el("okBasiKilit").hidden = !devir;
     var basiNot = el("okBasiNot");
     if(devir){
@@ -496,7 +504,7 @@ function kapaliDonemiCiz(k){
     var basi = devirKaydiniHazirla(a.birinci || null, anahtar), sonu = a.ikinci || null;
     girisleriDoldur(basi, sonu, true, true);
     komisyonGirisleriDoldur(KomisyonDonemData.komisyonOku("birinci", a), KomisyonDonemData.komisyonOku("ikinci", a), true);
-    kontrolCiz(k.ay, k.yil, sonu && sonu.tarih, KomisyonDonemData.komisyonOku("ikinci", a));
+    kontrolCiz(k.ay, k.yil, sonu && sonu.tarih, merkezKomisyonu(KomisyonDonemData.komisyonOku("birinci", a), KomisyonDonemData.komisyonOku("ikinci", a)));
     var ekstra = a.ekstraPrimler ? Object.keys(a.ekstraPrimler).map(function(id){
       var x = a.ekstraPrimler[id];
       return {id: id, aciklama: x.aciklama || "", tutar: parseFloat(x.tutar) || 0, zaman: x.zaman || 0};

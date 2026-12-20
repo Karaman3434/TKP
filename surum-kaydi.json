@@ -3,27 +3,39 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.20.12.26-19:41.1865",
-    "timestamp": 1797784860000,
-    "dateTime": "20.12.2026 19:41",
-    "title": "Ödenebilir Komisyon: Komisyon Bilgileri tablosu + Komisyon Kontrolü",
-    "summary": "Ay Başı / Ay Sonu sütunları altında Tarih, Ödenebilir Komisyon (hesaba girer) ve Komisyon (kontrol) satırları; merkez ofis Ay Sonu komisyonu programın aynı tarihler arası satış primiyle karşılaştırılır, fark gösterilir. Brüt/Net hesabı değişmedi.",
+    "id": "TKP.20.12.26-20:20.1866",
+    "timestamp": 1797787203069,
+    "dateTime": "20.12.2026 20:20",
+    "title": "Komisyon Kontrolü: merkez ofis = Ay Sonu − Ay Başı, fazla/az etiketi",
+    "summary": "Merkez ofis paneli Ay Sonu komisyonundan Ay Başı komisyonunu çıkarır. Fark etiketi 'MERKEZ OFİS FAZLA / AZ' ve 'Merkez ofis primi programdan X TL fazla/az · Kontrol edin'; eşitse yeşil, farkta turuncu zemin.",
     "changedFiles": [
-      "home-data.js",
-      "home.html",
-      "komisyon-donem-data.js",
-      "maas-hesaplama.html",
-      "menu-cekmece.js",
+      "odenebilir-komisyon.html",
       "odenebilir-komisyon-render.js",
       "odenebilir-komisyon-style.css",
-      "odenebilir-komisyon.html",
+      "komisyon-donem-data.js",
+      "menu-cekmece.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.20.12.26-19:41.1865",
-    "date": "20.12.2026 19:41",
+    "version": "TKP.20.12.26-20:20.1866",
+    "date": "20.12.2026 20:20",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.20.12.26-20:20.1866",
+      "timestamp": 1797787203069,
+      "dateTime": "20.12.2026 20:20",
+      "title": "Komisyon Kontrolü: merkez ofis = Ay Sonu − Ay Başı, fazla/az etiketi",
+      "summary": "Merkez ofis paneli Ay Sonu komisyonundan Ay Başı komisyonunu çıkarır. Fark etiketi 'MERKEZ OFİS FAZLA / AZ' ve 'Merkez ofis primi programdan X TL fazla/az · Kontrol edin'; eşitse yeşil, farkta turuncu zemin.",
+      "changedFiles": [
+        "odenebilir-komisyon.html",
+        "odenebilir-komisyon-render.js",
+        "odenebilir-komisyon-style.css",
+        "komisyon-donem-data.js",
+        "menu-cekmece.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.20.12.26-19:41.1865",
       "timestamp": 1797784860000,
