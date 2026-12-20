@@ -1,4 +1,4 @@
-/* odenebilir-komisyon-style.css — TKP.12.12.26-21:03.1853
+/* odenebilir-komisyon-style.css — TKP.20.12.26-19:41.1865
    04.11.2026 (Abdullah onayı — mockup): fotoğraf/OCR stilleri kaldırıldı.
    Sayfa kenardan kenara (yan boşluk yok); küçük/ince kutu başlıkları;
    Ay Başı/Ay Sonu giriş kutuları ortalı, etiketsiz (ipucu yazısıyla);
@@ -182,3 +182,35 @@ main.sayfa.ok-sayfa { padding: 8px 0 24px; }
 .ok-sayfa .ok-fark-kutu{ background:linear-gradient(180deg,#11905a,#0b6b44); border:0; border-radius:14px; box-shadow:0 4px 14px rgba(11,107,68,.22); }
 .ok-sayfa .ok-fark-kutu--net{ background:linear-gradient(180deg,#0d477e 0%,#073b70 65%,#062d58 100%); box-shadow:0 4px 14px rgba(7,59,112,.25); }
 .ok-sayfa .ok-fark-kutu--eksi{ background:linear-gradient(180deg,#c81e2a,#9c0d17); }
+
+/* =====================================================================================================
+   KOMİSYON BİLGİLERİ TABLOSU + KOMİSYON KONTROLÜ (20.12.2026, Abdullah onayı — mockup: "Onaylıyorum")
+   Üstte AY BAŞI / AY SONU sütun başlıkları; altında alt alta Tarih · Ödenebilir Komisyon · Komisyon.
+   ===================================================================================================== */
+.ok-sayfa .okb-baslik-ek{ font-size:10px; font-weight:700; color:#8a8f98; text-transform:none; letter-spacing:0; }
+.ok-sayfa .okb-tablo{ display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1fr) minmax(0,1fr); gap:6px; align-items:stretch; }
+.ok-sayfa .okb-bas{ font-size:11px; font-weight:900; color:#5b6b7e; text-align:center; background:#F3F5F9; border:1.5px solid transparent; border-radius:10px; padding:6.5px 4px; letter-spacing:.3px; }
+.ok-sayfa .okb-bas--kilit{ background:#e3e8ef; border:1.5px dashed #cbd5e1; }
+.ok-sayfa .okb-et{ display:flex; flex-direction:column; justify-content:center; padding:0 2px 0 4px; font-size:12px; font-weight:800; color:#073b70; line-height:1.15; }
+.ok-sayfa .okb-rozet{ display:inline-flex; align-items:center; align-self:flex-start; margin-top:3px; font-size:9.5px; font-weight:800; border-radius:999px; padding:1px 7px; }
+.ok-sayfa .okb-rozet--hesap{ background:#e3f4ec; color:#0b6b44; }
+.ok-sayfa .okb-rozet--kontrol{ background:#fff1e0; color:#b45309; }
+.ok-sayfa .okb-tablo .ok-giris{ margin:0; font-size:13.5px; padding:10px 4px; }
+.ok-sayfa .okb-ayrac{ grid-column:1 / -1; height:1px; background:#E3E8EF; margin:2px 0; }
+.ok-sayfa #okBasiNot, .ok-sayfa #okSonuNot{ margin-top:8px; }
+
+.ok-sayfa .okk{ margin-top:8px; border:1.5px solid #E3E8EF; border-radius:14px; padding:12px 10px; background:#fff; }
+.ok-sayfa .okk-baslik{ font-size:12px; font-weight:900; color:#073b70; text-align:center; letter-spacing:.3px; }
+.ok-sayfa .okk-alt{ font-size:10px; font-weight:700; color:#8a8f98; text-align:center; margin:2px 0 10px; }
+.ok-sayfa .okk-iki{ display:flex; gap:8px; }
+.ok-sayfa .okk-kutu{ flex:1; min-width:0; background:#F3F5F9; border-radius:12px; padding:10px 6px; text-align:center; }
+.ok-sayfa .okk-kutu b{ display:block; font-size:10.5px; font-weight:900; color:#5b6b7e; letter-spacing:.3px; }
+.ok-sayfa .okk-kutu span{ display:block; font-size:17px; font-weight:900; color:#073b70; margin:4px 0 2px; white-space:nowrap; }
+.ok-sayfa .okk-kutu i{ display:block; font-style:normal; font-size:9.5px; font-weight:700; color:#8a8f98; }
+.ok-sayfa .okk-fark{ margin-top:8px; border-radius:12px; padding:10px; text-align:center; font-weight:900; background:#F3F5F9; color:#5b6b7e; border:1.5px solid #E3E8EF; }
+.ok-sayfa .okk-fark--var{ background:#fff1e0; color:#b45309; border-color:#f6c27a; }
+.ok-sayfa .okk-fark--esit{ background:#e3f4ec; color:#0b6b44; border-color:#9fd8bd; }
+.ok-sayfa .okk-fark div{ font-size:11px; letter-spacing:.3px; }
+.ok-sayfa .okk-fark strong{ display:block; font-size:20px; margin:2px 0; }
+.ok-sayfa .okk-fark small{ font-size:10px; font-weight:700; }
+.ok-sayfa .okk-dip{ font-size:9.5px; font-weight:700; color:#8a8f98; text-align:center; margin-top:8px; }
