@@ -3,27 +3,43 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.20.12.26-19:41.1865",
-    "timestamp": 1797784860000,
-    "dateTime": "20.12.2026 19:41",
-    "title": "Ödenebilir Komisyon: Komisyon Bilgileri tablosu + Komisyon Kontrolü",
-    "summary": "Ay Başı / Ay Sonu sütunları altında Tarih, Ödenebilir Komisyon (hesaba girer) ve Komisyon (kontrol) satırları; merkez ofis Ay Sonu komisyonu programın aynı tarihler arası satış primiyle karşılaştırılır, fark gösterilir. Brüt/Net hesabı değişmedi.",
+    "id": "TKP.20.12.26-20:20.1866",
+    "timestamp": 1797787203069,
+    "dateTime": "20.12.2026 20:20",
+    "title": "Komisyon Kontrolü fazla/az etiketi + Ay Başı kaçış planı",
+    "summary": "Merkez ofis paneli Ay Sonu − Ay Başı komisyonu; fark etiketi 'MERKEZ OFİS FAZLA / AZ' + 'Kontrol edin' (eşitse yeşil, farkta turuncu). Kilitli (devreden) Ay Başı, '✎ Ay başını düzelt' + onay penceresiyle elle düzeltilebilir; otomatik değer saklanır, '↺ Otomatik değere dön' ile geri alınır; ikisi Güvenlik Günlüğü'ne yazılır.",
     "changedFiles": [
-      "home-data.js",
-      "home.html",
+      "guvenlik-render.js",
+      "guvenlik.html",
       "komisyon-donem-data.js",
-      "maas-hesaplama.html",
       "menu-cekmece.js",
       "odenebilir-komisyon-render.js",
       "odenebilir-komisyon-style.css",
       "odenebilir-komisyon.html",
       "surum-kaydi.json"
     ],
-    "version": "TKP.20.12.26-19:41.1865",
-    "date": "20.12.2026 19:41",
+    "version": "TKP.20.12.26-20:20.1866",
+    "date": "20.12.2026 20:20",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.20.12.26-20:20.1866",
+      "timestamp": 1797787203069,
+      "dateTime": "20.12.2026 20:20",
+      "title": "Komisyon Kontrolü fazla/az etiketi + Ay Başı kaçış planı",
+      "summary": "Merkez ofis paneli Ay Sonu − Ay Başı komisyonu; fark etiketi 'MERKEZ OFİS FAZLA / AZ' + 'Kontrol edin' (eşitse yeşil, farkta turuncu). Kilitli (devreden) Ay Başı, '✎ Ay başını düzelt' + onay penceresiyle elle düzeltilebilir; otomatik değer saklanır, '↺ Otomatik değere dön' ile geri alınır; ikisi Güvenlik Günlüğü'ne yazılır.",
+      "changedFiles": [
+        "guvenlik-render.js",
+        "guvenlik.html",
+        "komisyon-donem-data.js",
+        "menu-cekmece.js",
+        "odenebilir-komisyon-render.js",
+        "odenebilir-komisyon-style.css",
+        "odenebilir-komisyon.html",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.20.12.26-19:41.1865",
       "timestamp": 1797784860000,

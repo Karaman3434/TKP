@@ -1,5 +1,5 @@
 /*
-  komisyon-donem-data.js — VERSİYON: TKP.20.12.26-19:41.1865
+  komisyon-donem-data.js — VERSİYON: TKP.20.12.26-20:20.1866
   ==========================================================
   27.09.2026 yeniden tasarım: Ödenebilir Komisyon artık serbest tarihli
   kayıt listesi (eski KomisyonData / odenebilir-komisyon-data.js) yerine,
@@ -133,7 +133,7 @@ var KomisyonDonemData = (function(){
   /* ---------- MERKEZ OFİS KOMİSYONU (20.12.2026, Abdullah onayı — mockup) ----------
      Ay Başı / Ay Sonu "Komisyon" bilgisi (merkez ofisten okunan, ay içindeki satıştan
      kazanılan prim). HESAPLAMAYA GİRMEZ — yalnız programın kendi primiyle karşılaştırılır
-     (karşılaştırmada Ay Sonu tek başına alınır). odenebilirKomisyonDonem/komisyon/{birinci|ikinci}
+     (karşılaştırmada Ay Sonu − Ay Başı alınır). odenebilirKomisyonDonem/komisyon/{birinci|ikinci}
      = sayı; dönem kapanınca düğüm baştan yazıldığı için devretmez (her ay elle), arşive birlikte gider. */
   function komisyonOku(slot, kaynak){
     var d = kaynak !== undefined ? kaynak : veri;
