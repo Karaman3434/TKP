@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- İŞ TAKİP V2 — VERSİYON: TKP.20.12.26-20:20.1866 — odenebilir-komisyon.html (20.12.2026: Merkez ofis = Ay Sonu − Ay Başı komisyon, fazla/az etiketi; Komisyon Bilgileri tablosu + Komisyon Kontrolü; 04.12.2026: Ödenebilir Komisyon brüt+net iki panel, Brüt→Net tablosu kaldırıldı; 04.11.2026: fotoğraf/OCR kaldırıldı; Ay Başı/Ay Sonu manuel giriş) -->
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.20.12.26-20:20.1866 — odenebilir-komisyon.html (20.12.2026: Ay Başı kaçış planı — düzelt / otomatik değere dön; Merkez ofis = Ay Sonu − Ay Başı komisyon, fazla/az etiketi; Komisyon Bilgileri tablosu + Komisyon Kontrolü; 04.12.2026: Ödenebilir Komisyon brüt+net iki panel, Brüt→Net tablosu kaldırıldı; 04.11.2026: fotoğraf/OCR kaldırıldı; Ay Başı/Ay Sonu manuel giriş) -->
 <!--
   İŞ TAKİP V2 — VERSİYON: TKP.20.12.26-20:20.1866 — odenebilir-komisyon.html
   =================================================================================
@@ -116,6 +116,9 @@
     </div>
     <div class="ok-tutar-kutu-not" id="okBasiNot" hidden></div>
     <div class="ok-tutar-kutu-not" id="okSonuNot" hidden></div>
+    <!-- 20.12.2026 (Abdullah onayı — mockup): Ay Başı kaçış planı -->
+    <button type="button" class="okd-btn" id="okBasiDuzeltBtn" hidden>✎ Ay başını düzelt</button>
+    <button type="button" class="okd-btn" id="okBasiGeriBtn" hidden>↺ Otomatik değere dön</button>
     <div class="ok-fark-kutu" id="okFarkKutu">
       <div class="ok-fark-kutu-etiket">ÖDENEBİLİR KOMİSYON (BRÜT)</div>
       <div class="ok-fark-kutu-deger" id="okFarkDeger">—</div>

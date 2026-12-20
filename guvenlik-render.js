@@ -1,4 +1,4 @@
-/* guvenlik-render.js — TKP.20.12.26-16:38.1864 */
+/* guvenlik-render.js — TKP.20.12.26-20:20.1866 */
 /*
   GÜVENLİK sayfası (20.12.2026, Abdullah onayı). Yalnız yönetici hesabı.
   📱 SMS Doğrulama (Firebase çok adımlı giriş: telefon kaydı / kaldırma)
@@ -28,6 +28,8 @@
     pinDegisti: {ad: "Gönderim PIN'i değişti", ik: "🔢", renk: "#1257c7"},
     pinKapandi: {ad: "Gönderim PIN'i kapatıldı", ik: "🔢", renk: "#64748b"},
     cihazEngellendi: {ad: "Cihaz engellendi", ik: "⏻", renk: "#64748b"},
+    ayBasiDuzeltme: {ad: "Komisyon ay başı elle düzeltildi", ik: "✎", renk: "#d97a0e"},
+    ayBasiGeriAlindi: {ad: "Komisyon ay başı otomatik değere döndü", ik: "↺", renk: "#1257c7"},
     hesapKapatildi: {ad: "Hesap devre dışı", ik: "⏻", renk: "#64748b"},
     sifreDegisti: {ad: "Şifre değiştirildi", ik: "🔑", renk: "#1257c7"}
   };
