@@ -1,0 +1,21 @@
+/* guvenlik-style.css — TKP.20.12.26-16:38.1864 */
+/* GÜVENLİK sayfası (20.12.2026, Abdullah onayı). Satırlar Ayarlar ile aynı (.ay-nav-*, ayarlar-style.css);
+   günlük kartları tasarım taslağındaki "Güvenlik Günlüğü" penceresiyle aynı. */
+.gs-sayac { font-size: 11.5px; font-weight: 900; color: #8a96a3; }
+.gs-bos { border: 1.5px dashed #d5dde8; border-radius: 14px; padding: 16px; text-align: center; font-size: 13px; font-weight: 800; color: #8a96a3; background: #fff; }
+.gs-log { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1.5px solid #e3e8ef; border-radius: 12px; padding: 9px 10px; margin-bottom: 7px; }
+.gs-log .ik { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 14px; flex: none; }
+.gs-log .gs-met { flex: 1; min-width: 0; }
+.gs-log b { display: block; font-size: 14px; color: #0d2a55; }
+.gs-log small { display: block; font-size: 11.5px; font-weight: 700; color: #55657e; margin-top: 1px; overflow-wrap: anywhere; }
+.gs-log .rz2 { flex: none; font-size: 10.5px; font-weight: 900; color: #fff; border-radius: 20px; padding: 3px 8px; background: #e0262b; align-self: center; }
+.gs-uyari { background: #fdecec; border: 2px solid #e0262b; border-radius: 14px; padding: 10px 12px; margin: 4px 0 10px; }
+.gs-uyari b { color: #b3141a; font-size: 15px; display: block; }
+.gs-uyari small { display: block; font-size: 12.5px; font-weight: 700; color: #55657e; margin-top: 3px; }
+.gs-uyari-tus { display: flex; gap: 8px; margin-top: 8px; }
+.gs-uyari-tus button { flex: 1; min-height: 44px; border-radius: 12px; border: 0; color: #fff; font-weight: 900; font-family: inherit; font-size: 13.5px; cursor: pointer; }
+.gs-uyari-tus .gs-engelle { background: #e0262b; }
+.gs-uyari-tus .gs-taniyorum { background: #94a3b8; }
+.gs-dipnot { font-size: 11.5px; font-weight: 700; color: #8a96a3; line-height: 1.45; margin: 16px 4px 4px; }
+.ay-nav-deger.gs-acik { color: #15803d; }
+.ay-nav-deger.gs-kapali { color: #b45309; }

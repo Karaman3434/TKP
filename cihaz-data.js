@@ -28,6 +28,8 @@ var CihazData = (function(){
   }
 
   function benimIdim(){
+    // 20.12.2026: auth.js'teki çerez yedekli okuyucu varsa o kullanılır (tek kaynak).
+    if(typeof window.istakipCihazIdOku === "function") return window.istakipCihazIdOku();
     try{
       var id = localStorage.getItem("weicon_cihaz_id");
       if(!id){
