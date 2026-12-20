@@ -1,4 +1,4 @@
-/* home-data.js — TKP.11.11.26-14:20.1566 */
+/* home-data.js — TKP.20.12.26-19:41.1865 */
 /*
   home-data.js
   ============
@@ -115,6 +115,31 @@ var IsTakipData = (function(){
     return {toplamEuro:toplamEuro, toplamEuroTl:toplamEuroTl, toplamPrim:toplamPrim, aktifMi:true};
   }
 
+  /* 20.12.2026 (Abdullah onayı — Ödenebilir Komisyon "Komisyon Kontrolü"): verilen ay/yıl içinde,
+     ayın 1'inden sonGun'e kadar (dahil) yapılan siparişlerin primi. Kural buAyinVerisi() ile BİREBİR aynı:
+     beklemede sipariş hariç, iskonto > %60 satır primsiz, prim = (iskBirim − dipFiyat) × adet × 0,22 × işlem kuru. */
+  function aralikPrimi(ay, yil, sonGun){
+    var ayAd = AYLAR[ay-1], yilMetin = String(yil);
+    var siparisler = arsivData.siparis || [];
+    var toplamPrim = 0;
+    for(var i=0;i<siparisler.length;i++){
+      var k = siparisler[i];
+      if(!k.tarih || k.durum === "beklemede") continue;
+      var parca = k.tarih.split(" ");
+      if((parca[1]||"")!==ayAd || (parca[2]||"")!==yilMetin) continue;
+      var gun = parseInt(parca[0], 10);
+      if(!gun || gun > sonGun) continue;
+      var kKuru = k.kur || guncelKurYedek();
+      if(k.urunler) for(var j=0;j<k.urunler.length;j++){
+        var u = k.urunler[j];
+        var mk = (u.iskBirim||0)-(u.dipFiyat||0);
+        var satirPrimi = ((u.iskonto||0) > 60) ? 0 : mk*(u.adet||1)*0.22;
+        if(satirPrimi>0) toplamPrim += satirPrimi*kKuru;
+      }
+    }
+    return toplamPrim;
+  }
+
   function gununIslemOzeti(){
     var isGunu = buGununIsGunuTarihi();
     var dokum = {numune:0, teklif:0, proforma:0, siparis:0};
@@ -223,6 +248,7 @@ var IsTakipData = (function(){
     veriDegistiginde: veriDegistiginde,
     buAyinVerisi: buAyinVerisi,
     bugununVerisi: bugununVerisi,
+    aralikPrimi: aralikPrimi,
     gununIslemOzeti: gununIslemOzeti,
     gunlukIslemSayilari: gunlukIslemSayilari,
     gunIslemleri: gunIslemleri,

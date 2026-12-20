@@ -1,5 +1,5 @@
 /*
-  komisyon-donem-data.js — VERSİYON: TKP.04.12.26-15:15.1715
+  komisyon-donem-data.js — VERSİYON: TKP.20.12.26-19:41.1865
   ==========================================================
   27.09.2026 yeniden tasarım: Ödenebilir Komisyon artık serbest tarihli
   kayıt listesi (eski KomisyonData / odenebilir-komisyon-data.js) yerine,
@@ -130,6 +130,28 @@ var KomisyonDonemData = (function(){
     }catch(e){ cb(false, e); }
   }
 
+  /* ---------- MERKEZ OFİS KOMİSYONU (20.12.2026, Abdullah onayı — mockup) ----------
+     Ay Başı / Ay Sonu "Komisyon" bilgisi (merkez ofisten okunan, ay içindeki satıştan
+     kazanılan prim). HESAPLAMAYA GİRMEZ — yalnız programın kendi primiyle karşılaştırılır
+     (karşılaştırmada Ay Sonu tek başına alınır). odenebilirKomisyonDonem/komisyon/{birinci|ikinci}
+     = sayı; dönem kapanınca düğüm baştan yazıldığı için devretmez (her ay elle), arşive birlikte gider. */
+  function komisyonOku(slot, kaynak){
+    var d = kaynak !== undefined ? kaynak : veri;
+    var v = d && d.komisyon ? d.komisyon[slot] : undefined;
+    if(v === undefined || v === null || v === "") return null;
+    var n = parseFloat(v);
+    return isNaN(n) ? null : n;
+  }
+  function komisyonKaydet(donemAnahtari, slot, tutar, geriBildir){
+    var cb = typeof geriBildir === "function" ? geriBildir : function(){};
+    try{
+      var patch = {donemAnahtari: donemAnahtari};
+      patch["komisyon/" + slot] = (tutar === null || tutar === undefined) ? null : tutar;
+      firebase.database().ref("odenebilirKomisyonDonem").update(patch)
+        .then(function(){ cb(true); }).catch(function(err){ cb(false, err); });
+    }catch(e){ cb(false, e); }
+  }
+
   /* ---------- EKSTRA PRİM (02.11.2026, Abdullah onayı — mockup üzerinden) ----------
      Fotoğraf farkından bağımsız, ELLE girilen ekstra prim satırları
      (açıklama + tutar). Brüt Prim'e eklenir (bkz. maas-ortak-hesap.js).
@@ -180,7 +202,9 @@ var KomisyonDonemData = (function(){
     acikDonemleSenkronizeEt: acikDonemleSenkronizeEt,
     arsivOku: arsivOku,
     slotKaydet: slotKaydet,
-    slotSil: slotSil
+    slotSil: slotSil,
+    komisyonOku: komisyonOku,
+    komisyonKaydet: komisyonKaydet
   };
 
 })();
