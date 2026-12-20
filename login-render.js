@@ -66,6 +66,8 @@ document.addEventListener("DOMContentLoaded", function(){
     // BU formdan denendi" bilgisini auth.js'e taşır; o kontrol bu bayrak
     // varken devreye girmez.
     window.istakipGirisFormundanDenendi = true;
+    // GÜVENLİK PAKETİ (20.12.2026): güvenlik sorusu cevaplanana kadar diğer sayfalar oturumu kabul etmez (auth.js).
+    try{ localStorage.setItem("weicon_ek_dogrulama_bekliyor", "1"); }catch(e){}
     btn.disabled = true;
     btn.textContent = "Giriş yapılıyor...";
     try{
@@ -78,6 +80,11 @@ document.addEventListener("DOMContentLoaded", function(){
         try{ localStorage.setItem("weicon_son_aktivite", Date.now().toString()); }catch(e){}
         // Başarılı — auth.js'teki onAuthStateChanged otomatik yönlendirecek.
       }).catch(function(e){
+        // GÜVENLİK PAKETİ (20.12.2026): telefonu kayıtlı hesapta Firebase ikinci adım (SMS kodu) ister.
+        if(e && e.code === "auth/multi-factor-auth-required" && e.resolver && typeof Guvenlik !== "undefined"){
+          smsAdimi(e.resolver);
+          return;
+        }
         console.error("Firebase giriş hatası:", e);
         hataEl.textContent = "Giriş başarısız: " + (e && e.code ? e.code : (e && e.message ? e.message : "bilinmeyen hata"));
         hataEl.hidden = false;
@@ -92,6 +99,41 @@ document.addEventListener("DOMContentLoaded", function(){
       btn.textContent = "Giriş Yap";
     }
   }
+
+  // ---- GÜVENLİK PAKETİ (20.12.2026, Abdullah onayı) ----
+  var kutu = document.querySelector(".giris-kutu");
+  function adimCubugu(no, toplam){
+    var h = "<div class='gv-adim'>";
+    for(var i = 1; i <= toplam; i++) h += "<span" + (i <= no ? " class='on'" : "") + "></span>";
+    return h + "</div><div class='gv-not' style='margin:0 0 8px'>Adım " + no + "/" + toplam + "</div>";
+  }
+  function formaDon(){
+    // Ek doğrulama bayrağı BİLEREK silinmez: çıkış bir an gecikse bile başka sayfa oturumu kabul etmez.
+    window.istakipGirisFormundanDenendi = false;
+    var git = function(){ window.location.replace("login.html"); };
+    try{ firebase.auth().signOut().then(git, git); }catch(e){ git(); }
+  }
+  function smsAdimi(resolver){
+    var ipucu = resolver.hints[0];
+    Guvenlik.smsAdimiCiz({
+      kok: kutu, baslik: "SMS Doğrulama", adimHtml: adimCubugu(2, 2),
+      telefon: ipucu && ipucu.phoneNumber, dugme: "Doğrula ve Gir",
+      not: "Şifreyi bilen biri bu telefona sahip değilse giremez. Kod 5 dakika geçerlidir.",
+      gonder: function(){ return Guvenlik.smsGonder({multiFactorHint: ipucu, session: resolver.session}); },
+      dogrula: function(id, kod){
+        try{ localStorage.setItem("weicon_son_aktivite", Date.now().toString()); }catch(e){}
+        return resolver.resolveSignIn(Guvenlik.smsOnayi(id, kod));
+      },
+      vazgec: formaDon
+    });
+  }
+  // auth.js girişten sonra (yalnız yönetici hesabında) bunu çağırır; kural yoksa soru sorulmadan geçilir.
+  window.istakipGirisEkAdim = function(user, devam){
+    if(typeof Guvenlik === "undefined" || !kutu){ devam(); return; }
+    var smsli = false;
+    try{ smsli = !!(user.multiFactor && user.multiFactor.enrolledFactors.length); }catch(e){}
+    Guvenlik.soruAdimi({kok: kutu, uid: user.uid, adimHtml: smsli ? adimCubugu(3, 3) : adimCubugu(2, 2), tamam: devam, iptal: formaDon});
+  };
 
   btn.onclick = girisYap;
   document.getElementById("girisSifre").addEventListener("keydown", function(e){

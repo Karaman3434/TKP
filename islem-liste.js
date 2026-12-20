@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.13.12.26-10:23.1858
+  islem-liste.js — TKP.20.12.26-16:38.1864
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -187,6 +187,11 @@ var IslemListesi = (function(){
     else if(!kacanMi && typeof GonderimDurumu !== "undefined"){
       var gdRozet = GonderimDurumu.rozetHtml(k);
       if(gdRozet) h += "<span class='sr-ro'>·</span>" + gdRozet;
+    }
+    // GÜVENLİK PAKETİ (20.12.2026, Abdullah onayı): başka bir hesabın açtığı kayıtta turuncu 👤 ad etiketi.
+    var benUid = window.ISTAKIP_KIMLIK && window.ISTAKIP_KIMLIK.uid;
+    if(k.kaydeden && k.kaydeden.uid && benUid && k.kaydeden.uid !== benUid){
+      h += "<span class='sr-ro'>·</span><span class='sr-kisi' style='display:inline-flex;align-items:center;gap:2px;font-weight:900;color:#c2410c;'>👤 " + String(k.kaydeden.ad || "Başka hesap").replace(/[&<>"']/g, "") + "</span>";
     }
     return "<div class='sr-rota-satir'><span class='sr-rota-et'>ROTA</span>" + h + "</div>";
   }

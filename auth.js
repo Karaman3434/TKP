@@ -1,5 +1,5 @@
 /*
-  auth.js — TKP.12.12.26-11:40.1839
+  auth.js — TKP.20.12.26-16:38.1864
   =======
   TÜM sayfalar tarafından paylaşılan tek görevi: Firebase oturumunun açık
   olup olmadığını kontrol etmek. Oturum yoksa login.html'e yönlendirir.
@@ -55,15 +55,90 @@
   // Bu bölüm KASITLI OLARAK cihaz-data.js'e bağımlı değil — auth.js zaten
   // TÜM sayfalarda yükleniyor, 28 ayrı HTML dosyasına yeni bir <script>
   // eklemek yerine gereken minimum mantık burada kendi başına duruyor.
+  // GÜVENLİK PAKETİ (20.12.2026, Abdullah onayı): cihaz kimliği çerezde de yedeklenir. Tarayıcı verisi
+  // (localStorage) silinince eskiden her seferinde YENİ bir cihaz kaydı açılıyordu (151 "Samsung S22" kaydı) —
+  // artık localStorage boşsa çerezdeki kimlik geri yüklenir; cihaz engeli de bu yüzden kalıcı olur.
+  function cihazCerezOku(){
+    try{ var m = document.cookie.match(/(?:^|; )tkp_cihaz=([^;]+)/); return m ? decodeURIComponent(m[1]) : ""; }catch(e){ return ""; }
+  }
+  function cihazCerezYaz(id){
+    try{ document.cookie = "tkp_cihaz=" + encodeURIComponent(id) + "; max-age=" + (5*365*86400) + "; path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : ""); }catch(e){}
+  }
   function cihazIdOku(){
     try{
       var id = localStorage.getItem("weicon_cihaz_id");
+      var cerez = cihazCerezOku();
+      if(!id && /^c[0-9a-z]{6,24}$/.test(cerez)){
+        id = cerez;
+        localStorage.setItem("weicon_cihaz_id", id);
+      }
       if(!id){
         id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
         localStorage.setItem("weicon_cihaz_id", id);
       }
+      if(cerez !== id) cihazCerezYaz(id);
       return id;
     }catch(e){ return "bilinmeyen"; }
+  }
+  window.istakipCihazIdOku = cihazIdOku;
+
+  // ---- GÜVENLİK GÜNLÜĞÜ (20.12.2026, Abdullah onayı) ----
+  // Giriş, yeni cihaz, yanlış güvenlik cevabı / PIN, gönderim gibi olaylar guvenlikGunlugu'na yazılır;
+  // yalnız yönetici okur (Güvenlik sayfası). Kayıt yalnız kendi uid'iyle eklenebilir, değiştirilemez (kurallar).
+  window.istakipGunlukYaz = function(tur, detay, uyari){
+    try{
+      var u = firebase.auth().currentUser;
+      if(!u) return Promise.resolve();
+      var k = window.ISTAKIP_KIMLIK || {};
+      var cihazAd = ""; try{ cihazAd = localStorage.getItem("weicon_cihaz_adi") || ""; }catch(e){}
+      var kayit = {tur: String(tur || "").slice(0, 30), ts: Date.now(), uid: u.uid, ad: String(k.ad || "").slice(0, 60),
+        cihazId: cihazIdOku(), cihazAd: String(cihazAd).slice(0, 60), detay: String(detay || "").slice(0, 200)};
+      if(uyari) kayit.uyari = true;
+      return firebase.database().ref("guvenlikGunlugu").push(kayit).then(function(){}, function(){});
+    }catch(e){ return Promise.resolve(); }
+  };
+  function kimlikKur(user, kisitliVeri){
+    window.ISTAKIP_KIMLIK = {uid: user.uid, kisitli: !!kisitliVeri,
+      ad: kisitliVeri ? String(kisitliVeri.kullaniciAdi || kisitliVeri.ad || "Kullanıcı") : "Yönetici"};
+    return window.ISTAKIP_KIMLIK;
+  }
+  // Şifreyle (gerekirse SMS ile) girişten hemen sonra: kimlik, yeni cihaz kontrolü, giriş kaydı ve
+  // (yalnız yönetici hesabında, kural tanımlıysa) güvenlik sorusu — login-render.js istakipGirisEkAdim'ı tanımlar.
+  var EK_DOGRULAMA_ANAHTAR = "weicon_ek_dogrulama_bekliyor";
+  function girisSonrasi(user, devam){
+    var db = firebase.database();
+    var kimlikP = db.ref("kisitliKullanicilar/" + user.uid).once("value")
+      .then(function(sn){ return kimlikKur(user, sn.exists() ? (sn.val() || {}) : null); })
+      .catch(function(){ window.ISTAKIP_KIMLIK = {uid: user.uid, kisitli: false, ad: ""}; return window.ISTAKIP_KIMLIK; });
+    kimlikP.then(function(k){
+      function son(){
+        try{ localStorage.removeItem(EK_DOGRULAMA_ANAHTAR); }catch(e){}
+        var gecti = false;
+        function git(){ if(gecti) return; gecti = true; devam(); }
+        setTimeout(git, 2500);
+        var bilinen = [];
+        try{ bilinen = JSON.parse(localStorage.getItem("weicon_bilinen_hesaplar") || "[]") || []; }catch(e){}
+        var smsli = false;
+        try{ smsli = !!(user.multiFactor && user.multiFactor.enrolledFactors && user.multiFactor.enrolledFactors.length); }catch(e){}
+        var cihazAd = ""; try{ cihazAd = localStorage.getItem("weicon_cihaz_adi") || ""; }catch(e){}
+        var yeniKontrol = bilinen.indexOf(user.uid) >= 0 ? Promise.resolve(false)
+          : db.ref("cihazlar/" + cihazIdOku()).once("value").then(function(sn){
+              var c = sn.val() || {};
+              return c.sonKullaniciUid !== user.uid && c.sonGirisHesabiUid !== user.uid;
+            }).catch(function(){ return true; });
+        yeniKontrol.then(function(yeni){
+          var isler = [window.istakipGunlukYaz("giris", "Şifre ile giriş" + (smsli ? " + SMS kodu" : ""))];
+          if(yeni) isler.push(window.istakipGunlukYaz("yeniCihaz", "Bu hesapla bu cihazda ilk giriş", true));
+          if(bilinen.indexOf(user.uid) < 0){
+            bilinen.push(user.uid);
+            try{ localStorage.setItem("weicon_bilinen_hesaplar", JSON.stringify(bilinen.slice(-10))); }catch(e){}
+          }
+          return Promise.all(isler);
+        }).then(git, git);
+      }
+      if(!k.kisitli && typeof window.istakipGirisEkAdim === "function") window.istakipGirisEkAdim(user, son);
+      else son();
+    });
   }
   function cihazKaydiGuncelle(user){
     try{
@@ -346,8 +421,9 @@
     if(KISITLI_MUSTESNA_SAYFALAR.indexOf(dosyaAdi) >= 0){ cb(true); return; }
     try{
       firebase.database().ref("kisitliKullanicilar/" + user.uid).once("value").then(function(snap){
-        if(!snap.exists()){ window.ISTAKIP_IZINLER = null; cb(true); return; } // harita yok -> kısıtlı değil
+        if(!snap.exists()){ window.ISTAKIP_IZINLER = null; kimlikKur(user, null); cb(true); return; } // harita yok -> kısıtlı değil
         var veri = snap.val() || {};
+        kimlikKur(user, veri);
         if(veri.aktif === false){
           document.documentElement.style.visibility = "hidden";
           firebase.auth().signOut();
@@ -808,9 +884,24 @@
         if(window.istakipGirisFormundanDenendi){
           sifreGunuKaydet();
           try{ localStorage.removeItem(GUN_ILK_GIRIS_NEDENI); }catch(e){}
+          // GÜVENLİK PAKETİ (20.12.2026): Ana Sayfa'ya geçmeden önce giriş kaydı + (varsa) güvenlik sorusu.
+          girisSonrasi(user, function(){
+            aktiviteZamaniniGuncelle();
+            window.location.href = "home.html";
+          });
+          return;
         }
         aktiviteZamaniniGuncelle();
         window.location.href = "home.html";
+        return;
+      }
+      // GÜVENLİK PAKETİ (20.12.2026): şifre doğru girilip güvenlik sorusu cevaplanmadan başka bir sayfaya
+      // doğrudan gidilirse (adres çubuğu, geri tuşu) oturum kapatılır; soru adımı atlanamasın.
+      var ekBekliyor = false;
+      try{ ekBekliyor = localStorage.getItem(EK_DOGRULAMA_ANAHTAR) === "1"; }catch(e){}
+      if(ekBekliyor){
+        document.documentElement.style.visibility = "hidden";
+        firebase.auth().signOut();
         return;
       }
       if(gunSifreKontrolu(user)) return;   // günün ilk girişi şifre ile (signOut → login.html)

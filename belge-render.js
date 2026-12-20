@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.13.12.26-10:23.1858
+  belge-render.js — TKP.20.12.26-16:38.1864
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -996,6 +996,11 @@ document.addEventListener("DOMContentLoaded", function(){
     var p = document.getElementById("ayrintiAcilir");
     z.hidden = false;
     IslemPencere.hazirla(p, {baslik:"İşlem Ayrıntı", ikon:"belge", serit: ipSerit(), kapat: ipTumunuKapat});
+    // GÜVENLİK PAKETİ (20.12.2026, Abdullah onayı): KAYDEDEN / GÖNDEREN — kim, hangi cihazdan, ne zaman.
+    var kimlikHtml = (typeof Guvenlik !== "undefined") ? Guvenlik.kimlikKartHtml(sonCizilenKayit) : "";
+    var kimlikKart = document.getElementById("gvKimlikKart");
+    if(!kimlikKart && kimlikHtml){ kimlikKart = document.createElement("div"); kimlikKart.id = "gvKimlikKart"; kimlikKart.className = "gv-kimlik-kart"; p.appendChild(kimlikKart); }
+    if(kimlikKart){ kimlikKart.innerHTML = kimlikHtml; kimlikKart.hidden = !kimlikHtml; }
     var t = document.getElementById("btnIslemlerAc");
     if(t) t.classList.add("ub-ayrinti-secili");
   }

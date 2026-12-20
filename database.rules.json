@@ -162,6 +162,33 @@
         }
       }
     },
+    "guvenlik": {
+      ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      "gonderimPin": {
+        ".read": "auth != null"
+      },
+      "kural": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists() && auth.uid === $uid"
+        }
+      },
+      "kilit": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && newData.isNumber() && newData.val() > now && (!data.exists() || newData.val() >= data.val())"
+        }
+      }
+    },
+    "guvenlikGunlugu": {
+      ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      "$id": {
+        ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid",
+        ".validate": "newData.hasChildren(['tur', 'ts', 'uid']) && newData.child('tur').isString() && newData.child('tur').val().length <= 30 && newData.child('ts').isNumber() && (!newData.child('detay').exists() || (newData.child('detay').isString() && newData.child('detay').val().length <= 300))"
+      }
+    },
     "resimIstek": {
       ".read": false,
       "$abas": {

@@ -1,7 +1,7 @@
 /*
-  send-data.js — TKP.10.12.26-00:21.1804
+  send-data.js — TKP.20.12.26-16:38.1864
   (30.11.2026: cariSnapshotOlustur, İşlem Yap panelinde seçilen işleme özel vade/fatura/kargo'yu snapshot'a yazar)
-  (önceki: TKP.10.12.26-00:21.1804)
+  (önceki: TKP.20.12.26-16:38.1864)
   ============
   TEK görevi: sepeti + seçili müşteriyi + belge türünü alıp Firebase
   arşivine ESKİ UYGULAMAYLA UYUMLU bir kayıt yazmak. Uyumluluk önemli:
@@ -217,6 +217,19 @@ var SendData = (function(){
     }
     throw new Error("İşlem Cari snapshot eksik: "+((r&&r.eksik)||[]).join(", "));
   }
+  // GÜVENLİK PAKETİ (20.12.2026, Abdullah onayı): kaydı kim, hangi cihazdan açtı / revize etti — İşlem Ayrıntı'da görünür.
+  function kimlikBilgisi(){
+    try{
+      var u = firebase.auth().currentUser;
+      if(!u) return null;
+      var k = window.ISTAKIP_KIMLIK || {};
+      var cihazId = "", cihazAd = "";
+      try{ cihazId = (window.istakipCihazIdOku ? window.istakipCihazIdOku() : localStorage.getItem("weicon_cihaz_id")) || ""; }catch(e){}
+      try{ cihazAd = localStorage.getItem("weicon_cihaz_adi") || ""; }catch(e){}
+      return {uid: u.uid, ad: k.ad || "", cihazId: cihazId, cihazAd: cihazAd, ts: Date.now()};
+    }catch(e){ return null; }
+  }
+
   function kaydet(tip, musteri, sepetUrunleri, kur, kdv, adresler, devralinanKod, devralinanTarih, devralinanRota, geriBildir, kurManuelMi, ekSecenek){
     var cb = typeof geriBildir === "function" ? geriBildir : function(){};
     try{
@@ -313,6 +326,7 @@ var SendData = (function(){
               if(adresler && adresler.teslimatAdresi) eskiKayit.teslimatAdresi = adresler.teslimatAdresi;
               var ykIsimler = yetkiliIsimleri(adresler); if(ykIsimler) eskiKayit.gorunecekYetkililer = ykIsimler;
               if(!eskiKayit.musteriId && musteri.id) eskiKayit.musteriId = musteri.id;
+              eskiKayit.revizeEden = kimlikBilgisi();
               otomatikRevizeMi = true;
               kaydedilenKayit = eskiKayit;
             } else {
@@ -323,7 +337,8 @@ var SendData = (function(){
                 faturaAdresi: (adresler && adresler.faturaAdresi) || null,
                 teslimatAdresi: (adresler && adresler.teslimatAdresi) || null,
                 gorunecekYetkililer: yetkiliIsimleri(adresler),
-                transactionCustomerInfo: cariSnapshotOlustur(musteri, adresler, ekSecenek)
+                transactionCustomerInfo: cariSnapshotOlustur(musteri, adresler, ekSecenek),
+                kaydeden: kimlikBilgisi()
               };
               if(devralinanKod){
                 kaydedilenKayit.oncekiKod = devralinanKod;
@@ -402,6 +417,7 @@ var SendData = (function(){
         if(idx < 0){ hata = "Kayıt bulunamadı."; return; }
         var k = liste[idx];
         // Güncelleme, tarihsel snapshot'ı değiştirmez ve legacy kayıtları geriye dönük doldurmaz.
+        k.revizeEden = kimlikBilgisi();
         k.urunler = urunlerKaydi;
         k.kur = kur || 0;
         k.kdv = kdv || 0;
