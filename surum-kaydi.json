@@ -3,26 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.20.12.26-20:20.1866",
-    "timestamp": 1797787203069,
-    "dateTime": "20.12.2026 20:20",
-    "title": "Komisyon Kontrolü fazla/az etiketi + Ay Başı kaçış planı",
-    "summary": "Merkez ofis paneli Ay Sonu − Ay Başı komisyonu; fark etiketi 'MERKEZ OFİS FAZLA / AZ' + 'Kontrol edin' (eşitse yeşil, farkta turuncu). Kilitli (devreden) Ay Başı, '✎ Ay başını düzelt' + onay penceresiyle elle düzeltilebilir; otomatik değer saklanır, '↺ Otomatik değere dön' ile geri alınır; ikisi Güvenlik Günlüğü'ne yazılır.",
+    "id": "TKP.21.12.26-10:20.1867",
+    "timestamp": 1797837614523,
+    "dateTime": "21.12.2026 10:20",
+    "title": "Ürün kartı etiketleri iPad/iPhone'da kesik görünmesin",
+    "summary": "SR, ADET, NET €, TOPLAM € (ve LİSTE/İSK/PRİM) etiketlerinin satır yüksekliği 1.035→1.3, taşma gizleme kaldırıldı; SR kutusu sabit 15px yerine içeriğe göre büyür. Ekran, Belge Önizleme ve WhatsApp/Mail PNG'sinde ortak (belge-urun-kart.css).",
     "changedFiles": [
-      "guvenlik-render.js",
-      "guvenlik.html",
-      "komisyon-donem-data.js",
+      "belge-urun-kart.css",
       "menu-cekmece.js",
-      "odenebilir-komisyon-render.js",
-      "odenebilir-komisyon-style.css",
-      "odenebilir-komisyon.html",
       "surum-kaydi.json"
     ],
-    "version": "TKP.20.12.26-20:20.1866",
-    "date": "20.12.2026 20:20",
+    "version": "TKP.21.12.26-10:20.1867",
+    "date": "21.12.2026 10:20",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.21.12.26-10:20.1867",
+      "timestamp": 1797837614523,
+      "dateTime": "21.12.2026 10:20",
+      "title": "Ürün kartı etiketleri iPad/iPhone'da kesik görünmesin",
+      "summary": "SR, ADET, NET €, TOPLAM € (ve LİSTE/İSK/PRİM) etiketlerinin satır yüksekliği 1.035→1.3, taşma gizleme kaldırıldı; SR kutusu sabit 15px yerine içeriğe göre büyür. Ekran, Belge Önizleme ve WhatsApp/Mail PNG'sinde ortak (belge-urun-kart.css).",
+      "changedFiles": [
+        "belge-urun-kart.css",
+        "menu-cekmece.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.20.12.26-20:20.1866",
       "timestamp": 1797787203069,
