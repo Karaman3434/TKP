@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.13.12.26-10:23.1858
+  musteri-serit.js — TKP.21.12.26-10:32.1868
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -47,7 +47,10 @@ var MusteriSeridi = (function(){
     // 12.12.2026 (Abdullah: "SEPET TASARIMI HER YERDE ORTAK KULLANILACAK ÖLÇÜ VE TASARIM"): tüm sayfalar ve Mail/WhatsApp
     // görseli Sepet'teki şeridin AYNISI — kırmızı cari kodu (+ varsa E.A.K), isim, pin + İLÇE - İL, sağda ›.
     // koduGizle / konumGizle artık yok sayılır; ustKod (Gönder/Mail E.A.K) Sepet gibi M-kodunun altında (eski çağrılar bozulmasın diye parametreler kabul ediliyor).
-    return kart(musteri, {ok: true, tikla: !!opts.islemTablosu, ustKod: opts.ustKod});
+    // 21.12.2026 (Abdullah: "M ile başlayan kod sadece program içinde kullanılır, mail/WhatsApp'ta olamaz"): koduGizle
+    // (yalnız Mail/WhatsApp görseli ve Mail önizlemesi geçer) yeniden dikkate alınır → M-kodu basılmaz; Mail'de varsa
+    // yalnız "ENGOMO ABAS KOD" kutusu. Program içi şeritler (koduGizle yok) DEĞİŞMEDİ.
+    return kart(musteri, {ok: true, tikla: !!opts.islemTablosu, ustKod: opts.ustKod, koduGizle: !!opts.koduGizle});
   }
 
   // ================================================================ YENİ MÜŞTERİ ŞERİDİ KARTI (02.12.2026, Abdullah'ın fotoğraflı tasarımı)
@@ -76,9 +79,12 @@ var MusteriSeridi = (function(){
     + ".ms-kart-eak{background:#c8202a;border:1px solid #9d1820;border-radius:999px;padding:0 7px;font-weight:800;font-size:10.2px;line-height:1.17;letter-spacing:.4px;color:#fff;white-space:nowrap}"
     // Mail PNG kutusu (Seçenek A, 03.12.2026): 3 satır — ENGOMO-ABAS / MÜŞTERİ KODU / kod (kod fontu isim fontundan %20 küçük); kutu panelin
     // en başında, dikey çizgiden 7px sonra isim + ilçe/il sola dayalı (06.12.2026). Kod yoksa (ms-kart--eakvar yok) eski ortalı düzen aynen kalır.
-    + ".ms-kart-kod--eak{display:block;padding:1.8px 8px 2.7px;border-radius:10px;text-align:center;line-height:.972;font-size:inherit}"
-    + ".ms-kart-kod--eak i{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.5px}"
-    + ".ms-kart-kod--eak b{display:block;font-size:15px;font-weight:800;letter-spacing:.4px;margin-top:.9px;white-space:nowrap}"
+    // 21.12.2026 (Abdullah: "sayıların altındaki boşluk standart değil"): iki satır, üst = alt boşluk 5px, satır yüksekliği yazının nefesine yeter.
+    + ".ms-kart-kod--eak{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 9px;border-radius:10px;text-align:center;line-height:1.15;font-size:inherit}"
+    + ".ms-kart-kod--eak i{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.2px;line-height:1.15;white-space:nowrap}"
+    // Mail görselinde müşteri adı ASLA kesilmez: kod kutusu yer kapladığı için uzun ad 3 satıra inebilir.
+    + ".ms-kart.ms-kart--eakvar .ms-kart-ad{max-height:none;overflow:visible}"
+    + ".ms-kart-kod--eak b{display:block;font-size:15px;font-weight:800;letter-spacing:.4px;line-height:1.15;margin:0;white-space:nowrap}"
     + ".ms-kart.ms-kart--eakvar,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar{justify-content:flex-start}"
     + ".ms-kart.ms-kart--eakvar .ms-kart-m,.mail-giden-yeni-form-tasarim .ms-kart.ms-kart--eakvar .ms-kart-m{flex:1 1 auto;min-width:0;max-width:none;text-align:left}"
     // 06.12.2026 (Abdullah onayı — taslak): Mail PNG'de isim + ilçe/il sola. 08.12.2026 (Abdullah isteği): dikey çizgiye 7px (flex gap 8px − 1px).
@@ -151,7 +157,8 @@ var MusteriSeridi = (function(){
     var eakKod = acikKod ? String(opts.ustKod) : (opts.koduGizle ? "" : String(taze(musteri).engomuKod || ""));
     var kod = "";
     if(opts.koduGizle){
-      if(eakKod) kod = "<span class='ms-kart-kod ms-kart-kod--eak'><i>ENGOMO-ABAS</i><i>MÜŞTERİ KODU</i><b>" + esc(eakKod) + "</b></span><span class='ms-kart-ay'></span>";
+      // 21.12.2026 (Abdullah): etiket kısaltmasız "ENGOMO ABAS KOD"; üst/alt boşluk eşit (simetrik).
+      if(eakKod) kod = "<span class='ms-kart-kod ms-kart-kod--eak'><i>ENGOMO ABAS KOD</i><b>" + esc(eakKod) + "</b></span><span class='ms-kart-ay'></span>";
     } else if(musteri.id){
       var pil = "<span class='ms-kart-kod'>" + esc(musteri.id) + "</span>";
       kod = (eakKod ? "<span class='ms-kart-sol'>" + pil + "<span class='ms-kart-eak'>E.A.K " + esc(eakKod) + "</span></span>" : pil) + "<span class='ms-kart-ay'></span>";
