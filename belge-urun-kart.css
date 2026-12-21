@@ -1,4 +1,4 @@
-/* belge-urun-kart.css — TKP.21.12.26-10:20.1867
+/* belge-urun-kart.css — TKP.21.12.26-12:18.1869
    =====================================================================================================
    ÜRÜN TABLOSU "B" — HER ÜRÜN İKİ SATIRLI KART (06.12.2026, Abdullah onayı — birleşik form taslağı)
    1. satır: lacivert yuvarlak sıra no + ürün adı; altında BERTA · ABAS kodları.
@@ -393,4 +393,22 @@
     height:auto !important; min-height:15px !important; line-height:1.15 !important; overflow:visible !important; padding:0 1.5px 1px !important;
   }
   .belge-urun-tablo .bk-sira::before{ line-height:1.15 !important; margin:0 !important; padding-top:.5px !important; }
+}
+
+/* =====================================================================================================
+   21.12.2026 (Abdullah: "etiketler ile rakamlar dip dibe, göze karışık" → seçenek D onaylandı) — HAFİF ETİKET BANDI
+   ADET / LİSTE / İSK / NET / TOPLAM / PRİM etiketleri kutunun üstünde bir ton koyu ince şeride oturur, rakam altta kalır.
+   Yazı boyu/renkleri AYNI. Şerit kutunun kendi zemin rengini %6 koyulaştırır (İSK kırmızımsı, NET yeşilimsi kalır).
+   Ekran + Mail/WhatsApp PNG ortak (tek kaynak bu dosya).
+   ===================================================================================================== */
+@layer urunKart {
+  .belge-urun-tablo tbody td.belge-rakam-hucre, .belge-urun-tablo tbody td.belge-td-toplam,
+  .belge-urun-tablo tbody td.belge-td-prim, .belge-urun-tablo tbody td.belge-td-bdl-iptal,
+  .belge-urun-tablo tbody td.belge-td-adet{ padding-top:0 !important; }
+  .belge-urun-tablo .bk-et, .belge-urun-tablo td.belge-td-adet .bk-et{
+    background:rgba(15,27,45,.06) !important; margin:0 -1px 4.5px !important; padding:3px 0 2.5px !important;
+    border-radius:8px 8px 0 0 !important;
+  }
+  /* 360px'te ADET etiketi 10,5px, diğerleri 9,4px kalıyordu (seçici önceliği) → bantla göze batıyordu: eşitlendi */
+  @media (max-width:380px){ .belge-urun-tablo td.belge-td-adet .bk-et{ font-size:9.4px !important; } }
 }

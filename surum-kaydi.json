@@ -3,21 +3,29 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.21.12.26-10:32.1868",
-    "timestamp": 1797838354816,
-    "dateTime": "21.12.2026 10:32",
-    "title": "Mail/WhatsApp görselinde M-kodu yok; ENGOMO ABAS KOD kutusu",
-    "summary": "Program içi M- cari kodu Mail ve WhatsApp görsellerine (ve Mail önizlemesine) artık girmez. Mail'de Engomo-Abas kodu kısaltmasız 'ENGOMO ABAS KOD' başlıklı kırmızı kutuda; üst/alt boşluk eşit. Uzun müşteri adı mail görselinde kesilmez. Program içi şeritler değişmedi.",
+    "id": "TKP.21.12.26-12:18.1869",
+    "timestamp": 1797844729448,
+    "dateTime": "21.12.2026 12:18",
+    "title": "Ürün kartı: etiketler hafif bantta (D)",
+    "summary": "ADET / LİSTE / İSK / NET / TOPLAM / PRİM etiketleri kutunun üstünde bir ton koyu ince şeride oturur; rakamlarla dip dibe durmaz. Ekran, Mail ve WhatsApp PNG ortak. 380px altında ADET etiketi diğerleriyle eşitlendi.",
     "changedFiles": [
-      "musteri-serit.js",
-      "menu-cekmece.js",
-      "surum-kaydi.json"
+      "belge-urun-kart.css"
     ],
-    "version": "TKP.21.12.26-10:32.1868",
-    "date": "21.12.2026 10:32",
+    "version": "TKP.21.12.26-12:18.1869",
+    "date": "21.12.2026 12:18",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.21.12.26-12:18.1869",
+      "timestamp": 1797844729448,
+      "dateTime": "21.12.2026 12:18",
+      "title": "Ürün kartı: etiketler hafif bantta (D)",
+      "summary": "ADET / LİSTE / İSK / NET / TOPLAM / PRİM etiketleri kutunun üstünde bir ton koyu ince şeride oturur; rakamlarla dip dibe durmaz. Ekran, Mail ve WhatsApp PNG ortak. 380px altında ADET etiketi diğerleriyle eşitlendi.",
+      "changedFiles": [
+        "belge-urun-kart.css"
+      ]
+    },
     {
       "id": "TKP.21.12.26-10:32.1868",
       "timestamp": 1797838354816,
