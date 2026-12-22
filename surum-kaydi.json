@@ -3,20 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.22.12.26-23:27.1877",
-    "timestamp": 1797971246647,
-    "dateTime": "22.12.2026 23:27",
-    "title": "Ana Sayfa: kart etiketlerine (Komisyon)",
-    "summary": "Yeşil kartlarda '<Ay> ödenebilir' ve '<Ay> primi' etiketlerinin altında küçük '(Komisyon)' satırı.",
+    "id": "TKP.22.12.26-23:56.1878",
+    "timestamp": 1797973008134,
+    "dateTime": "22.12.2026 23:56",
+    "title": "Ana Sayfa: bu ayın bilgileri tek çerçevede",
+    "summary": "Yeşil kartlar ve mavi panel lacivert çerçevede; ay adı yalnız çerçevenin üst çizgisinde. Etiketler: 'Tahsilattan hakediş', 'Satıştan prim', 'Toplam satış' ((Komisyon) satırı kaldırıldı). Hedef halkasında 'Aylık hedef' etiketi yeşil, 'Kalan' etiketi kırmızı. Toplam satış: EURO solda ve büyük, TL sağda ve küçük. Aylık hedef / kalan etiket ve rakamları %20 küçük.",
     "changedFiles": [
       "home.html",
+      "home-render.js",
       "home-b-tasarim.css"
     ],
-    "version": "TKP.22.12.26-23:27.1877",
-    "date": "22.12.2026 23:27",
+    "version": "TKP.22.12.26-23:56.1878",
+    "date": "22.12.2026 23:56",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.22.12.26-23:56.1878",
+      "timestamp": 1797973008134,
+      "dateTime": "22.12.2026 23:56",
+      "title": "Ana Sayfa: bu ayın bilgileri tek çerçevede",
+      "summary": "Yeşil kartlar ve mavi panel lacivert çerçevede; ay adı yalnız çerçevenin üst çizgisinde. Etiketler: 'Tahsilattan hakediş', 'Satıştan prim', 'Toplam satış' ((Komisyon) satırı kaldırıldı). Hedef halkasında 'Aylık hedef' etiketi yeşil, 'Kalan' etiketi kırmızı. Toplam satış: EURO solda ve büyük, TL sağda ve küçük. Aylık hedef / kalan etiket ve rakamları %20 küçük.",
+      "changedFiles": [
+        "home.html",
+        "home-render.js",
+        "home-b-tasarim.css"
+      ]
+    },
     {
       "id": "TKP.22.12.26-23:27.1877",
       "timestamp": 1797971246647,
