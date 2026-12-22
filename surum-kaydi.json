@@ -3,21 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.22.12.26-20:44.1876",
-    "timestamp": 1797961481938,
-    "dateTime": "22.12.2026 20:44",
-    "title": "Ana Sayfa: paneller yer değişti + hedef halkası",
-    "summary": "Yeşil kartlar artık bu ayın ödenebilir primi ve bu ayki prim; Bugünün satışı/primi mavi panelin alt satırında. Hedef rozeti/çizgisi yerine halka: gerçekleşme %, aylık hedef ve kalan. Hedef yoksa 'Hedef belirle' düğmesi. Kart tutarları dar ekranda sığacak şekilde küçülür.",
+    "id": "TKP.22.12.26-23:27.1877",
+    "timestamp": 1797971246647,
+    "dateTime": "22.12.2026 23:27",
+    "title": "Ana Sayfa: kart etiketlerine (Komisyon)",
+    "summary": "Yeşil kartlarda '<Ay> ödenebilir' ve '<Ay> primi' etiketlerinin altında küçük '(Komisyon)' satırı.",
     "changedFiles": [
       "home.html",
-      "home-render.js",
       "home-b-tasarim.css"
     ],
-    "version": "TKP.22.12.26-20:44.1876",
-    "date": "22.12.2026 20:44",
+    "version": "TKP.22.12.26-23:27.1877",
+    "date": "22.12.2026 23:27",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.22.12.26-23:27.1877",
+      "timestamp": 1797971246647,
+      "dateTime": "22.12.2026 23:27",
+      "title": "Ana Sayfa: kart etiketlerine (Komisyon)",
+      "summary": "Yeşil kartlarda '<Ay> ödenebilir' ve '<Ay> primi' etiketlerinin altında küçük '(Komisyon)' satırı.",
+      "changedFiles": [
+        "home.html",
+        "home-b-tasarim.css"
+      ]
+    },
     {
       "id": "TKP.22.12.26-20:44.1876",
       "timestamp": 1797961481938,
