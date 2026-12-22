@@ -1,5 +1,5 @@
 /*
-  reports-render.js — TKP.12.12.26-20:14.1850
+  reports-render.js — TKP.22.12.26-17:48.1873
   =================
   Aylık Sipariş & Prim Özeti tablosunu çizer: "Son 12 Ay" ya da seçilen yıl
   (06.12.2026 yıl seçici; yıllar kendiliğinden oluşur). Bir aya
@@ -34,6 +34,21 @@ function istSecimYaz(secim){
   try{ sessionStorage.setItem(IST_SECIM_ANAHTARI, String(secim)); }catch(e){}
 }
 
+// 22.12.2026 (Abdullah onayı): HEDEF % — ay satışı (EURO) ÷ aylık hedef (Ayarlar → localStorage "weicon_hedef",
+// ana sayfa hedef barıyla aynı kaynak). Program tek bir güncel hedef saklar; tüm aylar bu hedefe göre hesaplanır.
+// Renk: %100+ yeşil, %50–99 turuncu, %50 altı kırmızı. Hedef girilmemişse "—".
+function aylikHedef(){
+  var h = parseFloat(localStorage.getItem("weicon_hedef"));
+  return (isFinite(h) && h > 0) ? h : 0;
+}
+function hedefYuzdeHucre(satis, hedef, id){
+  var idAttr = id ? " id='" + id + "'" : "";
+  if(!hedef) return "<td class='aylik-ozet-hedef-hucre'" + idAttr + ">—</td>";
+  var y = Math.round((satis || 0) / hedef * 100);
+  var sinif = y >= 100 ? "iyi" : (y >= 50 ? "orta" : "dusuk");
+  return "<td class='aylik-ozet-hedef-hucre aylik-ozet-hedef-hucre--" + sinif + "'" + idAttr + "><small>%</small>" + y + "</td>";
+}
+
 function istatistikleriCiz(){
   try{
     var secim = istSecimOku();
@@ -52,25 +67,32 @@ function istatistikleriCiz(){
     var ozet = secim === "son12" ? ReportsData.aylikPrimOzeti12() : ReportsData.yilinAylari(secim);
     var genelToplamTl = 0;
     var genelToplam=0, genelPrim=0, genelPrimTl=0;
+    var hedef = aylikHedef();
     document.getElementById("istAylikListe").innerHTML = ozet.aylar.map(function(a, i){
       genelToplam += a.toplam; genelToplamTl += a.toplamTl; genelPrim += a.prim; genelPrimTl += a.primTl;
       var mevcutMi = a.yil === String(buYil) && a.ayAd === ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"][new Date().getMonth()];
       var mevcutAySinifi = (mevcutMi && i===0) ? " aylik-ozet-satir--mevcut-ay" : "";
       return "<tr class='" + mevcutAySinifi.trim() + "'>"
         + "<td class='aylik-ozet-ay-hucre'>" + a.ayAd + " " + a.yil + "</td>"
-        + "<td>" + fmt(a.toplam) + (" " + PB_FY() + "</td>")
-        + "<td class='aylik-ozet-satirtl-hucre'>" + fmt(a.toplamTl) + (" " + PB_YS() + "</td>")
-        + "<td class='aylik-ozet-prim-hucre'>" + fmt(a.prim) + (" " + PB_FY() + "</td>")
-        + "<td class='aylik-ozet-primtl-hucre'>" + fmt(a.primTl) + " ₺</td>"
+        + hedefYuzdeHucre(a.toplam, hedef)
+        + "<td>" + fmt(a.toplam) + "</td>"
+        + "<td class='aylik-ozet-satirtl-hucre'>" + fmt(a.toplamTl) + "</td>"
+        + "<td class='aylik-ozet-prim-hucre'>" + fmt(a.prim) + "</td>"
+        + "<td class='aylik-ozet-primtl-hucre'>" + fmt(a.primTl) + "</td>"
         + "</tr>";
     }).join("");
     if(!ozet.aylar.length){
-      document.getElementById("istAylikListe").innerHTML = "<tr><td colspan='5' class='aylik-ozet-bos'>Bu yıl için henüz ay yok.</td></tr>";
+      document.getElementById("istAylikListe").innerHTML = "<tr><td colspan='6' class='aylik-ozet-bos'>Bu yıl için henüz ay yok.</td></tr>";
     }
-    document.getElementById("istAylikGenelToplam").textContent = fmt(genelToplam) + (" " + PB_FY());
-    document.getElementById("istAylikGenelToplamTl").textContent = fmt(genelToplamTl) + (" " + PB_YS());
-    document.getElementById("istAylikGenelPrim").textContent = fmt(genelPrim) + (" " + PB_FY());
-    document.getElementById("istAylikGenelPrimTl").textContent = fmt(genelPrimTl) + " ₺";
+    document.getElementById("istAylikGenelToplam").textContent = fmt(genelToplam);
+    document.getElementById("istAylikGenelToplamTl").textContent = fmt(genelToplamTl);
+    document.getElementById("istAylikGenelPrim").textContent = fmt(genelPrim);
+    document.getElementById("istAylikGenelPrimTl").textContent = fmt(genelPrimTl);
+    var hedefTopEl = document.getElementById("istAylikHedefToplam");
+    if(hedefTopEl){
+      var ayAdedi = ozet.aylar.length;
+      hedefTopEl.innerHTML = (hedef && ayAdedi) ? "<small>%</small>" + Math.round(genelToplam / (hedef * ayAdedi) * 100) : "—";
+    }
     var kurNotuEl = document.getElementById("istAylikKurNotu");
     if(ozet.kur){
       kurNotuEl.className = "aylik-ozet-kur-notu";

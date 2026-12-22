@@ -3,20 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.22.12.26-13:48.1872",
-    "timestamp": 1797936515520,
-    "dateTime": "22.12.2026 13:48",
-    "title": "İşlem kartı: ROTA üstte, EURO/TL/PRİM etiket şeridi",
-    "summary": "İşlem listelerinde ROTA satırı (işlem hapı, kanal, onay, kaydeden) müşteri adı/konum ile EURO-TL-PRİM kutuları arasına taşındı; rota etiketleri %30 küçük; EURO/TL/PRİM etiketleri ürün kartlarındaki gibi %14 koyu şeritte. Son İşlemler, Geçmiş, Ay Detayı, Satış Listesi, Kaçan Satışlar, Vade Takip, cari detay.",
+    "id": "TKP.22.12.26-17:48.1873",
+    "timestamp": 1797950932689,
+    "dateTime": "22.12.2026 17:48",
+    "title": "İstatistik: aylık HEDEF % sütunu",
+    "summary": "Aylık Sipariş & Prim Özeti tablosuna AY ile SATIŞ (EURO) arasına HEDEF % sütunu eklendi (ay satışı ÷ Ayarlar'daki aylık hedef; %100+ yeşil, %50–99 turuncu, altı kırmızı). TOPLAM satırında dönem yüzdesi. Birimler başlığa taşındı.",
     "changedFiles": [
-      "islem-liste.js",
-      "islem-liste-style.css"
+      "reports.html",
+      "reports-render.js",
+      "reports-style.css"
     ],
-    "version": "TKP.22.12.26-13:48.1872",
-    "date": "22.12.2026 13:48",
+    "version": "TKP.22.12.26-17:48.1873",
+    "date": "22.12.2026 17:48",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.22.12.26-17:48.1873",
+      "timestamp": 1797950932689,
+      "dateTime": "22.12.2026 17:48",
+      "title": "İstatistik: aylık HEDEF % sütunu",
+      "summary": "Aylık Sipariş & Prim Özeti tablosuna AY ile SATIŞ (EURO) arasına HEDEF % sütunu eklendi (ay satışı ÷ Ayarlar'daki aylık hedef; %100+ yeşil, %50–99 turuncu, altı kırmızı). TOPLAM satırında dönem yüzdesi. Birimler başlığa taşındı.",
+      "changedFiles": [
+        "reports.html",
+        "reports-render.js",
+        "reports-style.css"
+      ]
+    },
     {
       "id": "TKP.22.12.26-13:48.1872",
       "timestamp": 1797936515520,

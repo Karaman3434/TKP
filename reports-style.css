@@ -1,4 +1,4 @@
-/* reports-style.css — TKP.12.12.26-21:03.1853 */
+/* reports-style.css — TKP.22.12.26-17:48.1873 */
 /* reports-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -953,3 +953,15 @@
 }
 .duzenle-bakiye-alan input[type=date] { margin-top: 3px; text-align: center; }
 .duzenle-buton-satir--gizli { display: none !important; }
+
+/* 22.12.2026 (Abdullah onayı): HEDEF % sütunu — 6 sütun tek satırda; birimler başlıkta */
+table.aylik-ozet-tablo.aylik-ozet-tablo--hedef :is(tbody,tfoot) td{ white-space:nowrap !important; overflow:hidden !important; }
+table.aylik-ozet-tablo.aylik-ozet-tablo--hedef tfoot td{ letter-spacing:-.4px !important; overflow:visible !important; }
+@media (max-width:400px){ table.aylik-ozet-tablo.aylik-ozet-tablo--hedef tfoot td{ font-size:9.8px !important; } }
+table.aylik-ozet-tablo.aylik-ozet-tablo--hedef thead th{ line-height:1.15; }
+.aylik-ozet-hedef-hucre{ font-weight:900; }
+.aylik-ozet-hedef-hucre small, #istAylikHedefToplam small{ font-size:.8em; }
+table.aylik-ozet-tablo tbody td.aylik-ozet-hedef-hucre{ font-weight:900 !important; }
+table.aylik-ozet-tablo tbody td.aylik-ozet-hedef-hucre--iyi{ color:#0e9f4a !important; }
+table.aylik-ozet-tablo tbody td.aylik-ozet-hedef-hucre--orta{ color:#e07b00 !important; }
+table.aylik-ozet-tablo tbody td.aylik-ozet-hedef-hucre--dusuk{ color:#E0262B !important; }
