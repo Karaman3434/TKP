@@ -3,19 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.21.12.26-12:18.1869",
-    "timestamp": 1797844729448,
-    "dateTime": "21.12.2026 12:18",
-    "title": "Ürün kartı: etiketler hafif bantta (D)",
-    "summary": "ADET / LİSTE / İSK / NET / TOPLAM / PRİM etiketleri kutunun üstünde bir ton koyu ince şeride oturur; rakamlarla dip dibe durmaz. Ekran, Mail ve WhatsApp PNG ortak. 380px altında ADET etiketi diğerleriyle eşitlendi.",
+    "id": "TKP.22.12.26-09:52.1870",
+    "timestamp": 1797922357532,
+    "dateTime": "22.12.2026 09:52",
+    "title": "Ana sayfa: yeni sıra, tam ay adı, tek ton renkler",
+    "summary": "Bugünün satışı / Bugünün primi BUGÜN şeridinin altında, ikisi de yeşil. Ay adları tam (Aralık 2026). 'Ayın bitmesine' bandı takvimin üstünde. Takvimde ay etiketi ortada. Tarih/kur paneli hariç laciverler tek yumuşak ton (#16488A), kırmızılar tek ton (#E0262B). Takip satırı başlıkları büyük harf.",
     "changedFiles": [
-      "belge-urun-kart.css"
+      "home.html",
+      "home-render.js",
+      "home-b-tasarim.css"
     ],
-    "version": "TKP.21.12.26-12:18.1869",
-    "date": "21.12.2026 12:18",
+    "version": "TKP.22.12.26-09:52.1870",
+    "date": "22.12.2026 09:52",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.22.12.26-09:52.1870",
+      "timestamp": 1797922357532,
+      "dateTime": "22.12.2026 09:52",
+      "title": "Ana sayfa: yeni sıra, tam ay adı, tek ton renkler",
+      "summary": "Bugünün satışı / Bugünün primi BUGÜN şeridinin altında, ikisi de yeşil. Ay adları tam (Aralık 2026). 'Ayın bitmesine' bandı takvimin üstünde. Takvimde ay etiketi ortada. Tarih/kur paneli hariç laciverler tek yumuşak ton (#16488A), kırmızılar tek ton (#E0262B). Takip satırı başlıkları büyük harf.",
+      "changedFiles": [
+        "home.html",
+        "home-render.js",
+        "home-b-tasarim.css"
+      ]
+    },
     {
       "id": "TKP.21.12.26-12:18.1869",
       "timestamp": 1797844729448,

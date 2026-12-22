@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.12.12.26-20:14.1850
+  home-render.js — TKP.22.12.26-09:52.1870
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -50,6 +50,11 @@ function satisRakamlariniSigdir(){
 window.addEventListener("resize", function(){ satisRakamlariniSigdir(); });
 try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(satisRakamlariniSigdir); }catch(e){}
 
+// 22.12.2026 (Abdullah onayı): ana sayfa etiketlerinde ay adı KISA değil TAM yazılır ("Ara 2026" → "Aralık 2026").
+// Veri tarafı (k.tarih "4 Ara 2026") kısa adla eşleşmeye devam eder; yalnız görünen metin tam ad.
+var AY_TAM_AD = {Oca:"Ocak","Şub":"Şubat",Mar:"Mart",Nis:"Nisan",May:"Mayıs",Haz:"Haziran",Tem:"Temmuz","Ağu":"Ağustos","Eyl":"Eylül",Eki:"Ekim",Kas:"Kasım",Ara:"Aralık"};
+function ayTamAd(kisa){ return AY_TAM_AD[kisa] || kisa; }
+
 function kartlariGuncelle(){
   try{
     var ay = IsTakipData.buAyinVerisi();
@@ -58,8 +63,8 @@ function kartlariGuncelle(){
     setText("anaSayfaSatisToplam", IsTakipData.fmt(ay.toplamEuro));
     setText("anaSayfaSatisToplamTl", IsTakipData.fmt(ay.toplamEuroTl)); // (05.11.2026) birim artık HTML'de küçük "TL" etiketi
     setText("anaSayfaPrimToplam", IsTakipData.fmt(ay.toplamPrim));
-    setText("anaSayfaAyEtiketi", ay.ayAd + " " + ay.yil + " satışı");
-    setText("anaSayfaPrimEtiketi", ay.ayAd + " " + ay.yil + " primi");
+    setText("anaSayfaAyEtiketi", ayTamAd(ay.ayAd) + " " + ay.yil + " satışı");
+    setText("anaSayfaPrimEtiketi", ayTamAd(ay.ayAd) + " " + ay.yil + " primi");
 
     setText("anaSayfaBugunSatis", IsTakipData.fmt(bugun.toplamEuro) + (" " + PB_FY()));
     setText("anaSayfaBugunPrim", IsTakipData.fmt(bugun.toplamPrim) + " TL");
@@ -84,7 +89,7 @@ function odenebilirKomisyonuGuncelle(ay){
     sutun.hidden = !gorebilir;
     if(!gorebilir) return;
     if(!ay) ay = IsTakipData.buAyinVerisi();
-    setText("anaSayfaOdenebilirEtiketi", ay.ayAd + " " + ay.yil + " ödenebilir");
+    setText("anaSayfaOdenebilirEtiketi", ayTamAd(ay.ayAd) + " " + ay.yil + " ödenebilir");
     var metin = "—";
     if(typeof KomisyonDonemData !== "undefined"){
       var d = KomisyonDonemData.gecerliDonem();
