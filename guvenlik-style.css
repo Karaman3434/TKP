@@ -1,4 +1,4 @@
-/* guvenlik-style.css — TKP.20.12.26-16:38.1864 */
+/* guvenlik-style.css — TKP.22.12.26-18:29.1875 */
 /* GÜVENLİK sayfası (20.12.2026, Abdullah onayı). Satırlar Ayarlar ile aynı (.ay-nav-*, ayarlar-style.css);
    günlük kartları tasarım taslağındaki "Güvenlik Günlüğü" penceresiyle aynı. */
 .gs-sayac { font-size: 11.5px; font-weight: 900; color: #8a96a3; }
@@ -19,3 +19,9 @@
 .gs-dipnot { font-size: 11.5px; font-weight: 700; color: #8a96a3; line-height: 1.45; margin: 16px 4px 4px; }
 .ay-nav-deger.gs-acik { color: #15803d; }
 .ay-nav-deger.gs-kapali { color: #b45309; }
+
+/* 22.12.2026 (Abdullah onayı): S22 dışındaki cihazlarda yalnız bu kutu görünür
+   (Cihazlar ve Kullanıcılar sayfasındaki .cz-sadece-s22-kutu ile aynı görünüm) */
+.gs-sadece-s22-kutu{ background:#faeeda; border:1px solid #b7601f; border-radius:12px; padding:16px; text-align:center;
+  color:#b7601f; font-size:13px; font-weight:700; line-height:1.5; margin-top:4px; }
+.gs-sadece-s22-kutu[hidden]{ display:none; }
