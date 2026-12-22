@@ -48,6 +48,19 @@ var CihazData = (function(){
     return String(ad||"").trim().toLowerCase() === KORUMALI_AD;
   }
 
+  // 22.12.2026 (Abdullah onayı): data-sadece-s22 taşıyan menü/ayar satırları (Güvenlik)
+  // yalnız "Samsung S22" adlı ana cihazda görünür.
+  function sadeceS22SatirlariniUygula(){
+    try{
+      var s22 = korumaliMi(benimAdim());
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sadece-s22]"), function(e){
+        e.style.display = s22 ? "" : "none";
+      });
+    }catch(e){}
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", sadeceS22SatirlariniUygula);
+  else sadeceS22SatirlariniUygula();
+
   // Bu cihazı Firebase'e kaydeder / "son görülme"sini tazeler. Ad alanını
   // SADECE cihazın kendi yerel adı varsa gönderir (update — üzerine
   // yazmaz), böylece başka bir cihazdan yapılan yeniden adlandırma

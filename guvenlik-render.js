@@ -1,4 +1,4 @@
-/* guvenlik-render.js — TKP.20.12.26-20:20.1866 */
+/* guvenlik-render.js — TKP.22.12.26-18:29.1875 */
 /*
   GÜVENLİK sayfası (20.12.2026, Abdullah onayı). Yalnız yönetici hesabı.
   📱 SMS Doğrulama (Firebase çok adımlı giriş: telefon kaydı / kaldırma)
@@ -322,6 +322,14 @@
   window.addEventListener("istakipAuthHazir", function(){
     G.stilEkle();
     if(!G.yoneticiMi()){ window.location.replace("home.html"); return; }
+    // 22.12.2026 (Abdullah onayı): yalnız "Samsung S22" adlı ana cihazda açılır; diğer cihazlarda
+    // ayarlar, uyarılar ve günlük ne gösterilir ne yüklenir (bkz. cihaz-kullanici-render.js ckErisimKontrolEt).
+    if(!(window.CihazData && CihazData.korumaliMi(CihazData.benimAdim()))){
+      var notu = el("gsSadeceS22Notu"), ana = notu && notu.parentElement;
+      if(ana) Array.prototype.forEach.call(ana.children, function(c){ if(c !== notu) c.style.display = "none"; });
+      if(notu) notu.hidden = false;
+      return;
+    }
     el("gsSms").onclick = smsPenceresi;
     el("gsSoru").onclick = soruPenceresi;
     el("gsPin").onclick = pinPenceresi;
