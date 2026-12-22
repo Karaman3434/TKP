@@ -3,21 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.22.12.26-17:48.1873",
-    "timestamp": 1797950932689,
-    "dateTime": "22.12.2026 17:48",
-    "title": "İstatistik: aylık HEDEF % sütunu",
-    "summary": "Aylık Sipariş & Prim Özeti tablosuna AY ile SATIŞ (EURO) arasına HEDEF % sütunu eklendi (ay satışı ÷ Ayarlar'daki aylık hedef; %100+ yeşil, %50–99 turuncu, altı kırmızı). TOPLAM satırında dönem yüzdesi. Birimler başlığa taşındı.",
+    "id": "TKP.22.12.26-18:22.1874",
+    "timestamp": 1797952964193,
+    "dateTime": "22.12.2026 18:22",
+    "title": "Ana Sayfa yeni görünüm",
+    "summary": "Ana Sayfa yeniden tasarlandı: açık buz mavisi zemin, beyaz logo kutusu, kırmızı mikrofon, mavi eski ton #16488A; pastel İŞLEM/SİPARİŞ/TEMAS; zümrüt yeşili satış/prim kartları simgeli; HEDEF rozeti panelin üst kenarında; pembe 'ayın bitmesine' şeridi; takvimde mor geçmiş, yeşilimsi hafta sonu, sarı bugün.",
     "changedFiles": [
-      "reports.html",
-      "reports-render.js",
-      "reports-style.css"
+      "home.html",
+      "home-b-tasarim.css"
     ],
-    "version": "TKP.22.12.26-17:48.1873",
-    "date": "22.12.2026 17:48",
+    "version": "TKP.22.12.26-18:22.1874",
+    "date": "22.12.2026 18:22",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.22.12.26-18:22.1874",
+      "timestamp": 1797952964193,
+      "dateTime": "22.12.2026 18:22",
+      "title": "Ana Sayfa yeni görünüm",
+      "summary": "Ana Sayfa yeniden tasarlandı: açık buz mavisi zemin, beyaz logo kutusu, kırmızı mikrofon, mavi eski ton #16488A; pastel İŞLEM/SİPARİŞ/TEMAS; zümrüt yeşili satış/prim kartları simgeli; HEDEF rozeti panelin üst kenarında; pembe 'ayın bitmesine' şeridi; takvimde mor geçmiş, yeşilimsi hafta sonu, sarı bugün.",
+      "changedFiles": [
+        "home.html",
+        "home-b-tasarim.css"
+      ]
+    },
     {
       "id": "TKP.22.12.26-17:48.1873",
       "timestamp": 1797950932689,
