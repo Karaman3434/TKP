@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.22.12.26-20:44.1876
+  home-render.js — TKP.22.12.26-23:56.1878
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -76,8 +76,9 @@ function kartlariGuncelle(){
     setText("anaSayfaSatisToplam", IsTakipData.fmt(ay.toplamEuro));
     setText("anaSayfaSatisToplamTl", IsTakipData.fmt(ay.toplamEuroTl)); // (05.11.2026) birim artık HTML'de küçük "TL" etiketi
     setText("anaSayfaPrimToplam", IsTakipData.fmt(ay.toplamPrim));
-    setText("anaSayfaAyEtiketi", ayTamAd(ay.ayAd) + " " + ay.yil + " satışı");
-    setText("anaSayfaPrimEtiketi", ayTamAd(ay.ayAd) + " " + ay.yil + " primi");
+    // 22.12.2026 (Abdullah onayı — çerçeve A): ay adı yalnız çerçeve başlığında; etiketler sabit
+    // ("Toplam satış", "Satıştan prim", "Tahsilattan hakediş prim" — home.html).
+    setText("asAyCerceveBaslik", ayTamAd(ay.ayAd) + " " + ay.yil);
 
     // 22.12.2026: bugün değerleri mavi panelin alt satırında; birim HTML'de küçük etiket
     setText("anaSayfaBugunSatis", IsTakipData.fmt(bugun.toplamEuro));
@@ -104,7 +105,6 @@ function odenebilirKomisyonuGuncelle(ay){
     sutun.hidden = !gorebilir;
     if(!gorebilir) return;
     if(!ay) ay = IsTakipData.buAyinVerisi();
-    setText("anaSayfaOdenebilirEtiketi", ayTamAd(ay.ayAd) + " " + ay.yil + " ödenebilir");
     var metin = "—";
     if(typeof KomisyonDonemData !== "undefined"){
       var d = KomisyonDonemData.gecerliDonem();
