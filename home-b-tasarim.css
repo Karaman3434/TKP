@@ -1,5 +1,5 @@
 /*
-  home-b-tasarim.css — TKP.22.12.26-18:22.1874
+  home-b-tasarim.css — TKP.22.12.26-20:44.1876
   04.12.2026 (Abdullah onayı — mockup B): YALNIZ görünüm. Üç bölüm:
    1) Tarih + EUR/USD kur paneli → artık tarih-panel-ortak.css (Ana Sayfa + Sepet ortak)
    2) Bugün / işlem / sipariş / temas şeridi (çizgi ikonlu, yuvarlak renkli ikon)
@@ -156,3 +156,27 @@ main.as-sayfa .ht-gun--tatil:not(.ht-gun--bugun){ background:#2C7F78 !important;
 main.as-sayfa .ht-gun--kalan:not(.ht-gun--bugun){ border-color:#8DB7EA !important; }
 main.as-sayfa .ht-gun--bugun{ background:#F6C811 !important; color:#1F2937 !important; }
 main.as-sayfa .as-tak-btn{ border:0 !important; }
+
+/* =====================================================================================================
+   22.12.2026 (Abdullah onayı — mockup C "halka"): yeşil kartlar = bu ayın ödenebilir primi / bu ayki prim;
+   "Bugünün satışı / primi" mavi panelin alt satırında; hedef rozeti yerine panel içinde halka.
+   ===================================================================================================== */
+main.as-sayfa .as-hedef-kart{ margin-top:0 !important; padding-top:12px !important; }
+main.as-sayfa .as-kart-satir .as-kart{ cursor:default; }
+main.as-sayfa .as-kart-satir .as-kart[role=button]{ cursor:pointer; }
+main.as-sayfa .as-kart-satir .as-kart-deger{ display:block; max-width:100%; overflow:hidden; }
+main.as-sayfa .as-kart-satir .as-kart{ padding-left:36px !important; padding-right:8px !important; }
+main.as-sayfa .as-kart-etiket{ white-space:nowrap !important; overflow:hidden; text-overflow:ellipsis; }
+@media (max-width:380px){ main.as-sayfa .as-kart-satir .as-kart-etiket{ font-size:10px !important; letter-spacing:-.2px !important; } }
+.as-hedef-halka-blok{ position:relative; display:flex; align-items:center; justify-content:center; gap:14px; margin:10px 0 10px; }
+.as-hedef-halka-blok[hidden]{ display:none; }
+.as-hedef-halka{ width:72px; height:72px; display:block; }
+.as-hedef-halka-sarmal{ position:relative; width:72px; height:72px; flex:none; }
+.as-hedef-halka-yuzde{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:900; font-size:16px; pointer-events:none; }
+.as-hedef-halka-yuzde--uc{ font-size:14px; }
+.as-hedef-halka-bilgi{ display:flex; flex-direction:column; gap:6px; font-size:12px; font-weight:700; color:#cfe0f7; text-transform:uppercase; text-align:left; }
+.as-hedef-halka-bilgi b{ display:block; color:#fff; font-size:16px; font-weight:900; text-transform:none; }
+.as-hedef-belirle{ display:block; margin:10px auto; background:#2E9E5B; color:#fff; border:2px solid #fff; border-radius:999px;
+  padding:4px 14px; font-weight:800; font-size:12.5px; text-transform:uppercase; font-family:inherit; }
+.as-hedef-belirle[hidden]{ display:none; }

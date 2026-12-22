@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.22.12.26-09:52.1870
+  home-render.js — TKP.22.12.26-20:44.1876
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -47,8 +47,21 @@ function satisRakamlariniSigdir(){
     }
   }catch(e){}
 }
-window.addEventListener("resize", function(){ satisRakamlariniSigdir(); });
-try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(satisRakamlariniSigdir); }catch(e){}
+// 22.12.2026: yeşil kartlardaki tutarlar (ödenebilir / ay primi) dar ekranda kutuya sığana kadar küçülür.
+function kartDegerleriniSigdir(){
+  try{
+    Array.prototype.forEach.call(document.querySelectorAll("main.as-sayfa .as-kart-deger"), function(el){
+      el.style.fontSize = "";
+      var boy = parseFloat(getComputedStyle(el).fontSize) || 20;
+      while(el.scrollWidth > el.clientWidth + 1 && boy > 13){
+        boy -= 0.5;
+        el.style.setProperty("font-size", boy + "px", "important");
+      }
+    });
+  }catch(e){}
+}
+window.addEventListener("resize", function(){ satisRakamlariniSigdir(); kartDegerleriniSigdir(); });
+try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ satisRakamlariniSigdir(); kartDegerleriniSigdir(); }); }catch(e){}
 
 // 22.12.2026 (Abdullah onayı): ana sayfa etiketlerinde ay adı KISA değil TAM yazılır ("Ara 2026" → "Aralık 2026").
 // Veri tarafı (k.tarih "4 Ara 2026") kısa adla eşleşmeye devam eder; yalnız görünen metin tam ad.
@@ -66,12 +79,14 @@ function kartlariGuncelle(){
     setText("anaSayfaAyEtiketi", ayTamAd(ay.ayAd) + " " + ay.yil + " satışı");
     setText("anaSayfaPrimEtiketi", ayTamAd(ay.ayAd) + " " + ay.yil + " primi");
 
-    setText("anaSayfaBugunSatis", IsTakipData.fmt(bugun.toplamEuro) + (" " + PB_FY()));
-    setText("anaSayfaBugunPrim", IsTakipData.fmt(bugun.toplamPrim) + " TL");
+    // 22.12.2026: bugün değerleri mavi panelin alt satırında; birim HTML'de küçük etiket
+    setText("anaSayfaBugunSatis", IsTakipData.fmt(bugun.toplamEuro));
+    setText("anaSayfaBugunPrim", IsTakipData.fmt(bugun.toplamPrim));
 
     satisRakamlariniSigdir();
     hedefGostergesiniGuncelle(ay.toplamEuro);
     odenebilirKomisyonuGuncelle(ay);
+    kartDegerleriniSigdir();
 
   }catch(e){ hataGoster("Kartlar güncellenemedi: " + e.message); }
 }
@@ -110,36 +125,36 @@ function odenebilirKomisyonuGuncelle(ay){
 // bir bağlantıya dönüşür (Ayarlar'a götürür) ki özellik var olduğu hâlde
 // yokmuş gibi görünmesin.
 function hedefGostergesiniGuncelle(satisToplamEuro){
+  // 22.12.2026 (Abdullah onayı — mockup C): halka = gerçekleşme %; yanında aylık hedef ve kalan
+  // (kalan = hedef − bu ayın satışı, en az 0). Halka %100'de dolar, yazı gerçek oranı gösterir.
   try{
-    var rozet = document.getElementById("asHedefRozet");
-    var sarmal = document.getElementById("asHedefBarSarmal");
-    var barDolu = document.getElementById("asHedefBarDolu");
-    var daire = document.getElementById("asHedefDaire");
-    if(!rozet || !sarmal || !barDolu || !daire) return;
+    var halka = document.getElementById("asHedefHalka");
+    var belirle = document.getElementById("asHedefBelirle");
+    var dolu = document.getElementById("asHedefHalkaDolu");
+    if(!halka || !belirle || !dolu) return;
 
     var hedef = parseFloat(localStorage.getItem("weicon_hedef"));
 
     if(!isFinite(hedef) || hedef <= 0){
-      sarmal.hidden = true;
-      rozet.hidden = false;
-      rozet.textContent = "Hedef belirle";
+      halka.hidden = true;
+      belirle.hidden = false;
       return;
     }
 
-    var yuzde = Math.round((satisToplamEuro / hedef) * 100);
+    var satis = satisToplamEuro || 0;
+    var yuzde = Math.round((satis / hedef) * 100);
     if(yuzde < 0) yuzde = 0;
-
-    // 08.11.2026: oran dairenin içinde; daire barın üstünde gerçekleşmeye göre ilerler
-    // (%100'ü aşsa da bar ucunda kalır, yazı gerçek oranı gösterir).
-    var konum = Math.min(yuzde, 100);
-    sarmal.hidden = false;
-    sarmal.style.setProperty("--p", konum + "%");
-    barDolu.style.width = konum + "%";
-    daire.textContent = "%" + yuzde;
-    var hane = String(yuzde).length;
-    daire.className = "as-hedef-daire" + (hane >= 4 ? " as-hedef-daire--dort" : hane === 3 ? " as-hedef-daire--uc" : "");
-    rozet.hidden = false;
-    rozet.textContent = "Hedef: " + IsTakipData.fmt(hedef) + (" " + PB_FY());
+    var cevre = 2 * Math.PI * 30;
+    var oran = Math.min(yuzde, 100) / 100;
+    dolu.setAttribute("stroke-dasharray", (cevre * oran).toFixed(1) + " " + cevre.toFixed(1));
+    dolu.style.display = oran > 0 ? "" : "none";
+    setText("asHedefYuzde", "%" + yuzde);
+    var yEl = document.getElementById("asHedefYuzde");
+    if(yEl) yEl.className = "as-hedef-halka-yuzde" + (String(yuzde).length >= 3 ? " as-hedef-halka-yuzde--uc" : "");
+    setText("asHedefTutar", IsTakipData.fmt(hedef) + " " + PB_FY());
+    setText("asHedefKalan", IsTakipData.fmt(Math.max(0, hedef - satis)) + " " + PB_FY());
+    belirle.hidden = true;
+    halka.hidden = false;
   }catch(e){ hataGoster("Hedef göstergesi güncellenemedi: " + e.message); }
 }
 

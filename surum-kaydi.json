@@ -3,24 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.22.12.26-18:29.1875",
-    "timestamp": 1797953355774,
-    "dateTime": "22.12.2026 18:29",
-    "title": "Güvenlik ekranı yalnız Samsung S22",
-    "summary": "Güvenlik ekranı yalnız 'Samsung S22' adlı ana cihazda açılır; diğer cihazlarda yalnız uyarı kutusu görünür, ayar/uyarı/günlük yüklenmez. Menü ve Ayarlar'daki Güvenlik satırı diğer cihazlarda gizli.",
+    "id": "TKP.22.12.26-20:44.1876",
+    "timestamp": 1797961481938,
+    "dateTime": "22.12.2026 20:44",
+    "title": "Ana Sayfa: paneller yer değişti + hedef halkası",
+    "summary": "Yeşil kartlar artık bu ayın ödenebilir primi ve bu ayki prim; Bugünün satışı/primi mavi panelin alt satırında. Hedef rozeti/çizgisi yerine halka: gerçekleşme %, aylık hedef ve kalan. Hedef yoksa 'Hedef belirle' düğmesi. Kart tutarları dar ekranda sığacak şekilde küçülür.",
     "changedFiles": [
-      "guvenlik.html",
-      "guvenlik-render.js",
-      "guvenlik-style.css",
-      "cihaz-data.js",
-      "menu.html",
-      "ayarlar.html"
+      "home.html",
+      "home-render.js",
+      "home-b-tasarim.css"
     ],
-    "version": "TKP.22.12.26-18:29.1875",
-    "date": "22.12.2026 18:29",
+    "version": "TKP.22.12.26-20:44.1876",
+    "date": "22.12.2026 20:44",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.22.12.26-20:44.1876",
+      "timestamp": 1797961481938,
+      "dateTime": "22.12.2026 20:44",
+      "title": "Ana Sayfa: paneller yer değişti + hedef halkası",
+      "summary": "Yeşil kartlar artık bu ayın ödenebilir primi ve bu ayki prim; Bugünün satışı/primi mavi panelin alt satırında. Hedef rozeti/çizgisi yerine halka: gerçekleşme %, aylık hedef ve kalan. Hedef yoksa 'Hedef belirle' düğmesi. Kart tutarları dar ekranda sığacak şekilde küçülür.",
+      "changedFiles": [
+        "home.html",
+        "home-render.js",
+        "home-b-tasarim.css"
+      ]
+    },
     {
       "id": "TKP.22.12.26-18:29.1875",
       "timestamp": 1797953355774,
