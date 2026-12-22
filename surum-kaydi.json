@@ -3,19 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.22.12.26-13:42.1871",
-    "timestamp": 1797936178042,
-    "dateTime": "22.12.2026 13:42",
-    "title": "Ürün kartı: etiket şeridi daha koyu",
-    "summary": "ADET / LİSTE / İSK / NET / TOPLAM / PRİM etiket şeridi %6'dan %14 koyuluğa çıktı (seçenek 3). Tüm ortak ürün tabloları ve Mail/WhatsApp PNG'leri.",
+    "id": "TKP.22.12.26-13:48.1872",
+    "timestamp": 1797936515520,
+    "dateTime": "22.12.2026 13:48",
+    "title": "İşlem kartı: ROTA üstte, EURO/TL/PRİM etiket şeridi",
+    "summary": "İşlem listelerinde ROTA satırı (işlem hapı, kanal, onay, kaydeden) müşteri adı/konum ile EURO-TL-PRİM kutuları arasına taşındı; rota etiketleri %30 küçük; EURO/TL/PRİM etiketleri ürün kartlarındaki gibi %14 koyu şeritte. Son İşlemler, Geçmiş, Ay Detayı, Satış Listesi, Kaçan Satışlar, Vade Takip, cari detay.",
     "changedFiles": [
-      "belge-urun-kart.css"
+      "islem-liste.js",
+      "islem-liste-style.css"
     ],
-    "version": "TKP.22.12.26-13:42.1871",
-    "date": "22.12.2026 13:42",
+    "version": "TKP.22.12.26-13:48.1872",
+    "date": "22.12.2026 13:48",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.22.12.26-13:48.1872",
+      "timestamp": 1797936515520,
+      "dateTime": "22.12.2026 13:48",
+      "title": "İşlem kartı: ROTA üstte, EURO/TL/PRİM etiket şeridi",
+      "summary": "İşlem listelerinde ROTA satırı (işlem hapı, kanal, onay, kaydeden) müşteri adı/konum ile EURO-TL-PRİM kutuları arasına taşındı; rota etiketleri %30 küçük; EURO/TL/PRİM etiketleri ürün kartlarındaki gibi %14 koyu şeritte. Son İşlemler, Geçmiş, Ay Detayı, Satış Listesi, Kaçan Satışlar, Vade Takip, cari detay.",
+      "changedFiles": [
+        "islem-liste.js",
+        "islem-liste-style.css"
+      ]
+    },
     {
       "id": "TKP.22.12.26-13:42.1871",
       "timestamp": 1797936178042,

@@ -1,4 +1,4 @@
-/* islem-liste-style.css — TKP.12.12.26-21:03.1853
+/* islem-liste-style.css — TKP.22.12.26-13:48.1872
    ORTAK İŞLEM LİSTESİ STİLİ (02.11.2026, Abdullah onayı): Son İşlemler,
    Satış Listesi, Ay Detay ve Kaçan Satışlar artık bu TEK dosyadan stillenir
    (islem-liste.js). Satır / gün bandı / rozet kuralları, onaylı "Son
@@ -397,7 +397,10 @@
 #islemlerListesi .sr-kart .sr-kv--olasi b { color:#8a96a3 !important; }
 #islemlerListesi .sr-kart .sr-kv b.sr-kv-yok { color:#8a96a3 !important; }
 #islemlerListesi .sr-kart .sr-kv b.sr-kv-yok.sr-prim-yok { color:#C81E2A !important; }   /* primsiz satış = kırmızı ✕ */
-#islemlerListesi .sr-kart .sr-rota-satir { margin-top:2px; }
+#islemlerListesi .sr-kart .sr-rota-satir { margin:4px 0 6px; zoom:.7; }
+/* 22.12.2026 (Abdullah onayı): EURO / TL / PRİM etiketleri ürün kartlarındaki gibi kutunun üstünde %14 koyu şeritte */
+#islemlerListesi .sr-kart .sr-kv { padding-top:0 !important; overflow:hidden; }
+#islemlerListesi .sr-kart .sr-kv > span { background:rgba(15,27,45,.14); margin:0 -4px 4px; padding:3px 0 2.5px; border-radius:8px 8px 0 0; }   /* 22.12.2026: rota satırı kutuların ÜSTÜNDE; Abdullah: tüm rota etiketleri %30 küçük (zoom .7) */
 #islemlerListesi .sr-kart .sr-rota-et { color:#8a96a3; font-weight:700; }
 #islemlerListesi .sr-kart .sr-rh { font-weight:800; font-size:11px; padding:1px 8px; }
 #islemlerListesi .sr-kart .sr-rh.sr-rh--gd { font-weight:800; font-size:11px; padding:1px 8px; }

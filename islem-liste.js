@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.22.12.26-13:42.1871
+  islem-liste.js — TKP.22.12.26-13:48.1872
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -222,12 +222,13 @@ var IslemListesi = (function(){
       + "<div class='sr-govde'>"
       +   "<div class='sr-ad-satir'><span class='sr-firma-h'>" + musteri + "</span></div>"
       +   (konum ? "<div class='sr-konum-alt'>" + ((typeof IkonSvg !== "undefined") ? "<span class='sr-konum-ik' aria-hidden='true'>" + IkonSvg.svg("pin") + "</span>" : "") + htmlEsc(konum) + "</div>" : "")
+      // 22.12.2026 (Abdullah onayı): ROTA satırı müşteri adı/konum ile EURO-TL-PRİM kutuları ARASINDA.
+      +   yeniRotaHTML(k)
       +   "<div class='sr-kutular'>"
       +     ("<div class='sr-kv sr-kv--eur'><span>" + PB_FY() + "</span><div class='sr-tutar-h'>") + euro + "</div></div>"
       +     ("<div class='sr-kv sr-kv--tl'><span>" + PB_YY() + "</span>") + (tl > 0 ? "<b>" + Math.round(tl).toLocaleString("tr-TR") + (" " + PB_YY() + "</b>") : "<b class='sr-kv-yok'>—</b>") + "</div>"
       +     (primSatiriGoster ? primKutusuHTML(k, prim, kacanMi) : "")
       +   "</div>"
-      +   yeniRotaHTML(k)
       + "</div>"
       + "</div>";
   }
