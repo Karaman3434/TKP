@@ -3,21 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-13:22.1889",
-    "timestamp": 1798021331863,
-    "dateTime": "23.12.2026 13:22",
-    "title": "Ödenebilir Komisyon: Başlangıç düzeltme tuşları BİM (Bilgi) tuşuna taşındı",
-    "summary": "Üst bara BİM / Bilgi tuşu eklendi. 'Başlangıcı düzelt', 'Otomatik değere dön' ve başlangıç bilgisi (elle düzeltildi / otomatik geldi) sayfadan kalkıp bu tuşun açtığı pencereye taşındı. Elle düzeltilmiş başlangıçta tuşta kırmızı '!' rozeti.",
+    "id": "TKP.23.12.26-13:38.1890",
+    "timestamp": 1798022285712,
+    "dateTime": "23.12.2026 13:38",
+    "title": "Kaçan Satışlar panel notları",
+    "summary": "Kaçan Satışlar sayfasına panel notu: Arama ve Filtre, Gün Başlığı, İşlem Kartı, İşlem Türü Kutusu, PRİM Kutusu (tür başına bir not, üçgen ilk örnekte). Renkli işlem türü kutularında (ör. kırmızı KAÇTI) üçgene ince beyaz kenar.",
     "changedFiles": [
-      "odenebilir-komisyon.html",
-      "odenebilir-komisyon-render.js",
-      "odenebilir-komisyon-style.css"
+      "panel-not.js",
+      "panel-not.css",
+      "kacan-satislar.html"
     ],
-    "version": "TKP.23.12.26-13:22.1889",
-    "date": "23.12.2026 13:22",
+    "version": "TKP.23.12.26-13:38.1890",
+    "date": "23.12.2026 13:38",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-13:38.1890",
+      "timestamp": 1798022285712,
+      "dateTime": "23.12.2026 13:38",
+      "title": "Kaçan Satışlar panel notları",
+      "summary": "Kaçan Satışlar sayfasına panel notu: Arama ve Filtre, Gün Başlığı, İşlem Kartı, İşlem Türü Kutusu, PRİM Kutusu (tür başına bir not, üçgen ilk örnekte). Renkli işlem türü kutularında (ör. kırmızı KAÇTI) üçgene ince beyaz kenar.",
+      "changedFiles": [
+        "panel-not.js",
+        "panel-not.css",
+        "kacan-satislar.html"
+      ]
+    },
     {
       "id": "TKP.23.12.26-13:22.1889",
       "timestamp": 1798021331863,

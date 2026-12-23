@@ -1,4 +1,4 @@
-/* TKP.23.12.26-13:15.1888
+/* TKP.23.12.26-13:38.1890
    PANEL NOTLARI (23.12.2026, Abdullah onayı): notu olan panelin sağ üst köşesinde küçük kırmızı üçgen
    (Excel açıklama işareti gibi) + not penceresi. Yalnız yönetici hesabında (body.pn-yonetici). Kod: panel-not.js */
 .pn-konum{ position:relative; }
@@ -28,3 +28,4 @@ body.pn-yonetici [data-pn]{ -webkit-touch-callout:none; -webkit-user-select:none
 .pn-duz{ background:#16488A; color:#fff; }
 .pn-tuslar .pn-sil{ flex:0 0 auto; padding:12px 14px; background:#fff; color:#E0262B; border:1.5px solid #E0262B; }
 .pn-tuslar .pn-sil--onay{ background:#E0262B; color:#fff; }
+.sr-tur .pn-uc{ filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); }   /* renkli (ör. kırmızı KAÇTI) tür kutusunda da seçilsin */
