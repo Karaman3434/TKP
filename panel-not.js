@@ -1,4 +1,4 @@
-/* TKP.23.12.26-18:44.1896
+/* TKP.23.12.26-19:49.1897
    PANEL NOTLARI (23.12.2026, Abdullah onayı — mockup "yalnız üçgen")
    Excel'deki açıklama gibi: bir panele UZUN BASINCA (≈0,55 sn) not penceresi açılır; not kaydedilen
    panelin sağ üst köşesinde küçük kırmızı üçgen görünür; üçgene dokununca not okunur / düzenlenir / silinir.
@@ -38,6 +38,7 @@
         if(getComputedStyle(p).position === "static") p.classList.add("pn-konum");
         uc = document.createElement("button");
         uc.type = "button"; uc.className = "pn-uc"; uc.setAttribute("aria-label", "Panel notunu göster");
+        uc.setAttribute("data-html2canvas-ignore", "true");   // 23.12.2026: üçgen hiçbir PNG'ye (Mail/WhatsApp/Tablo) girmesin
         uc.addEventListener("click", function(e){
           e.preventDefault(); e.stopPropagation();
           pencereAc(kimlik, false);
@@ -217,6 +218,130 @@
       [".sr-grup-baslik", "gun-basligi", "Gün Başlığı (günlük toplam)"],
       [".sr-satir.sr-kart", "satis-karti", "Satış Kartı"],
       [".sr-kv--prim", "prim-kutusu", "PRİM Kutusu"]]],
+    // 23.12.2026 (Abdullah: "kalan tüm sayfalara panel notu"): aşağıdaki sayfalar. Tekrarlayan satırlarda not TÜR başına
+    // bir tane, üçgen ilk örnekte. Aynı sınıftan 2./3. liste "A ~ A" seçicisiyle seçilir.
+    "ay-detay.html": ["Ay Detayı", [
+      ["#ilFiltreSatiri", "arama-filtre", "Arama ve Filtre"],
+      [".sr-grup-baslik", "gun-basligi", "Gün Başlığı (günlük toplam)"],
+      [".sr-satir.sr-kart", "islem-karti", "İşlem Kartı"],
+      [".sr-kart .sr-tur", "islem-turu", "İşlem Türü Kutusu"],
+      [".sr-kv--prim", "prim-kutusu", "PRİM Kutusu"]]],
+    "gecmis.html": ["İşlem Geçmişi", [
+      ["#gecmisMusteriKart", "musteri-seridi", "Müşteri Şeridi"],
+      ["#ilFiltreSatiri", "arama-filtre", "Başlık ve Filtre"],
+      [".sr-grup-baslik", "gun-basligi", "Gün Başlığı (günlük toplam)"],
+      [".sr-satir.sr-kart", "islem-karti", "İşlem Kartı"],
+      [".sr-kart .sr-tur", "islem-turu", "İşlem Türü Kutusu"],
+      [".sr-kv--prim", "prim-kutusu", "PRİM Kutusu"]]],
+    "customer-detail.html": ["İşlemler", [
+      ["#ftMusteriKart", "fatura-musteri-seridi", "Fatura Takip · Müşteri Şeridi"],
+      [".ft-ozet", "fatura-ozet", "Fatura Takip · Açık Fatura Özeti"],
+      [".ft-grup", "fatura-grup", "Fatura Takip · Grup Başlığı"],
+      [".vt-satir", "fatura-satiri", "Fatura Takip · Fatura Satırı"],
+      ["#urunGecmisiMusteriKart", "urun-musteri-seridi", "Ürün Geçmişi · Müşteri Şeridi"],
+      [".ug-kart", "urun-karti", "Ürün Geçmişi · Ürün Kartı"]]],
+    "vade-takip.html": ["Vade Takip", [
+      [".arama-kutusu", "arama", "Arama"],
+      [".vt-kdv-not", "kdv-notu", "KDV / Kur Notu"],
+      [".vt-a-baslik", "grup-basligi", "Grup Başlığı"],
+      [".vt-satir", "musteri-satiri", "Müşteri Satırı"]]],
+    "bakiye-urunler.html": ["B.STK ve B.BAK", [
+      ["#buFiltreSatiri", "tur-filtresi", "Tür Filtresi"],
+      [".liste-filtre-satiri", "tarih-filtresi", "Tarih Filtresi"],
+      [".bu-kart", "urun-karti", "Kayıt Kartı"]]],
+    "bildirimler.html": ["Bildirimler", [
+      [".bildirim-bolum-baslik", "bolum-basligi", "Bölüm Başlığı"],
+      [".beklemede-hatirlat-karti", "beklemede-karti", "Beklemedeki İşlem Kartı"],
+      [".acik-surec-satir", "acik-surec", "Açık Süreç Satırı"],
+      [".ziyaret-hatirlat-karti", "ziyaret-karti", "Ziyaret Hatırlatma Kartı"]]],
+    "cart.html": ["Sepet", [
+      ["#uaAramaBolumu", "arama", "Ürün Arama ve Kurlar"],
+      ["#uaUrunGrup", "urun-grubu", "Ürün Grubu"],
+      ["#cariBilgiAlani", "musteri-seridi", "Müşteri Şeridi"],
+      ["#grupYesilAlani .data-table-container", "urun-tablosu", "Ürün Tablosu"],
+      ["#grupYesilAlani .belge-gt-kutu", "genel-toplam", "Genel Toplam"]]],
+    "send.html": ["Gönder", [
+      ["#gonderKonuSatiri", "konu", "Mail Konusu"],
+      ["#tamOnizlemeAlani .islem-hareket-paneli", "islem-basligi", "İşlem Başlığı"],
+      ["#tamOnizlemeAlani .ms-kart", "musteri-seridi", "Müşteri Şeridi"],
+      ["#tamOnizlemeAlani .cb-kosul", "kosullar", "Vade / Fatura / Kargo"],
+      ["#tamOnizlemeAlani .cb-tek", "cari-bilgileri", "Adres ve Yetkili"],
+      ["#tamOnizlemeAlani .data-table-container", "urun-tablosu", "Ürün Tablosu"],
+      ["#tamOnizlemeAlani .belge-gt-kutu", "genel-toplam", "Genel Toplam"]]],
+    "belge-onizleme.html": ["Belge Önizleme", [
+      ["#belgeIcerik .islem-hareket-paneli", "islem-basligi", "İşlem Başlığı"],
+      ["#belgeIcerik .ms-kart", "musteri-seridi", "Müşteri Şeridi"],
+      ["#belgeIcerik .cb-kosul", "kosullar", "Vade / Fatura / Kargo"],
+      ["#belgeIcerik .cb-tek", "cari-bilgileri", "Adres ve Yetkili"],
+      ["#belgeIcerik .data-table-container", "urun-tablosu", "Ürün Tablosu"],
+      ["#belgeIcerik .belge-gt-kutu", "genel-toplam", "Genel Toplam"],
+      ["#belgeGecmisiKutu", "belge-gecmisi", "Belge Geçmişi"]]],
+    "customer-cari-kart.html": ["Cari Kart", [
+      ["#ckUst .ms-kart", "musteri-seridi", "Müşteri Şeridi"],
+      [".ckp-kosul", "kosullar", "Vade / Fatura / Kargo"],
+      [".ckp-kart", "fatura-adresi", "Fatura Adresi"],
+      [".ckp-kart ~ .ckp-kart", "teslimat-adresi", "Teslimat Adresi"],
+      [".ckp-kart ~ .ckp-kart ~ .ckp-kart", "yetkili", "Yetkili Bilgisi"],
+      [".ckp-kart ~ .ckp-kart ~ .ckp-kart ~ .ckp-kart", "not", "Not"]]],
+    "customer.html": ["Müşteriler", [
+      [".musteri-arama-satiri", "arama", "Arama"],
+      [".musteri-karti", "musteri-karti", "Müşteri Kartı"]]],
+    "customer-hub.html": ["Müşteri", [
+      ["#hubMusteriSeridi", "musteri-seridi", "Müşteri Şeridi"],
+      ["#hubCariBtn", "cari", "Cari"],
+      ["#hubIslemlerBtn", "islemler", "İşlemler"]]],
+    "customer-temas.html": ["Temas", [
+      ["#temasMusteriKart", "musteri-seridi", "Müşteri Şeridi"],
+      ["#btnTemasGir", "temas-gir", "Temas Gir Tuşu"],
+      [".tm-kart", "temas-karti", "Temas Kaydı"]]],
+    "customer-add.html": ["Yeni Müşteri", [
+      [".ym-ust", "musteri-kodu", "Müşteri Kodu"],
+      ["#yeniMusteriKosul", "kosullar", "Vade / Fatura / Kargo"],
+      [".ic-kutu", "iletisim", "İletişim"],
+      [".ic-kutu ~ .ic-kutu", "adres", "Adres"],
+      [".ic-kutu ~ .ic-kutu ~ .ic-kutu", "teslimat", "Teslimat Adresi"],
+      ["#btnYeniMusteriKaydet", "kaydet", "Kaydet Tuşu"]]],
+    "hareketler.html": ["Satış", [
+      [".hareketler-tile", "musteri-listesi", "Müşteri Listesi"],
+      [".hareketler-tile ~ .hareketler-tile", "yeni-musteri", "Yeni Müşteri Ekle"]]],
+    "marka-karsilastirma.html": ["Marka Karşılaştırma", [
+      [".arama-kutusu", "arama", "Arama"],
+      [".mk-sonuc-karti", "sonuc-karti", "Sonuç Kartı"]]],
+    "ayarlar.html": ["Ayarlar", [
+      [".ay-nav-liste", "finansal", "Finansal Ayarlar"],
+      [".ay-nav-liste ~ .ay-nav-liste", "yonetim", "Yönetim"]]],
+    "firma-ayarlari.html": ["Firma Ayarları", [
+      [".ym-liste", "firma", "Firma"],
+      [".ym-liste ~ .ym-liste", "urun-kodlari", "Ürün Kodları"],
+      [".ym-liste ~ .ym-liste ~ .ym-liste", "para-birimi", "Para Birimi"]]],
+    "guvenlik.html": ["Güvenlik", [
+      ["#gsUyarilar", "uyarilar", "Güvenlik Uyarıları"],
+      [".ay-nav-liste", "giris-guvenligi", "Giriş Güvenliği"],
+      [".ay-nav-liste ~ .ay-nav-liste", "gonderim-guvenligi", "Gönderim Güvenliği"],
+      ["#gsGunluk", "gunluk", "Güvenlik Günlüğü"]]],
+    "menu.html": ["Menü", [
+      [".ym-liste", "veri", "Veri"],
+      [".ym-liste ~ .ym-liste", "ayarlar", "Ayarlar"],
+      [".ym-liste ~ .ym-liste ~ .ym-liste", "yonetim", "Yönetim"]]],
+    "mesaj-sablonlari.html": ["Mesaj Ayarları", [
+      ["#mesajTipSecim", "tur-secimi", "İşlem Türü Seçimi"],
+      [".ayar-kutu", "eposta", "E-posta Metni"],
+      [".ayar-kutu ~ .ayar-kutu", "whatsapp", "WhatsApp Metni"]]],
+    "veri.html": ["Veri Yönetimi", [
+      [".veri-buton-satir", "yedek-yukle", "Yedekle / JSON Yükle"],
+      [".veri-uyari", "uyari", "Uyarı"]]],
+    "hata-kayitlari.html": ["Hata Kayıtları", [
+      [".hk-baslik-serit", "ozet", "Hata Sayısı"],
+      [".hk-filtre-satir", "filtre", "Gün Filtresi"],
+      [".hk-gun-baslik", "gun-basligi", "Gün Başlığı"],
+      [".hk-kart", "hata-karti", "Hata Kartı"]]],
+    "katalog-yukle.html": ["Katalog Güncelle", [
+      [".veri-uyari", "aciklama", "Açıklama"],
+      ["#katMevcut", "mevcut-katalog", "Kullanılan Katalog"],
+      ["#btnPdfSec", "dosya-sec", "Dosya Seç Tuşu"]]],
+    "urun-yukle.html": ["Ürün Kataloğu Yükle", [
+      [".veri-uyari", "aciklama", "Açıklama"],
+      ["#btnDosyaSec", "dosya-sec", "Dosya Seç Tuşu"]]],
     "son-islemler.html": ["Son İşlemler", [
       ["#ilFiltreSatiri", "arama-filtre", "Arama ve Filtre"],
       [".sr-grup-baslik", "gun-basligi", "Gün Başlığı (günlük toplam)"],

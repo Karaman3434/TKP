@@ -1,4 +1,4 @@
-/* TKP.23.12.26-14:31.1892
+/* TKP.23.12.26-19:49.1897
    PANEL NOTLARI (23.12.2026, Abdullah onayı): notu olan panelin sağ üst köşesinde küçük kırmızı üçgen
    (Excel açıklama işareti gibi) + not penceresi. Yalnız yönetici hesabında (body.pn-yonetici). Kod: panel-not.js */
 .pn-konum{ position:relative; }
@@ -30,3 +30,9 @@ body.pn-yonetici [data-pn]{ -webkit-touch-callout:none; -webkit-user-select:none
 .pn-tuslar .pn-sil{ flex:0 0 auto; padding:12px 14px; background:#fff; color:#E0262B; border:1.5px solid #E0262B; }
 .pn-tuslar .pn-sil--onay{ background:#E0262B; color:#fff; }
 .sr-tur .pn-uc{ filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); }   /* renkli (ör. kırmızı KAÇTI) tür kutusunda da seçilsin */
+/* 23.12.2026 kalan sayfalar: köşesinde tuş/yazı olan panellerde üçgen en köşeye, küçük (içeriğe değmesin) */
+.islem-hareket-paneli .pn-uc, #uaAramaBolumu .pn-uc, .ckp-kart .pn-uc, .ug-kart .pn-uc, .ym-ust .pn-uc, .ic-kutu .pn-uc,
+.musteri-arama-satiri .pn-uc, .vt-satir .pn-uc, .cb-kosul .pn-uc, .ckp-kosul .pn-uc, .ft-ozet .pn-uc, .ft-grup .pn-uc, .vt-a-baslik .pn-uc,
+.vt-kdv-not .pn-uc, .hk-baslik-serit .pn-uc, .hk-kart .pn-uc, #mesajTipSecim .pn-uc{
+  top:1px; right:1px; border-width:0 9px 9px 0; }
+#gsUyarilar > .pn-uc:only-child{ display:none; }   /* uyarı yokken boş alanda üçgen havada kalmasın */
