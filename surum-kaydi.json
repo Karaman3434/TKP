@@ -3,20 +3,29 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-14:31.1892",
-    "timestamp": 1798025514188,
-    "dateTime": "23.12.2026 14:31",
-    "title": "Avans Takibi panel notları genişletildi",
-    "summary": "Avans Takibi'nde mevcut Özel Avans, Avans Ekle, Harcamalar'a ek olarak Dönem Şeridi, Avans Toplam Tuşu, Alınan Avans Toplamı ve Kalan / Belgelenen kutularına da panel notu. Kırmızı toplam kutularında üçgen köşeye sıkıştırıldı.",
+    "id": "TKP.23.12.26-15:15.1893",
+    "timestamp": 1798028133669,
+    "dateTime": "23.12.2026 15:15",
+    "title": "Ürün tablolarında rakamlar dikey %15 büyütüldü",
+    "summary": "ADET / LİSTE / İSK / NET / TOPLAM / PRİM hücrelerindeki rakamlar dikey yönde %15 uzun (genişlik aynı, sütunlara sığar). Tek yerden (hareket-tablo.js) — Sepet, Belge Önizleme, Cari Kart ve Mail/WhatsApp PNG'si dahil tüm ürün tablolarında.",
     "changedFiles": [
-      "panel-not.js",
-      "panel-not.css"
+      "hareket-tablo.js"
     ],
-    "version": "TKP.23.12.26-14:31.1892",
-    "date": "23.12.2026 14:31",
+    "version": "TKP.23.12.26-15:15.1893",
+    "date": "23.12.2026 15:15",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-15:15.1893",
+      "timestamp": 1798028133669,
+      "dateTime": "23.12.2026 15:15",
+      "title": "Ürün tablolarında rakamlar dikey %15 büyütüldü",
+      "summary": "ADET / LİSTE / İSK / NET / TOPLAM / PRİM hücrelerindeki rakamlar dikey yönde %15 uzun (genişlik aynı, sütunlara sığar). Tek yerden (hareket-tablo.js) — Sepet, Belge Önizleme, Cari Kart ve Mail/WhatsApp PNG'si dahil tüm ürün tablolarında.",
+      "changedFiles": [
+        "hareket-tablo.js"
+      ]
+    },
     {
       "id": "TKP.23.12.26-14:31.1892",
       "timestamp": 1798025514188,
