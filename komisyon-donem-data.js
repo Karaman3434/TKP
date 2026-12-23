@@ -1,5 +1,5 @@
 /*
-  komisyon-donem-data.js — VERSİYON: TKP.20.12.26-20:20.1866
+  komisyon-donem-data.js — VERSİYON: TKP.23.12.26-12:10.1882
   ==========================================================
   27.09.2026 yeniden tasarım: Ödenebilir Komisyon artık serbest tarihli
   kayıt listesi (eski KomisyonData / odenebilir-komisyon-data.js) yerine,
@@ -142,11 +142,18 @@ var KomisyonDonemData = (function(){
     var n = parseFloat(v);
     return isNaN(n) ? null : n;
   }
+  function komisyonZamanOku(slot, kaynak){
+    var d = kaynak !== undefined ? kaynak : veri;
+    var v = d && d.komisyonZaman ? Number(d.komisyonZaman[slot]) : 0;
+    return v > 0 ? v : 0;
+  }
   function komisyonKaydet(donemAnahtari, slot, tutar, geriBildir){
     var cb = typeof geriBildir === "function" ? geriBildir : function(){};
     try{
       var patch = {donemAnahtari: donemAnahtari};
       patch["komisyon/" + slot] = (tutar === null || tutar === undefined) ? null : tutar;
+      // 23.12.2026 (Abdullah onayı): girilen rakamın altında "son giriş" tarihi/saati için kayıt zamanı.
+      patch["komisyonZaman/" + slot] = (tutar === null || tutar === undefined) ? null : Date.now();
       firebase.database().ref("odenebilirKomisyonDonem").update(patch)
         .then(function(){ cb(true); }).catch(function(err){ cb(false, err); });
     }catch(e){ cb(false, e); }
@@ -198,6 +205,7 @@ var KomisyonDonemData = (function(){
     degistiginde: degistiginde,
     yuklendiMi: yuklendiMi,
     gecerliDonem: gecerliDonem,
+    komisyonZamanOku: komisyonZamanOku,
     donemAnahtariUret: donemAnahtariUret,
     acikDonemleSenkronizeEt: acikDonemleSenkronizeEt,
     arsivOku: arsivOku,

@@ -3,20 +3,60 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-11:48.1881",
-    "timestamp": 1798015738941,
-    "dateTime": "23.12.2026 11:48",
-    "title": "Ana Sayfa: Satıştan prim = Ödenebilir Komisyon 'Program'",
-    "summary": "Ana Sayfa 'Satıştan prim' artık Ödenebilir Komisyon sayfasındaki Komisyon Kontrolü 'Program' ile aynı: ayın 1'inden Ay Sonu tarihine kadar yapılan satışların primi (Ay Sonu yoksa bugüne kadar).",
+    "id": "TKP.23.12.26-12:32.1884",
+    "timestamp": 1798018332802,
+    "dateTime": "23.12.2026 12:32",
+    "title": "Ödenebilir Komisyon: Ay Başı / Ay Sonu kutuları ve Tarih satırı kaldırıldı",
+    "summary": "Komisyon Bilgileri tablosunda AY BAŞI / AY SONU kutucukları yerine kutusuz BAŞLANGIÇ / GÜNCELLEME etiketleri; Tarih giriş satırı kaldırıldı. Tarih artık otomatik: Başlangıç = dönemin 1'i (devirde kendi tarihi), Güncelleme = rakamın girildiği gün (dönem ayı içinde). Tutar değişmezse eski tarih korunur.",
     "changedFiles": [
-      "home-render.js",
-      "surum-kaydi.json"
+      "odenebilir-komisyon.html",
+      "odenebilir-komisyon-render.js",
+      "odenebilir-komisyon-style.css"
     ],
-    "version": "TKP.23.12.26-11:48.1881",
-    "date": "23.12.2026 11:48",
+    "version": "TKP.23.12.26-12:32.1884",
+    "date": "23.12.2026 12:32",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-12:32.1884",
+      "timestamp": 1798018332802,
+      "dateTime": "23.12.2026 12:32",
+      "title": "Ödenebilir Komisyon: Ay Başı / Ay Sonu kutuları ve Tarih satırı kaldırıldı",
+      "summary": "Komisyon Bilgileri tablosunda AY BAŞI / AY SONU kutucukları yerine kutusuz BAŞLANGIÇ / GÜNCELLEME etiketleri; Tarih giriş satırı kaldırıldı. Tarih artık otomatik: Başlangıç = dönemin 1'i (devirde kendi tarihi), Güncelleme = rakamın girildiği gün (dönem ayı içinde). Tutar değişmezse eski tarih korunur.",
+      "changedFiles": [
+        "odenebilir-komisyon.html",
+        "odenebilir-komisyon-render.js",
+        "odenebilir-komisyon-style.css"
+      ]
+    },
+    {
+      "id": "TKP.23.12.26-12:15.1883",
+      "timestamp": 1798017307425,
+      "dateTime": "23.12.2026 12:15",
+      "title": "Panel notları (yalnız yönetici)",
+      "summary": "Ana Sayfa panellerine Excel açıklaması gibi not: panele uzun basınca not penceresi; notu olan panelin sağ üst köşesinde küçük kırmızı üçgen, üçgene dokununca not okunur / düzenlenir / silinir. Yalnız yönetici hesabında görünür; Firebase panelNotlari kuralı kısıtlı hesapların okumasını ve yazmasını engeller.",
+      "changedFiles": [
+        "panel-not.js",
+        "panel-not.css",
+        "home.html",
+        "database.rules.json"
+      ]
+    },
+    {
+      "id": "TKP.23.12.26-12:10.1882",
+      "timestamp": 1798017058060,
+      "dateTime": "23.12.2026 12:10",
+      "title": "Ödenebilir Komisyon: son giriş tarihleri, Son kontrol / Son sipariş, hakediş etiketi",
+      "summary": "Ödenebilir Komisyon ve Komisyon rakamlarının altında yeşil son giriş tarihi · saati (komisyon için kayıt zamanı yeni komisyonZaman alanında). Komisyon Kontrolü: MERKEZ OFİS altında 'Son kontrol' + tarih, PROGRAM altında 'Son sipariş' + prim kazandıran son siparişin tarihi · saati (silinirse bir öncekinin). Brüt ve Net kartlarına 'Tahsilattan gelen ödemelerden hakediş' etiketi.",
+      "changedFiles": [
+        "odenebilir-komisyon.html",
+        "odenebilir-komisyon-render.js",
+        "odenebilir-komisyon-style.css",
+        "komisyon-donem-data.js",
+        "home-data.js"
+      ]
+    },
     {
       "id": "TKP.23.12.26-11:48.1881",
       "timestamp": 1798015738941,

@@ -195,6 +195,15 @@
         ".write": "auth != null && $abas.matches(/^[0-9A-Za-z-]{4,20}$/)",
         ".validate": "newData.hasChildren(['z']) && newData.child('z').isNumber() && (!newData.child('ad').exists() || (newData.child('ad').isString() && newData.child('ad').val().length <= 160)) && (!newData.child('b').exists() || (newData.child('b').isString() && newData.child('b').val().length <= 30))"
       }
+    },
+    "panelNotlari": {
+      ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      "$sayfa": {
+        "$panel": {
+          ".validate": "newData.hasChildren(['metin','zaman']) && newData.child('metin').isString() && newData.child('metin').val().length > 0 && newData.child('metin').val().length <= 2000 && newData.child('zaman').isNumber()"
+        }
+      }
     }
   }
 }

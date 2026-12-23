@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="home-style.css?v=TKP.12.12.26-21:03.1853">
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.12.12.26-21:03.1853">
-<link rel="stylesheet" href="odenebilir-komisyon-style.css?v=TKP.20.12.26-20:20.1866">
+<link rel="stylesheet" href="odenebilir-komisyon-style.css?v=TKP.23.12.26-12:32.1884">
 <link rel="stylesheet" href="maas-hesaplama-style.css?v=TKP.12.12.26-21:03.1853">
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.12.12.26-21:03.1853">
@@ -97,22 +97,21 @@
     <div class="ok-kutu-baslik">💰 Komisyon Bilgileri <span class="okb-baslik-ek">· merkez ofisten</span></div>
     <div class="okb-tablo">
       <div></div>
-      <div class="okb-bas" id="okBasiBas">AY BAŞI <span id="okBasiKilit" hidden>🔒</span></div>
-      <div class="okb-bas" id="okSonuBas">AY SONU</div>
-
-      <div class="okb-et">Tarih</div>
-      <input type="text" id="okBasiTarih" class="ok-giris" placeholder="gg.aa.yyyy" inputmode="numeric" autocomplete="off" maxlength="10">
-      <input type="text" id="okSonuTarih" class="ok-giris" placeholder="gg.aa.yyyy" inputmode="numeric" autocomplete="off" maxlength="10">
-      <div class="okb-ayrac"></div>
+      <!-- 23.12.2026 (Abdullah onayı): AY BAŞI / AY SONU kutucukları ve Tarih satırı kaldırıldı; yalın sütun etiketleri.
+           Tarih artık elle girilmez (gizli alan): Başlangıç = dönemin 1'i, Güncelleme = rakamın girildiği gün. -->
+      <div class="okb-bas" id="okBasiBas">BAŞLANGIÇ <span id="okBasiKilit" hidden>🔒</span></div>
+      <div class="okb-bas" id="okSonuBas">GÜNCELLEME</div>
+      <input type="hidden" id="okBasiTarih">
+      <input type="hidden" id="okSonuTarih">
 
       <div class="okb-et">Ödenebilir Komisyon<small class="okb-rozet okb-rozet--hesap">● hesaba girer</small></div>
-      <input type="text" id="okBasiTutar" class="ok-giris" placeholder="Tutar" inputmode="decimal" autocomplete="off">
-      <input type="text" id="okSonuTutar" class="ok-giris" placeholder="Tutar" inputmode="decimal" autocomplete="off">
+      <div class="ok-gt"><input type="text" id="okBasiTutar" class="ok-giris" placeholder="Tutar" inputmode="decimal" autocomplete="off"><div class="ok-gt-z" id="okBasiTutarZaman"></div></div>
+      <div class="ok-gt"><input type="text" id="okSonuTutar" class="ok-giris" placeholder="Tutar" inputmode="decimal" autocomplete="off"><div class="ok-gt-z" id="okSonuTutarZaman"></div></div>
       <div class="okb-ayrac"></div>
 
       <div class="okb-et">Komisyon<small class="okb-rozet okb-rozet--kontrol">● kontrol</small></div>
-      <input type="text" id="okBasiKomisyon" class="ok-giris" placeholder="Tutar" inputmode="decimal" autocomplete="off">
-      <input type="text" id="okSonuKomisyon" class="ok-giris" placeholder="Tutar" inputmode="decimal" autocomplete="off">
+      <div class="ok-gt"><input type="text" id="okBasiKomisyon" class="ok-giris" placeholder="Tutar" inputmode="decimal" autocomplete="off"><div class="ok-gt-z" id="okBasiKomisyonZaman"></div></div>
+      <div class="ok-gt"><input type="text" id="okSonuKomisyon" class="ok-giris" placeholder="Tutar" inputmode="decimal" autocomplete="off"><div class="ok-gt-z" id="okSonuKomisyonZaman"></div></div>
     </div>
     <div class="ok-tutar-kutu-not" id="okBasiNot" hidden></div>
     <div class="ok-tutar-kutu-not" id="okSonuNot" hidden></div>
@@ -124,18 +123,20 @@
       <div class="ok-fark-kutu-deger" id="okFarkDeger">—</div>
       <div class="ok-fark-kutu-ek" id="okFarkEk" hidden></div>
       <div class="ok-fark-kutu-alt" id="okFarkAlt">Ay sonu tutarını yazınca hesaplanır</div>
+      <div class="ok-th">Tahsilattan gelen ödemelerden hakediş</div>
     </div>
     <div class="ok-fark-kutu ok-fark-kutu--net" id="okNetKutu">
       <div class="ok-fark-kutu-etiket">NET ÖDENEBİLİR KOMİSYON</div>
       <div class="ok-fark-kutu-deger" id="okNetDeger">—</div>
       <div class="ok-fark-kutu-alt" id="okNetAlt">—</div>
+      <div class="ok-th">Tahsilattan gelen ödemelerden hakediş</div>
     </div>
     <div class="okk" id="okKontrolKutu">
       <div class="okk-baslik">🔍 KOMİSYON KONTROLÜ</div>
       <div class="okk-alt" id="okKontrolAlt">—</div>
       <div class="okk-iki">
-        <div class="okk-kutu"><b>MERKEZ OFİS</b><span id="okKontrolMerkez">—</span><i>Ay sonu − ay başı komisyon</i></div>
-        <div class="okk-kutu"><b>PROGRAM</b><span id="okKontrolProgram">—</span><i>Bu tarihler arası satış primi</i></div>
+        <div class="okk-kutu"><b>MERKEZ OFİS</b><span id="okKontrolMerkez">—</span><em class="okk-zaman">Son kontrol<u id="okKontrolMerkezZaman">—</u></em></div>
+        <div class="okk-kutu"><b>PROGRAM</b><span id="okKontrolProgram">—</span><em class="okk-zaman">Son sipariş<u id="okKontrolProgramZaman">—</u></em></div>
       </div>
       <div class="okk-fark" id="okKontrolFark"><div id="okKontrolFarkBaslik">FARK</div><strong id="okKontrolFarkDeger">—</strong><small id="okKontrolFarkMetin">Ay sonu komisyonunu yazınca karşılaştırılır</small></div>
       <div class="okk-dip">Yalnız doğruluk kontrolü içindir · ödeme hesabına girmez</div>
@@ -156,16 +157,16 @@
 <script src="ust-bar-davranis.js?v=TKP.12.12.26-21:03.1853"></script>
 <script src="hata-log.js?v=WG.271026.2238.1128"></script>
 <!-- 20.12.2026: Komisyon Kontrolü — programın kendi ay primi (Ana Sayfa ile aynı hesap). -->
-<script src="home-data.js?v=TKP.20.12.26-19:41.1865"></script>
-<script src="komisyon-donem-data.js?v=TKP.20.12.26-20:20.1866"></script>
+<script src="home-data.js?v=TKP.23.12.26-12:10.1882"></script>
+<script src="komisyon-donem-data.js?v=TKP.23.12.26-12:10.1882"></script>
 <script src="maas-kayit-data.js?v=WG.271026.2238.1125"></script>
 <script src="maas-hesaplama-data.js?v=TKP.02.11.26-20:12.1443"></script>
 <script src="maas-ortak-hesap.js?v=TKP.02.11.26-20:28.1447"></script>
 <script src="ortak-yardimci.js?v=TKP.10.12.26-14:12.1816"></script>
-<script src="odenebilir-komisyon-render.js?v=TKP.20.12.26-20:20.1866"></script>
+<script src="odenebilir-komisyon-render.js?v=TKP.23.12.26-12:32.1884"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.23.12.26-11:48.1881"></script>
+<script src="menu-cekmece.js?v=TKP.23.12.26-12:32.1884"></script>
 </body>
 </html>
