@@ -1,4 +1,4 @@
-/* TKP.23.12.26-14:31.1892
+/* TKP.23.12.26-15:24.1894
    PANEL NOTLARI (23.12.2026, Abdullah onayı — mockup "yalnız üçgen")
    Excel'deki açıklama gibi: bir panele UZUN BASINCA (≈0,55 sn) not penceresi açılır; not kaydedilen
    panelin sağ üst köşesinde küçük kırmızı üçgen görünür; üçgene dokununca not okunur / düzenlenir / silinir.
@@ -172,12 +172,16 @@
       ["#okFarkKutu", "brut-komisyon", "Ödenebilir Komisyon (Brüt)"],
       ["#okNetKutu", "net-komisyon", "Net Ödenebilir Komisyon"],
       ["#okKontrolKutu", "komisyon-kontrolu", "Komisyon Kontrolü"]]],
+    // 23.12.2026 (Abdullah): Maaş — dönem şeridi, Maaş Kartı başlığı ve hesap kapatma tuşu eklendi.
     "maas-hesaplama.html": ["Maaş", [
+      ["#mhDonemBar", "donem", "Dönem Şeridi"],
+      [".mh-kart-baslik", "maas-karti-baslik", "Maaş Kartı Başlığı"],
       [".mh-toplam-kutu", "maas-karti", "Net Maaş + Net Prim"],
       ["#mhNetMaasSatiri", "net-maas", "Net Maaş"],
       ["a.mh-ozet-satir[href^='odenebilir-komisyon']", "net-prim", "Net Prim"],
       ["#mhAvansSatiri", "avans-kesinti", "Avans / Kesinti"],
-      [".mh-yatacak-kutu-standalone", "hesaba-yatacak", "Hesaba Yatacak Maaş"]]],
+      [".mh-yatacak-kutu-standalone", "hesaba-yatacak", "Hesaba Yatacak Maaş"],
+      ["#btnAyiKayitEt", "hesap-kapat", "Ay Hesabı Kapatma Tuşu"]]],
     "km.html": ["KM", [
       ["#kmDunOzet", "dun-ozet", "Dünkü Kayıt"],
       [".km-toplam-kutu--is", "is-km", "İş KM"],
