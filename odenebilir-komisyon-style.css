@@ -1,4 +1,4 @@
-/* odenebilir-komisyon-style.css — TKP.20.12.26-20:20.1866
+/* odenebilir-komisyon-style.css — TKP.23.12.26-12:10.1882
    04.11.2026 (Abdullah onayı — mockup): fotoğraf/OCR stilleri kaldırıldı.
    Sayfa kenardan kenara (yan boşluk yok); küçük/ince kutu başlıkları;
    Ay Başı/Ay Sonu giriş kutuları ortalı, etiketsiz (ipucu yazısıyla);
@@ -229,3 +229,11 @@ main.sayfa.ok-sayfa { padding: 8px 0 24px; }
 .okd-kart p{ font-size:13px; font-weight:600; color:#334155; line-height:1.4; margin:0 0 6px; }
 .okd-b{ display:block; width:100%; min-height:50px; border:0; border-radius:12px; font-size:16px; font-weight:900; margin-top:10px; font-family:inherit; color:#fff; background:#d97a0e; cursor:pointer; }
 .okd-b--gri{ background:#94a3b8; }
+/* 23.12.2026 (Abdullah onayı): girilen rakamların altında YEŞİL son giriş tarihi/saati; Komisyon Kontrolü kutularında
+   "Son kontrol" / "Son sipariş" + yeşil tarih; Brüt/Net kartlarında "Tahsilattan gelen ödemelerden hakediş". */
+.ok-sayfa .ok-gt{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.ok-sayfa .ok-gt-z{ text-align:center; font-size:10.5px; font-weight:800; color:#0e9f4a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:13px; line-height:13px; }
+.ok-sayfa .okk-zaman{ display:block; margin-top:4px; font-style:normal; font-size:10px; font-weight:800; color:#16488A; line-height:1.45; }
+.ok-sayfa .okk-zaman u{ display:block; text-decoration:none; color:#0e9f4a; white-space:nowrap; }
+.ok-sayfa .ok-th{ margin-top:4px; font-size:10.5px; font-weight:700; opacity:.85; letter-spacing:.2px; }
+@media (min-width:700px){ .ok-sayfa .ok-gt-z{ font-size:12px; line-height:15px; min-height:15px; } .ok-sayfa .okk-zaman{ font-size:12px; } .ok-sayfa .ok-th{ font-size:12px; } }

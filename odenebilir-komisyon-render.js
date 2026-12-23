@@ -1,5 +1,5 @@
 /*
-  odenebilir-komisyon-render.js — VERSİYON: TKP.20.12.26-20:20.1866
+  odenebilir-komisyon-render.js — VERSİYON: TKP.23.12.26-12:10.1882
   ================================================================
   04.11.2026 (Abdullah onayı — mockup üzerinden) YENİDEN TASARIM:
   1) FOTOĞRAF YÜKLEME / OCR KALDIRILDI (Tesseract, sıkıştırma, 1./2. Fotoğraf).
@@ -343,7 +343,29 @@ function merkezKomisyonu(basi, sonu){
 /* Komisyon Kontrolü: merkez ofis (Ay Sonu − Ay Başı komisyonu) ↔ program (aynı ayın 1'inden
    Ay Sonu tarihine kadar yapılan satışların primi — Ana Sayfa "ay primi" ile aynı hesap).
    ay/yil: dönem; sonuTarihIso: Ay Sonu okuma tarihi (yoksa bugün / ay sonu); merkez: sayı ya da null. */
-function kontrolCiz(ay, yil, sonuTarihIso, merkez){
+/* 23.12.2026 (Abdullah onayı): son giriş / son kontrol / son sipariş zamanları (gg.aa.yyyy · ss:dd). */
+function okZamanMetni(ms, saatli){
+  if(!(ms > 0)) return "";
+  var d = new Date(ms), iki = function(n){ return ("0"+n).slice(-2); };
+  var t = iki(d.getDate()) + "." + iki(d.getMonth()+1) + "." + d.getFullYear();
+  return saatli === false ? t : t + " · " + iki(d.getHours()) + ":" + iki(d.getMinutes());
+}
+// Girilen rakamların altındaki yeşil satır: Ödenebilir Komisyon → kaydın kayitZamani; Komisyon → komisyonZaman/{slot}.
+// kaynak: undefined = açık dönem (KomisyonDonemData), nesne = arşiv kaydı, null = kayıt yok.
+function girisZamanlariniYaz(basi, sonu, kaynak){
+  try{
+    var yaz = function(id, ms){ var e = el(id); if(e) e.textContent = okZamanMetni(ms); };
+    yaz("okBasiTutarZaman", basi && basi.kayitZamani);
+    yaz("okSonuTutarZaman", sonu && sonu.kayitZamani);
+    var kz = function(slot){
+      if(kaynak === null || KomisyonDonemData.komisyonOku(slot, kaynak) === null) return 0;
+      return KomisyonDonemData.komisyonZamanOku ? KomisyonDonemData.komisyonZamanOku(slot, kaynak) : 0;
+    };
+    yaz("okBasiKomisyonZaman", kz("birinci"));
+    yaz("okSonuKomisyonZaman", kz("ikinci"));
+  }catch(e){}
+}
+function kontrolCiz(ay, yil, sonuTarihIso, merkez, kaynak){
   try{
     var ayGunSayisi = new Date(yil, ay, 0).getDate();
     var sonGun = ayGunSayisi;
@@ -363,6 +385,15 @@ function kontrolCiz(ay, yil, sonuTarihIso, merkez){
     }
     el("okKontrolProgram").textContent = program === null ? "—" : fmtTL_BN(program);
     el("okKontrolMerkez").textContent = merkez === null ? "—" : fmtTL_BN(merkez);
+    // 23.12.2026: PROGRAM altında prim kazandıran son siparişin tarihi · saati (silinirse bir önceki).
+    var son = (program !== null && typeof IsTakipData.aralikSonPrimliSiparis === "function") ? IsTakipData.aralikSonPrimliSiparis(ay, yil, sonGun) : null;
+    el("okKontrolProgramZaman").textContent = !son ? "—" : (son.ts ? okZamanMetni(son.ts) : iki(son.gun) + "." + iki(son.ay) + "." + son.yil);
+    // MERKEZ OFİS altında son kontrol: komisyon rakamının en son kaydedildiği gün (yoksa Ay Sonu okuma tarihi).
+    var mz = 0;
+    if(kaynak !== null && typeof KomisyonDonemData !== "undefined" && KomisyonDonemData.komisyonZamanOku){
+      mz = Math.max(KomisyonDonemData.komisyonZamanOku("birinci", kaynak), KomisyonDonemData.komisyonZamanOku("ikinci", kaynak));
+    }
+    el("okKontrolMerkezZaman").textContent = merkez === null ? "—" : (mz > 0 ? okZamanMetni(mz, false) : (sonuTarihIso ? tarihGoster(sonuTarihIso) : "—"));
 
     var kutu = el("okKontrolFark"), deger = el("okKontrolFarkDeger"), metin = el("okKontrolFarkMetin");
     kutu.classList.remove("okk-fark--var", "okk-fark--esit");
@@ -531,6 +562,7 @@ function acikDonemiCiz(){
     girisleriDoldur(basi, sonu, devir && !okBasiKilitAcik, false);
     komisyonGirisleriDoldur(KomisyonDonemData.komisyonOku("birinci"), KomisyonDonemData.komisyonOku("ikinci"), false);
     kontrolCiz(acik.ay, acik.yil, sonu && sonu.tarih, merkezKomisyonu(KomisyonDonemData.komisyonOku("birinci"), KomisyonDonemData.komisyonOku("ikinci")));
+    girisZamanlariniYaz(basi, sonu);
     var kilitIk = el("okBasiKilit");
     kilitIk.textContent = (devir && !okBasiKilitAcik) ? "🔒" : "✎";
     kilitIk.hidden = !(devir || duzeltilmis);
@@ -584,7 +616,8 @@ function kapaliDonemiCiz(k){
   sNot.textContent = "🔒 Kapalı dönem (salt okunur)";
   girisleriDoldur(null, null, true, true);
   komisyonGirisleriDoldur(null, null, true);
-  kontrolCiz(k.ay, k.yil, null, null);
+  girisZamanlariniYaz(null, null, null);
+  kontrolCiz(k.ay, k.yil, null, null, null);
   ekstraSatirlariniCiz([], false);
   komisyonKutulariniYaz(null, null, "Bu dönemin ay başı/ay sonu kaydı arşivde yok", 0, k.brutPrim || 0, k.netPrim || 0);
 
@@ -595,7 +628,8 @@ function kapaliDonemiCiz(k){
     var basi = devirKaydiniHazirla(a.birinci || null, anahtar), sonu = a.ikinci || null;
     girisleriDoldur(basi, sonu, true, true);
     komisyonGirisleriDoldur(KomisyonDonemData.komisyonOku("birinci", a), KomisyonDonemData.komisyonOku("ikinci", a), true);
-    kontrolCiz(k.ay, k.yil, sonu && sonu.tarih, merkezKomisyonu(KomisyonDonemData.komisyonOku("birinci", a), KomisyonDonemData.komisyonOku("ikinci", a)));
+    girisZamanlariniYaz(basi, sonu, a);
+    kontrolCiz(k.ay, k.yil, sonu && sonu.tarih, merkezKomisyonu(KomisyonDonemData.komisyonOku("birinci", a), KomisyonDonemData.komisyonOku("ikinci", a)), a);
     var ekstra = a.ekstraPrimler ? Object.keys(a.ekstraPrimler).map(function(id){
       var x = a.ekstraPrimler[id];
       return {id: id, aciklama: x.aciklama || "", tutar: parseFloat(x.tutar) || 0, zaman: x.zaman || 0};

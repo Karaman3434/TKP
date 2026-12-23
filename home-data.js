@@ -1,4 +1,4 @@
-/* home-data.js — TKP.20.12.26-19:41.1865 */
+/* home-data.js — TKP.23.12.26-12:10.1882 */
 /*
   home-data.js
   ============
@@ -140,6 +140,33 @@ var IsTakipData = (function(){
     return toplamPrim;
   }
 
+  /* 23.12.2026 (Abdullah onayı): Komisyon Kontrolü "PROGRAM" kutusunun altındaki "Son sipariş" — aralikPrimi ile AYNI
+     aralık ve kurallarla, PRİM KAZANDIRAN en son siparişin {ts, tarih}. Sipariş silinince arşivden düştüğü için
+     kendiliğinden bir önceki primli sipariş gelir. Yoksa null. */
+  function aralikSonPrimliSiparis(ay, yil, sonGun){
+    var ayAd = AYLAR[ay-1], yilMetin = String(yil);
+    var siparisler = arsivData.siparis || [];
+    var en = null, enAnahtar = -1;
+    for(var i=0;i<siparisler.length;i++){
+      var k = siparisler[i];
+      if(!k.tarih || k.durum === "beklemede") continue;
+      var parca = k.tarih.split(" ");
+      if((parca[1]||"")!==ayAd || (parca[2]||"")!==yilMetin) continue;
+      var gun = parseInt(parca[0], 10);
+      if(!gun || gun > sonGun) continue;
+      var primVar = false;
+      if(k.urunler) for(var j=0;j<k.urunler.length;j++){
+        var u = k.urunler[j];
+        if(((u.iskonto||0) <= 60) && ((u.iskBirim||0)-(u.dipFiyat||0)) * (u.adet||1) > 0){ primVar = true; break; }
+      }
+      if(!primVar) continue;
+      var ts = Number(k.ts) || 0;
+      var anahtar = ts > 0 ? ts : new Date(yil, ay-1, gun).getTime();
+      if(anahtar > enAnahtar){ enAnahtar = anahtar; en = {ts: ts > 0 ? ts : 0, gun: gun, ay: ay, yil: yil}; }
+    }
+    return en;
+  }
+
   function gununIslemOzeti(){
     var isGunu = buGununIsGunuTarihi();
     var dokum = {numune:0, teklif:0, proforma:0, siparis:0};
@@ -249,6 +276,7 @@ var IsTakipData = (function(){
     buAyinVerisi: buAyinVerisi,
     bugununVerisi: bugununVerisi,
     aralikPrimi: aralikPrimi,
+    aralikSonPrimliSiparis: aralikSonPrimliSiparis,
     gununIslemOzeti: gununIslemOzeti,
     gunlukIslemSayilari: gunlukIslemSayilari,
     gunIslemleri: gunIslemleri,
