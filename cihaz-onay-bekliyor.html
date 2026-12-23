@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="home-style.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="cihaz-engelli-style.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="cihaz-onay-bekliyor-style.css?v=WG.251026.0145.1014">
+<link rel="stylesheet" href="cihaz-onay-style.css?v=TKP.23.12.26-23:06.1898">
 </head>
 <body>
 <div class="sayfa-rota-serit">
@@ -43,34 +44,93 @@
 
 <main class="engelli-kutu">
   <div class="logo">İŞ TAKİP</div>
-  <div class="engelli-ikon" id="onayIkon">⏳</div>
-  <h1 class="onay-bekliyor-baslik" id="onayBaslik">Onay Bekleniyor</h1>
-  <div id="onayCihazAd" hidden style="display:inline-block;background:#eef2f7;color:#003a70;font-weight:900;font-size:14px;border-radius:10px;padding:8px 14px;margin:6px 0 10px"></div>
-  <p id="onayMetin1">İsteğin yöneticiye gönderildi. Yönetici onayladığında aynı linkle tekrar giriş yapabilirsin.</p>
-  <p id="onayMetin2" hidden></p>
+  <div class="co-adim"><span class="co-adim--tamam">✓ Cihaz adı</span><span class="co-adim--tamam">✓ Giriş</span><span class="co-adim--simdi">3 Onay</span></div>
+  <div class="co-ikon" id="onayIkon">⏳</div>
+  <h1 class="co-baslik co-baslik--bekle" id="onayBaslik">Onay Bekleniyor</h1>
+  <p class="co-metin" id="onayMetin1">İsteğin yöneticiye gönderildi. Yönetici onaylamadan program açılmaz.</p>
+  <p class="co-metin" id="onayMetin2" hidden></p>
+  <div class="co-satirlar">
+    <div class="co-satir"><span>Cihaz</span><b id="onayCihazAd">—</b></div>
+    <div class="co-satir"><span>Hesap</span><b id="onayHesap">—</b></div>
+    <div class="co-satir" id="onayIstekSatir"><span>İstek</span><b id="onayIstek">—</b></div>
+  </div>
+  <div class="co-durum" id="onayDurum">● Onay bekleniyor</div>
+  <button type="button" class="co-tus" id="onayKontrolBtn">Onaylandı mı? Kontrol Et</button>
+  <button type="button" class="co-tus co-tus--gri" id="onayCikisBtn">Çıkış Yap</button>
+  <div class="co-kod" id="onayKod"></div>
 </main>
 <script>
-/* 04.11.2026 (Abdullah onayı): cihaz adı + "Cihaz Sınırı Doldu" varyantı.
-   auth.js yönlendirirken ?ad=...&sinir=1 gönderir; yoksa yerel ada bakılır. */
+/* 23.12.2026 (Abdullah onayı — istisnasız cihaz onayı): oturum AÇIK bekler. Yönetici onaylayınca
+   cihazOnaylari/{uid}/{cihazId} "onayli" olur ve bu ekran kendiliğinden Ana Sayfa'ya geçer.
+   auth.js yönlendirirken ?ad=&hesap=&sinir=1 / durum=red / durum=baglanti gönderir. */
 (function(){
-  try{
-    var q = new URLSearchParams(window.location.search);
-    var ad = (q.get("ad") || "").trim();
-    if(!ad){ try{ ad = (localStorage.getItem("weicon_cihaz_adi") || "").trim(); }catch(e){} }
-    if(ad){
-      var el = document.getElementById("onayCihazAd");
-      el.textContent = "📱 " + ad;
-      el.hidden = false;
+  var q = new URLSearchParams(window.location.search);
+  function el(id){ return document.getElementById(id); }
+  var ad = (q.get("ad") || "").trim();
+  if(!ad){ try{ ad = (localStorage.getItem("weicon_cihaz_adi") || "").trim(); }catch(e){} }
+  el("onayCihazAd").textContent = ad ? "📱 " + ad : "—";
+  el("onayHesap").textContent = q.get("hesap") || "—";
+  var cihazId = ""; try{ cihazId = localStorage.getItem("weicon_cihaz_id") || ""; }catch(e){}
+  if(cihazId) el("onayKod").textContent = "Cihaz kodu: " + cihazId;
+  var durum = q.get("durum") || "";
+  function metin(ikon, baslik, sinif, m1, m2){
+    el("onayIkon").textContent = ikon; el("onayBaslik").textContent = baslik;
+    el("onayBaslik").className = "co-baslik " + sinif; el("onayMetin1").innerHTML = m1;
+    if(m2){ el("onayMetin2").textContent = m2; el("onayMetin2").hidden = false; }
+  }
+  if(q.get("sinir") === "1"){
+    metin("🚫", "Cihaz Sınırı Doldu", "co-baslik--red", "Bu hesapla en fazla <b>3 cihaz</b> tanımlı. Sınır dolu olduğu için bu cihazda program açılmaz.", "Yöneticinle iletişime geç.");
+  }
+  if(durum === "red"){
+    metin("🚫", "Onay Reddedildi", "co-baslik--red", "Yönetici bu cihazın bu hesapla girişini reddetti. Program bu cihazda açılmaz.");
+    el("onayDurum").textContent = "● Reddedildi"; el("onayDurum").className = "co-durum co-durum--red";
+    el("onayKontrolBtn").hidden = true;
+  }
+  if(durum === "baglanti"){
+    metin("📶", "Onay Kontrol Edilemedi", "co-baslik--bekle", "Bağlantı olmadığı için bu cihazın onayı kontrol edilemedi. Bu cihaz daha önce onay almadığı için program açılmaz.", "İnternet bağlantısını kontrol edip tekrar dene.");
+    el("onayDurum").textContent = "● Bağlantı yok";
+  }
+  var dinleyici = null;
+  function anaSayfa(){
+    try{ localStorage.setItem("weicon_son_aktivite", Date.now().toString()); }catch(e){}
+    window.location.replace("home.html");
+  }
+  function kontrol(sn){
+    var k = sn && sn.val() || {};
+    if(k.istek){ var d = new Date(k.istek); el("onayIstek").textContent = ("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear()+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
+    if(k.cihazAdi) el("onayCihazAd").textContent = "📱 " + k.cihazAdi;
+    if(k.durum === "onayli"){
+      el("onayDurum").textContent = "● Onaylandı"; el("onayDurum").style.cssText = "background:#DDF5E6;color:#0e6b34";
+      anaSayfa();
+    } else if(k.durum === "reddedildi" && durum !== "red"){
+      window.location.replace("cihaz-onay-bekliyor.html?durum=red&ad=" + encodeURIComponent(k.cihazAdi || ad) + "&hesap=" + encodeURIComponent(q.get("hesap") || ""));
     }
-    if(q.get("sinir") === "1"){
-      document.getElementById("onayIkon").textContent = "🚫";
-      document.getElementById("onayBaslik").textContent = "Cihaz Sınırı Doldu";
-      document.getElementById("onayMetin1").innerHTML = "Bu link ile en fazla <b>3 cihaz</b> tanımlı. Sınır dolu olduğu için bu cihazda program açılmaz.";
-      var m2 = document.getElementById("onayMetin2");
-      m2.textContent = "Yöneticinle iletişime geç.";
-      m2.hidden = false;
-    }
-  }catch(e){}
+  }
+  function basla(){
+    try{
+      firebase.auth().onAuthStateChanged(function(u){
+        if(!u){
+          // Oturum yok: eski davranış — giriş ekranına dönüş düğmesi
+          el("onayCikisBtn").textContent = "Giriş Ekranına Dön";
+          el("onayKontrolBtn").hidden = true; el("onayIstekSatir").hidden = true;
+          return;
+        }
+        if(!cihazId) return;
+        var ref = firebase.database().ref("cihazOnaylari/" + u.uid + "/" + cihazId);
+        if(!dinleyici){ dinleyici = ref; ref.on("value", kontrol, function(){}); }
+      });
+    }catch(e){}
+  }
+  el("onayKontrolBtn").onclick = function(){
+    var b = this; b.disabled = true; b.textContent = "Kontrol ediliyor...";
+    // Ana Sayfa'yı açmayı dene: onay varsa içeri girer, yoksa auth.js bu ekrana geri getirir.
+    setTimeout(function(){ anaSayfa(); }, 300);
+  };
+  el("onayCikisBtn").onclick = function(){
+    var git = function(){ window.location.replace("login.html"); };
+    try{ if(firebase.auth().currentUser) firebase.auth().signOut().then(git, git); else git(); }catch(e){ git(); }
+  };
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", basla); else setTimeout(basla, 0);
 })();
 </script>
 
@@ -78,6 +138,6 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="firebase-config.js?v=WG.271026.2238.1121"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="auth.js?v=TKP.20.12.26-16:38.1864"></script>
+<script src="auth.js?v=TKP.23.12.26-23:06.1898"></script>
 </body>
 </html>

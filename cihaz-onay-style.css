@@ -1,0 +1,71 @@
+/* cihaz-onay-style.css — TKP.23.12.26-23:06.1898
+   CİHAZ TANITMA + İSTİSNASIZ ONAY (23.12.2026, Abdullah onayı — 4 ekranlı tasarım):
+   Giriş ekranındaki "Cihazını Tanıt" adımı ve Onay Bekleniyor ekranı bu ortak parçaları kullanır. */
+.co-adim{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin:0 0 14px; }
+.co-adim span{ font-size:11px; font-weight:900; padding:5px 10px; border-radius:20px; background:#E3E9EE; color:#7a8a9a; }
+.co-adim span.co-adim--simdi{ background:#16488A; color:#fff; }
+.co-adim span.co-adim--tamam{ background:#0e9f4a; color:#fff; }
+.co-ikon{ font-size:44px; margin:4px 0 2px; text-align:center; }
+.co-baslik{ font-size:21px; font-weight:900; color:#073b70; margin:4px 0 6px; text-align:center; }
+.co-baslik--bekle{ color:#a66a0a; }
+.co-baslik--red{ color:#c0392b; }
+.co-metin{ font-size:13.5px; color:#4a5a6a; line-height:1.5; font-weight:600; text-align:center; margin:0 0 4px; }
+.co-ornek{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.co-ornek button{ font:inherit; font-size:12px; font-weight:800; color:#16488A; background:#EEF3FA; border:1px solid #C9D6E6; border-radius:20px; padding:6px 11px; cursor:pointer; }
+.co-bilgi{ margin-top:14px; background:#FFF8E6; border:1.5px solid #F3D9A0; border-radius:12px; padding:10px 12px; font-size:12px; font-weight:700; color:#7a5a10; text-align:left; line-height:1.45; }
+.co-cip{ display:flex; align-items:center; gap:10px; background:#EEF3FA; border:1.5px solid #C9D6E6; border-radius:12px; padding:10px 12px; text-align:left; margin:0 0 4px; }
+.co-cip-ik{ font-size:24px; }
+.co-cip b{ font-size:15px; color:#073b70; display:block; word-break:break-word; }
+.co-cip small{ font-size:11px; color:#6a7a8a; font-weight:700; }
+.co-cip button{ margin-left:auto; flex:0 0 auto; font:inherit; font-size:12px; font-weight:900; color:#16488A; border:1.5px solid #16488A; border-radius:10px; padding:6px 10px; background:#fff; cursor:pointer; }
+.co-satirlar{ margin-top:12px; }
+.co-satir{ display:flex; justify-content:space-between; gap:10px; font-size:13px; font-weight:700; color:#4a5a6a; padding:9px 0; border-bottom:1px solid #EEF1F4; text-align:left; }
+.co-satir b{ color:#073b70; text-align:right; word-break:break-word; }
+.co-durum{ display:inline-block; margin-top:12px; background:#FFF1D6; color:#a66a0a; font-weight:900; font-size:12px; border-radius:20px; padding:6px 12px; }
+.co-durum--red{ background:#FDE2E2; color:#c0392b; }
+.co-tus{ display:block; width:100%; border:0; border-radius:12px; padding:14px; font:inherit; font-size:15px; font-weight:900; color:#fff; background:#16488A; margin-top:16px; cursor:pointer; }
+.co-tus:disabled{ opacity:.6; }
+.co-tus--gri{ background:#E3E9EE; color:#16488A; margin-top:10px; }
+.co-kod{ margin-top:12px; font-size:11px; font-weight:700; color:#8a96a3; text-align:center; }
+.co-hata{ display:none; color:#c0392b; font-size:12px; font-weight:800; margin-top:8px; text-align:left; }
+
+/* ---- Yönetici: Ana Sayfa şeridi + Cihazlar ve Kullanıcılar "Onay Bekleyenler" ---- */
+.co-serit{ display:flex; align-items:center; gap:10px; margin:0 0 10px; background:#E0262B; color:#fff; border-radius:14px; padding:12px 14px; text-decoration:none; box-shadow:0 2px 6px rgba(224,38,43,.25); }
+.co-serit b{ display:block; font-size:14.5px; font-weight:900; }
+.co-serit small{ display:block; font-size:11.5px; font-weight:700; opacity:.92; }
+.co-serit-ik{ font-size:20px; }
+.co-serit-ok{ margin-left:auto; font-size:24px; font-weight:900; }
+#coBolum{ margin:0 0 14px; }
+#coBolum[hidden]{ display:none; }
+.co-bb{ font-size:12px; font-weight:900; color:#7a8a9a; letter-spacing:.5px; margin:4px 2px 8px; display:flex; align-items:center; gap:8px; }
+.co-bb i{ font-style:normal; background:#E0262B; color:#fff; border-radius:20px; padding:2px 8px; font-size:11px; }
+.co-kart{ background:#fff; border:2px solid #F3B544; border-radius:16px; margin:0 0 10px; padding:12px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+.co-kart-ust{ display:flex; gap:10px; align-items:center; }
+.co-kare{ flex:0 0 46px; width:46px; height:46px; border-radius:12px; background:#F3B544; color:#fff; font-size:22px; display:flex; align-items:center; justify-content:center; }
+.co-kart-m{ min-width:0; }
+.co-kart-ad{ font-size:16px; font-weight:900; color:#073b70; word-break:break-word; }
+.co-kart-alt{ font-size:12px; font-weight:700; color:#6a7a8a; margin-top:2px; }
+.co-roz{ margin-left:auto; flex:0 0 auto; font-size:10.5px; font-weight:900; color:#a66a0a; background:#FFF1D6; border-radius:20px; padding:4px 9px; }
+.co-kv{ display:flex; gap:6px; margin-top:10px; }
+.co-kv > div{ flex:1; min-width:0; background:#F1F4F8; border-radius:10px; padding:6px 8px; }
+.co-kv small{ display:block; font-size:9.5px; font-weight:900; color:#7a8a9a; }
+.co-kv b{ display:block; font-size:12.5px; color:#073b70; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.co-kv .co-kv--dolu{ background:#FDE2E2; }
+.co-kv .co-kv--dolu b{ color:#c0392b; }
+.co-sinir{ margin-top:8px; font-size:12px; font-weight:800; color:#c0392b; line-height:1.4; }
+.co-tuslar{ display:flex; gap:8px; margin-top:10px; }
+.co-tuslar button{ flex:1; border-radius:12px; padding:11px; font:inherit; font-weight:900; font-size:14px; cursor:pointer; }
+.co-onayla{ background:#0e9f4a; color:#fff; border:0; }
+.co-onayla:disabled{ background:#cbd5e1; color:#5b6b7e; }
+.co-reddet{ background:#fff; color:#E0262B; border:1.5px solid #E0262B; }
+.co-kart--yonetici{ border-color:#16488A; }
+.co-kart--yonetici .co-kare{ background:#16488A; }
+.co-kart--yonetici .co-roz{ background:#E5EEFB; color:#16488A; }
+.co-not{ margin:6px 4px 0; font-size:11.5px; font-weight:700; color:#6a7a8a; line-height:1.45; }
+.co-red{ background:#fff; border:1.5px solid #E3E9EE; border-radius:14px; padding:10px 12px; margin:0 0 10px; }
+.co-red summary{ font-size:13px; font-weight:900; color:#c0392b; cursor:pointer; }
+.co-red-satir{ display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #EEF1F4; }
+.co-red-satir span{ min-width:0; }
+.co-red-satir b{ display:block; font-size:14px; color:#073b70; }
+.co-red-satir small{ display:block; font-size:11.5px; font-weight:700; color:#6a7a8a; }
+.co-red-satir button{ margin-left:auto; flex:0 0 auto; font:inherit; font-size:12px; font-weight:900; color:#16488A; background:#fff; border:1.5px solid #16488A; border-radius:10px; padding:6px 12px; cursor:pointer; }

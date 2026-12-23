@@ -1,0 +1,48 @@
+name: Cihaz Onayı Geçişi / Kurtarma
+
+# 23.12.2026 (Abdullah onayı — istisnasız cihaz onayı): onay artık cihaz + hesap için
+# cihazOnaylari'nda. Bu iş akışı main'e alınınca BİR KEZ kendiliğinden çalışır ve bugün kullanılan
+# onaylı cihazları yeni kayda taşır (eksik olanları ekler, var olana dokunmaz).
+# Kurtarma: tüm yönetici cihazları kaybolursa onay ekranındaki "Cihaz kodu" ile elle çalıştırılır.
+# Günlüğe yalnız sayılar yazılır. Yetki: depo gizli değeri FIREBASE_SERVICE_ACCOUNT.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/cihaz-onay-gecis.yml
+  workflow_dispatch:
+    inputs:
+      cihaz_kodu:
+        description: "Kurtarma: yönetici hesabı için onaylanacak cihaz kodu (onay ekranında yazar). Boş = yalnız geçiş."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cihaz-onay-gecis
+  cancel-in-progress: false
+
+jobs:
+  gecis:
+    name: Cihaz onaylarını taşı
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v5
+
+      - name: Google hesabıyla yetkilendir
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Python kütüphanesi
+        run: pip install --quiet google-auth
+
+      - name: Geçiş / kurtarma
+        env:
+          CIHAZ_KODU: ${{ inputs.cihaz_kodu }}
+        run: python3 .github/scripts/cihaz-onay-gecis.py

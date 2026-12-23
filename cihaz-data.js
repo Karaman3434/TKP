@@ -271,8 +271,22 @@ var CihazData = (function(){
       var guncelleme = { onayDurumu: "onayli" };
       yeniAd = String(yeniAd||"").trim();
       if(yeniAd) guncelleme.ad = yeniAd;
-      firebase.database().ref("cihazlar/" + id).update(guncelleme)
-        .then(function(){ cb(true); }).catch(function(err){ cb(false, err.message); });
+      // 23.12.2026 (istisnasız cihaz onayı): onay artık CİHAZ + HESAP için cihazOnaylari/{uid}/{cihazId}'de.
+      // Hesap kartındaki eski "Onayla" düğmesi de aynı kaydı yazar (son giriş denenen hesap için).
+      var db = firebase.database();
+      db.ref("cihazlar/" + id).once("value").then(function(sn){
+        var c = sn.val() || {}, g = {};
+        Object.keys(guncelleme).forEach(function(k){ g["cihazlar/" + id + "/" + k] = guncelleme[k]; });
+        var uid = c.sonGirisHesabiUid || c.sonKullaniciUid;
+        if(uid){
+          var p = "cihazOnaylari/" + uid + "/" + id + "/";
+          g[p + "durum"] = "onayli"; g[p + "onayTarihi"] = Date.now();
+          g[p + "istek"] = c.ilkGorulme || Date.now();
+          g[p + "cihazAdi"] = String(yeniAd || c.ad || "").slice(0, 60);
+          g[p + "hesap"] = String(c.sonGirisHesabi || "").slice(0, 60);
+        }
+        return db.ref().update(g);
+      }).then(function(){ cb(true); }).catch(function(err){ cb(false, err && err.message); });
     }catch(e){ cb(false, e.message); }
   }
 
