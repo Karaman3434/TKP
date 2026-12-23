@@ -3,19 +3,29 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-15:15.1893",
-    "timestamp": 1798028133669,
-    "dateTime": "23.12.2026 15:15",
-    "title": "Ürün tablolarında rakamlar dikey %15 büyütüldü",
-    "summary": "ADET / LİSTE / İSK / NET / TOPLAM / PRİM hücrelerindeki rakamlar dikey yönde %15 uzun (genişlik aynı, sütunlara sığar). Tek yerden (hareket-tablo.js) — Sepet, Belge Önizleme, Cari Kart ve Mail/WhatsApp PNG'si dahil tüm ürün tablolarında.",
+    "id": "TKP.23.12.26-15:24.1894",
+    "timestamp": 1798028698409,
+    "dateTime": "23.12.2026 15:24",
+    "title": "Maaş sayfası panel notları genişletildi",
+    "summary": "Maaş sayfasında mevcut 5 panele ek olarak Dönem Şeridi, Maaş Kartı Başlığı ve Ay Hesabı Kapatma Tuşu'na panel notu. Tuştaki üçgene dokunmak yalnız notu açar, hesabı kapatmaz.",
     "changedFiles": [
-      "hareket-tablo.js"
+      "panel-not.js"
     ],
-    "version": "TKP.23.12.26-15:15.1893",
-    "date": "23.12.2026 15:15",
+    "version": "TKP.23.12.26-15:24.1894",
+    "date": "23.12.2026 15:24",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-15:24.1894",
+      "timestamp": 1798028698409,
+      "dateTime": "23.12.2026 15:24",
+      "title": "Maaş sayfası panel notları genişletildi",
+      "summary": "Maaş sayfasında mevcut 5 panele ek olarak Dönem Şeridi, Maaş Kartı Başlığı ve Ay Hesabı Kapatma Tuşu'na panel notu. Tuştaki üçgene dokunmak yalnız notu açar, hesabı kapatmaz.",
+      "changedFiles": [
+        "panel-not.js"
+      ]
+    },
     {
       "id": "TKP.23.12.26-15:15.1893",
       "timestamp": 1798028133669,
