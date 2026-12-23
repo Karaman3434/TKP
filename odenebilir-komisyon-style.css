@@ -1,4 +1,4 @@
-/* odenebilir-komisyon-style.css — TKP.23.12.26-12:10.1882
+/* odenebilir-komisyon-style.css — TKP.23.12.26-12:32.1884
    04.11.2026 (Abdullah onayı — mockup): fotoğraf/OCR stilleri kaldırıldı.
    Sayfa kenardan kenara (yan boşluk yok); küçük/ince kutu başlıkları;
    Ay Başı/Ay Sonu giriş kutuları ortalı, etiketsiz (ipucu yazısıyla);
@@ -237,3 +237,6 @@ main.sayfa.ok-sayfa { padding: 8px 0 24px; }
 .ok-sayfa .okk-zaman u{ display:block; text-decoration:none; color:#0e9f4a; white-space:nowrap; }
 .ok-sayfa .ok-th{ margin-top:4px; font-size:10.5px; font-weight:700; opacity:.85; letter-spacing:.2px; }
 @media (min-width:700px){ .ok-sayfa .ok-gt-z{ font-size:12px; line-height:15px; min-height:15px; } .ok-sayfa .okk-zaman{ font-size:12px; } .ok-sayfa .ok-th{ font-size:12px; } }
+/* 23.12.2026 (Abdullah onayı): sütun başlıkları kutusuz, yalın etiket (BAŞLANGIÇ / GÜNCELLEME). */
+.ok-sayfa .okb-tablo .okb-bas, .ok-sayfa .okb-tablo .okb-bas--kilit{ background:none; border:0; padding:2px 4px 0; font-size:10.5px; color:#8a96a3; letter-spacing:.8px; align-self:end; }
+@media (min-width:700px){ .ok-sayfa .okb-tablo .okb-bas{ font-size:12px; } }

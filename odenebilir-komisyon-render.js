@@ -1,5 +1,5 @@
 /*
-  odenebilir-komisyon-render.js — VERSİYON: TKP.23.12.26-12:10.1882
+  odenebilir-komisyon-render.js — VERSİYON: TKP.23.12.26-12:32.1884
   ================================================================
   04.11.2026 (Abdullah onayı — mockup üzerinden) YENİDEN TASARIM:
   1) FOTOĞRAF YÜKLEME / OCR KALDIRILDI (Tesseract, sıkıştırma, 1./2. Fotoğraf).
@@ -167,6 +167,16 @@ function tarihMaskele(inp){
 
 // Ay Başı / Ay Sonu → otomatik kaydet (blur, sayfadan çıkış). Eksik/geçersizse
 // kaydetmez; tarih+tutar ikisi de geçerliyse ve değiştiyse yazar.
+function otomatikTarih(slot, d, mevcut){
+  var p = String(d.donemAnahtari || "").split("-"), y = parseInt(p[0],10), a = parseInt(p[1],10);
+  if(!y || !a) return null;
+  var iki = function(n){ return ("0"+n).slice(-2); };
+  var iso = function(t){ return t.getFullYear() + "-" + iki(t.getMonth()+1) + "-" + iki(t.getDate()); };
+  if(slot === "birinci") return (mevcut && mevcut.tarih) || (y + "-" + iki(a) + "-01");
+  var bugun = new Date(), ilk = new Date(y, a-1, 1), son = new Date(y, a, 0);
+  var t = bugun > son ? son : (bugun < ilk ? ilk : bugun);
+  return iso(t);
+}
 function slotKaydetDene(slot){
   try{
     if(okGezinmeOfset !== 0 || !okSenkronBitti) return;
@@ -175,9 +185,13 @@ function slotKaydetDene(slot){
     var tI = el(GIRISLER[slot].tarih), uI = el(GIRISLER[slot].tutar);
     if(tI.readOnly) return;
     var mevcut = d[slot] || null;
-    var tarih = tarihParse(tI.value);
     var tutar = tutarParse(uI.value);
-    var bos = !tI.value.trim() && !uI.value.trim();
+    var bos = !uI.value.trim();
+    // 23.12.2026 (Abdullah onayı): tarih elle girilmez. Tutar değişmediyse eski tarih korunur;
+    // değiştiyse Başlangıç = kendi tarihi / dönemin 1'i, Güncelleme = bugün (dönem ayının içinde kalacak şekilde).
+    var tarih = (mevcut && mevcut.tarih && !isNaN(tutar) && Math.abs(KomisyonDonemData.kayitTutar(mevcut) - tutar) < 0.005)
+      ? mevcut.tarih : otomatikTarih(slot, d, mevcut);
+    tI.value = tarih ? tarihGoster(tarih) : "";
     var notEl = el(slot === "ikinci" ? "okSonuNot" : "okBasiNot");
     tI.classList.toggle("ok-giris--hata", !!tI.value.trim() && !tarih);
     uI.classList.toggle("ok-giris--hata", !!uI.value.trim() && isNaN(tutar));
@@ -253,7 +267,7 @@ function ayBasiDuzeltPenceresi(){
     + "<h3>✎ AY BAŞINI DÜZELT</h3>"
     + "<div class='okd-kutu'><b>OTOMATİK GELEN AY BAŞI</b><span>" + htmlEsc_BN(fmtTL_BN(KomisyonDonemData.kayitTutar(basi))) + "</span>"
     + "<i>" + htmlEsc_BN((AY_ADLARI[oncekiAy] || "Önceki ay") + " kapanışı" + (basi.kaynakTarih ? " · " + tarihGoster(basi.kaynakTarih) + " okuması" : "")) + "</i></div>"
-    + "<p>Kilidi açarsan ay başı <b>tarih</b> ve <b>tutarını</b> elle değiştirebilirsin. Brüt ve net komisyon yeni değere göre yeniden hesaplanır.</p>"
+    + "<p>Kilidi açarsan başlangıç <b>tutarını</b> elle değiştirebilirsin. Brüt ve net komisyon yeni değere göre yeniden hesaplanır.</p>"
     + "<p>Otomatik gelen değer saklanır; istediğinde <b>↺ Otomatik değere dön</b> ile geri alınır. Değişiklik Güvenlik Günlüğü'ne yazılır.</p>"
     + "<button type='button' class='okd-b' id='okdAc'>Kilidi Aç ve Düzelt</button>"
     + "<button type='button' class='okd-b okd-b--gri' id='okdVazgec'>Vazgeç</button></div>";

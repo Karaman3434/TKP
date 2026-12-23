@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="home-style.css?v=TKP.12.12.26-21:03.1853">
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.12.12.26-21:03.1853">
-<link rel="stylesheet" href="odenebilir-komisyon-style.css?v=TKP.23.12.26-12:10.1882">
+<link rel="stylesheet" href="odenebilir-komisyon-style.css?v=TKP.23.12.26-12:32.1884">
 <link rel="stylesheet" href="maas-hesaplama-style.css?v=TKP.12.12.26-21:03.1853">
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.12.12.26-21:03.1853">
@@ -97,13 +97,12 @@
     <div class="ok-kutu-baslik">💰 Komisyon Bilgileri <span class="okb-baslik-ek">· merkez ofisten</span></div>
     <div class="okb-tablo">
       <div></div>
-      <div class="okb-bas" id="okBasiBas">AY BAŞI <span id="okBasiKilit" hidden>🔒</span></div>
-      <div class="okb-bas" id="okSonuBas">AY SONU</div>
-
-      <div class="okb-et">Tarih</div>
-      <input type="text" id="okBasiTarih" class="ok-giris" placeholder="gg.aa.yyyy" inputmode="numeric" autocomplete="off" maxlength="10">
-      <input type="text" id="okSonuTarih" class="ok-giris" placeholder="gg.aa.yyyy" inputmode="numeric" autocomplete="off" maxlength="10">
-      <div class="okb-ayrac"></div>
+      <!-- 23.12.2026 (Abdullah onayı): AY BAŞI / AY SONU kutucukları ve Tarih satırı kaldırıldı; yalın sütun etiketleri.
+           Tarih artık elle girilmez (gizli alan): Başlangıç = dönemin 1'i, Güncelleme = rakamın girildiği gün. -->
+      <div class="okb-bas" id="okBasiBas">BAŞLANGIÇ <span id="okBasiKilit" hidden>🔒</span></div>
+      <div class="okb-bas" id="okSonuBas">GÜNCELLEME</div>
+      <input type="hidden" id="okBasiTarih">
+      <input type="hidden" id="okSonuTarih">
 
       <div class="okb-et">Ödenebilir Komisyon<small class="okb-rozet okb-rozet--hesap">● hesaba girer</small></div>
       <div class="ok-gt"><input type="text" id="okBasiTutar" class="ok-giris" placeholder="Tutar" inputmode="decimal" autocomplete="off"><div class="ok-gt-z" id="okBasiTutarZaman"></div></div>
@@ -164,10 +163,10 @@
 <script src="maas-hesaplama-data.js?v=TKP.02.11.26-20:12.1443"></script>
 <script src="maas-ortak-hesap.js?v=TKP.02.11.26-20:28.1447"></script>
 <script src="ortak-yardimci.js?v=TKP.10.12.26-14:12.1816"></script>
-<script src="odenebilir-komisyon-render.js?v=TKP.23.12.26-12:10.1882"></script>
+<script src="odenebilir-komisyon-render.js?v=TKP.23.12.26-12:32.1884"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.23.12.26-12:15.1883"></script>
+<script src="menu-cekmece.js?v=TKP.23.12.26-12:32.1884"></script>
 </body>
 </html>
