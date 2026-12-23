@@ -1,20 +1,21 @@
-name: Cihaz Onayı Geçişi / Kurtarma
+name: Cihaz Onayı Temizlik / Kurtarma
 
-# 23.12.2026 (Abdullah onayı — istisnasız cihaz onayı): onay artık cihaz + hesap için
-# cihazOnaylari'nda. Bu iş akışı main'e alınınca BİR KEZ kendiliğinden çalışır ve bugün kullanılan
-# onaylı cihazları yeni kayda taşır (eksik olanları ekler, var olana dokunmaz).
-# Kurtarma: tüm yönetici cihazları kaybolursa onay ekranındaki "Cihaz kodu" ile elle çalıştırılır.
+# İstisnasız cihaz onayı (Abdullah onayı). Tek seferlik geçiş 23.12.2026'da yapıldı (1898);
+# otomatik çalışma kaldırıldı (tekrar çalışsa temizlenen eski onayları geri eklerdi). Yalnız elle:
+#   temizlik-deneme → hiçbir şey silmez, sayar · temizlik → eski yönetici onaylarını siler
+#   kurtarma → tüm yönetici cihazları kaybolursa onay ekranındaki "Cihaz kodu" onaylanır
 # Günlüğe yalnız sayılar yazılır. Yetki: depo gizli değeri FIREBASE_SERVICE_ACCOUNT.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/cihaz-onay-gecis.yml
   workflow_dispatch:
     inputs:
+      islem:
+        description: "İşlem"
+        type: choice
+        options: [temizlik-deneme, temizlik, kurtarma]
+        default: temizlik-deneme
       cihaz_kodu:
-        description: "Kurtarma: yönetici hesabı için onaylanacak cihaz kodu (onay ekranında yazar). Boş = yalnız geçiş."
+        description: "Yalnız kurtarma: onay ekranındaki cihaz kodu"
         required: false
         default: ""
 
@@ -27,7 +28,7 @@ concurrency:
 
 jobs:
   gecis:
-    name: Cihaz onaylarını taşı
+    name: Cihaz onayı temizlik / kurtarma
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -42,7 +43,8 @@ jobs:
       - name: Python kütüphanesi
         run: pip install --quiet google-auth
 
-      - name: Geçiş / kurtarma
+      - name: Temizlik / kurtarma
         env:
+          ISLEM: ${{ inputs.islem }}
           CIHAZ_KODU: ${{ inputs.cihaz_kodu }}
         run: python3 .github/scripts/cihaz-onay-gecis.py

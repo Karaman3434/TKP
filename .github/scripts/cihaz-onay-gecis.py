@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""cihaz-onay-gecis.py — İSTİSNASIZ CİHAZ ONAYI geçişi / kurtarma (23.12.2026, Abdullah onayı).
+"""cihaz-onay-gecis.py — İSTİSNASIZ CİHAZ ONAYI: temizlik / kurtarma (Abdullah onayı).
 
-Yeni kuralda onay CİHAZ + HESAP için cihazOnaylari/{uid}/{cihazId} altında tutulur. Bu betik:
-  1) GEÇİŞ (her çalıştırmada, yalnız EKSİK kayıtları ekler — var olana dokunmaz):
-     • Çalışan (kısıtlı) hesap: cihazlar'da onayDurumu "onayli", engelli değil ve son giriş hesabı
-       o kullanıcı olan cihaz → o hesap için onaylı.
-     • Yönetici hesabı (kısıtlı olmayan): son giriş yapanı yönetici olan, engelli olmayan ve son
-       GUN_SINIRI gün içinde görülmüş cihaz → yönetici için onaylı (bugün kullandığın cihazlar kilitlenmesin).
-  2) KURTARMA (isteğe bağlı CIHAZ_KODU): onay ekranında görünen "Cihaz kodu" yönetici hesabı için
-     onaylanır (tüm yönetici cihazları kaybolursa).
+Onay CİHAZ + HESAP için cihazOnaylari/{uid}/{cihazId} altında tutulur.
+Tek seferlik geçiş 23.12.2026'da yapıldı (1898) ve kaldırıldı: tekrar çalışsa temizlenen
+eski yönetici cihazlarını geri eklerdi. İşlemler (ISLEM):
+  • temizlik-deneme (varsayılan): HİÇBİR ŞEY SİLMEZ, yalnız sayar.
+  • temizlik: geçişle onaylanmış yönetici cihazlarından son TEMIZLIK_GUN gün içinde görülmeyenleri
+    siler. Elle (panelden) onaylananlara ve en son kullanılan yönetici cihazına asla dokunmaz.
+    Silinen cihaz tekrar girerse yönetici onayı ister.
+  • kurtarma: CIHAZ_KODU'ndaki cihaz yönetici hesabı için onaylanır (tüm yönetici cihazları kaybolursa).
 Kayıtlarda kişisel bilgi olduğundan GitHub günlüğüne yalnız SAYILAR yazılır.
 """
 import os, json, time, re, urllib.request, urllib.parse
 import google.auth, google.auth.transport.requests
 
 DB = "https://weicon-asist-default-rtdb.europe-west1.firebasedatabase.app"
-GUN_SINIRI = 60
+TEMIZLIK_GUN = 7
 kimlik, _ = google.auth.default(scopes=[
     "https://www.googleapis.com/auth/firebase.database",
     "https://www.googleapis.com/auth/userinfo.email"])
@@ -29,60 +29,68 @@ def istek(yol, yontem="GET", veri=None):
     with urllib.request.urlopen(r, timeout=60) as y:
         return json.loads(y.read().decode("utf-8") or "null")
 
+ISLEM = (os.environ.get("ISLEM") or "temizlik-deneme").strip()
+if ISLEM not in ("temizlik-deneme", "temizlik", "kurtarma"):
+    print("::error::Geçersiz işlem: temizlik-deneme, temizlik veya kurtarma olmalı.")
+    raise SystemExit(1)
 kisitli = istek("kisitliKullanicilar") or {}
 cihazlar = istek("cihazlar") or {}
 onaylar = istek("cihazOnaylari") or {}
+if not isinstance(cihazlar, dict): cihazlar = {}
+if not isinstance(onaylar, dict): onaylar = {}
 simdi = int(time.time() * 1000)
-esik = simdi - GUN_SINIRI * 86400 * 1000
 g = {}
-say = {"calisan": 0, "yonetici": 0, "kurtarma": 0}
 
-def var_mi(uid, cid):
-    return isinstance(onaylar.get(uid), dict) and cid in onaylar[uid]
+def gorulme(cid):
+    c = cihazlar.get(cid)
+    return int(c.get("sonGorulme") or 0) if isinstance(c, dict) else 0
 
-def ekle(uid, cid, c, tur):
-    if var_mi(uid, cid) or ("cihazOnaylari/%s/%s" % (uid, cid)) in g:
-        return
-    g["cihazOnaylari/%s/%s" % (uid, cid)] = {
-        "durum": "onayli", "istek": int(c.get("ilkGorulme") or c.get("sonGorulme") or simdi),
-        "onayTarihi": simdi, "onaylayanCihaz": "Geçiş (" + tur + ")",
-        "cihazAdi": str(c.get("ad") or "")[:60],
-        "hesap": "Yönetici" if tur in ("yonetici", "kurtarma") else str(c.get("sonGirisHesabi") or "")[:60]}
-    say[tur] += 1
+yonetici_uidler = [u for u in onaylar if u not in kisitli and isinstance(onaylar[u], dict)]
 
-yonetici_son = {}
-for cid, c in (cihazlar.items() if isinstance(cihazlar, dict) else []):
-    if not isinstance(c, dict) or c.get("engelli") is True:
-        continue
-    for uid in {c.get("sonGirisHesabiUid"), c.get("sonKullaniciUid")} - {None, ""}:
-        if uid in kisitli:
-            if c.get("onayDurumu") == "onayli" and c.get("sonGirisHesabiUid", uid) == uid:
-                ekle(uid, cid, c, "calisan")
-        else:
-            gor = int(c.get("sonGorulme") or 0)
-            if gor >= esik:
-                ekle(uid, cid, c, "yonetici")
-            if gor > yonetici_son.get(uid, 0):
-                yonetici_son[uid] = gor
-
-kod = os.environ.get("CIHAZ_KODU", "").strip()
-if kod:
+if ISLEM == "kurtarma":
+    kod = os.environ.get("CIHAZ_KODU", "").strip()
     if not re.match(r"^c[0-9a-z]{6,24}$", kod):
         print("::error::Cihaz kodu geçersiz (c ile başlayan harf/rakam olmalı).")
         raise SystemExit(1)
-    if not yonetici_son:
+    if not yonetici_uidler:
         print("::error::Yönetici hesabı bulunamadı; kurtarma yapılamadı.")
         raise SystemExit(1)
-    uid = max(yonetici_son, key=yonetici_son.get)
+    uid = max(yonetici_uidler, key=lambda u: max([gorulme(c) for c in onaylar[u]] or [0]))
     c = cihazlar.get(kod) if isinstance(cihazlar.get(kod), dict) else {}
-    if var_mi(uid, kod) and (onaylar[uid][kod] or {}).get("durum") != "onayli":
-        g["cihazOnaylari/%s/%s/durum" % (uid, kod)] = "onayli"
-        g["cihazOnaylari/%s/%s/onayTarihi" % (uid, kod)] = simdi
-        say["kurtarma"] += 1
-    else:
-        ekle(uid, kod, c, "kurtarma")
-
-if g:
+    g["cihazOnaylari/%s/%s/durum" % (uid, kod)] = "onayli"
+    g["cihazOnaylari/%s/%s/onayTarihi" % (uid, kod)] = simdi
+    g["cihazOnaylari/%s/%s/onaylayanCihaz" % (uid, kod)] = "Kurtarma"
+    g["cihazOnaylari/%s/%s/istek" % (uid, kod)] = int((onaylar[uid].get(kod) or {}).get("istek") or simdi)
+    g["cihazOnaylari/%s/%s/hesap" % (uid, kod)] = "Yönetici"
+    if c.get("ad"): g["cihazOnaylari/%s/%s/cihazAdi" % (uid, kod)] = str(c["ad"])[:60]
     istek("", "PATCH", g)
-print("::notice::Cihaz onayı geçişi: çalışan cihazı %d, yönetici cihazı %d, kurtarma %d kayıt eklendi (var olanlara dokunulmadı)."
-      % (say["calisan"], say["yonetici"], say["kurtarma"]))
+    print("::notice::Kurtarma: 1 cihaz yönetici hesabı için onaylandı.")
+    raise SystemExit(0)
+
+esik = simdi - TEMIZLIK_GUN * 86400 * 1000
+say = {"toplam": 0, "elle": 0, "yakin": 0, "korunan_son": 0, "silinecek": 0}
+for uid in yonetici_uidler:
+    kayitlar = {cid: k for cid, k in onaylar[uid].items() if isinstance(k, dict) and k.get("durum") == "onayli"}
+    if not kayitlar: continue
+    en_son = max(kayitlar, key=gorulme)
+    for cid, k in kayitlar.items():
+        say["toplam"] += 1
+        if not str(k.get("onaylayanCihaz") or "").startswith("Geçiş"):
+            say["elle"] += 1
+        elif cid == en_son:
+            say["korunan_son"] += 1
+        elif gorulme(cid) >= esik:
+            say["yakin"] += 1
+        else:
+            say["silinecek"] += 1
+            g["cihazOnaylari/%s/%s" % (uid, cid)] = None
+
+kalan = say["toplam"] - say["silinecek"]
+if ISLEM == "temizlik" and g:
+    istek("", "PATCH", g)
+    print("::notice::Temizlik YAPILDI: %d eski yönetici onayı silindi, %d onay kaldı (son %d günde kullanılan %d, elle onaylanan %d, en son cihaz %d)."
+          % (say["silinecek"], kalan, TEMIZLIK_GUN, say["yakin"], say["elle"], say["korunan_son"]))
+else:
+    print("::notice::Temizlik %s: toplam %d yönetici onayı · silinecek %d · kalacak %d (son %d günde kullanılan %d, elle onaylanan %d, en son cihaz %d)."
+          % ("DENEMESİ (hiçbir şey silinmedi)" if ISLEM == "temizlik-deneme" else "(silinecek kayıt yok)",
+             say["toplam"], say["silinecek"], kalan, TEMIZLIK_GUN, say["yakin"], say["elle"], say["korunan_son"]))
