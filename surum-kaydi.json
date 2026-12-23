@@ -3,22 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-10:01.1879",
-    "timestamp": 1798009298018,
-    "dateTime": "23.12.2026 10:01",
-    "title": "Ürün Geçmişi: satır başı işlem kutusu + İşlem Yap",
-    "summary": "Ürün Geçmişi satırlarının başında Son İşlemler tarzı renkli işlem kutusu (SİP/F.TEK/P.FAT/NUM); dokununca ürünün işlem geçmişi penceresi. KEZ sayısı tarih satırına taşındı. Seçim yapılınca altta kırmızı 'İşlem Yap (N)': müşteri penceresi → açık belge kontrolü → Sepet; seçilen ürünler son iskonto ve adetle sepete gelir.",
+    "id": "TKP.23.12.26-11:31.1880",
+    "timestamp": 1798014669246,
+    "dateTime": "23.12.2026 11:31",
+    "title": "Ana Sayfa: ay adı tek yerde, bugün kutuları, yeni sıra",
+    "summary": "Ay adı yalnız tarih panelinde; çerçeve yerine sola hizalı 'Bu ayın özeti' başlığı, takvim ay etiketi yalnız başka ayda. Bugünün satışı/primi BUGÜN şeridinin altında iki lacivert kutu. Tahsilattan hakediş / Satıştan prim kartları toplam satış panelinin altında.",
     "changedFiles": [
-      "detail-render.js",
-      "detail-style.css",
-      "customer-detail.html",
+      "home.html",
+      "home-render.js",
+      "home-b-tasarim.css",
       "surum-kaydi.json"
     ],
-    "version": "TKP.23.12.26-10:01.1879",
-    "date": "23.12.2026 10:01",
+    "version": "TKP.23.12.26-11:31.1880",
+    "date": "23.12.2026 11:31",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-11:31.1880",
+      "timestamp": 1798014669246,
+      "dateTime": "23.12.2026 11:31",
+      "title": "Ana Sayfa: ay adı tek yerde, bugün kutuları, yeni sıra",
+      "summary": "Ay adı yalnız tarih panelinde; çerçeve yerine sola hizalı 'Bu ayın özeti' başlığı, takvim ay etiketi yalnız başka ayda. Bugünün satışı/primi BUGÜN şeridinin altında iki lacivert kutu. Tahsilattan hakediş / Satıştan prim kartları toplam satış panelinin altında.",
+      "changedFiles": [
+        "home.html",
+        "home-render.js",
+        "home-b-tasarim.css",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.23.12.26-10:01.1879",
       "timestamp": 1798009298018,
