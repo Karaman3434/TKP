@@ -3,21 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-13:38.1890",
-    "timestamp": 1798022285712,
-    "dateTime": "23.12.2026 13:38",
-    "title": "Kaçan Satışlar panel notları",
-    "summary": "Kaçan Satışlar sayfasına panel notu: Arama ve Filtre, Gün Başlığı, İşlem Kartı, İşlem Türü Kutusu, PRİM Kutusu (tür başına bir not, üçgen ilk örnekte). Renkli işlem türü kutularında (ör. kırmızı KAÇTI) üçgene ince beyaz kenar.",
+    "id": "TKP.23.12.26-14:24.1891",
+    "timestamp": 1798025082623,
+    "dateTime": "23.12.2026 14:24",
+    "title": "Ofise giden Mail PNG'sinde kur / TL / KDV bilgisi kaldırıldı",
+    "summary": "Mail PNG işlem tablosunda 'Bu işlem kuru' kutusu, GENEL TOPLAM altındaki ≈ TL ve KDV DAHİL TL satırları ve NET hücresindeki ≈ TL karşılığı artık yok; yalnız EURO. Bu bilgiler programın kendi ekranlarında (Sepet, Belge Önizleme) kalıyor. GENEL TOPLAM yine sağda, büyük.",
     "changedFiles": [
-      "panel-not.js",
-      "panel-not.css",
-      "kacan-satislar.html"
+      "send-render.js",
+      "hareket-tablo.js"
     ],
-    "version": "TKP.23.12.26-13:38.1890",
-    "date": "23.12.2026 13:38",
+    "version": "TKP.23.12.26-14:24.1891",
+    "date": "23.12.2026 14:24",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-14:24.1891",
+      "timestamp": 1798025082623,
+      "dateTime": "23.12.2026 14:24",
+      "title": "Ofise giden Mail PNG'sinde kur / TL / KDV bilgisi kaldırıldı",
+      "summary": "Mail PNG işlem tablosunda 'Bu işlem kuru' kutusu, GENEL TOPLAM altındaki ≈ TL ve KDV DAHİL TL satırları ve NET hücresindeki ≈ TL karşılığı artık yok; yalnız EURO. Bu bilgiler programın kendi ekranlarında (Sepet, Belge Önizleme) kalıyor. GENEL TOPLAM yine sağda, büyük.",
+      "changedFiles": [
+        "send-render.js",
+        "hareket-tablo.js"
+      ]
+    },
     {
       "id": "TKP.23.12.26-13:38.1890",
       "timestamp": 1798022285712,

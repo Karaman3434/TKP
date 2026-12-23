@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.13.12.26-10:23.1858
+  send-render.js — TKP.23.12.26-14:24.1891
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -507,8 +507,9 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
   // urunTablosuHtml() üzerinden — "belge-urun-tablo--giden" (table-layout:
   // fixed) sınıfı ekSinif parametresiyle korunuyor, sütun başlık/genişlik
   // çıktısı değişmedi.
-  // Mail çıktısında NET altındaki TL karşılığı korunur; WhatsApp görünümü eski davranışını sürdürür.
-  var tabloKuru = kanal === "mail" ? kur : null;
+  // 23.12.2026 (Abdullah): ofise giden Mail PNG'sinde NET hücresinde YALNIZ EURO — "≈ TL" karşılığı
+  // yalnız programın kendi ekranlarında (Sepet, Belge Önizleme) kalır. WhatsApp zaten TL'siz.
+  var tabloKuru = null;
   var urunTablosuHtmlStr = HareketTablo.urunTablosuHtml(sepet, hesaplaFn, "", basit, true, tabloKuru, "belge-urun-tablo--giden");
   // 24.11.2026 — Mail PNG: gizli PRİM nedeniyle boş kalan SR başlığını görünür yap.
   if(kanal === "mail") urunTablosuHtmlStr = urunTablosuHtmlStr.replace("<th style='width:2.5%;'></th>", "<th style='width:2.5%;'>SR</th>");
@@ -608,8 +609,10 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
   // belge-style.css'ten geliyor).
   // Mail çıktısında prim gösterilmez. TASARIM 4 (11.12.2026, Abdullah onayı): "Bu işlem kuru" kutusu mailde de solda
   // görünür (eskiden gizliydi); TL/KDV karşılıkları işlem kurundan hesaplanmaya devam eder.
+  // 23.12.2026 (Abdullah): Mail PNG'sinde "Bu işlem kuru" kutusu, "≈ TL" ve "KDV DAHİL TL" YOK —
+  // GENEL TOPLAM yalnız EURO. Bunlar yalnız programın kendi ekranlarında, kişisel bilgi amaçlı.
   var genelToplamGorselHtml = kanal === "mail"
-    ? HareketTablo.genelToplamHtml({genelToplam:netEuro, kur:kur, primTl:null, kurPanelGizli:false})
+    ? HareketTablo.genelToplamHtml({genelToplam:netEuro, kur:null, sadeceEuro:true, primTl:null, kurPanelGizli:true})
     : "<div class='belge-genel-toplam-serit'>"
       + "<span class='belge-gt-etiket-deger-grup'>"
       + "<span class='belge-gt-etiket'>GENEL TOPLAM</span>"

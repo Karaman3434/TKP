@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.13.12.26-10:23.1858
-  (önceki: TKP.13.12.26-10:23.1858)
+  hareket-tablo.js — TKP.23.12.26-14:24.1891
+  (önceki: TKP.23.12.26-14:24.1891)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -282,19 +282,25 @@ var HareketTablo = (function(){
     var kurEtiketMetni = "<span class='belge-gt-kur-etiket'>" + (o.kurManuelMi ? "✏️ Bu işlem kuru" : "Bu işlem kuru") + "</span><br><span class='belge-gt-kur-deger'>" + fmt(o.kur) + (" " + PB_FY() + "</span>");
     var primDeger = o.primMetni ? o.primMetni : (Math.round(o.primTl||0).toLocaleString("tr-TR") + " TL");
     return "<div class='belge-gt-kutu'>"
-      + "<div class='belge-gt-satir" + (primVar ? " belge-gt-satir--uclu" : "") + (o.kur ? " belge-gt-satir--yeni" : "") + "'>"
+      + "<div class='belge-gt-satir" + (primVar ? " belge-gt-satir--uclu" : "") + ((o.kur || o.sadeceEuro) ? " belge-gt-satir--yeni" : "") + "'>"
       + (primVar ? "<span class='belge-gt-prim-ic'><span class='belge-gt-prim-etiket'>PRİM</span><br><span class='belge-gt-prim-deger'>" + primDeger + "</span></span>" : "")
       + (kurPanelVar ? "<span class='" + kurIcSinifi + "'>" + kurEtiketMetni + "</span>" : "")
       // GENEL TOPLAM (11.11.2026, Abdullah onayı — mockup 4. tur): kur varsa etiket + 3 satır alt alta sağda:
       // 1) EURO toplam (en büyük) 2) ≈ TL toplam 3) KDV DAHİL <tutar> TL (hepsi beyaz). Etiket rakamların soluna,
       // dikeyde ortalı, aralarında 5 mm. Kur YOKSA (müşteriye giden görsel) eski düzen aynen korunur.
-      + (o.kur
+      // 23.12.2026 (Abdullah): o.sadeceEuro → aynı sağa yaslı büyük düzen, ama ≈ TL ve KDV DAHİL satırları YOK
+      // (ofise giden Mail PNG'si; kur/TL bilgisi yalnız programın kendi ekranlarında).
+      + ((o.kur || o.sadeceEuro)
         ? "<span class='belge-gt-grup2'>"
           + "<span class='belge-gt-etiket2'>GENEL TOPLAM</span>"
           + "<span class='belge-gt-yigin2'>"
           +   "<b class='belge-gt-euro2'>" + fmt(o.genelToplam) + (" " + PB_FY() + "</b>")
-          +   "<span class='belge-gt-tl2'>≈ " + Math.round(o.genelToplam*o.kur).toLocaleString("tr-TR") + (" " + PB_YY() + "</span>")
+          +   (o.kur ? "<span class='belge-gt-tl2'>≈ " + Math.round(o.genelToplam*o.kur).toLocaleString("tr-TR") + (" " + PB_YY() + "</span>")
           +   "<span class='belge-gt-kdv2'><small>KDV DAHİL</small> <b>" + Math.round(o.genelToplam*o.kur*1.2).toLocaleString("tr-TR") + (" " + PB_YY() + "</b></span>")
+              // sadeceEuro: TL/KDV satırları yer tutucu olarak GÖRÜNMEZ kalır — kutu yüksekliği ve
+              // GENEL TOPLAM etiketi/tutarının yeri eskisiyle birebir aynı (23.12.2026, Abdullah).
+              : "<span class='belge-gt-tl2' style='visibility:hidden' aria-hidden='true'>≈ 0 TL</span>"
+              + "<span class='belge-gt-kdv2' style='visibility:hidden' aria-hidden='true'><small>KDV DAHİL</small> <b>0 TL</b></span>")
           + "</span>"
           + "</span>"
         : "<span class='belge-gt-etiket-deger-grup'>"
