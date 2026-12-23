@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.23.12.26-11:31.1880
+  home-render.js — TKP.23.12.26-11:48.1881
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -75,7 +75,7 @@ function kartlariGuncelle(){
 
     setText("anaSayfaSatisToplam", IsTakipData.fmt(ay.toplamEuro));
     setText("anaSayfaSatisToplamTl", IsTakipData.fmt(ay.toplamEuroTl)); // (05.11.2026) birim artık HTML'de küçük "TL" etiketi
-    setText("anaSayfaPrimToplam", IsTakipData.fmt(ay.toplamPrim));
+    setText("anaSayfaPrimToplam", IsTakipData.fmt(satistanPrimHesapla(ay)));
     // 22.12.2026 (Abdullah onayı — çerçeve A): ay adı yalnız çerçeve başlığında; etiketler sabit
     // ("Toplam satış", "Satıştan prim", "Tahsilattan hakediş prim" — home.html).
     // 23.12.2026 (Abdullah onayı): ay adı yalnız tarih panelinde; çerçeve başlığı sabit "Bu ayın özeti" (home.html).
@@ -90,6 +90,24 @@ function kartlariGuncelle(){
     kartDegerleriniSigdir();
 
   }catch(e){ hataGoster("Kartlar güncellenemedi: " + e.message); }
+}
+
+// 23.12.2026 (Abdullah isteği): "Satıştan prim" = Ödenebilir Komisyon sayfasındaki Komisyon Kontrolü "PROGRAM" kutusu
+// (odenebilir-komisyon-render.js kontrolCiz ile AYNI hesap): ayın 1'inden Ay Sonu okuma tarihine kadar yapılan satışların
+// primi. Bu dönemin Ay Sonu tarihi yoksa bugüne kadar (eski davranışla aynı).
+function satistanPrimHesapla(ay){
+  try{
+    var simdi = new Date(), yil = simdi.getFullYear(), ayNo = simdi.getMonth() + 1, sonGun = simdi.getDate();
+    if(typeof KomisyonDonemData !== "undefined"){
+      var d = KomisyonDonemData.gecerliDonem();
+      if(d && d.donemAnahtari === KomisyonDonemData.donemAnahtariUret(ayNo, yil) && d.ikinci && d.ikinci.tarih){
+        var p = String(d.ikinci.tarih).split("-");
+        if(parseInt(p[0],10) === yil && parseInt(p[1],10) === ayNo && parseInt(p[2],10) > 0) sonGun = parseInt(p[2],10);
+      }
+    }
+    if(typeof IsTakipData.aralikPrimi === "function") return IsTakipData.aralikPrimi(ayNo, yil, sonGun);
+  }catch(e){}
+  return ay ? ay.toplamPrim : 0;
 }
 
 // (05.11.2026, Abdullah) "Kas 2026 ödenebilir" = Ödenebilir Komisyon sayfasındaki
@@ -332,7 +350,7 @@ document.addEventListener("DOMContentLoaded", function(){
   try{ if(typeof CihazData !== "undefined") CihazData.kaydiGuncelle(); }catch(e){}
   IsTakipData.veriDegistiginde(kartlariGuncelle);
   IsTakipData.bildirimVerisiDinlemeyeBasla();
-  if(typeof KomisyonDonemData !== "undefined") KomisyonDonemData.degistiginde(function(){ odenebilirKomisyonuGuncelle(); });
+  if(typeof KomisyonDonemData !== "undefined") KomisyonDonemData.degistiginde(function(){ odenebilirKomisyonuGuncelle(); try{ setText("anaSayfaPrimToplam", IsTakipData.fmt(satistanPrimHesapla())); kartDegerleriniSigdir(); }catch(e){} });
   window.addEventListener("istakipAuthHazir", function(){ odenebilirKomisyonuGuncelle(); });
   // Firebase verisi henüz gelmemiş olabilir; ilk anda da bir kez dene.
   kartlariGuncelle();
