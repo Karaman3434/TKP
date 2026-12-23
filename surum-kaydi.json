@@ -3,21 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-12:58.1887",
-    "timestamp": 1798019885870,
-    "dateTime": "23.12.2026 12:58",
-    "title": "Satış Listesi panel notları + üçgen düzen düzeltmesi",
-    "summary": "Satış Listesi'ne panel notu: Arama ve Filtre, Gün Başlığı, Satış Kartı, PRİM Kutusu (tekrar eden öğelerde not tür başına bir, üçgen ilk örnekte). Üçgen artık panelin başına eklenir; sona eklemek gün başlığı ve Avans Takibi 'Özel Avans' düzenini bozuyordu.",
+    "id": "TKP.23.12.26-13:15.1888",
+    "timestamp": 1798020943874,
+    "dateTime": "23.12.2026 13:15",
+    "title": "Son İşlemler panel notları",
+    "summary": "Son İşlemler sayfasına panel notu: Arama ve Filtre, Gün Başlığı, İşlem Kartı, İşlem Türü Kutusu, PRİM Kutusu (tür başına bir not, üçgen ilk örnekte). Küçük kutularda (PRİM, işlem türü) üçgen köşeye yaklaştırıldı.",
     "changedFiles": [
       "panel-not.js",
       "panel-not.css",
-      "satis-listesi.html"
+      "son-islemler.html"
     ],
-    "version": "TKP.23.12.26-12:58.1887",
-    "date": "23.12.2026 12:58",
+    "version": "TKP.23.12.26-13:15.1888",
+    "date": "23.12.2026 13:15",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-13:15.1888",
+      "timestamp": 1798020943874,
+      "dateTime": "23.12.2026 13:15",
+      "title": "Son İşlemler panel notları",
+      "summary": "Son İşlemler sayfasına panel notu: Arama ve Filtre, Gün Başlığı, İşlem Kartı, İşlem Türü Kutusu, PRİM Kutusu (tür başına bir not, üçgen ilk örnekte). Küçük kutularda (PRİM, işlem türü) üçgen köşeye yaklaştırıldı.",
+      "changedFiles": [
+        "panel-not.js",
+        "panel-not.css",
+        "son-islemler.html"
+      ]
+    },
     {
       "id": "TKP.23.12.26-12:58.1887",
       "timestamp": 1798019885870,
