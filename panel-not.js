@@ -1,4 +1,4 @@
-/* TKP.23.12.26-12:15.1883
+/* TKP.23.12.26-12:46.1885
    PANEL NOTLARI (23.12.2026, Abdullah onayı — mockup "yalnız üçgen")
    Excel'deki açıklama gibi: bir panele UZUN BASINCA (≈0,55 sn) not penceresi açılır; not kaydedilen
    panelin sağ üst köşesinde küçük kırmızı üçgen görünür; üçgene dokununca not okunur / düzenlenir / silinir.
@@ -151,6 +151,10 @@
       }
     }, true);
     document.addEventListener("contextmenu", function(e){ if(e.target.closest("[data-pn]")) e.preventDefault(); }, true);
+    if(tanim){
+      isaretle();
+      try{ gozcu = new MutationObserver(isaretleSirala); gozcu.observe(document.body, {childList:true, subtree:true}); }catch(e){}
+    }
     try{
       ref = firebase.database().ref("panelNotlari/" + sayfa);
       ref.on("value", function(snap){ notlar = snap.val() || {}; ucgenleriCiz(); },
@@ -158,12 +162,72 @@
     }catch(e){ console.error("Panel notları başlatılamadı:", e); }
   }
 
+  /* 23.12.2026 (Abdullah: "Panel notlarını diğer sayfalara da ekle"): sayfa → [seçici, kimlik, görünen ad].
+     Sayfalar içeriğini sonradan çizdiği için seçiciler her DOM değişiminde yeniden denenir (MutationObserver).
+     Liste sayfaları (satış listesi, son işlemler vb.) satırlardan oluştuğu için yok. */
+  var SAYFALAR = {
+    "odenebilir-komisyon.html": ["Ödenebilir Komisyon", [
+      ["#okEkstraKutu", "ekstra-prim", "Ekstra Kayıp Prim"],
+      ["#okKomisyonKutu", "komisyon-bilgileri", "Komisyon Bilgileri"],
+      ["#okFarkKutu", "brut-komisyon", "Ödenebilir Komisyon (Brüt)"],
+      ["#okNetKutu", "net-komisyon", "Net Ödenebilir Komisyon"],
+      ["#okKontrolKutu", "komisyon-kontrolu", "Komisyon Kontrolü"]]],
+    "maas-hesaplama.html": ["Maaş", [
+      [".mh-toplam-kutu", "maas-karti", "Net Maaş + Net Prim"],
+      ["#mhNetMaasSatiri", "net-maas", "Net Maaş"],
+      ["a.mh-ozet-satir[href^='odenebilir-komisyon']", "net-prim", "Net Prim"],
+      ["#mhAvansSatiri", "avans-kesinti", "Avans / Kesinti"],
+      [".mh-yatacak-kutu-standalone", "hesaba-yatacak", "Hesaba Yatacak Maaş"]]],
+    "km.html": ["KM", [
+      ["#kmDunOzet", "dun-ozet", "Dünkü Kayıt"],
+      [".km-toplam-kutu--is", "is-km", "İş KM"],
+      [".km-toplam-kutu--ozel", "ozel-km", "Özel KM"]]],
+    "km-kayitlar.html": ["KM Kayıtları", [
+      [".km-toplam-kutu:has(#kmYilToplamIs)", "yil-is-km", "Yıllık İş KM"],
+      [".km-toplam-kutu:has(#kmYilToplamOzel)", "yil-ozel-km", "Yıllık Özel KM"],
+      [".km-toplam-kutu:has(#kmAyToplamIs)", "ay-is-km", "Aylık İş KM"],
+      [".km-toplam-kutu:has(#kmAyToplamOzel)", "ay-ozel-km", "Aylık Özel KM"]]],
+    "yillik-km-odeme.html": ["Yıllık KM Ödeme", [
+      [".ko-km-ozet-kutu", "ozel-km-ozeti", "Özel KM Özeti"],
+      [".km-toplam-kutu:has(#koYilToplamTutar)", "toplam-tutar", "Toplam Tutar"],
+      [".km-toplam-kutu:has(#koYilToplamOdeme)", "toplam-odenen", "Toplam Ödenen"],
+      [".km-toplam-kutu:has(#koYilKalanOdeme)", "kalan-odeme", "Kalan Ödeme"]]],
+    "avans-toplam.html": ["Avans Toplamı", [
+      [".km-toplam-kutu:has(#atToplam)", "toplam-avans", "Toplam Avans"],
+      [".km-toplam-kutu:has(#atFatura)", "faturalanan", "Faturalanan"],
+      [".km-toplam-kutu:has(#atKalan)", "kalan-avans", "Kalan Avans"]]],
+    "avans-takibi.html": ["Avans Takibi", [
+      [".mh-avans-toplam-kutu", "ozel-avans", "Özel Avans"],
+      ["#avEkleSection", "avans-ekle", "Avans Ekle"],
+      ["#avHarcamaSection", "harcamalar", "Harcamalar"]]],
+    "reports.html": ["İstatistikler", [
+      [".data-table-container", "aylik-ozet", "Aylık Sipariş ve Prim Özeti"]]],
+    "ziyaret.html": ["Ziyaret", [
+      [".ziy-takvim-kutu", "ziyaret-takvimi", "Ziyaret Takvimi"]]]
+  };
+  var tanim = null, gozcu = null, bekleyen = false;
+  function isaretle(){
+    bekleyen = false;
+    if(!tanim) return;
+    tanim[1].forEach(function(x){
+      var e = null;
+      try{ e = document.querySelector(x[0]); }catch(er){ return; }
+      if(e && !e.hasAttribute("data-pn")){ e.setAttribute("data-pn", x[1]); e.setAttribute("data-pn-ad", x[2]); }
+    });
+    ucgenleriCiz();
+  }
+  function isaretleSirala(){ if(!bekleyen){ bekleyen = true; requestAnimationFrame(isaretle); } }
+
   function kur(sayfaAnahtari, gorunenAd){
     sayfa = String(sayfaAnahtari || "").replace(/[.#$\[\]\/]/g, "-");
     sayfaAd = gorunenAd || sayfa;
     if(window.ISTAKIP_IZINLER !== undefined && window.ISTAKIP_KIMLIK) etkinlestir();
     window.addEventListener("istakipAuthHazir", etkinlestir);
   }
+
+  // Listede tanımlı sayfada kendiliğinden kurulur (Ana Sayfa kendi PanelNot.kur çağrısını yapar).
+  var dosya = (location.pathname.split("/").pop() || "home.html");
+  if(SAYFALAR[dosya]){ tanim = SAYFALAR[dosya]; kur(dosya.replace(/\.html$/, ""), tanim[0]); }
 
   window.PanelNot = {kur: kur, yoneticiMi: yoneticiMi};
 })();

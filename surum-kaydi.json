@@ -3,21 +3,47 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-12:32.1884",
-    "timestamp": 1798018332802,
-    "dateTime": "23.12.2026 12:32",
-    "title": "Ödenebilir Komisyon: Ay Başı / Ay Sonu kutuları ve Tarih satırı kaldırıldı",
-    "summary": "Komisyon Bilgileri tablosunda AY BAŞI / AY SONU kutucukları yerine kutusuz BAŞLANGIÇ / GÜNCELLEME etiketleri; Tarih giriş satırı kaldırıldı. Tarih artık otomatik: Başlangıç = dönemin 1'i (devirde kendi tarihi), Güncelleme = rakamın girildiği gün (dönem ayı içinde). Tutar değişmezse eski tarih korunur.",
+    "id": "TKP.23.12.26-12:46.1885",
+    "timestamp": 1798019164824,
+    "dateTime": "23.12.2026 12:46",
+    "title": "Panel notları diğer sayfalarda",
+    "summary": "Panel notları (yalnız yönetici) Ödenebilir Komisyon, Maaş, KM, KM Kayıtları, Yıllık KM Ödeme, Avans Toplamı, Avans Takibi, İstatistikler ve Ziyaret sayfalarındaki özet panellerine eklendi. Paneller panel-not.js SAYFALAR listesinde; sonradan çizilen içerik için kendiliğinden işaretlenir.",
     "changedFiles": [
+      "panel-not.js",
       "odenebilir-komisyon.html",
-      "odenebilir-komisyon-render.js",
-      "odenebilir-komisyon-style.css"
+      "maas-hesaplama.html",
+      "km.html",
+      "km-kayitlar.html",
+      "yillik-km-odeme.html",
+      "avans-toplam.html",
+      "avans-takibi.html",
+      "reports.html",
+      "ziyaret.html"
     ],
-    "version": "TKP.23.12.26-12:32.1884",
-    "date": "23.12.2026 12:32",
+    "version": "TKP.23.12.26-12:46.1885",
+    "date": "23.12.2026 12:46",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-12:46.1885",
+      "timestamp": 1798019164824,
+      "dateTime": "23.12.2026 12:46",
+      "title": "Panel notları diğer sayfalarda",
+      "summary": "Panel notları (yalnız yönetici) Ödenebilir Komisyon, Maaş, KM, KM Kayıtları, Yıllık KM Ödeme, Avans Toplamı, Avans Takibi, İstatistikler ve Ziyaret sayfalarındaki özet panellerine eklendi. Paneller panel-not.js SAYFALAR listesinde; sonradan çizilen içerik için kendiliğinden işaretlenir.",
+      "changedFiles": [
+        "panel-not.js",
+        "odenebilir-komisyon.html",
+        "maas-hesaplama.html",
+        "km.html",
+        "km-kayitlar.html",
+        "yillik-km-odeme.html",
+        "avans-toplam.html",
+        "avans-takibi.html",
+        "reports.html",
+        "ziyaret.html"
+      ]
+    },
     {
       "id": "TKP.23.12.26-12:32.1884",
       "timestamp": 1798018332802,
