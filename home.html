@@ -66,7 +66,7 @@
 <link rel="stylesheet" href="arama-stili.css?v=TKP.12.12.26-21:03.1853SEARCH40-01">
 <link rel="stylesheet" href="tarih-panel-ortak.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="sesli-siparis.css?v=TKP.14.12.26-00:13.1863">
-<link rel="stylesheet" href="home-b-tasarim.css?v=TKP.22.12.26-23:56.1878">
+<link rel="stylesheet" href="home-b-tasarim.css?v=TKP.23.12.26-11:31.1880">
 </head>
 <body>
 
@@ -125,23 +125,21 @@
        (gerçekleşme %) + aylık hedef + kalan. Kod: home-render.js kartlariGuncelle / hedefGostergesiniGuncelle. -->
   <!-- 22.12.2026 (Abdullah onayı — mockup A "çerçeve"): bu ayın bilgileri (yeşil kartlar + mavi panel) tek
        lacivert çerçevede; ay adı ("ARALIK 2026") yalnız çerçevenin üst çizgisinde, etiketlerde tekrar yazılmaz. -->
-  <section class="as-ay-cerceve" id="asAyCerceve">
-    <div class="as-ay-cerceve-baslik" id="asAyCerceveBaslik">Bu ay</div>
-    <!-- 22.12.2026 (Abdullah): kart etiketleri yalnız "Tahsilattan hakediş" / "Satıştan prim" ("(Komisyon)" satırı kaldırıldı) -->
-    <div class="as-kart-satir">
-      <div class="as-kart as-kart--satis" id="asOdenebilirSutun" hidden>
-        <div class="as-kart-etiket as-kart-etiket--iki"><span id="anaSayfaOdenebilirEtiketi">Tahsilattan hakediş</span></div>
-        <div class="as-kart-deger"><span id="anaSayfaOdenebilirToplam">—</span> TL</div>
-        <span class="as-kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4"/><circle cx="16.5" cy="14" r="1.3"/></svg></span>
-      </div>
-      <!-- 13.11.2026 (Abdullah): "<Ay> primi" toplamına dokunmak, bu ayın SADECE primli satışlarını açar -->
-      <div class="as-kart as-kart--prim" id="asPrimSutunSag" role="button" tabindex="0" onclick="window.location.href='satis-listesi.html?kapsam=ay&amp;prim=1'">
-        <div class="as-kart-etiket as-kart-etiket--iki"><span id="anaSayfaPrimEtiketi">Satıştan prim</span></div>
-        <div class="as-kart-deger"><span id="anaSayfaPrimToplam">0,00</span> TL</div>
-        <span class="as-kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/><path d="M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></svg></span>
-      </div>
+  <!-- 23.12.2026 (Abdullah onayı — seçenek 1): "Bugünün satışı" / "Bugünün primi" mavi panelden çıktı; BUGÜN şeridinin
+       altında iki lacivert kutu. Kimlikler aynı (home-render.js doldurur); satış kutusu bugünün satış listesini açar. -->
+  <div class="as-bugun-iki" id="asBugunIki">
+    <div class="as-bugun-k" role="button" tabindex="0" onclick="window.location.href='satis-listesi.html?kapsam=bugun'">
+      <span class="as-bugun-et">Bugünün satışı</span>
+      <b class="as-bugun-tut"><span id="anaSayfaBugunSatis">0,00</span><small><span data-firma-metin="fy">EURO</span></small></b>
     </div>
-
+    <div class="as-bugun-k as-bugun-k--sag">
+      <span class="as-bugun-et">Bugünün primi</span>
+      <b class="as-bugun-tut"><span id="anaSayfaBugunPrim">0,00</span><small>TL</small></b>
+    </div>
+  </div>
+  <section class="as-ay-cerceve" id="asAyCerceve">
+    <div class="as-ay-cerceve-baslik" id="asAyCerceveBaslik">Bu ayın özeti</div>
+    <!-- 22.12.2026 (Abdullah): kart etiketleri yalnız "Tahsilattan hakediş" / "Satıştan prim" ("(Komisyon)" satırı kaldırıldı) -->
     <div class="as-hedef-blok">
       <div class="as-hedef-kart" onclick="window.location.href='satis-listesi.html?kapsam=ay'">
         <div class="as-hedef-ust-satir as-hedef-ust-satir--orta">
@@ -167,18 +165,23 @@
           </div>
         </div>
         <button type="button" class="as-hedef-belirle" id="asHedefBelirle" onclick="event.stopPropagation(); window.location.href='ayarlar.html';" hidden>Hedef belirle</button>
-        <div class="as-prim-iki" id="asPrimIki">
-          <div class="as-prim-sutun" role="button" tabindex="0" onclick="event.stopPropagation(); window.location.href='satis-listesi.html?kapsam=bugun'">
-            <div class="as-prim-etiket">Bugünün satışı</div>
-            <div class="as-prim-tut"><span id="anaSayfaBugunSatis">0,00</span><small><span data-firma-metin="fy">EURO</span></small></div>
-          </div>
-          <div class="as-prim-sutun as-prim-sutun--sag">
-            <div class="as-prim-etiket">Bugünün primi</div>
-            <div class="as-prim-tut"><span id="anaSayfaBugunPrim">0,00</span><small>TL</small></div>
-          </div>
         </div>
       </div>
     </div>
+    <div class="as-kart-satir">
+      <div class="as-kart as-kart--satis" id="asOdenebilirSutun" hidden>
+        <div class="as-kart-etiket as-kart-etiket--iki"><span id="anaSayfaOdenebilirEtiketi">Tahsilattan hakediş</span></div>
+        <div class="as-kart-deger"><span id="anaSayfaOdenebilirToplam">—</span> TL</div>
+        <span class="as-kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4"/><circle cx="16.5" cy="14" r="1.3"/></svg></span>
+      </div>
+      <!-- 13.11.2026 (Abdullah): "<Ay> primi" toplamına dokunmak, bu ayın SADECE primli satışlarını açar -->
+      <div class="as-kart as-kart--prim" id="asPrimSutunSag" role="button" tabindex="0" onclick="window.location.href='satis-listesi.html?kapsam=ay&amp;prim=1'">
+        <div class="as-kart-etiket as-kart-etiket--iki"><span id="anaSayfaPrimEtiketi">Satıştan prim</span></div>
+        <div class="as-kart-deger"><span id="anaSayfaPrimToplam">0,00</span> TL</div>
+        <span class="as-kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/><path d="M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></svg></span>
+      </div>
+    </div>
+
   </section>
 
   <!-- 04.12.2026 (Abdullah onayı — mockup B): "iş günü kaldı" bilgisi Bugün şeridinden çıktı; kırmızı çerçeveli bantta.
@@ -245,13 +248,13 @@
 <script src="ajanda-data.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="gun-notlari-data.js?v=TKP.06.11.26-10:17.1495"></script>
 <script src="ust-bar-davranis.js?v=TKP.12.12.26-21:03.1853"></script>
-<script src="menu-cekmece.js?v=TKP.23.12.26-10:01.1879"></script>
+<script src="menu-cekmece.js?v=TKP.23.12.26-11:31.1880"></script>
 <script src="ajanda-foto.js?v=TKP.06.11.26-10:17.1495"></script>
 <script src="resmi-tatiller.js?v=TKP.10.12.26-21:48.1820"></script>
 <script src="home-takvim-render.js?v=TKP.12.12.26-20:14.1850"></script>
 <script src="home-takip-buton.js?v=TKP.12.12.26-11:43.1840"></script>
 <script src="ortak-yardimci.js?v=TKP.10.12.26-14:12.1816"></script>
-<script src="home-render.js?v=TKP.22.12.26-23:56.1878"></script>
+<script src="home-render.js?v=TKP.23.12.26-11:31.1880"></script>
 <!-- GÜVENLİK PAKETİ (20.12.2026, Abdullah onayı): okunmamış güvenlik uyarısı şeridi (yalnız yönetici). -->
 <script src="guvenlik.js?v=TKP.20.12.26-16:38.1864"></script>
 <script>window.addEventListener("istakipAuthHazir", function(){ Guvenlik.uyariSeridiKur(); });</script>

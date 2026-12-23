@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.22.12.26-23:56.1878
+  home-render.js — TKP.23.12.26-11:31.1880
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -78,7 +78,7 @@ function kartlariGuncelle(){
     setText("anaSayfaPrimToplam", IsTakipData.fmt(ay.toplamPrim));
     // 22.12.2026 (Abdullah onayı — çerçeve A): ay adı yalnız çerçeve başlığında; etiketler sabit
     // ("Toplam satış", "Satıştan prim", "Tahsilattan hakediş prim" — home.html).
-    setText("asAyCerceveBaslik", ayTamAd(ay.ayAd) + " " + ay.yil);
+    // 23.12.2026 (Abdullah onayı): ay adı yalnız tarih panelinde; çerçeve başlığı sabit "Bu ayın özeti" (home.html).
 
     // 22.12.2026: bugün değerleri mavi panelin alt satırında; birim HTML'de küçük etiket
     setText("anaSayfaBugunSatis", IsTakipData.fmt(bugun.toplamEuro));

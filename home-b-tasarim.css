@@ -1,5 +1,5 @@
 /*
-  home-b-tasarim.css — TKP.22.12.26-23:56.1878
+  home-b-tasarim.css — TKP.23.12.26-11:31.1880
   04.12.2026 (Abdullah onayı — mockup B): YALNIZ görünüm. Üç bölüm:
    1) Tarih + EUR/USD kur paneli → artık tarih-panel-ortak.css (Ana Sayfa + Sepet ortak)
    2) Bugün / işlem / sipariş / temas şeridi (çizgi ikonlu, yuvarlak renkli ikon)
@@ -206,3 +206,22 @@ main.as-sayfa .as-hedef-satis-satir .as-satis-tut--tl{ font-size:calc(clamp(19px
 /* 22.12.2026 (Abdullah): "Aylık hedef" / "Kalan" etiket ve rakamları %20 küçük (12→9.6px, 16→12.8px) */
 main.as-sayfa .as-hedef-halka-bilgi{ font-size:9.6px; gap:5px; }
 main.as-sayfa .as-hedef-halka-bilgi b{ font-size:12.8px; }
+/* 23.12.2026 (Abdullah onayı — C başlık + seçenek 1): ay adı yalnız tarih panelinde.
+   - "Bu ayın özeti": çerçevesiz, sola hizalı küçük gri başlık + ince çizgi.
+   - Bugünün satışı / primi: BUGÜN şeridinin altında iki lacivert kutu.
+   - Sıra: Toplam satış + hedef paneli, altında Tahsilattan hakediş / Satıştan prim kartları.
+   - Takvim ay etiketi yalnız başka aya kaydırılınca görünür. */
+main.as-sayfa .as-ay-cerceve{ border:0 !important; padding:0 !important; margin:14px 0 10px !important; }
+main.as-sayfa .as-ay-cerceve-baslik{ position:static !important; transform:none !important; background:none !important; border:0 !important; box-shadow:none !important; color:#5B6B80 !important; font-size:12px !important; letter-spacing:1.6px !important; padding:0 2px 8px !important; display:flex !important; align-items:center; gap:10px; text-align:left; }
+main.as-sayfa .as-ay-cerceve-baslik::after{ content:""; flex:1; height:1.5px; background:#C9D6E6; }
+main.as-sayfa .as-ay-cerceve > .as-hedef-blok{ margin-top:0 !important; margin-bottom:8px !important; }
+main.as-sayfa .as-ay-cerceve > .as-kart-satir{ margin-top:0 !important; margin-bottom:0 !important; }
+main.as-sayfa .as-bugun-iki{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 4px; }
+main.as-sayfa .as-bugun-k{ min-width:0; border-radius:16px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; background:linear-gradient(#1D5299,#16488A); box-shadow:0 3px 8px rgba(22,72,138,.25); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+main.as-sayfa .as-bugun-k--sag{ align-items:flex-end; text-align:right; cursor:default; }
+main.as-sayfa .as-bugun-et{ font-size:11.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; color:#BFD3EE; }
+main.as-sayfa .as-bugun-tut{ font-size:24px; font-weight:900; color:#2EE06B; white-space:nowrap; line-height:1.1; }
+main.as-sayfa .as-bugun-tut small{ font-size:.5em; margin-left:4px; font-weight:800; }
+main.as-sayfa .ht-ay-etiket:not(.ht-ay-etiket--baska){ display:none !important; }
+@media (max-width:370px){ main.as-sayfa .as-bugun-tut{ font-size:21px; } }
+@media (min-width:700px){ main.as-sayfa .as-bugun-iki{ gap:12px; } main.as-sayfa .as-bugun-k{ padding:14px 18px; } main.as-sayfa .as-bugun-et{ font-size:14px; } main.as-sayfa .as-bugun-tut{ font-size:32px; } }
