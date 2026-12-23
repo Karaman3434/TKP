@@ -3,21 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-13:15.1888",
-    "timestamp": 1798020943874,
-    "dateTime": "23.12.2026 13:15",
-    "title": "Son İşlemler panel notları",
-    "summary": "Son İşlemler sayfasına panel notu: Arama ve Filtre, Gün Başlığı, İşlem Kartı, İşlem Türü Kutusu, PRİM Kutusu (tür başına bir not, üçgen ilk örnekte). Küçük kutularda (PRİM, işlem türü) üçgen köşeye yaklaştırıldı.",
+    "id": "TKP.23.12.26-13:22.1889",
+    "timestamp": 1798021331863,
+    "dateTime": "23.12.2026 13:22",
+    "title": "Ödenebilir Komisyon: Başlangıç düzeltme tuşları BİM (Bilgi) tuşuna taşındı",
+    "summary": "Üst bara BİM / Bilgi tuşu eklendi. 'Başlangıcı düzelt', 'Otomatik değere dön' ve başlangıç bilgisi (elle düzeltildi / otomatik geldi) sayfadan kalkıp bu tuşun açtığı pencereye taşındı. Elle düzeltilmiş başlangıçta tuşta kırmızı '!' rozeti.",
     "changedFiles": [
-      "panel-not.js",
-      "panel-not.css",
-      "son-islemler.html"
+      "odenebilir-komisyon.html",
+      "odenebilir-komisyon-render.js",
+      "odenebilir-komisyon-style.css"
     ],
-    "version": "TKP.23.12.26-13:15.1888",
-    "date": "23.12.2026 13:15",
+    "version": "TKP.23.12.26-13:22.1889",
+    "date": "23.12.2026 13:22",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-13:22.1889",
+      "timestamp": 1798021331863,
+      "dateTime": "23.12.2026 13:22",
+      "title": "Ödenebilir Komisyon: Başlangıç düzeltme tuşları BİM (Bilgi) tuşuna taşındı",
+      "summary": "Üst bara BİM / Bilgi tuşu eklendi. 'Başlangıcı düzelt', 'Otomatik değere dön' ve başlangıç bilgisi (elle düzeltildi / otomatik geldi) sayfadan kalkıp bu tuşun açtığı pencereye taşındı. Elle düzeltilmiş başlangıçta tuşta kırmızı '!' rozeti.",
+      "changedFiles": [
+        "odenebilir-komisyon.html",
+        "odenebilir-komisyon-render.js",
+        "odenebilir-komisyon-style.css"
+      ]
+    },
     {
       "id": "TKP.23.12.26-13:15.1888",
       "timestamp": 1798020943874,

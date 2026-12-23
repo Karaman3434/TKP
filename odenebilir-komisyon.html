@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="home-style.css?v=TKP.12.12.26-21:03.1853">
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.12.12.26-21:03.1853">
-<link rel="stylesheet" href="odenebilir-komisyon-style.css?v=TKP.23.12.26-12:32.1884">
+<link rel="stylesheet" href="odenebilir-komisyon-style.css?v=TKP.23.12.26-13:22.1889">
 <link rel="stylesheet" href="maas-hesaplama-style.css?v=TKP.12.12.26-21:03.1853">
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.12.12.26-21:03.1853">
@@ -55,6 +55,8 @@
     <a class="ub-btn ub-btn--geri" href="maas-hesaplama.html" aria-label="Geri">‹</a>
     <button type="button" class="ub-btn ub-btn--bekle" id="btnUstBeklet" disabled aria-label="Beklet"><span class="ub-bekle-cizgiler"><span></span><span></span></span></button>
     <button type="button" class="ub-btn ub-btn--kapat" id="btnUstKapat" disabled aria-label="Kapat">✕</button>
+    <!-- 23.12.2026 (Abdullah): BİM / Bilgi tuşu — Başlangıç bilgisi ve "Başlangıcı düzelt / Otomatik değere dön" burada (sayfada yer kaplamasın). -->
+    <button type="button" class="ub-btn ub-btn--bilgi" id="btnOkBilgi" aria-label="Başlangıç bilgisi ve düzeltme" title="Başlangıç">İ<span class="ub-rozet" id="okBilgiRozet" hidden>!</span></button>
   </div>
   <div class="ub-sayfa-etiket"><span id="okUstEtiket"><button type="button" id="okDonemOncekiBtn" class="ok-et-ok ok-et-ok--sol" aria-label="Önceki ay">‹</button><span id="okUstEtiketMetin">Ödenebilir Komisyon</span><button type="button" id="okDonemSonrakiBtn" class="ok-et-ok ok-et-ok--sag" aria-label="Sonraki ay" hidden>›</button></span></div>
 </div>
@@ -114,11 +116,7 @@
       <div class="ok-gt"><input type="text" id="okBasiKomisyon" class="ok-giris" placeholder="Tutar" inputmode="decimal" autocomplete="off"><div class="ok-gt-z" id="okBasiKomisyonZaman"></div></div>
       <div class="ok-gt"><input type="text" id="okSonuKomisyon" class="ok-giris" placeholder="Tutar" inputmode="decimal" autocomplete="off"><div class="ok-gt-z" id="okSonuKomisyonZaman"></div></div>
     </div>
-    <div class="ok-tutar-kutu-not" id="okBasiNot" hidden></div>
     <div class="ok-tutar-kutu-not" id="okSonuNot" hidden></div>
-    <!-- 20.12.2026 (Abdullah onayı — mockup): Ay Başı kaçış planı -->
-    <button type="button" class="okd-btn" id="okBasiDuzeltBtn" hidden>✎ Başlangıcı düzelt</button>
-    <button type="button" class="okd-btn" id="okBasiGeriBtn" hidden>↺ Otomatik değere dön</button>
     <div class="ok-fark-kutu" id="okFarkKutu">
       <div class="ok-fark-kutu-etiket">ÖDENEBİLİR KOMİSYON (BRÜT)</div>
       <div class="ok-fark-kutu-deger" id="okFarkDeger">—</div>
@@ -164,12 +162,25 @@
 <script src="maas-hesaplama-data.js?v=TKP.02.11.26-20:12.1443"></script>
 <script src="maas-ortak-hesap.js?v=TKP.02.11.26-20:28.1447"></script>
 <script src="ortak-yardimci.js?v=TKP.10.12.26-14:12.1816"></script>
-<script src="odenebilir-komisyon-render.js?v=TKP.23.12.26-12:51.1886"></script>
+<script src="odenebilir-komisyon-render.js?v=TKP.23.12.26-13:22.1889"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.23.12.26-13:15.1888"></script>
+<script src="menu-cekmece.js?v=TKP.23.12.26-13:22.1889"></script>
 <!-- PANEL NOTLARI (23.12.2026, Abdullah): panele uzun bas → not; notlu panelde kırmızı üçgen. Yalnız yönetici. Paneller panel-not.js SAYFALAR listesinde. -->
 <script src="panel-not.js?v=TKP.23.12.26-13:15.1888"></script>
+<!-- 23.12.2026 (Abdullah): BİM / Bilgi penceresi — üst bardaki İ tuşu açar. Başlangıç notu ve kaçış tuşları buraya taşındı
+     (kimlikler aynı: odenebilir-komisyon-render.js değişmeden doldurur). -->
+<div class="okb-pop-ort" id="okBilgiPop" hidden>
+  <div class="okb-pop" role="dialog" aria-label="Başlangıç bilgisi">
+    <div class="okb-pop-bas">🔒 Başlangıç<button type="button" class="okb-pop-kapat" id="okBilgiKapat" aria-label="Kapat">✕</button></div>
+    <div class="okb-pop-govde">
+      <div class="ok-tutar-kutu-not" id="okBasiNot" hidden></div>
+      <div class="okb-pop-bos" id="okBilgiBos">Başlangıç değerleri için düzeltme yok.</div>
+      <button type="button" class="okd-btn" id="okBasiDuzeltBtn" hidden>✎ Başlangıcı düzelt</button>
+      <button type="button" class="okd-btn" id="okBasiGeriBtn" hidden>↺ Otomatik değere dön</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* odenebilir-komisyon-style.css — TKP.23.12.26-12:32.1884
+/* odenebilir-komisyon-style.css — TKP.23.12.26-13:22.1889
    04.11.2026 (Abdullah onayı — mockup): fotoğraf/OCR stilleri kaldırıldı.
    Sayfa kenardan kenara (yan boşluk yok); küçük/ince kutu başlıkları;
    Ay Başı/Ay Sonu giriş kutuları ortalı, etiketsiz (ipucu yazısıyla);
@@ -240,3 +240,17 @@ main.sayfa.ok-sayfa { padding: 8px 0 24px; }
 /* 23.12.2026 (Abdullah onayı): sütun başlıkları kutusuz, yalın etiket (BAŞLANGIÇ / GÜNCELLEME). */
 .ok-sayfa .okb-tablo .okb-bas, .ok-sayfa .okb-tablo .okb-bas--kilit{ background:none; border:0; padding:2px 4px 0; font-size:10.5px; color:#8a96a3; letter-spacing:.8px; align-self:end; }
 @media (min-width:700px){ .ok-sayfa .okb-tablo .okb-bas{ font-size:12px; } }
+/* 23.12.2026 (Abdullah): BİM / Bilgi penceresi — üst barın hemen altında açılır. */
+.okb-pop-ort{ position:fixed; inset:0; z-index:4000; background:rgba(10,25,50,.35); }
+.okb-pop-ort[hidden]{ display:none; }
+.okb-pop{ position:absolute; left:8px; right:8px; max-width:520px; margin:0 auto; background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.25); overflow:hidden; }
+.okb-pop-bas{ position:relative; background:#16488A; color:#fff; font-weight:900; font-size:14px; letter-spacing:.3px; padding:11px 44px 11px 14px; }
+.okb-pop-kapat{ position:absolute; top:50%; right:8px; transform:translateY(-50%); width:30px; height:30px; border:0; border-radius:50%; background:rgba(255,255,255,.18); color:#fff; font-size:15px; font-weight:900; cursor:pointer; }
+.okb-pop-govde{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:8px; }
+.okb-pop-govde .ok-tutar-kutu-not{ margin:0; }
+.okb-pop-govde .okd-btn{ display:block; width:100%; margin:0; background:#fff; border:1.5px solid #d97a0e; color:#b45309; border-radius:12px; padding:11px 16px; font-size:14px; font-weight:900; font-family:inherit; cursor:pointer; }
+.okb-pop-govde .okd-btn[hidden], .okb-pop-bos[hidden]{ display:none; }
+.okb-pop-bos{ font-size:13px; font-weight:700; color:#5b6b7e; text-align:center; padding:6px 0; }
+/* BİM tuşundaki "!" rozeti — Sepet'teki (cart-style.css) ile aynı. */
+.ub-rozet{position:absolute;top:-9px;right:-7px;min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#d62828;border:2px solid #fff;color:#fff;font-size:17px;font-weight:900;line-height:22px;text-align:center;pointer-events:none;z-index:2}
+.ub-rozet[hidden]{display:none!important}
