@@ -3,22 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-11:31.1880",
-    "timestamp": 1798014669246,
-    "dateTime": "23.12.2026 11:31",
-    "title": "Ana Sayfa: ay adı tek yerde, bugün kutuları, yeni sıra",
-    "summary": "Ay adı yalnız tarih panelinde; çerçeve yerine sola hizalı 'Bu ayın özeti' başlığı, takvim ay etiketi yalnız başka ayda. Bugünün satışı/primi BUGÜN şeridinin altında iki lacivert kutu. Tahsilattan hakediş / Satıştan prim kartları toplam satış panelinin altında.",
+    "id": "TKP.23.12.26-11:48.1881",
+    "timestamp": 1798015738941,
+    "dateTime": "23.12.2026 11:48",
+    "title": "Ana Sayfa: Satıştan prim = Ödenebilir Komisyon 'Program'",
+    "summary": "Ana Sayfa 'Satıştan prim' artık Ödenebilir Komisyon sayfasındaki Komisyon Kontrolü 'Program' ile aynı: ayın 1'inden Ay Sonu tarihine kadar yapılan satışların primi (Ay Sonu yoksa bugüne kadar).",
     "changedFiles": [
-      "home.html",
       "home-render.js",
-      "home-b-tasarim.css",
       "surum-kaydi.json"
     ],
-    "version": "TKP.23.12.26-11:31.1880",
-    "date": "23.12.2026 11:31",
+    "version": "TKP.23.12.26-11:48.1881",
+    "date": "23.12.2026 11:48",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-11:48.1881",
+      "timestamp": 1798015738941,
+      "dateTime": "23.12.2026 11:48",
+      "title": "Ana Sayfa: Satıştan prim = Ödenebilir Komisyon 'Program'",
+      "summary": "Ana Sayfa 'Satıştan prim' artık Ödenebilir Komisyon sayfasındaki Komisyon Kontrolü 'Program' ile aynı: ayın 1'inden Ay Sonu tarihine kadar yapılan satışların primi (Ay Sonu yoksa bugüne kadar).",
+      "changedFiles": [
+        "home-render.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.23.12.26-11:31.1880",
       "timestamp": 1798014669246,
