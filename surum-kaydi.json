@@ -3,28 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-12:46.1885",
-    "timestamp": 1798019164824,
-    "dateTime": "23.12.2026 12:46",
-    "title": "Panel notları diğer sayfalarda",
-    "summary": "Panel notları (yalnız yönetici) Ödenebilir Komisyon, Maaş, KM, KM Kayıtları, Yıllık KM Ödeme, Avans Toplamı, Avans Takibi, İstatistikler ve Ziyaret sayfalarındaki özet panellerine eklendi. Paneller panel-not.js SAYFALAR listesinde; sonradan çizilen içerik için kendiliğinden işaretlenir.",
+    "id": "TKP.23.12.26-12:51.1886",
+    "timestamp": 1798019466756,
+    "dateTime": "23.12.2026 12:51",
+    "title": "Ödenebilir Komisyon: başlangıç sabit + önceki ayın son girdisi otomatik",
+    "summary": "BAŞLANGIÇ'a girilen ya da devreden değerler (Ödenebilir Komisyon ve Komisyon) kilitli; '✎ Başlangıcı düzelt' ile açılır. Ay kapanınca Komisyon satırı da devreder. Başlangıç boşsa bir önceki ayın arşivindeki son girdi otomatik yazılır.",
     "changedFiles": [
-      "panel-not.js",
-      "odenebilir-komisyon.html",
-      "maas-hesaplama.html",
-      "km.html",
-      "km-kayitlar.html",
-      "yillik-km-odeme.html",
-      "avans-toplam.html",
-      "avans-takibi.html",
-      "reports.html",
-      "ziyaret.html"
+      "komisyon-donem-data.js",
+      "odenebilir-komisyon-render.js",
+      "odenebilir-komisyon.html"
     ],
-    "version": "TKP.23.12.26-12:46.1885",
-    "date": "23.12.2026 12:46",
+    "version": "TKP.23.12.26-12:51.1886",
+    "date": "23.12.2026 12:51",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-12:51.1886",
+      "timestamp": 1798019466756,
+      "dateTime": "23.12.2026 12:51",
+      "title": "Ödenebilir Komisyon: başlangıç sabit + önceki ayın son girdisi otomatik",
+      "summary": "BAŞLANGIÇ'a girilen ya da devreden değerler (Ödenebilir Komisyon ve Komisyon) kilitli; '✎ Başlangıcı düzelt' ile açılır. Ay kapanınca Komisyon satırı da devreder. Başlangıç boşsa bir önceki ayın arşivindeki son girdi otomatik yazılır.",
+      "changedFiles": [
+        "komisyon-donem-data.js",
+        "odenebilir-komisyon-render.js",
+        "odenebilir-komisyon.html"
+      ]
+    },
     {
       "id": "TKP.23.12.26-12:46.1885",
       "timestamp": 1798019164824,

@@ -1,5 +1,5 @@
 /*
-  komisyon-donem-data.js — VERSİYON: TKP.23.12.26-12:10.1882
+  komisyon-donem-data.js — VERSİYON: TKP.23.12.26-12:51.1886
   ==========================================================
   27.09.2026 yeniden tasarım: Ödenebilir Komisyon artık serbest tarihli
   kayıt listesi (eski KomisyonData / odenebilir-komisyon-data.js) yerine,
@@ -72,9 +72,56 @@ var KomisyonDonemData = (function(){
           yeni.birinci = {tarih: beklenen + "-01", kaynakTarih: eski.ikinci.tarih, tutar: devirTutar, aylar: {1: devirTutar}, devir: true, kayitZamani: Date.now()};
         }
       }catch(e){ console.error("Komisyon devri hazırlanamadı:", e); }
+      // 23.12.2026 (Abdullah onayı): Komisyon (merkez ofis) satırı da devreder — kapanan ayın son girdisi yeni ayın başlangıcı.
+      try{
+        var kDevir = sonKomisyon(eski);
+        if(kDevir !== null){ yeni.komisyon = {birinci: kDevir}; yeni.komisyonZaman = {birinci: Date.now()}; yeni.komisyonDevir = true; }
+      }catch(e){ console.error("Komisyon (kontrol) devri hazırlanamadı:", e); }
       firebase.database().ref("odenebilirKomisyonDonem").set(yeni)
         .then(function(){ cb(true); }).catch(function(err){ console.error("Komisyon dönemi sıfırlanamadı:", err); cb(false, err); });
     });
+  }
+
+  // Bir dönemin Komisyon satırındaki SON girdi (önce Güncelleme, yoksa Başlangıç); yoksa null.
+  function sonKomisyon(d){
+    if(!d || !d.komisyon) return null;
+    var v = komisyonOku("ikinci", d);
+    return v !== null ? v : komisyonOku("birinci", d);
+  }
+
+  /* 23.12.2026 (Abdullah onayı): açık dönemde BAŞLANGIÇ boşsa (devir o an yapılamadıysa ya da sonradan silindiyse)
+     bir önceki ayın arşivindeki SON girdi başlangıca otomatik yazılır. Oturum başına bir kez denenir. */
+  var bosDoldurDenendi = false;
+  function bosBaslangiciDoldur(geriBildir){
+    var cb = typeof geriBildir === "function" ? geriBildir : function(){};
+    try{
+      if(bosDoldurDenendi || !yuklendi || !veri || !veri.donemAnahtari){ cb(false); return; }
+      var odBos = !veri.birinci, kBos = komisyonOku("birinci") === null;
+      if(!odBos && !kBos){ cb(false); return; }
+      bosDoldurDenendi = true;
+      var p = veri.donemAnahtari.split("-"), y = parseInt(p[0],10), a = parseInt(p[1],10);
+      if(!y || !a){ cb(false); return; }
+      var onceki = a === 1 ? donemAnahtariUret(12, y-1) : donemAnahtariUret(a-1, y);
+      var anahtar = veri.donemAnahtari;
+      arsivOku(onceki, function(ars){
+        if(!ars || !veri || veri.donemAnahtari !== anahtar){ cb(false); return; }
+        var patch = {};
+        if(odBos && !veri.birinci){
+          var son = (ars.ikinci && ars.ikinci.tarih) ? ars.ikinci : ((ars.birinci && ars.birinci.tarih) ? ars.birinci : null);
+          if(son){
+            var t = kayitTutar(son);
+            patch.birinci = {tarih: anahtar + "-01", kaynakTarih: son.tarih, tutar: t, aylar: {1: t}, devir: true, kayitZamani: Date.now()};
+          }
+        }
+        if(kBos && komisyonOku("birinci") === null){
+          var k = sonKomisyon(ars);
+          if(k !== null){ patch["komisyon/birinci"] = k; patch["komisyonZaman/birinci"] = Date.now(); patch.komisyonDevir = true; }
+        }
+        if(!Object.keys(patch).length){ cb(false); return; }
+        firebase.database().ref("odenebilirKomisyonDonem").update(patch)
+          .then(function(){ cb(true); }).catch(function(err){ console.error("Başlangıç otomatik doldurulamadı:", err); cb(false, err); });
+      });
+    }catch(e){ cb(false, e); }
   }
 
   // Bir kaydın (ay başı / ay sonu) tutarı: yeni kayıtlarda "tutar", eski
@@ -154,6 +201,7 @@ var KomisyonDonemData = (function(){
       patch["komisyon/" + slot] = (tutar === null || tutar === undefined) ? null : tutar;
       // 23.12.2026 (Abdullah onayı): girilen rakamın altında "son giriş" tarihi/saati için kayıt zamanı.
       patch["komisyonZaman/" + slot] = (tutar === null || tutar === undefined) ? null : Date.now();
+      if(slot === "birinci") patch.komisyonDevir = null;   // elle girildi / düzeltildi
       firebase.database().ref("odenebilirKomisyonDonem").update(patch)
         .then(function(){ cb(true); }).catch(function(err){ cb(false, err); });
     }catch(e){ cb(false, e); }
@@ -212,7 +260,8 @@ var KomisyonDonemData = (function(){
     slotKaydet: slotKaydet,
     slotSil: slotSil,
     komisyonOku: komisyonOku,
-    komisyonKaydet: komisyonKaydet
+    komisyonKaydet: komisyonKaydet,
+    bosBaslangiciDoldur: bosBaslangiciDoldur
   };
 
 })();
