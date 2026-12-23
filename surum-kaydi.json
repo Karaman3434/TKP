@@ -3,19 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-15:24.1894",
-    "timestamp": 1798028698409,
-    "dateTime": "23.12.2026 15:24",
-    "title": "Maaş sayfası panel notları genişletildi",
-    "summary": "Maaş sayfasında mevcut 5 panele ek olarak Dönem Şeridi, Maaş Kartı Başlığı ve Ay Hesabı Kapatma Tuşu'na panel notu. Tuştaki üçgene dokunmak yalnız notu açar, hesabı kapatmaz.",
+    "id": "TKP.23.12.26-18:35.1895",
+    "timestamp": 1798040138076,
+    "dateTime": "23.12.2026 18:35",
+    "title": "Takip Gerekenler sayfası yeni tasarım",
+    "summary": "Son İşlemler / Kaçan Satışlar kart dili: arama + filtre (sıralama) tek satır, özet şerit (30 / 60 / 90 / 99+ GÜN / HİÇ), kademe başlıkları (99+, 90–98, 60–89, 30–59, Hiç), satır başı gün kutucuğu, SON TEMAS tarihi. Arama müşteri kodu, adı ve şehirde.",
     "changedFiles": [
-      "panel-not.js"
+      "takip-gerekenler.html",
+      "takip-gerekenler-render.js",
+      "takip-gerekenler-style.css"
     ],
-    "version": "TKP.23.12.26-15:24.1894",
-    "date": "23.12.2026 15:24",
+    "version": "TKP.23.12.26-18:35.1895",
+    "date": "23.12.2026 18:35",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-18:35.1895",
+      "timestamp": 1798040138076,
+      "dateTime": "23.12.2026 18:35",
+      "title": "Takip Gerekenler sayfası yeni tasarım",
+      "summary": "Son İşlemler / Kaçan Satışlar kart dili: arama + filtre (sıralama) tek satır, özet şerit (30 / 60 / 90 / 99+ GÜN / HİÇ), kademe başlıkları (99+, 90–98, 60–89, 30–59, Hiç), satır başı gün kutucuğu, SON TEMAS tarihi. Arama müşteri kodu, adı ve şehirde.",
+      "changedFiles": [
+        "takip-gerekenler.html",
+        "takip-gerekenler-render.js",
+        "takip-gerekenler-style.css"
+      ]
+    },
     {
       "id": "TKP.23.12.26-15:24.1894",
       "timestamp": 1798028698409,
