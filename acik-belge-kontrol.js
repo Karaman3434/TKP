@@ -1,6 +1,6 @@
 /*
-  acik-belge-kontrol.js — TKP.23.12.26-14:24.1891 (YENİ DOSYA, 27.10.2026)
-  (önceki: TKP.23.12.26-14:24.1891) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
+  acik-belge-kontrol.js — TKP.23.12.26-15:15.1893 (YENİ DOSYA, 27.10.2026)
+  (önceki: TKP.23.12.26-15:15.1893) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
   ============================================================
   ROTA DEĞİŞİKLİĞİ (Abdullah onayı): "İşlem Yap" → tip seç akışı artık
   Cari Kart'a UĞRAMADAN direkt cart.html'e (Ürün Bul/Sepet) gidiyor. Bu
@@ -67,7 +67,7 @@ var AcikBelgeKontrol = (function(){
       return;
     }
     var s = document.createElement("script");
-    s.src = "hareket-tablo.js?v=TKP.23.12.26-14:24.1891";
+    s.src = "hareket-tablo.js?v=TKP.23.12.26-15:15.1893";
     s.onload = function(){
       kaynaklarHazir = true;
       kaynaklarYukleniyor = false;

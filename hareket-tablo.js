@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.23.12.26-14:24.1891
-  (önceki: TKP.23.12.26-14:24.1891)
+  hareket-tablo.js — TKP.23.12.26-15:15.1893
+  (önceki: TKP.23.12.26-15:15.1893)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -91,9 +91,13 @@ var HareketTablo = (function(){
   // VURGU (03.12.2026, Abdullah'ın isteğiyle): İSK ve NET rakamları diğer sütunlardan %20 büyük;
   // sadece rakam büyür (altındaki % / EURO / ≈ TL etiketleri aynı kalır). Binlik ayraçlı (1.000+) büyük sayılar sütuna sığsın diye büyütülmez. Tüm tablolarda tek yerden.
   var RAKAM_VURGU_STIL = "font-size:calc(var(--rakam-boyut,13px)*1.2)!important;";
+  // RAKAM BOYU (23.12.2026, Abdullah onayı — %10/%20/%30 karşılaştırmasından): ürün tablolarındaki
+  // ADET/LİSTE/İSK/NET/TOPLAM/PRİM rakamları DİKEY yönde %15 uzun (genişlik aynı → sütunlara sığar).
+  // Satır içi olduğu için Sepet, Belge Önizleme, Cari Kart ve Mail/WhatsApp PNG'si (html2canvas) hepsinde aynı.
+  var RAKAM_DIKEY_STIL = "display:inline-block!important;transform:scaleY(1.15);transform-origin:center top;";
   function birimHucresiHtml(sayiStr, birim, tlHtml, vurgu){
     var buyukMu = String(sayiStr).indexOf(".") > -1;
-    var degerHtml = "<span class='belge-birim-deger belge-para-sayi" + (buyukMu ? " belge-para-sayi--buyuk" : "") + (vurgu && !buyukMu ? " belge-birim-deger--vurgu" : "") + "' style='" + (vurgu && !buyukMu ? RAKAM_VURGU_STIL : RAKAM_BOYUT_STIL) + "'>" + sayiStr + "</span>";
+    var degerHtml = "<span class='belge-birim-deger belge-para-sayi" + (buyukMu ? " belge-para-sayi--buyuk" : "") + (vurgu && !buyukMu ? " belge-birim-deger--vurgu" : "") + "' style='" + (vurgu && !buyukMu ? RAKAM_VURGU_STIL : RAKAM_BOYUT_STIL) + RAKAM_DIKEY_STIL + "'>" + sayiStr + "</span>";
     // Birimsiz ADET: boş etiket ve dekoratif çizgi üretme; sayı aynı ortak değer sınıfında kalır.
     if(!birim){
       return "<span class='belge-birim-hucresi belge-birim-hucresi--birimsiz'>" + degerHtml + (tlHtml || "") + "</span>";

@@ -1,4 +1,4 @@
-/* TKP.23.12.26-13:38.1890
+/* TKP.23.12.26-14:31.1892
    PANEL NOTLARI (23.12.2026, Abdullah onayı — mockup "yalnız üçgen")
    Excel'deki açıklama gibi: bir panele UZUN BASINCA (≈0,55 sn) not penceresi açılır; not kaydedilen
    panelin sağ üst köşesinde küçük kırmızı üçgen görünür; üçgene dokununca not okunur / düzenlenir / silinir.
@@ -196,10 +196,15 @@
       [".km-toplam-kutu:has(#atToplam)", "toplam-avans", "Toplam Avans"],
       [".km-toplam-kutu:has(#atFatura)", "faturalanan", "Faturalanan"],
       [".km-toplam-kutu:has(#atKalan)", "kalan-avans", "Kalan Avans"]]],
+    // 23.12.2026 (Abdullah): Avans Takibi — dönem şeridi, Avans Toplam tuşu ve iki kırmızı toplam kutusu eklendi.
     "avans-takibi.html": ["Avans Takibi", [
+      ["#avDonemBar", "donem", "Dönem Şeridi"],
+      ["#avToplamTus", "avans-toplam-tusu", "Avans Toplam Tuşu"],
       [".mh-avans-toplam-kutu", "ozel-avans", "Özel Avans"],
       ["#avEkleSection", "avans-ekle", "Avans Ekle"],
-      ["#avHarcamaSection", "harcamalar", "Harcamalar"]]],
+      ["#avEkleSection .av-kirmizi-toplam-kutu", "alinan-avans-toplami", "Alınan Avans Toplamı"],
+      ["#avHarcamaSection", "harcamalar", "Harcamalar"],
+      ["#avHarcamaSection .av-kirmizi-toplam-kutu", "kalan-belgelenen", "Kalan / Belgelenen"]]],
     "reports.html": ["İstatistikler", [
       [".data-table-container", "aylik-ozet", "Aylık Sipariş ve Prim Özeti"]]],
     // 23.12.2026 (Abdullah): Satış Listesi — satırlar tekrar ettiği için not TÜR başına bir tane; üçgen ilk örnekte.
