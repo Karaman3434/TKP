@@ -1,5 +1,5 @@
 /*
-  odenebilir-komisyon-render.js — VERSİYON: TKP.23.12.26-12:32.1884
+  odenebilir-komisyon-render.js — VERSİYON: TKP.23.12.26-12:51.1886
   ================================================================
   04.11.2026 (Abdullah onayı — mockup üzerinden) YENİDEN TASARIM:
   1) FOTOĞRAF YÜKLEME / OCR KALDIRILDI (Tesseract, sıkıştırma, 1./2. Fotoğraf).
@@ -258,17 +258,18 @@ function gunlukYazDene(tur, detay){
 function ayBasiDuzeltPenceresi(){
   var d = okGecerliDonem();
   var basi = d && d.birinci;
-  if(!basi || !basi.devir || okGezinmeOfset !== 0) return;
+  var komBasi = KomisyonDonemData.komisyonOku("birinci");
+  if((!basi && komBasi === null) || okGezinmeOfset !== 0) return;
   var acik = okAcikDonem();
   var oncekiAy = acik ? (acik.ay === 1 ? 12 : acik.ay - 1) : 0;
   var ort = document.createElement("div");
   ort.className = "okd-ort";
   ort.innerHTML = "<div class='okd-kart' role='dialog' aria-modal='true'>"
-    + "<h3>✎ AY BAŞINI DÜZELT</h3>"
-    + "<div class='okd-kutu'><b>OTOMATİK GELEN AY BAŞI</b><span>" + htmlEsc_BN(fmtTL_BN(KomisyonDonemData.kayitTutar(basi))) + "</span>"
-    + "<i>" + htmlEsc_BN((AY_ADLARI[oncekiAy] || "Önceki ay") + " kapanışı" + (basi.kaynakTarih ? " · " + tarihGoster(basi.kaynakTarih) + " okuması" : "")) + "</i></div>"
-    + "<p>Kilidi açarsan başlangıç <b>tutarını</b> elle değiştirebilirsin. Brüt ve net komisyon yeni değere göre yeniden hesaplanır.</p>"
-    + "<p>Otomatik gelen değer saklanır; istediğinde <b>↺ Otomatik değere dön</b> ile geri alınır. Değişiklik Güvenlik Günlüğü'ne yazılır.</p>"
+    + "<h3>✎ BAŞLANGICI DÜZELT</h3>"
+    + (basi ? "<div class='okd-kutu'><b>" + (basi.devir ? "OTOMATİK GELEN BAŞLANGIÇ" : "GİRİLEN BAŞLANGIÇ") + "</b><span>" + htmlEsc_BN(fmtTL_BN(KomisyonDonemData.kayitTutar(basi))) + "</span>"
+      + "<i>" + htmlEsc_BN(basi.devir ? (AY_ADLARI[oncekiAy] || "Önceki ay") + " kapanışı" + (basi.kaynakTarih ? " · " + tarihGoster(basi.kaynakTarih) + " okuması" : "") : "Ödenebilir Komisyon") + "</i></div>" : "")
+    + "<p>Kilidi açarsan başlangıç <b>tutarlarını</b> (Ödenebilir Komisyon ve Komisyon) elle değiştirebilirsin. Brüt ve net komisyon yeni değere göre yeniden hesaplanır.</p>"
+    + (basi && basi.devir ? "<p>Otomatik gelen değer saklanır; istediğinde <b>↺ Otomatik değere dön</b> ile geri alınır. Değişiklik Güvenlik Günlüğü'ne yazılır.</p>" : "")
     + "<button type='button' class='okd-b' id='okdAc'>Kilidi Aç ve Düzelt</button>"
     + "<button type='button' class='okd-b okd-b--gri' id='okdVazgec'>Vazgeç</button></div>";
   document.body.appendChild(ort);
@@ -289,7 +290,7 @@ function ayBasiOtomatigeDon(){
     var basi = d && d.birinci;
     if(!basi || !basi.otomatik || okGezinmeOfset !== 0) return;
     var o = basi.otomatik;
-    if(!confirm("Ay başı otomatik gelen değere (" + fmtTL_BN(o.tutar) + ") dönsün mü?")) return;
+    if(!confirm("Başlangıç otomatik gelen değere (" + fmtTL_BN(o.tutar) + ") dönsün mü?")) return;
     var kayit = {tarih: o.tarih, tutar: o.tutar, aylar: {1: o.tutar}, devir: true, kayitZamani: Date.now()};
     if(o.kaynakTarih) kayit.kaynakTarih = o.kaynakTarih;
     var eski = KomisyonDonemData.kayitTutar(basi);
@@ -313,10 +314,10 @@ function tumunuKaydetDene(){ slotKaydetDene("birinci"); slotKaydetDene("ikinci")
    --------------------------------------------------------------------- */
 var KOMISYON_GIRIS = {birinci: "okBasiKomisyon", ikinci: "okSonuKomisyon"};
 
-function komisyonGirisleriDoldur(basi, sonu, kilit){
+function komisyonGirisleriDoldur(basi, sonu, kilit, kilitBirinci){
   [["birinci", basi], ["ikinci", sonu]].forEach(function(p){
     var inp = el(KOMISYON_GIRIS[p[0]]);
-    inp.readOnly = !!kilit;
+    inp.readOnly = !!kilit || (p[0] === "birinci" && !!kilitBirinci);   // 23.12.2026: girilmiş BAŞLANGIÇ sabit
     if(inp.classList.contains("ok-giris--hata")) return;
     if(p[1] !== null && p[1] !== undefined){
       girisYaz(inp, fmtTL_BN(p[1]));
@@ -413,7 +414,7 @@ function kontrolCiz(ay, yil, sonuTarihIso, merkez, kaynak){
     kutu.classList.remove("okk-fark--var", "okk-fark--esit");
     el("okKontrolFarkBaslik").textContent = "FARK";
     if(merkez === null){
-      deger.textContent = "—"; metin.textContent = "Ay sonu komisyonunu yazınca karşılaştırılır";
+      deger.textContent = "—"; metin.textContent = "Güncelleme komisyonunu yazınca karşılaştırılır";
       return;
     }
     if(program === null){
@@ -573,23 +574,26 @@ function acikDonemiCiz(){
     // Ay Başı kilidi: sadece önceki aydan DEVREDEN kayıt kilitli.
     var devir = !!(basi && basi.devir);
     var duzeltilmis = !!(basi && !basi.devir && basi.otomatik);
-    girisleriDoldur(basi, sonu, devir && !okBasiKilitAcik, false);
-    komisyonGirisleriDoldur(KomisyonDonemData.komisyonOku("birinci"), KomisyonDonemData.komisyonOku("ikinci"), false);
+    // 23.12.2026 (Abdullah onayı): BAŞLANGIÇ'a girilmiş (ya da devreden) değer sabittir; "✎ Başlangıcı düzelt" ile açılır.
+    var komBasi = KomisyonDonemData.komisyonOku("birinci");
+    var basiKilit = !!basi && !okBasiKilitAcik, komKilit = komBasi !== null && !okBasiKilitAcik;
+    girisleriDoldur(basi, sonu, basiKilit, false);
+    komisyonGirisleriDoldur(komBasi, KomisyonDonemData.komisyonOku("ikinci"), false, komKilit);
     kontrolCiz(acik.ay, acik.yil, sonu && sonu.tarih, merkezKomisyonu(KomisyonDonemData.komisyonOku("birinci"), KomisyonDonemData.komisyonOku("ikinci")));
     girisZamanlariniYaz(basi, sonu);
     var kilitIk = el("okBasiKilit");
-    kilitIk.textContent = (devir && !okBasiKilitAcik) ? "🔒" : "✎";
-    kilitIk.hidden = !(devir || duzeltilmis);
-    el("okBasiDuzeltBtn").hidden = !(devir && !okBasiKilitAcik);
+    kilitIk.textContent = (basiKilit || komKilit) ? "🔒" : "✎";
+    kilitIk.hidden = !(basiKilit || komKilit || duzeltilmis || okBasiKilitAcik);
+    el("okBasiDuzeltBtn").hidden = !(basiKilit || komKilit);
     el("okBasiGeriBtn").hidden = !duzeltilmis;
     var basiNot = el("okBasiNot");
     if(duzeltilmis && !basiNot.classList.contains("ok-tutar-kutu-not--hata")){
       basiNot.hidden = false; basiNot.className = "ok-tutar-kutu-not ok-tutar-kutu-not--duzelt";
-      basiNot.textContent = "✎ Ay başı elle düzeltildi · otomatik gelen: " + fmtTL_BN(basi.otomatik.tutar);
+      basiNot.textContent = "✎ Başlangıç elle düzeltildi · otomatik gelen: " + fmtTL_BN(basi.otomatik.tutar);
     } else if(devir){
       var oncekiAy = acik.ay === 1 ? 12 : acik.ay - 1;
       basiNot.hidden = false; basiNot.className = "ok-tutar-kutu-not";
-      basiNot.textContent = "Ay başı, " + AY_ADLARI[oncekiAy] + " ayı kapanışından otomatik geldi"
+      basiNot.textContent = "Başlangıç, " + AY_ADLARI[oncekiAy] + " ayı kapanışından otomatik geldi"
         + (basi.kaynakTarih ? " (" + tarihGoster(basi.kaynakTarih) + " okuması)" : "");
     } else if(!basiNot.classList.contains("ok-tutar-kutu-not--hata")){
       basiNot.hidden = true;
@@ -602,7 +606,7 @@ function acikDonemiCiz(){
     var ekstraListe = KomisyonDonemData.ekstraListe();
     ekstraSatirlariniCiz(ekstraListe, true);
 
-    var bosMetin = basi ? "Ay sonu tutarını yazınca hesaplanır" : "Ay başı ve ay sonu tutarını yazınca hesaplanır";
+    var bosMetin = basi ? "Güncelleme tutarını yazınca hesaplanır" : "Başlangıç ve güncelleme tutarını yazınca hesaplanır";
     var h = MaasOrtakHesap.hesapla(acik.ay, acik.yil);
     if(!h.komisyonTamMi && !ekstraListe.length){
       komisyonKutulariniYaz(basi, sonu, bosMetin, 0, null, null);
@@ -633,7 +637,7 @@ function kapaliDonemiCiz(k){
   girisZamanlariniYaz(null, null, null);
   kontrolCiz(k.ay, k.yil, null, null, null);
   ekstraSatirlariniCiz([], false);
-  komisyonKutulariniYaz(null, null, "Bu dönemin ay başı/ay sonu kaydı arşivde yok", 0, k.brutPrim || 0, k.netPrim || 0);
+  komisyonKutulariniYaz(null, null, "Bu dönemin başlangıç/güncelleme kaydı arşivde yok", 0, k.brutPrim || 0, k.netPrim || 0);
 
   KomisyonDonemData.arsivOku(anahtar, function(a){
     if(okArsivAnahtar !== anahtar || okGezinmeOfset === 0) return;
@@ -650,7 +654,7 @@ function kapaliDonemiCiz(k){
     }).sort(function(p,q){ return p.zaman - q.zaman; }) : [];
     ekstraSatirlariniCiz(ekstra, false);
     var ekstraTop = ekstra.reduce(function(t, x){ return t + x.tutar; }, 0);
-    komisyonKutulariniYaz(basi, sonu, "Bu dönemin ay başı/ay sonu kaydı arşivde yok", ekstraTop, k.brutPrim || 0, k.netPrim || 0);
+    komisyonKutulariniYaz(basi, sonu, "Bu dönemin başlangıç/güncelleme kaydı arşivde yok", ekstraTop, k.brutPrim || 0, k.netPrim || 0);
   });
 }
 
@@ -695,6 +699,8 @@ function donemKontrolVeCiz(){
     var acik = MaasKayitData.acikDonem();
     KomisyonDonemData.acikDonemleSenkronizeEt(acik.ay, acik.yil, function(){
       okSenkronBitti = true;
+      // 23.12.2026 (Abdullah onayı): BAŞLANGIÇ boşsa önceki ayın son girdisi otomatik gelir.
+      try{ if(KomisyonDonemData.bosBaslangiciDoldur) KomisyonDonemData.bosBaslangiciDoldur(); }catch(e){}
       if(okGezinmeOfset === 0) acikDonemiCiz();
     });
   }catch(e){ hataGoster("Dönem kontrolü başarısız: " + e.message); }
