@@ -66,6 +66,7 @@
 <link rel="stylesheet" href="arama-stili.css?v=TKP.12.12.26-21:03.1853SEARCH40-01">
 <link rel="stylesheet" href="tarih-panel-ortak.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="sesli-siparis.css?v=TKP.14.12.26-00:13.1863">
+<link rel="stylesheet" href="panel-not.css?v=TKP.23.12.26-12:15.1883">
 <link rel="stylesheet" href="home-b-tasarim.css?v=TKP.23.12.26-11:31.1880">
 </head>
 <body>
@@ -98,7 +99,7 @@
   <!-- TARİH + SAAT + KUR PANELİ (04.12.2026, Abdullah onayı): tek mavi panel — bkz. tarih-panel-ortak.css/js.
        Kur kutularını KurPanel (kur-panel.js) #dovizSabitPanel içine çizer. -->
   <div class="as-tarih-satir" id="asTarihSatir">
-    <div class="tp-panel" id="asTarihPanel">
+    <div class="tp-panel" id="asTarihPanel" data-pn="tarih-kur" data-pn-ad="Tarih ve Kur">
       <span class="tp-gun-sayi" id="asTarihGunSayi">-</span>
       <span class="tp-ayirac" aria-hidden="true"></span>
       <div class="tp-metin">
@@ -112,7 +113,7 @@
   <!-- 09.11.2026 (Abdullah onayı — mockup): Bugün / işlem / sipariş / temas / iş günü özeti (04.12.2026, Abdullah onayı: tarih+kur panelinin hemen altına taşındı, yükseklik +%15, bant şeritle birlikte)
        leştirildi.
        Görünürlüğü takvimle aynı ("ziyaret" izni) — home-takvim-render.js erisimUygula. -->
-  <div class="ht-ozet" id="htOzet" hidden>
+  <div class="ht-ozet" id="htOzet" data-pn="bugun-ozeti" data-pn-ad="Bugün Özeti" hidden>
     <b class="ht-ozet-bugun" id="htOzetBugun" role="button" tabindex="0">Bugün</b>
     <span class="ht-ozet-oge ht-ozet-oge--islem"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M13.4 15.6a1 1 0 1 0-3-3l-5 5a2 2 0 0 0-.5.9l-.8 2.9a.5.5 0 0 0 .6.6l2.9-.8a2 2 0 0 0 .9-.5z"/></svg></i><span id="htOzetIslem">0</span> işlem</span>
     <span class="ht-ozet-oge ht-ozet-oge--siparis"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 21.7a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7z"/><path d="M12 22V12M3.3 7l7.7 4.7a2 2 0 0 0 2 0L20.7 7M7.5 4.3l9 5.1"/></svg></i><span id="htOzetSiparis">0</span> sipariş</span>
@@ -128,11 +129,11 @@
   <!-- 23.12.2026 (Abdullah onayı — seçenek 1): "Bugünün satışı" / "Bugünün primi" mavi panelden çıktı; BUGÜN şeridinin
        altında iki lacivert kutu. Kimlikler aynı (home-render.js doldurur); satış kutusu bugünün satış listesini açar. -->
   <div class="as-bugun-iki" id="asBugunIki">
-    <div class="as-bugun-k" role="button" tabindex="0" onclick="window.location.href='satis-listesi.html?kapsam=bugun'">
+    <div class="as-bugun-k" data-pn="bugun-satis" data-pn-ad="Bugünün Satışı" role="button" tabindex="0" onclick="window.location.href='satis-listesi.html?kapsam=bugun'">
       <span class="as-bugun-et">Bugünün satışı</span>
       <b class="as-bugun-tut"><span id="anaSayfaBugunSatis">0,00</span><small><span data-firma-metin="fy">EURO</span></small></b>
     </div>
-    <div class="as-bugun-k as-bugun-k--sag">
+    <div class="as-bugun-k as-bugun-k--sag" data-pn="bugun-prim" data-pn-ad="Bugünün Primi">
       <span class="as-bugun-et">Bugünün primi</span>
       <b class="as-bugun-tut"><span id="anaSayfaBugunPrim">0,00</span><small>TL</small></b>
     </div>
@@ -141,7 +142,7 @@
     <div class="as-ay-cerceve-baslik" id="asAyCerceveBaslik">Bu ayın özeti</div>
     <!-- 22.12.2026 (Abdullah): kart etiketleri yalnız "Tahsilattan hakediş" / "Satıştan prim" ("(Komisyon)" satırı kaldırıldı) -->
     <div class="as-hedef-blok">
-      <div class="as-hedef-kart" onclick="window.location.href='satis-listesi.html?kapsam=ay'">
+      <div class="as-hedef-kart" data-pn="toplam-satis" data-pn-ad="Toplam Satış" onclick="window.location.href='satis-listesi.html?kapsam=ay'">
         <div class="as-hedef-ust-satir as-hedef-ust-satir--orta">
           <span class="as-hedef-ay-etiket" id="anaSayfaAyEtiketi">Toplam satış</span>
         </div>
@@ -169,13 +170,13 @@
       </div>
     </div>
     <div class="as-kart-satir">
-      <div class="as-kart as-kart--satis" id="asOdenebilirSutun" hidden>
+      <div class="as-kart as-kart--satis" id="asOdenebilirSutun" data-pn="tahsilattan-hakedis" data-pn-ad="Tahsilattan Hakediş" hidden>
         <div class="as-kart-etiket as-kart-etiket--iki"><span id="anaSayfaOdenebilirEtiketi">Tahsilattan hakediş</span></div>
         <div class="as-kart-deger"><span id="anaSayfaOdenebilirToplam">—</span> TL</div>
         <span class="as-kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4"/><circle cx="16.5" cy="14" r="1.3"/></svg></span>
       </div>
       <!-- 13.11.2026 (Abdullah): "<Ay> primi" toplamına dokunmak, bu ayın SADECE primli satışlarını açar -->
-      <div class="as-kart as-kart--prim" id="asPrimSutunSag" role="button" tabindex="0" onclick="window.location.href='satis-listesi.html?kapsam=ay&amp;prim=1'">
+      <div class="as-kart as-kart--prim" id="asPrimSutunSag" data-pn="satistan-prim" data-pn-ad="Satıştan Prim" role="button" tabindex="0" onclick="window.location.href='satis-listesi.html?kapsam=ay&amp;prim=1'">
         <div class="as-kart-etiket as-kart-etiket--iki"><span id="anaSayfaPrimEtiketi">Satıştan prim</span></div>
         <div class="as-kart-deger"><span id="anaSayfaPrimToplam">0,00</span> TL</div>
         <span class="as-kart-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/><path d="M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></svg></span>
@@ -187,11 +188,11 @@
   <!-- 04.12.2026 (Abdullah onayı — mockup B): "iş günü kaldı" bilgisi Bugün şeridinden çıktı; kırmızı çerçeveli bantta.
        22.12.2026 (Abdullah onayı): bant takvimin HEMEN ÜST satırına taşındı.
        #isGunuDeger aynı kaldı (home-render.js doldurur). Görünürlük takvim/şeritle aynı izin (home-takvim-render.js erisimUygula). -->
-  <div class="ht-kalan-serit" id="htKalanSerit" hidden><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></i><span>Ayın bitmesine</span><b id="isGunuDeger">-</b><span>çalışma günü kaldı</span></div>
+  <div class="ht-kalan-serit" id="htKalanSerit" data-pn="ayin-bitmesine" data-pn-ad="Ayın Bitmesine" hidden><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></i><span>Ayın bitmesine</span><b id="isGunuDeger">-</b><span>çalışma günü kaldı</span></div>
   <!-- ANA SAYFA TAKVİMİ: aylık görünüm, tarih ve satış özetlerinin altında.
        Kod: home-takvim-render.js. "ziyaret" izni yoksa bölüm gizlenir. -->
   <div class="ht-blok" id="anaTakvimBlok" hidden>
-    <div class="ht-kapsayici" id="anaTakvimAlan"></div>
+    <div class="ht-kapsayici" id="anaTakvimAlan" data-pn="takvim" data-pn-ad="Takvim"></div>
   </div>
 
 
@@ -248,7 +249,7 @@
 <script src="ajanda-data.js?v=TKP.21.11.26-21:35.1671"></script>
 <script src="gun-notlari-data.js?v=TKP.06.11.26-10:17.1495"></script>
 <script src="ust-bar-davranis.js?v=TKP.12.12.26-21:03.1853"></script>
-<script src="menu-cekmece.js?v=TKP.23.12.26-12:10.1882"></script>
+<script src="menu-cekmece.js?v=TKP.23.12.26-12:15.1883"></script>
 <script src="ajanda-foto.js?v=TKP.06.11.26-10:17.1495"></script>
 <script src="resmi-tatiller.js?v=TKP.10.12.26-21:48.1820"></script>
 <script src="home-takvim-render.js?v=TKP.12.12.26-20:14.1850"></script>
@@ -258,6 +259,9 @@
 <!-- GÜVENLİK PAKETİ (20.12.2026, Abdullah onayı): okunmamış güvenlik uyarısı şeridi (yalnız yönetici). -->
 <script src="guvenlik.js?v=TKP.20.12.26-16:38.1864"></script>
 <script>window.addEventListener("istakipAuthHazir", function(){ Guvenlik.uyariSeridiKur(); });</script>
+<!-- PANEL NOTLARI (23.12.2026, Abdullah onayı): panele uzun bas → not; notlu panelde kırmızı üçgen. Yalnız yönetici. -->
+<script src="panel-not.js?v=TKP.23.12.26-12:15.1883"></script>
+<script>PanelNot.kur("anasayfa", "Ana Sayfa");</script>
 <!-- EKLENDİ (04.11.2026, Abdullah onayı — mockup): EUR kuruna dokununca TCMB kur kartı. -->
 <script src="kur-panel.js?v=TKP.04.12.26-13:39.1711"></script>
 <script src="tarih-panel-ortak.js?v=TKP.04.12.26-18:16.1717"></script>

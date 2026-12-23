@@ -3,23 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-12:10.1882",
-    "timestamp": 1798017058060,
-    "dateTime": "23.12.2026 12:10",
-    "title": "Ödenebilir Komisyon: son giriş tarihleri, Son kontrol / Son sipariş, hakediş etiketi",
-    "summary": "Ödenebilir Komisyon ve Komisyon rakamlarının altında yeşil son giriş tarihi · saati (komisyon için kayıt zamanı yeni komisyonZaman alanında). Komisyon Kontrolü: MERKEZ OFİS altında 'Son kontrol' + tarih, PROGRAM altında 'Son sipariş' + prim kazandıran son siparişin tarihi · saati (silinirse bir öncekinin). Brüt ve Net kartlarına 'Tahsilattan gelen ödemelerden hakediş' etiketi.",
+    "id": "TKP.23.12.26-12:15.1883",
+    "timestamp": 1798017307425,
+    "dateTime": "23.12.2026 12:15",
+    "title": "Panel notları (yalnız yönetici)",
+    "summary": "Ana Sayfa panellerine Excel açıklaması gibi not: panele uzun basınca not penceresi; notu olan panelin sağ üst köşesinde küçük kırmızı üçgen, üçgene dokununca not okunur / düzenlenir / silinir. Yalnız yönetici hesabında görünür; Firebase panelNotlari kuralı kısıtlı hesapların okumasını ve yazmasını engeller.",
     "changedFiles": [
-      "odenebilir-komisyon.html",
-      "odenebilir-komisyon-render.js",
-      "odenebilir-komisyon-style.css",
-      "komisyon-donem-data.js",
-      "home-data.js"
+      "panel-not.js",
+      "panel-not.css",
+      "home.html",
+      "database.rules.json"
     ],
-    "version": "TKP.23.12.26-12:10.1882",
-    "date": "23.12.2026 12:10",
+    "version": "TKP.23.12.26-12:15.1883",
+    "date": "23.12.2026 12:15",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-12:15.1883",
+      "timestamp": 1798017307425,
+      "dateTime": "23.12.2026 12:15",
+      "title": "Panel notları (yalnız yönetici)",
+      "summary": "Ana Sayfa panellerine Excel açıklaması gibi not: panele uzun basınca not penceresi; notu olan panelin sağ üst köşesinde küçük kırmızı üçgen, üçgene dokununca not okunur / düzenlenir / silinir. Yalnız yönetici hesabında görünür; Firebase panelNotlari kuralı kısıtlı hesapların okumasını ve yazmasını engeller.",
+      "changedFiles": [
+        "panel-not.js",
+        "panel-not.css",
+        "home.html",
+        "database.rules.json"
+      ]
+    },
     {
       "id": "TKP.23.12.26-12:10.1882",
       "timestamp": 1798017058060,
