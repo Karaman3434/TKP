@@ -3,21 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.23.12.26-12:51.1886",
-    "timestamp": 1798019466756,
-    "dateTime": "23.12.2026 12:51",
-    "title": "Ödenebilir Komisyon: başlangıç sabit + önceki ayın son girdisi otomatik",
-    "summary": "BAŞLANGIÇ'a girilen ya da devreden değerler (Ödenebilir Komisyon ve Komisyon) kilitli; '✎ Başlangıcı düzelt' ile açılır. Ay kapanınca Komisyon satırı da devreder. Başlangıç boşsa bir önceki ayın arşivindeki son girdi otomatik yazılır.",
+    "id": "TKP.23.12.26-12:58.1887",
+    "timestamp": 1798019885870,
+    "dateTime": "23.12.2026 12:58",
+    "title": "Satış Listesi panel notları + üçgen düzen düzeltmesi",
+    "summary": "Satış Listesi'ne panel notu: Arama ve Filtre, Gün Başlığı, Satış Kartı, PRİM Kutusu (tekrar eden öğelerde not tür başına bir, üçgen ilk örnekte). Üçgen artık panelin başına eklenir; sona eklemek gün başlığı ve Avans Takibi 'Özel Avans' düzenini bozuyordu.",
     "changedFiles": [
-      "komisyon-donem-data.js",
-      "odenebilir-komisyon-render.js",
-      "odenebilir-komisyon.html"
+      "panel-not.js",
+      "panel-not.css",
+      "satis-listesi.html"
     ],
-    "version": "TKP.23.12.26-12:51.1886",
-    "date": "23.12.2026 12:51",
+    "version": "TKP.23.12.26-12:58.1887",
+    "date": "23.12.2026 12:58",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-12:58.1887",
+      "timestamp": 1798019885870,
+      "dateTime": "23.12.2026 12:58",
+      "title": "Satış Listesi panel notları + üçgen düzen düzeltmesi",
+      "summary": "Satış Listesi'ne panel notu: Arama ve Filtre, Gün Başlığı, Satış Kartı, PRİM Kutusu (tekrar eden öğelerde not tür başına bir, üçgen ilk örnekte). Üçgen artık panelin başına eklenir; sona eklemek gün başlığı ve Avans Takibi 'Özel Avans' düzenini bozuyordu.",
+      "changedFiles": [
+        "panel-not.js",
+        "panel-not.css",
+        "satis-listesi.html"
+      ]
+    },
     {
       "id": "TKP.23.12.26-12:51.1886",
       "timestamp": 1798019466756,

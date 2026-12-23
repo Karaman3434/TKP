@@ -1,4 +1,4 @@
-/* TKP.23.12.26-12:46.1885
+/* TKP.23.12.26-12:58.1887
    PANEL NOTLARI (23.12.2026, Abdullah onayı — mockup "yalnız üçgen")
    Excel'deki açıklama gibi: bir panele UZUN BASINCA (≈0,55 sn) not penceresi açılır; not kaydedilen
    panelin sağ üst köşesinde küçük kırmızı üçgen görünür; üçgene dokununca not okunur / düzenlenir / silinir.
@@ -42,7 +42,7 @@
           e.preventDefault(); e.stopPropagation();
           pencereAc(kimlik, false);
         });
-        p.appendChild(uc);
+        p.insertBefore(uc, p.firstChild);   // 23.12.2026: BAŞA eklenir — sona eklemek ":last-child" kurallı panelleri bozuyordu (Satış Listesi gün başlığı, Özel Avans)
       } else if(!var_ && uc){
         uc.remove();
       }
@@ -164,7 +164,7 @@
 
   /* 23.12.2026 (Abdullah: "Panel notlarını diğer sayfalara da ekle"): sayfa → [seçici, kimlik, görünen ad].
      Sayfalar içeriğini sonradan çizdiği için seçiciler her DOM değişiminde yeniden denenir (MutationObserver).
-     Liste sayfaları (satış listesi, son işlemler vb.) satırlardan oluştuğu için yok. */
+     Satış Listesi’nde tekrar eden öğelerde not tür başına birdir (ilk örneğe işaretlenir). */
   var SAYFALAR = {
     "odenebilir-komisyon.html": ["Ödenebilir Komisyon", [
       ["#okEkstraKutu", "ekstra-prim", "Ekstra Kayıp Prim"],
@@ -202,6 +202,12 @@
       ["#avHarcamaSection", "harcamalar", "Harcamalar"]]],
     "reports.html": ["İstatistikler", [
       [".data-table-container", "aylik-ozet", "Aylık Sipariş ve Prim Özeti"]]],
+    // 23.12.2026 (Abdullah): Satış Listesi — satırlar tekrar ettiği için not TÜR başına bir tane; üçgen ilk örnekte.
+    "satis-listesi.html": ["Satış Listesi", [
+      ["#ilFiltreSatiri", "arama-filtre", "Arama ve Filtre"],
+      [".sr-grup-baslik", "gun-basligi", "Gün Başlığı (günlük toplam)"],
+      [".sr-satir.sr-kart", "satis-karti", "Satış Kartı"],
+      [".sr-kv--prim", "prim-kutusu", "PRİM Kutusu"]]],
     "ziyaret.html": ["Ziyaret", [
       [".ziy-takvim-kutu", "ziyaret-takvimi", "Ziyaret Takvimi"]]]
   };
