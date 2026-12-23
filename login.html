@@ -23,7 +23,8 @@
 <script src="ortak-araclar.js?v=TKP.12.12.26-20:47.1852"></script>
 <link rel="stylesheet" href="tasarim-temel.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="home-style.css?v=TKP.12.12.26-21:03.1853">
-<link rel="stylesheet" href="login-style.css?v=TKP.12.12.26-21:03.1853">
+<link rel="stylesheet" href="login-style.css?v=TKP.23.12.26-23:06.1898">
+<link rel="stylesheet" href="cihaz-onay-style.css?v=TKP.23.12.26-23:06.1898">
 </head>
 <body>
 <div class="sayfa-rota-serit">
@@ -32,6 +33,22 @@
 
 <main class="giris-kutu">
   <div class="logo">İŞ TAKİP</div>
+  <!-- 23.12.2026 (Abdullah onayı — istisnasız cihaz onayı): linke tıklayan cihaz önce kendini tanıtır.
+       İsim verilmeden giriş formu açılmaz (login-render.js). -->
+  <div class="co-adim" id="coAdim"><span class="co-adim--simdi" id="coAdim1">1 Cihaz adı</span><span id="coAdim2">2 Giriş</span><span>3 Onay</span></div>
+  <section id="coTanit" hidden>
+    <div class="co-ikon">📱</div>
+    <h1 class="co-baslik">Cihazını Tanıt</h1>
+    <p class="co-metin">Bu cihaza bir isim ver. İsim verilmeden program açılmaz.</p>
+    <label for="coAdGirdi">CİHAZ ADI</label>
+    <input type="text" id="coAdGirdi" maxlength="60" autocomplete="off" placeholder="örn. Yasin - iPhone 13">
+    <div class="co-ornek"><button type="button">Telefon</button><button type="button">Tablet</button><button type="button">Ofis bilgisayarı</button></div>
+    <div class="co-hata" id="coAdHata">Lütfen bu cihaza bir isim ver.</div>
+    <button type="button" class="giris-buton" id="coDevamBtn">Devam →</button>
+    <div class="co-bilgi">🔒 Bu cihaz yönetici panelinde bu isimle görünecek. Giriş yaptıktan sonra <b>yönetici onayı</b> olmadan program açılmaz.</div>
+  </section>
+  <section id="girisFormu">
+  <div class="co-cip"><span class="co-cip-ik">📱</span><div><b id="coCipAd"></b><small>Bu cihazın adı</small></div><button type="button" id="coAdDegistir">Değiştir</button></div>
   <h1>Giriş Yap</h1>
 
   <label for="girisEmail">E-posta / Kullanıcı Adı</label>
@@ -43,15 +60,16 @@
   <p class="giris-hata" id="girisHata" hidden></p>
 
   <button class="giris-buton" id="girisBtn">Giriş Yap</button>
+  </section>
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="firebase-config.js?v=WG.271026.2238.1121"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="auth.js?v=TKP.20.12.26-16:38.1864"></script>
+<script src="auth.js?v=TKP.23.12.26-23:06.1898"></script>
 <script src="karsilama.js?v=TKP.08.11.26-18:20.1512"></script>
 <script src="guvenlik.js?v=TKP.20.12.26-16:38.1864"></script>
-<script src="login-render.js?v=TKP.20.12.26-16:38.1864"></script>
+<script src="login-render.js?v=TKP.23.12.26-23:06.1898"></script>
 </body>
 </html>

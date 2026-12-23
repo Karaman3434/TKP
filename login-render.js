@@ -135,8 +135,44 @@ document.addEventListener("DOMContentLoaded", function(){
     Guvenlik.soruAdimi({kok: kutu, uid: user.uid, adimHtml: smsli ? adimCubugu(3, 3) : adimCubugu(2, 2), tamam: devam, iptal: formaDon});
   };
 
-  btn.onclick = girisYap;
+  // ---- CİHAZINI TANIT (23.12.2026, Abdullah onayı — istisnasız cihaz onayı) ----
+  // Linke tıklayan her cihaz önce adını verir; ad yoksa giriş formu hiç gösterilmez.
+  // Ad bu cihazda saklanır (weicon_cihaz_adi); girişten sonra onay isteğiyle yöneticiye gider.
+  var tanit = document.getElementById("coTanit"), form = document.getElementById("girisFormu");
+  var adGirdi = document.getElementById("coAdGirdi"), adHata = document.getElementById("coAdHata");
+  function yerelAd(){ try{ return String(localStorage.getItem("weicon_cihaz_adi") || "").trim(); }catch(e){ return ""; } }
+  function adimGoster(tanitmaAdimi){
+    if(!tanit || !form) return;
+    document.body.classList.add("co-giris");
+    tanit.hidden = !tanitmaAdimi; form.hidden = tanitmaAdimi;
+    var a1 = document.getElementById("coAdim1"), a2 = document.getElementById("coAdim2");
+    a1.className = tanitmaAdimi ? "co-adim--simdi" : "co-adim--tamam";
+    a1.textContent = tanitmaAdimi ? "1 Cihaz adı" : "✓ Cihaz adı";
+    a2.className = tanitmaAdimi ? "" : "co-adim--simdi";
+    document.getElementById("coCipAd").textContent = yerelAd();
+    var serit = document.querySelector(".sayfa-rota-serit-isim");
+    if(serit) serit.textContent = tanitmaAdimi ? "📱 Cihazını Tanıt" : "🔑 Giriş Yap";
+    setTimeout(function(){ try{ (tanitmaAdimi ? adGirdi : document.getElementById(document.getElementById("girisEmail").value ? "girisSifre" : "girisEmail")).focus(); }catch(e){} }, 50);
+  }
+  function adKaydet(){
+    var ad = String(adGirdi.value || "").trim().slice(0, 60);
+    if(!ad){ adHata.style.display = "block"; return; }
+    adHata.style.display = "none";
+    try{ localStorage.setItem("weicon_cihaz_adi", ad); localStorage.setItem("weicon_kullanici_adi", ad); }catch(e){}
+    adimGoster(false);
+  }
+  if(tanit){
+    document.getElementById("coDevamBtn").onclick = adKaydet;
+    adGirdi.addEventListener("keydown", function(e){ if(e.key === "Enter") adKaydet(); });
+    tanit.querySelectorAll(".co-ornek button").forEach(function(b){
+      b.onclick = function(){ adGirdi.value = b.textContent; adGirdi.focus(); };
+    });
+    document.getElementById("coAdDegistir").onclick = function(){ adGirdi.value = yerelAd(); adimGoster(true); };
+    adimGoster(!yerelAd());
+  }
+
+  btn.onclick = function(){ if(tanit && !yerelAd()){ adimGoster(true); return; } girisYap(); };
   document.getElementById("girisSifre").addEventListener("keydown", function(e){
-    if(e.key === "Enter") girisYap();
+    if(e.key === "Enter") btn.onclick();
   });
 });

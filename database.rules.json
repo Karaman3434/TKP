@@ -134,6 +134,17 @@
       ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
       ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()"
     },
+    "cihazOnaylari": {
+      ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$cihazId": {
+          ".write": "auth != null && auth.uid === $uid && newData.child('durum').val() === 'bekliyor' && (!data.exists() || data.child('durum').val() === 'bekliyor')",
+          ".validate": "newData.hasChildren(['durum', 'istek']) && newData.child('durum').isString() && newData.child('istek').isNumber() && (!newData.child('cihazAdi').exists() || (newData.child('cihazAdi').isString() && newData.child('cihazAdi').val().length <= 60)) && (!newData.child('hesap').exists() || (newData.child('hesap').isString() && newData.child('hesap').val().length <= 60)) && (!newData.child('cihazTipi').exists() || (newData.child('cihazTipi').isString() && newData.child('cihazTipi').val().length <= 60))"
+        }
+      }
+    },
     "sepetTaslak": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",

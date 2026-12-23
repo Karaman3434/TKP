@@ -1,5 +1,5 @@
 /*
-  auth.js — TKP.20.12.26-16:38.1864
+  auth.js — TKP.23.12.26-23:06.1898
   =======
   TÜM sayfalar tarafından paylaşılan tek görevi: Firebase oturumunun açık
   olup olmadığını kontrol etmek. Oturum yoksa login.html'e yönlendirir.
@@ -196,63 +196,77 @@
     }catch(e){}
   }
 
-  // ---- CİHAZ ONAYI (25.10.2026, "izin vermeden bağlanamasın" isteği,
-  // Abdullah'ın isteğiyle) ----
-  // SADECE kısıtlı/çalışan hesapları etkiler (bkz. kisitliSayfaKontrolu
-  // içindeki çağrı — !snap.exists() dalında, yani Abdullah'ın KENDİ admin
-  // hesabında, bu fonksiyon HİÇ ÇAĞRILMIYOR). Böylece Abdullah'ın kendi
-  // girişi hangi cihazda olursa olsun, cihazı kaç kere sıfırlarsa
-  // sıfırlasın asla "onay bekliyor"na düşmez — asıl güvence budur.
-  // "Samsung S22" adı (cihaz-data.js'teki KORUMALI_AD ile aynı) İKİNCİ,
-  // ek bir güvence: bu isimdeki bir cihaz kısıtlı bir hesapla bile girse
-  // otomatik onaylı sayılır. (Bu dosya cihaz-data.js'e BAĞIMLI DEĞİL,
-  // yukarıdaki nota bkz., o yüzden isim burada kendi başına karşılaştırılır.)
-  var ONAY_KORUMALI_AD = "samsung s22";
-  function cihazOnayKontrolEt(uid, kullaniciAdi, geriBildir){
+  // ---- CİHAZ ONAYI — İSTİSNASIZ (23.12.2026, Abdullah: "Sisteme giren her cihaz kendini tanıtacak, isim
+  // verecek; giriş yapan HER KİMSE yöneticiden onay olmadan devam edemez. Kesin kural.") ----
+  // • Yönetici hesabı DAHİL her hesap. Yöneticinin yeni cihazı, zaten onaylı bir yönetici cihazından onaylanır.
+  // • Onay CİHAZ + HESAP için: cihazOnaylari/{uid}/{cihazId} = {durum: bekliyor|onayli|reddedildi, ...}.
+  //   Onaylı bir cihazda başka hesapla girilirse o hesap için yeniden onay istenir.
+  // • Eski otomatik geçişler kaldırıldı ("Samsung S22" adı, eski cihaz sayılan kayıt, okunamayınca geçir).
+  // • Bağlantı yok / okunamıyor: yalnız bu cihazda bu hesap daha önce onaylı görüldüyse açılır (yerel kayıt).
+  // • Kurallar: kısıtlı hesap kendi isteğini yalnız "bekliyor" olarak yazabilir; onaylı/reddedildi yapamaz.
+  var ONAY_ONBELLEK = "weicon_onayli_hesaplar";   // {uid: cihazId} — son bilinen onay
+  function onayOnbellek(uid, cihazId, deger){
     try{
-      var id = cihazIdOku();
-      var ref = firebase.database().ref("cihazlar/" + id);
-      ref.once("value").then(function(snap){
-        var c = snap.val() || {};
-        // Her kontrolde tazelenir — "Cihazlar ve Kullanıcılar" panelindeki
-        // gruplama ve cihaz sınırı özellikleri bu alana dayanıyor.
-        var guncelleme = { sonGirisHesabi: kullaniciAdi||"", sonGirisHesabiUid: uid||"" };
-
-        if(String(c.ad||"").trim().toLowerCase() === ONAY_KORUMALI_AD){
-          if(c.onayDurumu !== "onayli") guncelleme.onayDurumu = "onayli";
-          ref.update(guncelleme).catch(function(){});
-          geriBildir(true);
-          return;
-        }
-        if(c.onayDurumu === "onayli"){
-          ref.update(guncelleme).catch(function(){});
-          geriBildir(true);
-          return;
-        }
-        // ÖNEMLİ AYRIM: "onayDurumu tanımsız" TEK BAŞINA "bu özellikten önce
-        // var olan cihaz" anlamına gelmez — hiç görülmemiş YEPYENİ bir cihaz
-        // da Firebase'den aynı şekilde boş ({}) döner. İkisini ayırmak için
-        // "sonGorulme" kullanılıyor: bu alan SADECE kapıdan daha önce
-        // BAŞARIYLA geçmiş bir cihaz için (kaydiGuncelle/cihazKaydiGuncelle
-        // tarafından) yazılır. sonGorulme VARSA bu özellikten önceki bir
-        // cihazdır -> geriye dönük bozulma olmasın diye otomatik "onaylı"
-        // sayılır (tek seferlik geçiş). YOKSA bu cihaz kapıdan hiç
-        // geçmemiştir -> gerçekten yeni -> onay gerekir.
-        if(c.onayDurumu === undefined && c.sonGorulme !== undefined){
-          guncelleme.onayDurumu = "onayli";
-          ref.update(guncelleme).catch(function(){});
-          geriBildir(true);
-          return;
-        }
-        // "bekliyor", hiç görülmemiş yepyeni bir cihaz, ya da tanımsız bir
-        // değer — onay yok. Abdullah'ın panelde görebilmesi için hangi
-        // hesapla denendiğini de yazıyoruz.
-        guncelleme.onayDurumu = "bekliyor";
-        if(!c.ilkGorulme) guncelleme.ilkGorulme = Date.now();
-        ref.update(guncelleme).catch(function(){});
-        geriBildir(false, c);
-      }).catch(function(){ geriBildir(true); }); // okunamazsa (çevrimdışı vb.) engelleme
-    }catch(e){ geriBildir(true); }
+      var o = JSON.parse(localStorage.getItem(ONAY_ONBELLEK) || "{}") || {};
+      if(deger === undefined) return o[uid] === cihazId;
+      if(deger) o[uid] = cihazId; else delete o[uid];
+      localStorage.setItem(ONAY_ONBELLEK, JSON.stringify(o));
+    }catch(e){}
+    return false;
+  }
+  window.istakipOnayOnbellek = onayOnbellek;
+  function cihazTipiBul(){
+    try{
+      var ua = navigator.userAgent || "";
+      var cihaz = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iPad"
+        : /iPhone/.test(ua) ? "iPhone" : /Android/.test(ua) ? (/Mobile/.test(ua) ? "Android telefon" : "Android tablet")
+        : /Windows/.test(ua) ? "Windows" : /Macintosh/.test(ua) ? "Mac" : "Cihaz";
+      var tarayici = /SamsungBrowser/.test(ua) ? "Samsung" : /EdgA?\//.test(ua) ? "Edge" : /CriOS|Chrome\//.test(ua) ? "Chrome"
+        : /FxiOS|Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "";
+      return (cihaz + (tarayici ? " · " + tarayici : "")).slice(0, 60);
+    }catch(e){ return "Cihaz"; }
+  }
+  function onayEkraninaGit(p){
+    var q = [];
+    Object.keys(p || {}).forEach(function(k){ if(p[k] !== undefined && p[k] !== "") q.push(k + "=" + encodeURIComponent(p[k])); });
+    window.location.replace("cihaz-onay-bekliyor.html" + (q.length ? "?" + q.join("&") : ""));
+  }
+  // bilgi: {hesap, sinirDolu}. devam(true) → içeri; devam(false) → onay ekranına gidiliyor.
+  function cihazOnayKapisi(user, bilgi, devam){
+    var id = cihazIdOku(), bitti = false, db = firebase.database();
+    var ref = db.ref("cihazOnaylari/" + user.uid + "/" + id);
+    var hesap = String((bilgi && bilgi.hesap) || "").slice(0, 60);
+    function sonuc(k){
+      if(bitti) return; bitti = true; clearTimeout(zaman);
+      if(k === null){   // okunamadı (çevrimdışı / hata)
+        if(onayOnbellek(user.uid, id)){ devam(true); return; }
+        document.documentElement.style.visibility = "hidden";
+        onayEkraninaGit({durum: "baglanti", hesap: hesap});
+        devam(false); return;
+      }
+      if(k.durum === "onayli"){
+        onayOnbellek(user.uid, id, true);
+        db.ref("cihazlar/" + id).update({onayDurumu: "onayli", sonGirisHesabi: hesap, sonGirisHesabiUid: user.uid}).catch(function(){});
+        devam(true); return;
+      }
+      onayOnbellek(user.uid, id, false);
+      document.documentElement.style.visibility = "hidden";
+      if(k.durum === "reddedildi"){ onayEkraninaGit({durum: "red", ad: k.cihazAdi, hesap: hesap}); devam(false); return; }
+      cihazAdiIste({ad: k.cihazAdi}, function(ad){
+        var git = function(){ onayEkraninaGit({ad: ad, hesap: hesap, sinir: bilgi && bilgi.sinirDolu ? "1" : ""}); };
+        if(k.durum === "bekliyor"){ git(); return; }
+        var istek = {durum: "bekliyor", istek: Date.now(), cihazAdi: String(ad || "").slice(0, 60), hesap: hesap, cihazTipi: cihazTipiBul()};
+        var kayit = ref.set(istek).catch(function(){});
+        // Yönetici panelindeki hesap kartı için (kurallar izin vermezse sessizce geçer; asıl kayıt cihazOnaylari)
+        db.ref("cihazlar/" + id).update({onayDurumu: "bekliyor", sonGirisHesabi: hesap, sonGirisHesabiUid: user.uid, ilkGorulme: Date.now()}).catch(function(){});
+        var gunluk = window.istakipGunlukYaz("onayIstegi", "Onay isteği: " + istek.cihazAdi + " · " + istek.cihazTipi, true);
+        var tm = setTimeout(git, 5000);
+        Promise.all([kayit, gunluk]).then(function(){ clearTimeout(tm); git(); }, function(){ clearTimeout(tm); git(); });
+      });
+      devam(false);
+    }
+    var zaman = setTimeout(function(){ sonuc(null); }, 10000);
+    try{ ref.once("value").then(function(sn){ sonuc(sn.val() || {}); }, function(){ sonuc(null); }); }catch(e){ sonuc(null); }
   }
 
   // ---- CİHAZ ADI (04.11.2026, Abdullah onayı — "şifre girilince cihaza isim
@@ -421,7 +435,11 @@
     if(KISITLI_MUSTESNA_SAYFALAR.indexOf(dosyaAdi) >= 0){ cb(true); return; }
     try{
       firebase.database().ref("kisitliKullanicilar/" + user.uid).once("value").then(function(snap){
-        if(!snap.exists()){ window.ISTAKIP_IZINLER = null; kimlikKur(user, null); cb(true); return; } // harita yok -> kısıtlı değil
+        if(!snap.exists()){   // harita yok -> yönetici (kısıtlı değil) — 23.12.2026: yönetici de cihaz onayından geçer
+          window.ISTAKIP_IZINLER = null; kimlikKur(user, null);
+          cihazOnayKapisi(user, {hesap: "Yönetici"}, function(onayli){ cb(onayli); });
+          return;
+        }
         var veri = snap.val() || {};
         kimlikKur(user, veri);
         if(veri.aktif === false){
@@ -430,29 +448,17 @@
           cb(false);
           return;
         }
-        // YENİ (25.10.2026, "cihaz onayı" özelliği) — SADECE buraya kadar
-        // gelmiş (yani kısıtlı/çalışan) hesaplar için: bu cihaz bu hesap
-        // için daha önce onaylanmamışsa, hesaba giriş yaptırmadan onay
-        // bekleme ekranına yönlendir. Bkz. yukarıdaki cihazOnayKontrolEt.
-        cihazOnayKontrolEt(user.uid, veri.kullaniciAdi, function(onayli, cihazVeri){
-          if(!onayli){
-            document.documentElement.style.visibility = "hidden";
-            cihazAdiIste(cihazVeri, function(cihazAdi){
-              // Yönetici paneli, onaylı cihaz sayısını bu hesabın kaydına yazar
-              // (onayliCihazSayisi). 3/3 doluysa bu cihaz "Cihaz Sınırı Doldu"
-              // ekranını görür; yönetici panelindeki "Onayla" zaten kapalıdır,
-              // yani sayaç bayat olsa bile 4. cihaz içeri giremez.
-              var sinirDolu = (parseInt(veri.onayliCihazSayisi, 10) || 0) >= CIHAZ_SINIRI_AUTH;
-              firebase.auth().signOut().then(function(){
-                window.location.href = "cihaz-onay-bekliyor.html?ad=" + encodeURIComponent(cihazAdi || "") + (sinirDolu ? "&sinir=1" : "");
-              });
-            });
-            cb(false);
-            return;
-          }
+        // Cihaz + hesap onayı (bkz. cihazOnayKapisi). 3/3 doluysa onay ekranı "Cihaz Sınırı Doldu" der;
+        // yönetici panelindeki "Onayla" da kapalıdır.
+        var sinirDolu = (parseInt(veri.onayliCihazSayisi, 10) || 0) >= CIHAZ_SINIRI_AUTH;
+        cihazOnayKapisi(user, {hesap: veri.kullaniciAdi || veri.ad || "", sinirDolu: sinirDolu}, function(onayli){
+          if(!onayli){ cb(false); return; }
           izinKontroluneDevamEt(veri);
         });
-      }).catch(function(){ window.ISTAKIP_IZINLER = null; cb(true); }); // okunamazsa (çevrimdışı vb.) engelleme
+      }).catch(function(){   // okunamazsa (çevrimdışı vb.): izinler eskisi gibi açık, ama cihaz onayı yine aranır (son bilinen onay)
+        window.ISTAKIP_IZINLER = null;
+        cihazOnayKapisi(user, {hesap: ""}, function(onayli){ cb(onayli); });
+      });
 
       function izinKontroluneDevamEt(veri){
         var izinler = veri.izinler || {};
@@ -472,7 +478,7 @@
         window.location.replace(SAYFA_IZIN_DOSYA[hedefAnahtar]);
         cb(false);
       }
-    }catch(e){ window.ISTAKIP_IZINLER = null; cb(true); }
+    }catch(e){ window.ISTAKIP_IZINLER = null; try{ cihazOnayKapisi(user, {hesap: ""}, function(onayli){ cb(onayli); }); }catch(e2){ cb(false); } }
   }
 
   function aktiviteZamaniniGuncelle(){
@@ -905,6 +911,9 @@
         return;
       }
       if(gunSifreKontrolu(user)) return;   // günün ilk girişi şifre ile (signOut → login.html)
+      // 23.12.2026: Onay Bekleniyor ekranı oturum açık bekler; orada PIN / 2 saat kilidi aranmaz
+      // (onay gelince Ana Sayfa'ya geçerken normal kontroller yine çalışır).
+      if(buSayfaOnayBekliyor){ document.documentElement.style.visibility = "visible"; return; }
       var durum = gecenSureDurumu();
       if(durum === 2){
         firebase.auth().signOut();
