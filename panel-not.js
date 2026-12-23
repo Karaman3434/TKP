@@ -1,4 +1,4 @@
-/* TKP.23.12.26-15:24.1894
+/* TKP.23.12.26-18:44.1896
    PANEL NOTLARI (23.12.2026, Abdullah onayı — mockup "yalnız üçgen")
    Excel'deki açıklama gibi: bir panele UZUN BASINCA (≈0,55 sn) not penceresi açılır; not kaydedilen
    panelin sağ üst köşesinde küçük kırmızı üçgen görünür; üçgene dokununca not okunur / düzenlenir / silinir.
@@ -223,6 +223,13 @@
       [".sr-satir.sr-kart", "islem-karti", "İşlem Kartı"],
       [".sr-kart .sr-tur", "islem-turu", "İşlem Türü Kutusu"],
       [".sr-kv--prim", "prim-kutusu", "PRİM Kutusu"]]],
+    // 23.12.2026 (Abdullah): Takip Gerekenler — satırlar tekrar ettiği için not TÜR başına bir tane; üçgen ilk örnekte.
+    "takip-gerekenler.html": ["Takip Gerekenler", [
+      ["#ilFiltreSatiri", "arama-filtre", "Arama ve Filtre"],
+      ["#tgOzet", "ozet", "Takip Gereken Özeti"],
+      [".tg-grup-baslik", "kademe-basligi", "Kademe Başlığı"],
+      [".tg-kart", "musteri-karti", "Müşteri Kartı"],
+      [".tg-kart .sr-tur", "gun-kutusu", "Gün Kutusu"]]],
     "kacan-satislar.html": ["Kaçan Satışlar", [
       ["#ilFiltreSatiri", "arama-filtre", "Arama ve Filtre"],
       [".sr-grup-baslik", "gun-basligi", "Gün Başlığı (günlük toplam)"],
