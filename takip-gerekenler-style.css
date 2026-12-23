@@ -1,4 +1,4 @@
-/* takip-gerekenler-style.css — TKP.12.12.26-21:03.1853 */
+/* takip-gerekenler-style.css — TKP.23.12.26-18:35.1895 */
 .sayfa { padding: 4px 6px 16px; }
 .tg-aciklama { font-size: 12px; color: #5b6b7e; line-height: 1.5; margin-bottom: 12px; }
 
@@ -81,3 +81,23 @@
 .tg-cari-metin .cari-kod, .tg-cari-metin .cari-isim, .tg-cari-metin .cari-sehir{ display:block; }
 .tg-cari-metin .cari-ayrac{ display:none; }
 .tg-cari-metin .cari-sehir{ margin-top:2px; }
+
+/* =====================================================================================================
+   YENİ TASARIM (23.12.2026, Abdullah onayı — taslak 2): Son İşlemler / Kaçan Satışlar kart dili.
+   Kartlar islem-liste-style.css (#islemlerListesi .sr-kart) ortak stilinden gelir; burada yalnız
+   özet şerit, kademe noktası, "hiç" kutucuğu ve SON TEMAS etiketleri.
+   ===================================================================================================== */
+#ilFiltreSatiri{ display:flex; gap:8px; margin-bottom:8px; }   /* reports-style.css ile aynı satır düzeni */
+#ilFiltreSatiri input{ flex:1; min-width:0; }
+.tg-ozet{ margin:2px 0 8px; padding:9px 10px; border:1.5px solid #1257C7; border-radius:12px; background:#F4F8FF; }
+.tg-ozet-bas{ font-weight:900; color:#0B3B7A; font-size:15px; margin-bottom:7px; }
+.tg-ozet-bas small{ font-weight:600; color:#5B6B80; font-size:12px; }
+.tg-ozet-kutular{ display:flex; gap:5px; }
+.tg-ozet-k{ flex:1; text-align:center; color:#fff; border-radius:9px; padding:4px 2px; white-space:nowrap; }
+.tg-ozet-k b{ font-size:18px; display:block; line-height:1.1; }
+.tg-ozet-k small{ font-size:10px; font-weight:800; }
+.tg-nokta{ display:inline-block; width:12px; height:12px; border-radius:50%; border:2px solid #fff; margin-right:7px; vertical-align:-1px; box-sizing:border-box; }
+#islemlerListesi .tg-kart{ cursor:pointer; }
+#islemlerListesi .tg-kart .tg-tur--hic{ font-size:19px; }
+#islemlerListesi .tg-kart .sr-rh.tg-rh--yok{ background:#EEF1F5; color:#5B6B80; }
+.tg-gun-once{ font-weight:800; font-size:11px; }
