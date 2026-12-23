@@ -1,5 +1,5 @@
 /*
-  detail-render.js — TKP.12.12.26-20:36.1851
+  detail-render.js — TKP.23.12.26-10:01.1879
   ================
   Seçili müşterinin bilgilerini, sipariş geçmişini (ReportsData.sonIslemler
   üzerinden filtrelenmiş) ve ziyaret geçmişini gösterir.
@@ -180,18 +180,28 @@ function ugSepeteEklenebilirMi(g){ var son = g.kayitlar[0] || {}; return !!(son.
 function ugSepetIzniVarMi(){
   return (typeof izinVarMi !== "function") || (izinVarMi("sepetHesaplaAc") && (typeof sayfaIzniVarMi !== "function" || sayfaIzniVarMi("sepet")));
 }
+// SATIR BAŞI İŞLEM KUTUSU (23.12.2026, Abdullah onayı): Son İşlemler'deki tür kutusu (SİP mavi / F.TEK yeşil /
+// P.FAT turuncu / NUM pembe) satırın başında; dokununca ürünün işlem geçmişi penceresi açılır. Mor "KEZ" kutusu
+// kalktı — sayı tarih satırına taşındı ("SON: 16 Kas 2026 · 1 KEZ"). Tik kutusu seçim için aynen duruyor.
+var UG_TUR = {
+  siparis:  {ad:"Sipariş",  zemin:"#1257C7"},
+  teklif:   {ad:"Teklif",   zemin:"#15803D"},
+  proforma: {ad:"Proforma", zemin:"#D9730B"},
+  numune:   {ad:"Numune",   zemin:"#B51C70"}
+};
 function ugKartHtml(g, i){
   var son = g.kayitlar[0] || {};
   var kod = [son.berta ? "B " + htmlEsc(son.berta) : "", son.abas ? "A " + htmlEsc(son.abas) : ""].filter(Boolean).join(" · ");
-  var tip = TIP_ETIKET[son.tip] || "";
+  var tur = UG_TUR[son.tip] || UG_TUR.siparis;
+  var kisa = TIP_ETIKET[son.tip] || TIP_ETIKET.siparis || "SİP";
   var eklenebilir = ugSepeteEklenebilirMi(g), izin = ugSepetIzniVarMi();
   var secili = eklenebilir && !!ugSecili[g.ad];
   return "<div class='ug-kart" + (secili ? " ug-kart--secili" : "") + (izin && !eklenebilir ? " ug-kart--kodsuz" : "") + "' role='button' tabindex='0' data-urun-i='" + i + "'>"
-    + (izin ? "<button type='button' class='ug-cb' data-cb-i='" + i + "'" + (eklenebilir ? "" : " disabled") + " aria-label='" + (eklenebilir ? "Sepete eklemek için seç" : "Kodu yok — sepete eklenemez") + "'><span>" + (secili ? "✓" : "") + "</span></button>" : "")
-    + "<div class='ug-kutu'><b>" + g.kayitlar.length + "</b><i>KEZ</i></div>"
+    + (izin ? "<button type='button' class='ug-cb' data-cb-i='" + i + "'" + (eklenebilir ? "" : " disabled") + " aria-label='" + (eklenebilir ? "İşlem için seç" : "Kodu yok — işleme eklenemez") + "'><span>" + (secili ? "✓" : "") + "</span></button>" : "")
+    + "<button type='button' class='ug-tur' style='background:" + tur.zemin + ";' aria-label='İşlem geçmişini aç'>" + htmlEsc(kisa) + "<small>" + tur.ad + "</small></button>"
     + "<div class='ug-orta'><div class='ug-ad'>" + htmlEsc(g.ad) + "</div>"
-    +   (kod ? "<div class='ug-kod'>" + kod + "</div>" : (izin ? "<div class='ug-kod'>Kodu yok — sepete eklenemez</div>" : ""))
-    +   "<div class='ug-son'>SON: " + htmlEsc(ugTarihKisa(son.tarih)) + (tip ? " <u>(" + htmlEsc(tip) + ")</u>" : "") + "</div></div>"
+    +   (kod ? "<div class='ug-kod'>" + kod + "</div>" : (izin ? "<div class='ug-kod'>Kodu yok — işleme eklenemez</div>" : ""))
+    +   "<div class='ug-son'>SON: " + htmlEsc(ugTarihKisa(son.tarih)) + " · <u>" + g.kayitlar.length + " KEZ</u></div></div>"
     + "<div class='ug-sag'><span class='ug-alt'>SON NET</span><span class='ug-net'>" + fmtG(son.netFiyat) + (" " + PB_FS() + "</span>")
     +   ((son.iskonto||0) > 0 ? "<span class='ug-isk'>%" + son.iskonto + "</span>" : "") + "</div>"
     + "</div>";
@@ -261,13 +271,29 @@ function ugSecimSayaciniGuncelle(){
   var bar = document.getElementById("ugAltBar"), btn = document.getElementById("ugSepeteEkle");
   if(!bar || !btn) return;
   bar.hidden = !(n > 0 && ugSepetIzniVarMi());
-  btn.textContent = "🛒 Seçilenleri sepete ekle (" + n + ")";
-  btn.onclick = ugSecilenleriSepeteEkle;
+  // 23.12.2026 (Abdullah onayı): "Seçilenleri sepete ekle" yerine "İşlem Yap" — müşteri penceresindeki İşlem Yap rotası.
+  var ik = (typeof IkonSvg !== "undefined" && IkonSvg.PATH && IkonSvg.PATH.islemyap) ? "<svg viewBox='0 0 24 24' aria-hidden='true'>" + IkonSvg.PATH.islemyap + "</svg>" : "";
+  btn.innerHTML = ik + "<span>İşlem Yap (" + n + ")</span>";
+  btn.onclick = ugSecilenlerleIslemYap;
 }
-// Seçilen ürünler SON satıştaki iskonto + adetle Sepet'e gider. Güncel liste fiyatı Sepet'te katalogdan alınır
-// (cart-render.js gecmistenGelenleriEkle); liste değiştiyse eski liste/net çizili gösterilir.
-// Sepette BU müşterinin açık işlemi varsa ürünler ona eklenir; yoksa yeni işlem (boş sepet) başlar.
-function ugSecilenleriSepeteEkle(){
+// İŞLEM YAP (23.12.2026, Abdullah onayı): seçilen ürünlerle bugünkü İşlem Yap rotası izlenir —
+// müşteri penceresi (fatura/teslimat/yetkili + İŞLEM SEÇ) → açık teklif/proforma kontrolü (acik-belge-kontrol.js)
+// → Sepet. Seçilen ürünler SON satıştaki iskonto + adetle "weiconv2_gecmisten_sepete" ile Sepet'e gider; güncel
+// liste fiyatı Sepet'te katalogdan alınır (cart-render.js gecmistenGelenleriEkle), değiştiyse eski liste/net çizili.
+// Yeni işlem = temiz sepet kuralı (acik-belge-kontrol.js sepetiYeniIslemIcinTemizle) aynen geçerli.
+var UG_SURUM = "TKP.23.12.26-10:01.1879";
+function ugBetikYukle(adimlar, tamam, hata){
+  (function sira(i){
+    if(i >= adimlar.length){ tamam(); return; }
+    if(typeof window[adimlar[i][0]] !== "undefined"){ sira(i + 1); return; }
+    var s = document.createElement("script");
+    s.src = adimlar[i][1] + "?v=" + UG_SURUM;
+    s.onload = function(){ sira(i + 1); };
+    s.onerror = hata;
+    document.body.appendChild(s);
+  })(0);
+}
+function ugSecilenlerleIslemYap(){
   try{
     var secilenler = ugSeciliGruplar();
     if(!secilenler.length) return;
@@ -278,26 +304,22 @@ function ugSecilenleriSepeteEkle(){
         iskonto: parseFloat(k.iskonto) || 0, listeFiyat: parseFloat(k.listeFiyat) || 0, netFiyat: parseFloat(k.netFiyat) || 0,
         ozelEtiket: k.ozelEtiket || ""};
     });
-    var ayniMusteriSepeti = false;
-    try{
-      var sepet = JSON.parse(localStorage.getItem("weiconv2_sepet") || "[]");
-      var oncekiMusteri = JSON.parse(localStorage.getItem("weicon_secili_musteri") || "null");
-      ayniMusteriSepeti = sepet.length > 0 && localStorage.getItem("weiconv2_sepet_musteri_baglantisi") === "1" && oncekiMusteri
-        && (musteri.id && oncekiMusteri.id ? musteri.id === oncekiMusteri.id : oncekiMusteri.ad === musteri.ad);
-    }catch(e){}
     CustomerData.sec(musteri);
-    if(!ayniMusteriSepeti){
-      ["weiconv2_ilerlet_kaynak","weiconv2_sepet_baslangic_zamani","weiconv2_hesapla_duzenle_idx","weiconv2_son_kaydedilen_belge","weiconv2_onceden_secilen_tip"].forEach(function(k){
-        try{ localStorage.removeItem(k); }catch(e){}
-      });
-      localStorage.setItem("weiconv2_sepet", "[]");
-      localStorage.setItem("weiconv2_sepet_temizlendi_zamani", String(Date.now()));
-    }
-    localStorage.setItem("weiconv2_sepet_musteri_baglantisi", "1");
-    localStorage.setItem("weiconv2_gecmisten_sepete", JSON.stringify({ts: Date.now(), musteriId: musteri.id || null, urunler: urunler}));
-    ugSecili = {};
-    window.location.href = "cart.html";
-  }catch(e){ hataGoster("Sepete eklenemedi: " + e.message); }
+    // İŞLEM SEÇ'e basılınca (pencere kapatılırsa hiçbir şey yazılmaz)
+    var devam = function(tip){
+      try{
+        localStorage.setItem("weiconv2_gecmisten_sepete", JSON.stringify({ts: Date.now(), musteriId: musteri.id || null, urunler: urunler}));
+      }catch(e){ hataGoster("Seçilen ürünler aktarılamadı: " + e.message); return; }
+      ugSecili = {};
+      ugBetikYukle([["AcikBelgeKontrol", "acik-belge-kontrol.js"]], function(){
+        AcikBelgeKontrol.tipSeciminiBaslat(musteri, tip);
+      }, function(){ hataGoster("İşlem modülü yüklenemedi."); });
+    };
+    ugBetikYukle([["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]], function(){
+      if(typeof IslemPopup === "undefined" || typeof IslemPopup.ac !== "function"){ hataGoster("Müşteri işlem penceresi yüklenemedi."); return; }
+      IslemPopup.ac(musteri, devam, {});
+    }, function(){ hataGoster("İşlem penceresi dosyası yüklenemedi."); });
+  }catch(e){ hataGoster("İşlem başlatılamadı: " + e.message); }
 }
 
 function urunGecmisiniAc(){

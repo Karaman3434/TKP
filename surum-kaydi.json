@@ -3,21 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.22.12.26-23:56.1878",
-    "timestamp": 1797973008134,
-    "dateTime": "22.12.2026 23:56",
-    "title": "Ana Sayfa: bu ayın bilgileri tek çerçevede",
-    "summary": "Yeşil kartlar ve mavi panel lacivert çerçevede; ay adı yalnız çerçevenin üst çizgisinde. Etiketler: 'Tahsilattan hakediş', 'Satıştan prim', 'Toplam satış' ((Komisyon) satırı kaldırıldı). Hedef halkasında 'Aylık hedef' etiketi yeşil, 'Kalan' etiketi kırmızı. Toplam satış: EURO solda ve büyük, TL sağda ve küçük. Aylık hedef / kalan etiket ve rakamları %20 küçük.",
+    "id": "TKP.23.12.26-10:01.1879",
+    "timestamp": 1798009298018,
+    "dateTime": "23.12.2026 10:01",
+    "title": "Ürün Geçmişi: satır başı işlem kutusu + İşlem Yap",
+    "summary": "Ürün Geçmişi satırlarının başında Son İşlemler tarzı renkli işlem kutusu (SİP/F.TEK/P.FAT/NUM); dokununca ürünün işlem geçmişi penceresi. KEZ sayısı tarih satırına taşındı. Seçim yapılınca altta kırmızı 'İşlem Yap (N)': müşteri penceresi → açık belge kontrolü → Sepet; seçilen ürünler son iskonto ve adetle sepete gelir.",
     "changedFiles": [
-      "home.html",
-      "home-render.js",
-      "home-b-tasarim.css"
+      "detail-render.js",
+      "detail-style.css",
+      "customer-detail.html",
+      "surum-kaydi.json"
     ],
-    "version": "TKP.22.12.26-23:56.1878",
-    "date": "22.12.2026 23:56",
+    "version": "TKP.23.12.26-10:01.1879",
+    "date": "23.12.2026 10:01",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.23.12.26-10:01.1879",
+      "timestamp": 1798009298018,
+      "dateTime": "23.12.2026 10:01",
+      "title": "Ürün Geçmişi: satır başı işlem kutusu + İşlem Yap",
+      "summary": "Ürün Geçmişi satırlarının başında Son İşlemler tarzı renkli işlem kutusu (SİP/F.TEK/P.FAT/NUM); dokununca ürünün işlem geçmişi penceresi. KEZ sayısı tarih satırına taşındı. Seçim yapılınca altta kırmızı 'İşlem Yap (N)': müşteri penceresi → açık belge kontrolü → Sepet; seçilen ürünler son iskonto ve adetle sepete gelir.",
+      "changedFiles": [
+        "detail-render.js",
+        "detail-style.css",
+        "customer-detail.html",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.22.12.26-23:56.1878",
       "timestamp": 1797973008134,
