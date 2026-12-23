@@ -1,5 +1,5 @@
 /*
-  odenebilir-komisyon-render.js — VERSİYON: TKP.23.12.26-12:51.1886
+  odenebilir-komisyon-render.js — VERSİYON: TKP.23.12.26-13:22.1889
   ================================================================
   04.11.2026 (Abdullah onayı — mockup üzerinden) YENİDEN TASARIM:
   1) FOTOĞRAF YÜKLEME / OCR KALDIRILDI (Tesseract, sıkıştırma, 1./2. Fotoğraf).
@@ -435,6 +435,25 @@ function kontrolCiz(ay, yil, sonuTarihIso, merkez, kaynak){
   }catch(e){ hataGoster("Komisyon kontrolü gösterilemedi: " + e.message); }
 }
 
+/* 23.12.2026 (Abdullah): BİM / Bilgi penceresi. İçerik (okBasiNot, Düzelt, Otomatiğe dön) mevcut kodla dolar;
+   burada yalnız aç/kapa, "!" rozeti ve "düzeltme yok" yazısı. */
+function bilgiDurumGuncelle(){
+  try{
+    var not = el("okBasiNot"), d = el("okBasiDuzeltBtn"), g = el("okBasiGeriBtn");
+    var dikkat = (!not.hidden && /--hata|--duzelt/.test(not.className)) || !g.hidden;
+    el("okBilgiRozet").hidden = !dikkat;
+    el("okBilgiBos").hidden = !(not.hidden && d.hidden && g.hidden);
+  }catch(e){}
+}
+function bilgiPenceresi(ac){
+  var o = el("okBilgiPop"); if(!o) return;
+  if(!ac){ o.hidden = true; return; }
+  bilgiDurumGuncelle();
+  var ust = document.querySelector(".app-ust-sabit");
+  var alt = ust ? Math.max(0, ust.getBoundingClientRect().bottom) : 0;
+  o.querySelector(".okb-pop").style.top = (alt + 6) + "px";
+  o.hidden = false;
+}
 function girisOlaylariniBagla(){
   ["birinci","ikinci"].forEach(function(slot){
     var tI = el(GIRISLER[slot].tarih), uI = el(GIRISLER[slot].tutar);
@@ -718,6 +737,15 @@ document.addEventListener("DOMContentLoaded", function(){
   tikla("btnBnEkstraEkle", ekstraEkleTiklandi);
   girisOlaylariniBagla();
 
+  tikla("btnOkBilgi", function(){ bilgiPenceresi(el("okBilgiPop").hidden); });
+  tikla("okBilgiKapat", function(){ bilgiPenceresi(false); });
+  (function(){ var o = el("okBilgiPop"); if(o) o.addEventListener("click", function(ev){
+    if(ev.target === o || ev.target.closest(".okd-btn")) setTimeout(function(){ bilgiPenceresi(false); }, 0);
+  }); })();
+  // Durum her çizimde değişebilir: not/tuşların "hidden"ını izleyip rozeti güncelle.
+  try{ var bg = new MutationObserver(bilgiDurumGuncelle);
+    ["okBasiNot","okBasiDuzeltBtn","okBasiGeriBtn"].forEach(function(id){ bg.observe(el(id), {attributes:true, attributeFilter:["hidden","class"]}); }); }catch(e){}
+  bilgiDurumGuncelle();
   tikla("okBasiDuzeltBtn", ayBasiDuzeltPenceresi);
   tikla("okBasiGeriBtn", ayBasiOtomatigeDon);
   tikla("okDonemOncekiBtn", function(){ okGezinmeOfset++; okGorunumCiz(); });
