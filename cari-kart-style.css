@@ -1,4 +1,4 @@
-/* cari-kart-style.css — TKP.13.12.26-10:23.1858 */
+/* cari-kart-style.css — TKP.24.12.26-12:32.1904 */
 .cari-baslik-serit {
   background: #073b70;
   color: #ffffff;
@@ -929,3 +929,13 @@
 .ckp-ilce-il{display:block;font-weight:800;color:#14243a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 11.12.2026: ilçe-il açık adresin altında ayrı satır → adres 2 satır + ilçe-il 1 satır görünür */
 .ckp-adres[data-tip='fatura']:not(.ckp-detay),.ckp-alt{-webkit-line-clamp:3}
+
+/* 24.12.2026 (Abdullah onayı): sade başlık sayısı + satır başı seçim kutusu (Seç / Aktif / Ana Yetkili ve kalem tuşları kalktı) */
+.ckp-top-sade{flex:none;margin-left:6px;font-size:12.5px;font-weight:700;color:#5b6b82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ckp-kart--teslimat .ckp-top-sade{color:#9c4a50}
+.ckp-bas .okk{margin-left:auto}
+.ckp-kutu{flex:none;width:26px;height:26px;box-sizing:border-box;border:2px solid #9aa6b5;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ckp-kutu--on{background:#1257c7;border-color:#1257c7}
+.ckp-kart--teslimat .ckp-kutu--on{background:#c81e2a;border-color:#c81e2a}
+.ckp-kutu--on:after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ckp-bas .ckp-bas-ad{flex:0 1 auto}
