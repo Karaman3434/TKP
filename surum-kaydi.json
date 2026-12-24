@@ -7,7 +7,7 @@
     "timestamp": 1798097790767,
     "dateTime": "24.12.2026 10:36",
     "title": "Ana Sayfa: Satıştan komisyon (prim)",
-    "summary": "Ana Sayfa yeşil kart etiketi 'Satıştan prim' → 'Satıştan komisyon (prim)'. İki kartın etiket alanı aynı yükseklikte; rakamlar aynı hizada.",
+    "summary": "Ana Sayfa yeşil kart etiketi 'Satıştan prim' → 'Satıştan komisyon (prim)'. İki kartın etiketi tek satır ve aynı boyda (en uzun etiketin sığdığı ortak boya küçülür); rakamlar aynı hizada.",
     "changedFiles": [
       "home-b-tasarim.css",
       "home.html"
@@ -22,7 +22,7 @@
       "timestamp": 1798097790767,
       "dateTime": "24.12.2026 10:36",
       "title": "Ana Sayfa: Satıştan komisyon (prim)",
-      "summary": "Ana Sayfa yeşil kart etiketi 'Satıştan prim' → 'Satıştan komisyon (prim)'. İki kartın etiket alanı aynı yükseklikte; rakamlar aynı hizada.",
+      "summary": "Ana Sayfa yeşil kart etiketi 'Satıştan prim' → 'Satıştan komisyon (prim)'. İki kartın etiketi tek satır ve aynı boyda (en uzun etiketin sığdığı ortak boya küçülür); rakamlar aynı hizada.",
       "changedFiles": [
         "home-b-tasarim.css",
         "home.html"

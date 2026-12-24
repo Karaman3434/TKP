@@ -225,6 +225,7 @@ main.as-sayfa .as-bugun-tut small{ font-size:.5em; margin-left:4px; font-weight:
 main.as-sayfa .ht-ay-etiket:not(.ht-ay-etiket--baska){ display:none !important; }
 @media (max-width:370px){ main.as-sayfa .as-bugun-tut{ font-size:21px; } }
 @media (min-width:700px){ main.as-sayfa .as-bugun-iki{ gap:12px; } main.as-sayfa .as-bugun-k{ padding:14px 18px; } main.as-sayfa .as-bugun-et{ font-size:14px; } main.as-sayfa .as-bugun-tut{ font-size:32px; } }
-/* 24.12.2026 (Abdullah): "Satıştan komisyon (prim)" iki satır → iki kartın etiket alanı aynı yükseklikte (2 satır),
-   tek satırlı etiket rakama yakın durur; rakamlar aynı hizada. */
-main.as-sayfa .as-kart-satir .as-kart-etiket--iki{ min-height:2.3em; justify-content:flex-end; }
+/* 24.12.2026 (Abdullah): etiketler TEK satır, alt satıra kaymaz. İki yeşil kartın etiketi AYNI boyda
+   (home-render.js kartDegerleriniSigdir: ikisi de en uzun etiketin sığdığı ortak boya küçülür) → simetri. */
+main.as-sayfa .as-kart-satir .as-kart-etiket--iki,
+main.as-sayfa .as-kart-satir .as-kart-etiket--iki > span{ white-space:nowrap !important; }
