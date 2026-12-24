@@ -3,20 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.24.12.26-10:10.1899",
-    "timestamp": 1798096211201,
-    "dateTime": "24.12.2026 10:10",
-    "title": "Gönder › Mail › Tabloyu Kopyala",
-    "summary": "Önizlemede Gönder › Mail'e dokununca iki seçenek: 📋 Tabloyu Kopyala (maile giden PNG'nin aynısı — cari kartı + ürünler + genel toplam — panoya; zincir maile yapıştırmak için, yeni mail açılmaz) ve ✉️ Yeni Mail Gönder (bugünkü akış). Kopyala ekranı: yol tarifi, tablonun kendisi (basılı tut → Kopyala), Tekrar Kopyala, Fotoğraflara Kaydet, Bitti (Mail ile gönderildi olarak kaydeder). Pano izni yoksa turuncu uyarı. Gönderim PIN'i bu yolda da sorulur.",
+    "id": "TKP.24.12.26-10:28.1900",
+    "timestamp": 1798097326076,
+    "dateTime": "24.12.2026 10:28",
+    "title": "Kullanıcılar › Ana hesapla giren cihazlar",
+    "summary": "Yönetici yalnız Samsung S22. Cihazlar ve Kullanıcılar › Kullanıcılar'ın üstünde 'Ana hesapla giren cihazlar' kartı: ana hesapla girişi onaylı cihazlar (S22 hariç), Kullanıcı etiketi, TEL/TAB kutucuğu, cihaz türü, son giriş, Onayı Kaldır. Onay kartlarında 'Yönetici hesabı' yerine 'Ana hesap'.",
     "changedFiles": [
-      "gonder-secim.js",
-      "send-render.js"
+      ".github/scripts/cihaz-onay-gecis.py",
+      "auth.js",
+      "cihaz-onay-panel.js",
+      "cihaz-onay-style.css"
     ],
-    "version": "TKP.24.12.26-10:10.1899",
-    "date": "24.12.2026 10:10",
+    "version": "TKP.24.12.26-10:28.1900",
+    "date": "24.12.2026 10:28",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.24.12.26-10:28.1900",
+      "timestamp": 1798097326076,
+      "dateTime": "24.12.2026 10:28",
+      "title": "Kullanıcılar › Ana hesapla giren cihazlar",
+      "summary": "Yönetici yalnız Samsung S22. Cihazlar ve Kullanıcılar › Kullanıcılar'ın üstünde 'Ana hesapla giren cihazlar' kartı: ana hesapla girişi onaylı cihazlar (S22 hariç), Kullanıcı etiketi, TEL/TAB kutucuğu, cihaz türü, son giriş, Onayı Kaldır. Onay kartlarında 'Yönetici hesabı' yerine 'Ana hesap'.",
+      "changedFiles": [
+        ".github/scripts/cihaz-onay-gecis.py",
+        "auth.js",
+        "cihaz-onay-panel.js",
+        "cihaz-onay-style.css"
+      ]
+    },
     {
       "id": "TKP.24.12.26-10:10.1899",
       "timestamp": 1798096211201,

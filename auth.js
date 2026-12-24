@@ -1,5 +1,5 @@
 /*
-  auth.js — TKP.23.12.26-23:06.1898
+  auth.js — TKP.24.12.26-10:28.1900
   =======
   TÜM sayfalar tarafından paylaşılan tek görevi: Firebase oturumunun açık
   olup olmadığını kontrol etmek. Oturum yoksa login.html'e yönlendirir.
@@ -437,7 +437,7 @@
       firebase.database().ref("kisitliKullanicilar/" + user.uid).once("value").then(function(snap){
         if(!snap.exists()){   // harita yok -> yönetici (kısıtlı değil) — 23.12.2026: yönetici de cihaz onayından geçer
           window.ISTAKIP_IZINLER = null; kimlikKur(user, null);
-          cihazOnayKapisi(user, {hesap: "Yönetici"}, function(onayli){ cb(onayli); });
+          cihazOnayKapisi(user, {hesap: "Ana hesap"}, function(onayli){ cb(onayli); });   // 24.12.2026: "Yönetici" yalnız Samsung S22
           return;
         }
         var veri = snap.val() || {};
