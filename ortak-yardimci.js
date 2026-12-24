@@ -1,5 +1,5 @@
 /*
-  ortak-yardimci.js — VERSİYON: TKP.10.12.26-14:12.1816
+  ortak-yardimci.js — VERSİYON: TKP.24.12.26-17:47.1906
   ==============================================================
   Sayfaların ortak kullandığı küçük yardımcı fonksiyonlar — TEK KAYNAK.
 
@@ -50,8 +50,14 @@ function kayitYetkisiYok(anahtar, isAdi){
 function kanalIzniVarMi(kanal, uyar){
   try{
     var anahtar = kanal === "whatsapp" ? "whatsappGonder" : "mailGonder";
+    var ad = kanal === "whatsapp" ? "WhatsApp" : "Mail";
+    // 24.12.2026 (Abdullah onayı — KAYIT ŞARTLI GÖNDERİM): kısıtlı kullanıcı ancak "Kaydet" izni de açıksa gönderebilir.
+    if(typeof sayfaIzniVarMi === "function" && !sayfaIzniVarMi("islemKaydet")){
+      if(uyar) hataGoster(ad + " ile gönderim için Kaydet izni gerekli. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kaydet · Önizleme · Gönder bölümünden açabilir.");
+      return false;
+    }
     if(typeof izinVarMi !== "function" || izinVarMi(anahtar)) return true;
-    if(uyar) hataGoster((kanal === "whatsapp" ? "WhatsApp" : "Mail") + " ile gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Gönderim Kanalları bölümünden açabilir.");
+    if(uyar) hataGoster(ad + " ile gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kaydet · Önizleme · Gönder bölümünden açabilir.");
     return false;
   }catch(e){ return true; }
 }

@@ -1,5 +1,5 @@
 /*
-  ust-bar-eylem.js — TKP.10.12.26-00:38.1805
+  ust-bar-eylem.js — TKP.24.12.26-17:47.1906
   ==========================================
   Üst barın (.ub-bar) SONUNDAKİ sayfa eylem tuşları: Kaydet (mor) ve Gönder
   (turkuaz) — Menü/Geri/Beklet/Kapat ile aynı ölçüde (Abdullah onayı,
@@ -38,14 +38,16 @@
       // (cart-render.js kaydetTiklandi("kaydet")). Müşteri seçili ve ürünler
       // hesaplanmış değilse pasif/gri; sayfada HER ZAMAN görünür.
       { tur:"kaydet",
-        aktifMi:function(){ var b = document.getElementById("btnMusteriGonder"); return !!b && !b.disabled; },
+        aktifMi:function(){ var b = document.getElementById("btnMusteriGonder"); return !!b && !b.disabled && (typeof cartKaydetIzniVarMi !== "function" || cartKaydetIzniVarMi()); },
         tikla:function(){ if(typeof kaydetTiklandi === "function") kaydetTiklandi("kaydet"); } },
       // 09.12.2026 (Abdullah onayı — "yeni rota"): Sepet'te bu tuşun adı ÖNİZLEME (göz simgesi) — belge
       // önizlemesini açar (müşteri seçiliyse kaydedip Gönder sayfasına, değilse müşterisiz önizlemeye).
       // Müşterisiz önizleme açıkken adı yeniden GÖNDER olur (işlem türü + WhatsApp / Mail).
       { tur:"gonder", gizleHedef:true, gerekli:true,
         onizleme:function(){ return !(typeof musterisizOnizlemeAcikMi === "function" && musterisizOnizlemeAcikMi()); },
-        hedef:function(){ return document.getElementById("btnMusteriGonder") || document.getElementById("btnSepetGonderMusterisiz"); } }
+        // 24.12.2026: Önizleme izni yoksa tuş hiç görünmez (Kaydet ayrı izin).
+        hedef:function(){ if(typeof cartOnizlemeIzniVarMi === "function" && !cartOnizlemeIzniVarMi()) return null;
+          return document.getElementById("btnMusteriGonder") || document.getElementById("btnSepetGonderMusterisiz"); } }
     ],
     // GÖNDER EKRANI (03.11.2026, Abdullah onayı): alttaki Kapat/Gönder tuşları
     // kalktı — üst bar Gönder'i açık Mail/WhatsApp önizlemesinin Gönder'ini

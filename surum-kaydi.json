@@ -3,20 +3,41 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.24.12.26-13:45.1905",
-    "timestamp": 1798109106638,
-    "dateTime": "24.12.2026 13:45",
-    "title": "Ana Sayfa prim: her zaman ayın 1'inden bugüne kadar",
-    "summary": "Ana Sayfa 'Satıştan komisyon (prim)' kartı artık Ay Sonu tarihinde kesilmiyor; ayın 1'inden bugüne kadarki siparişlerin primini, her siparişin kendi kuruyla, anlık hesaplar. Komisyon Kontrolü karşılaştırması değişmedi.",
+    "id": "TKP.24.12.26-17:47.1906",
+    "timestamp": 1798123668511,
+    "dateTime": "24.12.2026 17:47",
+    "title": "Kullanıcı izinleri: Kaydet, Önizleme, WhatsApp, Mail ayrı ayrı; kayıt şartlı gönderim",
+    "summary": "Yönetici panelinde 'Kaydet · Önizleme · Gönder' grubu: dört ayrı izin. WhatsApp/Mail ancak Kaydet izni açıksa çalışır; Kaydet izni olmayan kullanıcı belgeyi kaydetmeden önizler. Mevcut izinler korunur. Kullanıcı kartında çöp kutusu oktan ayrıldı.",
     "changedFiles": [
-      "home-render.js",
+      "calisan-erisim-style.css",
+      "cart-render.js",
+      "cihaz-kullanici-render.js",
+      "ortak-yardimci.js",
+      "sesli-siparis.js",
+      "ust-bar-eylem.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.24.12.26-13:45.1905",
-    "date": "24.12.2026 13:45",
+    "version": "TKP.24.12.26-17:47.1906",
+    "date": "24.12.2026 17:47",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.24.12.26-17:47.1906",
+      "timestamp": 1798123668511,
+      "dateTime": "24.12.2026 17:47",
+      "title": "Kullanıcı izinleri: Kaydet, Önizleme, WhatsApp, Mail ayrı ayrı; kayıt şartlı gönderim",
+      "summary": "Yönetici panelinde 'Kaydet · Önizleme · Gönder' grubu: dört ayrı izin. WhatsApp/Mail ancak Kaydet izni açıksa çalışır; Kaydet izni olmayan kullanıcı belgeyi kaydetmeden önizler. Mevcut izinler korunur. Kullanıcı kartında çöp kutusu oktan ayrıldı.",
+      "changedFiles": [
+        "calisan-erisim-style.css",
+        "cart-render.js",
+        "cihaz-kullanici-render.js",
+        "ortak-yardimci.js",
+        "sesli-siparis.js",
+        "ust-bar-eylem.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.24.12.26-13:45.1905",
       "timestamp": 1798109106638,

@@ -162,7 +162,7 @@ var GonderSecim = (function(){
     o = o || {};
     var s = secenekler();
     if(!s.belgeler.length){
-      uyar("Gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Gönderim Kanalları ve Gönderilecek Belge Türleri bölümlerinden açabilir.");
+      uyar("Gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kaydet · Önizleme · Gönder ve Gönderilecek Belge Türleri bölümlerinden açabilir.");
       return;
     }
     kapat(); stilEkle();
