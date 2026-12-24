@@ -3,26 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.24.12.26-18:16.1907",
-    "timestamp": 1798125383095,
-    "dateTime": "24.12.2026 18:16",
-    "title": "İzinler: Önizleme ve Gönderim kayda bağlı değil; tüm kayıt yetkileri tek grupta",
-    "summary": "Yönetici panelinde 'Önizleme ve Gönderim' (Önizleme, WhatsApp, Mail — ayrı ayrı) ve 'Kayıt Yetkileri' (Kaydet, Müşteri, Ekstra ürün — varsayılan kapalı). Kaydet izni olmayan kullanıcı belgeyi kaydetmeden önizler ve izinli kanaldan gönderir. Ekstra ürün izni artık açıkça verilmedikçe kapalı (veritabanı kuralı dahil).",
+    "id": "TKP.24.12.26-18:50.1908",
+    "timestamp": 1798127427943,
+    "dateTime": "24.12.2026 18:50",
+    "title": "WhatsApp tablo görseli: üst etiket kesilmesi düzeltildi, üst/alt boşluk %50 fazla",
+    "summary": "iPhone'da WhatsApp PNG görselinde işlem etiketi (ör. SİPARİŞ) üstten yarım çıkıyordu; tuval sabitleme ve klonda yeniden ortalama kaldırıldı. Üst ve alt boşluk 8px'ten 12px'e çıkarıldı (müşterisiz ve Gönder sayfası görselleri).",
     "changedFiles": [
       "cart-render.js",
-      "cihaz-kullanici-render.js",
-      "database.rules.json",
-      "gonder-secim.js",
-      "menu-cekmece.js",
-      "ortak-yardimci.js",
-      "urun-arama.js",
+      "send-render.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.24.12.26-18:16.1907",
-    "date": "24.12.2026 18:16",
+    "version": "TKP.24.12.26-18:50.1908",
+    "date": "24.12.2026 18:50",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.24.12.26-18:50.1908",
+      "timestamp": 1798127427943,
+      "dateTime": "24.12.2026 18:50",
+      "title": "WhatsApp tablo görseli: üst etiket kesilmesi düzeltildi, üst/alt boşluk %50 fazla",
+      "summary": "iPhone'da WhatsApp PNG görselinde işlem etiketi (ör. SİPARİŞ) üstten yarım çıkıyordu; tuval sabitleme ve klonda yeniden ortalama kaldırıldı. Üst ve alt boşluk 8px'ten 12px'e çıkarıldı (müşterisiz ve Gönder sayfası görselleri).",
+      "changedFiles": [
+        "cart-render.js",
+        "send-render.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.24.12.26-18:16.1907",
       "timestamp": 1798125383095,

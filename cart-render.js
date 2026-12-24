@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.24.12.26-18:16.1907
+  cart-render.js — TKP.24.12.26-18:50.1908
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1554,21 +1554,19 @@ function musterisizTabloGonder(kanal, kopya){
       // (görsel yine çizgiden kesiliyordu) — artık "important" ile yazılır; üst/alt 8px, yanlar 4px (çerçeve kenara yapışmasın).
       if(kanal === "whatsapp"){
         alan.style.setProperty("box-sizing", "border-box", "important");
-        alan.style.setProperty("padding", "8px 4px", "important");
+        // 24.12.2026 (Abdullah isteği): üst/alt boşluk %50 fazla — 8px → 12px.
+        alan.style.setProperty("padding", "12px 4px", "important");
         alan.style.setProperty("height", "auto", "important");
-        gorselBoslukEsitle(alan, 8);
+        gorselBoslukEsitle(alan, 12);
       }
       function yakalamaBoslugunuGeriAl(){
         alan.style.removeProperty("padding"); alan.style.removeProperty("padding-top"); alan.style.removeProperty("padding-bottom"); alan.style.removeProperty("box-sizing"); alan.style.removeProperty("height");
         alan.style.padding = oncekiPadding; alan.style.boxSizing = oncekiBoxSizing; alan.style.height = oncekiYukseklik;
       }
       var h2cAyar = {backgroundColor:"#ffffff", scale:2};
-      if(kanal === "whatsapp"){
-        // 06.12.2026: tuval yüksekliği sabitlenir, klonda içerik dikey ortalanır → üst boşluk = alt boşluk (≈ 8px)
-        var tuvalY = Math.round(alan.getBoundingClientRect().height) + 3;
-        h2cAyar.height = tuvalY;
-        h2cAyar.onclone = function(d){ var k = d.getElementById("musterisizOnizlemeTablo"); if(k) gorselDikeyOrtala(k, tuvalY); };
-      }
+      // 24.12.2026 DÜZELTME (Abdullah: iPhone'da "SİPARİŞ" etiketi üstten yarım çıkıyordu): tuval yüksekliği artık
+      // sabitlenmez ve klonda yeniden ortalama yapılmaz — iOS klonda içerik biraz uzayınca ortalama üst kenarı
+      // tuvalin dışına itiyordu. Eşit boşluk gerçek sayfada gorselBoslukEsitle ile (12px) sağlanır.
       if(typeof HareketTablo !== "undefined" && HareketTablo.teslimatKenariCiz) HareketTablo.teslimatKenariCiz(alan);
       html2canvas(alan, h2cAyar).then(function(canvas){
         yakalamaBoslugunuGeriAl();

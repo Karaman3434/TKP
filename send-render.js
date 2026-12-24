@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.24.12.26-12:13.1902
+  send-render.js — TKP.24.12.26-18:50.1908
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -682,7 +682,7 @@ function belgeGorseliniOlustur(kanal, callback){
         yakalama.style.backgroundColor = "#ffffff";
         // 03.12.2026 (Abdullah isteği): WhatsApp görselinde en üstteki FİYAT TEKLİFİ paneli ve en alttaki GENEL TOPLAM paneli görselin kenarında
         // kesik duruyordu — üst ve alta küçük boşluk (yanlar aynı, 1px).
-        if(kanal === "whatsapp"){ yakalama.style.boxSizing = "border-box"; yakalama.style.padding = "8px 4px"; }
+        if(kanal === "whatsapp"){ yakalama.style.boxSizing = "border-box"; yakalama.style.padding = "12px 4px"; }   // 24.12.2026: 8 → 12px
         document.body.appendChild(yakalama);
         if(kanal === "whatsapp"){
           // 06.12.2026: html2canvas tuval boyunu BU kopyadan alır — klondaki iç sıfırlamalar burada da yapılır ki ölçü aynı olsun
@@ -692,7 +692,7 @@ function belgeGorseliniOlustur(kanal, callback){
           });
           var tb = yakalama.querySelector("table.belge-urun-tablo--giden");
           if(tb){ tb.style.width="100%"; tb.style.maxWidth="100%"; tb.style.margin="0"; tb.style.boxSizing="border-box"; }
-          gorselBoslukEsitle(yakalama, 8);
+          gorselBoslukEsitle(yakalama, 12);
         }
 
         function yakalamayiTemizle(){
@@ -704,7 +704,7 @@ function belgeGorseliniOlustur(kanal, callback){
           var yakalamaYukseklik = Math.max(yakalama.scrollHeight, yakalama.offsetHeight, 1);
           // 06.12.2026: tuval yüksekliği burada sabitlenir, ama klon ~1px farklı çıkabiliyor (alt kenar kırpılıyor / fazla boşluk
           // kalıyordu) → onclone'da içerik tuvalin içinde dikey ORTALANIR: üst boşluk = alt boşluk (≈ 8px).
-          if(kanal === "whatsapp") yakalamaYukseklik = Math.round(yakalama.getBoundingClientRect().height) + 2;
+          if(kanal === "whatsapp") yakalamaYukseklik = Math.round(yakalama.getBoundingClientRect().height) + 4;   // 24.12.2026: alt payı
           if(typeof HareketTablo !== "undefined" && HareketTablo.teslimatKenariCiz) HareketTablo.teslimatKenariCiz(yakalama);
           html2canvas(yakalama, {
             backgroundColor:"#ffffff",
@@ -725,7 +725,7 @@ function belgeGorseliniOlustur(kanal, callback){
                 clonedArea.style.position = "fixed";
                 clonedArea.style.width = pngEkranGenisligi + "px";
                 clonedArea.style.margin = "0 1px";
-                clonedArea.style.padding = kanal === "whatsapp" ? "8px 4px" : "0";   // WhatsApp: üst/alt nefes payı clone'da da korunur
+                clonedArea.style.padding = kanal === "whatsapp" ? "12px 4px" : "0";   // WhatsApp: üst/alt nefes payı clone'da da korunur
                 clonedArea.style.boxSizing = "border-box";
                 var formWrap = clonedArea.querySelector(".mail-giden-yeni-form-tasarim");
                 if(formWrap){formWrap.style.width="100%";formWrap.style.maxWidth="none";formWrap.style.margin="0";formWrap.style.padding="0";formWrap.style.boxSizing="border-box";}
@@ -733,7 +733,7 @@ function belgeGorseliniOlustur(kanal, callback){
                 if(inner){inner.style.width="100%";inner.style.maxWidth="none";inner.style.margin="0";inner.style.padding="0";inner.style.boxSizing="border-box";}
                 var table = clonedArea.querySelector("table.belge-urun-tablo--giden");
                 if(table){table.style.width="100%";table.style.maxWidth="100%";table.style.margin="0";table.style.boxSizing="border-box";}
-                if(kanal === "whatsapp") gorselDikeyOrtala(clonedArea, yakalamaYukseklik);   // 06.12.2026: üst boşluk = alt boşluk
+                // 24.12.2026: klonda yeniden ortalama yapılmaz (iOS'ta üst kenarı tuvalin dışına itiyordu); eşit boşluk gorselBoslukEsitle'de.
               }
             }
           }).then(function(canvas){
