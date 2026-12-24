@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.12.12.26-20:47.1852
+  customer-data.js — TKP.24.12.26-12:13.1902
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -104,6 +104,51 @@ var CustomerData = (function(){
     // müşteri için işaretlenmiş fatura/teslimat/yetkili seçimi de bir
     // sonraki (farklı) müşteriye sızmasın diye temizlenir.
     try{ localStorage.removeItem("weiconv2_secili_iletisim"); }catch(e){}
+  }
+
+  // SEÇİLİ ADRESLERİ ÇÖZ (24.12.2026, Abdullah onayı — "yetkili gibi fatura ve teslimat adresini de seçebilmeliyim,
+  // çoklu seçim veya boş bırakma"): TEK KAYNAK (Sepet + Gönder). weiconv2_secili_iletisim'de adresSecimi === 2 ise:
+  //   faturalar: [indeks] (boş = fatura adresi basılmaz), teslimatlar: [indeks],
+  //   teslimatAyni: true → "Teslimat adresi ve fatura adresi aynıdır." (yalnız seçilirse),
+  //   teslimatOzel: "metin" → yalnız bu işlemde görünen teslimat adresi (cari karta kaydedilmez).
+  // Birden fazla adres "\n\n" ile tek metinde birleşir; hareket-tablo.js her parçayı ayrı satır basar.
+  // adresSecimi yoksa (eski akış / Cari Kart seçim modu) eski kural: fatura → seçili ya da ilk; teslimat → seçili ya da ilk, -1 = yok.
+  var AYNI_ISARET = "=AYNI=";
+  function seciliAdresleriCoz(musteri, secim){
+    musteri = musteri || {}; secim = secim || {};
+    var fl = musteri.faturaAdresleri || [], tl = musteri.teslimatAdresleri || [], r = {};
+    function birlestir(liste, idx, etiket){
+      var parca = [];
+      (idx || []).forEach(function(i){ var a = liste[i]; if(a && a.adres && String(a.adres).trim() && parca.indexOf(String(a.adres).trim()) < 0) parca.push(String(a.adres).trim()); });
+      return parca;
+    }
+    if(secim.adresSecimi === 2){
+      var fp = birlestir(fl, secim.faturalar);
+      if(fp.length) r.faturaAdresi = {etiket: "Fatura Adresi", adres: fp.join("\n\n")};
+      else r.faturaBos = true;
+      var tp = [];
+      if(secim.teslimatAyni) tp.push(AYNI_ISARET);
+      tp = tp.concat(birlestir(tl, secim.teslimatlar));
+      var oz = String(secim.teslimatOzel || "").trim();
+      if(oz) tp.push(oz);
+      if(tp.length) r.teslimatAdresi = {etiket: oz ? "İşleme özel teslimat adresi" : "Teslimat Adresi", adres: tp.join("\n\n"), islemeOzel: !!oz};
+      return r;
+    }
+    if(fl.length){
+      var fi = (secim.fatura != null && fl[secim.fatura]) ? secim.fatura : 0;
+      r.faturaAdresi = fl[fi];
+    } else if(musteri.acikAdres && String(musteri.acikAdres).trim()){
+      r.faturaAdresi = {etiket: "Fatura Adresi", adres: String(musteri.acikAdres).trim()};
+    }
+    if(tl.length && secim.teslimat !== -1){
+      var ti = (secim.teslimat != null && tl[secim.teslimat]) ? secim.teslimat : 0;
+      r.teslimatAdresi = tl[ti];
+    }
+    return r;
+  }
+  // Düz metin gösterimi (WhatsApp/metin belge): "=AYNI=" işareti okunur metne çevrilir.
+  function adresMetniOku(metin){
+    return String(metin || "").split(/\n\n+/).map(function(p){ return p === AYNI_ISARET ? "Fatura adresiyle aynı" : p; }).join(" | ");
   }
 
   // SEÇİLİ YETKİLİLERİ ÇÖZ (12.11.2026, TEK KAYNAK — Sepet, Gönder ve Mail/WhatsApp görseli bunu kullanır):
@@ -1135,6 +1180,7 @@ var CustomerData = (function(){
     secimiKaldir: secimiKaldir,
     seciliyiOku: seciliyiOku,
     seciliYetkilileriCoz: seciliYetkilileriCoz,
+    seciliAdresleriCoz: seciliAdresleriCoz, adresMetniOku: adresMetniOku, AYNI_ISARET: AYNI_ISARET,
     uzunluk: function(){ return liste.length; },
     ilKodlariListele: ilKodlariListele,
     ilListesiGetir: ilListesiGetir,

@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.24.12.26-10:36.1901
+// menu-cekmece.js — TKP.24.12.26-12:13.1902
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.24.12.26-10:36.1901";
+  var D = "TKP.24.12.26-12:13.1902";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -340,7 +340,7 @@ function mcRaporModulunuYukle(hazirOlunca){
     liste.forEach(function(fn){ try{ fn(); }catch(e){} });
   }
   var s = document.createElement("script");
-  s.src = "reports-data.js?v=TKP.07.12.26-01:01.1759";
+  s.src = "reports-data.js?v=TKP.24.12.26-12:13.1902";
   s.onload = bitir;
   s.onerror = bitir;
   document.body.appendChild(s);
@@ -352,7 +352,7 @@ function mcMusteriModulunuYukle(hazirOlunca){
   if(mcMusteriModulYukleniyor) return;
   mcMusteriModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "customer-data.js?v=TKP.12.12.26-20:47.1852";
+  s.src = "customer-data.js?v=TKP.24.12.26-12:13.1902";
   s.onload = function(){
     mcMusteriDinleyiciyiBagla();
     mcMusteriModulBekleyenler.forEach(function(fn){ fn(); });
@@ -380,7 +380,7 @@ function mcUrunGrupKur(){
     if(mcUrunGrupYukleniyor) return;
     mcUrunGrupYukleniyor = true;
     var s = document.createElement("script");
-    s.src = "urun-grup.js?v=TKP.12.12.26-20:47.1852";
+    s.src = "urun-grup.js?v=TKP.24.12.26-12:13.1902";
     s.onload = function(){ mcUrunGrupYukleniyor = false; mcUrunGrupKur(); };
     s.onerror = function(){ mcUrunGrupYukleniyor = false; kap.hidden = true; };
     document.body.appendChild(s);
@@ -864,7 +864,7 @@ function mcAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(mcAbkModulYukleniyor) return;
   mcAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.23.12.26-15:15.1893";
+  s.src = "acik-belge-kontrol.js?v=TKP.24.12.26-12:13.1902";
   s.onload = function(){
     mcAbkModulYukleniyor = false;
     mcAbkModulBekleyenler.forEach(function(fn){ fn(); });

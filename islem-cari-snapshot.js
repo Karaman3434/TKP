@@ -1,5 +1,5 @@
 /*
- * islem-cari-snapshot.js — TKP.30.11.26-12:49.1673
+ * islem-cari-snapshot.js — TKP.24.12.26-12:13.1902
  * 30.11.2026 (Abdullah): İşlem Yap panelinde seçilen İŞLEME ÖZEL vade/fatura/kargo snapshot'a yazılır;
  * hangileri özel seçildiyse snapshot.ozelKosul {vade,fatura,kargo:true} ile işaretlenir (Vade Takip bunu okur).
  * Müşteri kartındaki sabit değerler DEĞİŞMEZ.
@@ -23,7 +23,8 @@ var IslemCariSnapshot = (function(){
   function musteridenOlustur(m,secilen,ek){
     if(!m)return olustur({});secilen=secilen||{};ek=ek||{};
     // Fatura adresi: işlemde seçilen adres > Cari Kart fatura adresleri > eski Açık Adres.
-    var fatura = secilen.faturaAdresi || (Array.isArray(m.faturaAdresleri) && m.faturaAdresleri.length ? m.faturaAdresleri[0] : null) || m.acikAdres || "";
+    // 24.12.2026: işlemde fatura adresi bilerek BOŞ bırakıldıysa (secilen.faturaBos) Cari Kart adresine düşülmez.
+    var fatura = secilen.faturaBos ? "" : secilen.faturaAdresi || (Array.isArray(m.faturaAdresleri) && m.faturaAdresleri.length ? m.faturaAdresleri[0] : null) || m.acikAdres || "";
     var oz = ek.ozelKosul || {};
     return olustur({musteriKodu:m.id,musteriAdi:m.ad,ilce:m.sehir,sehir:m.il,vade:(oz.vade||m.vade),fatura:(oz.fatura||m.fatura),kargo:(oz.kargo||m.kargo),ozelKosul:{vade:!!oz.vade,fatura:!!oz.fatura,kargo:!!oz.kargo},faturaAdresi:fatura,teslimatAdresi:ek.teslimatSecildi?(secilen.teslimatAdresi||""):"",yetkililer:ek.yetkililerSecildi&&Array.isArray(secilen.yetkililer)?secilen.yetkililer:[],not:ek.notSecildi?ek.not:""});
   }

@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.12.12.26-20:47.1852 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.24.12.26-12:13.1902 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -121,6 +121,8 @@ var MusteriPencere = (function(){
     + ".mp-satir-oz{display:block;font-size:14.5px;font-weight:700;color:#1a2a3a;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".mp-satir-ok{flex:none;width:20px;height:20px;stroke:#8793a6;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}"
     + ".mp-satir--acik .mp-satir-ok{transform:rotate(90deg)}"
+    + ".mp-pil{display:inline-block;vertical-align:1px;margin-left:4px;background:#c8202a;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;line-height:1.5;white-space:nowrap}"
+    + ".mp-ozel-adres{display:block;width:100%;box-sizing:border-box;margin:4px 0 4px;padding:8px 10px;border:2px solid #c8202a;border-radius:9px;font-family:inherit;font-size:15px;color:#14243a;resize:vertical;background:#fff}"
     + ".mp-liste{margin:-2px 0 8px 12px;border-left:3px solid #cfd8e6;padding-left:8px}"
     + ".mp-oge{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 8px;border-radius:9px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
     + ".mp-oge--on{background:#e6f0fb}"
@@ -342,7 +344,9 @@ var MusteriPencere = (function(){
     var fat = m.faturaAdresleri || [];
     var tes = m.teslimatAdresleri || [];
     var yet = m.iletisimler || [];
-    var secim = {fatura: 0, teslimat: 0, yetkili: [0]};
+    // 24.12.2026 (Abdullah onayı): fatura ve teslimat da yetkili gibi ÇOKLU seçilir ve BOŞ bırakılabilir;
+    // teslimatta ek seçenekler: "Fatura adresiyle aynı" (yalnız seçilirse yazılır) ve "Bu işleme özel teslimat adresi" (cari karta kaydedilmez).
+    var secim = {faturalar: fat.length ? [0] : [], teslimatlar: tes.length ? [0] : [], teslimatAyni: false, teslimatOzel: "", ozelAcik: false, yetkili: [0]};
     var acikSatir = null;              // genişletilmiş satır (alan adı)
 
     // İşleme özel koşul: açılışta müşteri kartındaki değer; yalnız kullanıcı DEĞİŞTİRİRSE işleme özel sayılır.
@@ -358,40 +362,66 @@ var MusteriPencere = (function(){
     var kosulEl = win.querySelector(".mp-kosul");
 
     var BOLUM = {
-      fatura:   {et:"FATURA ADRESİ", kisa:"FATURA", ik:"fatura",   kirmizi:false, kare:false, liste:fat, sabit:true,
+      fatura:   {et:"FATURA ADRESİ", kisa:"FATURA", ik:"fatura",   kirmizi:false, kare:true, liste:fat, sabit:false,
                  ana:function(x){ return x.adres || x.etiket || "(adres yok)"; }, alt:function(x){ return x.adres ? (x.etiket || "") : ""; }},
-      teslimat: {et:"TESLİMAT ADRESİ", kisa:"TESLİMAT", ik:"teslimat", kirmizi:true,  kare:true,  liste:tes, sabit:false,
+      teslimat: {et:"TESLİMAT ADRESİ", kisa:"TESLİMAT", ik:"teslimat", kirmizi:true,  kare:true,  liste:tes, sabit:false, hep:true,
                  ana:function(x){ return x.etiket || "Teslimat Adresi"; }, alt:function(x){ return x.adres || ""; }},
       yetkili:  {et:"YETKİLİ KİŞİ", kisa:"YETKİLİ", ik:"kisi",     kirmizi:true,  kare:true,  liste:yet, sabit:true,
                  ana:function(x){ return x.isim || "(isimsiz)"; }, alt:function(x){ return x.gorev || ""; }}
     };
     var SIRA = ["fatura", "teslimat", "yetkili"];
-    var alanlar = SIRA.filter(function(a){ return BOLUM[a].liste.length >= 1; });
+    var alanlar = SIRA.filter(function(a){ return BOLUM[a].liste.length >= 1 || BOLUM[a].hep; });
+    function dizi(a){ return a === "fatura" ? secim.faturalar : (a === "teslimat" ? secim.teslimatlar : secim.yetkili); }
+    function teslimatVar(){ return secim.teslimatlar.length > 0 || secim.teslimatAyni || (secim.ozelAcik && !!secim.teslimatOzel.trim()); }
+    function seciliMi(a){ return a === "teslimat" ? teslimatVar() : dizi(a).length > 0; }
+    function listeAcilir(a){ return a === "teslimat" || BOLUM[a].liste.length > 1; }
 
     function ozet(a){
       var b = BOLUM[a];
       if(a === "yetkili") return secim.yetkili.map(function(i){ return b.ana(b.liste[i] || {}); }).join(", ");
-      if(a === "teslimat" && secim.teslimat < 0) return "Seçilmedi";
-      var x = b.liste[secim[a]] || b.liste[0];
-      return (a === "teslimat" && b.alt(x)) ? b.alt(x) : b.ana(x);   // teslimatta özet = adres metni
+      if(a === "fatura"){
+        if(!secim.faturalar.length) return "Boş bırakıldı";
+        return secim.faturalar.map(function(i){ return b.ana(b.liste[i] || {}); }).join(" + ");
+      }
+      var p = [];
+      if(secim.teslimatAyni) p.push("Fatura adresiyle aynı");
+      secim.teslimatlar.forEach(function(i){ var x = b.liste[i] || {}; p.push(b.alt(x) || b.ana(x)); });   // teslimatta özet = adres metni
+      if(secim.ozelAcik && secim.teslimatOzel.trim()) p.push("İşleme özel: " + secim.teslimatOzel.trim());
+      return p.length ? p.join(" + ") : "Seçilmedi";
+    }
+    // OK STANDARDI (24.12.2026, Abdullah onayı): aşağı açılan listede kırmızı kutulu AŞAĞI ok; açıkken dolu kırmızı kutu + beyaz YUKARI ok.
+    function okHtml(a, acik){
+      return "<button type='button' class='okk" + (acik ? " okk--acik" : "") + "' data-ac='" + a + "' aria-label='" + (acik ? "Listeyi kapat" : "Listeyi aç") + "' aria-expanded='" + (acik ? "true" : "false") + "'>"
+        + "</button>";   // görünüm: ok-standardi.css (.okk / .okk--acik)
     }
     function satirHtml(a){
-      var b = BOLUM[a], coklu = b.liste.length > 1;
-      var secili = a === "teslimat" ? secim.teslimat >= 0 : true;
+      var b = BOLUM[a], coklu = listeAcilir(a);
+      var secili = seciliMi(a);
+      var ekPil = (a === "yetkili" && secim.yetkili.length > 1) ? " <span class='mp-pil'>+" + (secim.yetkili.length - 1) + " yetkili</span>" : "";
       var kutu = "<button type='button' class='mp-kutu" + (secili ? " mp-kutu--on" : "") + (b.sabit ? " mp-kutu--kilit" : "") + "' data-kutu='" + a + "' aria-label='" + esc(b.et) + "'" + (b.sabit ? " tabindex='-1'" : "") + "></button>";
       return "<div class='mp-satir" + (acikSatir === a ? " mp-satir--acik" : "") + "' data-satir='" + a + "'>"
         + kutu
         // 06.12.2026 (Abdullah: "programda aynı işi yapan bilgi tabloları aynı tasarım"): yeni cari kart gibi — etiket yazının başında
         // renkli kapsül (ikon + kısa ad), yazı yanından akar, en çok 2 satır.
-        + "<button type='button' class='mp-satir-met' data-ac='" + a + "'><span class='mp-satir-et mp-satir-et--" + a + "'>" + sv(ikYol(b.ik)) + b.kisa + "</span> <span class='mp-satir-oz'>" + esc(ozet(a)) + "</span></button>"
-        + (coklu ? "<svg class='mp-satir-ok' viewBox='0 0 24 24' aria-hidden='true' data-ac='" + a + "'>" + ikYol("sag") + "</svg>" : "<span style='width:20px;flex:none'></span>")
+        + "<button type='button' class='mp-satir-met' data-ac='" + a + "'><span class='mp-satir-et mp-satir-et--" + a + "'>" + sv(ikYol(b.ik)) + b.kisa + "</span> <span class='mp-satir-oz'>" + esc(a === "yetkili" && secim.yetkili.length > 1 ? b.ana(b.liste[secim.yetkili[0]] || {}) : ozet(a)) + "</span>" + ekPil + "</button>"
+        + (coklu ? okHtml(a, acikSatir === a) : "<span style='width:32px;flex:none'></span>")
         + "</div>"
         + (acikSatir === a && coklu ? listeHtml(a) : "");
     }
     function listeHtml(a){
       var b = BOLUM[a];
+      function ekOge(kod, on, ana, alt){
+        return "<div class='mp-oge" + (on ? " mp-oge--on" : "") + "' data-oge='" + a + "' data-i='" + kod + "'><span class='mp-isaret mp-isaret--kare'></span>"
+          + "<span class='mp-oge-met'><div class='mp-oge-ana'>" + ana + "</div>" + (alt ? "<div class='mp-oge-alt'>" + alt + "</div>" : "") + "</span></div>";
+      }
+      var son = "";
+      if(a === "teslimat"){
+        son = ekOge("ayni", secim.teslimatAyni, "Fatura adresiyle aynı", "Belgeye “Teslimat adresi ve fatura adresi aynıdır.” yazılır")
+          + ekOge("ozel", secim.ozelAcik, "➕ Bu işleme özel teslimat adresi", "Cari karta kaydedilmez, yalnız bu işlemde görünür")
+          + (secim.ozelAcik ? "<textarea class='mp-ozel-adres' rows='3' placeholder='Örn. Sakarya fabrika teslim adresi…'>" + esc(secim.teslimatOzel) + "</textarea>" : "");
+      }
       return "<div class='mp-liste' data-liste='" + a + "'>" + b.liste.map(function(x, i){
-        var on = a === "yetkili" ? secim.yetkili.indexOf(i) >= 0 : secim[a] === i;
+        var on = dizi(a).indexOf(i) >= 0;
         var alt = b.alt(x);
         var ilt = a === "yetkili" ? [x.telefon, x.eposta].filter(Boolean).join("  ·  ") : "";
         return "<div class='mp-oge" + (on ? " mp-oge--on" : "") + "' data-oge='" + a + "' data-i='" + i + "'>"
@@ -400,7 +430,7 @@ var MusteriPencere = (function(){
           + (a !== "yetkili" && alt ? "<div class='mp-oge-alt'>" + esc(alt) + "</div>" : "")
           + (ilt ? "<div class='mp-oge-alt'>" + esc(ilt) + "</div>" : "")
           + "</span></div>";
-      }).join("") + "</div>";
+      }).join("") + son + "</div>";
     }
 
     var govde = k.govde;
@@ -516,26 +546,40 @@ var MusteriPencere = (function(){
       var kutu = t.closest && t.closest(".mp-kutu[data-kutu]");
       if(kutu){
         var a = kutu.getAttribute("data-kutu");
-        if(a === "teslimat"){ secim.teslimat = secim.teslimat >= 0 ? -1 : 0; govdeCiz(); }
+        if(a === "fatura"){ secim.faturalar = secim.faturalar.length ? [] : (fat.length ? [0] : []); govdeCiz(); }
+        else if(a === "teslimat"){
+          if(teslimatVar()){ secim.teslimatlar = []; secim.teslimatAyni = false; secim.ozelAcik = false; }
+          else if(tes.length) secim.teslimatlar = [0];
+          else{ acikSatir = "teslimat"; }        // kayıtlı teslimat adresi yok: seçenekler açılır
+          govdeCiz();
+        }
         return;
       }
       var ac = t.closest && t.closest("[data-ac]");
       if(ac){
         var al = ac.getAttribute("data-ac");
-        if(BOLUM[al].liste.length > 1){ acikSatir = acikSatir === al ? null : al; govdeCiz(); }
-        else if(al === "teslimat"){ secim.teslimat = secim.teslimat >= 0 ? -1 : 0; govdeCiz(); }
+        if(listeAcilir(al)){ acikSatir = acikSatir === al ? null : al; govdeCiz(); }
+        else if(al === "fatura"){ secim.faturalar = secim.faturalar.length ? [] : [0]; govdeCiz(); }
         return;
       }
       var oge = t.closest && t.closest(".mp-oge[data-oge]");
       if(oge){
-        var alan = oge.getAttribute("data-oge"), i = parseInt(oge.getAttribute("data-i"), 10);
+        var alan = oge.getAttribute("data-oge"), ham = oge.getAttribute("data-i"), i = parseInt(ham, 10);
+        if(ham === "ayni"){ secim.teslimatAyni = !secim.teslimatAyni; govdeCiz(); return; }
+        if(ham === "ozel"){
+          secim.ozelAcik = !secim.ozelAcik; govdeCiz();
+          if(secim.ozelAcik){ var ta = govde.querySelector(".mp-ozel-adres"); if(ta) try{ ta.focus(); }catch(e){} }
+          return;
+        }
         if(alan === "yetkili"){
           var q = secim.yetkili.indexOf(i);
           if(q >= 0){ if(secim.yetkili.length > 1) secim.yetkili.splice(q, 1); }   // en az 1 kişi kalır
           else{ secim.yetkili.push(i); secim.yetkili.sort(function(x, y){ return x - y; }); }
-        }else if(alan === "teslimat"){
-          secim.teslimat = (secim.teslimat === i) ? -1 : i;     // teslimat İSTEĞE BAĞLI: seçiliye tekrar dokunmak kaldırır
-        }else{ secim[alan] = i; }
+        }else{
+          // fatura / teslimat: çoklu seçim, hepsi kaldırılabilir (boş bırakma)
+          var d = dizi(alan), q2 = d.indexOf(i);
+          if(q2 >= 0) d.splice(q2, 1); else{ d.push(i); d.sort(function(x, y){ return x - y; }); }
+        }
         govdeCiz();
         return;
       }
@@ -549,6 +593,13 @@ var MusteriPencere = (function(){
       var tipBtn = t.closest && t.closest(".mp-tip");
       if(tipBtn) tipSec(tipBtn.getAttribute("data-tip"));
     });
+    // İşleme özel teslimat adresi yazılırken yeniden çizim yapılmaz (klavye kapanmasın); yalnız özet güncellenir.
+    govde.addEventListener("input", function(ev){
+      if(!ev.target.classList || !ev.target.classList.contains("mp-ozel-adres")) return;
+      secim.teslimatOzel = ev.target.value;
+      var oz = govde.querySelector(".mp-satir[data-satir=teslimat] .mp-satir-oz"); if(oz) oz.textContent = ozet("teslimat");
+      var kb = govde.querySelector(".mp-kutu[data-kutu=teslimat]"); if(kb) kb.classList.toggle("mp-kutu--on", teslimatVar());
+    });
     // Pencerenin boş bir yerine dokunmak açık seçiciyi kapatır.
     win.addEventListener("click", function(ev){
       if(pop && !ev.target.closest(".mp-pop") && !ev.target.closest(".mp-kb")) popKapat();
@@ -557,7 +608,10 @@ var MusteriPencere = (function(){
     function tipSec(tip){
       try{
         var yazilan = {
-          fatura: secim.fatura, teslimat: secim.teslimat,
+          // eski okuyucular için tek indeks (fatura/teslimat) de yazılır; yeni okuyucu adresSecimi 2'ye bakar (CustomerData.seciliAdresleriCoz).
+          fatura: secim.faturalar.length ? secim.faturalar[0] : -1, teslimat: secim.teslimatlar.length ? secim.teslimatlar[0] : -1,
+          adresSecimi: 2, faturalar: secim.faturalar.slice(), teslimatlar: secim.teslimatlar.slice(),
+          teslimatAyni: !!secim.teslimatAyni, teslimatOzel: secim.ozelAcik ? String(secim.teslimatOzel || "").trim() : "",
           musteriId: m.id || null,   // Cari Kart, seçimi SADECE aynı müşteri için tohumlasın
           yetkili: secim.yetkili[0], yetkililer: secim.yetkili.slice(),
           // seçilen kişilerin ADLARI da yazılır — okuyan sayfalar önce ada bakar (sıra kayması başka kişi çıkarmasın)

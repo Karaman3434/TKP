@@ -1,5 +1,5 @@
 /*
-  cihaz-kullanici-render.js — VERSİYON: TKP.12.12.26-20:36.1851
+  cihaz-kullanici-render.js — VERSİYON: TKP.24.12.26-12:13.1902
   ============================================================
   "Cihazlar ve Kullanıcılar" sayfasının TEK render dosyası — eski
   cihazlar-render.js (cihaz listesi/engelleme) ve calisan-erisim-render.js
@@ -328,7 +328,7 @@ function czGecmisHtml(c){
   var gecmisDizi = c.kullaniciAdiGecmisi ? Object.keys(c.kullaniciAdiGecmisi).map(function(k){ return c.kullaniciAdiGecmisi[k]; }) : [];
   gecmisDizi.sort(function(a,b){ return (b.zaman||0) - (a.zaman||0); });
   if(!gecmisDizi.length) return "";
-  return "<button type='button' class='cz-gecmis-ac-btn' data-id='" + htmlEsc(c.id) + "'>Kullanıcı adı geçmişi (" + gecmisDizi.length + ") ▾</button>"
+  return "<button type='button' class='cz-gecmis-ac-btn' data-id='" + htmlEsc(c.id) + "'>Kullanıcı adı geçmişi (" + gecmisDizi.length + ")<span class='okk okk--k' aria-hidden='true'></span></button>"
     + "<div class='cz-gecmis-liste' id='czGecmis-" + htmlEsc(c.id) + "' hidden>"
     + gecmisDizi.map(function(g){
         return "<div class='cz-gecmis-satir'><b>" + htmlEsc(g.adi) + "</b><span>" + tarihSaatGoster(g.zaman) + "</span></div>";
@@ -494,7 +494,7 @@ function czKartButonlariniBagla(kapsayici){
       var liste2 = document.getElementById("czGecmis-" + id);
       if(!liste2) return;
       liste2.hidden = !liste2.hidden;
-      this.textContent = this.textContent.replace(/[▾▴]/, liste2.hidden ? "▾" : "▴");
+      var okEl = this.querySelector(".okk"); if(okEl) okEl.classList.toggle("okk--acik", !liste2.hidden);   // 24.12.2026 ok standardı
     };
   });
 
@@ -730,7 +730,7 @@ function cihazListesiniCiz(liste){
     }).join("");
 
     if(engellenenler.length){
-      html += "<button type='button' class='cz-engellenenler-toggle' id='czEngellenenlerToggle'>🚫 Engellenen cihazlar (" + engellenenler.length + ") " + (czEngellenenlerAcikMi ? "▴" : "▾") + "</button>"
+      html += "<button type='button' class='cz-engellenenler-toggle' id='czEngellenenlerToggle'>🚫 Engellenen cihazlar (" + engellenenler.length + ")<span class='okk okk--k" + (czEngellenenlerAcikMi ? " okk--acik" : "") + "' aria-hidden='true'></span></button>"
         + "<div class='cz-engellenenler-alan' id='czEngellenenlerAlan'" + (czEngellenenlerAcikMi ? "" : " hidden") + ">"
         + engellenenler.map(czEngellenmisKartHtml).join("")
         + "</div>";
@@ -776,7 +776,7 @@ function cihazListesiniCiz(liste){
         czEngellenenlerAcikMi = !czEngellenenlerAcikMi;
         var alan = document.getElementById("czEngellenenlerAlan");
         if(alan) alan.hidden = !czEngellenenlerAcikMi;
-        this.textContent = this.textContent.replace(/[▾▴]/, czEngellenenlerAcikMi ? "▴" : "▾");
+        var okE = this.querySelector(".okk"); if(okE) okE.classList.toggle("okk--acik", !!czEngellenenlerAcikMi);   // 24.12.2026 ok standardı
       };
     }
 
@@ -1024,7 +1024,7 @@ function ceGrupHtml(uid, izinler, aktifMi){
         '</label>';
     }).join("");
     return '<details class="ce-grup"' + (grupIdx === 0 ? " open" : "") + '>' +
-      '<summary>' + grup.grup + '</summary>' +
+      '<summary class="okk-ozet">' + grup.grup + '</summary>' +
       '<div class="ce-grup-liste">' + satirlar + '</div>' +
       '</details>';
   }).join("");
@@ -1170,12 +1170,12 @@ function ceKullaniciKartHtml(uid, veri){
     var engelBolum = "";
     if(engelliler.length){
       var engelAcik = !!ceEngelAcik[uid];
-      engelBolum = '<button type="button" class="ce-engelli-toggle" data-aksiyon="engelAcKapa">🚫 Engelli cihazlar (' + engelliler.length + ') ' + (engelAcik ? "▴" : "▾") + '</button>' +
+      engelBolum = '<button type="button" class="ce-engelli-toggle" data-aksiyon="engelAcKapa">🚫 Engelli cihazlar (' + engelliler.length + ')<span class="okk okk--k' + (engelAcik ? ' okk--acik' : '') + '" aria-hidden="true"></span></button>' +
         (engelAcik ? engelliler.map(function(c){ return ceKartEngelliSatiriHtml(c, sinirDolu); }).join("") : "");
     }
 
     var izinAcik = !!ceIzinAcik[uid];
-    var izinBolum = '<button type="button" class="ce-izin-baslik" data-aksiyon="izinAcKapa"><span>⚙️ İzinler ve sınırlamalar</span><span>' + (izinAcik ? "▴" : "▾") + '</span></button>';
+    var izinBolum = '<button type="button" class="ce-izin-baslik" data-aksiyon="izinAcKapa"><span>⚙️ İzinler ve sınırlamalar</span><span class="okk okk--k' + (izinAcik ? ' okk--acik' : '') + '" aria-hidden="true"></span></button>';
     if(izinAcik){
       var gorunenIzinler = {};
       var kayitliIzin = veri.izinler || {};
@@ -1206,7 +1206,7 @@ function ceKullaniciKartHtml(uid, veri){
         '<div class="ce-kullanici-ad' + (aktifMi ? "" : " ce-kullanici-ad--devredisi") + '">👤 ' + htmlEsc(veri.kullaniciAdi||"?") + '</div>' +
         '<div class="ce-kullanici-ozet">' + ozet + '</div>' +
       '</div>' +
-      (aktifMi ? '<span class="ce-ok" data-aksiyon="kartAcKapa">' + (acik ? "▴" : "▾") + '</span><button class="ce-devre-disi-btn" data-aksiyon="devredisi" title="Devre dışı bırak">🗑</button>' : "") +
+      (aktifMi ? '<span class="ce-ok okk' + (acik ? ' okk--acik' : '') + '" data-aksiyon="kartAcKapa" role="button" aria-label="' + (acik ? 'Kapat' : 'Aç') + '"></span><button class="ce-devre-disi-btn" data-aksiyon="devredisi" title="Devre dışı bırak">🗑</button>' : "") +
     '</div>' +
     (aktifMi ? "" : '<div class="ce-devredisi-rozet">⛔ Bu hesap devre dışı — hiçbir sayfaya girilemez</div>') +
     // EKLENDİ (22.10.2026, "Kalıcı Olarak Sil" özelliği, Abdullah'ın isteğiyle)

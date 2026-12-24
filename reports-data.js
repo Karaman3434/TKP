@@ -1,5 +1,5 @@
 /*
-  reports-data.js — TKP.07.12.26-01:01.1759
+  reports-data.js — TKP.24.12.26-12:13.1902
   ===============
   TEK görevi: arşiv kayıtlarını ("arsiv/numune|teklif|proforma|siparis") ve
   görevleri ("gorevler") Firebase'den okumak/yazmak. Eski uygulamayla AYNI
@@ -587,6 +587,20 @@ var ReportsData = (function(){
     return {tip:enYeni.tip, ts:enYeni.ts, kod:enYeni.kod, tarih:enYeni.tarih||"", tutar:tutar};
   }
 
+  // 24.12.2026 (Abdullah onayı — "birkaç form varsa arka arkaya kayar şekilde görebilmeliyim"): müşterinin SON
+  // siparişinden daha yeni TÜM teklif/proforma/numune kayıtları (en yeni önce). Yoksa [].
+  function musterininAcikBelgeleri(musteriAdi){
+    var anahtar = (musteriAdi||"").toLocaleLowerCase("tr-TR").trim();
+    if(!anahtar) return [];
+    var tumu = sonIslemler();
+    var ayni = function(k){ return (k.musteri||"").toLocaleLowerCase("tr-TR").trim()===anahtar; };
+    var sonSiparisTs = 0;
+    tumu.forEach(function(k){ if(k.tip==="siparis" && ayni(k) && (k.ts||0) > sonSiparisTs) sonSiparisTs = k.ts||0; });
+    return tumu.filter(function(k){
+      return ["teklif","proforma","numune"].indexOf(k.tip)>=0 && ayni(k) && (k.ts||0) > sonSiparisTs;
+    }).sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+  }
+
   function acikSurecleriHesapla(){
     var tumu = sonIslemler();
     var siparisler = tumu.filter(function(k){ return k.tip==="siparis"; });
@@ -985,6 +999,7 @@ var ReportsData = (function(){
     musteriBilgisiDegisti: musteriBilgisiDegisti,
     sonIslemler: sonIslemler,
     musterininAcikBelgesi: musterininAcikBelgesi,
+    musterininAcikBelgeleri: musterininAcikBelgeleri,
     tumSiparisler: tumSiparisler,
     ayToplami: ayToplami,
     son6Ay: son6Ay,

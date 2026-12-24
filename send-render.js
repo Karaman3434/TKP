@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.24.12.26-10:10.1899
+  send-render.js — TKP.24.12.26-12:13.1902
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -103,7 +103,13 @@ function adresleriBelirle(musteri){
   // gelinmediyse) ilk kayda düş — eski davranış.
   var secim = {};
   try{ secim = JSON.parse(localStorage.getItem("weiconv2_secili_iletisim")||"{}"); }catch(e){}
-  if(musteri.faturaAdresleri && musteri.faturaAdresleri.length){
+  // 24.12.2026: fatura/teslimat çoklu seçim, boş bırakma, işleme özel teslimat — tek kaynak CustomerData.seciliAdresleriCoz.
+  if(CustomerData.seciliAdresleriCoz){
+    var sa = CustomerData.seciliAdresleriCoz(musteri, secim);
+    if(sa.faturaAdresi) seciliAdresler.faturaAdresi = sa.faturaAdresi;
+    if(sa.teslimatAdresi) seciliAdresler.teslimatAdresi = sa.teslimatAdresi;
+    if(sa.faturaBos) seciliAdresler.faturaBos = true;
+  } else if(musteri.faturaAdresleri && musteri.faturaAdresleri.length){
     var fi = (secim.fatura!=null && musteri.faturaAdresleri[secim.fatura]) ? secim.fatura : 0;
     seciliAdresler.faturaAdresi = musteri.faturaAdresleri[fi];
   } else if(musteri.acikAdres && musteri.acikAdres.trim()){
@@ -112,7 +118,7 @@ function adresleriBelirle(musteri){
     // müşteri kayıtları için de "Girilmemiş" görünmesin diye.
     seciliAdresler.faturaAdresi = {etiket:"Fatura Adresi", adres: musteri.acikAdres.trim()};
   }
-  if(musteri.teslimatAdresleri && musteri.teslimatAdresleri.length && secim.teslimat !== -1){
+  if(!CustomerData.seciliAdresleriCoz && musteri.teslimatAdresleri && musteri.teslimatAdresleri.length && secim.teslimat !== -1){
     var ti = (secim.teslimat!=null && musteri.teslimatAdresleri[secim.teslimat]) ? secim.teslimat : 0;
     seciliAdresler.teslimatAdresi = musteri.teslimatAdresleri[ti];
   }
@@ -1093,6 +1099,7 @@ function metinBelgeVerisi(){
   var ilce = [m.sehir, m.il].filter(function(x){ return x && String(x).trim(); }).join(" / ");
   var fAdr = adresMetni(seciliAdresler.faturaAdresi);
   var tAdr = adresMetni(seciliAdresler.teslimatAdresi);
+  if(CustomerData.adresMetniOku) tAdr = CustomerData.adresMetniOku(tAdr);   // 24.12.2026: "=AYNI=" / çoklu adres düz metne
   var telEl = document.getElementById("gonderTelefon"), epEl = document.getElementById("gonderEposta");
   return {
     tip: g.tip, kod: g.kod || "", tarih: new Date(),
@@ -1144,8 +1151,12 @@ function mailTablosunuKopyala(){
   var g = gonderBaglam || {};
   var TIP_AD = {numune:"NUMUNE", teklif:"FİYAT_TEKLİFİ", proforma:"PROFORMA_FATURA", siparis:"SİPARİŞ"};
   var dosyaAdi = (TIP_AD[g.tip] || "İşlem") + "_" + String((g.musteri && g.musteri.ad) || "").replace(/[^a-zA-Z0-9]+/g, "_") + ".png";
+  // 24.12.2026 (Abdullah onayı): mail metni (Gönder ekranındaki metin alanı) ve konu da birlikte verilir — tek dokunuşla metin + tablo panoya.
+  var metinEl = document.getElementById("gonderMetin");
   GonderSecim.tabloKopyala({
     dosyaAdi: dosyaAdi,
+    metin: metinEl ? metinEl.value : "",
+    konu: (typeof mailKonuOlustur === "function") ? mailKonuOlustur() : "",
     blobSozu: new Promise(function(coz, reddet){
       belgeGorseliniOlustur("mail", function(canvas){
         if(!canvas){ reddet(new Error("Görsel oluşturulamadı")); return; }
@@ -1524,7 +1535,7 @@ document.addEventListener("DOMContentLoaded", function(){
         var tus = document.createElement("button");
         tus.type = "button";
         tus.className = "gs-degistir-tus";
-        tus.textContent = "Değiştir ▾";
+        tus.innerHTML = "Değiştir<span class='okk okk--k' aria-hidden='true'></span>";   // 24.12.2026 ok standardı
         tus.setAttribute("aria-expanded", "false");
         etiket.appendChild(tus);
 
@@ -1544,7 +1555,7 @@ document.addEventListener("DOMContentLoaded", function(){
         tus.onclick = function(){
           var acik = kutu.hidden;
           kutu.hidden = !acik;
-          tus.textContent = acik ? "Değiştir ▴" : "Değiştir ▾";
+          var okEl = tus.querySelector(".okk"); if(okEl) okEl.classList.toggle("okk--acik", acik);
           tus.setAttribute("aria-expanded", acik ? "true" : "false");
         };
         kutu.querySelectorAll(".gs-secim-satir").forEach(function(btn){
@@ -1564,6 +1575,9 @@ document.addEventListener("DOMContentLoaded", function(){
       var secim = {};
       try{ secim = JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){}
       secim[alanAdi] = i;
+      // 24.12.2026: yeni adres seçimi (adresSecimi 2) varsa "Değiştir" o alanı tek adresle değiştirir.
+      if(secim.adresSecimi === 2 && alanAdi === "teslimat"){ secim.teslimatlar = [i]; secim.teslimatAyni = false; secim.teslimatOzel = ""; }
+      if(secim.adresSecimi === 2 && alanAdi === "fatura"){ secim.faturalar = [i]; }
       if(alanAdi === "yetkili"){ delete secim.yetkililer; delete secim.yetkiliIsimleri; }   // Değiştir ile tek kişi seçildi — çoklu seçim ve ad kaydı geçersiz
       localStorage.setItem(KEY, JSON.stringify(secim));
       adresleriBelirle(g.musteri);
@@ -1574,8 +1588,9 @@ document.addEventListener("DOMContentLoaded", function(){
         kisiAlanlariniDoldur(kisi);
         kayitAlanlari = { gorunecekYetkililer: kisi.isim ? [kisi.isim] : null };
       } else if(alanAdi === "teslimat"){
-        kayitAlanlari = { teslimatAdresi: (g.musteri.teslimatAdresleri || [])[i] || null };      } else if(alanAdi === "fatura"){
-        kayitAlanlari = { faturaAdresi: (g.musteri.faturaAdresleri || [])[i] || null };
+        kayitAlanlari = { teslimatAdresi: seciliAdresler.teslimatAdresi || null };
+      } else if(alanAdi === "fatura"){
+        kayitAlanlari = { faturaAdresi: seciliAdresler.faturaAdresi || null };
       }
       if(kayitAlanlari && sonKaydedilenBelge && sonKaydedilenBelge.kayit && sonKaydedilenBelge.kayit.ts){
         SendData.alanlariGuncelle(g.tip, sonKaydedilenBelge.kayit.ts, kayitAlanlari, function(basarili, err){

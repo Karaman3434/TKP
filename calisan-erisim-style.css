@@ -1,4 +1,4 @@
-/* calisan-erisim-style.css — TKP.12.12.26-21:03.1853 */
+/* calisan-erisim-style.css — TKP.24.12.26-12:13.1902 */
 .sayfa { padding: 4px 6px 16px; }
 
 .ce-kart {
@@ -207,7 +207,7 @@
    ======================================================================== */
 .ce-kullanici-baslik-alan { flex: 1; min-width: 0; cursor: pointer; }
 .ce-kullanici-baslik-alan .ce-kullanici-ozet { margin-bottom: 0; }
-.ce-ok { color: #3569b8; font-size: 14px; padding: 4px 8px; cursor: pointer; }
+.ce-ok { cursor: pointer; }  /* 24.12.2026: görünüm ok standardından (.okk) */
 .ce-kart--acik { border: 2px solid #073b70; }
 .ce-kart-govde { margin-top: 10px; }
 .ce-bilgi-satir { display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #e3e8ef; border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: 13px; }

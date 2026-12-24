@@ -1,0 +1,28 @@
+/* ok-standardi.css — TKP.24.12.26-12:13.1902 */
+/* ============================================================
+   OK STANDARDI (24.12.2026, Abdullah onayı — "aşağı açılan listede aşağı ok olmalı, ok işaretleri sönük olmasın,
+   gerekirse kırmızı"): programdaki TÜM yan ve aşağı oklar aynı kırmızı kutulu tasarım.
+   .okk            → kapalı liste: açık pembe kutu + kırmızı AŞAĞI ok
+   .okk--acik      → açık liste: dolu kırmızı kutu + beyaz YUKARI ok
+   .okk--sag       → başka sayfaya/pencereye geçiş: kırmızı SAĞ ok
+   .okk--k         → yazının içindeki küçük boy (tuş metni yanında)
+   Mevcut eski ok sınıfları (› işaretli) aşağıdaki listeyle aynı görünüme çevrilir. Üst bar yolu (Ana Sayfa ›),
+   dolu büyük tuşların içindeki oklar ve ‹ › ay/gün geçiş tuşları bu standardın dışında.
+   ============================================================ */
+.okk{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;box-sizing:border-box;padding:0;margin:0;
+  background:#fff1f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8202a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/20px 20px no-repeat;border:2px solid #f0c5c8;border-radius:9px;color:transparent;font-size:0;line-height:0;
+  vertical-align:middle;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:none;transform:none}
+.okk--acik{background-color:#c8202a;border-color:#c8202a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15l7-7 7 7'/%3E%3C/svg%3E")}
+.okk--sag{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8202a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")}
+.okk--k{width:24px;height:24px;border-radius:7px;background-size:15px 15px;border-width:1.5px;margin-left:6px;vertical-align:-6px}
+.musteri-ok-h,.ay-nav-ok,.cz-grup-ok,.as-ok,.av-toplam-tus-ok,.mh-ozet-satir-ok{flex:none !important;display:inline-flex !important;width:32px !important;height:32px !important;box-sizing:border-box !important;padding:0 !important;
+  background:#fff1f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8202a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/20px 20px no-repeat !important;border:2px solid #f0c5c8 !important;border-radius:9px !important;
+  color:transparent !important;font-size:0 !important;line-height:0 !important;overflow:hidden;transform:none !important}
+#musteriListesi .musteri-ok-h,.as-drawer-mini-sonuc-panel .musteri-ok-h{width:30px !important;height:30px !important;justify-self:end;align-self:center}
+.mh-ozet-satir--acilir .mh-ozet-satir-ok{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8202a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") !important}
+.mh-ozet-satir--acilir[aria-expanded="true"] .mh-ozet-satir-ok{background-color:#c8202a !important;border-color:#c8202a !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15l7-7 7 7'/%3E%3C/svg%3E") !important;transform:none !important}
+details > summary.okk-ozet{list-style:none;display:flex;align-items:center;gap:8px}
+details > summary.okk-ozet::-webkit-details-marker{display:none}
+details > summary.okk-ozet::after{content:"";flex:none;display:inline-block;width:24px;height:24px;box-sizing:border-box;margin-left:auto;
+  background:#fff1f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8202a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/15px 15px no-repeat;border:1.5px solid #f0c5c8;border-radius:7px;vertical-align:middle}
+details[open] > summary.okk-ozet::after{background-color:#c8202a;border-color:#c8202a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15l7-7 7 7'/%3E%3C/svg%3E")}

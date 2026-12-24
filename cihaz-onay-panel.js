@@ -1,4 +1,4 @@
-/* cihaz-onay-panel.js — TKP.24.12.26-10:28.1900
+/* cihaz-onay-panel.js — TKP.24.12.26-12:13.1902
    ONAY BEKLEYEN CİHAZLAR — yönetici (23.12.2026, Abdullah onayı — istisnasız cihaz onayı):
    • Kaynak: cihazOnaylari/{uid}/{cihazId} = {durum: bekliyor|onayli|reddedildi, cihazAdi, hesap, cihazTipi, istek}.
      Onay CİHAZ + HESAP içindir (bkz. auth.js cihazOnayKapisi).
@@ -75,7 +75,7 @@
     var bek = liste("bekliyor"), red = liste("reddedildi");
     var h = "";
     if(bek.length) h += "<div class='co-bb'>ONAY BEKLEYENLER <i>" + bek.length + "</i></div>" + bek.map(kartHtml).join("");
-    if(red.length) h += "<details class='co-red'><summary>🚫 Reddedilenler (" + red.length + ")</summary>" + red.map(function(o){
+    if(red.length) h += "<details class='co-red'><summary class='okk-ozet'>🚫 Reddedilenler (" + red.length + ")</summary>" + red.map(function(o){
       return "<div class='co-red-satir' data-uid='" + esc(o.uid) + "' data-id='" + esc(o.id) + "'><span><b>" + esc(o.k.cihazAdi || "Adsız cihaz") + "</b><small>" +
         esc(yoneticiMi(o.uid) ? "Ana hesap" : (o.k.hesap || "?")) + " · " + esc(o.k.cihazTipi || "") + "</small></span>" +
         "<button type='button' data-is='kaldir'>Kaldır</button></div>";
