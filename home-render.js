@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.24.12.26-10:36.1901
+  home-render.js — TKP.24.12.26-13:45.1905
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -110,17 +110,12 @@ function kartlariGuncelle(){
 
 // 23.12.2026 (Abdullah isteği): "Satıştan prim" = Ödenebilir Komisyon sayfasındaki Komisyon Kontrolü "PROGRAM" kutusu
 // (odenebilir-komisyon-render.js kontrolCiz ile AYNI hesap): ayın 1'inden Ay Sonu okuma tarihine kadar yapılan satışların
-// primi. Bu dönemin Ay Sonu tarihi yoksa bugüne kadar (eski davranışla aynı).
+// primi. 24.12.2026'dan beri Ay Sonu tarihi KULLANILMAZ: her zaman bugüne kadar (aşağıya bakın).
 function satistanPrimHesapla(ay){
   try{
+    // 24.12.2026 (Abdullah onayı): Ana Sayfa primi HER ZAMAN ayın 1'inden BUGÜNE kadar (Ay Sonu tarihi kesmez).
+    // Yalnız siparişler, her siparişin kendi kaydedilmiş kuruyla; Komisyon Kontrolü karşılaştırması kendi kesimiyle kalır.
     var simdi = new Date(), yil = simdi.getFullYear(), ayNo = simdi.getMonth() + 1, sonGun = simdi.getDate();
-    if(typeof KomisyonDonemData !== "undefined"){
-      var d = KomisyonDonemData.gecerliDonem();
-      if(d && d.donemAnahtari === KomisyonDonemData.donemAnahtariUret(ayNo, yil) && d.ikinci && d.ikinci.tarih){
-        var p = String(d.ikinci.tarih).split("-");
-        if(parseInt(p[0],10) === yil && parseInt(p[1],10) === ayNo && parseInt(p[2],10) > 0) sonGun = parseInt(p[2],10);
-      }
-    }
     if(typeof IsTakipData.aralikPrimi === "function") return IsTakipData.aralikPrimi(ayNo, yil, sonGun);
   }catch(e){}
   return ay ? ay.toplamPrim : 0;

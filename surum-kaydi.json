@@ -3,21 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.24.12.26-12:32.1904",
-    "timestamp": 1798104771213,
-    "dateTime": "24.12.2026 12:32",
-    "title": "Cari Kart: kalem tuşları kaldırıldı, sade 'Toplam N' yazısı, satır başı seçim kutusu",
-    "summary": "Fatura/Teslimat/Yetkili/Not panellerindeki kalem tuşları kaldırıldı (düzenleme yalnız Bilgi tuşundan). 'Toplam N' büyük etiket yerine başlık yanında zeminsiz küçük yazı. 'Seç / Aktif / Ana Yetkili' tuşları ve numaralar kaldırıldı; satır başında dokununca dolan seçim kutusu.",
+    "id": "TKP.24.12.26-13:45.1905",
+    "timestamp": 1798109106638,
+    "dateTime": "24.12.2026 13:45",
+    "title": "Ana Sayfa prim: her zaman ayın 1'inden bugüne kadar",
+    "summary": "Ana Sayfa 'Satıştan komisyon (prim)' kartı artık Ay Sonu tarihinde kesilmiyor; ayın 1'inden bugüne kadarki siparişlerin primini, her siparişin kendi kuruyla, anlık hesaplar. Komisyon Kontrolü karşılaştırması değişmedi.",
     "changedFiles": [
-      "cari-kart-render.js",
-      "cari-kart-style.css",
+      "home-render.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.24.12.26-12:32.1904",
-    "date": "24.12.2026 12:32",
+    "version": "TKP.24.12.26-13:45.1905",
+    "date": "24.12.2026 13:45",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.24.12.26-13:45.1905",
+      "timestamp": 1798109106638,
+      "dateTime": "24.12.2026 13:45",
+      "title": "Ana Sayfa prim: her zaman ayın 1'inden bugüne kadar",
+      "summary": "Ana Sayfa 'Satıştan komisyon (prim)' kartı artık Ay Sonu tarihinde kesilmiyor; ayın 1'inden bugüne kadarki siparişlerin primini, her siparişin kendi kuruyla, anlık hesaplar. Komisyon Kontrolü karşılaştırması değişmedi.",
+      "changedFiles": [
+        "home-render.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.24.12.26-12:32.1904",
       "timestamp": 1798104771213,
