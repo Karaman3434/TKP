@@ -3,21 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.24.12.26-18:50.1908",
-    "timestamp": 1798127427943,
-    "dateTime": "24.12.2026 18:50",
-    "title": "WhatsApp tablo görseli: üst etiket kesilmesi düzeltildi, üst/alt boşluk %50 fazla",
-    "summary": "iPhone'da WhatsApp PNG görselinde işlem etiketi (ör. SİPARİŞ) üstten yarım çıkıyordu; tuval sabitleme ve klonda yeniden ortalama kaldırıldı. Üst ve alt boşluk 8px'ten 12px'e çıkarıldı (müşterisiz ve Gönder sayfası görselleri).",
+    "id": "TKP.24.12.26-19:19.1909",
+    "timestamp": 1798129149223,
+    "dateTime": "24.12.2026 19:19",
+    "title": "Sepet 'HESAPLANAN ÜRÜNLER' etiketi; WhatsApp görselinde işlem + tarih/saat tek panel; boşluk 18px",
+    "summary": "Sepet'te ürünlerin üstünde Son İşlemler'deki ayraçla aynı 'HESAPLANAN ÜRÜNLER' etiketi. WhatsApp görselinde (müşterisiz ve Gönder sayfası) işlem etiketi ile tarih/saat mail görselindeki gibi tek panelde; müşterili görselde sabit 'FİYAT TEKLİFİ' yazısı yerine seçilen tür. Üst/alt boşluk 12px → 18px.",
     "changedFiles": [
       "cart-render.js",
+      "hareket-tablo.js",
       "send-render.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.24.12.26-18:50.1908",
-    "date": "24.12.2026 18:50",
+    "version": "TKP.24.12.26-19:19.1909",
+    "date": "24.12.2026 19:19",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.24.12.26-19:19.1909",
+      "timestamp": 1798129149223,
+      "dateTime": "24.12.2026 19:19",
+      "title": "Sepet 'HESAPLANAN ÜRÜNLER' etiketi; WhatsApp görselinde işlem + tarih/saat tek panel; boşluk 18px",
+      "summary": "Sepet'te ürünlerin üstünde Son İşlemler'deki ayraçla aynı 'HESAPLANAN ÜRÜNLER' etiketi. WhatsApp görselinde (müşterisiz ve Gönder sayfası) işlem etiketi ile tarih/saat mail görselindeki gibi tek panelde; müşterili görselde sabit 'FİYAT TEKLİFİ' yazısı yerine seçilen tür. Üst/alt boşluk 12px → 18px.",
+      "changedFiles": [
+        "cart-render.js",
+        "hareket-tablo.js",
+        "send-render.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.24.12.26-18:50.1908",
       "timestamp": 1798127427943,

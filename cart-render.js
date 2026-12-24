@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.24.12.26-18:50.1908
+  cart-render.js — TKP.24.12.26-19:19.1909
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -709,7 +709,8 @@ function sayfayiCiz(){
     // yok — sepet erişimi zaten "sepet" ana izniyle kontrol ediliyor.
     var hesaplananToplam = 0;
     hesaplananlar.forEach(function(u){ hesaplananToplam += hesapla(u).toplamEuro; });
-    grupYesilAlani.innerHTML = hesaplananlar.length === 0 ? "" : HareketTablo.grupHtml({
+    // 24.12.2026 (Abdullah onayı): Son İşlemler'deki "… EDİLEN ÜRÜNLER" ile aynı sade ayraç — "HESAPLANAN ÜRÜNLER" (lacivert).
+    grupYesilAlani.innerHTML = hesaplananlar.length === 0 ? "" : (HareketTablo.etiketAyracHtml ? HareketTablo.etiketAyracHtml("HESAPLANAN ÜRÜNLER", "#0c2f66", "rgba(12,47,102,.30)") : "") + HareketTablo.grupHtml({
       tip: secilenTip,
       urunler: hesaplananlar,
       hesapla: hesapla,
@@ -1372,6 +1373,8 @@ function musterisizTabloMesajiOlustur(){
 // görsel oluşturulduğu anda yerel cihaz saatinden üretilir.
 function musterisizIslemBaslikHtml(tip){
   if(!tip || !TipEtiket.uzun[tip]) return "";
+  // 24.12.2026 (Abdullah onayı): WhatsApp görselinde işlem etiketi + tarih/saat TEK panelde — mail görseli ve Son İşlemler ile aynı.
+  if(typeof HareketTablo !== "undefined" && HareketTablo.islemHareketHtml) return HareketTablo.islemHareketHtml(tip, new Date());
   var d = new Date();
   var tarih = d.toLocaleDateString("tr-TR", {day:"numeric", month:"long", year:"numeric"});
   var saat = ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2);
@@ -1554,10 +1557,10 @@ function musterisizTabloGonder(kanal, kopya){
       // (görsel yine çizgiden kesiliyordu) — artık "important" ile yazılır; üst/alt 8px, yanlar 4px (çerçeve kenara yapışmasın).
       if(kanal === "whatsapp"){
         alan.style.setProperty("box-sizing", "border-box", "important");
-        // 24.12.2026 (Abdullah isteği): üst/alt boşluk %50 fazla — 8px → 12px.
-        alan.style.setProperty("padding", "12px 4px", "important");
+        // 24.12.2026 (Abdullah isteği): üst/alt boşluk 8px → 12px → 18px (iki kez %50).
+        alan.style.setProperty("padding", "18px 4px", "important");
         alan.style.setProperty("height", "auto", "important");
-        gorselBoslukEsitle(alan, 12);
+        gorselBoslukEsitle(alan, 18);
       }
       function yakalamaBoslugunuGeriAl(){
         alan.style.removeProperty("padding"); alan.style.removeProperty("padding-top"); alan.style.removeProperty("padding-bottom"); alan.style.removeProperty("box-sizing"); alan.style.removeProperty("height");
