@@ -1,4 +1,4 @@
-/* sesli-siparis.js — TKP.14.12.26-00:13.1863 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.js — TKP.24.12.26-17:47.1906 (YENİ DOSYA, 13.12.2026)
   ============================================================
   SESLİ SİPARİŞ — CANLI (14.12.2026, Abdullah: "arama motoru gibi, söyledikçe eşleşsin; 1-2 harfte öneri;
   karışık söyleyeyim, gerekli yerleri tahmin etsin, doldursun").
@@ -1011,7 +1011,9 @@ var SesliSiparis = (function(){
     kapat();
     try{ if(typeof sayfayiCiz === "function") sayfayiCiz(); }catch(e){}
     var musteri = CustomerData.seciliyiOku();
-    if(tip && musteri && typeof kaydetGercekIslem === "function" && typeof oncekiOnizlemeKaydiniTasi === "function"){
+    // 24.12.2026: izinler ayrı — Kaydet izni yoksa doğrudan kaydetmez, Sepet'in kendi akışına bırakır (kaydetsiz önizleme).
+    var kaydetIzni = (typeof cartKaydetIzniVarMi !== "function") || cartKaydetIzniVarMi();
+    if(tip && musteri && kaydetIzni && typeof kaydetGercekIslem === "function" && typeof oncekiOnizlemeKaydiniTasi === "function"){
       secilenTip = tip; secilenTipBelli = true;
       try{ localStorage.setItem("weiconv2_onceden_secilen_tip", tip); }catch(e){}
       try{ if(typeof sayfayiCiz === "function") sayfayiCiz(); }catch(e){}

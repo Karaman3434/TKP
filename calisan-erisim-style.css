@@ -1,4 +1,4 @@
-/* calisan-erisim-style.css — TKP.24.12.26-12:13.1902 */
+/* calisan-erisim-style.css — TKP.24.12.26-17:47.1906 */
 .sayfa { padding: 4px 6px 16px; }
 
 .ce-kart {
@@ -264,3 +264,6 @@
 .cz-yk-metin b { display: block; font-size: 14px; color: #073b70; }
 .cz-yk-metin small { font-size: 10.5px; font-weight: 700; color: #8a8f98; }
 .cz-yk-rozet { margin-left: auto; background: #073b70; color: #fff; font-size: 10.5px; font-weight: 900; border-radius: 999px; padding: 3px 10px; }
+
+/* 24.12.2026 (Abdullah onayı): çöp kutusu oktan uzak + ince ayırıcı — aşağı oka basarken yanlışlıkla silme olmasın */
+.ce-devre-disi-btn{margin-left:18px;padding-left:14px;border-left:1.5px solid #d5dde8;border-radius:0}

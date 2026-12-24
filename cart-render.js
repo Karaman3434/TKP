@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.24.12.26-12:13.1902
+  cart-render.js — TKP.24.12.26-17:47.1906
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -89,11 +89,18 @@ function crIzinVarMi(anahtar){
   try{
     // 06.12.2026: Kaydet/Gönder ancak "İşlem kaydedebilsin" kayıt yetkisi de açıksa görünür —
     // yetki kapalıyken veritabanı kaydı zaten reddediyordu (düğme çalışmıyor gibi görünüyordu).
-    if(anahtar === "sepetGonder" && typeof sayfaIzniVarMi === "function" && !sayfaIzniVarMi("islemKaydet")) return false;
+    // 24.12.2026 (Abdullah onayı): "sepetGonder" artık yalnız ÖNİZLEME izni; Kaydet ayrı (cartKaydetIzniVarMi).
     return (typeof izinVarMi !== "function") || izinVarMi(anahtar);
   }
   catch(e){ return true; }
 }
+
+// 24.12.2026 (Abdullah onayı — "bütün sistemleri tek tek ayır"): Kaydet ve Önizleme AYRI izin.
+// Kaydet = "islemKaydet" (veritabanı da yalnız true'yu kabul eder). Önizleme = "sepetGonder" (varsayılan açık).
+function cartKaydetIzniVarMi(){
+  try{ return typeof sayfaIzniVarMi !== "function" || sayfaIzniVarMi("islemKaydet"); }catch(e){ return true; }
+}
+function cartOnizlemeIzniVarMi(){ return crIzinVarMi("sepetGonder"); }
 
 // KISALTMA — KESİN KURAL (19.10.2026, Abdullah onayı — "%20 büyüt" turu):
 // TIP_ETIKET_BELGE (belge-render.js) ile BİREBİR aynı kısaltmalar.
@@ -216,7 +223,7 @@ function urunuHesaplamayaGonder(idx){
 // hiç basılmaz (gonderButonu olarak izne göre render edilir), izin VARSA
 // ama sepet tamam değilse buton görünür ama pasif/tıklanamaz kalır.
 function cariBilgiOzetiHtml(musteri, gonderDisabledMi){
-  var izinVar = crIzinVarMi("sepetGonder");
+  var izinVar = cartOnizlemeIzniVarMi() || cartKaydetIzniVarMi();   // gizli hedef: Önizleme ve Kaydet tuşlarının durumu
   var esc = (typeof HareketTablo !== "undefined" && HareketTablo.htmlEsc) ? HareketTablo.htmlEsc : function(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
   // YENİ TASARIM (03.12.2026, Abdullah onayı): tek kaynak MusteriSeridi.kart (lacivert şerit). GEÇMİŞ tuşu kalktı
   // (artık üst bardaki İ/BİM tuşundan açılır); GÖNDER tuşu da görünmez — üst bardaki Gönder (ust-bar-eylem.js)
@@ -591,7 +598,7 @@ function sayfayiCiz(){
     // YUKARI TAŞINDI (01.11.2026): Gönder butonu artık cariBilgiAlani
     // içinde render edildiği için (musteri-serit ya da müşterisiz şerit),
     // etkin/pasif durumunun HTML üretilirken hazır olması gerekiyor.
-    var gonderVarMi = crIzinVarMi("sepetGonder");
+    var gonderVarMi = cartOnizlemeIzniVarMi();
     var tamamMi = CartData.tamamHesaplandiMi();
 
     if(liste.length === 0){
@@ -1286,6 +1293,16 @@ function oncekiOnizlemeKaydiniTasi(musteri, tip, devamFn){
 
 function kaydetTiklandi(niyet){
   if(!CartData.tamamHesaplandiMi()) return;
+  // 24.12.2026 (Abdullah onayı): izinler ayrı — Kaydet izni yoksa kayıt yok; Önizleme izni yoksa önizleme yok.
+  if(niyet === "kaydet" && !cartKaydetIzniVarMi()){ hataGoster("Kaydet izni yok. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kaydet · Önizleme · Gönder bölümünden açabilir."); return; }
+  if(niyet === "gonder" && !cartOnizlemeIzniVarMi()){ hataGoster("Önizleme izni yok. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kaydet · Önizleme · Gönder bölümünden açabilir."); return; }
+  // KAYIT ŞARTLI GÖNDERİM: Kaydet izni olmayan, müşteri seçili kullanıcı belgeyi KAYDETMEDEN önizler
+  // (müşterisiz önizleme); oradan WhatsApp / Mail kapalıdır (kanalIzniVarMi Kaydet'i şart koşar).
+  if(niyet === "gonder" && CustomerData.seciliyiOku() && !cartKaydetIzniVarMi()){
+    if(musterisizOnizlemeAcikMi()) musterisizGonderPenceresiAc();
+    else islemTuruSorVeDevamEt(null, function(){ musterisizOnizlemeAc(); });
+    return;
+  }
   // 09.12.2026 (Abdullah onayı — "yeni rota"): müşterisizde üst bar tuşu önce ÖNİZLEME (işlem türü sorulur, belge
   // önizlemesi açılır), önizleme açıkken GÖNDER (yalnız WhatsApp / Mail penceresi).
   if(niyet === "gonder" && !CustomerData.seciliyiOku()){
@@ -1423,6 +1440,12 @@ function musterisizOnizlemeAc(){
   }catch(e){ hataGoster("Önizleme açılamadı: " + e.message); }
 }
 function musterisizGonderPenceresiAc(){
+  // 24.12.2026 (kayıt şartlı gönderim): hiçbir kanal izinli değilse pencere açılmaz, neden söylenir.
+  if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi("whatsapp") && !kanalIzniVarMi("mail")){
+    hataGoster((typeof sayfaIzniVarMi === "function" && !sayfaIzniVarMi("islemKaydet"))
+      ? "Gönderim için Kaydet izni gerekli. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kaydet · Önizleme · Gönder bölümünden açabilir."
+      : "WhatsApp ve Mail ile gönderim bu kullanıcı için kapalı.");
+    return; }
   if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
   // 09.12.2026: işlem türü Önizleme'de seçildi — Gönder yalnız WhatsApp / Mail sorar.
   GonderSecim.ac({tip: TipEtiket.uzun[musterisizWhatsappTip] ? musterisizWhatsappTip : "teklif",

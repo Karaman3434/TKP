@@ -1,5 +1,5 @@
 /*
-  ust-bar-davranis.js — TKP.12.12.26-21:03.1853 (YENİDEN YAZILDI, 11.11.2026; B2 üst bar 05.12.2026)
+  ust-bar-davranis.js — TKP.24.12.26-17:47.1906 (YENİDEN YAZILDI, 11.11.2026; B2 üst bar 05.12.2026)
   ===========================================================================
   GERİ (‹) ve KAPAT (✕) için TEK, ORTAK davranış — TÜM sayfalarda aynı (Abdullah'ın
   11.11.2026 isteği + 3 onay: Kapat boşken Ana Sayfa / sistem Geri = ‹ / Geri geldiğin yol).
@@ -422,7 +422,7 @@
       }
       if((window.location.pathname.split("/").pop() || "index.html") !== "home.html"){
         var eylemScript=document.createElement("script");
-        eylemScript.src="ust-bar-eylem.js?v=TKP.10.12.26-00:38.1805";
+        eylemScript.src="ust-bar-eylem.js?v=TKP.24.12.26-17:47.1906";
         document.body.appendChild(eylemScript);
       }
       duzenle(bar);

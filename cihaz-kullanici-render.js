@@ -1,5 +1,5 @@
 /*
-  cihaz-kullanici-render.js — VERSİYON: TKP.24.12.26-12:13.1902
+  cihaz-kullanici-render.js — VERSİYON: TKP.24.12.26-17:47.1906
   ============================================================
   "Cihazlar ve Kullanıcılar" sayfasının TEK render dosyası — eski
   cihazlar-render.js (cihaz listesi/engelleme) ve calisan-erisim-render.js
@@ -872,8 +872,18 @@ function czManuelGrupAdKaydetTiklandi(){
 var IZIN_TANIMLARI = [
   { grup: "Satış İşlemleri", sayfalar: [
     { anahtar: "hesapla", etiket: "🧮 Hızlı Hesapla (Ürün Bul / Hesapla sayfasını açar)" },
-    { anahtar: "sepet", etiket: "🛒 Ürün Bul / Hesapla / Sepet (birleşik sayfa)" },
-    { anahtar: "gonder", etiket: "📤 Gönder" }
+    { anahtar: "sepet", etiket: "🛒 Ürün Bul / Hesapla / Sepet (birleşik sayfa)" }
+  ]},
+  // 24.12.2026 (Abdullah onayı — "bütün sistemleri tek tek ayır"): Kaydet, Önizleme, WhatsApp, Mail AYRI AYRI.
+  // KAYIT ŞARTLI GÖNDERİM: WhatsApp / Mail ancak Kaydet de açıksa çalışır (müşteriye giden her belge kayıtlı).
+  // Anahtarlar eskisiyle aynı (mevcut izinler korunur): islemKaydet (veritabanı yazma, varsayılan KAPALI),
+  // sepetGonder (= Önizleme, varsayılan açık), whatsappGonder / mailGonder (varsayılan açık).
+  // Eski "gonder" (Gönder sayfası) anahtarı kaydederken Kaydet'e eşitlenir (ceKartIzinleriniOku).
+  { grup: "📤 Kaydet · Önizleme · Gönder", sayfalar: [
+    { anahtar: "islemKaydet", varsayilanAcik: false, etiket: "💾 Kaydet — teklif / proforma / sipariş / numune kaydedebilsin" },
+    { anahtar: "sepetGonder", varsayilanAcik: true, etiket: "👁 Önizleme — belge önizlemesini görebilsin" },
+    { anahtar: "whatsappGonder", varsayilanAcik: true, etiket: "🟢 WhatsApp ile gönderebilsin (Kaydet açıksa)" },
+    { anahtar: "mailGonder", varsayilanAcik: true, etiket: "✉️ Mail ile gönderebilsin (Kaydet açıksa)" }
   ]},
   { grup: "🛒 Sayfası İçin İnce Ayar", varsayilanAcik: true, sayfalar: [
     { anahtar: "sepetAramaGoster", etiket: "🔍 Arama kutusu ve ürün listesini görebilsin" },
@@ -883,7 +893,6 @@ var IZIN_TANIMLARI = [
     { anahtar: "sepetKatalogAc", etiket: "📖 Ürün penceresinde \"Katalog\" ile PDF katalog sayfasını açabilsin" },
     // EKLENDİ (07.12.2026, Abdullah onayı): ürüne dokununca açılan pencerede TDS (teknik veri belgesi)
     { anahtar: "sepetTdsAc", etiket: "📄 Ürün penceresinde \"TDS\" ile teknik veri belgesini açabilsin" },
-    { anahtar: "sepetGonder", etiket: "✓ Kaydet / 📋 Formu Görüntüle yapabilsin" },
     // EKLENDİ (22.10.2026, Abdullah'ın isteğiyle) — "Hit Ürünler", "Yeni
     // Ürün Ekle" ve bu sayfadaki "Beklet" düğmesi ayrı ayrı kısıtlanabilsin.
     { anahtar: "sepetHitGoster", etiket: "🔥 \"HİT\" — Hit Ürünler listesini açabilsin" },
@@ -893,10 +902,6 @@ var IZIN_TANIMLARI = [
   // EKLENDİ (07.12.2026, Abdullah: "WhatsApp ve mail gönder özelliklerini açıp kapatabilmeliyim"):
   // kanal bazında gönderim izni. Varsayılan AÇIK (eski davranış); kapatılınca o kanalın tuşları gizlenir,
   // gönderim fonksiyonları da reddeder (ortak-yardimci.js kanalIzniVarMi).
-  { grup: "📨 Gönderim Kanalları", varsayilanAcik: true, sayfalar: [
-    { anahtar: "whatsappGonder", etiket: "🟢 WhatsApp ile gönderebilsin (Gönder sayfası ve müşterisiz hızlı gönder)" },
-    { anahtar: "mailGonder", etiket: "✉️ Mail ile gönderebilsin (yeni mail ve zincir mail cevapla)" }
-  ]},
   // EKLENDİ (07.12.2026, Abdullah onayı — tek Gönder penceresi): Gönder'de "ne gönderilsin?" seçenekleri.
   // Varsayılan AÇIK; kapalı olan seçenek kullanıcının Gönder penceresinde hiç görünmez (bkz. gonder-secim.js).
   { grup: "📦 Gönderilecek Belge Türleri", varsayilanAcik: true, sayfalar: [
@@ -909,7 +914,6 @@ var IZIN_TANIMLARI = [
   // kısıtlı hesabın veritabanına YAZMA yetkileri. Varsayılan KAPALI; açılmadıkça
   // database.rules.json yazmayı reddeder (arsiv + gunlukKodSayaci / musteriler).
   { grup: "✍️ Kayıt Yetkileri", yetki: true, sayfalar: [
-    { anahtar: "islemKaydet", etiket: "💾 Teklif / proforma / sipariş / numune kaydedebilsin (Gönder ve Kaydet)" },
     { anahtar: "musteriKaydet", etiket: "👤 Müşteri ekleyebilsin, düzenleyebilsin ve temas girebilsin" }
   ]},
   { grup: "Müşteri", sayfalar: [
@@ -1017,7 +1021,8 @@ function ceKullaniciOlustur(kullaniciAdiGirilen, sifre, cb){
 function ceGrupHtml(uid, izinler, aktifMi){
   return IZIN_TANIMLARI.map(function(grup, grupIdx){
     var satirlar = grup.sayfalar.map(function(sayfa){
-      var isaretli = grup.varsayilanAcik ? (izinler[sayfa.anahtar] !== false) : (izinler[sayfa.anahtar] === true);
+      var vAcik = (sayfa.varsayilanAcik !== undefined) ? sayfa.varsayilanAcik : grup.varsayilanAcik;   // 24.12.2026: satır bazında
+      var isaretli = vAcik ? (izinler[sayfa.anahtar] !== false) : (izinler[sayfa.anahtar] === true);
       return '<label class="ce-grup-satir">' +
         '<span>' + sayfa.etiket + '</span>' +
         '<input type="checkbox" data-anahtar="' + sayfa.anahtar + '" ' + (isaretli ? "checked" : "") + (aktifMi ? "" : " disabled") + '>' +
@@ -1370,6 +1375,8 @@ function ceListeyiCiz(tumKullanicilar){
       kart.querySelectorAll('.ce-izin-alan input[type="checkbox"][data-anahtar]').forEach(function(kutu){
         harita[kutu.getAttribute("data-anahtar")] = kutu.checked;
       });
+      // 24.12.2026: "Gönder" sayfası (send.html) ve mesaj şablonları eski "gonder" anahtarına bakar — Kaydet ile aynı.
+      if("islemKaydet" in harita) harita.gonder = harita.islemKaydet === true;
       return harita;
     }
     kart.querySelectorAll('.ce-izin-alan input[type="checkbox"][data-anahtar]').forEach(function(kutu){
