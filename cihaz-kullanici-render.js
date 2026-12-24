@@ -1,5 +1,5 @@
 /*
-  cihaz-kullanici-render.js — VERSİYON: TKP.24.12.26-17:47.1906
+  cihaz-kullanici-render.js — VERSİYON: TKP.24.12.26-18:16.1907
   ============================================================
   "Cihazlar ve Kullanıcılar" sayfasının TEK render dosyası — eski
   cihazlar-render.js (cihaz listesi/engelleme) ve calisan-erisim-render.js
@@ -874,16 +874,20 @@ var IZIN_TANIMLARI = [
     { anahtar: "hesapla", etiket: "🧮 Hızlı Hesapla (Ürün Bul / Hesapla sayfasını açar)" },
     { anahtar: "sepet", etiket: "🛒 Ürün Bul / Hesapla / Sepet (birleşik sayfa)" }
   ]},
-  // 24.12.2026 (Abdullah onayı — "bütün sistemleri tek tek ayır"): Kaydet, Önizleme, WhatsApp, Mail AYRI AYRI.
-  // KAYIT ŞARTLI GÖNDERİM: WhatsApp / Mail ancak Kaydet de açıksa çalışır (müşteriye giden her belge kayıtlı).
-  // Anahtarlar eskisiyle aynı (mevcut izinler korunur): islemKaydet (veritabanı yazma, varsayılan KAPALI),
-  // sepetGonder (= Önizleme, varsayılan açık), whatsappGonder / mailGonder (varsayılan açık).
-  // Eski "gonder" (Gönder sayfası) anahtarı kaydederken Kaydet'e eşitlenir (ceKartIzinleriniOku).
-  { grup: "📤 Kaydet · Önizleme · Gönder", sayfalar: [
-    { anahtar: "islemKaydet", varsayilanAcik: false, etiket: "💾 Kaydet — teklif / proforma / sipariş / numune kaydedebilsin" },
+  // 24.12.2026 (Abdullah onayı, 2. tur — "kullanıcılar hiçbir şekilde kayıt yapmasın, sadece gönderim"):
+  // Önizleme ve Gönderim KAYDA BAĞLI DEĞİL; her biri ayrı izin (varsayılan açık). Kayıt yapanlar aşağıda
+  // "Kayıt Yetkileri" grubunda (varsayılan KAPALI). Kaydet izni olmayan kullanıcı belgeyi KAYDETMEDEN önizler
+  // ve izinli kanaldan gönderir (arşive düşmez).
+  { grup: "📤 Önizleme ve Gönderim", sayfalar: [
     { anahtar: "sepetGonder", varsayilanAcik: true, etiket: "👁 Önizleme — belge önizlemesini görebilsin" },
-    { anahtar: "whatsappGonder", varsayilanAcik: true, etiket: "🟢 WhatsApp ile gönderebilsin (Kaydet açıksa)" },
-    { anahtar: "mailGonder", varsayilanAcik: true, etiket: "✉️ Mail ile gönderebilsin (Kaydet açıksa)" }
+    { anahtar: "whatsappGonder", varsayilanAcik: true, etiket: "🟢 WhatsApp ile gönderebilsin" },
+    { anahtar: "mailGonder", varsayilanAcik: true, etiket: "✉️ Mail ile gönderebilsin" }
+  ]},
+  // SİSTEME KAYIT — hepsi varsayılan KAPALI (veritabanı kuralları da yalnız true'yu kabul eder).
+  { grup: "✍️ Kayıt Yetkileri (sisteme kayıt)", yetki: true, sayfalar: [
+    { anahtar: "islemKaydet", etiket: "💾 Kaydet — teklif / proforma / sipariş / numune kaydedebilsin" },
+    { anahtar: "musteriKaydet", etiket: "👤 Müşteri ekleyebilsin, düzenleyebilsin ve temas girebilsin" },
+    { anahtar: "sepetYeniUrunGoster", etiket: "➕ Ekstra ürün ekleyebilsin, düzenleyebilsin, silebilsin" }
   ]},
   { grup: "🛒 Sayfası İçin İnce Ayar", varsayilanAcik: true, sayfalar: [
     { anahtar: "sepetAramaGoster", etiket: "🔍 Arama kutusu ve ürün listesini görebilsin" },
@@ -896,7 +900,6 @@ var IZIN_TANIMLARI = [
     // EKLENDİ (22.10.2026, Abdullah'ın isteğiyle) — "Hit Ürünler", "Yeni
     // Ürün Ekle" ve bu sayfadaki "Beklet" düğmesi ayrı ayrı kısıtlanabilsin.
     { anahtar: "sepetHitGoster", etiket: "🔥 \"HİT\" — Hit Ürünler listesini açabilsin" },
-    { anahtar: "sepetYeniUrunGoster", etiket: "➕ \"EKSTRA\" — Ekstra ürün ekleyebilsin, düzenleyebilsin, silebilsin" },
     { anahtar: "sepetBekletGoster", etiket: "📥 Bu sayfada \"Beklet\" düğmesini görebilsin" }
   ]},
   // EKLENDİ (07.12.2026, Abdullah: "WhatsApp ve mail gönder özelliklerini açıp kapatabilmeliyim"):
@@ -913,9 +916,6 @@ var IZIN_TANIMLARI = [
   // EKLENDİ (06.12.2026, Abdullah: "kısıtla ve aç seçeneği olsun, panelden karar veririm"):
   // kısıtlı hesabın veritabanına YAZMA yetkileri. Varsayılan KAPALI; açılmadıkça
   // database.rules.json yazmayı reddeder (arsiv + gunlukKodSayaci / musteriler).
-  { grup: "✍️ Kayıt Yetkileri", yetki: true, sayfalar: [
-    { anahtar: "musteriKaydet", etiket: "👤 Müşteri ekleyebilsin, düzenleyebilsin ve temas girebilsin" }
-  ]},
   { grup: "Müşteri", sayfalar: [
     { anahtar: "musteriBul", etiket: "🔍 Müşteri Bul" },
     { anahtar: "islemGecmisi", etiket: "🕐 İşlem Geçmişi" }

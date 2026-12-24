@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.24.12.26-17:47.1906
+// menu-cekmece.js — TKP.24.12.26-18:16.1907
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.24.12.26-17:47.1906";
+  var D = "TKP.24.12.26-18:16.1907";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -1094,7 +1094,7 @@ function altMenuAc(anahtar, tetikleyiciEl){
     var listeEl = document.getElementById("asDrawerAltMenuListe");
     listeEl.innerHTML = tanim.ogeler.filter(function(o){
       // izin = sayfa/kayıt anahtar(lar)ı (true gerekir); ince = sayfa içi ince ayar (kapalı değilse açık)
-      return (!o.izin || mcIzinliMi([].concat(o.izin))) && (!o.ince || window.izinVarMi(o.ince));
+      return (!o.izin || mcIzinliMi([].concat(o.izin))) && (!o.ince || (o.ince === "sepetYeniUrunGoster" ? window.sayfaIzniVarMi(o.ince) : window.izinVarMi(o.ince)));   // 24.12.2026: ekstra ürün = kayıt yetkisi
     }).map(function(o){
       return "<a class='mm-pop-oge" + (o.sinif ? " " + o.sinif : "") + "' href='" + o.href + "'>"
         + "<span class='mm-pop-ikon' aria-hidden='true'>" + o.ikon + "</span>"

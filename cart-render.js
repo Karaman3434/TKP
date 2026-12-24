@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.24.12.26-17:47.1906
+  cart-render.js — TKP.24.12.26-18:16.1907
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1294,10 +1294,10 @@ function oncekiOnizlemeKaydiniTasi(musteri, tip, devamFn){
 function kaydetTiklandi(niyet){
   if(!CartData.tamamHesaplandiMi()) return;
   // 24.12.2026 (Abdullah onayı): izinler ayrı — Kaydet izni yoksa kayıt yok; Önizleme izni yoksa önizleme yok.
-  if(niyet === "kaydet" && !cartKaydetIzniVarMi()){ hataGoster("Kaydet izni yok. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kaydet · Önizleme · Gönder bölümünden açabilir."); return; }
-  if(niyet === "gonder" && !cartOnizlemeIzniVarMi()){ hataGoster("Önizleme izni yok. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kaydet · Önizleme · Gönder bölümünden açabilir."); return; }
-  // KAYIT ŞARTLI GÖNDERİM: Kaydet izni olmayan, müşteri seçili kullanıcı belgeyi KAYDETMEDEN önizler
-  // (müşterisiz önizleme); oradan WhatsApp / Mail kapalıdır (kanalIzniVarMi Kaydet'i şart koşar).
+  if(niyet === "kaydet" && !cartKaydetIzniVarMi()){ hataGoster("Kaydet izni yok. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kayıt Yetkileri bölümünden açabilir."); return; }
+  if(niyet === "gonder" && !cartOnizlemeIzniVarMi()){ hataGoster("Önizleme izni yok. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Önizleme ve Gönderim bölümünden açabilir."); return; }
+  // Kaydet izni olmayan, müşteri seçili kullanıcı belgeyi KAYDETMEDEN önizler (müşterisiz önizleme) ve
+  // izinli kanaldan (WhatsApp / Mail ayrı izin) gönderir — arşive düşmez (24.12.2026, 2. tur).
   if(niyet === "gonder" && CustomerData.seciliyiOku() && !cartKaydetIzniVarMi()){
     if(musterisizOnizlemeAcikMi()) musterisizGonderPenceresiAc();
     else islemTuruSorVeDevamEt(null, function(){ musterisizOnizlemeAc(); });
@@ -1440,11 +1440,9 @@ function musterisizOnizlemeAc(){
   }catch(e){ hataGoster("Önizleme açılamadı: " + e.message); }
 }
 function musterisizGonderPenceresiAc(){
-  // 24.12.2026 (kayıt şartlı gönderim): hiçbir kanal izinli değilse pencere açılmaz, neden söylenir.
+  // 24.12.2026: hiçbir kanal (WhatsApp / Mail) izinli değilse pencere açılmaz, neden söylenir.
   if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi("whatsapp") && !kanalIzniVarMi("mail")){
-    hataGoster((typeof sayfaIzniVarMi === "function" && !sayfaIzniVarMi("islemKaydet"))
-      ? "Gönderim için Kaydet izni gerekli. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kaydet · Önizleme · Gönder bölümünden açabilir."
-      : "WhatsApp ve Mail ile gönderim bu kullanıcı için kapalı.");
+    hataGoster("WhatsApp ve Mail ile gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Önizleme ve Gönderim bölümünden açabilir.");
     return; }
   if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
   // 09.12.2026: işlem türü Önizleme'de seçildi — Gönder yalnız WhatsApp / Mail sorar.

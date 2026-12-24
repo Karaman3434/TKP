@@ -3,25 +3,43 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.24.12.26-17:47.1906",
-    "timestamp": 1798123668511,
-    "dateTime": "24.12.2026 17:47",
-    "title": "Kullanıcı izinleri: Kaydet, Önizleme, WhatsApp, Mail ayrı ayrı; kayıt şartlı gönderim",
-    "summary": "Yönetici panelinde 'Kaydet · Önizleme · Gönder' grubu: dört ayrı izin. WhatsApp/Mail ancak Kaydet izni açıksa çalışır; Kaydet izni olmayan kullanıcı belgeyi kaydetmeden önizler. Mevcut izinler korunur. Kullanıcı kartında çöp kutusu oktan ayrıldı.",
+    "id": "TKP.24.12.26-18:16.1907",
+    "timestamp": 1798125383095,
+    "dateTime": "24.12.2026 18:16",
+    "title": "İzinler: Önizleme ve Gönderim kayda bağlı değil; tüm kayıt yetkileri tek grupta",
+    "summary": "Yönetici panelinde 'Önizleme ve Gönderim' (Önizleme, WhatsApp, Mail — ayrı ayrı) ve 'Kayıt Yetkileri' (Kaydet, Müşteri, Ekstra ürün — varsayılan kapalı). Kaydet izni olmayan kullanıcı belgeyi kaydetmeden önizler ve izinli kanaldan gönderir. Ekstra ürün izni artık açıkça verilmedikçe kapalı (veritabanı kuralı dahil).",
     "changedFiles": [
-      "calisan-erisim-style.css",
       "cart-render.js",
       "cihaz-kullanici-render.js",
+      "database.rules.json",
+      "gonder-secim.js",
+      "menu-cekmece.js",
       "ortak-yardimci.js",
-      "sesli-siparis.js",
-      "ust-bar-eylem.js",
+      "urun-arama.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.24.12.26-17:47.1906",
-    "date": "24.12.2026 17:47",
+    "version": "TKP.24.12.26-18:16.1907",
+    "date": "24.12.2026 18:16",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.24.12.26-18:16.1907",
+      "timestamp": 1798125383095,
+      "dateTime": "24.12.2026 18:16",
+      "title": "İzinler: Önizleme ve Gönderim kayda bağlı değil; tüm kayıt yetkileri tek grupta",
+      "summary": "Yönetici panelinde 'Önizleme ve Gönderim' (Önizleme, WhatsApp, Mail — ayrı ayrı) ve 'Kayıt Yetkileri' (Kaydet, Müşteri, Ekstra ürün — varsayılan kapalı). Kaydet izni olmayan kullanıcı belgeyi kaydetmeden önizler ve izinli kanaldan gönderir. Ekstra ürün izni artık açıkça verilmedikçe kapalı (veritabanı kuralı dahil).",
+      "changedFiles": [
+        "cart-render.js",
+        "cihaz-kullanici-render.js",
+        "database.rules.json",
+        "gonder-secim.js",
+        "menu-cekmece.js",
+        "ortak-yardimci.js",
+        "urun-arama.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.24.12.26-17:47.1906",
       "timestamp": 1798123668511,
