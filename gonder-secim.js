@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.24.12.26-12:13.1902
+  gonder-secim.js — TKP.24.12.26-18:16.1907
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -162,7 +162,7 @@ var GonderSecim = (function(){
     o = o || {};
     var s = secenekler();
     if(!s.belgeler.length){
-      uyar("Gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kaydet · Önizleme · Gönder ve Gönderilecek Belge Türleri bölümlerinden açabilir.");
+      uyar("Gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Önizleme ve Gönderim ve Gönderilecek Belge Türleri bölümlerinden açabilir.");
       return;
     }
     kapat(); stilEkle();

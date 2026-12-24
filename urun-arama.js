@@ -1,5 +1,5 @@
 /*
-  urun-arama.js — TKP.12.12.26-20:36.1851
+  urun-arama.js — TKP.24.12.26-18:16.1907
   GÜNCELLEME (04.11.2026, Abdullah onayı): arama bölümü ikiye bölündü; müşteri paneli
   arama kutusu ile sonuç listesi arasında (uaIzinleriUygula iki bölümü birden gizler).
   GÜNCELLEME (27.10.2026, Abdullah onayı — mini arama özelliği): aşağıdaki
@@ -73,7 +73,8 @@ function uaIzinleriUygula(){
     var ugKap = document.getElementById("uaUrunGrup");
     if(ugKap) ugKap.hidden = !aramaIzniVar;
     UA_HIT_IZIN_VAR = uaIzinVarMi("sepetHitGoster");
-    UA_YENI_IZIN_VAR = uaIzinVarMi("sepetYeniUrunGoster");
+    // 24.12.2026: ekstra ürün bir KAYIT yetkisi — yalnız açıkça verilmişse (true) açık.
+    UA_YENI_IZIN_VAR = (typeof sayfaIzniVarMi !== "function") || sayfaIzniVarMi("sepetYeniUrunGoster");
     uaAramaSatiriDurumunuGuncelle(document.activeElement === document.getElementById("searchInput"));
   }catch(e){ hataGoster("Arama izinleri uygulanamadı: " + e.message); }
 }

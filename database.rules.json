@@ -87,7 +87,7 @@
     },
     "ekstraUrunler": {
       ".read": "auth != null",
-      ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || (root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('sepet').val() === true && root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('sepetYeniUrunGoster').val() !== false))"
+      ".write": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || (root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('sepet').val() === true && root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('sepetYeniUrunGoster').val() === true))"
     },
     "cihazlar": {
       ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
