@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.23.12.26-11:48.1881
+  home-render.js — TKP.24.12.26-10:36.1901
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -49,6 +49,22 @@ function satisRakamlariniSigdir(){
 }
 // 22.12.2026: yeşil kartlardaki tutarlar (ödenebilir / ay primi) dar ekranda kutuya sığana kadar küçülür.
 function kartDegerleriniSigdir(){
+  // 24.12.2026 (Abdullah): yeşil kart etiketleri tek satır ve iki kartta AYNI boy — en dar sığan boy ikisine de uygulanır.
+  try{
+    var etk = Array.prototype.slice.call(document.querySelectorAll("main.as-sayfa .as-kart-satir .as-kart-etiket--iki"));
+    etk.forEach(function(e){ e.style.removeProperty("font-size"); });
+    var oran = 1, taban = 0;
+    etk.forEach(function(e){
+      var k = e.closest(".as-kart"), s = e.querySelector("span");
+      if(!k || !s || !k.offsetWidth) return;
+      var ks = getComputedStyle(k), yer = k.clientWidth - parseFloat(ks.paddingLeft) - parseFloat(ks.paddingRight);
+      var c = s.cloneNode(true); c.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;display:inline-block"; e.appendChild(c);
+      var gen = c.getBoundingClientRect().width; c.remove();
+      taban = taban || parseFloat(getComputedStyle(e).fontSize) || 12;
+      if(gen > yer && yer > 0) oran = Math.min(oran, yer / gen);
+    });
+    if(taban && oran < 1){ var b = Math.floor(taban * oran * 0.97 * 10) / 10; etk.forEach(function(e){ e.style.setProperty("font-size", b + "px", "important"); }); }
+  }catch(e){}
   try{
     Array.prototype.forEach.call(document.querySelectorAll("main.as-sayfa .as-kart-deger"), function(el){
       el.style.fontSize = "";

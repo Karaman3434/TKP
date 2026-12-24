@@ -3,22 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.24.12.26-10:28.1900",
-    "timestamp": 1798097326076,
-    "dateTime": "24.12.2026 10:28",
-    "title": "Kullanıcılar › Ana hesapla giren cihazlar",
-    "summary": "Yönetici yalnız Samsung S22. Cihazlar ve Kullanıcılar › Kullanıcılar'ın üstünde 'Ana hesapla giren cihazlar' kartı: ana hesapla girişi onaylı cihazlar (S22 hariç), Kullanıcı etiketi, TEL/TAB kutucuğu, cihaz türü, son giriş, Onayı Kaldır. Onay kartlarında 'Yönetici hesabı' yerine 'Ana hesap'.",
+    "id": "TKP.24.12.26-10:36.1901",
+    "timestamp": 1798097790767,
+    "dateTime": "24.12.2026 10:36",
+    "title": "Ana Sayfa: Satıştan komisyon (prim)",
+    "summary": "Ana Sayfa yeşil kart etiketi 'Satıştan prim' → 'Satıştan komisyon (prim)'. İki kartın etiketi tek satır ve aynı boyda (en uzun etiketin sığdığı ortak boya küçülür); rakamlar aynı hizada.",
     "changedFiles": [
-      ".github/scripts/cihaz-onay-gecis.py",
-      "auth.js",
-      "cihaz-onay-panel.js",
-      "cihaz-onay-style.css"
+      "home-b-tasarim.css",
+      "home.html"
     ],
-    "version": "TKP.24.12.26-10:28.1900",
-    "date": "24.12.2026 10:28",
+    "version": "TKP.24.12.26-10:36.1901",
+    "date": "24.12.2026 10:36",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.24.12.26-10:36.1901",
+      "timestamp": 1798097790767,
+      "dateTime": "24.12.2026 10:36",
+      "title": "Ana Sayfa: Satıştan komisyon (prim)",
+      "summary": "Ana Sayfa yeşil kart etiketi 'Satıştan prim' → 'Satıştan komisyon (prim)'. İki kartın etiketi tek satır ve aynı boyda (en uzun etiketin sığdığı ortak boya küçülür); rakamlar aynı hizada.",
+      "changedFiles": [
+        "home-b-tasarim.css",
+        "home.html"
+      ]
+    },
     {
       "id": "TKP.24.12.26-10:28.1900",
       "timestamp": 1798097326076,
