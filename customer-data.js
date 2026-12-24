@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.24.12.26-12:13.1902
+  customer-data.js — TKP.24.12.26-12:26.1903
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -114,9 +114,18 @@ var CustomerData = (function(){
   // Birden fazla adres "\n\n" ile tek metinde birleşir; hareket-tablo.js her parçayı ayrı satır basar.
   // adresSecimi yoksa (eski akış / Cari Kart seçim modu) eski kural: fatura → seçili ya da ilk; teslimat → seçili ya da ilk, -1 = yok.
   var AYNI_ISARET = "=AYNI=";
+  // FATURA LİSTESİ (24.12.2026 düzeltme — Abdullah: "cari kartta fatura adresi olan müşterinin adresi önizlemede çıkmıyor"):
+  // ayrı fatura adresi kaydı yoksa Cari Kart'taki gibi eski Açık Adres alanı tek fatura adresi sayılır.
+  // Müşteri İşlemleri ve seciliAdresleriCoz AYNI listeyi kullanır (indeksler tutarlı kalır).
+  function faturaListesi(musteri){
+    musteri = musteri || {};
+    var l = (musteri.faturaAdresleri || []).filter(function(a){ return a && a.adres && String(a.adres).trim(); });
+    if(!l.length && musteri.acikAdres && String(musteri.acikAdres).trim()) return [{etiket: "Fatura Adresi", adres: String(musteri.acikAdres).trim()}];
+    return musteri.faturaAdresleri && musteri.faturaAdresleri.length && l.length ? musteri.faturaAdresleri : l;
+  }
   function seciliAdresleriCoz(musteri, secim){
     musteri = musteri || {}; secim = secim || {};
-    var fl = musteri.faturaAdresleri || [], tl = musteri.teslimatAdresleri || [], r = {};
+    var fl = faturaListesi(musteri), tl = musteri.teslimatAdresleri || [], r = {};
     function birlestir(liste, idx, etiket){
       var parca = [];
       (idx || []).forEach(function(i){ var a = liste[i]; if(a && a.adres && String(a.adres).trim() && parca.indexOf(String(a.adres).trim()) < 0) parca.push(String(a.adres).trim()); });
@@ -1180,7 +1189,7 @@ var CustomerData = (function(){
     secimiKaldir: secimiKaldir,
     seciliyiOku: seciliyiOku,
     seciliYetkilileriCoz: seciliYetkilileriCoz,
-    seciliAdresleriCoz: seciliAdresleriCoz, adresMetniOku: adresMetniOku, AYNI_ISARET: AYNI_ISARET,
+    seciliAdresleriCoz: seciliAdresleriCoz, faturaListesi: faturaListesi, adresMetniOku: adresMetniOku, AYNI_ISARET: AYNI_ISARET,
     uzunluk: function(){ return liste.length; },
     ilKodlariListele: ilKodlariListele,
     ilListesiGetir: ilListesiGetir,

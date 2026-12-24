@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.24.12.26-12:13.1902 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.24.12.26-12:26.1903 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -341,7 +341,8 @@ var MusteriPencere = (function(){
   function islemAc(musteriGelen, tipSecilince, secenek){
     secenek = secenek || {};
     var m = tamMusteri(musteriGelen);
-    var fat = m.faturaAdresleri || [];
+    // 24.12.2026 düzeltme: ayrı fatura adresi yoksa Açık Adres (Cari Kart ile aynı kural — CustomerData.faturaListesi).
+    var fat = (typeof CustomerData !== "undefined" && CustomerData.faturaListesi) ? CustomerData.faturaListesi(m) : (m.faturaAdresleri || []);
     var tes = m.teslimatAdresleri || [];
     var yet = m.iletisimler || [];
     // 24.12.2026 (Abdullah onayı): fatura ve teslimat da yetkili gibi ÇOKLU seçilir ve BOŞ bırakılabilir;
