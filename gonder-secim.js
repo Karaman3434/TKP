@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.10.12.26-13:52.1815
+  gonder-secim.js — TKP.24.12.26-10:10.1899
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -33,6 +33,16 @@
   tablosu (PNG), altında "📎 Fotoğraf / PDF ekle" (galeri, kamera, dosyalar; çoklu seçim). Eklenenler ✕ ile
   çıkarılır, secim.ekler (File dizisi) olarak sayfaya verilir. Dosyalar hiçbir yere kaydedilmez; pencere
   her açılışta boş başlar (bir önceki işlemin eki taşınmaz).
+*/
+/*
+  24.12.2026 (Abdullah onayı — "Tabloyu Kopyala" taslağı): GonderSecim.ac({..., mailKopya:true}) verilirse Mail'e
+  dokununca hemen gönderilmez; altında "MAİL NASIL GÖNDERİLSİN?" kutusu açılır:
+    📋 Tabloyu Kopyala → secim.mailKopya === true (kanal "mail"); sayfa GonderSecim.tabloKopyala(...) ile
+       kopyalama ekranını açar (zincir maile yapıştırmak için, yeni mail açılmaz).
+    ✉️ Yeni Mail Gönder → bugünkü akış (secim.kanal "mail").
+  GonderSecim.tabloKopyala({blobSozu, dosyaAdi, bitti}): dokunuş anında panoya yazar; ekranda tablonun kendisi,
+  yol tarifi, Tekrar Kopyala / Fotoğraflara Kaydet ve "Bitti" (bitti() → sayfa kaydı yapar). Pano izni
+  verilmezse turuncu uyarı: görsele basılı tut → Kopyala (telefonun kendi menüsü) ya da Fotoğraflara Kaydet.
 */
 var GonderSecim = (function(){
   var BELGELER = [
@@ -96,7 +106,35 @@ var GonderSecim = (function(){
     + ".gs-ek-ad small{display:block;font-weight:700;font-size:11.5px;color:#6b7a90;}"
     + ".gs-ek-x{width:34px;height:34px;flex:none;border-radius:9px;border:1px solid #f0c5c8;background:#fff1f1;color:#c8202a;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;}"
     + ".gs-ek-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:2px dashed #9db4d6;border-radius:12px;background:#f3f7fd;color:#1a4f8f;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;text-align:left;}"
-    + ".gs-ek-btn small{display:block;font-weight:700;font-size:11.5px;color:#5a6f8c;}";
+    + ".gs-ek-btn small{display:block;font-weight:700;font-size:11.5px;color:#5a6f8c;}"
+    // 24.12.2026: Mail alt seçenekleri + Tabloyu Kopyala ekranı
+    + ".gs-k button.gs-ms-sec{box-shadow:0 0 0 3px #fff,0 0 0 6px #1769aa;}.gs-k button.gs-ms-sonuk{opacity:.45;}"
+    + ".gs-ms{margin-top:10px;border:2px solid #1769aa;border-radius:14px;background:#eef5fc;padding:8px;display:flex;flex-direction:column;gap:7px;position:relative;}"
+    + ".gs-ms-bas{font-size:11.5px;font-weight:900;color:#1769aa;letter-spacing:.3px;margin:0 2px;}"
+    + ".gs-ms-b{display:flex;align-items:center;gap:10px;border:0;border-radius:12px;padding:10px 12px;min-height:60px;text-align:left;font-family:inherit;cursor:pointer;color:#fff;width:100%;}"
+    + ".gs-ms-b em{font-style:normal;font-size:24px;line-height:1;width:30px;text-align:center;flex:none;}"
+    + ".gs-ms-b b{display:block;font-size:16px;font-weight:900;}.gs-ms-b small{display:block;font-size:11.5px;font-weight:700;opacity:.92;margin-top:2px;}"
+    + ".gs-ms-b i{margin-left:auto;font-style:normal;font-size:22px;font-weight:900;flex:none;}"
+    + ".gs-ms-b--kopya{background:#5b4bc4;}.gs-ms-b--yeni{background:#fff;color:#0d2f63;border:2px solid #cfdcf3;}.gs-ms-b--yeni small{color:#5a6676;}"
+    + "#gsKDim{position:fixed;inset:0;z-index:100050;background:rgba(20,30,45,.55);display:flex;justify-content:center;padding:10px 8px;box-sizing:border-box;}"
+    + "#gsKPop{width:100%;max-width:520px;background:#fff;border-radius:18px;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;gap:9px;max-height:100%;font-family:inherit;box-shadow:0 14px 40px rgba(0,0,0,.42);}"
+    + ".gs-kd{border-radius:12px;padding:10px 12px;font-weight:900;font-size:15px;display:flex;gap:9px;align-items:center;}"
+    + ".gs-kd small{display:block;font-weight:700;font-size:12px;margin-top:2px;}.gs-kd em{font-style:normal;font-size:24px;flex:none;}"
+    + ".gs-kd--ok{background:#e7f6ec;color:#0f6b35;border:2px solid #9fd8b4;}.gs-kd--hata{background:#fff6e5;color:#8a5300;border:2px solid #f2c26b;}.gs-kd--bekle{background:#f3f6fa;color:#0d2f63;border:2px solid #cfdcf3;}"
+    + ".gs-ky{display:grid;gap:5px;background:#f6f9fd;border:1px solid #d6e0ee;border-radius:12px;padding:8px 10px;}"
+    + ".gs-ky div{display:flex;gap:8px;align-items:flex-start;font-size:13px;font-weight:700;color:#14243a;line-height:1.3;}"
+    + ".gs-ky b.n{flex:none;width:20px;height:20px;border-radius:50%;background:#0d2f63;color:#fff;font-size:11.5px;display:flex;align-items:center;justify-content:center;}"
+    + ".gs-ky div.gs-ky-v b.n{background:#c86b00;}"
+    + ".gs-kr{border:2px solid #cfdcf3;border-radius:12px;overflow:auto;flex:1;min-height:120px;background:#f3f6fa;-webkit-overflow-scrolling:touch;}"
+    + ".gs-kr-ip{position:sticky;top:0;z-index:1;display:block;background:rgba(13,47,99,.88);color:#fff;font-size:11.5px;font-weight:800;text-align:center;padding:4px;}"
+    + ".gs-kr img{width:100%;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;}"
+    + ".gs-kr-bos{padding:40px 10px;text-align:center;font-weight:800;color:#5a6676;font-size:14px;}"
+    + ".gs-kt{display:grid;grid-template-columns:1fr 1fr;gap:7px;}"
+    + ".gs-kt button{height:50px;border:0;border-radius:12px;font-weight:900;font-size:14.5px;font-family:inherit;cursor:pointer;padding:0 6px;}"
+    + ".gs-kt button:disabled{opacity:.45;cursor:default;}"
+    + ".gs-kt-mor{background:#5b4bc4;color:#fff;}.gs-kt-gri{background:#e8edf5;color:#0d2f63;}"
+    + ".gs-kbitti{height:52px;border:0;border-radius:12px;background:#168a49;color:#fff;font-weight:900;font-size:15.5px;font-family:inherit;cursor:pointer;}"
+    + "@media (max-width:370px){.gs-kt button{font-size:13px;}.gs-kbitti{font-size:14px;}}";
   function stilEkle(){
     if(document.getElementById("gsStil")) return;
     var st = document.createElement("style"); st.id = "gsStil"; st.textContent = CSS; document.head.appendChild(st);
@@ -221,8 +259,35 @@ var GonderSecim = (function(){
       b.onclick = function(){ belge = b.getAttribute("data-gs-belge"); ciz(); };
     });
     Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-kanal]"), function(b){
-      b.onclick = function(){ uygula(b.getAttribute("data-gs-kanal")); };
+      b.onclick = function(){
+        var k = b.getAttribute("data-gs-kanal");
+        if(k === "mail" && o.mailKopya){ mailSecenekAc(b); return; }
+        uygula(k);
+      };
     });
+    // 24.12.2026: Mail → Tabloyu Kopyala / Yeni Mail Gönder (ikinci dokunuşta kutu kapanır).
+    function mailSecenekAc(mb){
+      var var_ = dim.querySelector("#gsMailSec");
+      Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-kanal]"), function(x){ x.classList.remove("gs-ms-sec", "gs-ms-sonuk"); });
+      if(var_){ var_.parentNode.removeChild(var_); ciz(); return; }
+      mb.classList.add("gs-ms-sec");
+      Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-kanal]"), function(x){ if(x !== mb) x.classList.add("gs-ms-sonuk"); });
+      var kutu = document.createElement("div"); kutu.className = "gs-ms"; kutu.id = "gsMailSec";
+      kutu.innerHTML = "<div class='gs-ms-bas'>MAİL NASIL GÖNDERİLSİN?</div>"
+        + "<button type='button' class='gs-ms-b gs-ms-b--kopya' id='gsMailKopya'><em>📋</em><span><b>Tabloyu Kopyala</b><small>Zincir maile yapıştırmak için · yeni mail açılmaz</small></span><i>›</i></button>"
+        + "<button type='button' class='gs-ms-b gs-ms-b--yeni' id='gsMailYeni'><em>✉️</em><span><b>Yeni Mail Gönder</b><small>Bugünkü gibi: konu + mesaj + tablo ekli yeni mail</small></span><i>›</i></button>";
+      var k = dim.querySelector(".gs-k"); k.parentNode.insertBefore(kutu, k.nextSibling);
+      dim.querySelector("#gsNot").textContent = "Kopyalanan: cari kartı + ürünler + genel toplam (maile giden PNG’nin aynısı).";
+      kutu.querySelector("#gsMailYeni").onclick = function(){ uygula("mail"); };
+      // Panoya yazma dokunuşun içinde başlamalı (iPhone) → seçim hemen, aynı dokunuşta sayfaya verilir.
+      kutu.querySelector("#gsMailKopya").onclick = function(){
+        if(o.tipSec && !tip){ uyar("Önce işlem türünü seç."); return; }
+        var secim = {tip: tip || o.tip || "", belge: "png", kanal: "mail", mailKopya: true, kopyala: false, ekler: []};
+        kapat();
+        if(typeof o.uygula === "function") o.uygula(secim);
+      };
+      try{ kutu.scrollIntoView({block: "nearest"}); }catch(e){}
+    }
   }
 
   // İŞLEM TÜRÜ PENCERESİ (Önizleme'ye basınca). o: {tipler:[...] (yoksa dördü), varsayilan, sonKullanilan,
@@ -303,6 +368,81 @@ var GonderSecim = (function(){
     });
   }
 
-  return {ac: ac, turSec: turSec, kapat: kapat, herhangiVarMi: herhangiVarMi, dosyaPaylas: dosyaPaylas, gorseliPanoya: gorseliPanoya, BELGELER: BELGELER};
+  // 24.12.2026 (Abdullah onayı): 📋 TABLOYU KOPYALA ekranı — zincir maile yapıştırmak için.
+  // o: {blobSozu: Promise<Blob>, dosyaAdi, bitti: function()}. Panoya yazma bu çağrının içinde (dokunuş anında)
+  // başlar. ✕ / Geri kayıt yapmadan kapatır; "Bitti" o.bitti()'yi çağırır (sayfa "Mail" olarak kaydeder).
+  var kKapaticiEklendi = false;
+  function kopyaKapat(){
+    var d = document.getElementById("gsKDim");
+    if(!d) return false;
+    var im = d.querySelector("img[data-url]");
+    if(im){ try{ URL.revokeObjectURL(im.getAttribute("data-url")); }catch(e){} }
+    d.parentNode.removeChild(d); return true;
+  }
+  function panoyaYaz(icerik){
+    if(!navigator.clipboard || !navigator.clipboard.write || typeof window.ClipboardItem === "undefined")
+      return Promise.reject(new Error("desteklenmiyor"));
+    try{ return navigator.clipboard.write([new ClipboardItem({"image/png": icerik})]); }
+    catch(e){ return Promise.reject(e); }
+  }
+  function tabloKopyala(o){
+    o = o || {};
+    var blobSozu = Promise.resolve(o.blobSozu);
+    var yaz = panoyaYaz(blobSozu);           // dokunuş anında (Safari: Promise'li ClipboardItem)
+    kopyaKapat(); stilEkle();
+    if(!kKapaticiEklendi && window.Nav && Nav.kapaticiEkle){ Nav.kapaticiEkle(kopyaKapat); kKapaticiEklendi = true; }
+    var dim = document.createElement("div"); dim.id = "gsKDim";
+    dim.innerHTML = "<div id='gsKPop' role='dialog' aria-modal='true' aria-label='Tabloyu Kopyala'>"
+      + "<div class='gs-bas'><span>📋 TABLOYU KOPYALA</span><button type='button' class='gs-x' id='gsKKapat' aria-label='Kapat'>✕</button></div>"
+      + "<div class='gs-kd gs-kd--bekle' id='gsKDurum'><em>⏳</em><span>Tablo hazırlanıyor…</span></div>"
+      + "<div class='gs-ky'>"
+      +   "<div><b class='n'>1</b><span>Mail uygulamanda zincir maili aç, <b>Yanıtla</b>’ya dokun.</span></div>"
+      +   "<div><b class='n'>2</b><span>Yazı alanına parmağını basılı tut → <b>Yapıştır</b>.</span></div>"
+      +   "<div class='gs-ky-v'><b class='n'>!</b><span>Yapıştır çıkmazsa: aşağıdaki görsele basılı tut → <b>Kopyala</b>, ya da <b>Fotoğraflara Kaydet</b> ile mailde fotoğraf olarak ekle.</span></div>"
+      + "</div>"
+      + "<div class='gs-kr' id='gsKRes'><span class='gs-kr-ip'>☝️ Görsele basılı tutarak da kopyalayabilirsin</span><div class='gs-kr-bos'>⏳ Tablo hazırlanıyor…</div></div>"
+      + "<div class='gs-kt'><button type='button' class='gs-kt-mor' id='gsKTekrar' disabled>📋 Tekrar Kopyala</button><button type='button' class='gs-kt-gri' id='gsKKaydet' disabled>⬇️ Fotoğraflara Kaydet</button></div>"
+      + "<button type='button' class='gs-kbitti' id='gsKBitti'>✓ Bitti — Mail ile gönderildi olarak kaydet</button>"
+      + "</div>";
+    document.body.appendChild(dim);
+    var durum = dim.querySelector("#gsKDurum"), blob = null;
+    function durumYaz(tur){
+      durum.className = "gs-kd gs-kd--" + tur;
+      durum.innerHTML = tur === "ok"
+        ? "<em>✓</em><span>Tablo panoya kopyalandı<small>Cari kartı + ürünler + genel toplam</small></span>"
+        : "<em>⚠️</em><span>Otomatik kopyalanamadı<small>Telefon izin vermedi. Aşağıdaki görsele parmağını basılı tut → <u>Kopyala</u>.</small></span>";
+    }
+    blobSozu.then(function(b){
+      if(!b) throw new Error("Görsel oluşturulamadı");
+      blob = b;
+      var url = URL.createObjectURL(b), res = dim.querySelector("#gsKRes"), bos = res.querySelector(".gs-kr-bos");
+      var im = document.createElement("img"); im.alt = "İşlem tablosu"; im.src = url; im.setAttribute("data-url", url);
+      if(bos) res.replaceChild(im, bos); else res.appendChild(im);
+      dim.querySelector("#gsKTekrar").disabled = false; dim.querySelector("#gsKKaydet").disabled = false;
+    }).catch(function(err){
+      durum.className = "gs-kd gs-kd--hata";
+      durum.innerHTML = "<em>⚠️</em><span>Tablo oluşturulamadı<small>" + esc(err && err.message ? err.message : "Bilinmeyen hata") + " — sayfayı yenileyip tekrar dene.</small></span>";
+      var bos = dim.querySelector(".gs-kr-bos"); if(bos) bos.textContent = "Tablo oluşturulamadı.";
+    });
+    // Promise'li ClipboardItem desteklenmezse görsel hazır olunca bir kez daha dene.
+    yaz.catch(function(){ return blobSozu.then(function(b){ return panoyaYaz(b); }); })
+      .then(function(){ durumYaz("ok"); }, function(){ blobSozu.then(function(){ durumYaz("hata"); }, function(){}); });   // görsel hiç oluşmadıysa o hata kalır
+    dim.querySelector("#gsKKapat").onclick = kopyaKapat;
+    dim.querySelector("#gsKTekrar").onclick = function(){
+      if(!blob) return;
+      panoyaYaz(blob).then(function(){ durumYaz("ok"); if(typeof bilgiGoster === "function") bilgiGoster("✓ Tablo yeniden kopyalandı"); }, function(){ durumYaz("hata"); });
+    };
+    dim.querySelector("#gsKKaydet").onclick = function(){
+      if(!blob) return;
+      dosyaPaylas(blob, o.dosyaAdi || "Islem_tablosu.png", "image/png", "", "");
+    };
+    dim.querySelector("#gsKBitti").onclick = function(){
+      kopyaKapat();
+      if(typeof o.bitti === "function") o.bitti();
+    };
+  }
+
+  return {ac: ac, turSec: turSec, kapat: kapat, herhangiVarMi: herhangiVarMi, dosyaPaylas: dosyaPaylas, gorseliPanoya: gorseliPanoya,
+    tabloKopyala: tabloKopyala, kopyaKapat: kopyaKapat, BELGELER: BELGELER};
 })();
 if(typeof module !== "undefined") module.exports = GonderSecim;

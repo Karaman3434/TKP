@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.23.12.26-14:24.1891
+  send-render.js — TKP.24.12.26-10:10.1899
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -1129,12 +1129,31 @@ function gonderSecimUygula(secim){
     return;
   }
   if(secim.belge === "metin"){ metinPenceresiAc(kanal); return; }
+  // 24.12.2026 (Abdullah onayı): Mail › 📋 Tabloyu Kopyala — maile giden PNG'nin aynısı (cari kartı + ürünler +
+  // genel toplam) panoya; zincir maile yapıştırılır. "Bitti" bugünkü Mail gönderimi gibi kaydeder.
+  if(secim.mailKopya){ mailTablosunuKopyala(); return; }
   // 09.12.2026 (Abdullah onayı — "yeni rota"): bu sayfa artık belgenin ÖNİZLEMESİ (Sepet'te "Önizleme" ile
   // açılır); Gönder penceresi yalnız WhatsApp / Mail sorar. Mail → konu + mesaj otomatik, mail uygulaması
   // doğrudan açılır (ayrı Mail Önizleme adımı yok — belge zaten bu sayfada görüldü).
   // 10.12.2026 (Abdullah onayı): Gönder penceresinde eklenen fotoğraf / PDF'ler (secim.ekler) tabloyla birlikte paylaşılır.
   if(secim.belge === "png"){ if(kanal === "mail") gonderTiklandi("mail", mailKonuOlustur(), secim.ekler); else gonderTiklandi("whatsapp", null, secim.ekler); return; }
   if(secim.belge === "pdf") belgePdfGonder(kanal);
+}
+function mailTablosunuKopyala(){
+  if(typeof kanalIzniVarMi === "function" && !kanalIzniVarMi("mail", true)) return;
+  var g = gonderBaglam || {};
+  var TIP_AD = {numune:"NUMUNE", teklif:"FİYAT_TEKLİFİ", proforma:"PROFORMA_FATURA", siparis:"SİPARİŞ"};
+  var dosyaAdi = (TIP_AD[g.tip] || "İşlem") + "_" + String((g.musteri && g.musteri.ad) || "").replace(/[^a-zA-Z0-9]+/g, "_") + ".png";
+  GonderSecim.tabloKopyala({
+    dosyaAdi: dosyaAdi,
+    blobSozu: new Promise(function(coz, reddet){
+      belgeGorseliniOlustur("mail", function(canvas){
+        if(!canvas){ reddet(new Error("Görsel oluşturulamadı")); return; }
+        canvas.toBlob(function(blob){ if(blob) coz(blob); else reddet(new Error("Görsel oluşturulamadı")); }, "image/png");
+      });
+    }),
+    bitti: function(){ gonderimKanaliniKaydet("mail"); basariEkraninaGit("mail"); }
+  });
 }
 // PDF: Gönder ekranının tablolu PDF'i (teklif-pdf.js, müşteriye giden: müşteri kodu ve prim gizli) paylaş ekranıyla.
 function belgePdfGonder(kanal){
@@ -1661,7 +1680,7 @@ document.addEventListener("DOMContentLoaded", function(){
     if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
     // 09.12.2026 (Abdullah onayı): yalnız WhatsApp / Mail — belge PNG tablo, işlem türü müşteri seçerken belli.
     var TIP_EK = {numune:"NUMUNE", teklif:"FİYAT TEKLİFİ", proforma:"PROFORMA", siparis:"SİPARİŞ"};
-    GonderSecim.ac({tip: gonderBaglam.tip, sadeceKanal: true, uygula: gonderSecimUygula,
+    GonderSecim.ac({tip: gonderBaglam.tip, sadeceKanal: true, mailKopya: true, uygula: gonderSecimUygula,
       ekDosya: {anaAd: (TIP_EK[gonderBaglam.tip] || "İşlem") + " tablosu"}});
   };
 
