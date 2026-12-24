@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.13.12.26-19:21.1859
+  cart-render.js — TKP.24.12.26-12:13.1902
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -168,11 +168,17 @@ function adresleriBelirle(musteri){
   // gelinmediyse) ilk kayda düş — eski davranış.
   var secim = {};
   try{ secim = JSON.parse(localStorage.getItem("weiconv2_secili_iletisim")||"{}"); }catch(e){}
-  if(musteri.faturaAdresleri && musteri.faturaAdresleri.length){
+  // 24.12.2026: fatura/teslimat çoklu seçim, boş bırakma, işleme özel teslimat — tek kaynak CustomerData.seciliAdresleriCoz.
+  if(CustomerData.seciliAdresleriCoz){
+    var sa = CustomerData.seciliAdresleriCoz(musteri, secim);
+    if(sa.faturaAdresi) seciliAdresler.faturaAdresi = sa.faturaAdresi;
+    if(sa.teslimatAdresi) seciliAdresler.teslimatAdresi = sa.teslimatAdresi;
+    if(sa.faturaBos) seciliAdresler.faturaBos = true;
+  } else if(musteri.faturaAdresleri && musteri.faturaAdresleri.length){
     var fi = (secim.fatura!=null && musteri.faturaAdresleri[secim.fatura]) ? secim.fatura : 0;
     seciliAdresler.faturaAdresi = musteri.faturaAdresleri[fi];
   }
-  if(musteri.teslimatAdresleri && musteri.teslimatAdresleri.length && secim.teslimat !== -1){
+  if(!CustomerData.seciliAdresleriCoz && musteri.teslimatAdresleri && musteri.teslimatAdresleri.length && secim.teslimat !== -1){
     var ti = (secim.teslimat!=null && musteri.teslimatAdresleri[secim.teslimat]) ? secim.teslimat : 0;
     seciliAdresler.teslimatAdresi = musteri.teslimatAdresleri[ti];
   }

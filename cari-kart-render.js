@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.12.12.26-20:14.1850
+  cari-kart-render.js — TKP.24.12.26-12:13.1902
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -285,7 +285,8 @@ function ckKalemDugmesi(tip){
 function ckKartIskelet(tip, ik, baslik, rozet, govde, alt, ekDugme){
   var kapali = !!ckDurum.kapali[tip];
   var chev = (tip === "not") ? "" :
-    "<button type='button' class='ckp-ikbtn' data-ck='kapat' data-tip='" + tip + "' aria-label='" + (kapali ? "Aç" : "Kapat") + "'>" + ckIk(kapali ? "asagi" : "yukari") + "</button>";
+    // 24.12.2026 OK STANDARDI (ok-standardi.css .okk): kapalı = kırmızı aşağı ok, açık = dolu kırmızı kutu + beyaz yukarı ok.
+    "<button type='button' class='okk" + (kapali ? "" : " okk--acik") + "' data-ck='kapat' data-tip='" + tip + "' aria-label='" + (kapali ? "Aç" : "Kapat") + "' aria-expanded='" + (kapali ? "false" : "true") + "'></button>";
   return "<section class='ckp-kart ckp-kart--" + tip + "'>"
     + "<div class='ckp-bas'><span class='ckp-bas-ik'>" + ckIk(ik) + "</span><span class='ckp-bas-ad'>" + baslik + "</span>"
     + (rozet ? "<span class='ckp-top'>" + rozet + "</span>" : "") + (ekDugme || "") + chev + "</div>"
@@ -300,7 +301,7 @@ function ckAltSira(tip, n, ekleMetni, dahaSayi, dahaAcik){
   var ekle = ekleVar
     ? "<button type='button' class='ckp-ekle' data-ck='ekle' data-tip='" + tip + "'><span class='ckp-ekle-ik'>" + ckIk("arti") + "</span>" + ekleMetni + "</button>" : "<span></span>";
   var daha = dahaVar
-    ? "<button type='button' class='ckp-daha' data-ck='daha' data-tip='" + tip + "'>" + (dahaAcik ? "Daha Az Göster" : "Daha Fazla Göster (" + dahaSayi + ")") + "<span class='ckp-daha-ik'>" + ckIk(dahaAcik ? "yukari" : "asagi") + "</span></button>" : "";
+    ? "<button type='button' class='ckp-daha' data-ck='daha' data-tip='" + tip + "'>" + (dahaAcik ? "Daha Az Göster" : "Daha Fazla Göster (" + dahaSayi + ")") + "<span class='okk okk--k" + (dahaAcik ? " okk--acik" : "") + "' aria-hidden='true'></span></button>" : "";
   return "<div class='ckp-alt-sira'>" + ekle + daha + "</div>";
 }
 // Satır listesi: ilk CK_GORUNUR satır + seçili olanlar her zaman görünür; kalanı "Daha Fazla Göster (N)" ile açılır

@@ -1,6 +1,6 @@
 /*
-  acik-belge-kontrol.js — TKP.23.12.26-15:15.1893 (YENİ DOSYA, 27.10.2026)
-  (önceki: TKP.23.12.26-15:15.1893) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
+  acik-belge-kontrol.js — TKP.24.12.26-12:13.1902 (YENİ DOSYA, 27.10.2026)
+  (önceki: TKP.24.12.26-12:13.1902) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
   ============================================================
   ROTA DEĞİŞİKLİĞİ (Abdullah onayı): "İşlem Yap" → tip seç akışı artık
   Cari Kart'a UĞRAMADAN direkt cart.html'e (Ürün Bul/Sepet) gidiyor. Bu
@@ -67,7 +67,7 @@ var AcikBelgeKontrol = (function(){
       return;
     }
     var s = document.createElement("script");
-    s.src = "hareket-tablo.js?v=TKP.23.12.26-15:15.1893";
+    s.src = "hareket-tablo.js?v=TKP.24.12.26-12:13.1902";
     s.onload = function(){
       kaynaklarHazir = true;
       kaynaklarYukleniyor = false;
@@ -103,91 +103,89 @@ var AcikBelgeKontrol = (function(){
     return function(item){ return belgeSatirDegerHesaplaABK(item, item[adetAlani], kaydinKuru); };
   }
 
+  // 24.12.2026 (Abdullah onayı — "popup direkt açık haliyle; birkaç form varsa arka arkaya kayar şekilde"):
+  // pencere artık TÜM açık belgeleri (teklif/proforma/numune) ürün tablolarıyla AÇIK gösterir, liste kaydırılır;
+  // her belgenin altında kendi "Bu belgeyi kullan" tuşu; "Hayır, yeni işlem" altta sabit.
+  function stilEkle(){
+    if(document.getElementById("abkStil")) return;
+    var st = document.createElement("style");
+    st.id = "abkStil";
+    st.textContent = "#abkOverlay.tip-secim-overlay{padding:8px!important}"
+      + ".abk-k{max-width:560px;width:100%;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-sizing:border-box}"
+      + ".abk-b{background:#fff6dc;color:#7a5c00;font-weight:900;font-size:16px;padding:12px 14px 4px}"
+      + ".abk-a{background:#fff6dc;font-size:12.5px;color:#5a4a10;padding:0 14px 10px;font-weight:700}"
+      + ".abk-l{flex:1 1 auto;min-height:0;overflow-y:auto;padding:8px 6px 2px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}"
+      + ".abk-x{border:2px solid #e8c368;border-radius:14px;margin-bottom:12px;overflow:hidden}"
+      + ".abk-xb{display:flex;align-items:center;gap:8px;background:#fffaf0;padding:8px 10px;font-weight:900;color:#0d2f63;font-size:14.5px}"
+      + ".abk-kk{flex:none;width:44px;height:44px;border-radius:9px;background:#1257c7;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1}"
+      + ".abk-kk small{font-size:8px;margin-top:3px}.abk-kk--numune{background:#0b6e6e}"
+      + ".abk-xm{min-width:0}.abk-xm small{display:block;font-weight:700;color:#5a6676;font-size:12px}"
+      + ".abk-say{margin-left:auto;flex:none;background:#7a5c00;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px}"
+      + ".abk-xi{padding:4px 2px 0}"
+      + ".abk-kul{display:block;width:calc(100% - 16px);box-sizing:border-box;margin:6px 8px 10px;min-height:44px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:900;font-size:14.5px;font-family:inherit;cursor:pointer;touch-action:manipulation}"
+      + ".abk-alt{flex:none;padding:8px 10px 10px;border-top:1px solid #eee;background:#fff}"
+      + ".abk-yeni{display:block;width:100%;min-height:44px;border:0;border-radius:10px;background:#e5484d;color:#fff;font-weight:900;font-size:14px;font-family:inherit;cursor:pointer;touch-action:manipulation}";
+    document.head.appendChild(st);
+  }
+
   function overlayOlustur(){
     var mevcut = document.getElementById("abkOverlay");
     if(mevcut) return mevcut;
+    stilEkle();
     var overlay = document.createElement("div");
     overlay.className = "tip-secim-overlay";
     overlay.id = "abkOverlay";
     overlay.hidden = true;
-    overlay.innerHTML =
-      "<div class='tip-secim-kutu'>"
-      + "<div class='tip-secim-baslik' style='color:#7a5c00;'>⚠ Bu müşteride açık bir belge var</div>"
-      + "<p class='ck-not-aciklama' id='abkMetin' style='margin:0 0 10px;'></p>"
-      + "<div class='ck-sil-uyari-notu ck-belge-tiklanabilir' id='abkKayit' style='background:#fff;border-color:#e8c368;color:#333;font-weight:700;margin-bottom:12px;'>"
-      + "<span class='ck-belge-metin' id='abkKayitMetin'></span>"
-      + "<span class='ck-belge-ok' id='abkKayitOk'>▾</span>"
-      + "</div>"
-      + "<div id='abkOnizlemeAlani' hidden style='margin:-4px 0 14px;'></div>"
-      + "<button class='cari-islemedevam-buton' id='abkKullanBtn' type='button' style='width:100%;margin-bottom:8px;'>📄 Bu belgeyi kullan</button>"
-      + "<button class='tip-secim-vazgec-btn' id='abkYeniBtn' type='button'>Hayır, bambaşka bir sipariş oluşturuyorum</button>"
-      + "</div>";
+    overlay.innerHTML = "<div class='abk-k'><div class='abk-b' id='abkBaslik'></div><div class='abk-a' id='abkMetin'></div>"
+      + "<div class='abk-l' id='abkListe'></div>"
+      + "<div class='abk-alt'><button class='abk-yeni' id='abkYeniBtn' type='button'>Hayır, yeni bir işlem oluşturuyorum</button></div></div>";
     document.body.appendChild(overlay);
     return overlay;
   }
 
-  // customer-cari-kart.html'deki acikBelgeOnizlemeAcKapat ile BİREBİR aynı
-  // davranış: satıra dokununca gerçek ürün tablosu aynı pencere içinde açılır.
-  function onizlemeAcKapat(kayit){
-    var alan = document.getElementById("abkOnizlemeAlani");
-    var okEl = document.getElementById("abkKayitOk");
-    if(!alan) return;
-    if(!alan.hidden){
-      alan.hidden = true;
-      if(okEl) okEl.classList.remove("ck-belge-ok--acik");
-      return;
-    }
-    if(!alan.innerHTML){
-      if(typeof HareketTablo === "undefined" || !kayit){
-        if(typeof hataGoster === "function") hataGoster("Belge tablosu yüklenemedi.");
-        return;
-      }
-      var kaydinKuru = kayit.kur || (parseFloat(localStorage.getItem("weicon_kur"))||0);
-      var hesapla = belgeHesaplaAdaptoruABK("adet", kaydinKuru);
-      var tutar = 0;
-      (kayit.urunler||[]).forEach(function(u){ tutar += belgeSatirDegerHesaplaABK(u, u.adet, kaydinKuru).toplamEuro; });
-      var etiket = TIP_ETIKET_B_ABK[kayit.tip];
-      alan.innerHTML = HareketTablo.grupHtml({
-        urunler: kayit.urunler || [],
-        hesapla: hesapla,
-        seritEtiket: etiket || kayit.tip,
-        seritTarih: kayit.tarih || "",
-        genelToplam: tutar,
-        kur: kaydinKuru,
-        primGizli: false
-      });
-    }
-    alan.hidden = false;
-    if(okEl) okEl.classList.add("ck-belge-ok--acik");
+  function belgeKartHtml(kayit, i, n){
+    var kaydinKuru = kayit.kur || (parseFloat(localStorage.getItem("weicon_kur"))||0);
+    var tutar = 0;
+    (kayit.urunler||[]).forEach(function(u){ tutar += belgeSatirDegerHesaplaABK(u, u.adet, kaydinKuru).toplamEuro; });
+    var kisa = TIP_ETIKET_B_ABK[kayit.tip] || kayit.tip;
+    var uzun = TipEtiket.uzun[kayit.tip] || kayit.tip;
+    var tablo = "";
+    try{
+      tablo = HareketTablo.grupHtml({urunler: kayit.urunler || [], hesapla: belgeHesaplaAdaptoruABK("adet", kaydinKuru),
+        seritEtiket: kisa, seritTarih: tarihMetni(kayit), genelToplam: tutar, kur: kaydinKuru, primGizli: false});
+    }catch(e){ tablo = "<div style='padding:8px;color:#b42318'>Belge tablosu gösterilemedi.</div>"; }
+    return "<div class='abk-x'><div class='abk-xb'><span class='abk-kk abk-kk--" + esc(kayit.tip) + "'>" + esc(kisa) + "<small>BELGE</small></span>"
+      + "<span class='abk-xm'>" + esc(kayit.kod || "") + " · " + esc(uzun) + "<small>" + esc([tarihMetni(kayit), fmt(tutar) + " " + PB_FY()].filter(Boolean).join(" · ")) + "</small></span>"
+      + (n > 1 ? "<span class='abk-say'>" + (i + 1) + "/" + n + "</span>" : "") + "</div>"
+      + "<div class='abk-xi'>" + tablo + "</div>"
+      + "<button class='abk-kul' type='button' data-i='" + i + "'>📄 Bu belgeyi kullan (" + esc(kayit.kod || "") + ")</button></div>";
   }
+  function tarihMetni(k){
+    if(k.tarih) return String(k.tarih);
+    if(!k.ts) return "";
+    var d = new Date(k.ts), p = function(x){ return (x < 10 ? "0" : "") + x; };
+    return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
 
-  function uyariGoster(musteri, acikBelge, devamEt){
+  function uyariGoster(musteri, belgeler, devamEt){
     overlayOlustur();
-    var etiket = TipEtiket.uzun[acikBelge.tip]; // cümle içinde tam ad
-    document.getElementById("abkMetin").textContent =
-      musteri.ad + " için, henüz siparişe dönüşmemiş bir " + (etiket||acikBelge.tip) + " bulundu:";
-    document.getElementById("abkKayitMetin").textContent =
-      (acikBelge.kod||"") + " · " + (acikBelge.tarih||"") + " · " + fmt(acikBelge.tutar) + (" " + PB_FY());
-    var onizlemeAlani = document.getElementById("abkOnizlemeAlani");
-    onizlemeAlani.hidden = true;
-    onizlemeAlani.innerHTML = "";
-    document.getElementById("abkKayitOk").classList.remove("ck-belge-ok--acik");
-    var tamKayit = null;
-    if(typeof ReportsData !== "undefined"){
-      var tumu = ReportsData.sonIslemler();
-      tamKayit = tumu.find(function(x){ return x.tip===acikBelge.tip && x.ts===acikBelge.ts; });
-    }
-    document.getElementById("abkKayit").onclick = function(){ onizlemeAcKapat(tamKayit); };
-    document.getElementById("abkKullanBtn").onclick = function(){
-      document.getElementById("abkOverlay").hidden = true;
-      if(!tamKayit){
-        if(typeof hataGoster === "function") hataGoster("Kayıt bulunamadı.");
-        return;
-      }
-      // Bildirimler sayfasındaki "İlerlet" ile BİREBİR aynı mekanizma: eski
-      // belgeyi Sepet'e yükler ve zaten kendi içinde cart.html'e yönlendirir.
-      ReportsData.revizeBaslat(tamKayit, "siparis");
-    };
+    var n = belgeler.length;
+    document.getElementById("abkBaslik").textContent = n > 1 ? ("⚠ Bu müşteride " + n + " açık belge var") : "⚠ Bu müşteride açık bir belge var";
+    document.getElementById("abkMetin").textContent = musteri.ad + " için siparişe dönüşmemiş " + (n > 1 ? "belgeler aşağıda. Kaydırarak hepsini görebilirsin." : "belge aşağıda.");
+    var liste = document.getElementById("abkListe");
+    liste.innerHTML = belgeler.map(function(k, i){ return belgeKartHtml(k, i, n); }).join("");
+    liste.scrollTop = 0;
+    liste.querySelectorAll(".abk-kul").forEach(function(b){
+      b.onclick = function(){
+        var k = belgeler[parseInt(this.getAttribute("data-i"), 10)];
+        document.getElementById("abkOverlay").hidden = true;
+        if(!k){ if(typeof hataGoster === "function") hataGoster("Kayıt bulunamadı."); return; }
+        // Bildirimler sayfasındaki "İlerlet" ile BİREBİR aynı mekanizma: eski
+        // belgeyi Sepet'e yükler ve zaten kendi içinde cart.html'e yönlendirir.
+        ReportsData.revizeBaslat(k, "siparis");
+      };
+    });
     document.getElementById("abkYeniBtn").onclick = function(){
       document.getElementById("abkOverlay").hidden = true;
       devamEt();
@@ -275,15 +273,15 @@ var AcikBelgeKontrol = (function(){
       sepeteDevamEt(tip, musteri);
       return;
     }
-    var acikBelge = ReportsData.musterininAcikBelgesi(musteri.ad);
-    if(!acikBelge){
+    var belgeler = ReportsData.musterininAcikBelgeleri ? ReportsData.musterininAcikBelgeleri(musteri.ad) : [];
+    if(!belgeler.length){
       // DÜZELTME (16.11.2026): müşteri nesnesi eksik geçiliyordu → "Müşteri seçimi
       // doğrulanamadı" hatası, YALNIZ Sipariş + açık belge yokken çıkıyordu.
       sepeteDevamEt(tip, musteri);
       return;
     }
     kaynaklariYukle(function(){
-      uyariGoster(musteri, acikBelge, function(){ sepeteDevamEt(tip, musteri); });
+      uyariGoster(musteri, belgeler, function(){ sepeteDevamEt(tip, musteri); });
       var yeniBtn = document.getElementById("abkYeniBtn");
       if(yeniBtn) yeniBtn.textContent = tip ? "Hayır, bambaşka bir sipariş oluşturuyorum" : "Hayır, yeni bir işlem oluşturuyorum";
     });

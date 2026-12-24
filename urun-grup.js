@@ -1,4 +1,4 @@
-// urun-grup.js — TKP.12.12.26-20:47.1852
+// urun-grup.js — TKP.24.12.26-12:13.1902
 /* ÜRÜN GRUBU FİLTRESİ (08.12.2026, Abdullah onayı — "B seçeneği", grup paneli)
    Ürünler 11 gruba ayrılır. Sıra: 1) KATALOG — ürünün WEICON 2026 kataloğunda geçtiği bölüm
    (katalog-indeks.json'dan bir kez çıkarıldı; kuralla aynı çıkmayanlar OZEL listesinde),
@@ -87,7 +87,7 @@
     + ".ug-dugme{width:100%;height:46px;box-sizing:border-box;border-radius:10px;background:#fff3e0;border:2px solid #ef6c00;display:flex;align-items:center;gap:6px;padding:0 12px;font-family:inherit;font-weight:900;font-size:15px;line-height:1;color:#b34700;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;}"
     + ".ug-dugme b{color:#1b2a3a;font-weight:900;}"
     + ".ug-dugme i{margin-left:auto;font-style:normal;transition:transform .15s;}"
-    + ".ug-kap.ug-acik .ug-dugme i{transform:rotate(180deg);}"
+    + ".ug-dugme i.okk{transition:none;}.ug-kap.ug-acik .ug-dugme i.okk{transform:none;background-color:#c8202a;border-color:#c8202a;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15l7-7 7 7'/%3E%3C/svg%3E\");}"
     + ".ug-serit{width:100%;min-height:46px;box-sizing:border-box;border-radius:10px;border:0;display:flex;align-items:center;gap:7px;padding:0 6px 0 12px;font-family:inherit;font-weight:900;font-size:15px;line-height:1.15;color:#fff;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;}"
     + ".ug-serit span.ug-ad{flex:1;min-width:0;}"
     + ".ug-serit small{font-size:13px;opacity:.85;font-weight:800;}"
@@ -131,7 +131,7 @@
         var g = secili ? GRUP_ID[secili] : null;
         var ust = g
           ? "<div class='ug-serit' role='button' tabindex='0' data-ug-ac style='background:" + g.renk + "'><span aria-hidden='true'>" + g.ikon + "</span><span class='ug-ad'>" + esc(g.ad) + (say ? " <small>" + (say[g.id]||0) + "</small>" : "") + "</span><button type='button' class='ug-kaldir' data-ug-kaldir aria-label='Grup filtresini kaldır'>✕ Kaldır</button></div>"
-          : "<button type='button' class='ug-dugme' data-ug-ac aria-expanded='" + acik + "'><span aria-hidden='true'>🗂️</span>ÜRÜN GRUBU: <b>Tümü</b><i aria-hidden='true'>▾</i></button>";
+          : "<button type='button' class='ug-dugme' data-ug-ac aria-expanded='" + acik + "'><span aria-hidden='true'>🗂️</span>ÜRÜN GRUBU: <b>Tümü</b><i class='okk okk--k" + (acik ? " okk--acik" : "") + "' aria-hidden='true'></i></button>";
         var izgara = "<div class='ug-izgara'" + (acik ? "" : " hidden") + ">";
         GRUPLAR.forEach(function(x){
           izgara += "<button type='button' class='ug-kutu" + (x.id === secili ? " ug-sec" : "") + "' data-ug='" + x.id + "' style='--ug-r:" + x.renk + "'><span class='ug-ik' aria-hidden='true'>" + x.ikon + "</span><span class='ug-ad'>" + esc(x.ad) + "</span>" + (say ? "<span class='ug-say'>" + (say[x.id]||0) + "</span>" : "") + "</button>";

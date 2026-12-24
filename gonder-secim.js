@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.24.12.26-10:10.1899
+  gonder-secim.js — TKP.24.12.26-12:13.1902
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -133,6 +133,17 @@ var GonderSecim = (function(){
     + ".gs-kt button{height:50px;border:0;border-radius:12px;font-weight:900;font-size:14.5px;font-family:inherit;cursor:pointer;padding:0 6px;}"
     + ".gs-kt button:disabled{opacity:.45;cursor:default;}"
     + ".gs-kt-mor{background:#5b4bc4;color:#fff;}.gs-kt-gri{background:#e8edf5;color:#0d2f63;}"
+    + ".gs-mk{border:2px solid #cfdcf3;border-radius:12px;background:#fff;overflow:hidden;flex:none;}"
+    + ".gs-mk-b{display:flex;align-items:center;gap:8px;background:#eef3fa;padding:7px 10px;font-weight:900;color:#0d2f63;font-size:13.5px;}"
+    + ".gs-mk-b b.n{flex:none;width:22px;height:22px;border-radius:50%;background:#1257c7;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;}"
+    + ".gs-mk-b small{font-weight:700;color:#5a6676;font-size:11.5px;margin-left:auto;}"
+    + ".gs-mk-m{padding:7px 10px 8px;font-size:13px;color:#1d2939;white-space:pre-line;line-height:1.35;max-height:62px;overflow:hidden;word-break:break-word;}"
+    + ".gs-mk-g{color:#1257c7;font-weight:800;}"
+    + ".gs-mk-t{display:flex;gap:8px;padding:0 10px 9px;}"
+    + ".gs-mk-t button{flex:1;min-height:42px;border-radius:10px;font-weight:900;font-size:14px;border:0;font-family:inherit;cursor:pointer;color:#fff;}"
+    + ".gs-mk-t button:disabled{opacity:.45;cursor:default;}"
+    + ".gs-mk-mor{background:#5b4bc4;}.gs-mk-mavi{background:#1257c7;}"
+    + "#gsKPop{overflow-y:auto;-webkit-overflow-scrolling:touch;}#gsKPop > *{flex-shrink:0;}#gsKPop > .gs-kr{flex-shrink:1;}"
     + ".gs-kbitti{height:52px;border:0;border-radius:12px;background:#168a49;color:#fff;font-weight:900;font-size:15.5px;font-family:inherit;cursor:pointer;}"
     + "@media (max-width:370px){.gs-kt button{font-size:13px;}.gs-kbitti{font-size:14px;}}";
   function stilEkle(){
@@ -385,31 +396,76 @@ var GonderSecim = (function(){
     try{ return navigator.clipboard.write([new ClipboardItem({"image/png": icerik})]); }
     catch(e){ return Promise.reject(e); }
   }
+  // MAİL METNİ + TABLO TEK SEFERDE (24.12.2026, Abdullah onayı — "zincir maile PNG tablo ile birlikte düz metin olarak
+  // mail metnini ve konuyu aynı anda kopyalamak istiyorum"): panoya TEK öğe yazılır — text/html (metin paragrafları + tablo
+  // görseli), text/plain (metin) ve image/png. Mail uygulaması yapıştırınca metin ve tablo birlikte gelir.
+  function metniHtmle(metin){
+    return String(metin || "").split(/\n/).map(function(l){ return "<div>" + (l.trim() ? esc(l) : "<br>") + "</div>"; }).join("");
+  }
+  function blobDataUrl(b){
+    return new Promise(function(ok, hata){ var r = new FileReader(); r.onload = function(){ ok(r.result); }; r.onerror = hata; r.readAsDataURL(b); });
+  }
+  function metinTabloYaz(metin, blobSozu){
+    if(!metin || !String(metin).trim()) return panoyaYaz(blobSozu);
+    if(!navigator.clipboard || !navigator.clipboard.write || typeof window.ClipboardItem === "undefined")
+      return Promise.reject(new Error("desteklenmiyor"));
+    var htmlSozu = Promise.resolve(blobSozu).then(function(b){ return blobDataUrl(b); }).then(function(u){
+      return new Blob(["<div>" + metniHtmle(metin) + "<br><img src='" + u + "' alt='İşlem tablosu'></div>"], {type: "text/html"});
+    });
+    try{
+      return navigator.clipboard.write([new ClipboardItem({
+        "text/html": htmlSozu,
+        "text/plain": new Blob([String(metin)], {type: "text/plain"}),
+        "image/png": Promise.resolve(blobSozu)
+      })]);
+    }catch(e){ return Promise.reject(e); }
+  }
+  function metinKopyala(metin){
+    if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(String(metin || ""));
+    return new Promise(function(ok, hata){
+      try{
+        var ta = document.createElement("textarea"); ta.value = String(metin || ""); ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select();
+        var b = document.execCommand("copy"); document.body.removeChild(ta); b ? ok() : hata(new Error("kopyalanamadı"));
+      }catch(e){ hata(e); }
+    });
+  }
   function tabloKopyala(o){
     o = o || {};
     var blobSozu = Promise.resolve(o.blobSozu);
-    var yaz = panoyaYaz(blobSozu);           // dokunuş anında (Safari: Promise'li ClipboardItem)
+    var metin = String(o.metin || "").trim(), konu = String(o.konu || "").trim();
+    var yaz = metinTabloYaz(metin, blobSozu);           // dokunuş anında (Safari: Promise'li ClipboardItem)
     kopyaKapat(); stilEkle();
     if(!kKapaticiEklendi && window.Nav && Nav.kapaticiEkle){ Nav.kapaticiEkle(kopyaKapat); kKapaticiEklendi = true; }
     var dim = document.createElement("div"); dim.id = "gsKDim";
     dim.innerHTML = "<div id='gsKPop' role='dialog' aria-modal='true' aria-label='Tabloyu Kopyala'>"
       + "<div class='gs-bas'><span>📋 TABLOYU KOPYALA</span><button type='button' class='gs-x' id='gsKKapat' aria-label='Kapat'>✕</button></div>"
       + "<div class='gs-kd gs-kd--bekle' id='gsKDurum'><em>⏳</em><span>Tablo hazırlanıyor…</span></div>"
-      + "<div class='gs-ky'>"
+      + (metin || konu
+        ? (metin ? "<div class='gs-mk'><div class='gs-mk-b'><b class='n'>1</b>MAİL METNİ + TABLO<small>Yazı alanına yapıştır</small></div>"
+            + "<div class='gs-mk-m'>" + esc(metin) + "\n<span class='gs-mk-g'>[ İşlem tablosu görseli ]</span></div>"
+            + "<div class='gs-mk-t'><button type='button' class='gs-mk-mor' id='gsKMetin' disabled>📋 Metin + Tabloyu Kopyala</button></div></div>" : "")
+          + (konu ? "<div class='gs-mk'><div class='gs-mk-b'><b class='n'>" + (metin ? 2 : 1) + "</b>KONU<small>Konu satırına yapıştır</small></div>"
+            + "<div class='gs-mk-m'>" + esc(konu) + "</div>"
+            + "<div class='gs-mk-t'><button type='button' class='gs-mk-mavi' id='gsKKonu'>📋 Konuyu Kopyala</button></div></div>" : "")
+          + "<div class='gs-ky'><div class='gs-ky-v'><b class='n'>!</b><span>Mail uygulaması görseli yapıştırmazsa: <b>Yalnız Tabloyu Kopyala</b> ya da aşağıdaki görsele basılı tut → <b>Kopyala</b>, ya da <b>Fotoğraflara Kaydet</b>.</span></div></div>"
+        : "<div class='gs-ky'>"
       +   "<div><b class='n'>1</b><span>Mail uygulamanda zincir maili aç, <b>Yanıtla</b>’ya dokun.</span></div>"
       +   "<div><b class='n'>2</b><span>Yazı alanına parmağını basılı tut → <b>Yapıştır</b>.</span></div>"
       +   "<div class='gs-ky-v'><b class='n'>!</b><span>Yapıştır çıkmazsa: aşağıdaki görsele basılı tut → <b>Kopyala</b>, ya da <b>Fotoğraflara Kaydet</b> ile mailde fotoğraf olarak ekle.</span></div>"
-      + "</div>"
+      + "</div>")
       + "<div class='gs-kr' id='gsKRes'><span class='gs-kr-ip'>☝️ Görsele basılı tutarak da kopyalayabilirsin</span><div class='gs-kr-bos'>⏳ Tablo hazırlanıyor…</div></div>"
-      + "<div class='gs-kt'><button type='button' class='gs-kt-mor' id='gsKTekrar' disabled>📋 Tekrar Kopyala</button><button type='button' class='gs-kt-gri' id='gsKKaydet' disabled>⬇️ Fotoğraflara Kaydet</button></div>"
+      + "<div class='gs-kt'><button type='button' class='gs-kt-mor' id='gsKTekrar' disabled>📋 " + (metin ? "Yalnız Tabloyu Kopyala" : "Tekrar Kopyala") + "</button><button type='button' class='gs-kt-gri' id='gsKKaydet' disabled>⬇️ Fotoğraflara Kaydet</button></div>"
       + "<button type='button' class='gs-kbitti' id='gsKBitti'>✓ Bitti — Mail ile gönderildi olarak kaydet</button>"
       + "</div>";
     document.body.appendChild(dim);
     var durum = dim.querySelector("#gsKDurum"), blob = null;
-    function durumYaz(tur){
+    function durumYaz(tur, neKopyalandi){
       durum.className = "gs-kd gs-kd--" + tur;
       durum.innerHTML = tur === "ok"
-        ? "<em>✓</em><span>Tablo panoya kopyalandı<small>Cari kartı + ürünler + genel toplam</small></span>"
+        ? (neKopyalandi === "konu" ? "<em>✓</em><span>Konu panoya kopyalandı<small>Mailde konu satırına basılı tut → Yapıştır</small></span>"
+          : (neKopyalandi !== "tablo" && metin) ? "<em>✓</em><span>Mail metni + tablo panoya kopyalandı<small>Zincir mailde Yanıtla → yazı alanına basılı tut → Yapıştır</small></span>"
+          : "<em>✓</em><span>Tablo panoya kopyalandı<small>Cari kartı + ürünler + genel toplam</small></span>")
         : "<em>⚠️</em><span>Otomatik kopyalanamadı<small>Telefon izin vermedi. Aşağıdaki görsele parmağını basılı tut → <u>Kopyala</u>.</small></span>";
     }
     blobSozu.then(function(b){
@@ -419,18 +475,31 @@ var GonderSecim = (function(){
       var im = document.createElement("img"); im.alt = "İşlem tablosu"; im.src = url; im.setAttribute("data-url", url);
       if(bos) res.replaceChild(im, bos); else res.appendChild(im);
       dim.querySelector("#gsKTekrar").disabled = false; dim.querySelector("#gsKKaydet").disabled = false;
+      var mb = dim.querySelector("#gsKMetin"); if(mb) mb.disabled = false;
     }).catch(function(err){
       durum.className = "gs-kd gs-kd--hata";
       durum.innerHTML = "<em>⚠️</em><span>Tablo oluşturulamadı<small>" + esc(err && err.message ? err.message : "Bilinmeyen hata") + " — sayfayı yenileyip tekrar dene.</small></span>";
       var bos = dim.querySelector(".gs-kr-bos"); if(bos) bos.textContent = "Tablo oluşturulamadı.";
     });
     // Promise'li ClipboardItem desteklenmezse görsel hazır olunca bir kez daha dene.
-    yaz.catch(function(){ return blobSozu.then(function(b){ return panoyaYaz(b); }); })
-      .then(function(){ durumYaz("ok"); }, function(){ blobSozu.then(function(){ durumYaz("hata"); }, function(){}); });   // görsel hiç oluşmadıysa o hata kalır
+    // Metin + tablo birlikte yazılamazsa (eski tarayıcı) önce yalnız görsel denenir.
+    var neYazildi = metin ? "metin" : "tablo";
+    yaz = yaz.catch(function(){ if(!metin) throw new Error("tekrar"); neYazildi = "tablo"; return panoyaYaz(blobSozu); });
+    yaz.catch(function(){ return blobSozu.then(function(b){ return metin ? metinTabloYaz(metin, b).then(function(){ neYazildi = "metin"; }, function(){ neYazildi = "tablo"; return panoyaYaz(b); }) : panoyaYaz(b); }); })
+      .then(function(){ durumYaz("ok", neYazildi); }, function(){ blobSozu.then(function(){ durumYaz("hata"); }, function(){}); });   // görsel hiç oluşmadıysa o hata kalır
     dim.querySelector("#gsKKapat").onclick = kopyaKapat;
     dim.querySelector("#gsKTekrar").onclick = function(){
       if(!blob) return;
-      panoyaYaz(blob).then(function(){ durumYaz("ok"); if(typeof bilgiGoster === "function") bilgiGoster("✓ Tablo yeniden kopyalandı"); }, function(){ durumYaz("hata"); });
+      panoyaYaz(blob).then(function(){ durumYaz("ok", "tablo"); if(typeof bilgiGoster === "function") bilgiGoster("✓ Tablo kopyalandı"); }, function(){ durumYaz("hata"); });
+    };
+    var mBtn = dim.querySelector("#gsKMetin");
+    if(mBtn) mBtn.onclick = function(){
+      if(!blob) return;
+      metinTabloYaz(metin, blob).then(function(){ durumYaz("ok", "metin"); if(typeof bilgiGoster === "function") bilgiGoster("✓ Mail metni + tablo kopyalandı"); }, function(){ durumYaz("hata"); });
+    };
+    var kBtn = dim.querySelector("#gsKKonu");
+    if(kBtn) kBtn.onclick = function(){
+      metinKopyala(konu).then(function(){ durumYaz("ok", "konu"); if(typeof bilgiGoster === "function") bilgiGoster("✓ Konu kopyalandı"); }, function(){ if(typeof hataGoster === "function") hataGoster("Konu kopyalanamadı."); });
     };
     dim.querySelector("#gsKKaydet").onclick = function(){
       if(!blob) return;
