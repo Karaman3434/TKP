@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.24.12.26-12:13.1902
-  (önceki: TKP.24.12.26-12:13.1902)
+  hareket-tablo.js — TKP.24.12.26-19:19.1909
+  (önceki: TKP.24.12.26-19:19.1909)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -480,9 +480,13 @@ var HareketTablo = (function(){
   // 13.12.2026 (Abdullah onayı): ürün etiketi %10 büyük (11,5→12,65px); ürünler ortak dış çerçevede (belge-urun-kart.css).
   function urunAyracHtml(tip){
     var a = URUN_AYRAC[tip] || URUN_AYRAC.siparis;
+    return etiketAyracHtml(a[0], a[1], a[2]);
+  }
+  // 24.12.2026 (Abdullah onayı): aynı sade ayraç başka metinle (Sepet: "HESAPLANAN ÜRÜNLER", lacivert).
+  function etiketAyracHtml(metin, renk, cizgiRengi){
     return "<div class='urun-ayrac' style='display:flex;align-items:center;gap:8px;margin:9px 4px 5.4px'>"
-      + "<span style='font-size:12.65px;font-weight:800;letter-spacing:1px;line-height:1.08;white-space:nowrap;color:" + a[1] + "'>" + a[0] + "</span>"
-      + "<span style='flex:1;height:1px;background:" + a[2] + "'></span></div>";
+      + "<span style='font-size:12.65px;font-weight:800;letter-spacing:1px;line-height:1.08;white-space:nowrap;color:" + renk + "'>" + metin + "</span>"
+      + "<span style='flex:1;height:1px;background:" + cizgiRengi + "'></span></div>";
   }
   function cariKutulariHtml(musteri, vade, faturaTuru, kargo, faturaAdr, teslimatAdr, yetkiliListesi, koduGizle, teslimatBossaGizle, bosBlokGizle, ekKosulHtml, islemTablosu, ustKod){
     if(bosBlokGizle){
@@ -696,6 +700,7 @@ var HareketTablo = (function(){
     cariKutulariHtml: cariKutulariHtml,
     teslimatKenariCiz: teslimatKenariCiz,
     urunAyracHtml: urunAyracHtml,
+    etiketAyracHtml: etiketAyracHtml,
     bakiyeNotuHtml: bakiyeNotuHtml,
     fmt: fmt,
     htmlEsc: htmlEsc

@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.24.12.26-18:50.1908
+  send-render.js — TKP.24.12.26-19:19.1909
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -567,10 +567,8 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
     // Müşteri adı/şehir bloğu kaldırıldı. Ürün tablosunun hemen üstünde
     // yalnızca büyük, ortalı işlem türü etiketi ve tarih-saat şeridi bulunur.
     // Mail kolu ve ürün tablosunun yapısı/hesaplamaları değiştirilmedi.
-    cariBaslikHtml = "<div class='whatsapp-giden-hareket-baslik'>"
-      + "<div class='whatsapp-giden-tek-panel'><span class='whatsapp-giden-fiyat-teklifi'>FİYAT TEKLİFİ</span>"
-      + whatsappGidenTarihSaatHtml(tarihStr)
-      + "</div></div>"
+    // 24.12.2026 (Abdullah onayı): işlem etiketi + tarih/saat TEK panelde — mail görseli ile aynı (HareketTablo.islemHareketHtml).
+    cariBaslikHtml = HareketTablo.islemHareketHtml(tip, tarihStr)
       // 03.12.2026 (Abdullah onayı): müşteri seçiliyse tarih/saat panelinin ALTINDA, tablonun üstünde müşteri ismi paneli.
       // Yalnız ad + ilçe/il: M-kodu ve Engomo-Abas kodu WhatsApp'a girmez (koduGizle=true, açık kod verilmiyor).
       // Müşterisiz hızlı gönderim (cart.html) bu fonksiyonu kullanmaz, orada panel hiç olmaz.
@@ -599,11 +597,7 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
       cariGovdeHtml = "";
     } else {
       cariBaslikHtml = HareketTablo.cariKutulariHtml(islemMusterisi(musteri), vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, true, true, true);
-      cariGovdeHtml = "<div class='belge-kart-ayrac'></div>"
-        + "<div class='whatsapp-giden-hareket-baslik'>"
-        + formBaslikHtml(tip, null, null)
-        + whatsappGidenTarihSaatHtml(tarihStr)
-        + "</div>";
+      cariGovdeHtml = "<div class='belge-kart-ayrac'></div>" + HareketTablo.islemHareketHtml(tip, tarihStr);   // 24.12.2026
     }
   }
 
@@ -682,7 +676,7 @@ function belgeGorseliniOlustur(kanal, callback){
         yakalama.style.backgroundColor = "#ffffff";
         // 03.12.2026 (Abdullah isteği): WhatsApp görselinde en üstteki FİYAT TEKLİFİ paneli ve en alttaki GENEL TOPLAM paneli görselin kenarında
         // kesik duruyordu — üst ve alta küçük boşluk (yanlar aynı, 1px).
-        if(kanal === "whatsapp"){ yakalama.style.boxSizing = "border-box"; yakalama.style.padding = "12px 4px"; }   // 24.12.2026: 8 → 12px
+        if(kanal === "whatsapp"){ yakalama.style.boxSizing = "border-box"; yakalama.style.padding = "18px 4px"; }   // 24.12.2026: 8 → 12 → 18px
         document.body.appendChild(yakalama);
         if(kanal === "whatsapp"){
           // 06.12.2026: html2canvas tuval boyunu BU kopyadan alır — klondaki iç sıfırlamalar burada da yapılır ki ölçü aynı olsun
@@ -692,7 +686,7 @@ function belgeGorseliniOlustur(kanal, callback){
           });
           var tb = yakalama.querySelector("table.belge-urun-tablo--giden");
           if(tb){ tb.style.width="100%"; tb.style.maxWidth="100%"; tb.style.margin="0"; tb.style.boxSizing="border-box"; }
-          gorselBoslukEsitle(yakalama, 12);
+          gorselBoslukEsitle(yakalama, 18);
         }
 
         function yakalamayiTemizle(){
@@ -725,7 +719,7 @@ function belgeGorseliniOlustur(kanal, callback){
                 clonedArea.style.position = "fixed";
                 clonedArea.style.width = pngEkranGenisligi + "px";
                 clonedArea.style.margin = "0 1px";
-                clonedArea.style.padding = kanal === "whatsapp" ? "12px 4px" : "0";   // WhatsApp: üst/alt nefes payı clone'da da korunur
+                clonedArea.style.padding = kanal === "whatsapp" ? "18px 4px" : "0";   // WhatsApp: üst/alt nefes payı clone'da da korunur
                 clonedArea.style.boxSizing = "border-box";
                 var formWrap = clonedArea.querySelector(".mail-giden-yeni-form-tasarim");
                 if(formWrap){formWrap.style.width="100%";formWrap.style.maxWidth="none";formWrap.style.margin="0";formWrap.style.padding="0";formWrap.style.boxSizing="border-box";}
