@@ -61,7 +61,7 @@ if ISLEM == "kurtarma":
     g["cihazOnaylari/%s/%s/onayTarihi" % (uid, kod)] = simdi
     g["cihazOnaylari/%s/%s/onaylayanCihaz" % (uid, kod)] = "Kurtarma"
     g["cihazOnaylari/%s/%s/istek" % (uid, kod)] = int((onaylar[uid].get(kod) or {}).get("istek") or simdi)
-    g["cihazOnaylari/%s/%s/hesap" % (uid, kod)] = "Yönetici"
+    g["cihazOnaylari/%s/%s/hesap" % (uid, kod)] = "Ana hesap"
     if c.get("ad"): g["cihazOnaylari/%s/%s/cihazAdi" % (uid, kod)] = str(c["ad"])[:60]
     istek("", "PATCH", g)
     print("::notice::Kurtarma: 1 cihaz yönetici hesabı için onaylandı.")
