@@ -3,22 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.24.12.26-19:19.1909",
-    "timestamp": 1798129149223,
-    "dateTime": "24.12.2026 19:19",
-    "title": "Sepet 'HESAPLANAN ÜRÜNLER' etiketi; WhatsApp görselinde işlem + tarih/saat tek panel; boşluk 18px",
-    "summary": "Sepet'te ürünlerin üstünde Son İşlemler'deki ayraçla aynı 'HESAPLANAN ÜRÜNLER' etiketi. WhatsApp görselinde (müşterisiz ve Gönder sayfası) işlem etiketi ile tarih/saat mail görselindeki gibi tek panelde; müşterili görselde sabit 'FİYAT TEKLİFİ' yazısı yerine seçilen tür. Üst/alt boşluk 12px → 18px.",
+    "id": "TKP.26.12.26-08:49.1910",
+    "timestamp": 1798264193619,
+    "dateTime": "26.12.2026 08:49",
+    "title": "Yedek dosyasının adı: IS_TAKIP_Yedek_…json",
+    "summary": "Veri sayfasından indirilen yedek dosyasının adı WEICON_ASIST_Yedek_ yerine IS_TAKIP_Yedek_ oldu. Yedeğin içeriği ve geri yükleme değişmedi.",
     "changedFiles": [
-      "cart-render.js",
-      "hareket-tablo.js",
-      "send-render.js",
+      "veri-render.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.24.12.26-19:19.1909",
-    "date": "24.12.2026 19:19",
+    "version": "TKP.26.12.26-08:49.1910",
+    "date": "26.12.2026 08:49",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.26.12.26-08:49.1910",
+      "timestamp": 1798264193619,
+      "dateTime": "26.12.2026 08:49",
+      "title": "Yedek dosyasının adı: IS_TAKIP_Yedek_…json",
+      "summary": "Veri sayfasından indirilen yedek dosyasının adı WEICON_ASIST_Yedek_ yerine IS_TAKIP_Yedek_ oldu. Yedeğin içeriği ve geri yükleme değişmedi.",
+      "changedFiles": [
+        "veri-render.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.24.12.26-19:19.1909",
       "timestamp": 1798129149223,
