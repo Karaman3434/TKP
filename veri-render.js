@@ -23,7 +23,7 @@ function yedekleTiklandi(){
       var bugun = new Date();
       var tarihStr = bugun.getFullYear()+"-"+String(bugun.getMonth()+1).padStart(2,"0")+"-"+String(bugun.getDate()).padStart(2,"0");
       a.href = url;
-      a.download = "WEICON_ASIST_Yedek_"+tarihStr+".json";
+      a.download = "IS_TAKIP_Yedek_"+tarihStr+".json";   // 26.12.2026 (Abdullah onayı): eski ad WEICON_ASIST
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
       localStorage.setItem("weicon_son_yedek_ts", Date.now());
