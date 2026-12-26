@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.27.12.26-01:04.1917 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.27.12.26-01:20.1918 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -376,7 +376,7 @@ var MusteriPencere = (function(){
   // vade/fatura/kargo seçili değere tekrar dokununca kalkar → weiconv2_secili_iletisim.kosulGizli).
   // "Fatura adresiyle aynı" seçeneği kaldırıldı. Vade: Peşin · Hesaba Havale · 15…120 gün.
   // 27.12.2026 (Abdullah): vade listesi SABİT — Peşin, Hesaba Havale Peşin, Mail Order, 7–120 Gün.
-  // Karttaki listede olmayan değer (ör. "79") seçenek olarak eklenmez; seçili gelmez ("Seçilmedi").
+  // 27.12.2026 (güncelleme): kartta listede olmayan değer (ör. "79") kart standardı olarak listenin sonuna eklenir ve SEÇİLİ gelir.
   var VADE_SECENEK = [{k:"PESIN", ad:"Peşin"}, {k:"HAVALE", ad:"Hesaba Havale Peşin"}, {k:"MAIL", ad:"Mail Order"}];
   var VADE_GUN = [7, 15, 30, 45, 60, 75, 90, 120];
   var ADIM_AD = ["Fatura", "Teslimat", "Yetkili", "Koşullar", "Özet"];
@@ -455,8 +455,12 @@ var MusteriPencere = (function(){
     var kartVade = vadeAnahtar(m.vade), kartFatura = faturaAnahtar(m.fatura), kartKargo = kargoAnahtar(m.kargo);
     var kartVadeHam = String(m.vade == null ? "" : m.vade).trim(), kartFaturaHam = String(m.fatura || "").trim(), kartKargoHam = String(m.kargo || "").trim();
     var vadeListede = kartVade && (kartVade.charAt(0) !== "G" || VADE_GUN.indexOf(parseInt(kartVade.slice(1), 10)) >= 0) && kartVade !== "HAM";
+    // 27.12.2026 (Abdullah — KESİN KURAL): müşteri kartındaki Vade / Fatura / Kargo STANDARTTIR ve her işlemde SEÇİLİ gelir —
+    // sabit listede olmasa bile (ör. kartta "79 gün"): kart değeri listenin sonuna eklenir ve seçili gelir. İşlemde değiştirilen
+    // değer yalnız O İŞLEME yazılır (weiconv2_secili_iletisim.vadeOzel/faturaOzel/kargoOzel); müşteri kartı DEĞİŞMEZ —
+    // kart yalnız Cari Kart / Yeni Müşteri'den değiştirilir.
     var kosul = {
-      vade: vadeListede ? kartVade : null,
+      vade: kartVade || null,
       fatura: kartFatura || (kartFaturaHam ? "HAM" : null),
       kargo: kartKargo || (kartKargoHam ? "HAM" : null)
     };
@@ -509,7 +513,8 @@ var MusteriPencere = (function(){
       var gunler = VADE_GUN.slice();
       var SEC = {
         vade: VADE_SECENEK.map(function(o){ return {k: o.k, ad: o.ad}; })
-          .concat(gunler.map(function(g){ return {k: "G" + g, ad: g + " Gün"}; })),
+          .concat(gunler.map(function(g){ return {k: "G" + g, ad: g + " Gün"}; }))
+          .concat(kartVade && !vadeListede ? [{k: kartVade, ad: kartVade.charAt(0) === "G" ? parseInt(kartVade.slice(1), 10) + " Gün" : kartVadeHam}] : []),
         fatura: FATURA_SECENEK.map(function(o){ return {k: o.k, ad: o.ad + " Fatura"}; }).concat(!kartFatura && kartFaturaHam ? [{k: "HAM", ad: kartFaturaHam}] : []),
         kargo: KARGO_SECENEK.map(function(o){ return {k: o.k, ad: o.ad}; }).concat(!kartKargo && kartKargoHam ? [{k: "HAM", ad: kartKargoHam}] : [])
       };
