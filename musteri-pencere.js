@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.26.12.26-23:15.1913 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.27.12.26-00:05.1915 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -122,7 +122,6 @@ var MusteriPencere = (function(){
     + ".mp-satir-ok{flex:none;width:20px;height:20px;stroke:#8793a6;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}"
     + ".mp-satir--acik .mp-satir-ok{transform:rotate(90deg)}"
     + ".mp-pil{display:inline-block;vertical-align:1px;margin-left:4px;background:#c8202a;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:900;line-height:1.5;white-space:nowrap}"
-    + ".mp-ozel-adres{display:block;width:100%;box-sizing:border-box;margin:4px 0 4px;padding:8px 10px;border:2px solid #c8202a;border-radius:9px;font-family:inherit;font-size:15px;color:#14243a;resize:vertical;background:#fff}"
     + ".mp-liste{margin:-2px 0 8px 12px;border-left:3px solid #cfd8e6;padding-left:8px}"
     + ".mp-oge{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 8px;border-radius:9px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
     + ".mp-oge--on{background:#e6f0fb}"
@@ -372,8 +371,10 @@ var MusteriPencere = (function(){
   // NET KURAL: seçilmeyen hiçbir bilgi/panel işlem tablosunda OLMAZ (fatura/teslimat/yetkili boş bırakılabilir,
   // vade/fatura/kargo seçili değere tekrar dokununca kalkar → weiconv2_secili_iletisim.kosulGizli).
   // "Fatura adresiyle aynı" seçeneği kaldırıldı. Vade: Peşin · Hesaba Havale · 15…120 gün.
-  var VADE_SECENEK = [{k:"PESIN", ad:"Peşin"}, {k:"HAVALE", ad:"Hesaba Havale"}];
-  var VADE_GUN = [15, 30, 45, 60, 75, 90, 120];
+  // 27.12.2026 (Abdullah): vade listesi SABİT — Peşin, Hesaba Havale Peşin, Mail Order, 7–120 Gün.
+  // Karttaki listede olmayan değer (ör. "79") seçenek olarak eklenmez; seçili gelmez ("Seçilmedi").
+  var VADE_SECENEK = [{k:"PESIN", ad:"Peşin"}, {k:"HAVALE", ad:"Hesaba Havale Peşin"}, {k:"MAIL", ad:"Mail Order"}];
+  var VADE_GUN = [7, 15, 30, 45, 60, 75, 90, 120];
   var ADIM_AD = ["Fatura", "Teslimat", "Yetkili", "Koşullar"];
   var adimGeri = null;   // açık 4 adımlı pencerede Geri → önceki adım (ustKapat okur)
   function vadeAnahtar(v){
@@ -381,6 +382,7 @@ var MusteriPencere = (function(){
     if(!ham) return null;
     if(/pe[şs]in/i.test(ham)) return "PESIN";
     if(/havale/i.test(ham)) return "HAVALE";
+    if(/mail\s*-?\s*order/i.test(ham)) return "MAIL";
     var n = vadeParse(ham);
     if(n === 0) return "PESIN";
     return n != null ? "G" + n : "HAM";
@@ -391,12 +393,13 @@ var MusteriPencere = (function(){
     var fat = (typeof CustomerData !== "undefined" && CustomerData.faturaListesi) ? CustomerData.faturaListesi(m) : (m.faturaAdresleri || []);
     var tes = m.teslimatAdresleri || [];
     var yet = m.iletisimler || [];
-    var secim = {faturalar: fat.length ? [0] : [], teslimatlar: [], teslimatOzel: "", ozelAcik: false, yetkili: yet.length ? [0] : []};
+    var secim = {faturalar: fat.length ? [0] : [], teslimatlar: [], yetkili: yet.length ? [0] : []};
     // Koşullar: müşteri kartındaki değer seçili gelir; null = seçilmedi (belgede yok).
     var kartVade = vadeAnahtar(m.vade), kartFatura = faturaAnahtar(m.fatura), kartKargo = kargoAnahtar(m.kargo);
     var kartVadeHam = String(m.vade == null ? "" : m.vade).trim(), kartFaturaHam = String(m.fatura || "").trim(), kartKargoHam = String(m.kargo || "").trim();
+    var vadeListede = kartVade && (kartVade.charAt(0) !== "G" || VADE_GUN.indexOf(parseInt(kartVade.slice(1), 10)) >= 0) && kartVade !== "HAM";
     var kosul = {
-      vade: kartVade,
+      vade: vadeListede ? kartVade : null,
       fatura: kartFatura || (kartFaturaHam ? "HAM" : null),
       kargo: kartKargo || (kartKargoHam ? "HAM" : null)
     };
@@ -433,8 +436,7 @@ var MusteriPencere = (function(){
       if(adim === 1){
         return ustHtml("TESLİMAT ADRESİ", NOT) + "<div class='mp-liste mp-liste--adim'>"
           + tes.map(function(x, i){ return oge("teslimat", i, secim.teslimatlar.indexOf(i) >= 0, esc(x.etiket || "Teslimat Adresi"), esc(x.adres || "")); }).join("")
-          + oge("teslimat", "ozel", secim.ozelAcik, "➕ Bu işleme özel teslimat adresi", "Yalnız bu belgede görünür, cari karta kaydedilmez")
-          + (secim.ozelAcik ? "<textarea class='mp-ozel-adres' rows='3' placeholder='Örn. Sakarya fabrika teslim adresi…'>" + esc(secim.teslimatOzel) + "</textarea>" : "")
+          + (tes.length ? "" : "<div class='mp-not'>Kayıtlı teslimat adresi yok.</div>")
           + "</div>";
       }
       if(adim === 2){
@@ -448,11 +450,9 @@ var MusteriPencere = (function(){
       // Satıra dokununca seçenekler altında açılır (tek seferde bir satır), seçeneğe dokununca seçilir ve liste kapanır;
       // seçili seçeneğe tekrar dokununca kalkar ("Seçilmedi" — belgede olmaz). Ok standardı: kırmızı kutulu ok (.okk).
       var gunler = VADE_GUN.slice();
-      if(kartVade && kartVade.charAt(0) === "G" && gunler.indexOf(parseInt(kartVade.slice(1), 10)) < 0){ gunler.push(parseInt(kartVade.slice(1), 10)); gunler.sort(function(x, y){ return x - y; }); }
       var SEC = {
         vade: VADE_SECENEK.map(function(o){ return {k: o.k, ad: o.ad}; })
-          .concat(gunler.map(function(g){ return {k: "G" + g, ad: g + " Gün"}; }))
-          .concat(kartVade === "HAM" ? [{k: "HAM", ad: kartVadeHam}] : []),
+          .concat(gunler.map(function(g){ return {k: "G" + g, ad: g + " Gün"}; })),
         fatura: FATURA_SECENEK.map(function(o){ return {k: o.k, ad: o.ad + " Fatura"}; }).concat(!kartFatura && kartFaturaHam ? [{k: "HAM", ad: kartFaturaHam}] : []),
         kargo: KARGO_SECENEK.map(function(o){ return {k: o.k, ad: o.ad}; }).concat(!kartKargo && kartKargoHam ? [{k: "HAM", ad: kartKargoHam}] : [])
       };
@@ -493,11 +493,6 @@ var MusteriPencere = (function(){
       var o = t.closest && t.closest(".mp-oge[data-oge]");
       if(o){
         var alan = o.getAttribute("data-oge"), ham = o.getAttribute("data-i"), i = parseInt(ham, 10);
-        if(ham === "ozel"){
-          secim.ozelAcik = !secim.ozelAcik; ciz();
-          if(secim.ozelAcik){ var ta = govde.querySelector(".mp-ozel-adres"); if(ta) try{ ta.focus(); }catch(e){} }
-          return;
-        }
         var d = alan === "fatura" ? secim.faturalar : (alan === "teslimat" ? secim.teslimatlar : secim.yetkili);
         var q = d.indexOf(i);
         if(q >= 0) d.splice(q, 1); else{ d.push(i); d.sort(function(x, y){ return x - y; }); }
@@ -508,13 +503,11 @@ var MusteriPencere = (function(){
         if(adim < 3) adimaGit(adim + 1); else bitir();
       }
     });
-    govde.addEventListener("input", function(ev){
-      if(ev.target.classList && ev.target.classList.contains("mp-ozel-adres")) secim.teslimatOzel = ev.target.value;
-    });
 
     function bitir(){
       try{
-        var ozel = secim.ozelAcik ? String(secim.teslimatOzel || "").trim() : "";
+        // 27.12.2026 (Abdullah): "Bu işleme özel teslimat adresi" seçeneği kaldırıldı — yalnız karttaki adresler.
+        var ozel = "";
         var yazilan = {
           fatura: secim.faturalar.length ? secim.faturalar[0] : -1, teslimat: secim.teslimatlar.length ? secim.teslimatlar[0] : -1,
           adresSecimi: 2, faturalar: secim.faturalar.slice(), teslimatlar: secim.teslimatlar.slice(),
@@ -527,7 +520,7 @@ var MusteriPencere = (function(){
         };
         // İŞLEME ÖZEL KOŞUL: yalnız müşteri kartındakinden FARKLI seçilenler yazılır.
         if(kosul.vade && kosul.vade !== kartVade){
-          yazilan.vadeOzel = kosul.vade === "PESIN" ? "Peşin" : (kosul.vade === "HAVALE" ? "Hesaba Havale" : parseInt(kosul.vade.slice(1), 10) + " gün");
+          yazilan.vadeOzel = kosul.vade === "PESIN" ? "Peşin" : kosul.vade === "HAVALE" ? "Hesaba Havale Peşin" : kosul.vade === "MAIL" ? "Mail Order" : parseInt(kosul.vade.slice(1), 10) + " Gün";
         }
         if(kosul.fatura && kosul.fatura !== "HAM" && kosul.fatura !== kartFatura) yazilan.faturaOzel = FATURA_SECENEK.filter(function(o){ return o.k === kosul.fatura; })[0].deger;
         if(kosul.kargo && kosul.kargo !== "HAM" && kosul.kargo !== kartKargo) yazilan.kargoOzel = KARGO_SECENEK.filter(function(o){ return o.k === kosul.kargo; })[0].deger;

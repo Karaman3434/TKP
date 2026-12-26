@@ -3,33 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.26.12.26-23:50.1914",
-    "timestamp": 1798318212459,
-    "dateTime": "26.12.2026 23:50",
-    "title": "Yönetici girişi: hesap türü, yönetici kullanıcı adı ve şifresi",
-    "summary": "Giriş sırası: 1 Hesap türü (Kullanıcı/Yönetici) → 2 E-posta + şifre → 3 Cihaz adı → 4 Onay. Kullanıcı yönetici onayı bekler; yönetici, yönetici kullanıcı adı ve şifresiyle cihazını kendisi onaylar (ilk girişte oluşturulur, şifre yalnız PBKDF2 özeti olarak saklanır). Yanlış hesap türü engellenir. Cihazlar ve Kullanıcılar: YÖNETİCİ/KULLANICI etiketleri, Yönetici Girişi kutusundan kullanıcı adı ve şifre değiştirme; yönetici girişiyle onaylanan cihazda panel açılır.",
+    "id": "TKP.27.12.26-00:05.1915",
+    "timestamp": 1798319154079,
+    "dateTime": "27.12.2026 00:05",
+    "title": "İşlem Yap: sabit vade listesi, özel teslimat adresi kaldırıldı",
+    "summary": "Vade listesi sabit: Peşin, Hesaba Havale Peşin, Mail Order, 7/15/30/45/60/75/90/120 Gün; kartta listede olmayan değer (ör. 79) eklenmez, 'Seçilmedi' gelir. Mail Order vade takibinde 0 gün. 2. adımdan 'Bu işleme özel teslimat adresi' seçeneği kaldırıldı.",
     "changedFiles": [
-      "auth.js",
-      "cihaz-data.js",
-      "cihaz-kullanici-render.js",
-      "cihaz-kullanici.html",
-      "cihaz-onay-bekliyor.html",
-      "cihaz-onay-panel.js",
-      "cihaz-onay-style.css",
-      "database.rules.json",
-      "guvenlik-render.js",
-      "login-render.js",
-      "login-style.css",
-      "login.html",
-      "yonetici-giris.js",
-      "yonetim-penceresi.js",
+      "musteri-pencere.js",
+      "vade-takip-data.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.26.12.26-23:50.1914",
-    "date": "26.12.2026 23:50",
+    "version": "TKP.27.12.26-00:05.1915",
+    "date": "27.12.2026 00:05",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-00:05.1915",
+      "timestamp": 1798319154079,
+      "dateTime": "27.12.2026 00:05",
+      "title": "İşlem Yap: sabit vade listesi, özel teslimat adresi kaldırıldı",
+      "summary": "Vade listesi sabit: Peşin, Hesaba Havale Peşin, Mail Order, 7/15/30/45/60/75/90/120 Gün; kartta listede olmayan değer (ör. 79) eklenmez, 'Seçilmedi' gelir. Mail Order vade takibinde 0 gün. 2. adımdan 'Bu işleme özel teslimat adresi' seçeneği kaldırıldı.",
+      "changedFiles": [
+        "musteri-pencere.js",
+        "vade-takip-data.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.26.12.26-23:50.1914",
       "timestamp": 1798318212459,
