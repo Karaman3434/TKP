@@ -3,24 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-00:19.1916",
-    "timestamp": 1798319958856,
-    "dateTime": "27.12.2026 00:19",
-    "title": "Yarım işlem 30 dakika kuralı, eski teklifler sorulmuyor",
-    "summary": "Kaydedilmemiş sepet + seçili müşteri + İşlem Yap seçimleri, işleme 30 dakika dokunulmazsa her sayfada sıfırlanır (eski: yalnız Sepet, 10 dk). 30 dakikadan eski sepet yedeği geri yüklenmez. 'Bu müşteride açık bir belge var' yalnız son 30 dakikada kaydedilen belgeler için çıkar. Kayıtlı belgeler ve Beklet işlemleri silinmez.",
+    "id": "TKP.27.12.26-01:04.1917",
+    "timestamp": 1798322686078,
+    "dateTime": "27.12.2026 01:04",
+    "title": "İşlem Yap: İşlem Özeti adımı, Sepet'te İşlem Bilgileri",
+    "summary": "İşlem Yap penceresine 5. adım İşlem Özeti eklendi: ortak işlem tablosundaki cari kartın aynısı (müşteri şeridi, Vade/Fatura/Kargo, seçilen adres ve yetkili); 'ÜRÜN SEÇMEYE GEÇ' ile sepete geçilir. Tuş yazısı: bilgi seçiliyse 'İŞLEME EKLE', değilse 'DEVAM ET'. Adım etiketleri ve numaralar kaldırıldı; Geri önceki adıma döner. Sepet'te müşteri şeridine dokununca aynı kart 'İşlem Bilgileri' penceresinde açılır.",
     "changedFiles": [
-      "auth.js",
-      "cart-data.js",
-      "customer-data.js",
+      "cart-render.js",
       "musteri-pencere.js",
-      "reports-data.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-00:19.1916",
-    "date": "27.12.2026 00:19",
+    "version": "TKP.27.12.26-01:04.1917",
+    "date": "27.12.2026 01:04",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-01:04.1917",
+      "timestamp": 1798322686078,
+      "dateTime": "27.12.2026 01:04",
+      "title": "İşlem Yap: İşlem Özeti adımı, Sepet'te İşlem Bilgileri",
+      "summary": "İşlem Yap penceresine 5. adım İşlem Özeti eklendi: ortak işlem tablosundaki cari kartın aynısı (müşteri şeridi, Vade/Fatura/Kargo, seçilen adres ve yetkili); 'ÜRÜN SEÇMEYE GEÇ' ile sepete geçilir. Tuş yazısı: bilgi seçiliyse 'İŞLEME EKLE', değilse 'DEVAM ET'. Adım etiketleri ve numaralar kaldırıldı; Geri önceki adıma döner. Sepet'te müşteri şeridine dokununca aynı kart 'İşlem Bilgileri' penceresinde açılır.",
+      "changedFiles": [
+        "cart-render.js",
+        "musteri-pencere.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-00:19.1916",
       "timestamp": 1798319958856,
