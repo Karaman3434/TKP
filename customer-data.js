@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.24.12.26-12:26.1903
+  customer-data.js — TKP.26.12.26-23:06.1912
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -135,9 +135,8 @@ var CustomerData = (function(){
       var fp = birlestir(fl, secim.faturalar);
       if(fp.length) r.faturaAdresi = {etiket: "Fatura Adresi", adres: fp.join("\n\n")};
       else r.faturaBos = true;
-      var tp = [];
-      if(secim.teslimatAyni) tp.push(AYNI_ISARET);
-      tp = tp.concat(birlestir(tl, secim.teslimatlar));
+      // 26.12.2026 (Abdullah — NET KURAL): "Fatura adresiyle aynı" kaldırıldı; seçilmeyen teslimat belgede hiç olmaz.
+      var tp = birlestir(tl, secim.teslimatlar);
       var oz = String(secim.teslimatOzel || "").trim();
       if(oz) tp.push(oz);
       if(tp.length) r.teslimatAdresi = {etiket: oz ? "İşleme özel teslimat adresi" : "Teslimat Adresi", adres: tp.join("\n\n"), islemeOzel: !!oz};
@@ -157,7 +156,21 @@ var CustomerData = (function(){
   }
   // Düz metin gösterimi (WhatsApp/metin belge): "=AYNI=" işareti okunur metne çevrilir.
   function adresMetniOku(metin){
-    return String(metin || "").split(/\n\n+/).map(function(p){ return p === AYNI_ISARET ? "Fatura adresiyle aynı" : p; }).join(" | ");
+    return String(metin || "").split(/\n\n+/).filter(function(p){ return p.trim() && p !== AYNI_ISARET; }).join(" | ");
+  }
+  // İŞLEM KOŞULU (26.12.2026, Abdullah onayı — 4 adımlı İşlem Yap): bu işlemde gösterilecek vade/fatura/kargo.
+  // Aynı müşteri için: işleme özel seçilen değer (vadeOzel/faturaOzel/kargoOzel) önce; kosulGizli[alan] ise "" (belgede yok).
+  function islemKosulu(musteri, secim){
+    musteri = musteri || {}; secim = secim || {};
+    var r = {vade: musteri.vade == null ? "" : String(musteri.vade), fatura: musteri.fatura || "", kargo: musteri.kargo || ""};
+    if(secim.musteriId && musteri.id && secim.musteriId === musteri.id){
+      if(secim.vadeOzel) r.vade = secim.vadeOzel;
+      if(secim.faturaOzel) r.fatura = secim.faturaOzel;
+      if(secim.kargoOzel) r.kargo = secim.kargoOzel;
+      var g = secim.kosulGizli || {};
+      ["vade", "fatura", "kargo"].forEach(function(a){ if(g[a] === true) r[a] = ""; });
+    }
+    return r;
   }
 
   // SEÇİLİ YETKİLİLERİ ÇÖZ (12.11.2026, TEK KAYNAK — Sepet, Gönder ve Mail/WhatsApp görseli bunu kullanır):
@@ -167,6 +180,7 @@ var CustomerData = (function(){
   function seciliYetkilileriCoz(musteri, secim){
     var l = (musteri && musteri.iletisimler) || [];
     secim = secim || {};
+    if(secim.yetkiliBos === true) return [];   // 26.12.2026: 4 adımlı İşlem Yap'ta yetkili bilerek seçilmedi
     var idx = (Array.isArray(secim.yetkililer) && secim.yetkililer.length) ? secim.yetkililer
             : (secim.yetkili != null ? [secim.yetkili] : []);
     var sonuc = [];
@@ -1194,6 +1208,7 @@ var CustomerData = (function(){
     ilKodlariListele: ilKodlariListele,
     ilListesiGetir: ilListesiGetir,
     adresKonumAyikla: adresKonumAyikla, musteriKonumu: musteriKonumu, faturaAdresiSadele: faturaAdresiSadele,
+    islemKosulu: islemKosulu,
     adresKonumIceriyor: adresKonumIceriyor, adresParcala: adresParcala, telefonDuzenle: telefonDuzenle,
     ilKoduEkleGuncelle: ilKoduEkleGuncelle,
     ilKoduSil: ilKoduSil,

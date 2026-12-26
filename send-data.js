@@ -1,7 +1,7 @@
 /*
-  send-data.js — TKP.20.12.26-16:38.1864
+  send-data.js — TKP.26.12.26-23:06.1912
   (30.11.2026: cariSnapshotOlustur, İşlem Yap panelinde seçilen işleme özel vade/fatura/kargo'yu snapshot'a yazar)
-  (önceki: TKP.20.12.26-16:38.1864)
+  (önceki: TKP.26.12.26-23:06.1912)
   ============
   TEK görevi: sepeti + seçili müşteriyi + belge türünü alıp Firebase
   arşivine ESKİ UYGULAMAYLA UYUMLU bir kayıt yazmak. Uyumluluk önemli:
@@ -169,8 +169,11 @@ var SendData = (function(){
   function ozelKosulOku(musteri){
     try{
       var sk = JSON.parse(localStorage.getItem('weiconv2_secili_iletisim')||'{}');
-      if(sk && musteri && sk.musteriId && sk.musteriId === musteri.id && (sk.vadeOzel || sk.faturaOzel || sk.kargoOzel)){
-        return {vade:String(sk.vadeOzel||''), fatura:String(sk.faturaOzel||''), kargo:String(sk.kargoOzel||'')};
+      // 26.12.2026: kosulGizli (4 adımlı İşlem Yap'ta seçilmeyen vade/fatura/kargo) da taşınır — belgede gösterilmez.
+      var gz = (sk && sk.kosulGizli) || {};
+      var gizli = {vade: gz.vade === true, fatura: gz.fatura === true, kargo: gz.kargo === true};
+      if(sk && musteri && sk.musteriId && sk.musteriId === musteri.id && (sk.vadeOzel || sk.faturaOzel || sk.kargoOzel || gizli.vade || gizli.fatura || gizli.kargo)){
+        return {vade:String(sk.vadeOzel||''), fatura:String(sk.faturaOzel||''), kargo:String(sk.kargoOzel||''), gizli: gizli};
       }
     }catch(e){}
     return null;
@@ -312,7 +315,10 @@ var SendData = (function(){
                 var sn = eskiKayit.transactionCustomerInfo;
                 ["vade","fatura","kargo"].forEach(function(a){
                   if(ozRev[a]){ sn[a] = ozRev[a]; if(!sn.ozelKosul) sn.ozelKosul = {}; sn.ozelKosul[a] = true; }
+                  // 26.12.2026: revizede seçilmeyen koşul belgede gizlenir, seçilen yeniden görünür
+                  if(ozRev.gizli){ if(!sn.gizli) sn.gizli = {}; if(ozRev.gizli[a]) sn.gizli[a] = true; else delete sn.gizli[a]; }
                 });
+                if(sn.gizli && !Object.keys(sn.gizli).length) delete sn.gizli;
               }
               var eskiToplam = (eskiKayit.urunler||[]).reduce(function(s,u){ return s+(u.toplamEuro||0); }, 0);
               if(!eskiKayit.revizeGecmisi) eskiKayit.revizeGecmisi = [];

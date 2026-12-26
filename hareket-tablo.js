@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.24.12.26-19:19.1909
-  (önceki: TKP.24.12.26-19:19.1909)
+  hareket-tablo.js — TKP.26.12.26-23:06.1912
+  (önceki: TKP.26.12.26-23:06.1912)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -531,8 +531,10 @@ var HareketTablo = (function(){
       return "<div class='cb-kt cb-kt--" + sinif + "'>" + ik(ikAd, "cb-kt-ik") + "<span class='cb-kt-ay'></span>"
         + "<span class='cb-kt-metin'><span class='cb-kt-et'>" + et + "</span><span class='cb-kt-de'>" + htmlEsc(de || "-") + "</span></span></div>";
     }
-    var html = isimHtml
-      + "<div class='cb-kosul'>" + karo("vade", "vade", "VADE", vade) + karo("fatura", "fatura", "FATURA", faturaTuru) + karo("kargo", "kargo", "KARGO", kargo) + "</div>";
+    // 26.12.2026 (Abdullah — NET KURAL): seçilmeyen (boş) vade/fatura/kargo kutusu basılmaz; hiçbiri yoksa satır da yok.
+    function dolu(v){ return !!(v && String(v).trim() && String(v).trim() !== "-"); }
+    var karolar = (dolu(vade) ? karo("vade", "vade", "VADE", vade) : "") + (dolu(faturaTuru) ? karo("fatura", "fatura", "FATURA", faturaTuru) : "") + (dolu(kargo) ? karo("kargo", "kargo", "KARGO", kargo) : "");
+    var html = isimHtml + (karolar ? "<div class='cb-kosul'>" + karolar + "</div>" : "");
     // ÖDEME GÜNÜ PANELİ (10.11.2026): yalnız Belge Önizleme 11. parametreyi geçirir (program içi bilgi; Gönder/Mail/WhatsApp'a hiç girmez).
     if(ekKosulHtml) html += ekKosulHtml;
     // 11.12.2026 (Abdullah isteği — "Kaldır"): Fatura / Teslimat adresi kutularındaki kopyala tuşu kaldırıldı.
@@ -572,18 +574,21 @@ var HareketTablo = (function(){
       if(a === "=AYNI=") return "<span class='cb-teslimat-ayni'>Teslimat adresi ve fatura adresi aynıdır.</span>";
       var tp = CDv ? CDv.adresParcala(a, {}, "teslimat") : {konum: ""}; return tp.konum ? konumSatiri(tp.acik, tp.konum) : htmlEsc(a);
     }
-    function teslimatMetni(a){ return String(a).split(/\n\n+/).filter(function(x){ return x.trim(); }).map(teslimatMetni1).join(AYRAC); }
+    // 26.12.2026: "Fatura adresiyle aynı" (=AYNI=) kaldırıldı — eski kayıtlarda da yazılmaz.
+    function tesParcalar(a){ return String(a || "").split(/\n\n+/).filter(function(x){ return x.trim() && x.trim() !== "=AYNI="; }); }
+    function teslimatMetni(a){ return tesParcalar(a).map(teslimatMetni1).join(AYRAC); }
     // 24.12.2026 (Abdullah onayı — "boş bırakma seçeneği"): fatura adresi boşsa dışarı giden belgede (Mail/WhatsApp görseli) kutu basılmaz;
     // program içinde "Girilmemiş" uyarısı kalır.
     // Firmanın telefon/e-posta satırı fatura kartının içinde durur: adres boşsa kart yalnız o satırla kalır.
-    var kartlar = (!faturaParcalar.length && koduGizle)
+    // 26.12.2026 (Abdullah — NET KURAL): fatura adresi seçilmediyse kutu HER YERDE basılmaz ("Girilmemiş" yok).
+    var kartlar = (!faturaParcalar.length)
       ? (iletisim ? "<section class='cb-kart cb-kart--fatura'><div class='cb-govde'>" + iletisim + "</div></section>" : "")
       : "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA ADRESİ", faturaAdr ? kopyaTusu() : "")
       + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + faturaMetin + "</div>" + iletisim + "</div></section>";
     // 10.12.2026 (Abdullah onayı — "C" sade kutu): etiket "TESLİMAT ADRESİ"; stil cari-blok-style.css sonunda, kesik çerçeve teslimatKenariCiz().
     // TESLİMAT ADRESİ YOKSA NOT (10.12.2026, Abdullah onayı): müşterinin fatura adresi dışında teslimat adresi yoksa
     // (ya da işlemde teslimat adresi seçilmemişse — eski kayıtlar dahil) kutu gizlenmez; adres yerine kırmızı not yazılır.
-    var tesDolu = !!(teslimatAdr && String(teslimatAdr).trim());
+    var tesDolu = tesParcalar(teslimatAdr).length > 0;
     var faturaDolu = !!(faturaAdr && String(faturaAdr).trim());
     if(tesDolu){
       kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", kopyaTusu())
@@ -591,7 +596,7 @@ var HareketTablo = (function(){
     } else if(false && faturaDolu){
       // 24.12.2026 (Abdullah: "Teslimat adresi ve fatura adresi aynıdır" yalnız seçilirse yazılsın): teslimat seçilmediyse
       // bu otomatik not artık basılmaz; "Fatura adresiyle aynı" seçeneği "=AYNI=" olarak gelir (yukarıda tesDolu dalı).
-    } else if(!teslimatBossaGizle && !faturaDolu){
+    } else if(false && !teslimatBossaGizle && !faturaDolu){   // 26.12.2026 NET KURAL: seçilmeyen teslimat için "Girilmemiş" kutusu da yok
       kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", "")
         + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'><span class='belge-adres-bos'>Girilmemiş</span></div></div></section>";
     }

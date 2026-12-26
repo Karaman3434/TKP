@@ -1,5 +1,5 @@
 /*
- * islem-cari-snapshot.js — TKP.24.12.26-12:13.1902
+ * islem-cari-snapshot.js — TKP.26.12.26-23:06.1912
  * 30.11.2026 (Abdullah): İşlem Yap panelinde seçilen İŞLEME ÖZEL vade/fatura/kargo snapshot'a yazılır;
  * hangileri özel seçildiyse snapshot.ozelKosul {vade,fatura,kargo:true} ile işaretlenir (Vade Takip bunu okur).
  * Müşteri kartındaki sabit değerler DEĞİŞMEZ.
@@ -17,6 +17,8 @@ var IslemCariSnapshot = (function(){
     alanlar = alanlar || {};
     var snapshot = {schemaVersion:1,capturedAt:Number(alanlar.capturedAt)||Date.now(),musteriKodu:temiz(alanlar.musteriKodu),musteriAdi:temiz(alanlar.musteriAdi),ilce:temiz(alanlar.ilce),sehir:temiz(alanlar.sehir),vade:temiz(alanlar.vade),fatura:temiz(alanlar.fatura),kargo:temiz(alanlar.kargo),faturaAdresi:temiz(alanlar.faturaAdresi),teslimatAdresi:temiz(alanlar.teslimatAdresi),yetkililer:Array.isArray(alanlar.yetkililer)?kopyala(alanlar.yetkililer):[],not:temiz(alanlar.not)};
     if(alanlar.ozelKosul && typeof alanlar.ozelKosul==='object'){ var oz={}; ['vade','fatura','kargo'].forEach(function(k){ if(alanlar.ozelKosul[k]===true) oz[k]=true; }); if(Object.keys(oz).length) snapshot.ozelKosul=oz; }
+    // 26.12.2026 (Abdullah — NET KURAL): işlemde seçilmeyen vade/fatura/kargo belgede gösterilmez (değer kayıtta kalır, Vade Takip için).
+    if(alanlar.gizli && typeof alanlar.gizli==='object'){ var gz={}; ['vade','fatura','kargo'].forEach(function(k){ if(alanlar.gizli[k]===true) gz[k]=true; }); if(Object.keys(gz).length) snapshot.gizli=gz; }
     var eksik=ZORUNLU.filter(function(k){return !snapshot[k];});return {snapshot:snapshot,eksik:eksik,gecerli:eksik.length===0};
   }
   // Master alanları ve açık seçimleri eşler; send-data.js yeni işlem snapshot'ı için kullanır.
@@ -26,7 +28,7 @@ var IslemCariSnapshot = (function(){
     // 24.12.2026: işlemde fatura adresi bilerek BOŞ bırakıldıysa (secilen.faturaBos) Cari Kart adresine düşülmez.
     var fatura = secilen.faturaBos ? "" : secilen.faturaAdresi || (Array.isArray(m.faturaAdresleri) && m.faturaAdresleri.length ? m.faturaAdresleri[0] : null) || m.acikAdres || "";
     var oz = ek.ozelKosul || {};
-    return olustur({musteriKodu:m.id,musteriAdi:m.ad,ilce:m.sehir,sehir:m.il,vade:(oz.vade||m.vade),fatura:(oz.fatura||m.fatura),kargo:(oz.kargo||m.kargo),ozelKosul:{vade:!!oz.vade,fatura:!!oz.fatura,kargo:!!oz.kargo},faturaAdresi:fatura,teslimatAdresi:ek.teslimatSecildi?(secilen.teslimatAdresi||""):"",yetkililer:ek.yetkililerSecildi&&Array.isArray(secilen.yetkililer)?secilen.yetkililer:[],not:ek.notSecildi?ek.not:""});
+    return olustur({musteriKodu:m.id,musteriAdi:m.ad,ilce:m.sehir,sehir:m.il,vade:(oz.vade||m.vade),fatura:(oz.fatura||m.fatura),kargo:(oz.kargo||m.kargo),ozelKosul:{vade:!!oz.vade,fatura:!!oz.fatura,kargo:!!oz.kargo},gizli:oz.gizli||null,faturaAdresi:fatura,teslimatAdresi:ek.teslimatSecildi?(secilen.teslimatAdresi||""):"",yetkililer:ek.yetkililerSecildi&&Array.isArray(secilen.yetkililer)?secilen.yetkililer:[],not:ek.notSecildi?ek.not:""});
   }
   function kayittanOku(kayit){return kayit&&kayit.transactionCustomerInfo?kopyala(kayit.transactionCustomerInfo):null;}
   return {olustur:olustur,musteridenOlustur:musteridenOlustur,kayittanOku:kayittanOku,zorunluAlanlar:ZORUNLU.slice()};

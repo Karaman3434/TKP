@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.24.12.26-19:19.1909
+  send-render.js — TKP.26.12.26-23:06.1912
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -169,6 +169,7 @@ var FORM_BASLIK = {
 // ÇOKLU YETKİLİ (08.11.2026): popup'ta birden fazla yetkili seçildiyse hepsi, yoksa tek seçili.
 function seciliYetkililerDizisi(yetkililer, secim, tek){
   // 12.11.2026: çözüm tek kaynakta (CustomerData.seciliYetkilileriCoz) — önce ada göre, sonra indeks.
+  if(secim && secim.yetkiliBos === true) return [];   // 26.12.2026: yetkili bilerek seçilmedi → tabloda yetkili yok
   var d = CustomerData.seciliYetkilileriCoz({iletisimler: yetkililer}, secim);
   return d.length ? d : (tek ? [tek] : []);
 }
@@ -363,9 +364,12 @@ document.addEventListener("keydown", function(ev){
 
 function tamOnizlemeHtmlOlustur(musteri, sepet, tip, kur, kdv, kanal, kod){
   var basit = kanal === "whatsapp";
-  var vade = vadeGosterimMetni(musteri.vade);
-  var faturaTuru = musteri.fatura || "";
-  var kargo = musteri.kargo || "";
+  // 26.12.2026 (Abdullah onayı): işleme özel / seçilmeyen (gizli) vade·fatura·kargo — tek kaynak CustomerData.islemKosulu.
+  var ikSecim = {}; try{ ikSecim = JSON.parse(localStorage.getItem("weiconv2_secili_iletisim")||"{}"); }catch(e){}
+  var ik = CustomerData.islemKosulu ? CustomerData.islemKosulu(musteri, ikSecim) : {vade: musteri.vade, fatura: musteri.fatura || "", kargo: musteri.kargo || ""};
+  var vade = vadeGosterimMetni(ik.vade);
+  var faturaTuru = ik.fatura || "";
+  var kargo = ik.kargo || "";
   var faturaAdr = seciliAdresler.faturaAdresi ? (seciliAdresler.faturaAdresi.adres||"") : "";
   var teslimatAdr = seciliAdresler.teslimatAdresi ? (seciliAdresler.teslimatAdresi.adres||"") : "";
   // İŞLEM İÇİN SEÇİM (WG.090926.196): tabloda/mailde artık TÜM yetkililer
@@ -527,9 +531,12 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
   // "şu an" göstermez, kaydın GERÇEK tarih/saatini gösterir.
   var tarihStr = tarihSaatStr(orijinalTarih);
 
-  var vade = vadeGosterimMetni(musteri.vade);
-  var faturaTuru = musteri.fatura || "";
-  var kargo = musteri.kargo || "";
+  // 26.12.2026 (Abdullah onayı): işleme özel / seçilmeyen (gizli) vade·fatura·kargo — tek kaynak CustomerData.islemKosulu.
+  var ikSecim = {}; try{ ikSecim = JSON.parse(localStorage.getItem("weiconv2_secili_iletisim")||"{}"); }catch(e){}
+  var ik = CustomerData.islemKosulu ? CustomerData.islemKosulu(musteri, ikSecim) : {vade: musteri.vade, fatura: musteri.fatura || "", kargo: musteri.kargo || ""};
+  var vade = vadeGosterimMetni(ik.vade);
+  var faturaTuru = ik.fatura || "";
+  var kargo = ik.kargo || "";
   var faturaAdr = seciliAdresler.faturaAdresi ? (seciliAdresler.faturaAdresi.adres||"") : "";
   var teslimatAdr = seciliAdresler.teslimatAdresi ? (seciliAdresler.teslimatAdresi.adres||"") : "";
   // İŞLEM İÇİN SEÇİM (WG.090926.196): tabloda/mailde artık TÜM yetkililer
@@ -1102,7 +1109,9 @@ function metinBelgeVerisi(){
       adres: [fAdr, ilce].filter(Boolean).join(fAdr && ilce ? ", " : ""),
       teslimat: tAdr,
       yetkili: y ? {isim: y.isim || "", telefon: y.telefon || "", eposta: y.eposta || ""} : null,
-      vade: vadeGosterimMetni(m.vade), fatura: m.fatura || "", kargo: m.kargo || ""
+      vade: vadeGosterimMetni(CustomerData.islemKosulu ? CustomerData.islemKosulu(m, secim).vade : m.vade),
+      fatura: CustomerData.islemKosulu ? CustomerData.islemKosulu(m, secim).fatura : (m.fatura || ""),
+      kargo: CustomerData.islemKosulu ? CustomerData.islemKosulu(m, secim).kargo : (m.kargo || "")
     },
     urunler: g.sepet || [], kur: g.kur, kdv: g.kdv,
     hesapla: function(u){ return CartData.hesapla(u, g.kur, g.kdv); },

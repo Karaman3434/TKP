@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.24.12.26-19:19.1909
+  cart-render.js — TKP.26.12.26-23:06.1912
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -195,7 +195,10 @@ function adresleriBelirle(musteri){
   // yetkilileri gösteriyordu, Formu Görüntüle ise doğru tek kişiyi
   // gösteriyordu (o an localStorage'dan taze okuyordu). Artık seçili
   // yetkili de kayda işleniyor — bkz. send-data.js, belge-render.js.
-  if(musteri.iletisimler && musteri.iletisimler.length){
+  if(secim && secim.yetkiliBos === true){
+    // 26.12.2026 (Abdullah — NET KURAL): 4 adımlı İşlem Yap'ta yetkili seçilmedi → kayıtta ve tabloda yetkili yok.
+    seciliAdresler.yetkili = null; seciliAdresler.yetkililer = [];
+  } else if(musteri.iletisimler && musteri.iletisimler.length){
     var yl = CustomerData.seciliYetkilileriCoz(musteri, secim);   // 12.11.2026: önce ada göre (tek kaynak)
     seciliAdresler.yetkili = yl[0] || musteri.iletisimler[0];
     // ÇOKLU YETKİLİ (08.11.2026, Abdullah onayı — yeni İşlem Yap popup'ı): secim.yetkililer

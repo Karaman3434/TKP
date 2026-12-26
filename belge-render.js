@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.24.12.26-19:19.1909
+  belge-render.js — TKP.26.12.26-23:06.1912
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -188,6 +188,9 @@ function belgeyiCiz(kayit, musteri){
     })(cariSnapshot ? cariSnapshot.vade : (musteri && musteri.vade));
     var faturaTuru = cariSnapshot ? (cariSnapshot.fatura||"") : ((musteri && musteri.fatura) || "");
     var kargo = cariSnapshot ? (cariSnapshot.kargo||"") : ((musteri && musteri.kargo) || "");
+    // 26.12.2026 (Abdullah — NET KURAL): işlemde seçilmeyen vade/fatura/kargo belgede yok.
+    var snGizli = (cariSnapshot && cariSnapshot.gizli) || {};
+    if(snGizli.vade) vade = ""; if(snGizli.fatura) faturaTuru = ""; if(snGizli.kargo) kargo = "";
     var adresMetni = function(v){ return v && typeof v==="object" ? (v.adres||"") : (v||""); };
     var faturaAdr = cariSnapshot ? adresMetni(cariSnapshot.faturaAdresi) : adresMetni(kayit.faturaAdresi);
     var teslimatAdr = cariSnapshot ? adresMetni(cariSnapshot.teslimatAdresi) : adresMetni(kayit.teslimatAdresi);
@@ -457,7 +460,7 @@ function bhpAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(bhpAbkModulYukleniyor) return;
   bhpAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.24.12.26-19:19.1909";
+  s.src = "acik-belge-kontrol.js?v=TKP.26.12.26-23:06.1912";
   s.onload = function(){
     bhpAbkModulYukleniyor = false;
     bhpAbkModulBekleyenler.forEach(function(fn){ fn(); });
