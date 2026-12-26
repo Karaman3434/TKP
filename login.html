@@ -23,8 +23,8 @@
 <script src="ortak-araclar.js?v=TKP.26.12.26-19:55.1911"></script>
 <link rel="stylesheet" href="tasarim-temel.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="home-style.css?v=TKP.12.12.26-21:03.1853">
-<link rel="stylesheet" href="login-style.css?v=TKP.23.12.26-23:06.1898">
-<link rel="stylesheet" href="cihaz-onay-style.css?v=TKP.24.12.26-10:28.1900">
+<link rel="stylesheet" href="login-style.css?v=TKP.26.12.26-23:50.1914">
+<link rel="stylesheet" href="cihaz-onay-style.css?v=TKP.26.12.26-23:50.1914">
   <link rel="stylesheet" href="ok-standardi.css?v=TKP.24.12.26-12:13.1902">
 </head>
 <body>
@@ -34,22 +34,22 @@
 
 <main class="giris-kutu">
   <div class="logo">İŞ TAKİP</div>
-  <!-- 23.12.2026 (Abdullah onayı — istisnasız cihaz onayı): linke tıklayan cihaz önce kendini tanıtır.
-       İsim verilmeden giriş formu açılmaz (login-render.js). -->
-  <div class="co-adim" id="coAdim"><span class="co-adim--simdi" id="coAdim1">1 Cihaz adı</span><span id="coAdim2">2 Giriş</span><span>3 Onay</span></div>
-  <section id="coTanit" hidden>
-    <div class="co-ikon">📱</div>
-    <h1 class="co-baslik">Cihazını Tanıt</h1>
-    <p class="co-metin">Bu cihaza bir isim ver. İsim verilmeden program açılmaz.</p>
-    <label for="coAdGirdi">CİHAZ ADI</label>
-    <input type="text" id="coAdGirdi" maxlength="60" autocomplete="off" placeholder="örn. Yasin - iPhone 13">
-    <div class="co-ornek"><button type="button">Telefon</button><button type="button">Tablet</button><button type="button">Ofis bilgisayarı</button></div>
-    <div class="co-hata" id="coAdHata">Lütfen bu cihaza bir isim ver.</div>
-    <button type="button" class="giris-buton" id="coDevamBtn">Devam →</button>
-    <div class="co-bilgi">🔒 Bu cihaz yönetici panelinde bu isimle görünecek. Giriş yaptıktan sonra <b>yönetici onayı</b> olmadan program açılmaz.</div>
+  <!-- 26.12.2026 (Abdullah onayı — yönetici girişi): sıra 1 Hesap türü → 2 Giriş (e-posta + şifre) →
+       3 Cihaz adı (girişten sonra) → 4 Onay (kullanıcı: yönetici onayı; yönetici: yönetici kullanıcı adı + şifresi).
+       Akış login-render.js'te; 4. adım cihaz-onay-bekliyor.html + yonetici-giris.js. -->
+  <div class="co-adim" id="coAdim"><span id="coAdim1">1 Hesap türü</span><span id="coAdim2">2 Giriş</span><span id="coAdim3">3 Cihaz adı</span><span id="coAdim4">4 Onay</span></div>
+  <section id="coTur" hidden>
+    <h1 class="co-baslik">Hesap Türünü Seç</h1>
+    <p class="co-metin">Programa hangi hesapla gireceksin?</p>
+    <div class="co-tur">
+      <button type="button" data-tur="kullanici"><i>👤</i><b>Kullanıcı</b><small>Satış, sepet, gönderim</small></button>
+      <button type="button" data-tur="yonetici"><i>🛡️</i><b>Yönetici</b><small>Tüm program + Yönetici Paneli</small></button>
+    </div>
+    <div class="co-hata" id="coTurHata">Lütfen hesap türünü seç.</div>
+    <button type="button" class="giris-buton" id="coTurDevam">Devam →</button>
   </section>
-  <section id="girisFormu">
-  <div class="co-cip"><span class="co-cip-ik">📱</span><div><b id="coCipAd"></b><small>Bu cihazın adı</small></div><button type="button" id="coAdDegistir">Değiştir</button></div>
+  <section id="girisFormu" hidden>
+  <div class="co-roz-sar"><span class="co-roz" id="coRoz"></span></div>
   <h1>Giriş Yap</h1>
 
   <label for="girisEmail">E-posta / Kullanıcı Adı</label>
@@ -61,6 +61,18 @@
   <p class="giris-hata" id="girisHata" hidden></p>
 
   <button class="giris-buton" id="girisBtn">Giriş Yap</button>
+  <button type="button" class="co-link" id="coTurDegistir">Hesap türünü değiştir</button>
+  </section>
+  <section id="coTanit" hidden>
+    <div class="co-ikon">📱</div>
+    <h1 class="co-baslik">Cihazını Tanıt</h1>
+    <p class="co-metin">Bu cihaza bir isim ver. İsim verilmeden program açılmaz.</p>
+    <label for="coAdGirdi">CİHAZ ADI</label>
+    <input type="text" id="coAdGirdi" maxlength="60" autocomplete="off" placeholder="örn. Yasin - iPhone 13">
+    <div class="co-ornek"><button type="button">Telefon</button><button type="button">Tablet</button><button type="button">Ofis bilgisayarı</button></div>
+    <div class="co-hata" id="coAdHata">Lütfen bu cihaza bir isim ver.</div>
+    <button type="button" class="giris-buton" id="coDevamBtn">Devam →</button>
+    <div class="co-bilgi">🔒 Bu cihaz yönetici panelinde bu isimle görünecek. Kullanıcı hesabında <b>yönetici onayı</b>, yönetici hesabında <b>yönetici kullanıcı adı ve şifresi</b> olmadan program açılmaz.</div>
   </section>
 </main>
 
@@ -68,9 +80,9 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="firebase-config.js?v=WG.271026.2238.1121"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="auth.js?v=TKP.24.12.26-10:28.1900"></script>
+<script src="auth.js?v=TKP.26.12.26-23:50.1914"></script>
 <script src="karsilama.js?v=TKP.08.11.26-18:20.1512"></script>
 <script src="guvenlik.js?v=TKP.20.12.26-16:38.1864"></script>
-<script src="login-render.js?v=TKP.23.12.26-23:06.1898"></script>
+<script src="login-render.js?v=TKP.26.12.26-23:50.1914"></script>
 </body>
 </html>

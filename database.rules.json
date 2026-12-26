@@ -145,6 +145,11 @@
         }
       }
     },
+    "yoneticiGiris": {
+      ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      ".validate": "newData.hasChildren(['kullaniciAdi', 'tuz', 'ozet', 'tekrar']) && newData.child('kullaniciAdi').isString() && newData.child('kullaniciAdi').val().length >= 3 && newData.child('kullaniciAdi').val().length <= 40 && newData.child('ozet').isString() && newData.child('ozet').val().length === 64 && newData.child('tuz').isString() && newData.child('tekrar').isNumber()"
+    },
     "sepetTaslak": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",

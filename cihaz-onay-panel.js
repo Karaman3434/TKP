@@ -1,4 +1,4 @@
-/* cihaz-onay-panel.js — TKP.24.12.26-12:13.1902
+/* cihaz-onay-panel.js — TKP.26.12.26-23:50.1914
    ONAY BEKLEYEN CİHAZLAR — yönetici (23.12.2026, Abdullah onayı — istisnasız cihaz onayı):
    • Kaynak: cihazOnaylari/{uid}/{cihazId} = {durum: bekliyor|onayli|reddedildi, cihazAdi, hesap, cihazTipi, istek}.
      Onay CİHAZ + HESAP içindir (bkz. auth.js cihazOnayKapisi).
@@ -122,11 +122,11 @@
         var t = tur(o.k.cihazTipi, o.ad);
         return "<div class='co-ah-s' data-uid='" + esc(o.uid) + "' data-id='" + esc(o.id) + "'>"
           + "<div class='co-ah-k" + t[1] + "'><b>" + t[0] + "</b><small>CİHAZ</small></div>"
-          + "<div class='co-ah-o'><div class='co-ah-ad'><span>" + esc(o.ad) + "</span><i>Kullanıcı</i></div>"
+          + "<div class='co-ah-o'><div class='co-ah-ad'><span>" + esc(o.ad) + "</span>" + (o.k.rol === "yonetici" ? "<i class='co-ah-y'>Yönetici</i>" : "<i>Kullanıcı</i>") + "</div>"
           + "<div class='co-ah-d'>" + esc((o.k.cihazTipi ? o.k.cihazTipi + " · " : "") + "son giriş " + (o.son ? zaman(o.son) : "—")) + "</div></div>"
           + "<button type='button' class='co-ah-kaldir' data-is='onayKaldir'>Onayı Kaldır</button></div>";
       }).join("")
-      + "<div class='co-ah-not'>Yönetici paneli yalnız Samsung S22’de açılır. Onayı kaldırılan cihaz bir dahaki açılışta yeniden onay ister.</div>";
+      + "<div class='co-ah-not'>Yönetici paneli Samsung S22’de ve yönetici kullanıcı adı ile şifresiyle onaylanan cihazlarda (Yönetici) açılır. Onayı kaldırılan cihaz bir dahaki açılışta yeniden onay ister.</div>";
   }
   function isYap(ev){
     var t = ev.target.closest && ev.target.closest("button[data-is]");

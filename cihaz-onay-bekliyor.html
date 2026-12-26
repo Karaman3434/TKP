@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="home-style.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="cihaz-engelli-style.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="cihaz-onay-bekliyor-style.css?v=WG.251026.0145.1014">
-<link rel="stylesheet" href="cihaz-onay-style.css?v=TKP.24.12.26-10:28.1900">
+<link rel="stylesheet" href="cihaz-onay-style.css?v=TKP.26.12.26-23:50.1914">
   <link rel="stylesheet" href="ok-standardi.css?v=TKP.24.12.26-12:13.1902">
 </head>
 <body>
@@ -45,7 +45,23 @@
 
 <main class="engelli-kutu">
   <div class="logo">İŞ TAKİP</div>
-  <div class="co-adim"><span class="co-adim--tamam">✓ Cihaz adı</span><span class="co-adim--tamam">✓ Giriş</span><span class="co-adim--simdi">3 Onay</span></div>
+  <div class="co-adim"><span class="co-adim--tamam">✓ Hesap türü</span><span class="co-adim--tamam">✓ Giriş</span><span class="co-adim--tamam">✓ Cihaz adı</span><span class="co-adim--simdi">4 Onay</span></div>
+  <!-- 26.12.2026 (Abdullah onayı — yönetici girişi): yönetici hesabı (?yonetici=1) başka cihazın onayını beklemez;
+       yönetici kullanıcı adı + şifresiyle bu cihazı onaylar. Kayıt yoksa ilk kurulum (yonetici-giris.js). -->
+  <section id="ygAlan" class="yg-alan" hidden>
+    <div class="co-roz-sar"><span class="co-roz" id="ygRoz">🛡️ Yönetici</span></div>
+    <h1 class="co-baslik" id="ygBaslik">Yönetici Doğrulama</h1>
+    <p class="co-metin" id="ygMetin">Bu cihaz yönetici kullanıcı adı ve şifresiyle onaylanır. Başka cihazdan onay gerekmez.</p>
+    <label for="ygAd">Yönetici kullanıcı adı</label>
+    <input type="text" id="ygAd" maxlength="40" autocomplete="username" autocapitalize="off">
+    <label for="ygSifre" id="ygSifreEt">Yönetici şifresi / PIN</label>
+    <input type="password" id="ygSifre" autocomplete="current-password">
+    <div id="ygTekrarSar" hidden><label for="ygSifre2">Şifre (tekrar)</label><input type="password" id="ygSifre2" autocomplete="new-password"></div>
+    <div class="co-hata" id="ygHata"></div>
+    <button type="button" class="co-tus co-tus--turuncu" id="ygBtn">Doğrula ve Programı Aç</button>
+    <div class="co-alt-not" id="ygNot"></div>
+  </section>
+  <div id="onayBekleAlan">
   <div class="co-ikon" id="onayIkon">⏳</div>
   <h1 class="co-baslik co-baslik--bekle" id="onayBaslik">Onay Bekleniyor</h1>
   <p class="co-metin" id="onayMetin1">İsteğin yöneticiye gönderildi. Yönetici onaylamadan program açılmaz.</p>
@@ -57,6 +73,7 @@
   </div>
   <div class="co-durum" id="onayDurum">● Onay bekleniyor</div>
   <button type="button" class="co-tus" id="onayKontrolBtn">Onaylandı mı? Kontrol Et</button>
+  </div>
   <button type="button" class="co-tus co-tus--gri" id="onayCikisBtn">Çıkış Yap</button>
   <div class="co-kod" id="onayKod"></div>
 </main>
@@ -91,7 +108,52 @@
     metin("📶", "Onay Kontrol Edilemedi", "co-baslik--bekle", "Bağlantı olmadığı için bu cihazın onayı kontrol edilemedi. Bu cihaz daha önce onay almadığı için program açılmaz.", "İnternet bağlantısını kontrol edip tekrar dene.");
     el("onayDurum").textContent = "● Bağlantı yok";
   }
-  var dinleyici = null;
+  var dinleyici = null, cihazTipi = "";
+  // ---- YÖNETİCİ GİRİŞİ (26.12.2026) ----
+  var yoneticiMod = q.get("yonetici") === "1" && durum !== "baglanti";
+  var ygKurulum = false;
+  function ygHata(m){ var h = el("ygHata"); h.textContent = m || ""; h.style.display = m ? "block" : "none"; }
+  function ygHazirla(u){
+    el("onayBekleAlan").hidden = true; el("ygAlan").hidden = false;
+    var s = document.querySelector(".sayfa-rota-serit-isim"); if(s) s.textContent = "🛡️ Yönetici Onayı";
+    el("ygNot").textContent = "📱 " + (ad || "Bu cihaz") + " · yönetici cihazı olarak kaydedilir";
+    el("ygBtn").disabled = true; el("ygBtn").textContent = "Kontrol ediliyor...";
+    YoneticiGiris.oku().then(function(k){
+      ygKurulum = !(k && k.ozet);
+      if(ygKurulum){
+        el("ygRoz").textContent = "🛡️ İlk kurulum"; el("ygBaslik").textContent = "Yönetici Girişi Oluştur";
+        el("ygMetin").textContent = "Yönetici kullanıcı adı ve şifresi henüz kurulmamış. Bir kez belirle; sonra Cihazlar ve Kullanıcılar sayfasından değiştirebilirsin.";
+        el("ygTekrarSar").hidden = false; el("ygSifre").setAttribute("autocomplete", "new-password");
+        el("ygBtn").textContent = "Oluştur ve Programı Aç";
+      } else el("ygBtn").textContent = "Doğrula ve Programı Aç";
+      el("ygBtn").disabled = false;
+      setTimeout(function(){ try{ el("ygAd").focus(); }catch(e){} }, 50);
+    }, function(){
+      el("ygBtn").textContent = "Tekrar Dene"; el("ygBtn").disabled = false; el("ygBtn").setAttribute("data-tekrar", "1");
+      ygHata("Yönetici girişi okunamadı. İnternet bağlantısını kontrol edip tekrar dene.");
+    });
+    el("ygBtn").onclick = function(){
+      if(this.getAttribute("data-tekrar")){ this.removeAttribute("data-tekrar"); ygHata(""); ygHazirla(u); return; }
+      var b = this, kAd = el("ygAd").value.trim(), sifre = el("ygSifre").value;
+      ygHata("");
+      if(kAd.length < 3){ ygHata("Kullanıcı adı en az 3 karakter olmalı."); return; }
+      if(ygKurulum){
+        var sk = YoneticiGiris.sifreKontrol(sifre); if(sk){ ygHata(sk); return; }
+        if(sifre !== el("ygSifre2").value){ ygHata("Şifreler aynı değil."); return; }
+      } else if(!sifre){ ygHata("Şifreyi gir."); return; }
+      var eski = b.textContent; b.disabled = true; b.textContent = "⏳ Kontrol ediliyor...";
+      var geri = function(m){ b.disabled = false; b.textContent = eski; ygHata(m); };
+      var is = ygKurulum ? YoneticiGiris.kurulumuYap(kAd, sifre).then(function(){ return true; }) : YoneticiGiris.dogrula(kAd, sifre);
+      is.then(function(sonuc){
+        if(sonuc === "kurulmamis"){ geri(""); ygHazirla(u); return; }
+        if(sonuc !== true){ el("ygSifre").value = ""; geri("Kullanıcı adı veya şifre yanlış." + (YoneticiGiris.kilitKalan() ? " Çok fazla yanlış deneme: " + YoneticiGiris.kilitKalan() + " dakika bekle." : "")); return; }
+        b.textContent = "✓ Onaylanıyor...";
+        return YoneticiGiris.cihaziOnayla(u, cihazId, ad, cihazTipi).then(anaSayfa);
+      }).catch(function(e){ geri((e && e.message) || "İşlem yapılamadı."); });
+    };
+    el("ygSifre").addEventListener("keydown", function(e){ if(e.key === "Enter" && el("ygTekrarSar").hidden) el("ygBtn").click(); });
+    el("ygSifre2").addEventListener("keydown", function(e){ if(e.key === "Enter") el("ygBtn").click(); });
+  }
   function anaSayfa(){
     try{ localStorage.setItem("weicon_son_aktivite", Date.now().toString()); }catch(e){}
     window.location.replace("home.html");
@@ -100,6 +162,7 @@
     var k = sn && sn.val() || {};
     if(k.istek){ var d = new Date(k.istek); el("onayIstek").textContent = ("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear()+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
     if(k.cihazAdi) el("onayCihazAd").textContent = "📱 " + k.cihazAdi;
+    if(k.cihazTipi) cihazTipi = k.cihazTipi;
     if(k.durum === "onayli"){
       el("onayDurum").textContent = "● Onaylandı"; el("onayDurum").style.cssText = "background:#DDF5E6;color:#0e6b34";
       anaSayfa();
@@ -117,6 +180,7 @@
           return;
         }
         if(!cihazId) return;
+        if(yoneticiMod && el("ygAlan").hidden) ygHazirla(u);
         var ref = firebase.database().ref("cihazOnaylari/" + u.uid + "/" + cihazId);
         if(!dinleyici){ dinleyici = ref; ref.on("value", kontrol, function(){}); }
       });
@@ -139,6 +203,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="firebase-config.js?v=WG.271026.2238.1121"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="auth.js?v=TKP.24.12.26-10:28.1900"></script>
+<script src="auth.js?v=TKP.26.12.26-23:50.1914"></script>
+<script src="yonetici-giris.js?v=TKP.26.12.26-23:50.1914"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* login-style.css — TKP.23.12.26-23:06.1898 */
+/* login-style.css — TKP.26.12.26-23:50.1914 */
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
@@ -128,3 +128,5 @@ body.co-giris .logo.logo--ad { display: inline-block; padding: 10px 18px; }
 #coTanit[hidden], #girisFormu[hidden] { display: none; }
 #coTanit label { text-align: left; }
 .co-cip + h1 { margin-top: 14px; margin-bottom: 8px; }
+#coTur[hidden] { display: none; }
+.co-roz-sar + h1 { margin-top: 8px; margin-bottom: 8px; }
