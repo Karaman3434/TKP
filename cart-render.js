@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.26.12.26-23:06.1912
+  cart-render.js — TKP.27.12.26-01:04.1917
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -232,7 +232,7 @@ function cariBilgiOzetiHtml(musteri, gonderDisabledMi){
   // (artık üst bardaki İ/BİM tuşundan açılır); GÖNDER tuşu da görünmez — üst bardaki Gönder (ust-bar-eylem.js)
   // #btnMusteriGonder'i hedef alıp durumunu (disabled) okuduğu için eleman DOM'da, ama GİZLİ duruyor.
   var kart = (typeof MusteriSeridi !== "undefined" && MusteriSeridi.kart)
-    ? MusteriSeridi.kart(musteri, {})
+    ? MusteriSeridi.kart(musteri, {tikla: true})
     : "<div class='ms-kart'><b>" + esc(musteri.ad||"") + "</b></div>";
   return "<div class='cart-cari-kart'>" + kart + "</div>"
     + (izinVar ? "<button type='button' class='ms-gonder-btn cart-gizli-hedef' id='btnMusteriGonder' tabindex='-1' aria-hidden='true' style='display:none'" + (gonderDisabledMi ? " disabled" : "") + "></button>" : "");
@@ -588,6 +588,16 @@ function kodSeridiIptalEtkilesimBagla(container){
     }
   });
 }
+
+// 27.12.2026 (Abdullah, taslak): müşteri şeridine dokununca bu işlem için seçilen bilgiler (fatura/teslimat/yetkili/
+// koşullar) "İşlem Bilgileri" penceresinde görünür — İşlem Yap'ın 5. adımı "Özet" ile aynı tasarım (MusteriPencere.ozetAc).
+document.addEventListener("click", function(ev){
+  var t = ev.target && ev.target.closest && ev.target.closest(".cart-cari-kart [data-ms-tikla]");
+  if(!t) return;
+  var m = CustomerData.seciliyiOku();
+  if(!m || typeof window.MusteriPencereYukle !== "function") return;
+  window.MusteriPencereYukle(function(){ MusteriPencere.ozetAc(m); });
+});
 
 function sayfayiCiz(){
   try{
