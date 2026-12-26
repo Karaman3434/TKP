@@ -1,5 +1,5 @@
 /*
-  vade-takip-data.js — TKP.12.12.26-20:14.1850
+  vade-takip-data.js — TKP.26.12.26-23:06.1912
   (04.12.2026: fatura bazlı VADE UZATMA — kayıtta vadeUzatGun/vadeUzatmalar; vade tarihi = kesim + vade + uzatma)
   (30.11.2026: işleme özel vade — snapshot.ozelKosul.vade varsa vade günü o işlemin snapshot'ından okunur)
   (önceki: TKP.11.11.26-18:32.1577)
@@ -38,6 +38,7 @@ var VadeTakip = (function(){
   function vadeGunSayisi(musteri){
     if(!musteri) return null;
     var ham = String(musteri.vade == null ? "" : musteri.vade).trim();
+    if(/pe[şs]in|havale/i.test(ham)) return 0;   // 26.12.2026 (Abdullah onayı): Peşin / Hesaba Havale → 0 gün (ödeme günü = işlem günü)
     // "30", "30 gün", "30 Gün", "30 gun", "30 günlük", "30 gün vade" kabul;
     // "PAUNT", "45 gün çek", "30+15" gibi belirsiz metinler takip dışı kalır.
     var e = /^(\d{1,3})\s*(?:g[üu]n(?:l[üu]k)?)?\s*(?:vade)?$/i.exec(ham);
