@@ -1,5 +1,5 @@
 /*
-  auth.js — TKP.26.12.26-23:50.1914
+  auth.js — TKP.27.12.26-00:19.1916
   =======
   TÜM sayfalar tarafından paylaşılan tek görevi: Firebase oturumunun açık
   olup olmadığını kontrol etmek. Oturum yoksa login.html'e yönlendirir.
@@ -977,6 +977,69 @@
       }
     }
   }
+
+  // ---- YARIM İŞLEM 30 DAKİKA KURALI (27.12.2026, Abdullah — KESİN KURAL) ----
+  // Kaydedilmemiş sepet + seçili müşteri + İşlem Yap seçimleri (fatura/teslimat/yetkili/vade…) 30 dakika işleme
+  // dokunulmazsa HER sayfada sıfırlanır (eskiden yalnız Sepet sayfası 10 dk sayıyordu). Damga
+  // (weiconv2_sepet_baslangic_zamani) sepet değişince ve işlem sayfalarında dokunuşta yenilenir. Kaydedilmiş
+  // belgeler ve Beklet ile kenara alınan işlemler SİLİNMEZ. Anahtar listesi cart-render.js
+  // sepetOturumAnahtarlariniTemizle ile aynı olmalı.
+  var YARIM_SURE_MS = 30 * 60 * 1000, YARIM_DAMGA = "weiconv2_sepet_baslangic_zamani";
+  var YARIM_ANAHTARLAR = ["weiconv2_sepet_kur_override","weiconv2_onceden_secilen_tip","weiconv2_hesapla_duzenle_idx",
+    "weiconv2_ilerlet_kaynak","weiconv2_islem_yap_akisi","weiconv2_secili_iletisim",
+    "weiconv2_son_kaydedilen_belge","weiconv2_gonderim_kanali","weicon_secili_musteri",
+    "weiconv2_musteri_donus_sayfa","weiconv2_musteri_arama_durumu",
+    "weiconv2_sepet_musteri_baglantisi","weiconv2_sepetten_cari_acildi",
+    "weiconv2_gonderden_cari_acildi","weiconv2_gonder_kanal_acik","weiconv2_gonderden_secim_uygula"];
+  var ISLEM_SAYFALARI = ["cart.html","send.html","belge-onizleme.html"];
+  function yarimIslemVarMi(){
+    try{
+      var s = JSON.parse(localStorage.getItem("weiconv2_sepet") || "[]");
+      return (Array.isArray(s) && s.length > 0) || !!localStorage.getItem("weicon_secili_musteri")
+        || !!localStorage.getItem("weiconv2_ilerlet_kaynak") || !!localStorage.getItem("weiconv2_secili_iletisim");
+    }catch(e){ return false; }
+  }
+  function yarimIslemKontrol(){
+    try{
+      if(!yarimIslemVarMi()){ localStorage.removeItem(YARIM_DAMGA); return; }
+      var d = parseInt(localStorage.getItem(YARIM_DAMGA), 10);
+      if(!d){ localStorage.setItem(YARIM_DAMGA, String(Date.now())); return; }
+      if(Date.now() - d <= YARIM_SURE_MS) return;
+      YARIM_ANAHTARLAR.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+      if(window.CartData && typeof CartData.sifirla === "function"){
+        CartData.sifirla(function(){ try{ if(typeof sayfayiCiz === "function") sayfayiCiz(); }catch(e){} });
+      } else {
+        localStorage.setItem("weiconv2_sepet", "[]");
+        localStorage.removeItem(YARIM_DAMGA);
+        localStorage.setItem("weiconv2_sepet_temizlendi_zamani", String(Date.now()));
+        try{
+          var u = firebase.auth().currentUser;
+          if(u) firebase.database().ref("sepetTaslak/" + u.uid).set({sepet: [], zaman: Date.now()}).catch(function(){});
+        }catch(e){}
+      }
+      // Sepet / Gönder ekranındaysa yarım işlem ekranda kalmasın: Ana Sayfa'ya dönülür.
+      var dosya = window.location.pathname.split("/").pop();
+      if(dosya === "send.html" || dosya === "belge-onizleme.html") window.location.replace("home.html");
+    }catch(e){}
+  }
+  window.istakipYarimIslemKontrol = yarimIslemKontrol;
+  (function(){
+    var dosya = window.location.pathname.split("/").pop() || "home.html";
+    if(buSayfaLogin || buSayfaPin) return;
+    yarimIslemKontrol();
+    setInterval(yarimIslemKontrol, 60000);
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) yarimIslemKontrol(); });
+    window.addEventListener("pageshow", yarimIslemKontrol);
+    if(ISLEM_SAYFALARI.indexOf(dosya) < 0) return;
+    // İşlem sayfasında dokunuş = işlem sürüyor: damga yenilenir (30 sn'de bir).
+    var son = 0;
+    ["touchstart","pointerdown","keydown","input"].forEach(function(ad){
+      document.addEventListener(ad, function(){
+        var t = Date.now(); if(t - son < 30000) return; son = t;
+        try{ if(yarimIslemVarMi()) localStorage.setItem(YARIM_DAMGA, String(t)); }catch(e){}
+      }, {passive: true, capture: true});
+    });
+  })();
 
   firebase.auth().onAuthStateChanged(function(user){
     normalAkisiIsle(user);

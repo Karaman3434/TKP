@@ -1,5 +1,5 @@
 /*
-  cart-data.js — TKP.01.11.26-17:06.1321
+  cart-data.js — TKP.27.12.26-00:19.1916
   ============
   TEK görevi: sepet verisini (product-data.js ile PAYLAŞILAN localStorage
   anahtarı üzerinden) okumak/güncellemek ve fiyat hesaplama formüllerini
@@ -32,7 +32,10 @@ var CartData = (function(){
   // gelince kontrol eder). Sepet boşken bu anahtar hiç yoktur.
   var BASLANGIC_KEY = "weiconv2_sepet_baslangic_zamani";
   var TEMIZLENDI_KEY = "weiconv2_sepet_temizlendi_zamani"; // bkz. fbYukle() — kasıtlı temizlik damgası
-  var ON_DAKIKA_MS = 10 * 60 * 1000;
+  // 27.12.2026 (Abdullah — KESİN KURAL): süre 30 DAKİKA ve "boşta kalma" — damga her sepet değişikliğinde ve
+  // işlem sayfalarında (Sepet/Gönder/Belge Önizleme) dokunuşta yenilenir; 30 dakika işleme dokunulmazsa
+  // kaydedilmemiş sepet + seçimler sıfırlanır. Kontrol artık HER sayfada (auth.js yarimIslemKontrol).
+  var ON_DAKIKA_MS = 30 * 60 * 1000;
 
   var sepet = [];
   try{
@@ -65,6 +68,11 @@ var CartData = (function(){
           if(sepet.length === 0) fbKaydet();   // bayat yedeği boş sepetle değiştir
           return;
         }
+        // 27.12.2026: 30 dakikadan eski yedek (başka cihazda yarım kalmış sepet) geri yüklenmez, boşaltılır.
+        if(uzak && (Date.now() - (uzak.zaman || 0)) > ON_DAKIKA_MS){
+          if(sepet.length === 0 && Array.isArray(uzak.sepet) && uzak.sepet.length) fbKaydet();
+          return;
+        }
         if(uzak && Array.isArray(uzak.sepet) && sepet.length === 0 && uzak.sepet.length > 0){
           sepet = uzak.sepet;
           try{ localStorage.setItem(SEPET_KEY, JSON.stringify(sepet)); }catch(e){}
@@ -95,6 +103,7 @@ var CartData = (function(){
 
   function kaydet(){
     try{ localStorage.setItem(SEPET_KEY, JSON.stringify(sepet)); }catch(e){}
+    try{ if(sepet.length) localStorage.setItem(BASLANGIC_KEY, String(Date.now())); }catch(e){}
     fbKaydet();
   }
 

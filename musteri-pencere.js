@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.27.12.26-00:05.1915 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.27.12.26-00:19.1916 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -525,6 +525,7 @@ var MusteriPencere = (function(){
         if(kosul.fatura && kosul.fatura !== "HAM" && kosul.fatura !== kartFatura) yazilan.faturaOzel = FATURA_SECENEK.filter(function(o){ return o.k === kosul.fatura; })[0].deger;
         if(kosul.kargo && kosul.kargo !== "HAM" && kosul.kargo !== kartKargo) yazilan.kargoOzel = KARGO_SECENEK.filter(function(o){ return o.k === kosul.kargo; })[0].deger;
         localStorage.setItem("weiconv2_secili_iletisim", JSON.stringify(yazilan));
+        localStorage.setItem("weiconv2_sepet_baslangic_zamani", String(Date.now()));   // 27.12.2026: yarım işlem 30 dk damgası (auth.js)
       }catch(e){}
       adimGeri = null;
       sessizKapat();     // rota devam eder (kapandi çağrılmaz)
