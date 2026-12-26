@@ -3,28 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.26.12.26-23:06.1912",
-    "timestamp": 1798315565812,
-    "dateTime": "26.12.2026 23:06",
-    "title": "İşlem Yap 4 adımlı pencere; seçilmeyen bilgi tabloda yok; vade Peşin / Hesaba Havale",
-    "summary": "İşlem Yap'ta sırayla 4 pencere: Fatura Adresi, Teslimat Adresi, Yetkili Kişi, Vade·Fatura·Kargo — her birinde İŞLEME EKLE. NET KURAL: seçilmeyen fatura/teslimat adresi, yetkili, vade, fatura, kargo işlem tablosunda (Gönder, Mail/WhatsApp, kayıtlı işlem) hiç basılmaz; 'Girilmemiş' ve 'Fatura adresiyle aynı' kaldırıldı. Vade: Peşin, Hesaba Havale (ödeme takibinde 0 gün), 15–120 gün.",
+    "id": "TKP.26.12.26-23:15.1913",
+    "timestamp": 1798316117425,
+    "dateTime": "26.12.2026 23:15",
+    "title": "İşlem Yap 4. adım: Vade, Fatura, Kargo açılır liste",
+    "summary": "4. pencerede Vade, Fatura ve Kargo satıra dokununca açılan listeden seçilir; seçili seçeneğe tekrar dokununca 'Seçilmedi' olur (belgede yok). Açılan satır görünür alana kayar; kargo artık İŞLEME EKLE tuşunun arkasında kalmaz.",
     "changedFiles": [
-      "belge-render.js",
-      "cart-render.js",
-      "customer-data.js",
-      "hareket-tablo.js",
-      "islem-cari-snapshot.js",
       "musteri-pencere.js",
-      "send-data.js",
-      "send-render.js",
-      "vade-takip-data.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.26.12.26-23:06.1912",
-    "date": "26.12.2026 23:06",
+    "version": "TKP.26.12.26-23:15.1913",
+    "date": "26.12.2026 23:15",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.26.12.26-23:15.1913",
+      "timestamp": 1798316117425,
+      "dateTime": "26.12.2026 23:15",
+      "title": "İşlem Yap 4. adım: Vade, Fatura, Kargo açılır liste",
+      "summary": "4. pencerede Vade, Fatura ve Kargo satıra dokununca açılan listeden seçilir; seçili seçeneğe tekrar dokununca 'Seçilmedi' olur (belgede yok). Açılan satır görünür alana kayar; kargo artık İŞLEME EKLE tuşunun arkasında kalmaz.",
+      "changedFiles": [
+        "musteri-pencere.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.26.12.26-23:06.1912",
       "timestamp": 1798315565812,

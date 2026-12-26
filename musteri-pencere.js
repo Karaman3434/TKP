@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.26.12.26-23:06.1912 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.26.12.26-23:15.1913 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -173,19 +173,31 @@ var MusteriPencere = (function(){
     + ".mp-win--sayfa{height:auto;overflow:visible}"   // Cari Kart: içerik kadar uzar, sayfa kayar
     + ".mp-win--sayfa .mp-govde{overflow:visible;flex:none}"
     // 26.12.2026: 4 adımlı İşlem Yap penceresi
-    + ".mp-adimlar{display:flex;gap:4px;margin:8px 0 8px}"
+    + ".mp-adimlar{display:flex;gap:4px;margin:7px 0 6px}"
     + ".mp-adim{flex:1 1 0;min-width:0;border:0;border-radius:999px;padding:5px 2px;background:#eef2f7;color:#8a94a6;font-family:inherit;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}"
     + ".mp-adim--on{background:" + NAVY + ";color:#fff}"
     + ".mp-adim--ok{background:#dcefe3;color:#0e6b34;cursor:pointer}"
     + ".mp-adim-bas{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900;color:" + NAVY + ";letter-spacing:.4px;margin:2px 2px 0}"
     + ".mp-adim-bas i{font-style:normal;background:" + KIRMIZI + ";color:#fff;border-radius:8px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}"
-    + ".mp-adim-not{font-size:12px;color:#5a6676;margin:2px 2px 8px 36px;line-height:1.3}"
+    + ".mp-adim-not{font-size:12px;color:#5a6676;margin:1px 2px 6px 36px;line-height:1.3}"
     + ".mp-liste--adim{margin:0 0 8px 12px}"
-    + ".mp-kg{border:1.5px solid #d5dde8;border-radius:12px;padding:6px 9px;margin:0 0 6px}"
-    + ".mp-kg b{display:block;font-size:12.5px;font-weight:900;color:" + NAVY + ";letter-spacing:.4px;margin-bottom:5px}"
-    + ".mp-chs{display:flex;flex-wrap:wrap;gap:5px}.mp-chs + .mp-chs{margin-top:5px}"
-    + ".mp-ch{border:1.5px solid #c9d6e8;border-radius:9px;padding:5px 0;min-width:40px;background:#fff;color:#0a2b55;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
-    + ".mp-chs--yazi .mp-ch{padding:5px 14px}"
+    + ".mp-kg{border:1.5px solid #d5dde8;border-radius:12px;padding:0 9px;margin:0 0 6px}"
+    + ".mp-kr{display:flex;align-items:center;gap:8px;min-height:50px;padding:4px 0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
+    + ".mp-kg > * + .mp-kr{border-top:1px solid #e6ecf3}"
+    + ".mp-kr > b{flex:none;width:62px;margin:0}"
+    + ".mp-kr-deg{flex:1 1 auto;min-width:0;font-size:16px;font-weight:800;color:#0a2b55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    + ".mp-kr-deg--bos{color:#98a2b3;font-weight:600;font-style:italic}"
+    + ".mp-kr--acik{background:#eef4fd;margin:0 -9px;padding:4px 9px}"
+    + ".mp-kr-liste{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px 0 8px 6px;border-top:1px dashed #d6e0ea}"
+    + ".mp-kr-liste--fatura,.mp-kr-liste--kargo{grid-template-columns:1fr}"
+    + ".mp-ko{display:flex;align-items:center;gap:8px;min-height:38px;padding:3px 6px;border:0;border-radius:9px;background:none;text-align:left;font-family:inherit;font-size:15px;font-weight:700;color:#14243a;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
+    + ".mp-ko--on{background:#e3edfc;color:#0b4fb8}"
+    + ".mp-ko--on .mp-isaret{border-color:" + MAVI + ";background:" + MAVI + "}"
+    + ".mp-ko--on .mp-isaret:after{content:'';width:5px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}"
+    + ".mp-kg b{display:block;font-size:12.5px;font-weight:900;color:" + NAVY + ";letter-spacing:.4px}"
+    + ".mp-chs{display:flex;flex-wrap:wrap;gap:5px}.mp-chs + .mp-chs{margin-top:4px}"
+    + ".mp-ch{border:1.5px solid #c9d6e8;border-radius:9px;padding:4px 0;min-width:40px;background:#fff;color:#0a2b55;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
+    + ".mp-chs--yazi .mp-ch{padding:4px 12px}"
     + ".mp-ch--on{background:" + MAVI + ";border-color:" + MAVI + ";color:#fff}"
     + ".mp-adim-alt{position:sticky;bottom:-10px;background:#fff;padding:4px 0 10px;margin-bottom:-10px}"
     + "@media (prefers-reduced-motion:reduce){.mp-satir-ok,.mp-islem svg{transition:none}}";
@@ -389,6 +401,7 @@ var MusteriPencere = (function(){
       kargo: kartKargo || (kartKargoHam ? "HAM" : null)
     };
     var adim = 0;
+    var acikKosul = null;   // 4. adımda açık açılır liste: "vade" | "fatura" | "kargo" | null
 
     var k = kabuk({baslik:"Müşteri İşlemleri", ikon:"musteri", musteri:m, x:kapat});
     var win = k.win, govde = k.govde;
@@ -431,33 +444,51 @@ var MusteriPencere = (function(){
               return oge("yetkili", i, secim.yetkili.indexOf(i) >= 0, esc(x.isim || "(isimsiz)") + (x.gorev ? " <small style='color:#667085;font-weight:600'>(" + esc(x.gorev) + ")</small>" : ""), esc(ilt));
             }).join("") : "<div class='mp-not'>Kayıtlı yetkili kişi yok.</div>") + "</div>";
       }
-      var vadeIlk = VADE_SECENEK.map(function(o){ return chip("vade", o.k, o.ad, kosul.vade === o.k); }).join("");
+      // 27.12.2026 (Abdullah: "seçmeli değil, tuşa basınca açılan seçeneklerden tıklatınca seçilen"): AÇILIR LİSTE.
+      // Satıra dokununca seçenekler altında açılır (tek seferde bir satır), seçeneğe dokununca seçilir ve liste kapanır;
+      // seçili seçeneğe tekrar dokununca kalkar ("Seçilmedi" — belgede olmaz). Ok standardı: kırmızı kutulu ok (.okk).
       var gunler = VADE_GUN.slice();
       if(kartVade && kartVade.charAt(0) === "G" && gunler.indexOf(parseInt(kartVade.slice(1), 10)) < 0){ gunler.push(parseInt(kartVade.slice(1), 10)); gunler.sort(function(x, y){ return x - y; }); }
-      var vadeGun = gunler.map(function(g){ return chip("vade", "G" + g, String(g), kosul.vade === "G" + g); }).join("")
-        + (kartVade === "HAM" ? chip("vade", "HAM", kartVadeHam, kosul.vade === "HAM") : "");
-      return ustHtml("VADE · FATURA · KARGO", "Kart değeri seçili gelir; seçilmeyen belgede olmaz.")
-        + "<div class='mp-kg'><b>VADE</b><div class='mp-chs mp-chs--yazi'>" + vadeIlk + "</div><div class='mp-chs'>" + vadeGun + "</div></div>"
-        + "<div class='mp-kg'><b>FATURA</b><div class='mp-chs mp-chs--yazi'>" + FATURA_SECENEK.map(function(o){ return chip("fatura", o.k, o.ad + " Fatura", kosul.fatura === o.k); }).join("")
-        + (kosul.fatura === "HAM" || (!kartFatura && kartFaturaHam) ? chip("fatura", "HAM", kartFaturaHam, kosul.fatura === "HAM") : "") + "</div></div>"
-        + "<div class='mp-kg'><b>KARGO</b><div class='mp-chs mp-chs--yazi'>" + KARGO_SECENEK.map(function(o){ return chip("kargo", o.k, o.ad, kosul.kargo === o.k); }).join("")
-        + (!kartKargo && kartKargoHam ? chip("kargo", "HAM", kartKargoHam, kosul.kargo === "HAM") : "") + "</div></div>";
+      var SEC = {
+        vade: VADE_SECENEK.map(function(o){ return {k: o.k, ad: o.ad}; })
+          .concat(gunler.map(function(g){ return {k: "G" + g, ad: g + " Gün"}; }))
+          .concat(kartVade === "HAM" ? [{k: "HAM", ad: kartVadeHam}] : []),
+        fatura: FATURA_SECENEK.map(function(o){ return {k: o.k, ad: o.ad + " Fatura"}; }).concat(!kartFatura && kartFaturaHam ? [{k: "HAM", ad: kartFaturaHam}] : []),
+        kargo: KARGO_SECENEK.map(function(o){ return {k: o.k, ad: o.ad}; }).concat(!kartKargo && kartKargoHam ? [{k: "HAM", ad: kartKargoHam}] : [])
+      };
+      function deger(g){ var o = SEC[g].filter(function(x){ return x.k === kosul[g]; })[0]; return o ? o.ad : ""; }
+      function satir(g, et){
+        var acik = acikKosul === g, d = deger(g);
+        return "<div class='mp-kr" + (acik ? " mp-kr--acik" : "") + "' data-kac='" + g + "'><b>" + et + "</b>"
+          + "<span class='mp-kr-deg" + (d ? "" : " mp-kr-deg--bos") + "'>" + esc(d || "Seçilmedi") + "</span>"
+          + "<span class='okk" + (acik ? " okk--acik" : "") + "' aria-hidden='true'></span></div>"
+          + (acik ? "<div class='mp-kr-liste mp-kr-liste--" + g + "'>" + SEC[g].map(function(o){
+              return "<button type='button' class='mp-ko" + (kosul[g] === o.k ? " mp-ko--on" : "") + "' data-grup='" + g + "' data-k='" + o.k + "'><span class='mp-isaret mp-isaret--kare'></span>" + esc(o.ad) + "</button>";
+            }).join("") + "</div>" : "");
+      }
+      return ustHtml("VADE · FATURA · KARGO", "Dokunup listeden seçin; seçilmeyen belgede olmaz.")
+        + "<div class='mp-kg'>" + satir("vade", "VADE") + satir("fatura", "FATURA") + satir("kargo", "KARGO") + "</div>";
     }
     function ciz(){
       govde.innerHTML = adimHtml() + "<div class='mp-adim-alt'><button type='button' class='mp-islem' id='mpIslemEkle'>İŞLEME EKLE " + sv(ikYol("sag")) + "</button></div>";
       govde.scrollTop = 0;
+      // 27.12.2026: açılan liste görünsün — açık satır pencerenin üstüne kaydırılır.
+      var ar = acikKosul && govde.querySelector(".mp-kr--acik");
+      if(ar) govde.scrollTop = Math.max(0, Math.round(ar.getBoundingClientRect().top - govde.getBoundingClientRect().top) - 4);
     }
-    function adimaGit(n){ adim = n; ciz(); }
+    function adimaGit(n){ adim = n; acikKosul = null; ciz(); }
 
     govde.addEventListener("click", function(ev){
       var t = ev.target;
       var ad = t.closest && t.closest(".mp-adim--ok");
       if(ad){ adimaGit(parseInt(ad.getAttribute("data-adim"), 10)); return; }
-      var ch = t.closest && t.closest(".mp-ch");
+      var kac = t.closest && t.closest(".mp-kr[data-kac]");
+      if(kac){ var ga = kac.getAttribute("data-kac"); acikKosul = acikKosul === ga ? null : ga; ciz(); return; }
+      var ch = t.closest && t.closest(".mp-ko");
       if(ch){
         var g = ch.getAttribute("data-grup"), kk = ch.getAttribute("data-k");
         kosul[g] = kosul[g] === kk ? null : kk;      // seçili değere tekrar dokununca kalkar
-        ciz(); return;
+        acikKosul = null; ciz(); return;
       }
       var o = t.closest && t.closest(".mp-oge[data-oge]");
       if(o){
