@@ -1,5 +1,5 @@
 /*
-  reports-data.js — TKP.24.12.26-12:13.1902
+  reports-data.js — TKP.27.12.26-00:19.1916
   ===============
   TEK görevi: arşiv kayıtlarını ("arsiv/numune|teklif|proforma|siparis") ve
   görevleri ("gorevler") Firebase'den okumak/yazmak. Eski uygulamayla AYNI
@@ -568,10 +568,14 @@ var ReportsData = (function(){
   // teklif/proforma/numune kaydını döndürür (yoksa null). Ürün eşleştirmesi
   // YAPMAZ — sadece "bu müşteride açık bir şey var mı" sorusuna cevap verir
   // (22.09.2026, "Açık Teklif Uyarısı" özelliği).
+  // 27.12.2026 (Abdullah — KESİN KURAL: "eski teklifler sorulmasın"): "Bu müşteride açık bir belge var" uyarısı
+  // yalnız SON 30 DAKİKADA kaydedilmiş teklif/proforma/numune için çıkar. Eski belgeler İşlem Geçmişi'nde durur.
+  var ACIK_BELGE_SURE_MS = 30 * 60 * 1000;
+  function yeniMi(k){ return (Date.now() - (k.ts||0)) <= ACIK_BELGE_SURE_MS; }
   function musterininAcikBelgesi(musteriAdi){
     var anahtar = (musteriAdi||"").toLocaleLowerCase("tr-TR").trim();
     if(!anahtar) return null;
-    var tumu = sonIslemler();
+    var tumu = sonIslemler().filter(yeniMi);
     var bekleyenTipler = ["teklif","proforma","numune"];
     var adaylar = tumu.filter(function(k){
       return bekleyenTipler.indexOf(k.tip)>=0 && (k.musteri||"").toLocaleLowerCase("tr-TR").trim()===anahtar;
@@ -597,7 +601,7 @@ var ReportsData = (function(){
     var sonSiparisTs = 0;
     tumu.forEach(function(k){ if(k.tip==="siparis" && ayni(k) && (k.ts||0) > sonSiparisTs) sonSiparisTs = k.ts||0; });
     return tumu.filter(function(k){
-      return ["teklif","proforma","numune"].indexOf(k.tip)>=0 && ayni(k) && (k.ts||0) > sonSiparisTs;
+      return ["teklif","proforma","numune"].indexOf(k.tip)>=0 && ayni(k) && (k.ts||0) > sonSiparisTs && yeniMi(k);
     }).sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
   }
 

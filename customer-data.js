@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.26.12.26-23:06.1912
+  customer-data.js — TKP.27.12.26-00:19.1916
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -89,6 +89,7 @@ var CustomerData = (function(){
 
   function sec(musteri){
     try{ localStorage.setItem(SECILI_MUSTERI_KEY, JSON.stringify(musteri)); }catch(e){}
+    try{ localStorage.setItem("weiconv2_sepet_baslangic_zamani", String(Date.now())); }catch(e){}   // 27.12.2026: yarım işlem 30 dk damgası (auth.js)
     // 10 DK OTO-SİL SAYACI (03.11.2026): sepet boşken yeni müşteri seçmek
     // YENİ bir işlemin başlangıcıdır — süre baştan başlar (bkz. cart-data.js
     // suresiDoldumu). Sepet doluysa mevcut işlemin damgası korunur.

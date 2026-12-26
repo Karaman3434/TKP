@@ -3,21 +3,39 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-00:05.1915",
-    "timestamp": 1798319154079,
-    "dateTime": "27.12.2026 00:05",
-    "title": "İşlem Yap: sabit vade listesi, özel teslimat adresi kaldırıldı",
-    "summary": "Vade listesi sabit: Peşin, Hesaba Havale Peşin, Mail Order, 7/15/30/45/60/75/90/120 Gün; kartta listede olmayan değer (ör. 79) eklenmez, 'Seçilmedi' gelir. Mail Order vade takibinde 0 gün. 2. adımdan 'Bu işleme özel teslimat adresi' seçeneği kaldırıldı.",
+    "id": "TKP.27.12.26-00:19.1916",
+    "timestamp": 1798319958856,
+    "dateTime": "27.12.2026 00:19",
+    "title": "Yarım işlem 30 dakika kuralı, eski teklifler sorulmuyor",
+    "summary": "Kaydedilmemiş sepet + seçili müşteri + İşlem Yap seçimleri, işleme 30 dakika dokunulmazsa her sayfada sıfırlanır (eski: yalnız Sepet, 10 dk). 30 dakikadan eski sepet yedeği geri yüklenmez. 'Bu müşteride açık bir belge var' yalnız son 30 dakikada kaydedilen belgeler için çıkar. Kayıtlı belgeler ve Beklet işlemleri silinmez.",
     "changedFiles": [
+      "auth.js",
+      "cart-data.js",
+      "customer-data.js",
       "musteri-pencere.js",
-      "vade-takip-data.js",
+      "reports-data.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-00:05.1915",
-    "date": "27.12.2026 00:05",
+    "version": "TKP.27.12.26-00:19.1916",
+    "date": "27.12.2026 00:19",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-00:19.1916",
+      "timestamp": 1798319958856,
+      "dateTime": "27.12.2026 00:19",
+      "title": "Yarım işlem 30 dakika kuralı, eski teklifler sorulmuyor",
+      "summary": "Kaydedilmemiş sepet + seçili müşteri + İşlem Yap seçimleri, işleme 30 dakika dokunulmazsa her sayfada sıfırlanır (eski: yalnız Sepet, 10 dk). 30 dakikadan eski sepet yedeği geri yüklenmez. 'Bu müşteride açık bir belge var' yalnız son 30 dakikada kaydedilen belgeler için çıkar. Kayıtlı belgeler ve Beklet işlemleri silinmez.",
+      "changedFiles": [
+        "auth.js",
+        "cart-data.js",
+        "customer-data.js",
+        "musteri-pencere.js",
+        "reports-data.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-00:05.1915",
       "timestamp": 1798319154079,
