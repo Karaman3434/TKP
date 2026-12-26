@@ -1,5 +1,5 @@
 /*
-  metin-belge.js — TKP.12.12.26-22:23.1856
+  metin-belge.js — TKP.26.12.26-19:55.1911
   ======================================
   📝 METİN İLE GÖNDERİM (07.12.2026, Abdullah onayı — "B" düzeni + kapanış, akış görseli onaylandı)
 
@@ -208,7 +208,7 @@ var MetinBelge = (function(){
     if(window[globalAd]){ cb(true); return; }
     if(yuklenen[src]){ yuklenen[src].push(cb); return; }
     yuklenen[src] = [cb];
-    var s = document.createElement("script"); s.src = src;
+    var s = document.createElement("script"); s.crossOrigin = "anonymous"; s.src = src;   // 26.12.2026: gerçek hata mesajı görünsün
     s.onload = function(){ var l = yuklenen[src]; yuklenen[src] = null; l.forEach(function(f){ f(!!window[globalAd]); }); };
     s.onerror = function(){ var l = yuklenen[src]; yuklenen[src] = null; l.forEach(function(f){ f(false); }); };
     document.head.appendChild(s);

@@ -1,4 +1,4 @@
-/* ortak-araclar.js — TKP.12.12.26-20:47.1852
+/* ortak-araclar.js — TKP.26.12.26-19:55.1911
    Madde 7c (12.12.2026): Birden çok dosyada BİREBİR kopya duran küçük araçlar
    tek yerde toplandı. Davranış aynıdır. Her sayfada <head> içinde, firma-ayar.js'in
    hemen ardından yüklenir (kullanan dosyalardan önce).
@@ -92,6 +92,7 @@ function html2canvasYukle(hazirOlunca){
   if(h2cYukleniyor) return;
   h2cYukleniyor = true;
   var s = document.createElement("script");
+  s.crossOrigin = "anonymous";   // 26.12.2026: hata olursa tarayıcı gerçek mesajı ve satırı göstersin ("Script error" değil)
   s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
   s.onload = function(){ h2cBekleyenler.forEach(function(fn){ fn(); }); h2cBekleyenler = []; };
   s.onerror = function(){ h2cBekleyenler.forEach(function(fn){ fn(); }); h2cBekleyenler = []; };

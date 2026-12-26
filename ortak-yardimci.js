@@ -1,5 +1,5 @@
 /*
-  ortak-yardimci.js — VERSİYON: TKP.24.12.26-18:16.1907
+  ortak-yardimci.js — VERSİYON: TKP.26.12.26-19:55.1911
   ==============================================================
   Sayfaların ortak kullandığı küçük yardımcı fonksiyonlar — TEK KAYNAK.
 
@@ -11,6 +11,9 @@
 
 // Ekranın üstünde 8 saniyelik kırmızı hata kutusu gösterir ve HataLog'a yazar.
 function hataGoster(mesaj){
+  // 26.12.2026 (Abdullah onayı): tarayıcının ayrıntısını gizlediği başka site kodu hatası ("Script error.", satır 0)
+  // hiçbir bilgi taşımaz — Hata Kayıtları'na yazılmaz, kırmızı kutu gösterilmez; yalnız konsola düşer.
+  if(/^HATA: Script error\.? \(:0\)$/.test(String(mesaj))){ try{ console.warn(mesaj); }catch(e){} return; }
   // 06.12.2026 (izin denetimi): veritabanı yazma reddi kullanıcıya anlaşılır söylensin.
   if(/permission[_ ]denied/i.test(String(mesaj)) && window.ISTAKIP_IZINLER){
     mesaj = String(mesaj) + " — Bu hesabın bu işlem için yetkisi yok. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Kayıt Yetkileri bölümünden açabilir.";
