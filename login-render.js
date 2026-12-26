@@ -135,43 +135,97 @@ document.addEventListener("DOMContentLoaded", function(){
     Guvenlik.soruAdimi({kok: kutu, uid: user.uid, adimHtml: smsli ? adimCubugu(3, 3) : adimCubugu(2, 2), tamam: devam, iptal: formaDon});
   };
 
-  // ---- CİHAZINI TANIT (23.12.2026, Abdullah onayı — istisnasız cihaz onayı) ----
-  // Linke tıklayan her cihaz önce adını verir; ad yoksa giriş formu hiç gösterilmez.
-  // Ad bu cihazda saklanır (weicon_cihaz_adi); girişten sonra onay isteğiyle yöneticiye gider.
-  var tanit = document.getElementById("coTanit"), form = document.getElementById("girisFormu");
-  var adGirdi = document.getElementById("coAdGirdi"), adHata = document.getElementById("coAdHata");
+  // ---- HESAP TÜRÜ · GİRİŞ · CİHAZ ADI (26.12.2026, Abdullah onayı — yönetici girişi) ----
+  // 1 Hesap türü (Kullanıcı / Yönetici) → 2 Giriş (e-posta + şifre) → 3 Cihaz adı (girişten sonra, ad yoksa)
+  // → 4 Onay (auth.js cihazOnayKapisi → cihaz-onay-bekliyor.html). Seçilen tür bu cihazda saklanır
+  // (weicon_hesap_turu); hesapla uyuşmazsa auth.js girişi geri alır ve istakipHesapTuruHatasi'nı çağırır.
+  var TUR_ANAHTAR = "weicon_hesap_turu";
+  var turBolum = document.getElementById("coTur"), form = document.getElementById("girisFormu");
+  var tanitSablon = (document.getElementById("coTanit") || {}).outerHTML || "";
+  var logoHtml = (kutu && kutu.querySelector(".logo")) ? kutu.querySelector(".logo").outerHTML : "";
   function yerelAd(){ try{ return String(localStorage.getItem("weicon_cihaz_adi") || "").trim(); }catch(e){ return ""; } }
-  function adimGoster(tanitmaAdimi){
-    if(!tanit || !form) return;
+  function turOku(){ try{ var t = localStorage.getItem(TUR_ANAHTAR); return t === "yonetici" || t === "kullanici" ? t : ""; }catch(e){ return ""; } }
+  var secilenTur = turOku();
+  function adimCiz(no){
+    var ad = ["Hesap türü", "Giriş", "Cihaz adı", "Onay"];
+    for(var i = 1; i <= 4; i++){
+      var e = document.getElementById("coAdim" + i); if(!e) continue;
+      e.className = i < no ? "co-adim--tamam" : i === no ? "co-adim--simdi" : "";
+      e.textContent = (i < no ? "✓ " : i + " ") + ad[i - 1];
+    }
+  }
+  function serit(m){ var e = document.querySelector(".sayfa-rota-serit-isim"); if(e) e.textContent = m; }
+  function turGoster(){
+    if(!turBolum || !form) return;
     document.body.classList.add("co-giris");
-    tanit.hidden = !tanitmaAdimi; form.hidden = tanitmaAdimi;
-    var a1 = document.getElementById("coAdim1"), a2 = document.getElementById("coAdim2");
-    a1.className = tanitmaAdimi ? "co-adim--simdi" : "co-adim--tamam";
-    a1.textContent = tanitmaAdimi ? "1 Cihaz adı" : "✓ Cihaz adı";
-    a2.className = tanitmaAdimi ? "" : "co-adim--simdi";
-    document.getElementById("coCipAd").textContent = yerelAd();
-    var serit = document.querySelector(".sayfa-rota-serit-isim");
-    if(serit) serit.textContent = tanitmaAdimi ? "📱 Cihazını Tanıt" : "🔑 Giriş Yap";
-    setTimeout(function(){ try{ (tanitmaAdimi ? adGirdi : document.getElementById(document.getElementById("girisEmail").value ? "girisSifre" : "girisEmail")).focus(); }catch(e){} }, 50);
+    turBolum.hidden = false; form.hidden = true; adimCiz(1); serit("🔑 Hesap Türü");
+    turBolum.querySelectorAll(".co-tur button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tur") === secilenTur); });
   }
-  function adKaydet(){
-    var ad = String(adGirdi.value || "").trim().slice(0, 60);
-    if(!ad){ adHata.style.display = "block"; return; }
-    adHata.style.display = "none";
-    try{ localStorage.setItem("weicon_cihaz_adi", ad); localStorage.setItem("weicon_kullanici_adi", ad); }catch(e){}
-    adimGoster(false);
+  function formGoster(){
+    if(!turBolum || !form) return;
+    document.body.classList.add("co-giris");
+    turBolum.hidden = true; form.hidden = false; adimCiz(2); serit("🔑 Giriş Yap");
+    var roz = document.getElementById("coRoz");
+    roz.textContent = secilenTur === "yonetici" ? "🛡️ Yönetici girişi" : "👤 Kullanıcı girişi";
+    roz.className = "co-roz" + (secilenTur === "yonetici" ? "" : " co-roz--k");
+    setTimeout(function(){ try{ document.getElementById(document.getElementById("girisEmail").value ? "girisSifre" : "girisEmail").focus(); }catch(e){} }, 50);
   }
-  if(tanit){
+  if(turBolum){
+    turBolum.querySelectorAll(".co-tur button").forEach(function(b){
+      b.onclick = function(){ secilenTur = b.getAttribute("data-tur"); document.getElementById("coTurHata").style.display = "none"; turGoster(); };
+    });
+    document.getElementById("coTurDevam").onclick = function(){
+      if(!secilenTur){ document.getElementById("coTurHata").style.display = "block"; return; }
+      try{ localStorage.setItem(TUR_ANAHTAR, secilenTur); }catch(e){}
+      formGoster();
+    };
+    document.getElementById("coTurDegistir").onclick = function(){ hataEl.hidden = true; turGoster(); };
+    // ?kullanici= giriş linki çalışana gönderilir: tür "Kullanıcı" seçili gelir, doğrudan forma geçilir.
+    var linkli = false; try{ linkli = !!new URL(window.location.href).searchParams.get("kullanici"); }catch(e){}
+    if(linkli){ secilenTur = "kullanici"; try{ localStorage.setItem(TUR_ANAHTAR, secilenTur); }catch(e){} formGoster(); }
+    else turGoster();
+  }
+  // auth.js: girilen hesap seçilen türle uyuşmadı (oturum kapatılıyor) → türü seçme adımı + uyarı.
+  window.istakipHesapTuruHatasi = function(yoneticiHesabi){
+    secilenTur = "";
+    try{ localStorage.removeItem(TUR_ANAHTAR); }catch(e){}
+    window.location.replace("login.html?tur=" + (yoneticiHesabi ? "yonetici-hesap" : "kullanici-hesap"));
+  };
+  try{
+    var turHata = new URL(window.location.href).searchParams.get("tur");
+    if(turHata){
+      var th = document.getElementById("coTurHata");
+      th.textContent = turHata === "yonetici-hesap"
+        ? "Bu e-posta bir YÖNETİCİ hesabı. Hesap türü olarak Yönetici'yi seçip tekrar gir."
+        : "Bu hesap bir KULLANICI hesabı. Hesap türü olarak Kullanıcı'yı seçip tekrar gir.";
+      th.style.display = "block";
+    }
+  }catch(e){}
+  // auth.js girişten sonra (güvenlik adımlarından sonra) çağırır: cihaz adı yoksa 3. adım.
+  window.istakipCihazAdiAdimi = function(devam){
+    if(yerelAd() || !kutu || !tanitSablon){ devam(); return; }
+    document.documentElement.style.visibility = "visible";
+    kutu.innerHTML = logoHtml + "<div class='co-adim'><span id='coAdim1'></span><span id='coAdim2'></span><span id='coAdim3'></span><span id='coAdim4'></span></div>" + tanitSablon;
+    adimCiz(3); serit("📱 Cihazını Tanıt");
+    var tanit = document.getElementById("coTanit"); tanit.hidden = false;
+    var adGirdi = document.getElementById("coAdGirdi"), adHata = document.getElementById("coAdHata");
+    function adKaydet(){
+      var ad = String(adGirdi.value || "").trim().slice(0, 60);
+      if(!ad){ adHata.style.display = "block"; return; }
+      adHata.style.display = "none";
+      try{ localStorage.setItem("weicon_cihaz_adi", ad); localStorage.setItem("weicon_kullanici_adi", ad); }catch(e){}
+      var b = document.getElementById("coDevamBtn"); b.disabled = true; b.textContent = "Kaydediliyor...";
+      var bitti = false, son = function(){ if(bitti) return; bitti = true; devam(); };
+      setTimeout(son, 4000);
+      try{ firebase.database().ref("cihazlar/" + window.istakipCihazIdOku()).update({ad: ad, kullaniciAdi: ad}).then(son, son); }catch(e){ son(); }
+    }
     document.getElementById("coDevamBtn").onclick = adKaydet;
     adGirdi.addEventListener("keydown", function(e){ if(e.key === "Enter") adKaydet(); });
-    tanit.querySelectorAll(".co-ornek button").forEach(function(b){
-      b.onclick = function(){ adGirdi.value = b.textContent; adGirdi.focus(); };
-    });
-    document.getElementById("coAdDegistir").onclick = function(){ adGirdi.value = yerelAd(); adimGoster(true); };
-    adimGoster(!yerelAd());
-  }
+    tanit.querySelectorAll(".co-ornek button").forEach(function(b){ b.onclick = function(){ adGirdi.value = b.textContent; adGirdi.focus(); }; });
+    setTimeout(function(){ try{ adGirdi.focus(); }catch(e){} }, 50);
+  };
 
-  btn.onclick = function(){ if(tanit && !yerelAd()){ adimGoster(true); return; } girisYap(); };
+  btn.onclick = function(){ if(turBolum && !secilenTur){ turGoster(); return; } girisYap(); };
   document.getElementById("girisSifre").addEventListener("keydown", function(e){
     if(e.key === "Enter") btn.onclick();
   });

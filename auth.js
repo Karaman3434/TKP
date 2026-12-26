@@ -1,5 +1,5 @@
 /*
-  auth.js — TKP.24.12.26-10:28.1900
+  auth.js — TKP.26.12.26-23:50.1914
   =======
   TÜM sayfalar tarafından paylaşılan tek görevi: Firebase oturumunun açık
   olup olmadığını kontrol etmek. Oturum yoksa login.html'e yönlendirir.
@@ -108,9 +108,18 @@
   function girisSonrasi(user, devam){
     var db = firebase.database();
     var kimlikP = db.ref("kisitliKullanicilar/" + user.uid).once("value")
-      .then(function(sn){ return kimlikKur(user, sn.exists() ? (sn.val() || {}) : null); })
+      .then(function(sn){ var k = kimlikKur(user, sn.exists() ? (sn.val() || {}) : null); k.okundu = true; return k; })
       .catch(function(){ window.ISTAKIP_KIMLIK = {uid: user.uid, kisitli: false, ad: ""}; return window.ISTAKIP_KIMLIK; });
     kimlikP.then(function(k){
+      // 26.12.2026 (Abdullah onayı — yönetici girişi): giriş ekranında seçilen hesap türü hesapla uyuşmalı.
+      // Yönetici e-postası "Kullanıcı", çalışan hesabı "Yönetici" seçilerek giremez: oturum kapatılır, uyarı gösterilir.
+      var secTur = ""; try{ secTur = localStorage.getItem("weicon_hesap_turu") || ""; }catch(e){}
+      if(k.okundu && secTur && (secTur === "yonetici") === !!k.kisitli && typeof window.istakipHesapTuruHatasi === "function"){
+        window.istakipGunlukYaz("hesapTuruHata", "Yanlış hesap türüyle giriş denemesi (" + secTur + ")", true);
+        var hata = function(){ window.istakipHesapTuruHatasi(!k.kisitli); };
+        try{ firebase.auth().signOut().then(hata, hata); }catch(e){ hata(); }
+        return;
+      }
       function son(){
         try{ localStorage.removeItem(EK_DOGRULAMA_ANAHTAR); }catch(e){}
         var gecti = false;
@@ -246,14 +255,18 @@
       }
       if(k.durum === "onayli"){
         onayOnbellek(user.uid, id, true);
+        // 26.12.2026: yönetici kullanıcı adı + şifresiyle onaylanan cihaz "yönetici cihazı" (Cihazlar ve Kullanıcılar açılır).
+        try{ if(bilgi && bilgi.yonetici && k.rol === "yonetici") localStorage.setItem("weicon_yonetici_cihaz", id); else localStorage.removeItem("weicon_yonetici_cihaz"); }catch(e){}
         db.ref("cihazlar/" + id).update({onayDurumu: "onayli", sonGirisHesabi: hesap, sonGirisHesabiUid: user.uid}).catch(function(){});
         devam(true); return;
       }
       onayOnbellek(user.uid, id, false);
+      try{ localStorage.removeItem("weicon_yonetici_cihaz"); }catch(e){}
       document.documentElement.style.visibility = "hidden";
-      if(k.durum === "reddedildi"){ onayEkraninaGit({durum: "red", ad: k.cihazAdi, hesap: hesap}); devam(false); return; }
+      if(k.durum === "reddedildi" && !(bilgi && bilgi.yonetici)){ onayEkraninaGit({durum: "red", ad: k.cihazAdi, hesap: hesap}); devam(false); return; }
       cihazAdiIste({ad: k.cihazAdi}, function(ad){
-        var git = function(){ onayEkraninaGit({ad: ad, hesap: hesap, sinir: bilgi && bilgi.sinirDolu ? "1" : ""}); };
+        // 26.12.2026: yönetici hesabı başka cihazın onayını beklemez — onay ekranında yönetici kullanıcı adı + şifresi.
+        var git = function(){ onayEkraninaGit({ad: ad, hesap: hesap, sinir: bilgi && bilgi.sinirDolu ? "1" : "", yonetici: bilgi && bilgi.yonetici ? "1" : ""}); };
         if(k.durum === "bekliyor"){ git(); return; }
         var istek = {durum: "bekliyor", istek: Date.now(), cihazAdi: String(ad || "").slice(0, 60), hesap: hesap, cihazTipi: cihazTipiBul()};
         var kayit = ref.set(istek).catch(function(){});
@@ -437,7 +450,7 @@
       firebase.database().ref("kisitliKullanicilar/" + user.uid).once("value").then(function(snap){
         if(!snap.exists()){   // harita yok -> yönetici (kısıtlı değil) — 23.12.2026: yönetici de cihaz onayından geçer
           window.ISTAKIP_IZINLER = null; kimlikKur(user, null);
-          cihazOnayKapisi(user, {hesap: "Ana hesap"}, function(onayli){ cb(onayli); });   // 24.12.2026: "Yönetici" yalnız Samsung S22
+          cihazOnayKapisi(user, {hesap: "Ana hesap", yonetici: true}, function(onayli){ cb(onayli); });
           return;
         }
         var veri = snap.val() || {};
@@ -892,8 +905,9 @@
           try{ localStorage.removeItem(GUN_ILK_GIRIS_NEDENI); }catch(e){}
           // GÜVENLİK PAKETİ (20.12.2026): Ana Sayfa'ya geçmeden önce giriş kaydı + (varsa) güvenlik sorusu.
           girisSonrasi(user, function(){
-            aktiviteZamaniniGuncelle();
-            window.location.href = "home.html";
+            // 26.12.2026: 3. adım — cihaz adı (yoksa) girişten sonra sorulur (login-render.js).
+            var git = function(){ aktiviteZamaniniGuncelle(); window.location.href = "home.html"; };
+            if(typeof window.istakipCihazAdiAdimi === "function") window.istakipCihazAdiAdimi(git); else git();
           });
           return;
         }

@@ -1,5 +1,5 @@
 /*
-  cihaz-kullanici-render.js — VERSİYON: TKP.24.12.26-18:16.1907
+  cihaz-kullanici-render.js — VERSİYON: TKP.26.12.26-23:50.1914
   ============================================================
   "Cihazlar ve Kullanıcılar" sayfasının TEK render dosyası — eski
   cihazlar-render.js (cihaz listesi/engelleme) ve calisan-erisim-render.js
@@ -59,11 +59,11 @@ function tarihSaatGoster(ms){
 //  - Diğer cihazlar: sadece kendi adı + "sadece S22'den açılır" uyarısı.
 function buCihazKartiniHazirla(){
   var ad = CihazData.benimAdim();
-  var s22Mi = CihazData.korumaliMi(ad);
+  var s22Mi = CihazData.yoneticiCihazi();
   var yonetici = document.getElementById("czYoneticiKart");
   var diger = document.getElementById("czCihazKart");
   if(yonetici){
-    yonetici.innerHTML = '<span class="cz-yk-ikon">📱</span><div class="cz-yk-metin"><b>' + htmlEsc(ad) + '</b><small>🔒 PIN korumalı · isim değiştirilemez</small></div><span class="cz-yk-rozet">Yönetici</span>';
+    yonetici.innerHTML = '<span class="cz-yk-ikon">📱</span><div class="cz-yk-metin"><b>' + htmlEsc(ad) + '</b><small>🔒 PIN korumalı · isim değiştirilemez</small></div><span class="cz-yk-rozet">YÖNETİCİ</span>';
   }
   if(diger){
     if(s22Mi){ diger.hidden = true; }
@@ -81,7 +81,7 @@ function buCihazKartiniHazirla(){
    ama kullanıcı iki kere giriyordu; artık tek seferde).
    ======================================================================== */
 function ckErisimKontrolEt(){
-  var s22Mi = CihazData.korumaliMi(CihazData.benimAdim());
+  var s22Mi = CihazData.yoneticiCihazi();
   document.getElementById("ckSadeceS22Notu").hidden = s22Mi;
   document.getElementById("ckPinAlani").hidden = true;
   document.getElementById("ckYonetimAlani").hidden = true;
@@ -1208,7 +1208,7 @@ function ceKullaniciKartHtml(uid, veri){
   return '<section class="ce-kart ce-kart--kompakt' + (acik ? " ce-kart--acik" : "") + (bekleyenSayi && aktifMi ? " ce-kart--bekleyen" : "") + '" data-uid="' + uid + '" data-kullanici-adi="' + htmlEsc(veri.kullaniciAdi||"") + '">' +
     '<div class="ce-kullanici-ust">' +
       '<div class="ce-kullanici-baslik-alan"' + (aktifMi ? ' data-aksiyon="kartAcKapa"' : '') + '>' +
-        '<div class="ce-kullanici-ad' + (aktifMi ? "" : " ce-kullanici-ad--devredisi") + '">👤 ' + htmlEsc(veri.kullaniciAdi||"?") + '</div>' +
+        '<div class="ce-kullanici-ad' + (aktifMi ? "" : " ce-kullanici-ad--devredisi") + '">👤 ' + htmlEsc(veri.kullaniciAdi||"?") + '<i class="yg-roz yg-roz--k">KULLANICI</i></div>' +
         '<div class="ce-kullanici-ozet">' + ozet + '</div>' +
       '</div>' +
       (aktifMi ? '<span class="ce-ok okk' + (acik ? ' okk--acik' : '') + '" data-aksiyon="kartAcKapa" role="button" aria-label="' + (acik ? 'Kapat' : 'Aç') + '"></span><button class="ce-devre-disi-btn" data-aksiyon="devredisi" title="Devre dışı bırak">🗑</button>' : "") +

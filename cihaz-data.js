@@ -47,12 +47,18 @@ var CihazData = (function(){
   function korumaliMi(ad){
     return String(ad||"").trim().toLowerCase() === KORUMALI_AD;
   }
+  // 26.12.2026 (Abdullah onayı — yönetici girişi): yönetici cihazı = "Samsung S22" adlı ana cihaz VEYA
+  // yönetici kullanıcı adı + şifresiyle onaylanmış cihaz (auth.js cihazOnayKapisi işareti bu cihazın koduna bağlı).
+  function yoneticiCihazi(){
+    if(korumaliMi(benimAdim())) return true;
+    try{ var y = localStorage.getItem("weicon_yonetici_cihaz"); return !!y && y === localStorage.getItem("weicon_cihaz_id"); }catch(e){ return false; }
+  }
 
   // 22.12.2026 (Abdullah onayı): data-sadece-s22 taşıyan menü/ayar satırları (Güvenlik)
   // yalnız "Samsung S22" adlı ana cihazda görünür.
   function sadeceS22SatirlariniUygula(){
     try{
-      var s22 = korumaliMi(benimAdim());
+      var s22 = yoneticiCihazi();
       Array.prototype.forEach.call(document.querySelectorAll("[data-sadece-s22]"), function(e){
         e.style.display = s22 ? "" : "none";
       });
@@ -383,6 +389,7 @@ var CihazData = (function(){
     benimIdim: benimIdim,
     benimAdim: benimAdim,
     korumaliMi: korumaliMi,
+    yoneticiCihazi: yoneticiCihazi,
     kaydiGuncelle: kaydiGuncelle,
     adiKaydet: adiKaydet,
     benimKullaniciAdim: benimKullaniciAdim,

@@ -1,5 +1,5 @@
 /*
-  yonetim-penceresi.js — TKP.04.11.26-23:22.1477
+  yonetim-penceresi.js — TKP.26.12.26-23:50.1914
   ==============================================
   04.11.2026 (Abdullah onayı — mockup 1/2/3): Ayarlar > "Cihazlar ve Kullanıcılar"
   artık doğrudan sayfaya gitmez; ortada bir pencere açar:
@@ -13,7 +13,7 @@
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
   function s22Mi(){
-    try{ return typeof CihazData !== "undefined" && CihazData.korumaliMi(CihazData.benimAdim()); }catch(e){ return false; }
+    try{ return typeof CihazData !== "undefined" && CihazData.yoneticiCihazi(); }catch(e){ return false; }
   }
   function kapat(){ var o = el("ypOverlay"); if(o) o.hidden = true; }
 
