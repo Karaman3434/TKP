@@ -1,5 +1,5 @@
 /*
-  customer-temas-render.js — TKP.27.12.26-22:27.1926
+  customer-temas-render.js — TKP.27.12.26-23:01.1928
   customer-temas-render.js
   ========================
   Seçili müşterinin Temas Geçmişi — "➕ Temas Gir" (tür seç: Ziyaret/
@@ -65,6 +65,7 @@ function ziyaretGecmisiniCiz(musteri){
         + "<div class='tm-tur' style='background:" + tur.renk + ";'><span class='tm-tur-ik'>" + tmIkon(tur.svg) + "</span><span class='tm-tur-ad'>" + tur.etiket + "</span></div>"
         + "<div class='tm-govde'>"
         +   "<div class='tm-ust'><span class='tm-tarih'>" + tarihStr + " <i>" + GUN_ADLARI[d.getDay()] + "</i></span><span class='tm-gecen'>" + tmGecen(z.ts) + "</span></div>"
+        +   ((z.bolge && typeof BolgeTemas !== "undefined") ? "<div class='tm-bolge'>" + BolgeTemas.etiket(z.bolge) + "</div>" : "")
         +   (z.not ? "<div class='tm-not'>" + htmlEsc(z.not) + "</div>" : "<div class='tm-not tm-not--yok'>Not yazılmamış</div>")
         + "</div>"
         + "<button type='button' class='gecmis-sil-btn tm-sil' data-ts='" + z.ts + "' aria-label='Temas kaydını sil'>" + tmIkon("cop") + "</button>"

@@ -1,4 +1,4 @@
-/* home-takvim-style.css — TKP.27.12.26-22:13.1925
+/* home-takvim-style.css — TKP.27.12.26-23:01.1928
    ANA SAYFA TAKVİMİ (05.11.2026, Abdullah onayı — mockup onaylandı).
    Ürün görselinin yerine geçen aylık takvim + gün temas paneli (yukarı açılır)
    + not defteri penceresi. Tüm sınıflar "ht-" önekli.
@@ -859,3 +859,9 @@ main.as-sayfa .ht-gun-basliklari > .ht-tatil-baslik, .ht-gun-basliklari > .ht-ta
 /* GEÇMİŞ GÜN ZEMİNİ (27.12.2026, Abdullah — "daha koyu bordo olsun"): bölge adı (beyaz) rahat okunsun diye
    #6B2F5A → #3E1533. Yalnız zemin; kırmızı çerçeve ve takvimin diğer renkleri aynı. */
 main.as-sayfa .ht-grid .ht-gun--gecmis:not(.ht-gun--bugun) { background: #3E1533 !important; }
+/* TEMAS SATIRI + BÖLGE (27.12.2026): üst satırda saat + firma + Düzelt/Sil; bölge etiketi ve not alt satırda tam genişlik. */
+.ht-d-kayit--temas { flex-wrap: wrap; row-gap: 2px; }
+.ht-d-kayit--temas > .ht-d-ad { flex: 1 1 0; white-space: nowrap; }
+.ht-d-kayit--temas > .ht-dg { order: 4; margin-left: auto; }
+.ht-d-kayit--temas > em { order: 5; flex: 1 1 100%; min-width: 0; padding-left: 30px; }
+.ht-d-kayit--temas > em .bl-et { margin: 0 4px 0 0; }

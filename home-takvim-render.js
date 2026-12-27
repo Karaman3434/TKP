@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.27.12.26-22:27.1926
+  home-takvim-render.js — TKP.27.12.26-23:01.1928
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -442,7 +442,10 @@
       };
       kayitlar.forEach(function(r){
         satirlar.push({kind: "temas", t: r.t, k: r.k});
-        h += "<div class='ht-d-kayit'>" + miniIk(r.t) + "<i>" + hhmm(r.k.ts) + "</i><span class='ht-d-ad'>" + kodAd(r.k.musteriId, r.k.musteri) + "</span>" + (r.k.not ? "<em>— " + esc(r.k.not) + "</em>" : "") + dugme(satirlar.length - 1) + "</div>";
+        h += "<div class='ht-d-kayit ht-d-kayit--temas'>" + miniIk(r.t) + "<i>" + hhmm(r.k.ts) + "</i><span class='ht-d-ad'>" + kodAd(r.k.musteriId, r.k.musteri) + "</span>" + (function(){   // bölge etiketi notun başında (adın yanında sıkıştırmasın)
+          var be = (r.k.bolge && typeof BolgeTemas !== "undefined") ? BolgeTemas.etiket(r.k.bolge) : "";
+          return (be || r.k.not) ? "<em>" + be + (r.k.not ? "— " + esc(r.k.not) : "") + "</em>" : "";
+        })() + dugme(satirlar.length - 1) + "</div>";
       });
       // Eski serbest defter satırları (müşteriye bağlı olmayan) aynı çizgili kâğıtta, okunur.
       TURLER.forEach(function(t){

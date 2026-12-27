@@ -1,4 +1,4 @@
-/* reports-style.css — TKP.22.12.26-17:48.1873 */
+/* reports-style.css — TKP.27.12.26-23:01.1928 */
 /* reports-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -965,3 +965,9 @@ table.aylik-ozet-tablo tbody td.aylik-ozet-hedef-hucre{ font-weight:900 !importa
 table.aylik-ozet-tablo tbody td.aylik-ozet-hedef-hucre--iyi{ color:#0e9f4a !important; }
 table.aylik-ozet-tablo tbody td.aylik-ozet-hedef-hucre--orta{ color:#e07b00 !important; }
 table.aylik-ozet-tablo tbody td.aylik-ozet-hedef-hucre--dusuk{ color:#E0262B !important; }
+/* BÖLGE ÖZETİ (27.12.2026) */
+#istBolgeBaslik { margin-top: 18px; }
+.ist-bolge-tablo tbody tr { cursor: default; }
+.ist-bolge-tablo td { text-align: center; }
+.ist-bolge-tablo td.ist-bolge-ad { text-align: left; font-weight: 800; color: #0d2f63; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ist-bolge-sifir { color: #9aa6b5; }

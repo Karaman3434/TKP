@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.27.12.26-22:27.1926
+  customer-data.js — TKP.27.12.26-23:01.1928
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -456,7 +456,7 @@ var CustomerData = (function(){
     liste.forEach(function(m){
       (m.ziyaretGecmisi||[]).forEach(function(z, i){
         sonuc.push({
-          musteri: m.ad, musteriId: m.id||null, sehir: m.sehir||"", ts: z.ts, not: z.not||"",
+          musteri: m.ad, musteriId: m.id||null, sehir: m.sehir||"", ts: z.ts, not: z.not||"", bolge: z.bolge||"",
           tur: z.tur||"ziyaret", hatirlatmaTarihi: z.hatirlatmaTarihi||null, odeme: !!z.odeme, faturaTs: z.faturaTs||null, faturaKod: z.faturaKod||"", odemeNotu: !!z.odemeNotu, guncelTs: z.guncelTs||null, kayitIndex: i
         });
       });
