@@ -1,4 +1,4 @@
-/* km-style.css — TKP.28.12.26-00:33.1934 */
+/* km-style.css — TKP.28.12.26-00:43.1935 */
 /* km-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -724,7 +724,8 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 .km-dz-ornek i:nth-child(2), .km-dz-ornek i:nth-child(4) { background: #ffff00; }
 .km-dz-ornek u { display: block; text-decoration: none; text-align: right; font-size: 8px; font-weight: 900; color: #e00; padding: 2px 4px; border-top: 1px solid #505050; }
 .km-dz-cizgi { position: absolute; right: 12px; bottom: 4px; width: 33%; border-top: 1px solid #333; text-align: center; font-size: 7px; font-weight: 900; color: #5a6676; padding-top: 1px; }
-.km-dz-imza--onizle img { position: absolute; right: calc(12px + 16.5%); bottom: 13px; transform: translateX(50%); max-width: none; max-height: none; z-index: 2; }
+.km-dz-imza--onizle { touch-action: none; cursor: grab; }
+.km-dz-imza--onizle img { position: absolute; max-width: none; max-height: none; z-index: 2; pointer-events: none; }
 .km-dz-ayar { margin-top: 6px; display: grid; gap: 5px; }
 .km-dz-ay-sat { display: grid; grid-template-columns: 74px 34px 1fr 34px 44px; align-items: center; gap: 5px; }
 .km-dz-ay-sat b { font-size: 10.5px; font-weight: 900; color: #5a6676; letter-spacing: .3px; }
@@ -732,3 +733,6 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 .km-dz-ay-sat input { width: 100%; accent-color: #1257c7; margin: 0; }
 .km-dz-ay-sat em { font-style: normal; font-size: 12.5px; font-weight: 900; color: #0d2f63; text-align: right; }
 .km-dz-imza--vurgu { border-color: #1257c7; border-style: solid; box-shadow: 0 0 0 3px rgba(18,87,199,.18); }
+.km-dz-ay-sat--konum { grid-template-columns: 74px repeat(4, 1fr) 64px; }
+.km-dz-ay-sat .km-dz-sifir { font-size: 12.5px; }
+.km-dz-ay-ipucu { font-size: 11px; color: #5a6676; margin: 0 2px; }

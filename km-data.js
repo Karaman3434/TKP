@@ -400,7 +400,9 @@ var KmData = (function(){
       ayar = ayar || {};
       var s = firebase.database().ref("kmTakipAyarlari").update({imza: dataUrl || null,
         imzaAci: dataUrl && isFinite(ayar.imzaAci) ? Math.round(ayar.imzaAci) : null,
-        imzaBoyut: dataUrl && isFinite(ayar.imzaBoyut) ? Math.round(ayar.imzaBoyut) : null});
+        imzaBoyut: dataUrl && isFinite(ayar.imzaBoyut) ? Math.round(ayar.imzaBoyut) : null,
+        imzaX: dataUrl && isFinite(ayar.imzaX) ? Math.round(ayar.imzaX) : null,
+        imzaY: dataUrl && isFinite(ayar.imzaY) ? Math.round(ayar.imzaY) : null});
       if(s && s.then) s.then(function(){ if(geriBildir) geriBildir(true); }).catch(function(e){ if(geriBildir) geriBildir(false, e); });
       else if(geriBildir) geriBildir(true);
     }catch(e){ if(geriBildir) geriBildir(false, e); }

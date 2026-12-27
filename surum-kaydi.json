@@ -3,22 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-00:33.1934",
-    "timestamp": 1798407238133,
-    "dateTime": "28.12.2026 00:33",
-    "title": "KM Gönder: İmzamı ekle → imza yükleme akışı",
-    "summary": "İmza yüklü değilken 'İmzamı ekle'ye dokununca KM BİLGİLERİ İMZA bölümü vurgulu açılır; imza kaydedilince Gönder penceresi seçili belgeyle ve 'İmzamı ekle' işaretli olarak yeniden açılır.",
+    "id": "TKP.28.12.26-00:43.1935",
+    "timestamp": 1798407832447,
+    "dateTime": "28.12.2026 00:43",
+    "title": "KM imza: konum ayarı (sürükle / ◀ ▲ ▼ ▶)",
+    "summary": "İmza önizlemede parmakla sürüklenebilir veya KONUM tuşlarıyla kaydırılır; Ortala ile sıfırlanır. Konum (imzaX/imzaY) PNG ve Excel'de aynı uygulanır.",
     "changedFiles": [
-      "gonder-secim.js",
+      "km-data.js",
       "km-kayitlar-render.js",
       "km-style.css",
       "surum-kaydi.json"
     ],
-    "version": "TKP.28.12.26-00:33.1934",
-    "date": "28.12.2026 00:33",
+    "version": "TKP.28.12.26-00:43.1935",
+    "date": "28.12.2026 00:43",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-00:43.1935",
+      "timestamp": 1798407832447,
+      "dateTime": "28.12.2026 00:43",
+      "title": "KM imza: konum ayarı (sürükle / ◀ ▲ ▼ ▶)",
+      "summary": "İmza önizlemede parmakla sürüklenebilir veya KONUM tuşlarıyla kaydırılır; Ortala ile sıfırlanır. Konum (imzaX/imzaY) PNG ve Excel'de aynı uygulanır.",
+      "changedFiles": [
+        "km-data.js",
+        "km-kayitlar-render.js",
+        "km-style.css",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.28.12.26-00:33.1934",
       "timestamp": 1798407238133,

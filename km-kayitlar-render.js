@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.28.12.26-00:33.1934 */
+/* km-kayitlar-render.js — TKP.28.12.26-00:43.1935 */
 /*
   km-kayitlar-render.js
   ======================
@@ -472,9 +472,11 @@ function imzaBoyu(ay){ var b = Number(ay && ay.imzaBoyut) || 100; return Math.ro
 // PNG görselin altına: sağda çizgi + "İMZA"; imza çizginin üstüne oturur, büyükse tablonun son satırlarının üzerine taşar.
 function imzaBloguOlustur(url, ay, w, h){
   // İmza, İMZA çizgisinin ortasına hizalanır; genişse sağ kenardan taşmasın diye sola kayar (görsel 820 px, çizgi ortası sağdan 145 px).
+  // imzaX / imzaY (27.12.2026, Abdullah: "İmzayı sağa sola yukarı aşağı taşıyabilmeliyim"): 820 px'lik görsele göre px; + sağ / + aşağı.
   var yuk = imzaBoyu(ay), gen = Math.round(yuk * (w || 1) / (h || 1)), sag = Math.max(4, Math.round(145 - gen / 2));
+  var X = Number(ay && ay.imzaX) || 0, Y = Number(ay && ay.imzaY) || 0;
   var b = document.createElement("div"); b.className = "km-imza-blok";
-  b.innerHTML = "<div class='km-imza-et'>İMZA</div><img class='km-imza-img' alt='' src='" + url + "' style='height:" + yuk + "px;width:" + gen + "px;right:" + sag + "px'>";
+  b.innerHTML = "<div class='km-imza-et'>İMZA</div><img class='km-imza-img' alt='' src='" + url + "' style='height:" + yuk + "px;width:" + gen + "px;right:" + (sag - X) + "px;bottom:" + (26 - Y) + "px'>";
   return b;
 }
 // Excel'e imza resmi: xlsx-js-style resim yazamadığı için hazır .xlsx (zip) dosyasına çizim katmanı eklenir.
@@ -500,7 +502,8 @@ function excelImzaEkle(dizi, ay, yer, bitti){
       var tum = 0; for(i = 0; i < sp.length; i++) tum += sp[i];
       var orta = gx + (sp[6] + sp[7] + sp[8]) / 2, sol = Math.max(0, Math.min(Math.round(orta - pw / 2), tum - pw - 4));   // I sütununun sağından taşmasın
       var ust = 0; for(i = 0; i < yer.satir; i++) ust += rp[i];
-      ust = Math.max(0, ust + 5 - ph);
+      ust = Math.max(0, ust + 5 - ph + Math.round((Number(ay.imzaY) || 0) * 0.93));
+      sol = Math.max(0, Math.min(sol + Math.round((Number(ay.imzaX) || 0) * 0.93), tum - pw));
       var col = 0; while(col < sp.length - 1 && sol >= sp[col]){ sol -= sp[col]; col++; }
       var row = 0; while(row < yer.satir && ust >= rp[row]){ ust -= rp[row]; row++; }
       var b64 = imzaUrl.split(",")[1];
@@ -557,6 +560,8 @@ function kmBilgiDuzenle(sec){
     + "<div class='km-dz-ayar' id='kmDzAyar'>"
     +   "<div class='km-dz-ay-sat'><b>DÜZLEŞTİR</b><button type='button' data-aci='-1' aria-label='Sola çevir'>↺</button><input type='range' id='kmDzAci' min='-90' max='90' step='1'><button type='button' data-aci='1' aria-label='Sağa çevir'>↻</button><em id='kmDzAciY'></em></div>"
     +   "<div class='km-dz-ay-sat'><b>BÜYÜKLÜK</b><button type='button' data-boy='-10' aria-label='Küçült'>−</button><input type='range' id='kmDzBoy' min='50' max='250' step='5'><button type='button' data-boy='10' aria-label='Büyüt'>+</button><em id='kmDzBoyY'></em></div>"
+    +   "<div class='km-dz-ay-sat km-dz-ay-sat--konum'><b>KONUM</b><button type='button' data-kx='-10' aria-label='Sola'>◀</button><button type='button' data-ky='-10' aria-label='Yukarı'>▲</button><button type='button' data-ky='10' aria-label='Aşağı'>▼</button><button type='button' data-kx='10' aria-label='Sağa'>▶</button><button type='button' id='kmDzKonumSifir' class='km-dz-sifir'>Ortala</button></div>"
+    +   "<div class='km-dz-ay-ipucu'>İmzayı önizlemede parmağınızla da sürükleyebilirsiniz.</div>"
     + "</div>"
     + "<div class='km-dz-imza-tus'><button type='button' id='kmDzImzaYukle'>📷 İmza Yükle</button><button type='button' id='kmDzImzaOto'>✨ Otomatik Düzle</button><button type='button' id='kmDzImzaSil'>🗑 Sil</button></div>"
     + "<input type='file' id='kmDzImzaDosya' accept='image/*' hidden>"
@@ -574,6 +579,8 @@ function kmBilgiDuzenle(sec){
   // İMZA: yeni seçilen imza, düzleştirme açısı ve büyüklük yalnız Kaydet'e basınca yazılır.
   // Önizleme: küçük tablo örneğinin altındaki İMZA çizgisinin üstünde, gerçek orandaki imza.
   var imza = ay.imza || "", imzaAci = Number(ay.imzaAci) || 0, imzaBoyut = Number(ay.imzaBoyut) || 100, otoAci = imzaAci, imzaDegisti = false;
+  var imzaX = Number(ay.imzaX) || 0, imzaY = Number(ay.imzaY) || 0;
+  function konumSinirla(){ imzaX = Math.max(-650, Math.min(150, Math.round(imzaX))); imzaY = Math.max(-700, Math.min(40, Math.round(imzaY))); }
   var aciEl = d.querySelector("#kmDzAci"), boyEl = d.querySelector("#kmDzBoy");
   function imzaCiz(){
     var k = d.querySelector("#kmDzImza");
@@ -583,12 +590,15 @@ function kmBilgiDuzenle(sec){
     d.querySelector("#kmDzAyar").style.display = imza ? "" : "none";
     d.querySelector("#kmDzImzaOto").disabled = !imza; d.querySelector("#kmDzImzaSil").disabled = !imza;
     if(!imza){ k.className = "km-dz-imza"; k.innerHTML = "<span>İmza yüklü değil — 📷 İmza Yükle'ye dokunup imzanızın fotoğrafını seçin.</span>"; return; }
-    imzaCevir(imza, imzaAci, function(u){
+    imzaCevir(imza, imzaAci, function(u, w, h){
       k.className = "km-dz-imza km-dz-imza--onizle";
       var sat = ""; for(var i = 0; i < 6; i++) sat += "<i></i>";
       var olcek = (k.clientWidth || 330) / 820;
+      // PNG'deki konumun küçültülmüşü: çizgi ortası sağdan 145 px, imza çizgiden 4 px yukarıda; X/Y kaydırması aynı oranda.
+      var yuk = IMZA_TABAN_PX * imzaBoyut / 100, gen = yuk * (w || 1) / (h || 1), sag = Math.max(4, 145 - gen / 2);
       k.innerHTML = "<div class='km-dz-ornek'>" + sat + "<u>TOPLAMLAR — İş KM · Özel KM</u></div><div class='km-dz-cizgi'>İMZA</div>"
-        + "<img alt='İmza' src='" + u + "' style='height:" + Math.round(IMZA_TABAN_PX * imzaBoyut / 100 * olcek) + "px'>";
+        + "<img alt='İmza' draggable='false' src='" + u + "' style='height:" + Math.round(yuk * olcek) + "px;width:" + Math.round(gen * olcek) + "px;right:" + Math.round((sag - imzaX) * olcek) + "px;bottom:" + Math.round(13 - imzaY * olcek) + "px'>";
+      k._olcek = olcek;
     });
   }
   imzaCiz();
@@ -604,6 +614,21 @@ function kmBilgiDuzenle(sec){
     imzaAci = otoAci; imzaDegisti = true; imzaCiz();
   };
   d.querySelector("#kmDzImzaSil").onclick = function(){ imza = ""; imzaDegisti = true; imzaCiz(); };
+  Array.prototype.forEach.call(d.querySelectorAll("[data-kx],[data-ky]"), function(b){ b.onclick = function(){
+    imzaX += Number(b.getAttribute("data-kx") || 0); imzaY += Number(b.getAttribute("data-ky") || 0); konumSinirla(); imzaDegisti = true; imzaCiz(); }; });
+  d.querySelector("#kmDzKonumSifir").onclick = function(){ imzaX = 0; imzaY = 0; imzaDegisti = true; imzaCiz(); };
+  // Önizlemede sürükleme: parmak/fare hareketi, önizleme ölçeğine bölünerek X/Y'ye eklenir.
+  (function(){
+    var k = d.querySelector("#kmDzImza"), sur = null;
+    k.addEventListener("pointerdown", function(ev){ if(!imza) return; sur = {x: ev.clientX, y: ev.clientY, X: imzaX, Y: imzaY}; try{ k.setPointerCapture(ev.pointerId); }catch(e){} ev.preventDefault(); });
+    k.addEventListener("pointermove", function(ev){
+      if(!sur) return; var o = k._olcek || 0.4;
+      imzaX = sur.X + (ev.clientX - sur.x) / o; imzaY = sur.Y + (ev.clientY - sur.y) / o; konumSinirla();
+      var im = k.querySelector("img"); if(im){ im.style.transform = "translate(" + Math.round((imzaX - sur.X) * o) + "px," + Math.round((imzaY - sur.Y) * o) + "px)"; }
+    });
+    function birak(){ if(!sur) return; var degisti = imzaX !== sur.X || imzaY !== sur.Y; sur = null; if(degisti){ imzaDegisti = true; imzaCiz(); } }
+    k.addEventListener("pointerup", birak); k.addEventListener("pointercancel", birak);
+  })();
   aciEl.oninput = function(){ imzaAci = Number(aciEl.value); imzaDegisti = true; imzaCiz(); };
   boyEl.oninput = function(){ imzaBoyut = Number(boyEl.value); imzaDegisti = true; imzaCiz(); };
   Array.prototype.forEach.call(d.querySelectorAll("[data-aci]"), function(b){ b.onclick = function(){ imzaAci = Math.max(-90, Math.min(90, imzaAci + Number(b.getAttribute("data-aci")))); imzaDegisti = true; imzaCiz(); }; });
@@ -615,14 +640,14 @@ function kmBilgiDuzenle(sec){
     KmData.ayarlarKaydet(ad, pl, function(ok, err){
       if(!ok){ btn.disabled = false; btn.textContent = "✓ Kaydet"; hataGoster("Kaydedilemedi: " + (err && err.message ? err.message : "izin yok")); return; }
       function bitir(){
-        kmAyarlarOnbellek = {adSoyad: ad, plaka: pl, imza: imza || "", imzaAci: imzaAci, imzaBoyut: imzaBoyut};
+        kmAyarlarOnbellek = {adSoyad: ad, plaka: pl, imza: imza || "", imzaAci: imzaAci, imzaBoyut: imzaBoyut, imzaX: imzaX, imzaY: imzaY};
         var simdi = new Date();
         bilgiSeridiniGuncelle(seciliYilAy || (simdi.getFullYear() + "-" + ("0" + (simdi.getMonth() + 1)).slice(-2)));
         kapat();
         if(sec.imzaIcin && imza){ try{ localStorage.setItem("weiconv2_km_gonder_imza", "1"); }catch(e){} kmGonder({belge: sec.belge}); }
       }
       if(!imzaDegisti){ bitir(); return; }
-      KmData.imzaKaydet(imza || null, imza ? {imzaAci: imzaAci, imzaBoyut: imzaBoyut} : null, function(ok2, err2){
+      KmData.imzaKaydet(imza || null, imza ? {imzaAci: imzaAci, imzaBoyut: imzaBoyut, imzaX: imzaX, imzaY: imzaY} : null, function(ok2, err2){
         if(!ok2){ btn.disabled = false; btn.textContent = "✓ Kaydet"; hataGoster("İmza kaydedilemedi: " + (err2 && err2.message ? err2.message : "izin yok")); return; }
         bitir();
       });
