@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.24.12.26-18:16.1907
+  gonder-secim.js — TKP.27.12.26-22:33.1927
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -60,8 +60,12 @@ var GonderSecim = (function(){
 
   // Kullanıcının görebileceği seçenekler (belge türü izni + en az bir yol: WhatsApp / Mail / Kopyala;
   // PDF kopyalanamaz → PDF için WhatsApp ya da Mail gerekir). Kopyala izni: kopyalaGonder (eski ad korunur).
-  function secenekler(){
-    var wa = kanalIzin("whatsapp"), mail = kanalIzin("mail"), kp = izin("kopyalaGonder");
+  // 27.12.2026 (KM Kayıtları Gönder): o.belgeler verilirse pencere bu listeyi sorar (ör. Excel / PNG);
+  // o.kopyalaYok → Kopyala yolu gösterilmez. o.notlar = {belgeKodu: "alt açıklama"}.
+  function secenekler(o){
+    o = o || {};
+    var wa = kanalIzin("whatsapp"), mail = kanalIzin("mail"), kp = !o.kopyalaYok && izin("kopyalaGonder");
+    if(o.belgeler) return {belgeler: o.belgeler.filter(function(b){ return (!b.izin || izin(b.izin)) && (wa || mail); }), wa: wa, mail: mail, kp: false};
     var belgeler = BELGELER.filter(function(b){ return izin(b.izin) && (wa || mail || (kp && b.k !== "pdf")); });
     return {belgeler: belgeler, wa: wa, mail: mail, kp: kp};
   }
@@ -160,7 +164,7 @@ var GonderSecim = (function(){
   // o: {tipSec: bool (müşterisiz: işlem türü sorulur), tip, uygula: function({tip, belge, kanal})}
   function ac(o){
     o = o || {};
-    var s = secenekler();
+    var s = secenekler(o);
     if(!s.belgeler.length){
       uyar("Gönderim bu kullanıcı için kapalı. Yönetici, Cihazlar ve Kullanıcılar › İzinler › Önizleme ve Gönderim ve Gönderilecek Belge Türleri bölümlerinden açabilir.");
       return;
@@ -175,7 +179,7 @@ var GonderSecim = (function(){
     }
     var tip = o.tipSec ? (o.tipVarsayilan || "") : (o.tip || "");
     var belge = sade ? "png" : "";
-    if(!sade) try{ var son = localStorage.getItem(SON_BELGE); if(s.belgeler.some(function(b){ return b.k === son; })) belge = son; }catch(e){}
+    if(!sade) try{ var son = localStorage.getItem(o.sonAnahtar || SON_BELGE); if(s.belgeler.some(function(b){ return b.k === son; })) belge = son; }catch(e){}
     if(!belge && s.belgeler.length === 1) belge = s.belgeler[0].k;
     var yolSayisi = (s.wa ? 1 : 0) + (s.mail ? 1 : 0) + (s.kp ? 1 : 0);
 
@@ -206,7 +210,9 @@ var GonderSecim = (function(){
         b.disabled = !belge || (b.getAttribute("data-gs-kanal") === "kopyala" && belge === "pdf");
       });
       var not = dim.querySelector("#gsNot");
-      not.textContent = (o.tipSec && !tip) ? "Önce işlem türünü seç."
+      not.textContent = (o.notlar && belge && o.notlar[belge]) ? o.notlar[belge]
+        : (o.notlar && !belge && o.notlar[""]) ? o.notlar[""]
+        : (o.tipSec && !tip) ? "Önce işlem türünü seç."
         : sade ? (o.tipSec ? "İşlem türünü istersen değiştir. " : "") + "Ürün tablosu PNG görseli olarak gönderilir."
         : !belge ? "Ne gönderileceğini seç, sonra WhatsApp, Mail" + (s.kp ? " veya Kopyala" : "") + "'ya dokun."
         : belge === "pdf" ? "PDF, telefonun paylaş ekranıyla gönderilir (orada WhatsApp / Mail'i seç)." + (s.kp ? " PDF panoya kopyalanamaz." : "")
@@ -218,7 +224,7 @@ var GonderSecim = (function(){
       if(!belge){ uyar("Ne gönderileceğini seç."); return; }
       var kopya = kanal === "kopyala";
       if(kopya && belge === "pdf"){ uyar("PDF panoya kopyalanamaz — WhatsApp veya Mail ile gönder."); return; }
-      if(!sade) try{ localStorage.setItem(SON_BELGE, belge); }catch(e){}
+      if(!sade) try{ localStorage.setItem(o.sonAnahtar || SON_BELGE, belge); }catch(e){}
       var secim = {tip: tip || o.tip || "", belge: belge, kanal: kopya ? null : (kanal || null), kopyala: kopya, ekler: ekler.slice()};
       kapat();
       if(typeof o.uygula === "function") o.uygula(secim);
