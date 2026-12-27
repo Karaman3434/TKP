@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.28.12.26-00:24.1933 */
+/* km-kayitlar-render.js — TKP.28.12.26-00:33.1934 */
 /*
   km-kayitlar-render.js
   ======================
@@ -543,7 +543,8 @@ function excelImzaEkle(dizi, ay, yer, bitti){
 
 // KM BİLGİLERİ (27.12.2026, Abdullah: "kullanıcı ve plaka değiştirilebilir olmalı"): Ad Soyad / Plaka düzenleme penceresi.
 // Kayıt: kmTakipAyarlari (tüm aylar için tek değer) — tablo, Excel, PNG ve Mail mesajı bunu kullanır.
-function kmBilgiDuzenle(){
+function kmBilgiDuzenle(sec){
+  sec = (sec && sec.imzaIcin) ? sec : {};
   var ay = kmAyarlarOnbellek || {};
   var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); };
   var d = document.createElement("div"); d.className = "km-dz-dim";
@@ -566,6 +567,10 @@ function kmBilgiDuzenle(){
   function kapat(){ if(d.parentNode) d.parentNode.removeChild(d); }
   d.addEventListener("click", function(ev){ if(ev.target === d || (ev.target.closest && ev.target.closest("[data-dz-kapat]"))) kapat(); });
   var adEl = d.querySelector("#kmDzAd"), plEl = d.querySelector("#kmDzPl");
+  if(sec.imzaIcin){
+    // Gönder'den "İmzamı ekle"ye dokunarak gelindi: İMZA bölümü görünür ve vurgulu.
+    setTimeout(function(){ var ik = d.querySelector("#kmDzImza"); try{ ik.scrollIntoView({block: "center"}); }catch(e){} ik.classList.add("km-dz-imza--vurgu"); }, 60);
+  }
   // İMZA: yeni seçilen imza, düzleştirme açısı ve büyüklük yalnız Kaydet'e basınca yazılır.
   // Önizleme: küçük tablo örneğinin altındaki İMZA çizgisinin üstünde, gerçek orandaki imza.
   var imza = ay.imza || "", imzaAci = Number(ay.imzaAci) || 0, imzaBoyut = Number(ay.imzaBoyut) || 100, otoAci = imzaAci, imzaDegisti = false;
@@ -614,6 +619,7 @@ function kmBilgiDuzenle(){
         var simdi = new Date();
         bilgiSeridiniGuncelle(seciliYilAy || (simdi.getFullYear() + "-" + ("0" + (simdi.getMonth() + 1)).slice(-2)));
         kapat();
+        if(sec.imzaIcin && imza){ try{ localStorage.setItem("weiconv2_km_gonder_imza", "1"); }catch(e){} kmGonder({belge: sec.belge}); }
       }
       if(!imzaDegisti){ bitir(); return; }
       KmData.imzaKaydet(imza || null, imza ? {imzaAci: imzaAci, imzaBoyut: imzaBoyut} : null, function(ok2, err2){
@@ -624,7 +630,7 @@ function kmBilgiDuzenle(){
   };
 }
 
-function kmGonder(){
+function kmGonder(secOn){
   if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
   var ayK = seciliYilAy || (function(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2); })();
   if(!KmData.ayinKayitlari(ayK).length){ alert("Bu ayda hiç kayıt yok, gönderilecek veri bulunamadı."); return; }
@@ -636,7 +642,10 @@ function kmGonder(){
       {k: "png", izin: "pngGonder", ikon: "🖼️", ad: "PNG Görsel", alt: "tablonun resmi"}
     ],
     ekSecim: {ad: "✍️ İmzamı ekle", alt: "İmzanız tablonun altına, İMZA çizgisinin üstüne eklenir", anahtar: "weiconv2_km_gonder_imza",
-      pasif: !(kmAyarlarOnbellek && kmAyarlarOnbellek.imza), pasifAlt: "İmza yüklü değil — AD SOYAD'a dokunup 📷 İmza Yükle"},
+      pasif: !(kmAyarlarOnbellek && kmAyarlarOnbellek.imza), pasifAlt: "İmza yüklü değil — imzanızı yüklemek için dokunun ›",
+      // İmza yoksa: KM BİLGİLERİ İMZA bölümünde açılır; imza kaydedilince Gönder "İmzamı ekle" seçili olarak yeniden açılır.
+      pasifTikla: function(b){ kmBilgiDuzenle({imzaIcin: true, belge: b}); }},
+    belgeVarsayilan: (secOn && secOn.belge) || "",
     notlar: {
       "": "Dosya türünü seç, sonra WhatsApp ya da Mail'e dokun.",
       excel: "Excel'e Aktar'daki dosyanın aynısı, telefonun paylaş ekranıyla gönderilir.",
@@ -680,7 +689,7 @@ document.addEventListener("DOMContentLoaded", function(){
   var btnMenuEl = document.getElementById("btnMenu");
   if(btnMenuEl) btnMenuEl.onclick = function(){ window.location.href = "menu.html"; };
   document.getElementById("btnExcel").onclick = excelAktar;
-  document.getElementById("btnKmGonder").onclick = kmGonder;
+  document.getElementById("btnKmGonder").onclick = function(){ kmGonder(); };
   Array.prototype.forEach.call(document.querySelectorAll("[data-km-duzen]"), function(b){ b.onclick = kmBilgiDuzenle; });
   document.getElementById("btnKmTabloKaydet").onclick = function(){
     // Tablodaki hücreler zaten yazarken (blur olunca) otomatik kaydediyor —
