@@ -3,20 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-00:24.1933",
-    "timestamp": 1798406691561,
-    "dateTime": "28.12.2026 00:24",
-    "title": "KM Excel: lacivert bilgi satırı",
-    "summary": "Excel'deki AD SOYAD · DÖNEM · PLAKA bilgi satırı ekrandaki/PNG'deki şeritle aynı lacivert; değerler beyaz, etiketler küçük açık mavi.",
+    "id": "TKP.28.12.26-00:33.1934",
+    "timestamp": 1798407238133,
+    "dateTime": "28.12.2026 00:33",
+    "title": "KM Gönder: İmzamı ekle → imza yükleme akışı",
+    "summary": "İmza yüklü değilken 'İmzamı ekle'ye dokununca KM BİLGİLERİ İMZA bölümü vurgulu açılır; imza kaydedilince Gönder penceresi seçili belgeyle ve 'İmzamı ekle' işaretli olarak yeniden açılır.",
     "changedFiles": [
+      "gonder-secim.js",
       "km-kayitlar-render.js",
+      "km-style.css",
       "surum-kaydi.json"
     ],
-    "version": "TKP.28.12.26-00:24.1933",
-    "date": "28.12.2026 00:24",
+    "version": "TKP.28.12.26-00:33.1934",
+    "date": "28.12.2026 00:33",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-00:33.1934",
+      "timestamp": 1798407238133,
+      "dateTime": "28.12.2026 00:33",
+      "title": "KM Gönder: İmzamı ekle → imza yükleme akışı",
+      "summary": "İmza yüklü değilken 'İmzamı ekle'ye dokununca KM BİLGİLERİ İMZA bölümü vurgulu açılır; imza kaydedilince Gönder penceresi seçili belgeyle ve 'İmzamı ekle' işaretli olarak yeniden açılır.",
+      "changedFiles": [
+        "gonder-secim.js",
+        "km-kayitlar-render.js",
+        "km-style.css",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.28.12.26-00:24.1933",
       "timestamp": 1798406691561,

@@ -1,4 +1,4 @@
-/* km-style.css — TKP.28.12.26-00:18.1932 */
+/* km-style.css — TKP.28.12.26-00:33.1934 */
 /* km-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -731,3 +731,4 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 .km-dz-ay-sat button { height: 34px; border: 1.5px solid #cfdcf3; border-radius: 9px; background: #f6f9fd; color: #0d2f63; font-weight: 900; font-size: 16px; font-family: inherit; cursor: pointer; padding: 0; }
 .km-dz-ay-sat input { width: 100%; accent-color: #1257c7; margin: 0; }
 .km-dz-ay-sat em { font-style: normal; font-size: 12.5px; font-weight: 900; color: #0d2f63; text-align: right; }
+.km-dz-imza--vurgu { border-color: #1257c7; border-style: solid; box-shadow: 0 0 0 3px rgba(18,87,199,.18); }
