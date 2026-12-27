@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.27.12.26-22:13.1925
+  home-takvim-render.js — TKP.27.12.26-22:27.1926
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -382,6 +382,7 @@
       +   "<div class='ht-ayrac' id='htAyrac'>YENİ KAYIT</div>"
       +   "<textarea class='ht-d-metin' id='htNot' rows='3' placeholder='Not yaz…' spellcheck='false'></textarea>"
       +   "<div id='htFirmaAlan'></div>"
+      +   "<div id='htBolge'></div>"
       +   "<div id='htOner'></div>"
       +   "<div class='ht-alt'><label class='ht-hat' id='htHat'><s id='htHatKutu'></s><span id='htHatYazi'>🔔 Hatırlatma ekle</span><input type='date' id='htHatTarih' hidden></label>"
       +   "<button type='button' class='ht-kay' id='htKaydet' disabled>✓ Kaydet</button></div>"
@@ -476,13 +477,17 @@
     // Firmasız not, eski serbest defter satırı olarak (gün + seçili tür) GunNotlariData'ya yazılır.
     var araAcik = false;
     function kaydetDurum(){ el("htKaydet").disabled = !(firma || el("htNot").value.trim() || (duz && duz.kind === "defter")); }
+    var htBolgeSec = (typeof BolgeTemas !== "undefined") ? BolgeTemas.kur(el("htBolge")) : null, htBolgeFirma = null;
     function firmaCiz(){
       var alan = el("htFirmaAlan");
+      if(htBolgeSec && (!firma || duz)){ htBolgeSec.temizle(); htBolgeFirma = null; }
       if(firma || duz) araAcik = false;
       if(duz && duz.kind === "defter"){
         alan.innerHTML = "";   // eski serbest defter satırı: firma yok, sadece metin düzeltilir
       } else if(firma){
         alan.innerHTML = "<div class='ht-firma'>" + miniIk(secTur) + "<b>" + kodAd(firma.id, firma.ad) + "</b>" + (firma.sehir ? "<small>· " + esc(firma.sehir) + "</small>" : "") + (duz ? "" : "<u id='htFirmaSil'>✕</u>") + "</div>";
+        // BÖLGE (27.12.2026, Abdullah): firma bağlanınca bölgesi gelir (yeni kayıtta; düzeltmede gösterilmez)
+        if(htBolgeSec && !duz && htBolgeFirma !== firma){ htBolgeFirma = firma; htBolgeSec.musteri(firma); }
         if(!duz) el("htFirmaSil").onclick = function(){ firma = null; firmaCiz(); };
       } else if(!araAcik){
         alan.innerHTML = "<div class='ht-bagla' id='htFirmaBagla' role='button' tabindex='0'>＋ Firma bağla <small>(isteğe bağlı)</small></div>";
@@ -627,7 +632,9 @@
       var btn = this;
       btn.disabled = true; btn.textContent = "Kaydediliyor…";
       var hat = hatirlatma ? (el("htHatTarih").value || null) : null;
+      var firmaK = firma, turK = secTur, bolgeK = htBolgeSec ? htBolgeSec.deger() : "";
       CustomerData.ziyaretEkle(firma.ad, notEl.value.trim(), secTur, hat, function(basarili, err){
+        if(bolgeK && basarili && typeof BolgeTemas !== "undefined") BolgeTemas.sonra(firmaK, bolgeK, turK);
         if(!document.body.contains(zemin)) return;
         btn.textContent = "✓ Kaydet";
         if(basarili){
@@ -639,7 +646,7 @@
           kaydetDurum();
           ipucu("Kaydedilemedi: " + (err && err.message ? err.message : "bilinmeyen hata"), true);
         }
-      }, firma.id);
+      }, firma.id, bolgeK ? {bolge: bolgeK} : undefined);
     };
 
     // ——— AJANDA: o günün el yazısı sayfa fotoğrafları (saat sırasıyla alt alta) ———

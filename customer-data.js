@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.27.12.26-20:37.1923
+  customer-data.js — TKP.27.12.26-22:27.1926
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -387,6 +387,8 @@ var CustomerData = (function(){
       if(ekAlan && ekAlan.faturaTs){ kayit.faturaTs = ekAlan.faturaTs; if(ekAlan.faturaKod) kayit.faturaKod = ekAlan.faturaKod; }
       // 11.11.2026: ÖDEME NOTU (ödendi işaretlenirken yazılan) — takvimde Telefon teması DEĞİL, "Ödeme alındı" satırı olarak görünür.
       if(ekAlan && ekAlan.odemeNotu) kayit.odemeNotu = true;
+      // BÖLGE (27.12.2026, Abdullah): temas/ziyaret formunda seçilen bölge (bolge.js BolgeTemas).
+      if(ekAlan && ekAlan.bolge) kayit.bolge = String(ekAlan.bolge).trim().slice(0, 60);
       tazeListe[idx].ziyaretGecmisi.push(kayit);
       tazeListe[idx].ziyaretGecmisi.sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
       tazeListe[idx].sonZiyaret = tazeListe[idx].ziyaretGecmisi[0].ts;

@@ -1,5 +1,5 @@
 /*
-  ziyaret-render.js — VERSİYON: TKP.09.11.26-18:48.1530
+  ziyaret-render.js — VERSİYON: TKP.27.12.26-22:27.1926
   ====================================================
   Aylık takvim görünümü: Pazartesi başlangıç, Cmt/Paz kırmızı. Her günde
   İKİ renkli rozet aynı anda: solda mavi (temas/işlem sayısı), sağda
@@ -36,6 +36,8 @@ var goruntulenenYil, goruntulenenAy; // ay: 0-11
 var seciliGunAnahtari = null;
 var seciliGorunum = null; // null | "temas" | "ajanda"
 var seciliFirma = null;
+// BÖLGE (27.12.2026, Abdullah): yeni kayıt formundaki bölge satırı (bolge.js BolgeTemas)
+var ziyBolgeSec = null;
 var seciliTur = "ziyaret";
 var TUR_META = {
   ziyaret:  {etiket:"Ziyaret",  ikon:"📍", renk:"#0e6b34"},
@@ -222,6 +224,7 @@ function temasPaneliniDoldur(anahtar){
 
     seciliFirma = null;
     seciliTur = "ziyaret";
+    if(ziyBolgeSec) ziyBolgeSec.temizle();
     document.getElementById("ziySeciliFirma").hidden = true;
     document.getElementById("ziyFirmaAra").value = "";
     document.getElementById("ziyFirmaSonuclari").innerHTML = "";
@@ -285,6 +288,7 @@ function firmaAramaCiz(){
       seciliFirma = {ad: this.getAttribute("data-ad"), sehir: this.getAttribute("data-sehir")};
       document.getElementById("ziySeciliFirma").hidden = false;
       document.getElementById("ziySeciliFirma").innerHTML = "✓ " + CustomerData.kodAdHtml(seciliFirma.id, seciliFirma.ad);
+      if(ziyBolgeSec) ziyBolgeSec.musteri(seciliFirma);
       kapsayici.innerHTML = "";
       document.getElementById("ziyFirmaAra").value = "";
     };
@@ -690,6 +694,7 @@ document.addEventListener("DOMContentLoaded", function(){
   document.addEventListener("pointercancel", ajKirpBirakildi);
 
   document.getElementById("ziyFirmaAra").addEventListener("input", firmaAramaCiz);
+  if(typeof BolgeTemas !== "undefined") ziyBolgeSec = BolgeTemas.kur(document.getElementById("ziyBolge"));
 
   // Temas pop-up (25.09.2026) — "Temas" tuşu açar, tür seçilince ya da
   // "Kapat" ile kapanır.
@@ -719,15 +724,17 @@ document.addEventListener("DOMContentLoaded", function(){
     var btn = document.getElementById("btnZiyKaydet");
     btn.disabled = true;
     btn.textContent = "Kaydediliyor...";
+    var firmaK = seciliFirma, turK = seciliTur, bolgeK = ziyBolgeSec ? ziyBolgeSec.deger() : "";
     CustomerData.ziyaretEkle(seciliFirma.ad, not, seciliTur, hatirlatma, function(basarili, err){
       btn.disabled = false;
       btn.textContent = "✓ Kaydet";
       if(basarili){
+        if(bolgeK && typeof BolgeTemas !== "undefined") BolgeTemas.sonra(firmaK, bolgeK, turK);
         panelKapat();
       } else {
         hataGoster("Kaydedilemedi: " + (err && err.message ? err.message : "bilinmeyen hata"));
       }
-    });
+    }, undefined, bolgeK ? {bolge: bolgeK} : undefined);
   };
 
   document.getElementById("btnZiyHatirlatmaKapat").onclick = function(){

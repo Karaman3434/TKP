@@ -1,4 +1,4 @@
-/* bolge.js — TKP.27.12.26-22:13.1925
+/* bolge.js — TKP.27.12.26-22:27.1926
   ============================================================
   BÖLGELER (27.12.2026, Abdullah: "ziyaret takibini daha kolay yapmak, ziyaretleri sistematik hale getirmek için")
   İLK TASLAK — kullandıkça geliştirilecek.
@@ -485,4 +485,72 @@ var BolgeGuzergah = (function(){
     return {kapat: kapat};
   }
   return {kur: kur};
+})();
+
+// ============================================================
+// TEMAS / ZİYARET BÖLGESİ (27.12.2026, Abdullah: "ziyaret ve temas ekranlarına bölge seçimini ekle")
+// Kayıt formuna "📍 BÖLGE · X ›" satırı koyar. Firma seçilince bölge kendiliğinden gelir: müşterinin kayıtlı bölgesi,
+// yoksa adresine uyan ilk öneri ("önerilen" yazar). Dokununca ortak Bölge Seç penceresi (tek seçim) açılır.
+// Kayıt sonrası BolgeTemas.sonra(): temas kaydına "bolge" alanı (CustomerData.ziyaretEkle ekAlan.bolge) yazılır;
+//   tür ZİYARET ise bölge o günün bölge kaydına (bolgeZiyaretleri) eklenir; müşterinin bölgesi boşsa müşteriye de yazılır.
+//   var s = BolgeTemas.kur(el); s.musteri(m); s.deger(); BolgeTemas.sonra(m, bolge, tur, "YYYY-MM-DD")
+// ============================================================
+var BolgeTemas = (function(){
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  function tamMusteri(m){
+    if(!m) return null;
+    try{
+      if(typeof CustomerData !== "undefined"){
+        var g = (m.id && CustomerData.musteriIdIleBul) ? CustomerData.musteriIdIleBul(m.id) : null;
+        if(!g && m.ad && CustomerData.musteriBul) g = CustomerData.musteriBul(m.ad);
+        if(g) return g;
+      }
+    }catch(e){}
+    return m;
+  }
+  function kur(el){
+    if(!el) return null;
+    var m = null, deger = "", oneri = false, elle = false;
+    function ciz(){
+      if(!m){ el.innerHTML = ""; return; }
+      el.innerHTML = "<button type='button' class='bl-tm'><span class='bl-tm-et'>📍 BÖLGE</span><span class='bl-tm-de" + (deger ? "" : " bl-tm-de--bos") + "'>"
+        + esc(deger || "Seçilmedi — dokunup seçin") + "</span>" + (deger && oneri ? "<span class='bl-tm-on'>önerilen</span>" : "") + "<span class='ck-bolge-ok'>›</span></button>";
+    }
+    el.addEventListener("click", function(ev){
+      if(!(ev.target.closest && ev.target.closest(".bl-tm")) || !m) return;
+      BolgeSec.ac({baslik: "Bölge Seç", alt: m.ad || "", secili: deger ? [deger] : [], musteri: m, tamam: function(ad){ deger = ad || ""; oneri = false; elle = true; ciz(); }});
+    });
+    return {
+      musteri: function(yeni){
+        m = tamMusteri(yeni); elle = false;
+        if(!m){ deger = ""; oneri = false; }
+        else if(m.bolge){ deger = m.bolge; oneri = false; }
+        else { var o = BolgeData.oner(m); deger = o[0] || ""; oneri = !!deger; }
+        ciz();
+      },
+      deger: function(){ return deger; },
+      temizle: function(){ m = null; deger = ""; ciz(); }
+    };
+  }
+  function sonra(m, bolge, tur, gun){
+    if(!bolge) return;
+    m = tamMusteri(m);
+    if(tur === "ziyaret" || !tur){
+      try{
+        var d = new Date();
+        gun = gun || (d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2));
+        firebase.database().ref("bolgeZiyaretleri/" + gun).transaction(function(v){
+          v = v || {};
+          var l = Array.isArray(v.bolgeler) ? v.bolgeler.filter(Boolean) : (v.bolgeler ? Object.values(v.bolgeler).filter(Boolean) : []);
+          if(l.some(function(a){ return BolgeData.katla(a) === BolgeData.katla(bolge); })) return;   // zaten var: değiştirme
+          l.push(bolge);
+          return {bolgeler: l, not: v.not || "", zaman: Date.now()};
+        }).catch(function(){});
+      }catch(e){}
+    }
+    if(m && !m.bolge && typeof CustomerData !== "undefined" && CustomerData.musteriGuncelle){
+      try{ CustomerData.musteriGuncelle(m.ad, {bolge: bolge}, function(){}, m.id); }catch(e){}
+    }
+  }
+  return {kur: kur, sonra: sonra};
 })();

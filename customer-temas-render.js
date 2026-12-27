@@ -1,5 +1,5 @@
 /*
-  customer-temas-render.js — TKP.06.12.26-22:42.1754
+  customer-temas-render.js — TKP.27.12.26-22:27.1926
   customer-temas-render.js
   ========================
   Seçili müşterinin Temas Geçmişi — "➕ Temas Gir" (tür seç: Ziyaret/
@@ -36,6 +36,8 @@ function tmIkonlariDoldur(kok){
 var seciliMusteriAdi = null;
 var seciliMusteriId = null;
 var secilenTemasTuru = null;
+// BÖLGE (27.12.2026, Abdullah): temas notu penceresindeki bölge satırı (bolge.js BolgeTemas)
+var temasBolgeSec = null;
 
 var silinecekTs = null;
 
@@ -124,6 +126,7 @@ document.addEventListener("DOMContentLoaded", function(){
   document.getElementById("btnTemasTurVazgec").onclick = function(){
     document.getElementById("temasTurOverlay").hidden = true;
   };
+  if(typeof BolgeTemas !== "undefined") temasBolgeSec = BolgeTemas.kur(document.getElementById("temasBolge"));
   document.querySelectorAll(".temas-tur-btn[data-tur]").forEach(function(btn){
     btn.onclick = function(){
       secilenTemasTuru = this.getAttribute("data-tur");
@@ -131,6 +134,7 @@ document.addEventListener("DOMContentLoaded", function(){
       document.getElementById("temasTurOverlay").hidden = true;
       document.getElementById("temasNotBaslik").textContent = tur.ikon + " " + tur.etiket + " Notu";
       document.getElementById("temasNotInput").value = "";
+      if(temasBolgeSec) temasBolgeSec.musteri({id: seciliMusteriId, ad: seciliMusteriAdi});
       document.getElementById("temasNotOverlay").hidden = false;
       document.getElementById("temasNotInput").focus();
     };
@@ -160,14 +164,16 @@ document.addEventListener("DOMContentLoaded", function(){
     var not = document.getElementById("temasNotInput").value.trim();
     var btn = this;
     btn.disabled = true;
+    var bolgeK = temasBolgeSec ? temasBolgeSec.deger() : "", turK = secilenTemasTuru;
     CustomerData.ziyaretEkle(seciliMusteriAdi, not, secilenTemasTuru, null, function(basarili, err){
       btn.disabled = false;
       if(!basarili){
         hataGoster("Temas kaydedilemedi: " + (err && err.message ? err.message : err));
         return;
       }
+      if(bolgeK && typeof BolgeTemas !== "undefined") BolgeTemas.sonra({id: seciliMusteriId, ad: seciliMusteriAdi}, bolgeK, turK);
       document.getElementById("temasNotOverlay").hidden = true;
-    }, seciliMusteriId);
+    }, seciliMusteriId, bolgeK ? {bolge: bolgeK} : undefined);
   };
 
   // Firebase'den taze veri gelince listeyi tazele (kalıcı ID'yle bul).
