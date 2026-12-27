@@ -1,4 +1,4 @@
-/* sesli-siparis.css — TKP.14.12.26-00:13.1863 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.css — TKP.27.12.26-13:31.1919 (YENİ DOSYA, 13.12.2026)
    SESLİ SİPARİŞ (Abdullah onayı — 5 ekranlı tasarım): Ana Sayfa tuşu, Sepet mikrofonu ve alt panel.
    Renkler programın ortak paletinden: lacivert degrade, #1257c7 çerçeve, kırmızı #e0262b. */
 
@@ -253,3 +253,10 @@ button.ss-c-kart{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .ss-c-isk{ font-size:11px; padding:6px 5px; }
 }
 .ss-pop--canli > .ss-tuslar--pop{ position:sticky; bottom:0; z-index:2; background:#fff; margin-top:8px; padding-top:10px; box-shadow:0 -6px 12px rgba(255,255,255,.95); }
+/* 27.12.2026 (Abdullah): ürünler bizim standart ürün kartında (belge-urun-kart.css) — sarmalayıcı sade, durum rengi yalnız kenarda */
+.ss-c-ur{ background:#fff; padding:6px 5px 7px; margin:0 8px 8px; }
+.ss-c-ur--t{ background:#fff; }
+.ss-c-kart-std{ margin:6px 0 0; }
+.ss-c-kart-std .belge-urun-tablo{ margin:0 !important; }
+.ss-c-adet-et{ font-size:11.5px; font-weight:900; color:#55657e; letter-spacing:.3px; }
+.ss-c-gt{ margin:6px 8px 0; }

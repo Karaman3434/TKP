@@ -3,20 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-01:20.1918",
-    "timestamp": 1798323602879,
-    "dateTime": "27.12.2026 01:20",
-    "title": "İşlem Yap: müşteri kartındaki Vade/Fatura/Kargo her zaman seçili gelir",
-    "summary": "Müşteri kartındaki Vade, Fatura, Kargo standarttır ve her işlemde seçili gelir; sabit listede olmayan kart değeri (ör. 79 Gün) listenin sonuna eklenir. İşlemde değiştirilen değer yalnız o işleme yazılır, müşteri kartı değişmez.",
+    "id": "TKP.27.12.26-13:31.1919",
+    "timestamp": 1798367491117,
+    "dateTime": "27.12.2026 13:31",
+    "title": "Sesli Sipariş ürünleri standart ürün kartında",
+    "summary": "Sesli Sipariş penceresindeki ürünler Sepet/Belge ile aynı standart ürün kartında (ADET, LİSTE €, İSK, NET €, TOPLAM €, PRİM ₺) ve standart GENEL TOPLAM kutusunda gösterilir; duyulan söz, durum etiketi, ✕, adet −/+ ve öneriler korunur.",
     "changedFiles": [
-      "musteri-pencere.js",
+      "sesli-siparis.css",
+      "sesli-siparis.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-01:20.1918",
-    "date": "27.12.2026 01:20",
+    "version": "TKP.27.12.26-13:31.1919",
+    "date": "27.12.2026 13:31",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-13:31.1919",
+      "timestamp": 1798367491117,
+      "dateTime": "27.12.2026 13:31",
+      "title": "Sesli Sipariş ürünleri standart ürün kartında",
+      "summary": "Sesli Sipariş penceresindeki ürünler Sepet/Belge ile aynı standart ürün kartında (ADET, LİSTE €, İSK, NET €, TOPLAM €, PRİM ₺) ve standart GENEL TOPLAM kutusunda gösterilir; duyulan söz, durum etiketi, ✕, adet −/+ ve öneriler korunur.",
+      "changedFiles": [
+        "sesli-siparis.css",
+        "sesli-siparis.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-01:20.1918",
       "timestamp": 1798323602879,
