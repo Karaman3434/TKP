@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="home-style.css?v=TKP.12.12.26-21:03.1853">
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.12.12.26-21:03.1853">
-<link rel="stylesheet" href="km-style.css?v=TKP.27.12.26-23:33.1930">
+<link rel="stylesheet" href="km-style.css?v=TKP.27.12.26-23:40.1931">
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.12.12.26-21:03.1853">
@@ -104,9 +104,10 @@
        biçimlendirdiği örnek Excel dosyasıyla BİREBİR: AD SOYAD/DÖNEM/PLAKA
        üstte, İş KM/Özel KM toplamı altta kırmızı "TOPLAMLAR" şeridinde. -->
   <div class="km-bilgi-serit" id="kmBilgiSerit">
-    <div class="km-bilgi-hucre"><div class="km-bilgi-etiket">AD SOYAD</div><div class="km-bilgi-deger" id="kmBilgiAdSoyad">-</div></div>
+    <!-- 27.12.2026 (Abdullah, Seçenek C): tablo başlığıyla aynı lacivert şerit; ✎ → Ad Soyad / Plaka düzenleme penceresi -->
+    <button type="button" class="km-bilgi-hucre km-bilgi-hucre--duzen" data-km-duzen><div class="km-bilgi-etiket">AD SOYAD <span class="km-bilgi-ed" aria-hidden="true">✎</span></div><div class="km-bilgi-deger" id="kmBilgiAdSoyad">-</div></button>
     <div class="km-bilgi-hucre"><div class="km-bilgi-etiket">DÖNEM</div><div class="km-bilgi-deger" id="kmBilgiDonem">-</div></div>
-    <div class="km-bilgi-hucre"><div class="km-bilgi-etiket">PLAKA</div><div class="km-bilgi-deger" id="kmBilgiPlaka">-</div></div>
+    <button type="button" class="km-bilgi-hucre km-bilgi-hucre--duzen" data-km-duzen><div class="km-bilgi-etiket">PLAKA <span class="km-bilgi-ed" aria-hidden="true">✎</span></div><div class="km-bilgi-deger" id="kmBilgiPlaka">-</div></button>
   </div>
   <div class="data-table-container">
     <table class="data-table km-veri-tablo" id="kmKayitTablo">
@@ -141,16 +142,16 @@
 <script src="cihaz-isim-zorunlu.js?v=TKP.01.11.26-22:45.1346"></script>
 <script src="ust-bar-davranis.js?v=TKP.24.12.26-17:47.1906"></script>
 <script src="ust-bar-eylem.js?v=TKP.24.12.26-17:47.1906"></script>
-<script src="km-data.js?v=TKP.27.12.26-23:33.1930"></script>
+<script src="km-data.js?v=TKP.27.12.26-23:40.1931"></script>
 <script src="hata-log.js?v=WG.271026.2238.1128"></script>
 <script src="ortak-yardimci.js?v=TKP.26.12.26-19:55.1911"></script>
 <script src="ikon-svg.js?v=TKP.10.12.26-08:42.1806"></script>
 <script src="gonder-secim.js?v=TKP.27.12.26-23:13.1929"></script>
-<script src="km-kayitlar-render.js?v=TKP.27.12.26-23:33.1930"></script>
+<script src="km-kayitlar-render.js?v=TKP.27.12.26-23:40.1931"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.27.12.26-23:33.1930"></script>
+<script src="menu-cekmece.js?v=TKP.27.12.26-23:40.1931"></script>
 <!-- PANEL NOTLARI (23.12.2026, Abdullah): panele uzun bas → not; notlu panelde kırmızı üçgen. Yalnız yönetici. Paneller panel-not.js SAYFALAR listesinde. -->
 <script src="panel-not.js?v=TKP.23.12.26-19:49.1897"></script>
 </body>

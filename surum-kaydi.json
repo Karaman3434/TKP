@@ -3,24 +3,37 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-23:33.1930",
-    "timestamp": 1798403582547,
-    "dateTime": "27.12.2026 23:33",
-    "title": "KM: özel gün sarı satır + ÖZEL sütun kuralı",
-    "summary": "Hafta sonu, tatil/resmi tatil, bayram, rapor, yıllık/özel izin günleri sarı satır (ekran, PNG, Excel — ekranda ortak tablo stili sarıyı eziyordu, düzeltildi) ve KM'leri ÖZEL sütununa yazılır; eski kayıtlar da kendiliğinden düzeltilir. Toplantı günü İŞ, sarı değil. KM girişinde özel günde Özel kendiliğinden seçilir. Mail mesajı toplamları aynı kuralla.",
+    "id": "TKP.27.12.26-23:40.1931",
+    "timestamp": 1798404000557,
+    "dateTime": "27.12.2026 23:40",
+    "title": "KM Kayıtları: lacivert bilgi şeridi + Ad Soyad/Plaka düzenleme",
+    "summary": "Ad Soyad · Dönem · Plaka şeridi tablo başlığıyla aynı lacivert ve tabloya bitişik (Seçenek C). Ad Soyad / Plaka'ya dokununca ✎ KM BİLGİLERİ penceresi; değişiklik tablo, Excel, PNG ve Mail mesajına yansır. Tabloda ve PNG'de sütunlar arasında ince çizgi.",
     "changedFiles": [
-      "bolge.js",
       "km-data.js",
       "km-kayitlar-render.js",
-      "km-render.js",
+      "km-kayitlar.html",
       "km-style.css",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-23:33.1930",
-    "date": "27.12.2026 23:33",
+    "version": "TKP.27.12.26-23:40.1931",
+    "date": "27.12.2026 23:40",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-23:40.1931",
+      "timestamp": 1798404000557,
+      "dateTime": "27.12.2026 23:40",
+      "title": "KM Kayıtları: lacivert bilgi şeridi + Ad Soyad/Plaka düzenleme",
+      "summary": "Ad Soyad · Dönem · Plaka şeridi tablo başlığıyla aynı lacivert ve tabloya bitişik (Seçenek C). Ad Soyad / Plaka'ya dokununca ✎ KM BİLGİLERİ penceresi; değişiklik tablo, Excel, PNG ve Mail mesajına yansır. Tabloda ve PNG'de sütunlar arasında ince çizgi.",
+      "changedFiles": [
+        "km-data.js",
+        "km-kayitlar-render.js",
+        "km-kayitlar.html",
+        "km-style.css",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-23:33.1930",
       "timestamp": 1798403582547,

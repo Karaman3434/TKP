@@ -1,4 +1,4 @@
-/* km-style.css — TKP.27.12.26-23:33.1930 */
+/* km-style.css — TKP.27.12.26-23:40.1931 */
 /* km-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -659,3 +659,48 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 /* Çift sınıf: ortak-tablo.css'teki çift satır (nth-child(even)) beyaz kuralından da güçlü olsun. */
 .km-veri-tablo.km-veri-tablo tbody tr.km-satir--ozelgun td { background: #ffff00 !important; color: #222 !important; }
 .km-veri-tablo.km-veri-tablo tbody tr.km-satir--ozelgun td[contenteditable]:focus { background: #fff9b0 !important; }
+
+/* ============================================================
+   BİLGİ ŞERİDİ — Seçenek C (27.12.2026, Abdullah onayı): tablo başlığıyla aynı lacivert, tabloya bitişik.
+   AD SOYAD ve PLAKA'ya dokununca ✎ KM BİLGİLERİ penceresi açılır. PNG görselinde ✎ çıkmaz.
+   ============================================================ */
+.km-bilgi-serit {
+  grid-template-columns: 1.35fr 1fr 1fr;
+  background: linear-gradient(180deg,#0d477e,#073b70);
+  border: 0; border-radius: 10px 10px 0 0; color: #fff;
+}
+.km-bilgi-hucre {
+  padding: 6px 6px 7px; border-right: 1px solid rgba(255,255,255,.35);
+  background: transparent; border-top: 0; border-bottom: 0; border-left: 0; color: inherit; font-family: inherit;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0;
+}
+.km-bilgi-hucre--duzen { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.km-bilgi-hucre--duzen:active { background: rgba(255,255,255,.12); }
+.km-bilgi-etiket { font-size: 9.5px; font-weight: 800; color: #fff; opacity: .85; letter-spacing: .3px; }
+.km-bilgi-ed { font-size: 11px; }
+.km-bilgi-deger {
+  font-size: 14px; font-weight: 900; color: #fff; margin-top: 1px; line-height: 1.15;
+  white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; max-width: 100%;
+}
+.km-bilgi-serit + .data-table-container { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+/* Sütunlar arasında ince çizgi (Excel'deki gibi) */
+.km-veri-tablo.km-veri-tablo tbody td { border-right: 1px solid #c9d3df !important; }
+.km-veri-tablo.km-veri-tablo tbody td:last-child { border-right: 0 !important; }
+.km-veri-tablo.km-veri-tablo thead th { border-right: 1px solid rgba(255,255,255,.3) !important; }
+.km-veri-tablo.km-veri-tablo thead th:last-child { border-right: 0 !important; }
+.km-veri-tablo.km-veri-tablo tbody tr.km-satir--ozelgun td { border-right-color: #d6c600 !important; border-bottom-color: #d6c600 !important; }
+/* KM BİLGİLERİ penceresi */
+.km-dz-dim { position: fixed; inset: 0; z-index: 100040; background: rgba(20,30,45,.55); display: flex; align-items: flex-start; justify-content: center; padding: 64px 8px 8px; box-sizing: border-box; }
+.km-dz { width: 100%; max-width: 520px; background: #fff; border-radius: 18px; padding: 10px; box-sizing: border-box; box-shadow: 0 14px 40px rgba(0,0,0,.42); }
+.km-dz-bas { display: flex; align-items: center; justify-content: space-between; background: #0d2f63; color: #fff; border-radius: 12px; padding: 9px 12px; font-weight: 900; font-size: 16px; }
+.km-dz-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 17px; font-weight: 900; cursor: pointer; }
+.km-dz-et { display: block; font-size: 12px; font-weight: 900; color: #5a6676; margin: 12px 4px 5px; letter-spacing: .3px; }
+.km-dz-in { width: 100%; box-sizing: border-box; border: 1.5px solid #cfdcf3; border-radius: 12px; padding: 12px; font-size: 16px; font-weight: 800; color: #0d2a55; font-family: inherit; }
+.km-dz-in:focus { outline: none; border-color: #1257c7; }
+.km-dz-in--pl { text-transform: uppercase; }
+.km-dz-not { font-size: 11.5px; color: #5a6676; margin: 8px 4px 0; line-height: 1.35; }
+.km-dz-tus { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; }
+.km-dz-tus button { height: 50px; border: 0; border-radius: 12px; font-weight: 900; font-size: 15px; font-family: inherit; cursor: pointer; }
+.km-dz-vaz { background: #e8edf5; color: #0d2f63; }
+.km-dz-kay { background: #168a49; color: #fff; }
+.km-dz-kay:disabled { opacity: .5; }

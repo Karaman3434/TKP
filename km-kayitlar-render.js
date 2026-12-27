@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.27.12.26-23:33.1930 */
+/* km-kayitlar-render.js — TKP.27.12.26-23:40.1931 */
 /*
   km-kayitlar-render.js
   ======================
@@ -362,6 +362,7 @@ function kmPngOlustur(bitti){
     kap.appendChild(tk);
     kap.appendChild(document.querySelector(".km-toplamlar-serit").cloneNode(true));
     Array.prototype.forEach.call(kap.querySelectorAll("[contenteditable]"), function(e){ e.removeAttribute("contenteditable"); });
+    Array.prototype.forEach.call(kap.querySelectorAll(".km-bilgi-ed"), function(e){ e.parentNode.removeChild(e); });   // ✎ görselde yok
     Array.prototype.forEach.call(kap.querySelectorAll("[id]"), function(e){ e.removeAttribute("id"); });
     // html2canvas büyük harfe çevirirken Türkçe "i"yi "I" yapıyor (TARIH, BITIŞ) → başlıklar Türkçe kuralla önceden çevrilir.
     Array.prototype.forEach.call(kap.querySelectorAll("th, .km-bilgi-etiket"), function(e){
@@ -377,6 +378,38 @@ function kmPngOlustur(bitti){
     });
   });
 }
+// KM BİLGİLERİ (27.12.2026, Abdullah: "kullanıcı ve plaka değiştirilebilir olmalı"): Ad Soyad / Plaka düzenleme penceresi.
+// Kayıt: kmTakipAyarlari (tüm aylar için tek değer) — tablo, Excel, PNG ve Mail mesajı bunu kullanır.
+function kmBilgiDuzenle(){
+  var ay = kmAyarlarOnbellek || {};
+  var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); };
+  var d = document.createElement("div"); d.className = "km-dz-dim";
+  d.innerHTML = "<div class='km-dz' role='dialog' aria-modal='true' aria-label='KM bilgileri'>"
+    + "<div class='km-dz-bas'><span>✎ KM BİLGİLERİ</span><button type='button' class='km-dz-x' data-dz-kapat aria-label='Kapat'>✕</button></div>"
+    + "<label class='km-dz-et' for='kmDzAd'>AD SOYAD</label><input id='kmDzAd' class='km-dz-in' maxlength='60' autocomplete='off' value='" + esc(ay.adSoyad || "") + "'>"
+    + "<label class='km-dz-et' for='kmDzPl'>PLAKA</label><input id='kmDzPl' class='km-dz-in km-dz-in--pl' maxlength='16' autocomplete='off' autocapitalize='characters' value='" + esc(ay.plaka || "") + "'>"
+    + "<div class='km-dz-not'>Değişiklik tüm aylara (tablo, Excel, PNG) yansır. Dönem, üstteki ay seçiminden gelir.</div>"
+    + "<div class='km-dz-tus'><button type='button' class='km-dz-vaz' data-dz-kapat>Vazgeç</button><button type='button' class='km-dz-kay' id='kmDzKaydet'>✓ Kaydet</button></div>"
+    + "</div>";
+  document.body.appendChild(d);
+  function kapat(){ if(d.parentNode) d.parentNode.removeChild(d); }
+  d.addEventListener("click", function(ev){ if(ev.target === d || (ev.target.closest && ev.target.closest("[data-dz-kapat]"))) kapat(); });
+  var adEl = d.querySelector("#kmDzAd"), plEl = d.querySelector("#kmDzPl");
+  setTimeout(function(){ try{ adEl.focus(); }catch(e){} }, 50);
+  d.querySelector("#kmDzKaydet").onclick = function(){
+    var ad = adEl.value.replace(/\s+/g, " ").trim(), pl = plEl.value.toLocaleUpperCase("tr-TR").replace(/\s+/g, " ").trim();
+    if(!ad || !pl){ hataGoster("Ad Soyad ve Plaka boş bırakılamaz."); return; }
+    var btn = this; btn.disabled = true; btn.textContent = "Kaydediliyor…";
+    KmData.ayarlarKaydet(ad, pl, function(ok, err){
+      if(!ok){ btn.disabled = false; btn.textContent = "✓ Kaydet"; hataGoster("Kaydedilemedi: " + (err && err.message ? err.message : "izin yok")); return; }
+      kmAyarlarOnbellek = {adSoyad: ad, plaka: pl};
+      var simdi = new Date();
+      bilgiSeridiniGuncelle(seciliYilAy || (simdi.getFullYear() + "-" + ("0" + (simdi.getMonth() + 1)).slice(-2)));
+      kapat();
+    });
+  };
+}
+
 function kmGonder(){
   if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
   var ayK = seciliYilAy || (function(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2); })();
@@ -428,6 +461,7 @@ document.addEventListener("DOMContentLoaded", function(){
   if(btnMenuEl) btnMenuEl.onclick = function(){ window.location.href = "menu.html"; };
   document.getElementById("btnExcel").onclick = excelAktar;
   document.getElementById("btnKmGonder").onclick = kmGonder;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-km-duzen]"), function(b){ b.onclick = kmBilgiDuzenle; });
   document.getElementById("btnKmTabloKaydet").onclick = function(){
     // Tablodaki hücreler zaten yazarken (blur olunca) otomatik kaydediyor —
     // bu tuş, o an düzenlemede olan (henüz blur olmamış) bir hücre varsa

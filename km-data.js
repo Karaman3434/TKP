@@ -381,11 +381,13 @@ var KmData = (function(){
     }catch(e){ geriBildir({adSoyad:"", plaka:""}); }
   }
 
-  function ayarlarKaydet(adSoyad, plaka){
+  function ayarlarKaydet(adSoyad, plaka, geriBildir){
     try{
       var db = firebase.database();
-      db.ref("kmTakipAyarlari").set({adSoyad:adSoyad, plaka:plaka});
-    }catch(e){ console.error("KM ayarları kaydedilemedi:", e); }
+      var s = db.ref("kmTakipAyarlari").set({adSoyad:adSoyad, plaka:plaka});
+      if(s && s.then) s.then(function(){ if(geriBildir) geriBildir(true); }).catch(function(e){ if(geriBildir) geriBildir(false, e); });
+      else if(geriBildir) geriBildir(true);
+    }catch(e){ console.error("KM ayarları kaydedilemedi:", e); if(geriBildir) geriBildir(false, e); }
   }
 
   // Eski uygulamanın kmAyBasiKontrolEt() ile AYNI mantık: sistemde HİÇ KM
