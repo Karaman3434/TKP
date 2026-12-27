@@ -1,4 +1,4 @@
-/* sesli-siparis.js — TKP.27.12.26-16:27.1920 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.js — TKP.27.12.26-16:52.1921 (YENİ DOSYA, 13.12.2026)
   ============================================================
   SESLİ SİPARİŞ — CANLI (14.12.2026, Abdullah: "arama motoru gibi, söyledikçe eşleşsin; 1-2 harfte öneri;
   karışık söyleyeyim, gerekli yerleri tahmin etsin, doldursun").
@@ -6,8 +6,8 @@
     • Söylenen ya da yazılan metin her değişimde yeniden çözülür: firma, ürün, adet, iskonto, işlem türü
       sırası serbest. Adet söylenmezse 1 (turuncu), iskonto söylenmezse %0.
     • Tahmin yanlışsa öneri çiplerine dokunulur; eşleşmeyen son sözler için firma/ürün önerisi gösterilir.
-    • "Önizlemeye Geç" ürünleri sepete işler ve Sepet'in kendi ÖNİZLEME akışını çalıştırır (Ana Sayfa'da
-      plan Sepet'e taşınır). Mail/WhatsApp gönderimi kullanıcının elindedir; bu dosya hiçbir şey göndermez.
+    • "Sepete Geç" yalnız SEPETE EKLE ile onaylanan ürünleri sepete işler; Sepet sayfası standart tabloyla açılır
+      (Ana Sayfa'da plan Sepet'e taşınır). Önizleme ve işlem türü standart rotayla Sepet'ten (27.12.2026). Mail/WhatsApp gönderimi kullanıcının elindedir; bu dosya hiçbir şey göndermez.
 */
 var SesliSiparis = (function(){
 
@@ -693,7 +693,7 @@ var SesliSiparis = (function(){
       + '<textarea class="ss-c-kutu" id="ssCMetin" rows="1" placeholder="Söyleyin ya da yazın…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></div>'
       + '<div class="ss-c-ipucu" id="ssCIpucu"></div>'
       + '<div id="ssCGovde"></div>'
-      + '<div class="ss-tuslar ss-tuslar--pop"><button type="button" class="ss-t ss-t--gri" id="ssCVazgec">Vazgeç</button><button type="button" class="ss-t ss-t--yesil ss-t--genis" id="ssCGec" disabled>Önizlemeye Geç ›</button></div>',
+      + '<div class="ss-tuslar ss-tuslar--pop"><button type="button" class="ss-t ss-t--gri" id="ssCVazgec">Vazgeç</button><button type="button" class="ss-t ss-t--yesil ss-t--genis" id="ssCGec" disabled>Sepete Geç ›</button></div>',
       true
     );
     kok.querySelector(".ss-pop").classList.add("ss-pop--canli");
@@ -874,9 +874,7 @@ var SesliSiparis = (function(){
       h += '<div class="ss-c-kart ss-c-kart--bos"><div class="ss-c-ic"><b>Firma söylenmedi</b><small>Müşterisiz devam edilir (önizlemede seçilebilir)</small></div></div>';
     }
     // İŞLEM — altında ADET · İSKONTO elle giriş kutuları (27.12.2026, Abdullah)
-    h += '<div class="ss-c-et">İŞLEM</div><div class="ss-c-tip">'
-      + TIPLER.map(function(t){ return '<button type="button" class="ss-c-cip' + (b.tip === t ? ' ss-c-cip--on' : '') + '" data-e="tip" data-t="' + t + '">' + TIP_KISA[t] + '</button>'; }).join("")
-      + '</div>';
+    // 27.12.2026 (Abdullah): İşlem türü (Sipariş/Teklif/…) burada SORULMAZ — standart rotada Sepet'teki ÖNİZLEME'de sorulur.
     h += '<div class="ss-c-et">' + (b.urunler.length ? 'ADET · İSKONTO' : 'İSKONTO') + '<span>dokunup yazın</span></div><div class="ss-c-giris">'
       + b.urunler.map(function(k, i){
           return '<label class="ss-c-gk' + (k.adetYok ? ' ss-c-gk--t' : '') + '"><small>' + (b.urunler.length > 1 ? (i + 1) + '. ADET' : 'ADET') + '</small>'
@@ -938,7 +936,7 @@ var SesliSiparis = (function(){
           + '</div>';
       });
       var onayli = b.urunler.filter(function(k){ return k.onay; }).length;
-      if(!onayli) h += '<div class="ss-c-yok ss-c-yok--gt">Doğru ürünlerde <b>✓ SEPETE EKLE</b>’ye dokunun — genel toplam ve önizleme yalnız sepete eklenenlerle yapılır.</div>';
+      if(!onayli) h += '<div class="ss-c-yok ss-c-yok--gt">Doğru ürünlerde <b>✓ SEPETE EKLE</b>’ye dokunun — genel toplam ve sepet yalnız eklenenlerle yapılır.</div>';
       else h += (tabloHazir && typeof HareketTablo !== "undefined" && HareketTablo.genelToplamHtml)
         ? '<div class="ss-c-gt">' + HareketTablo.genelToplamHtml({genelToplam: toplam, kur: kur, primTl: primTl > 0 ? primTl : null}) + '</div>'
         : '<div class="ss-top ss-c-top"><small>GENEL TOPLAM</small><b>' + fmt(toplam) + ' EURO</b></div>';
@@ -1011,7 +1009,7 @@ var SesliSiparis = (function(){
     canliCiz();
   }
 
-  // ---- Önizlemeye Geç: Sepet'te doğrudan; Ana Sayfa'da plan Sepet'e taşınır ----
+  // ---- Sepete Geç: Sepet'te doğrudan; Ana Sayfa'da plan Sepet'e taşınır ----
   var PLAN_KEY = "weiconv2_sesli_plan";
   function canliOnizleme(){
     var b = birlesik();
@@ -1101,28 +1099,12 @@ var SesliSiparis = (function(){
       document.getElementById("ssVazgec").onclick = kapat;
       return;
     }
-    var tip = D.tip;
+    // 27.12.2026 (Abdullah): sesli sipariş ürünleri yalnız SEPETE işler ve Sepet sayfası (standart tam ürün bilgisi
+    // tablosu) açık kalır. Önizleme, işlem türü ve sonrası standart rotayla Sepet'ten yürür — kendiliğinden önizleme
+    // (müşterisizde WhatsApp tablosu) ya da kayıt AÇILMAZ.
     kapat();
     try{ if(typeof sayfayiCiz === "function") sayfayiCiz(); }catch(e){}
-    var musteri = CustomerData.seciliyiOku();
-    // 24.12.2026: izinler ayrı — Kaydet izni yoksa doğrudan kaydetmez, Sepet'in kendi akışına bırakır (kaydetsiz önizleme).
-    var kaydetIzni = (typeof cartKaydetIzniVarMi !== "function") || cartKaydetIzniVarMi();
-    if(tip && musteri && kaydetIzni && typeof kaydetGercekIslem === "function" && typeof oncekiOnizlemeKaydiniTasi === "function"){
-      secilenTip = tip; secilenTipBelli = true;
-      try{ localStorage.setItem("weiconv2_onceden_secilen_tip", tip); }catch(e){}
-      try{ if(typeof sayfayiCiz === "function") sayfayiCiz(); }catch(e){}
-      oncekiOnizlemeKaydiniTasi(musteri, tip, function(){
-        if(typeof kurTazeligeGetir === "function") kurTazeligeGetir(function(){ kaydetGercekIslem("gonder"); });
-        else kaydetGercekIslem("gonder");
-      });
-      return;
-    }
-    if(tip && !musteri && typeof musterisizOnizlemeAc === "function"){
-      musterisizWhatsappTip = tip;
-      musterisizOnizlemeAc();
-      return;
-    }
-    if(typeof kaydetTiklandi === "function") kaydetTiklandi("gonder");
+    try{ window.scrollTo(0, 0); }catch(e){}
   }
 
   // ============================================================
