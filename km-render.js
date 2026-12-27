@@ -111,8 +111,23 @@ function formuDoldur(){
         b.classList.toggle("kategori-btn--secili", b.getAttribute("data-kategori")===secilenKategori);
       });
     }
+    ozelGunKategorisi();
     dunOzetiniCiz();
   }catch(e){ hataGoster("Form doldurulamadı: " + e.message); }
+}
+
+// 27.12.2026 (Abdullah): hafta sonu / tatil / rapor / izin günü → Özel kendiliğinden seçilir (KM ÖZEL sütuna yazılır).
+// Güzergaha TOPLANTI yazılırsa İş. Kural: km-data.js KmData.ozelGunMu.
+function ozelGunKategorisi(){
+  if(typeof KmData === "undefined" || !KmData.ozelGunMu) return;
+  var g = document.getElementById("kmGuzergah"), z = document.getElementById("kmZiyaretYerleri");
+  var oz = KmData.ozelGunMu(KmData.bugunAnahtari(), {guzergah: g ? g.value : "", ziyaretYerleri: z ? z.value : ""});
+  if(!oz && secilenKategori !== "ozel") return;
+  var kayit = KmData.kaydiOku(KmData.bugunAnahtari()) || {};
+  secilenKategori = oz ? "ozel" : ((kayit.kmKategori === "ozel" && !kayit.otoOzel) ? "ozel" : secilenKategori);
+  document.querySelectorAll(".kategori-btn").forEach(function(b){
+    b.classList.toggle("kategori-btn--secili", b.getAttribute("data-kategori")===secilenKategori);
+  });
 }
 
 function kmKaydetTiklandi(){
@@ -158,6 +173,9 @@ window.addEventListener("error", function(ev){
 document.addEventListener("DOMContentLoaded", function(){
   tarihiGuncelle();
   kategoriSecimBagla();
+  ["kmGuzergah", "kmZiyaretYerleri"].forEach(function(id){
+    var e = document.getElementById(id); if(e){ e.addEventListener("change", ozelGunKategorisi); e.addEventListener("input", ozelGunKategorisi); }
+  });
   document.getElementById("kmBugun").addEventListener("input", dunOzetiniCiz);
   document.getElementById("btnKmKaydet").onclick = kmKaydetTiklandi;
   // BÖLGELER (27.12.2026, Abdullah): Seyir Güzergahı kutusu seçmeli — dokununca kaydırılabilir bölge listesi açılır;

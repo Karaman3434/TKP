@@ -34,6 +34,7 @@ var KmData = (function(){
       db.ref("kmTakip").on("value", function(snap){
         kayitlar = snap.val() || {};
         dinleyiciler.forEach(function(fn){ fn(); });
+        ozelGunKuraliUygula();
       }, function(err){
         console.error("KM okuma hatası:", err);
       });
@@ -110,6 +111,63 @@ var KmData = (function(){
 
   function kaydiOku(anahtar){ return kayitlar[anahtar] || null; }
 
+  // ============================================================
+  // ÖZEL GÜN KURALI (08.11.2026 sarı satır; 27.12.2026 Abdullah: "hafta sonu, tatil, yıllık izin, özel izin, rapor gibi
+  // etiketlerin olduğu km kullanımları ÖZEL sütuna yazılacak"; "toplantı iş olacak, alt zemin sarı olmasın").
+  //   Özel gün = Cumartesi/Pazar YA DA Güzergah/Ziyaret'te HAFTA SONU, TATİL (resmi tatil), BAYRAM, RAPOR, İZİN
+  //   (yıllık / özel izin), YILLIK yazar. TOPLANTI yazan gün her zaman İŞ günüdür (hafta sonu olsa da; sarı değil).
+  //   Özel günün satırı sarı (ekran, Excel, PNG) ve o günün KM'si ÖZEL sütuna yazılır.
+  // Tek kaynak: km-kayitlar-render.js (sarı satır + Excel) ve aşağıdaki otomatik düzeltme bunu kullanır.
+  // ============================================================
+  var OZEL_GUN_KELIMELER = ["HAFTA SONU","HAFTASONU","TATIL","BAYRAM","RAPOR","IZIN","YILLIK"];
+  function sadelestir(m){
+    return String(m||"").toLocaleUpperCase("tr-TR").replace(/İ/g,"I").replace(/Ş/g,"S").replace(/Ğ/g,"G")
+      .replace(/Ü/g,"U").replace(/Ö/g,"O").replace(/Ç/g,"C");
+  }
+  function ozelGunMu(anahtar, k){
+    k = k || kayitlar[anahtar] || {};
+    var metin = sadelestir((k.guzergah||"") + " " + (k.ziyaretYerleri||""));
+    if(metin.indexOf("TOPLANTI") !== -1) return false;
+    var p = String(anahtar||"").split("-");
+    if(p.length === 3){
+      var g = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)).getDay();
+      if(g === 0 || g === 6) return true;
+    }
+    return OZEL_GUN_KELIMELER.some(function(w){ return metin.indexOf(w) !== -1; });
+  }
+  // Günün KM'sinin yazılacağı sütun: özel günde her zaman "ozel", diğer günlerde girişte seçilen (İş/Özel).
+  function etkinKategori(anahtar, k){
+    k = k || kayitlar[anahtar] || {};
+    return ozelGunMu(anahtar, k) ? "ozel" : (k.kmKategori === "ozel" && !k.otoOzel ? "ozel" : "is");
+  }
+  // Kayıtlar her yüklendiğinde (ve tabloda güzergah/ziyaret düzeltilince) kurala uymayan günleri düzeltir:
+  // özel günde İŞ'e yazılmış KM → ÖZEL (otoOzel işaretiyle); özel gün etiketi silinirse otomatik taşınan KM İŞ'e geri döner.
+  // Elle Özel seçilmiş normal günlere dokunulmaz. Yetkisi olmayan hesapta yazma reddedilir, sessiz geçer.
+  var kuralBekliyor = false;
+  function ozelGunKuraliUygula(){
+    if(kuralBekliyor) return;
+    try{
+      var g = {};
+      Object.keys(kayitlar).forEach(function(a){
+        var k = kayitlar[a]; if(!k || typeof k !== "object") return;
+        var yol = "kmTakip/" + a + "/";
+        var isK = (typeof k.isKm === "number") ? k.isKm : null, ozK = (typeof k.ozelKm === "number") ? k.ozelKm : null;
+        if(ozelGunMu(a, k)){
+          if(k.kmKategori !== "ozel"){ g[yol + "kmKategori"] = "ozel"; g[yol + "otoOzel"] = true; }
+          if(isK !== null){ g[yol + "ozelKm"] = (ozK || 0) + isK; g[yol + "isKm"] = null; if(!k.otoOzel) g[yol + "otoOzel"] = true; }
+        } else if(k.otoOzel){
+          g[yol + "kmKategori"] = "is"; g[yol + "otoOzel"] = null;
+          if(ozK !== null){ g[yol + "isKm"] = (isK || 0) + ozK; g[yol + "ozelKm"] = null; }
+        }
+      });
+      if(!Object.keys(g).length) return;
+      kuralBekliyor = true;
+      firebase.database().ref().update(g).then(function(){ kuralBekliyor = false; }).catch(function(e){
+        console.warn("Özel gün kuralı yazılamadı:", e && e.message); // kuralBekliyor açık kalır: bu oturumda tekrar denenmez
+      });
+    }catch(e){ kuralBekliyor = false; }
+  }
+
   // Bugünden ÖNCEKİ en son GERÇEK kilometre kaydını bulur — tam olarak
   // "dün" (1 gün önce) değil, aradaki boş günler (araç hiç çıkmamış hafta
   // sonu/tatil/izin günleri) kaç tane olursa olsun, kronolojik olarak en
@@ -170,7 +228,7 @@ var KmData = (function(){
       var oncekiKayit = oncekiKayitliGun ? kayitlar[oncekiKayitliGun] : null;
       if(oncekiKayit && oncekiKayit.km!==undefined && oncekiKayit.km!==null && oncekiKayit.km!==""){
         var fark = farkHesapla(bugunkuKm, oncekiKayit.km);
-        var oncekiKategori = oncekiKayit.kmKategori || "is";
+        var oncekiKategori = etkinKategori(oncekiKayitliGun, oncekiKayit);   // 27.12.2026: özel gün → ÖZEL
         var yeniOncekiKayit = Object.assign({}, oncekiKayit, {
           bitisKm: bugunkuKm,
           isKm: oncekiKategori==="is" ? fark : null,
@@ -442,6 +500,9 @@ var KmData = (function(){
     farkHesapla: farkHesapla,
     oncekiTarihinMesafesi: oncekiTarihinMesafesi,
     gununKmGir: gununKmGir,
+    ozelGunMu: ozelGunMu,
+    ozelGunKuraliUygula: ozelGunKuraliUygula,
+    etkinKategori: etkinKategori,
     ziyaretYerleriniKaydet: ziyaretYerleriniKaydet,
     hucreGuncelle: hucreGuncelle,
     tarihiDegistir: tarihiDegistir,

@@ -1,4 +1,4 @@
-/* bolge.js — TKP.27.12.26-23:01.1928
+/* bolge.js — TKP.27.12.26-23:33.1930
   ============================================================
   BÖLGELER (27.12.2026, Abdullah: "ziyaret takibini daha kolay yapmak, ziyaretleri sistematik hale getirmek için")
   İLK TASLAK — kullandıkça geliştirilecek.
@@ -463,7 +463,7 @@ var BolgeGuzergah = (function(){
       var sec = secim.slice();
       var notD = (kayit && kayit.not) || "";
       var v = (sec.length || notD) ? {bolgeler: sec, not: notD, zaman: Date.now()} : null;
-      inp.value = sec.join(" - ");
+      inp.value = sec.join(" - "); try{ inp.dispatchEvent(new Event("input")); }catch(e){}
       kapat();
       try{
         firebase.database().ref("bolgeZiyaretleri/" + tarihFn()).set(v).then(function(){ kayit = v; if(o.sonra) o.sonra(sec); })

@@ -1,4 +1,4 @@
-/* km-style.css — TKP.27.12.26-22:33.1927 */
+/* km-style.css — TKP.27.12.26-23:33.1930 */
 /* km-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -655,3 +655,7 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 }
 .km-tablo-baslik-butonlar button { white-space: nowrap; }
 .km-tablo-baslik-satir { gap: 6px; }
+/* 27.12.2026: ortak-tablo.css tüm hücrelere beyaz zemini !important veriyordu → özel gün satırı ekranda ve PNG'de sarı çıkmıyordu. */
+/* Çift sınıf: ortak-tablo.css'teki çift satır (nth-child(even)) beyaz kuralından da güçlü olsun. */
+.km-veri-tablo.km-veri-tablo tbody tr.km-satir--ozelgun td { background: #ffff00 !important; color: #222 !important; }
+.km-veri-tablo.km-veri-tablo tbody tr.km-satir--ozelgun td[contenteditable]:focus { background: #fff9b0 !important; }

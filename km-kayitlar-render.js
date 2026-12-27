@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.27.12.26-23:13.1929 */
+/* km-kayitlar-render.js — TKP.27.12.26-23:33.1930 */
 /*
   km-kayitlar-render.js
   ======================
@@ -29,6 +29,7 @@ function ozelGunMetniSadelestir(m){
     .replace(/Ü/g,"U").replace(/Ö/g,"O").replace(/Ç/g,"C");
 }
 function ozelGunMuHesapla(k){
+  if(typeof KmData !== "undefined" && KmData.ozelGunMu) return KmData.ozelGunMu(k.anahtar, k);   // 27.12.2026: tek kaynak km-data.js
   var p = (k.anahtar||"").split("-");
   if(p.length === 3){
     var gun = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)).getDay();
@@ -227,7 +228,7 @@ function excelOlustur(){
       var isKmDeger = "", ozelKmDeger = "";
       if(k.km!=null && k.bitisKm!=null){
         var fark = k.bitisKm - k.km;
-        if(k.kmKategori === "ozel") ozelKmDeger = fark;
+        if(KmData.etkinKategori(k.anahtar, k) === "ozel") ozelKmDeger = fark;   // 27.12.2026: özel gün → ÖZEL
         else isKmDeger = fark; // varsayılan/"is" kategorisi
       }
       if(typeof isKmDeger === "number") toplamIsXl += isKmDeger;
@@ -398,7 +399,7 @@ function kmGonder(){
       var konu = "KM Takip — " + donem + (plaka ? " — " + plaka : "");
       var isT = 0, ozT = 0;
       KmData.ayinKayitlari(ayK).forEach(function(k){
-        if(k.km != null && k.bitisKm != null){ var f = k.bitisKm - k.km; if(k.kmKategori === "ozel") ozT += f; else isT += f; }
+        if(k.km != null && k.bitisKm != null){ var f = k.bitisKm - k.km; if(KmData.etkinKategori(k.anahtar, k) === "ozel") ozT += f; else isT += f; }
       });
       var metin = mail ? (donem + " KM kayıtları ektedir.\nİş KM: " + isT + " · Özel KM: " + ozT + (ay.adSoyad ? "\n\n" + ay.adSoyad : "")) : "";
       var ad = ((plaka || "KM").replace(/\s/g, "_")) + "_" + donem.replace(/\s/g, "_");
