@@ -1,4 +1,4 @@
-/* bolge.js — TKP.27.12.26-20:37.1923
+/* bolge.js — TKP.27.12.26-21:19.1924
   ============================================================
   BÖLGELER (27.12.2026, Abdullah: "ziyaret takibini daha kolay yapmak, ziyaretleri sistematik hale getirmek için")
   İLK TASLAK — kullandıkça geliştirilecek.
@@ -375,5 +375,5 @@ var BolgeYonet = (function(){
     BolgeData.degisince(function(){ ozetYaz(); if(!ov.hidden && !aday && !document.getElementById("blFAd") && !document.getElementById("blMetin")) ciz(); });
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", kur); else kur();
-  return {ciz: ciz, metinden: metinden};
+  return {ciz: ciz, metinden: metinden, xlsxYukle: xlsxYukle};
 })();

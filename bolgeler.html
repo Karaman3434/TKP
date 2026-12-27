@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- İŞ TAKİP V2 — VERSİYON: TKP.27.12.26-21:19.1924 — bolgeler.html -->
+<!--
+  BÖLGELER (27.12.2026, Abdullah): bölge listesi yükle / değiştir / güncelle (bolge.js BolgeYonet)
+  + günlük gidilen bölgeleri tarihle işaretle (bolgeler-render.js, Firebase "bolgeZiyaretleri/{YYYY-MM-DD}")
+  + bölge durumu (son gidiş) + geçmiş + Excel. İlk taslak — kullandıkça geliştirilecek.
+-->
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="manifest" href="manifest.json?v=TKP.17.11.26-20:20.1662">
+<meta name="theme-color" content="#0d3d8c">
+<link rel="apple-touch-icon" href="icon-192.png?v=WG.221026.0755.937">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="İş Takip">
+<title>İş Takip — Bölgeler</title>
+<script>document.documentElement.style.visibility='hidden';</script>
+<script src="firma-ayar.js?v=TKP.12.12.26-22:23.1856"></script>
+<script src="ortak-araclar.js?v=TKP.26.12.26-19:55.1911"></script>
+<link rel="stylesheet" href="tasarim-temel.css?v=TKP.12.12.26-21:03.1853">
+<link rel="stylesheet" href="tasarim-sistemi.css?v=TKP.13.12.26-10:23.1858">
+<link rel="stylesheet" href="home-style.css?v=TKP.12.12.26-21:03.1853">
+<!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
+<link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.12.12.26-21:03.1853">
+<link rel="stylesheet" href="bolge.css?v=TKP.27.12.26-21:19.1924">
+<!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
+<link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.12.12.26-21:03.1853">
+<link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.12.12.26-21:03.1853">
+<link rel="stylesheet" href="ust-bar-style.css?v=TKP.12.12.26-21:03.1853">
+<link rel="stylesheet" href="panel-not.css?v=TKP.23.12.26-19:49.1897">
+  <link rel="stylesheet" href="ok-standardi.css?v=TKP.24.12.26-12:13.1902">
+</head>
+<body>
+
+<!-- GUNCELLENDI (01.11.2026, Abdullah onayi - mockup onaylandi) - birlesik ust bar: Menu/Geri/Bekle/Kapat ikon grubu + sayfa etiketi/logo tek satirda. Eski ayri turuncu "sayfa-rota-serit" seridi kaldirildi, etiketi bu satira tasindi. -->
+<div class="app-ust-sabit">
+<div class="ub-bar">
+  <div class="ub-grup">
+    <button type="button" class="ub-btn ub-btn--menu" id="btnAsMenuAc" aria-label="Menüyü aç"><span class="ub-cizgiler" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <a class="ub-btn ub-btn--geri" href="home.html" aria-label="Geri">‹</a>
+    <button type="button" class="ub-btn ub-btn--bekle" id="btnUstBeklet" disabled aria-label="Beklet"><span class="ub-bekle-cizgiler"><span></span><span></span></span></button>
+    <button type="button" class="ub-btn ub-btn--kapat" id="btnUstKapat" disabled aria-label="Kapat">✕</button>
+  </div>
+  <div class="ub-sayfa-etiket"><span>Bölgeler</span></div>
+</div>
+</div>
+<!-- EKLENDİ (23.10.2026, "Menü her sayfada" — Abdullah'ın isteğiyle, mockup
+     onaylandı: "Okey tamam kodlayalım") — çekmece menü artık SADECE Ana
+     Sayfa'da değil, bu sayfada da var. İçerik (hangi satır kilitli/açık)
+     sayfa yüklenirken DEĞİL, izinler Firebase'den çözüldükten SONRA
+     menu-cekmece.js tarafından TEK bir yerden (MC_OGELER tablosu)
+     dinamik oluşturulur — bkz. menu-cekmece.js. Yapı ve stil home.html
+     ile BİREBİR aynı (home-anasayfa-style.css + menu-cekmece-style.css). -->
+<!-- Menü paneli (üstten açılan) — HTML'i menu-cekmece.js (mcMenuKur) üretir; sayfalarda kopya YOK (tek kaynak). -->
+
+<main class="sayfa bg-sayfa">
+
+  <!-- BÖLGE LİSTESİ: yükle / değiştir / güncelle -->
+  <button type="button" class="bg-liste-kart" id="ayNavBolgeler">
+    <span class="bg-liste-ik">📍</span>
+    <span class="bg-liste-m"><b>Bölge Listesi</b><small id="ayBolgeOzet">—</small></span>
+    <span class="bg-liste-tus">Yükle / Güncelle ›</span>
+  </button>
+
+  <!-- GÜNLÜK GİRİŞ -->
+  <section class="bg-kart" id="bgGunluk"></section>
+
+  <!-- BÖLGE DURUMU -->
+  <section class="bg-kart" id="bgDurum"></section>
+
+  <!-- GEÇMİŞ -->
+  <section class="bg-kart" id="bgGecmis"></section>
+
+</main>
+
+<!-- SHEET: Bölge listesi (içerik bolge.js BolgeYonet ile çizilir — Ayarlar'daki ile aynı) -->
+<div class="overlay" id="ayBolgeSheetOverlay" hidden>
+  <div class="sheet" id="ayBolgeSheet"></div>
+</div>
+
+<script src="tip-etiketleri.js?v=TKP.21.11.26-21:35.1671"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="firebase-config.js?v=WG.271026.2238.1121"></script>
+<script src="auth.js?v=TKP.27.12.26-21:19.1924"></script>
+<script src="ust-sabit-olcum.js?v=WG.271026.2238.1146"></script>
+<script src="cihaz-data.js?v=TKP.26.12.26-23:50.1914"></script>
+<script src="cihaz-isim-zorunlu.js?v=TKP.01.11.26-22:45.1346"></script>
+<script src="ust-bar-davranis.js?v=TKP.24.12.26-17:47.1906"></script>
+<script src="ust-bar-eylem.js?v=TKP.24.12.26-17:47.1906"></script>
+<script src="hata-log.js?v=WG.271026.2238.1128"></script>
+<script src="ortak-yardimci.js?v=TKP.26.12.26-19:55.1911"></script>
+<script src="bolge.js?v=TKP.27.12.26-21:19.1924"></script>
+<script src="bolgeler-render.js?v=TKP.27.12.26-21:19.1924"></script>
+<!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
+<script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
+<!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
+<script src="menu-cekmece.js?v=TKP.27.12.26-21:19.1924"></script>
+<!-- PANEL NOTLARI (23.12.2026, Abdullah): panele uzun bas → not; notlu panelde kırmızı üçgen. Yalnız yönetici. Paneller panel-not.js SAYFALAR listesinde. -->
+<script src="panel-not.js?v=TKP.23.12.26-19:49.1897"></script>
+</body>
+</html>

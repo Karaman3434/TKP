@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.27.12.26-20:37.1923
+// menu-cekmece.js — TKP.27.12.26-21:19.1924
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.27.12.26-20:37.1923";
+  var D = "TKP.27.12.26-21:19.1924";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -134,7 +134,9 @@ var MC_OGELER = [
   // 06.12.2026 (Abdullah isteği): "Ödeme Takip" tuşu menüden kalktı (Ana Sayfa > Ziyaret ve Ödeme Takip'ten açılıyor);
   // Araç KM geniş kart yerine onun yerine, 3'lü ızgarada tuş olarak (son kayıt altında küçük satır).
   { anahtarlar: ["kmTakip"], tur: "km", etiket: "Araç KM", altMenu: "arackm", aracKmDurum: true },
-  { anahtarlar: ["maasHesaplama", "netMaasHesaplama", "avansTakibi", "odenebilirKomisyon"], tur: "tus", ikon: "kisisel", etiket: "Kişisel", altMenu: "kisisel" }
+  { anahtarlar: ["maasHesaplama", "netMaasHesaplama", "avansTakibi", "odenebilirKomisyon"], tur: "tus", ikon: "kisisel", etiket: "Kişisel", altMenu: "kisisel" },
+  // BÖLGELER (27.12.2026, Abdullah): bölge listesini yükle/güncelle + günlük gidilen bölgeleri tarihle işaretle (bolgeler.html).
+  { anahtarlar: ["kmTakip", "ziyaret"], tur: "tus", ikon: "bolge", etiket: "Bölgeler", href: "bolgeler.html" }
 ];
 var MC_ANASAYFA_ANAHTAR = "anaSayfa";
 
@@ -1190,6 +1192,7 @@ var MC_MENU_IKON = {
   musteri: "<svg viewBox='0 0 24 24'><circle cx='9' cy='8' r='3.2'/><circle cx='17' cy='9.5' r='2.5'/><path d='M2.5 20c0-3.6 2.8-6 6.5-6s6.5 2.4 6.5 6M15.5 14.4c3.4-.5 6 1.3 6 5'/></svg>",
   ara: "<svg viewBox='0 0 24 24'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/></svg>",
   son: "<svg viewBox='0 0 24 24'><rect x='3' y='3' width='14' height='18' rx='2'/><path d='M7 8h6M7 12h4'/><circle cx='17' cy='17' r='5' style='fill:#0a56a8'/><path d='M17 14.5V17l1.8 1.2'/></svg>",
+  bolge: "<svg viewBox='0 0 24 24'><path d='M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z'/><circle cx='12' cy='10' r='2.4'/></svg>",
   kars: "<svg viewBox='0 0 24 24'><path d='M4 8h14l-3-3M20 16H6l3 3'/></svg>",
   rap: "<svg viewBox='0 0 24 24'><path d='M4 20V14M10 20V9M16 20V4M22 20H2'/></svg>",
   odeme: "<svg viewBox='0 0 24 24'><path d='M6 2h9l4 4v16H6z'/><path d='M9 11h7M9 15h7M9 7h3'/></svg>",

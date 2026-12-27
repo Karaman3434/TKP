@@ -1,5 +1,5 @@
 /*
-  auth.js — TKP.27.12.26-00:19.1916
+  auth.js — TKP.27.12.26-21:19.1924
   =======
   TÜM sayfalar tarafından paylaşılan tek görevi: Firebase oturumunun açık
   olup olmadığını kontrol etmek. Oturum yoksa login.html'e yönlendirir.
@@ -395,7 +395,9 @@
     "bakiye-urunler.html": ["raporlar", "musteriBul"],
     "kacan-satislar.html": "raporlar",
     "avans-toplam.html": "avansTakibi",
-    "yillik-km-odeme.html": "kmTakip"
+    "yillik-km-odeme.html": "kmTakip",
+    // BÖLGELER (27.12.2026): Araç KM ya da Ziyaret izni olan kısıtlı hesap görebilir (yazma yalnız kısıtsız).
+    "bolgeler.html": ["kmTakip", "ziyaret"]
   };
   // Hiçbir izin eşleşmediğinde yönlendirilecek ilk uygun sayfayı bulmak için
   // taranan sıra (anahtar -> o izne ait varsayılan sayfa).
