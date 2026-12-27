@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.24.12.26-12:32.1904
+  cari-kart-render.js — TKP.27.12.26-20:37.1923
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -264,7 +264,34 @@ function ckUstCiz(m){
   el.innerHTML =
       (typeof MusteriSeridi !== "undefined" ? MusteriSeridi.kart(m, {tikla: ckDuzenlenebilirMi(), konumGizle: kayitlariGetir(m, "fatura").length > 0}) : "")
     + "<div class='ckp-kosul'>" + kutu("vade", "vade", "VADE", d.vade) + kutu("fatura", "fatura", "FATURA", d.fatura) + kutu("kargo", "kargo", "KARGO", d.kargo) + "</div>"
+    + ckBolgeHtml(m)
     + ckEakHtml(m);
+}
+// BÖLGE (27.12.2026, Abdullah — ziyaret takibi, ilk taslak): Ayarlar › Bölgeler listesinden seçilir (yazılmaz).
+// Düzenlenebilir modda satıra dokununca ortak Bölge Seç penceresi açılır; müşterinin adresine uyan bölge önerilir.
+function ckBolgeHtml(m){
+  if(typeof BolgeData === "undefined") return "";
+  var g = m;
+  try{ if(m && m.id && CustomerData.musteriIdIleBul) g = CustomerData.musteriIdIleBul(m.id) || m; }catch(e){}
+  var b = String((g && g.bolge) || "").trim();
+  var duz = ckDuzenlenebilirMi();
+  if(!b && !duz) return "";
+  var ic = "<span class='ck-bolge-et'>📍 BÖLGE</span><span class='ck-bolge-de" + (b ? "" : " ck-bolge-de--bos") + "'>" + escapeText(b || "Seçilmedi — dokunup seçin") + "</span>"
+    + (b && !BolgeData.listedeMi(b) && BolgeData.liste().length ? "<span class='ck-bolge-uy'>listede yok</span>" : "")
+    + (duz ? "<span class='ck-bolge-ok'>›</span>" : "");
+  return duz ? "<button type='button' class='ck-bolge' data-ck-bolge='1'>" + ic + "</button>" : "<div class='ck-bolge'>" + ic + "</div>";
+}
+function ckBolgeSec(){
+  var m = musteriVerisi;
+  if(!m || typeof BolgeSec === "undefined") return;
+  var g = m;
+  try{ if(m.id && CustomerData.musteriIdIleBul) g = CustomerData.musteriIdIleBul(m.id) || m; }catch(e){}
+  BolgeSec.ac({baslik: "Bölge Seç", alt: g.ad || "", secili: g.bolge ? [g.bolge] : [], musteri: g, tamam: function(ad){
+    if((ad || "") === (g.bolge || "")) return;
+    CustomerData.musteriGuncelle(g.ad, {bolge: ad || ""}, function(ok, e){
+      if(ok === false) alert("Bölge kaydedilemedi: " + ((e && e.message) || ""));
+    }, g.id);
+  }});
 }
 // ENGOMO-ABAS KODU (10.12.2026, Abdullah'ın isteği): müşteriye daha önce girilmişse Cari Kart'ta açıkça görünür (salt okunur).
 // Kod yalnız Gönder / Mail önizlemesindeki panelden girilir/değiştirilir (bkz. send-render.js mailEngomuPaneliHtml).
@@ -457,6 +484,7 @@ function ckPencereKur(m){
   // Şerit dokununca BİM'de Cari sekmesi (ad / ilçe-il / vade-fatura-kargo düzenlenir) — yalnız düzenlenebilir modda
   var ckUstEl = document.getElementById("ckUst");
   if(ckUstEl) ckUstEl.addEventListener("click", function(ev){
+    if(ev.target.closest && ev.target.closest("[data-ck-bolge]")){ ckBolgeSec(); return; }
     if(ev.target.closest && ev.target.closest("[data-ms-tikla]")) cariPaneliAc("cari");
   });
 }
@@ -784,6 +812,7 @@ document.addEventListener("DOMContentLoaded", function(){
   // dinleyici eski isimle arama yapıp müşteriyi "bulamıyor" ve ekran
   // güncellenmeden kalıyordu (kayıt kendisi her zaman doğruydu). Artık
   // kalıcı ID ile aranıyor — isim ne olursa olsun doğru kayıt bulunur.
+  if(typeof BolgeData !== "undefined") BolgeData.degisince(function(){ if(musteriVerisi) ckUstCiz(musteriVerisi); });
   CustomerData.listeDegistiginde(function(){
     var taze = (musteriVerisi && musteriVerisi.id)
       ? CustomerData.musteriIdIleBul(musteriVerisi.id)

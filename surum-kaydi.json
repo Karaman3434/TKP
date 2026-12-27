@@ -3,21 +3,43 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-17:58.1922",
-    "timestamp": 1798383513546,
-    "dateTime": "27.12.2026 17:58",
-    "title": "Ödenebilir Komisyon: Komisyon Kontrolü kutusu düzeltildi",
-    "summary": "KOMİSYON KONTROLÜ kutusunun sınıf adı ok standardındaki .okk ile çakışıyordu (32px kutuya sıkışıp üst üste biniyordu); sınıf okk-kart olarak değiştirildi.",
+    "id": "TKP.27.12.26-20:37.1923",
+    "timestamp": 1798393048708,
+    "dateTime": "27.12.2026 20:37",
+    "title": "Bölgeler (ilk taslak)",
+    "summary": "Ayarlar › Saha › Bölgeler: Excel/CSV yükle, metin yapıştır, yüklenen liste kontrolü (YENİ / AYNI / ÇIKACAK), tek ekle, düzelt/sil, Excel indir. Ortak Bölge Seç penceresi (adrese göre öneri). Cari Kart'a BÖLGE satırı. Firebase 'bolgeler' düğümü ve kuralı.",
     "changedFiles": [
-      "odenebilir-komisyon-style.css",
-      "odenebilir-komisyon.html",
+      "ayarlar.html",
+      "bolge.css",
+      "bolge.js",
+      "cari-kart-render.js",
+      "customer-cari-kart.html",
+      "customer-data.js",
+      "database.rules.json",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-17:58.1922",
-    "date": "27.12.2026 17:58",
+    "version": "TKP.27.12.26-20:37.1923",
+    "date": "27.12.2026 20:37",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-20:37.1923",
+      "timestamp": 1798393048708,
+      "dateTime": "27.12.2026 20:37",
+      "title": "Bölgeler (ilk taslak)",
+      "summary": "Ayarlar › Saha › Bölgeler: Excel/CSV yükle, metin yapıştır, yüklenen liste kontrolü (YENİ / AYNI / ÇIKACAK), tek ekle, düzelt/sil, Excel indir. Ortak Bölge Seç penceresi (adrese göre öneri). Cari Kart'a BÖLGE satırı. Firebase 'bolgeler' düğümü ve kuralı.",
+      "changedFiles": [
+        "ayarlar.html",
+        "bolge.css",
+        "bolge.js",
+        "cari-kart-render.js",
+        "customer-cari-kart.html",
+        "customer-data.js",
+        "database.rules.json",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-17:58.1922",
       "timestamp": 1798383513546,

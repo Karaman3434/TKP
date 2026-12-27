@@ -220,6 +220,18 @@
           ".validate": "newData.hasChildren(['metin','zaman']) && newData.child('metin').isString() && newData.child('metin').val().length > 0 && newData.child('metin').val().length <= 2000 && newData.child('zaman').isNumber()"
         }
       }
+    },
+    "bolgeler": {
+      ".read": "auth != null",
+      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      "liste": {
+        "$i": {
+          ".validate": "newData.hasChildren(['ad']) && newData.child('ad').isString() && newData.child('ad').val().length > 0 && newData.child('ad').val().length <= 60"
+        }
+      },
+      "zaman": {
+        ".validate": "newData.isNumber()"
+      }
     }
   }
 }

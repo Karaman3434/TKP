@@ -1,0 +1,54 @@
+/* bolge.css — TKP.27.12.26-20:37.1923
+   BÖLGELER (27.12.2026, ilk taslak): Ayarlar › Bölgeler penceresi + ortak "Bölge Seç" penceresi + cari kart bölge satırı. */
+.bl-oz{display:flex;gap:6px;margin:0 0 10px}
+.bl-oz div{flex:1;min-width:0;background:#F3F5F9;border-radius:11px;padding:7px 4px;text-align:center}
+.bl-oz b{display:block;font-size:18px;font-weight:900;color:#073b70;white-space:nowrap}
+.bl-oz small{display:block;font-size:9.5px;font-weight:800;color:#5b6b7e;letter-spacing:.2px}
+.bl-yesil{color:#16a34a !important}.bl-kirmizi{color:#d62828 !important}
+.bl-tus{display:flex;gap:6px;margin:0 0 8px}
+.bl-t{flex:1;min-width:0;border:0;border-radius:11px;padding:10px 4px;font-family:inherit;font-weight:900;font-size:13px;line-height:1.2;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bl-t small{display:block;font-size:9.5px;font-weight:700;opacity:.9}
+.bl-t:disabled{opacity:.45;cursor:default}
+.bl-t--yesil{background:#16a34a}.bl-t--mavi{background:#1257c7}.bl-t--gri{background:#94a3b8}.bl-t--kirmizi{background:#d62828}
+.bl-t--beyaz{background:#fff;color:#073b70;box-shadow:inset 0 0 0 2px #c9d6ea}
+.bl-ara{display:block;width:100%;box-sizing:border-box;border:2px solid #c9d6ea;border-radius:11px;padding:9px 11px;font-family:inherit;font-size:15px;margin:0 0 8px;background:#fff;color:#0d2a55}
+.bl-l{border:1.5px solid #E3E8EF;border-radius:12px;overflow:hidden}
+.bl-r{display:flex;align-items:center;gap:8px;padding:8px 9px;border-bottom:1px solid #eef1f5;background:#fff}
+.bl-r:last-child{border-bottom:0}
+.bl-no{flex:none;min-width:22px;height:22px;padding:0 3px;box-sizing:border-box;border-radius:11px;background:#073B70;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.bl-m{flex:1;min-width:0}.bl-m b{display:block;font-size:14px;font-weight:900;color:#0d2a55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-m small{display:block;font-size:11px;font-weight:700;color:#6b7684;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-rz{flex:none;font-size:11px;font-weight:900;color:#1257c7;background:#e8f0fc;border-radius:20px;padding:3px 8px;white-space:nowrap}
+.bl-kalem{flex:none;width:30px;height:30px;border-radius:8px;border:0;background:#e3e9f2;color:#55657e;font-weight:900;font-size:14px;cursor:pointer}
+.bl-r--yeni{background:#eefaf2}.bl-rz--yeni{background:#16a34a;color:#fff}
+.bl-r--cik{background:#fdecec}.bl-r--cik b{text-decoration:line-through;color:#a33}.bl-rz--cik{background:#d62828;color:#fff}
+.bl-not{font-size:11px;font-weight:700;color:#6b7684;margin-top:8px;line-height:1.4}
+.bl-bos{padding:12px;border:1.5px dashed #9cc3f5;border-radius:12px;background:#f7f9fc;text-align:center;font-size:13px;font-weight:800;color:#55657e;line-height:1.4}
+.bl-mesaj{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#fdeaea;color:#c0392b;font-size:12.5px;font-weight:800}
+.bl-mesaj--iyi{background:#eafaf0;color:#0e6b34}
+.bl-form{border:2px solid #1257c7;border-radius:12px;padding:9px;margin:0 0 10px;background:#f7faff}
+.bl-form label{display:block;font-size:12px;font-weight:900;color:#073b70;margin:0 0 6px}
+.bl-form input,.bl-form textarea{display:block;width:100%;box-sizing:border-box;border:2px solid #c9d6ea;border-radius:10px;padding:9px 10px;font-family:inherit;font-size:15px;margin:0 0 6px;background:#fff;color:#0d2a55}
+.bl-form textarea{resize:vertical;min-height:110px}
+.bl-iki{display:flex;gap:6px}.bl-iki input{flex:1;min-width:0}
+.bl-alt{display:flex;gap:6px;margin-top:10px}.bl-alt .bl-t{padding:12px 4px;font-size:14px}
+
+/* ortak Bölge Seç penceresi */
+.bl-ov{position:fixed;inset:0;background:rgba(7,25,50,.55);z-index:10050;display:flex;align-items:flex-end;justify-content:center}
+.bl-sh{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:14px 12px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;max-height:88vh;overflow:auto;font-family:inherit}
+.bl-b{font-size:16px;font-weight:900;color:#073b70}
+.bl-a{font-size:12px;color:#6b7684;margin:3px 0 10px;line-height:1.35}
+.bl-et{font-size:11.5px;font-weight:900;color:#1257c7;letter-spacing:.3px;margin:10px 0 6px}
+.bl-cipler{display:flex;flex-wrap:wrap;gap:6px}
+.bl-cip{border:2px solid #c9d6ea;background:#f4f7fb;border-radius:20px;padding:7px 12px;font-family:inherit;font-size:13.5px;font-weight:900;color:#0d2a55;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-cip--on{border-color:#16a34a;background:#e8f7ee;color:#15803d}
+.bl-temizle{display:block;margin:12px auto 0;border:0;background:none;color:#c0392b;font-family:inherit;font-weight:900;font-size:13px;text-decoration:underline;cursor:pointer}
+
+/* cari kart bölge satırı */
+.ck-bolge{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;border:1.5px solid #1257c7;border-radius:14px;padding:7px 10px;margin:0 0 8px;background:#fff;font-family:inherit;text-align:left;color:#0d2a55}
+button.ck-bolge{cursor:pointer}
+.ck-bolge-et{flex:none;font-size:11px;font-weight:900;color:#5b6b7e;letter-spacing:.3px}
+.ck-bolge-de{flex:1;min-width:0;font-size:15px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-bolge-de--bos{color:#94a3b8;font-weight:800}
+.ck-bolge-uy{flex:none;font-size:10px;font-weight:900;color:#b45309;background:#fff1e0;border-radius:20px;padding:2px 7px}
+.ck-bolge-ok{flex:none;color:#c8202a;font-weight:900;font-size:18px}
