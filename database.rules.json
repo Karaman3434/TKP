@@ -232,6 +232,13 @@
       "zaman": {
         ".validate": "newData.isNumber()"
       }
+    },
+    "bolgeZiyaretleri": {
+      ".read": "auth != null && (!root.child('kisitliKullanicilar').child(auth.uid).exists() || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('kmTakip').val() === true || root.child('kisitliKullanicilar').child(auth.uid).child('izinler').child('ziyaret').val() === true)",
+      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      "$gun": {
+        ".validate": "$gun.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.hasChildren(['zaman']) && newData.child('zaman').isNumber()"
+      }
     }
   }
 }

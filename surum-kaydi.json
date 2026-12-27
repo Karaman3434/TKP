@@ -3,26 +3,43 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-20:37.1923",
-    "timestamp": 1798393048708,
-    "dateTime": "27.12.2026 20:37",
-    "title": "Bölgeler (ilk taslak)",
-    "summary": "Ayarlar › Saha › Bölgeler: Excel/CSV yükle, metin yapıştır, yüklenen liste kontrolü (YENİ / AYNI / ÇIKACAK), tek ekle, düzelt/sil, Excel indir. Ortak Bölge Seç penceresi (adrese göre öneri). Cari Kart'a BÖLGE satırı. Firebase 'bolgeler' düğümü ve kuralı.",
+    "id": "TKP.27.12.26-21:19.1924",
+    "timestamp": 1798395555303,
+    "dateTime": "27.12.2026 21:19",
+    "title": "Bölgeler sayfası (menü)",
+    "summary": "Açılır menüye Bölgeler tuşu. Bölgeler sayfası: liste yükle/güncelle, günlük gidilen bölgeleri tarihle işaretle, bölge durumu (son gidiş), geçmiş, Excel indir. Firebase 'bolgeZiyaretleri' düğümü ve kuralı.",
     "changedFiles": [
-      "ayarlar.html",
+      "auth.js",
       "bolge.css",
       "bolge.js",
-      "cari-kart-render.js",
-      "customer-cari-kart.html",
-      "customer-data.js",
+      "bolgeler-render.js",
+      "bolgeler.html",
       "database.rules.json",
+      "menu-cekmece.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-20:37.1923",
-    "date": "27.12.2026 20:37",
+    "version": "TKP.27.12.26-21:19.1924",
+    "date": "27.12.2026 21:19",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-21:19.1924",
+      "timestamp": 1798395555303,
+      "dateTime": "27.12.2026 21:19",
+      "title": "Bölgeler sayfası (menü)",
+      "summary": "Açılır menüye Bölgeler tuşu. Bölgeler sayfası: liste yükle/güncelle, günlük gidilen bölgeleri tarihle işaretle, bölge durumu (son gidiş), geçmiş, Excel indir. Firebase 'bolgeZiyaretleri' düğümü ve kuralı.",
+      "changedFiles": [
+        "auth.js",
+        "bolge.css",
+        "bolge.js",
+        "bolgeler-render.js",
+        "bolgeler.html",
+        "database.rules.json",
+        "menu-cekmece.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-20:37.1923",
       "timestamp": 1798393048708,
