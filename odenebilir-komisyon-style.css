@@ -1,4 +1,4 @@
-/* odenebilir-komisyon-style.css — TKP.23.12.26-13:22.1889
+/* odenebilir-komisyon-style.css — TKP.27.12.26-17:58.1922
    04.11.2026 (Abdullah onayı — mockup): fotoğraf/OCR stilleri kaldırıldı.
    Sayfa kenardan kenara (yan boşluk yok); küçük/ince kutu başlıkları;
    Ay Başı/Ay Sonu giriş kutuları ortalı, etiketsiz (ipucu yazısıyla);
@@ -199,7 +199,8 @@ main.sayfa.ok-sayfa { padding: 8px 0 24px; }
 .ok-sayfa .okb-ayrac{ grid-column:1 / -1; height:1px; background:#E3E8EF; margin:2px 0; }
 .ok-sayfa #okBasiNot, .ok-sayfa #okSonuNot{ margin-top:8px; }
 
-.ok-sayfa .okk{ margin-top:8px; border:1.5px solid #E3E8EF; border-radius:14px; padding:12px 10px; background:#fff; }
+/* 27.12.2026: kutu sınıfı "okk" → "okk-kart" — ok-standardi.css'deki .okk (32px kırmızı ok kutusu) ile çakışıp KOMİSYON KONTROLÜ kutusunu ezip üst üste bindiriyordu. */
+.ok-sayfa .okk-kart{ margin-top:8px; border:1.5px solid #E3E8EF; border-radius:14px; padding:12px 10px; background:#fff; }
 .ok-sayfa .okk-baslik{ font-size:12px; font-weight:900; color:#073b70; text-align:center; letter-spacing:.3px; }
 .ok-sayfa .okk-alt{ font-size:10px; font-weight:700; color:#8a8f98; text-align:center; margin:2px 0 10px; }
 .ok-sayfa .okk-iki{ display:flex; gap:8px; }

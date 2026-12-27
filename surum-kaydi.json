@@ -3,20 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-16:52.1921",
-    "timestamp": 1798379553801,
-    "dateTime": "27.12.2026 16:52",
-    "title": "Sesli Sipariş: Sepete Geç, önizleme standart rotada",
-    "summary": "İşlem türü etiketleri sesli pencereden kaldırıldı. \"Sepete Geç\" onaylanan ürünleri sepete işler ve standart Sepet sayfasını (tam ürün bilgisi tablosu) açar; önizleme, işlem türü ve gönderim standart rotayla Sepet'ten yürür, kendiliğinden önizleme/kayıt açılmaz.",
+    "id": "TKP.27.12.26-17:58.1922",
+    "timestamp": 1798383513546,
+    "dateTime": "27.12.2026 17:58",
+    "title": "Ödenebilir Komisyon: Komisyon Kontrolü kutusu düzeltildi",
+    "summary": "KOMİSYON KONTROLÜ kutusunun sınıf adı ok standardındaki .okk ile çakışıyordu (32px kutuya sıkışıp üst üste biniyordu); sınıf okk-kart olarak değiştirildi.",
     "changedFiles": [
-      "sesli-siparis.js",
+      "odenebilir-komisyon-style.css",
+      "odenebilir-komisyon.html",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-16:52.1921",
-    "date": "27.12.2026 16:52",
+    "version": "TKP.27.12.26-17:58.1922",
+    "date": "27.12.2026 17:58",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-17:58.1922",
+      "timestamp": 1798383513546,
+      "dateTime": "27.12.2026 17:58",
+      "title": "Ödenebilir Komisyon: Komisyon Kontrolü kutusu düzeltildi",
+      "summary": "KOMİSYON KONTROLÜ kutusunun sınıf adı ok standardındaki .okk ile çakışıyordu (32px kutuya sıkışıp üst üste biniyordu); sınıf okk-kart olarak değiştirildi.",
+      "changedFiles": [
+        "odenebilir-komisyon-style.css",
+        "odenebilir-komisyon.html",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-16:52.1921",
       "timestamp": 1798379553801,
