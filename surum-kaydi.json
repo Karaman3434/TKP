@@ -3,21 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-13:31.1919",
-    "timestamp": 1798367491117,
-    "dateTime": "27.12.2026 13:31",
-    "title": "Sesli Sipariş ürünleri standart ürün kartında",
-    "summary": "Sesli Sipariş penceresindeki ürünler Sepet/Belge ile aynı standart ürün kartında (ADET, LİSTE €, İSK, NET €, TOPLAM €, PRİM ₺) ve standart GENEL TOPLAM kutusunda gösterilir; duyulan söz, durum etiketi, ✕, adet −/+ ve öneriler korunur.",
+    "id": "TKP.27.12.26-16:27.1920",
+    "timestamp": 1798378052803,
+    "dateTime": "27.12.2026 16:27",
+    "title": "Sesli Sipariş: ürün başına SEPETE EKLE, elle adet ve iskonto",
+    "summary": "Adet ve iskonto İşlem etiketlerinin altındaki kutulara elle yazılır. Her ürün kartının altında SEPETE EKLE / SEPETTE · geri al tuşu var; genel toplam, prim ve önizleme yalnız sepete eklenen ürünlerle yapılır.",
     "changedFiles": [
       "sesli-siparis.css",
       "sesli-siparis.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-13:31.1919",
-    "date": "27.12.2026 13:31",
+    "version": "TKP.27.12.26-16:27.1920",
+    "date": "27.12.2026 16:27",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-16:27.1920",
+      "timestamp": 1798378052803,
+      "dateTime": "27.12.2026 16:27",
+      "title": "Sesli Sipariş: ürün başına SEPETE EKLE, elle adet ve iskonto",
+      "summary": "Adet ve iskonto İşlem etiketlerinin altındaki kutulara elle yazılır. Her ürün kartının altında SEPETE EKLE / SEPETTE · geri al tuşu var; genel toplam, prim ve önizleme yalnız sepete eklenen ürünlerle yapılır.",
+      "changedFiles": [
+        "sesli-siparis.css",
+        "sesli-siparis.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-13:31.1919",
       "timestamp": 1798367491117,
