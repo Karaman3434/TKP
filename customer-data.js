@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.27.12.26-00:19.1916
+  customer-data.js — TKP.27.12.26-20:37.1923
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -969,6 +969,8 @@ var CustomerData = (function(){
       // ŞİRKET TELEFONU/E-POSTASI (19.10.2026, Abdullah onayı — "7 fotoğraf"
       // turu): artık "Fatura Adresi Düzenle" formundan da güncellenebiliyor
       // (bkz. cari-kart-render.js formKaydet, tip==="fatura").
+      // BÖLGE (27.12.2026, Abdullah — ziyaret takibi): Ayarlar › Bölgeler listesinden seçilir; boşsa alan silinir.
+      if(guncelBilgi.bolge !== undefined){ var bg = String(guncelBilgi.bolge || "").trim().slice(0, 60); if(bg) tazeListe[idx].bolge = bg; else delete tazeListe[idx].bolge; }
       if(guncelBilgi.telefon !== undefined) tazeListe[idx].telefon = guncelBilgi.telefon;
       if(guncelBilgi.eposta !== undefined) tazeListe[idx].eposta = guncelBilgi.eposta;
     }, geriBildir);
