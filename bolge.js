@@ -1,4 +1,4 @@
-/* bolge.js — TKP.27.12.26-21:19.1924
+/* bolge.js — TKP.27.12.26-22:13.1925
   ============================================================
   BÖLGELER (27.12.2026, Abdullah: "ziyaret takibini daha kolay yapmak, ziyaretleri sistematik hale getirmek için")
   İLK TASLAK — kullandıkça geliştirilecek.
@@ -217,7 +217,13 @@ var BolgeYonet = (function(){
       + "<div class='sheet-alt'>Ziyaret takibini kolaylaştırmak için: cari kart, günlük KM girişi, ziyaretler ve temaslarda seçilecek bölge listesi. Liste her zaman yeniden yüklenip güncellenebilir.</div>"
       + "<div class='bl-oz'><div><b>" + bilgi.sayi + "</b><small>BÖLGE</small></div><div><b>" + bolgeliMusteri + "</b><small>BÖLGELİ MÜŞTERİ</small></div><div><b>" + tarih(bilgi.zaman) + "</b><small>SON GÜNCELLEME</small></div></div>"
       + "<div class='bl-tus'><button type='button' class='bl-t bl-t--yesil' id='blDosyaTus'>📄 Excel / CSV Yükle<small>.xlsx · .xls · .csv</small></button><button type='button' class='bl-t bl-t--mavi' id='blYapistirTus'>📋 Metin Yapıştır<small>her satır bir bölge</small></button></div>"
-      + "<div class='bl-tus'><button type='button' class='bl-t bl-t--beyaz' id='blTekTus'>＋ Tek Bölge Ekle</button><button type='button' class='bl-t bl-t--beyaz' id='blIndirTus'" + (liste.length ? "" : " disabled") + ">⬇ Excel Olarak İndir</button></div>"
+      // ELLE EKLE (27.12.2026, Abdullah: "listeye elle manuel bölge ekleyebileyim"): her zaman açık kutu; Ekle'den sonra imleç
+      // yine Bölge adı kutusunda kalır — art arda yazıp eklenir. İl / İlçe isteğe bağlı.
+      + "<div class='bl-elle'><div class='bl-elle-b'>✍️ ELLE BÖLGE EKLE</div>"
+      +   "<input id='blEAd' placeholder='Bölge adı (örn. OSTİM)' autocomplete='off' maxlength='60' enterkeyhint='done'>"
+      +   "<div class='bl-iki'><input id='blEIl' placeholder='İl (isteğe bağlı)' autocomplete='off' maxlength='40'><input id='blEIlce' placeholder='İlçe (isteğe bağlı)' autocomplete='off' maxlength='60'></div>"
+      +   "<button type='button' class='bl-t bl-t--yesil bl-elle-tus' id='blEEkle'>＋ Listeye Ekle</button></div>"
+      + "<div class='bl-tus'><button type='button' class='bl-t bl-t--beyaz' id='blIndirTus'" + (liste.length ? "" : " disabled") + ">⬇ Excel Olarak İndir</button></div>"
       + "<input type='file' id='blDosya' accept='.xlsx,.xls,.csv,.txt' hidden>"
       + "<div class='bl-mesaj' id='blMesaj' hidden></div>"
       + "<div id='blForm'></div>"
@@ -231,8 +237,27 @@ var BolgeYonet = (function(){
     document.getElementById("blDosyaTus").onclick = function(){ document.getElementById("blDosya").click(); };
     document.getElementById("blDosya").onchange = function(){ if(this.files && this.files[0]) dosyaOku(this.files[0]); this.value = ""; };
     document.getElementById("blYapistirTus").onclick = yapistirFormu;
-    document.getElementById("blTekTus").onclick = function(){ duzenleFormu(-1); };
+    document.getElementById("blEEkle").onclick = elleEkle;
+    ["blEAd", "blEIl", "blEIlce"].forEach(function(id){ document.getElementById(id).addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); elleEkle(); } }); });
     document.getElementById("blIndirTus").onclick = indir;
+  }
+  function elleEkle(){
+    var ad = String(document.getElementById("blEAd").value || "").replace(/\s+/g, " ").trim();
+    if(!ad){ mesaj("Bölge adını yazın."); document.getElementById("blEAd").focus(); return; }
+    var l = BolgeData.liste();
+    if(l.some(function(x){ return BolgeData.katla(x.ad) === BolgeData.katla(ad); })){ mesaj("“" + ad + "” zaten listede."); return; }
+    var yeni = {ad: ad, il: document.getElementById("blEIl").value, ilce: document.getElementById("blEIlce").value};
+    var il = yeni.il, ilce = yeni.ilce;
+    var tus = document.getElementById("blEEkle"); tus.disabled = true;
+    BolgeData.kaydet(l.concat([yeni]), "elle ekleme", function(ok, e){
+      tus.disabled = false;
+      if(!ok){ mesaj("Eklenemedi: " + ((e && e.message) || "izin yok")); return; }
+      ciz();
+      // il / ilçe aynı kalsın (aynı ilden art arda ekleme kolay olsun), ad kutusu boş ve odakta
+      document.getElementById("blEIl").value = il; document.getElementById("blEIlce").value = ilce;
+      mesaj("✓ “" + ad + "” eklendi (" + BolgeData.bilgi().sayi + " bölge)", true);
+      var a = document.getElementById("blEAd"); if(a) a.focus();
+    });
   }
   function dosyaOku(f){
     var ad = f.name || "dosya";
@@ -376,4 +401,88 @@ var BolgeYonet = (function(){
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", kur); else kur();
   return {ciz: ciz, metinden: metinden, xlsxYukle: xlsxYukle};
+})();
+
+// ============================================================
+// GÜZERGAH BÖLGE SEÇİMİ (27.12.2026, Abdullah: "bölge bilgisi KM günlük sayfasında seyir güzergahı panelinin içinde
+// seçmeli olsun; tıklayınca seçilebilir liste çıksın, yukarı-aşağı kayan liste olabilir")
+// Verilen kutu yazılmaz, dokununca hemen altında kaydırılabilir bölge listesi açılır (çoklu seçim, ✓ Tamam).
+// Seçilen bölgeler kutuda "OSTİM - Sincan OSB" olarak görünür ve o günün kaydına
+// (Firebase "bolgeZiyaretleri/{YYYY-MM-DD}", Bölgeler sayfasıyla AYNI kayıt) hemen yazılır. Notu korur.
+//   BolgeGuzergah.kur(inputEl, function(){ return "2026-12-27"; }, {sonra: function(adlar){}})
+// ============================================================
+var BolgeGuzergah = (function(){
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  function kur(inp, tarihFn, o){
+    if(!inp) return null;
+    o = o || {};
+    var kayit = null, ref = null, acik = null, secim = [];
+    inp.readOnly = true;
+    inp.classList.add("bl-gz-kutu");
+    inp.setAttribute("placeholder", "Bölge seçin");
+    var konum = (inp.closest && inp.closest(".hesap-alan-grid")) || inp.parentNode;
+    function liste(){ var l = kayit && kayit.bolgeler; return Array.isArray(l) ? l.filter(Boolean) : (l ? Object.values(l).filter(Boolean) : []); }
+    function kutuYaz(){ var l = liste(); if(l.length) inp.value = l.join(" - "); }
+    function kapat(){ if(acik){ acik.remove(); acik = null; inp.classList.remove("bl-gz-kutu--acik"); } }
+    function ciz(){
+      if(!acik) return;
+      var adlar = BolgeData.liste().map(function(b){ return b.ad; });
+      secim.forEach(function(a){ if(adlar.indexOf(a) === -1) adlar.push(a); });
+      var ara = (acik.querySelector(".bl-gz-ara") || {}).value || "";
+      var k = BolgeData.katla(ara);
+      var gor = adlar.filter(function(a){ return !k || BolgeData.katla(a).indexOf(k) !== -1; });
+      acik.querySelector(".bl-gz-l").innerHTML = !adlar.length
+        ? "<div class='bl-bos'>Bölge listesi henüz yüklenmedi.<br>Menü › Bölgeler › Yükle / Güncelle</div>"
+        : (gor.length ? gor.map(function(a){ var on = secim.indexOf(a) !== -1;
+            return "<button type='button' class='bl-gz-s" + (on ? " bl-gz-s--on" : "") + "' data-gz='" + esc(a) + "'><i>" + (on ? "✓" : "") + "</i><span>" + esc(a) + "</span></button>"; }).join("")
+          : "<div class='bl-bos'>Eşleşen bölge yok.</div>");
+      acik.querySelector(".bl-gz-say").textContent = secim.length ? secim.length + " bölge seçili" : "Seçilmedi";
+    }
+    function ac(){
+      if(acik){ kapat(); return; }
+      secim = liste().slice();
+      acik = document.createElement("div");
+      acik.className = "bl-gz-ac";
+      acik.innerHTML = "<div class='bl-gz-ust'><b>📍 GİDİLEN BÖLGELER</b><span class='bl-gz-say'></span></div>"
+        + "<input class='bl-gz-ara' placeholder='Bölge ara…' autocomplete='off'>"
+        + "<div class='bl-gz-l'></div>"
+        + "<div class='bl-alt'><button type='button' class='bl-t bl-t--gri' data-gz-vaz>Vazgeç</button><button type='button' class='bl-t bl-t--yesil' data-gz-tamam>✓ Tamam</button></div>";
+      konum.parentNode.insertBefore(acik, konum.nextSibling);
+      inp.classList.add("bl-gz-kutu--acik");
+      acik.querySelector(".bl-gz-ara").addEventListener("input", ciz);
+      acik.addEventListener("click", function(ev){
+        var s = ev.target.closest && ev.target.closest("[data-gz]");
+        if(s){ var a = s.getAttribute("data-gz"), i = secim.indexOf(a); if(i === -1) secim.push(a); else secim.splice(i, 1); ciz(); return; }
+        if(ev.target.closest && ev.target.closest("[data-gz-vaz]")){ kapat(); return; }
+        if(ev.target.closest && ev.target.closest("[data-gz-tamam]")) kaydet();
+      });
+      ciz();
+      try{ acik.scrollIntoView({block: "nearest", behavior: "smooth"}); }catch(e){}
+    }
+    function kaydet(){
+      var sec = secim.slice();
+      var notD = (kayit && kayit.not) || "";
+      var v = (sec.length || notD) ? {bolgeler: sec, not: notD, zaman: Date.now()} : null;
+      inp.value = sec.join(" - ");
+      kapat();
+      try{
+        firebase.database().ref("bolgeZiyaretleri/" + tarihFn()).set(v).then(function(){ kayit = v; if(o.sonra) o.sonra(sec); })
+          .catch(function(e){ alert("Bölgeler kaydedilemedi: " + ((e && e.message) || "izin yok")); });
+      }catch(e){ alert("Bölgeler kaydedilemedi: " + e.message); }
+    }
+    function dinle(){
+      try{
+        if(typeof firebase === "undefined" || !firebase.apps || !firebase.apps.length) return false;
+        if(ref) ref.off();
+        ref = firebase.database().ref("bolgeZiyaretleri/" + tarihFn());
+        ref.on("value", function(s){ kayit = s.val(); kutuYaz(); }, function(){});
+        return true;
+      }catch(e){ return false; }
+    }
+    inp.addEventListener("click", ac);
+    BolgeData.degisince(ciz);
+    (function bekle(n){ if(!dinle() && n < 40) setTimeout(function(){ bekle(n + 1); }, 250); })(0);
+    return {kapat: kapat};
+  }
+  return {kur: kur};
 })();

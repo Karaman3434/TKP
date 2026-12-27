@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.12.12.26-20:14.1850
+  home-takvim-render.js — TKP.27.12.26-22:13.1925
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -188,6 +188,29 @@
     }catch(e){}
   }
 
+  // BÖLGELER (27.12.2026, Abdullah: "takvim tarihlerinin, günün üstünde gidilen bölge ismi olsun"):
+  // Bölgeler sayfası / KM girişinde işaretlenen günlük bölgeler (Firebase bolgeZiyaretleri/{YYYY-MM-DD}).
+  // Hücre dar: ilk bölge adı tek satır (sığmazsa …), birden çoksa "+N". Tamamı title'da.
+  var bolgeGun = {};
+  function bolgeDinle(){
+    try{
+      if(typeof firebase === "undefined" || !firebase.apps || !firebase.apps.length) return false;
+      firebase.database().ref("bolgeZiyaretleri").on("value", function(snap){
+        var v = snap.val() || {}; bolgeGun = {};
+        Object.keys(v).forEach(function(t){
+          var l = v[t] && v[t].bolgeler; l = Array.isArray(l) ? l : (l ? Object.values(l) : []);
+          l = l.filter(Boolean); if(l.length) bolgeGun[t] = l;
+        });
+        takvimiCiz();
+      }, function(){});
+      return true;
+    }catch(e){ return false; }
+  }
+  function bolgeHtml(a){
+    var l = bolgeGun[a]; if(!l) return "";
+    return "<span class='ht-bolge' title='" + esc(l.join(", ")) + "'>" + esc(l[0]) + (l.length > 1 ? "<b>+" + (l.length - 1) + "</b>" : "") + "</span>";
+  }
+
   function takvimiCiz(){
     try{
       ozetCiz();
@@ -219,6 +242,7 @@
         else sinif += (new Date(yil, ay, g).getTime() >= bugunDeger) ? " ht-gun--kalan" : " ht-gun--gecmis";
         if(a === bugunA) sinif += " ht-gun--bugun";
         if(a === seciliAnahtar) sinif += " ht-gun--secili";
+        if(bolgeGun[a]) sinif += " ht-gun--bolgeli";
         // Ayrı veri kaynakları: mavi = günlük işlem/ödeme, turuncu = müşteri teması/ziyaret.
         var temasAdet = temas[a] || 0;
         var ajandaAdet = ajanda[a] || 0;
@@ -228,6 +252,7 @@
           +   (temasAdet > 0 ? "<span class='ht-rozet ht-rozet--temas'>" + temasAdet + "</span>" : "")
           +   (ajandaAdet > 0 ? "<span class='ht-rozet ht-rozet--ajanda'>" + ajandaAdet + "</span>" : "")
           + "</span>"
+          + bolgeHtml(a)
           + "<span class='ht-gun-no'>" + g + "</span>"
           + "</div>";
       }
@@ -723,5 +748,6 @@
     if(typeof IsTakipData !== "undefined" && IsTakipData.bildirimDegistiginde) IsTakipData.bildirimDegistiginde(function(){ takvimiCiz(); });
     if(typeof ReportsData !== "undefined" && ReportsData.arsivDegistiginde) ReportsData.arsivDegistiginde(function(){ takvimiCiz(); });
     window.addEventListener("istakipAuthHazir", erisimUygula);
+    (function bekle(n){ if(!bolgeDinle() && n < 40) setTimeout(function(){ bekle(n + 1); }, 250); })(0);
   });
 })();

@@ -160,6 +160,9 @@ document.addEventListener("DOMContentLoaded", function(){
   kategoriSecimBagla();
   document.getElementById("kmBugun").addEventListener("input", dunOzetiniCiz);
   document.getElementById("btnKmKaydet").onclick = kmKaydetTiklandi;
+  // BÖLGELER (27.12.2026, Abdullah): Seyir Güzergahı kutusu seçmeli — dokununca kaydırılabilir bölge listesi açılır;
+  // seçilen bölgeler kutuya yazılır (Günü Kaydet ile güzergah olarak KM kaydına girer) ve o günün bölge kaydına hemen yazılır.
+  if(typeof BolgeGuzergah !== "undefined") BolgeGuzergah.kur(document.getElementById("kmGuzergah"), function(){ return KmData.bugunAnahtari(); });
   var btnMenuEl = document.getElementById("btnMenu");
   if(btnMenuEl) btnMenuEl.onclick = function(){ window.location.href = "menu.html"; };
   document.getElementById("btnKmBaslangicKaydet").onclick = function(){

@@ -3,26 +3,41 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-21:19.1924",
-    "timestamp": 1798395555303,
-    "dateTime": "27.12.2026 21:19",
-    "title": "Bölgeler sayfası (menü)",
-    "summary": "Açılır menüye Bölgeler tuşu. Bölgeler sayfası: liste yükle/güncelle, günlük gidilen bölgeleri tarihle işaretle, bölge durumu (son gidiş), geçmiş, Excel indir. Firebase 'bolgeZiyaretleri' düğümü ve kuralı.",
+    "id": "TKP.27.12.26-22:13.1925",
+    "timestamp": 1798398784697,
+    "dateTime": "27.12.2026 22:13",
+    "title": "Bölgeler: KM güzergah seçimi, takvim, elle ekleme",
+    "summary": "KM günlük: Seyir Güzergahı kutusu seçmeli (kaydırılabilir bölge listesi, günün bölge kaydına yazılır). Ana Sayfa takvimi: günün üstünde gidilen bölge adı (beyaz, ayrı zemin yok), hafta sonu sütunları dar, geçmiş gün zemini daha koyu bordo. Bölgeler penceresi: ELLE BÖLGE EKLE kutusu.",
     "changedFiles": [
-      "auth.js",
       "bolge.css",
       "bolge.js",
-      "bolgeler-render.js",
-      "bolgeler.html",
-      "database.rules.json",
-      "menu-cekmece.js",
+      "home-takvim-render.js",
+      "home-takvim-style.css",
+      "km-render.js",
+      "km.html",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-21:19.1924",
-    "date": "27.12.2026 21:19",
+    "version": "TKP.27.12.26-22:13.1925",
+    "date": "27.12.2026 22:13",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-22:13.1925",
+      "timestamp": 1798398784697,
+      "dateTime": "27.12.2026 22:13",
+      "title": "Bölgeler: KM güzergah seçimi, takvim, elle ekleme",
+      "summary": "KM günlük: Seyir Güzergahı kutusu seçmeli (kaydırılabilir bölge listesi, günün bölge kaydına yazılır). Ana Sayfa takvimi: günün üstünde gidilen bölge adı (beyaz, ayrı zemin yok), hafta sonu sütunları dar, geçmiş gün zemini daha koyu bordo. Bölgeler penceresi: ELLE BÖLGE EKLE kutusu.",
+      "changedFiles": [
+        "bolge.css",
+        "bolge.js",
+        "home-takvim-render.js",
+        "home-takvim-style.css",
+        "km-render.js",
+        "km.html",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-21:19.1924",
       "timestamp": 1798395555303,

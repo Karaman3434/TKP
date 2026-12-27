@@ -1,4 +1,4 @@
-/* home-takvim-style.css — TKP.12.12.26-21:03.1853
+/* home-takvim-style.css — TKP.27.12.26-22:13.1925
    ANA SAYFA TAKVİMİ (05.11.2026, Abdullah onayı — mockup onaylandı).
    Ürün görselinin yerine geçen aylık takvim + gün temas paneli (yukarı açılır)
    + not defteri penceresi. Tüm sınıflar "ht-" önekli.
@@ -840,3 +840,22 @@
 .ht-panel-tatil i { font-style:normal;color:#f2b700;font-size:15px;line-height:1.1;text-shadow:0 0 1px #062d58; }
 .ht-panel-tatil em { font-style:normal;font-weight:600;color:#5b7a69; }
 .ht-panel-tatil--yarim { background:#faeeda;border-bottom-color:#f0dca0;color:#7a5200; }
+
+/* BÖLGE ADI (27.12.2026, Abdullah): günün sayısının üstünde o gün gidilen bölge — kutunun içinde kalır (en çok 2 satır),
+   birden çok bölge varsa "+N". Ayrı zemin YOK: yazı doğrudan günün kendi zemininde, beyaz (bugün sarı kutuda lacivert).
+   Bölgeli gün kutusu sütun düzenine geçer (ad üstte, sayı altta). */
+.ht-gun.ht-gun--bolgeli { flex-direction: column; justify-content: flex-end; gap: 1px; }
+.ht-bolge { display: block; width: 100%; box-sizing: border-box; max-width: 100%; padding: 0 1px; margin: 0;
+  background: transparent; color: #fff; font-size: 8.5px; font-weight: 900; line-height: 1.05; text-align: center;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; position: relative; z-index: 1; max-height: 2.1em; }
+.ht-bolge b { color: inherit; font-weight: 900; margin-left: 1px; white-space: nowrap; display: inline-block; }
+.ht-gun--bugun .ht-bolge { color: #062d58; }
+.ht-gun--bolgeli .ht-gun-no { font-size: clamp(12px,3.2vw,16px); }
+/* HAFTA SONU DAR SÜTUN (27.12.2026, Abdullah): hafta sonu bölge girişi olmaz — Cmt/Paz sütunları daralır,
+   kazanılan yer hafta içi günlerine (bölge adı daha geniş sığar). Başlık satırı ve gün ızgarası aynı oranda. */
+.ht-gun-basliklari, .ht-grid { grid-template-columns: repeat(5, minmax(0, 1.22fr)) repeat(2, minmax(0, .7fr)) !important; }
+.ht-gun-basliklari > span { min-width: 0; overflow: hidden; }
+main.as-sayfa .ht-gun-basliklari > .ht-tatil-baslik, .ht-gun-basliklari > .ht-tatil-baslik { font-size: 11px !important; letter-spacing: -.3px; padding-left: 0 !important; padding-right: 0 !important; }
+/* GEÇMİŞ GÜN ZEMİNİ (27.12.2026, Abdullah — "daha koyu bordo olsun"): bölge adı (beyaz) rahat okunsun diye
+   #6B2F5A → #3E1533. Yalnız zemin; kırmızı çerçeve ve takvimin diğer renkleri aynı. */
+main.as-sayfa .ht-grid .ht-gun--gecmis:not(.ht-gun--bugun) { background: #3E1533 !important; }
