@@ -1,5 +1,5 @@
 /*
-  ziyaret-render.js — VERSİYON: TKP.27.12.26-22:27.1926
+  ziyaret-render.js — VERSİYON: TKP.27.12.26-23:01.1928
   ====================================================
   Aylık takvim görünümü: Pazartesi başlangıç, Cmt/Paz kırmızı. Her günde
   İKİ renkli rozet aynı anda: solda mavi (temas/işlem sayısı), sağda
@@ -217,7 +217,7 @@ function temasPaneliniDoldur(anahtar){
         var tur = TUR_META[k.tur] || TUR_META.ziyaret;
         return "<div class='ziy-kayit-karti'>"
           + "<div class='ziy-kayit-musteri'>" + cariSatirHTML(k.musteriId, k.musteri, k.sehir) + "</div>"
-          + "<div class='ziy-kayit-tur' style='color:" + tur.renk + "'>" + tur.ikon + " " + tur.etiket + (k.not ? " — " + htmlEsc(k.not) : "") + "</div>"
+          + "<div class='ziy-kayit-tur' style='color:" + tur.renk + "'>" + tur.ikon + " " + tur.etiket + ((k.bolge && typeof BolgeTemas !== "undefined") ? " " + BolgeTemas.etiket(k.bolge) : "") + (k.not ? " — " + htmlEsc(k.not) : "") + "</div>"
           + "</div>";
       }).join("");
     }

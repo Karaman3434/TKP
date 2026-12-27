@@ -1,4 +1,4 @@
-/* bolge.js — TKP.27.12.26-22:27.1926
+/* bolge.js — TKP.27.12.26-23:01.1928
   ============================================================
   BÖLGELER (27.12.2026, Abdullah: "ziyaret takibini daha kolay yapmak, ziyaretleri sistematik hale getirmek için")
   İLK TASLAK — kullandıkça geliştirilecek.
@@ -552,5 +552,7 @@ var BolgeTemas = (function(){
       try{ CustomerData.musteriGuncelle(m.ad, {bolge: bolge}, function(){}, m.id); }catch(e){}
     }
   }
-  return {kur: kur, sonra: sonra};
+  // Temas listelerinde bölge etiketi (27.12.2026, Abdullah: "temas listelerinde bölgeyi göster"). Bölge yoksa boş.
+  function etiket(bolge){ return bolge ? "<span class='bl-et'>📍 " + esc(bolge) + "</span>" : ""; }
+  return {kur: kur, sonra: sonra, etiket: etiket};
 })();
