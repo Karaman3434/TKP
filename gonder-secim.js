@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.27.12.26-22:33.1927
+  gonder-secim.js — TKP.27.12.26-23:13.1929
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -340,7 +340,46 @@ var GonderSecim = (function(){
   }
 
   // Dosyayı (PNG/PDF) paylaş ekranıyla gönderir; paylaşım yoksa indirir.
-  function dosyaPaylas(blob, ad, tur, baslik, metin, bitti){
+  // 27.12.2026 (Abdullah: "Gönder WhatsApp Excel tablosu gönderimi hata verdi", Android): Android'deki Chrome paylaş ekranı
+  // yalnız resim / PDF / metin / ses / video dosyalarını kabul ediyor; Excel (.xlsx) gibi dosyalarda "Paylaşım penceresi
+  // kapatıldı" hatası veriyordu. Böyle bir dosyada (ya da paylaşım başka bir hatayla durursa) dosya telefona İNDİRİLİR ve
+  // nasıl ekleneceğini anlatan pencere açılır. iPhone/iPad Safari Excel'i paylaşabildiği için orada paylaş ekranı açılır.
+  var ANDROID_IZINLI = /\.(png|jpe?g|gif|webp|bmp|pdf|txt|csv|mp3|mp4|m4a|ogg|wav|webm)$/i;
+  function androidMu(){ try{ return /Android/i.test(navigator.userAgent || ""); }catch(e){ return false; } }
+  function indir(blob, ad){
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = ad; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+  function indirildiPenceresi(ad, kanal, sebep){
+    kapat(); stilEkle();
+    var excel = /\.xlsx?$/i.test(ad), ne = excel ? "Excel dosyası" : "Dosya";
+    var yer = kanal === "mail"
+      ? "<div><b class='n'>1</b><span>Mail uygulamanı aç, yeni mail yaz.</span></div><div><b class='n'>2</b><span>📎 Ekle › Dosyalar › <b>İndirilenler</b>.</span></div><div><b class='n'>3</b><span><b>" + esc(ad) + "</b> dosyasını seç.</span></div>"
+      : "<div><b class='n'>1</b><span>WhatsApp'ta kişiyi ya da grubu aç.</span></div><div><b class='n'>2</b><span>📎 › <b>Belge</b> › Dosyalara göz at › <b>İndirilenler</b>.</span></div><div><b class='n'>3</b><span><b>" + esc(ad) + "</b> dosyasını seç, gönder.</span></div>";
+    var dim = document.createElement("div"); dim.id = "gsDim";
+    dim.innerHTML = "<div id='gsPop' role='dialog' aria-modal='true' aria-label='Dosya indirildi'>"
+      + "<div class='gs-bas'><span>📥 " + ne.toLocaleUpperCase("tr-TR") + " İNDİRİLDİ</span><button type='button' class='gs-x' id='gsKapat' aria-label='Kapat'>✕</button></div>"
+      + "<div class='gs-kd gs-kd--hata' style='margin-top:9px'><em>ℹ️</em><span>" + esc(sebep) + "<small>Dosya telefonuna kaydedildi: " + esc(ad) + "</small></span></div>"
+      + "<div class='gs-adim'>" + (kanal === "mail" ? "MAİLE EKLEMEK İÇİN" : "WHATSAPP'TA GÖNDERMEK İÇİN") + "</div>"
+      + "<div class='gs-ky'>" + yer + "</div>"
+      + (excel ? "<div class='gs-not'>Hemen göndermek istersen 🖼️ PNG Görsel seçeneği paylaş ekranıyla doğrudan gider.</div>" : "")
+      + "<button type='button' class='gs-kbitti' id='gsTamam' style='width:100%;margin-top:10px'>Tamam</button>"
+      + "</div>";
+    document.body.appendChild(dim);
+    dim.addEventListener("click", function(ev){ if(ev.target === dim) kapat(); });
+    dim.querySelector("#gsKapat").onclick = kapat;
+    dim.querySelector("#gsTamam").onclick = kapat;
+  }
+  // o: {kanal: "whatsapp" | "mail"} — yalnız indirme penceresinin yol tarifi için.
+  function dosyaPaylas(blob, ad, tur, baslik, metin, bitti, o){
+    o = o || {};
+    if(androidMu() && !ANDROID_IZINLI.test(ad)){
+      indir(blob, ad);
+      indirildiPenceresi(ad, o.kanal, "Android paylaş ekranı " + (/\.xlsx?$/i.test(ad) ? "Excel" : "bu tür") + " dosyalarını kabul etmiyor.");
+      if(bitti) bitti(false);
+      return;
+    }
     try{
       var dosya = new File([blob], ad, {type: tur});
       if(navigator.canShare && navigator.canShare({files:[dosya]})){
@@ -348,15 +387,16 @@ var GonderSecim = (function(){
         if(baslik) veri.title = baslik;
         if(metin) veri.text = metin;
         navigator.share(veri).then(function(){ if(bitti) bitti(true); }).catch(function(err){
-          if(err && err.name !== "AbortError") uyar("Paylaşım penceresi kapatıldı.");
+          if(err && err.name === "AbortError") return;   // kullanıcı paylaş ekranını kendisi kapattı
+          indir(blob, ad);
+          indirildiPenceresi(ad, o.kanal, "Paylaş ekranı bu dosyayı gönderemedi" + (err && err.name ? " (" + err.name + ")" : "") + ".");
+          if(bitti) bitti(false);
         });
         return;
       }
     }catch(e){}
-    var url = URL.createObjectURL(blob), a = document.createElement("a");
-    a.href = url; a.download = ad; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-    if(typeof bilgiGoster === "function") bilgiGoster("Bu cihazda doğrudan paylaşım yok — dosya indirildi, elle ekleyebilirsin.");
+    indir(blob, ad);
+    indirildiPenceresi(ad, o.kanal, "Bu cihazda doğrudan paylaşım yok.");
     if(bitti) bitti(false);
   }
 

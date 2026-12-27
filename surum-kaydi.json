@@ -3,29 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-23:01.1928",
-    "timestamp": 1798401716344,
-    "dateTime": "27.12.2026 23:01",
-    "title": "Temas listelerinde ve İstatistikler'de bölge",
-    "summary": "Müşteri Temas Geçmişi, Ziyaret Takvimi gün listesi ve Ana Sayfa Temas penceresinde 📍 bölge etiketi (Ana Sayfa temas satırı iki satıra açıldı, firma adı sıkışmıyor). İstatistikler'e 📍 Bölge Özeti: seçili dönemde bölge başına gidilen gün, ziyaret, diğer temas, müşteri sayısı ve toplam.",
+    "id": "TKP.27.12.26-23:13.1929",
+    "timestamp": 1798402395388,
+    "dateTime": "27.12.2026 23:13",
+    "title": "Gönder: Android'de Excel indirilir",
+    "summary": "Android paylaş ekranı Excel (.xlsx) dosyalarını kabul etmediği için KM Gönder › Excel 'Paylaşım penceresi kapatıldı' hatası veriyordu. Artık dosya telefona indirilir ve WhatsApp / Mail'e nasıl ekleneceğini anlatan pencere açılır. Paylaşım başka bir hatayla durursa da aynı yol.",
     "changedFiles": [
-      "bolge.css",
-      "bolge.js",
-      "customer-data.js",
-      "customer-temas-render.js",
-      "home-takvim-render.js",
-      "home-takvim-style.css",
-      "reports-render.js",
-      "reports-style.css",
-      "reports.html",
-      "ziyaret-render.js",
+      "gonder-secim.js",
+      "km-kayitlar-render.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-23:01.1928",
-    "date": "27.12.2026 23:01",
+    "version": "TKP.27.12.26-23:13.1929",
+    "date": "27.12.2026 23:13",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-23:13.1929",
+      "timestamp": 1798402395388,
+      "dateTime": "27.12.2026 23:13",
+      "title": "Gönder: Android'de Excel indirilir",
+      "summary": "Android paylaş ekranı Excel (.xlsx) dosyalarını kabul etmediği için KM Gönder › Excel 'Paylaşım penceresi kapatıldı' hatası veriyordu. Artık dosya telefona indirilir ve WhatsApp / Mail'e nasıl ekleneceğini anlatan pencere açılır. Paylaşım başka bir hatayla durursa da aynı yol.",
+      "changedFiles": [
+        "gonder-secim.js",
+        "km-kayitlar-render.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-23:01.1928",
       "timestamp": 1798401716344,

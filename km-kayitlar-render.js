@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.27.12.26-22:33.1927 */
+/* km-kayitlar-render.js — TKP.27.12.26-23:13.1929 */
 /*
   km-kayitlar-render.js
   ======================
@@ -406,11 +406,11 @@ function kmGonder(){
         var x = excelOlustur(); if(!x) return;
         var dizi = XLSX.write(x.wb, {bookType: "xlsx", type: "array"});
         GonderSecim.dosyaPaylas(new Blob([dizi], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), x.dosyaAdi,
-          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", mail ? konu : "", metin);
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", mail ? konu : "", metin, null, {kanal: secim.kanal});
       } else {
         if(typeof bilgiGoster === "function") bilgiGoster("⏳ Tablo görseli hazırlanıyor…");
         kmPngOlustur(function(b){
-          if(b) GonderSecim.dosyaPaylas(b, ad + ".png", "image/png", mail ? konu : "", metin);
+          if(b) GonderSecim.dosyaPaylas(b, ad + ".png", "image/png", mail ? konu : "", metin, null, {kanal: secim.kanal});
         });
       }
     }
