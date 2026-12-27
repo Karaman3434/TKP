@@ -1,4 +1,4 @@
-/* sesli-siparis.css — TKP.27.12.26-13:31.1919 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.css — TKP.27.12.26-16:27.1920 (YENİ DOSYA, 13.12.2026)
    SESLİ SİPARİŞ (Abdullah onayı — 5 ekranlı tasarım): Ana Sayfa tuşu, Sepet mikrofonu ve alt panel.
    Renkler programın ortak paletinden: lacivert degrade, #1257c7 çerçeve, kırmızı #e0262b. */
 
@@ -260,3 +260,20 @@ button.ss-c-kart{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .ss-c-kart-std .belge-urun-tablo{ margin:0 !important; }
 .ss-c-adet-et{ font-size:11.5px; font-weight:900; color:#55657e; letter-spacing:.3px; }
 .ss-c-gt{ margin:6px 8px 0; }
+/* 27.12.2026 (Abdullah): ADET · İSKONTO İşlem etiketlerinin altında, elle giriş kutuları */
+.ss-c-tip .ss-c-cip{ padding:9px 2px; }
+.ss-c-giris{ display:flex; flex-wrap:wrap; gap:6px; margin:0 12px; }
+.ss-c-gk{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:stretch; border:2px solid #1257c7; border-radius:12px; background:#fff; overflow:hidden; cursor:text; }
+.ss-c-gk small{ display:block; background:#e8f0fc; color:#0d2a55; font-size:10.5px; font-weight:900; letter-spacing:.3px; text-align:center; padding:3px 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ss-c-gk input{ width:100%; box-sizing:border-box; border:0; outline:0; background:transparent; font-family:inherit; font-size:20px; font-weight:900; color:#0d2a55; text-align:center; padding:6px 4px 7px; -webkit-appearance:none; appearance:none; }
+.ss-c-gk input::placeholder{ color:#b0bccb; }
+.ss-c-gk:focus-within{ box-shadow:0 0 0 3px rgba(18,87,199,.25); }
+.ss-c-gk--t{ border-color:#ff9800; }
+.ss-c-gk--t small{ background:#fff1dc; color:#9a5a00; }
+.ss-c-gk--isk{ border-color:#d62828; }
+.ss-c-gk--isk small{ background:#fde2e2; color:#b01c1c; }
+.ss-c-gk--isk input{ color:#c81e1e; }
+/* 27.12.2026 (Abdullah — seçenek A): her ürün kartının altında SEPETE EKLE; eklenince "SEPETTE · geri al" */
+.ss-c-ekle{ display:block; width:100%; margin:6px 0 0; border:0; border-radius:11px; background:#16a34a; box-shadow:0 0 0 1.5px #15803d; color:#fff; font-family:inherit; font-weight:900; font-size:15px; padding:10px 0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ss-c-ekle--ok{ background:#fff; color:#15803d; box-shadow:0 0 0 2px #16a34a; }
+.ss-c-yok--gt{ margin:6px 8px 0; }

@@ -1,4 +1,4 @@
-/* sesli-siparis.js — TKP.27.12.26-13:31.1919 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.js — TKP.27.12.26-16:27.1920 (YENİ DOSYA, 13.12.2026)
   ============================================================
   SESLİ SİPARİŞ — CANLI (14.12.2026, Abdullah: "arama motoru gibi, söyledikçe eşleşsin; 1-2 harfte öneri;
   karışık söyleyeyim, gerekli yerleri tahmin etsin, doldursun").
@@ -703,7 +703,11 @@ var SesliSiparis = (function(){
     document.getElementById("ssCMik").onclick = function(){ if(canliIstek) canliDurdur(); else { ta.blur(); canliDinle(); } };
     document.getElementById("ssCVazgec").onclick = kapat;
     document.getElementById("ssCGec").onclick = function(){ if(!this.disabled) canliOnizleme(); };
-    document.getElementById("ssCGovde").addEventListener("click", govdeTik);
+    var gv = document.getElementById("ssCGovde");
+    gv.addEventListener("click", govdeTik);
+    gv.addEventListener("focusin", girisOdak);
+    gv.addEventListener("input", girisYaz);
+    gv.addEventListener("keydown", function(ev){ if(ev.key === "Enter" && ev.target.getAttribute && ev.target.getAttribute("data-g")){ ev.preventDefault(); ev.target.blur(); } });
     hesapla();
     if(TanimaSinifi) canliDinle();
     else { C.hata = "Bu tarayıcıda ses tanıma yok — yazın ya da klavyedeki 🎤 ile söyleyin."; durumCiz(); }
@@ -869,10 +873,17 @@ var SesliSiparis = (function(){
     } else {
       h += '<div class="ss-c-kart ss-c-kart--bos"><div class="ss-c-ic"><b>Firma söylenmedi</b><small>Müşterisiz devam edilir (önizlemede seçilebilir)</small></div></div>';
     }
-    // İŞLEM · İSKONTO
-    h += '<div class="ss-c-et">İŞLEM · İSKONTO</div><div class="ss-c-tip">'
+    // İŞLEM — altında ADET · İSKONTO elle giriş kutuları (27.12.2026, Abdullah)
+    h += '<div class="ss-c-et">İŞLEM</div><div class="ss-c-tip">'
       + TIPLER.map(function(t){ return '<button type="button" class="ss-c-cip' + (b.tip === t ? ' ss-c-cip--on' : '') + '" data-e="tip" data-t="' + t + '">' + TIP_KISA[t] + '</button>'; }).join("")
-      + '<button type="button" class="ss-c-isk" data-e="isk">İSK %' + esc(sesSayi(b.iskonto)) + '</button></div>';
+      + '</div>';
+    h += '<div class="ss-c-et">' + (b.urunler.length ? 'ADET · İSKONTO' : 'İSKONTO') + '<span>dokunup yazın</span></div><div class="ss-c-giris">'
+      + b.urunler.map(function(k, i){
+          return '<label class="ss-c-gk' + (k.adetYok ? ' ss-c-gk--t' : '') + '"><small>' + (b.urunler.length > 1 ? (i + 1) + '. ADET' : 'ADET') + '</small>'
+            + '<input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" data-g="adet" data-i="' + i + '" value="' + esc(k.adetYok ? "" : sesSayi(k.adet)) + '" placeholder="' + esc(sesSayi(k.adet)) + '"></label>';
+        }).join("")
+      + '<label class="ss-c-gk ss-c-gk--isk"><small>İSK %</small><input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" data-g="isk" value="' + esc(sesSayi(b.iskonto || 0)) + '"></label>'
+      + '</div>';
     // ÖNERİLER (yazılan/söylenen son sözler için, 1-2 harften itibaren)
     if(b.oneri){
       var o = oneriBul(b.oneri);
@@ -886,7 +897,19 @@ var SesliSiparis = (function(){
       });
       C.oneriler = o;
     } else C.oneriler = null;
-    // ÜRÜNLER — standart ürün kartı (yanında duyulan söz, durum rozeti, ✕, adet −/+ ve alternatifler)
+    h += '<div id="ssCUrunler">' + urunlerHtml(b) + '</div>';
+    g.innerHTML = h;
+    var gec = document.getElementById("ssCGec");
+    gecGuncelle(b);
+  }
+  function gecGuncelle(b){
+    var gec = document.getElementById("ssCGec");
+    if(gec) gec.disabled = !b.urunler.some(function(k){ return k.onay; });
+  }
+
+  // ÜRÜNLER — standart ürün kartı (yanında duyulan söz, durum rozeti, ✕ ve alternatifler). Adet ve iskonto üstteki kutulardan.
+  function urunlerHtml(b){
+    var h = "";
     var toplam = 0, primTl = 0, kur = kurOku();
     if(b.urunler.length){
       tabloYukle();
@@ -896,8 +919,11 @@ var SesliSiparis = (function(){
         var su = {idx: k.u.idx, ad: bi.ad, berta: bi.berta || "", abas: bi.abas || "", listeFiyat: liste,
           dipFiyat: Math.round(liste * DIP_ORANI * 100) / 100, iskonto: b.iskonto || 0, adet: k.adet};
         var hs = satirHesapla(su, kur);
-        toplam += hs.toplamEuro;
-        if(hs.mudurPrim > 0) primTl += Math.round(hs.mudurPrimTL);
+        // 27.12.2026 (Abdullah — seçenek A): GENEL TOPLAM yalnız SEPETE EKLE ile onaylanan ürünlerden.
+        if(k.onay){
+          toplam += hs.toplamEuro;
+          if(hs.mudurPrim > 0) primTl += Math.round(hs.mudurPrimTL);
+        }
         var uyari = k.adetYok ? "ADET SÖYLENMEDİ" : (k.belirsiz ? "BİRDEN ÇOK UYUYOR" : "");
         var kart = (tabloHazir && typeof HareketTablo !== "undefined")
           ? '<div class="ss-c-kart-std">' + HareketTablo.urunTablosuHtml([su], function(u){ return satirHesapla(u, kur); }, "", false, false, kur) + '</div>'
@@ -907,19 +933,50 @@ var SesliSiparis = (function(){
           + '<span class="ss-c-rz' + (uyari ? ' ss-c-rz--t' : '') + '">' + (uyari || '✓ TAHMİN') + '</span>'
           + '<button type="button" class="ss-c-sil" data-e="urunSil" data-i="' + i + '" aria-label="Ürünü çıkar">✕</button></div>'
           + kart
-          + '<div class="ss-c-alt"><span class="ss-c-adet-et">ADET</span><div class="ss-c-adet' + (k.adetYok ? ' ss-c-adet--t' : '') + '"><button type="button" data-e="eksi" data-i="' + i + '" aria-label="Azalt">−</button><button type="button" class="ss-c-adet-n" data-e="adet" data-i="' + i + '">' + esc(sesSayi(k.adet)) + '</button><button type="button" data-e="arti" data-i="' + i + '" aria-label="Artır">+</button></div></div>'
+          + '<button type="button" class="ss-c-ekle' + (k.onay ? ' ss-c-ekle--ok' : '') + '" data-e="onay" data-i="' + i + '">' + (k.onay ? '✓ SEPETTE · geri al' : '✓ SEPETE EKLE') + '</button>'
           + (k.alt && k.alt.length ? '<div class="ss-c-cipler">' + k.alt.map(function(a, n){ return '<button type="button" class="ss-c-cip" data-e="urunAlt" data-i="' + i + '" data-n="' + n + '">' + esc(a.bilgi.ad) + '</button>'; }).join("") + '</div>' : '')
           + '</div>';
       });
-      h += (tabloHazir && typeof HareketTablo !== "undefined" && HareketTablo.genelToplamHtml)
+      var onayli = b.urunler.filter(function(k){ return k.onay; }).length;
+      if(!onayli) h += '<div class="ss-c-yok ss-c-yok--gt">Doğru ürünlerde <b>✓ SEPETE EKLE</b>’ye dokunun — genel toplam ve önizleme yalnız sepete eklenenlerle yapılır.</div>';
+      else h += (tabloHazir && typeof HareketTablo !== "undefined" && HareketTablo.genelToplamHtml)
         ? '<div class="ss-c-gt">' + HareketTablo.genelToplamHtml({genelToplam: toplam, kur: kur, primTl: primTl > 0 ? primTl : null}) + '</div>'
         : '<div class="ss-top ss-c-top"><small>GENEL TOPLAM</small><b>' + fmt(toplam) + ' EURO</b></div>';
     } else if(!b.oneri){
       h += '<div class="ss-c-et">ÜRÜNLER</div><div class="ss-c-yok">Örnek: “Hitit, 100 adet genel temizleyici, 60 adet W44T 500 ml, yüzde 50 iskonto, sipariş”</div>';
     }
-    g.innerHTML = h;
-    var gec = document.getElementById("ssCGec");
-    if(gec) gec.disabled = !b.urunler.length;
+    return h;
+  }
+
+  // ADET / İSK elle giriş: yazarken yalnız ürün kartları ve toplam yenilenir (kutu ve klavye yerinde kalır).
+  function girisOdak(ev){
+    var el = ev.target;
+    if(!el || !el.getAttribute || !el.getAttribute("data-g") || !C) return;
+    if(canliIstek) canliDurdur();
+    if(C.sonuc) sabitle();
+    try{ el.select(); }catch(e){}
+  }
+  function girisYaz(ev){
+    var el = ev.target;
+    if(!el || !el.getAttribute || !C) return;
+    var tur = el.getAttribute("data-g");
+    if(!tur) return;
+    if(C.sonuc) sabitle();
+    var n = parseFloat(String(el.value).replace(/\s/g, "").replace(",", "."));
+    if(tur === "isk"){
+      if(el.value.trim() === "") n = 0;
+      if(isNaN(n) || n < 0 || n > 100) return;
+      C.sabit.iskonto = n;
+    } else {
+      var k = C.sabit.urunler[+el.getAttribute("data-i")];
+      if(!k || isNaN(n) || n <= 0) return;
+      k.adet = n; k.adetYok = false;
+      var lab = el.closest ? el.closest(".ss-c-gk") : null;
+      if(lab) lab.classList.remove("ss-c-gk--t");
+    }
+    var b = birlesik(); C.son = b;
+    var u = document.getElementById("ssCUrunler");
+    if(u) u.innerHTML = urunlerHtml(b);
   }
 
   function govdeTik(ev){
@@ -944,6 +1001,7 @@ var SesliSiparis = (function(){
       if(v !== null){ var n = parseFloat(String(v).replace(",", ".")); if(!isNaN(n) && n >= 0 && n <= 100) C.sabit.iskonto = n; }
     }
     else if(e === "urunSil"){ C.sabit.urunler.splice(i, 1); }
+    else if(e === "onay" && k){ k.onay = !k.onay; }
     else if(e === "urunAlt" && k){ var n2 = +el.getAttribute("data-n"), yeniU = k.alt[n2]; k.alt = [k.u].concat(k.alt.filter(function(x){ return x !== yeniU; })); k.u = yeniU; k.belirsiz = false; }
     else if((e === "eksi" || e === "arti") && k){ k.adet = Math.max(1, (k.adet || 1) + (e === "arti" ? 1 : -1)); k.adetYok = false; }
     else if(e === "adet" && k){
@@ -957,11 +1015,12 @@ var SesliSiparis = (function(){
   var PLAN_KEY = "weiconv2_sesli_plan";
   function canliOnizleme(){
     var b = birlesik();
-    if(!b.urunler.length) return;
+    var secilen = b.urunler.filter(function(k){ return k.onay; });   // yalnız SEPETE EKLE ile onaylananlar
+    if(!secilen.length) return;
     canliDurdur();
     var musteri = b.firma ? b.firma.m : null;
     var plan = {musteri: musteri, firmaHazir: b.firmaKaynak === "secili", tip: b.tip, iskonto: b.iskonto || 0,
-      kalemler: b.urunler.map(function(k){ return {adet: k.adet, idx: k.u.idx, berta: k.u.bilgi.berta || "", abas: k.u.bilgi.abas || "", ad: k.u.bilgi.ad}; })};
+      kalemler: secilen.map(function(k){ return {adet: k.adet, idx: k.u.idx, berta: k.u.bilgi.berta || "", abas: k.u.bilgi.abas || "", ad: k.u.bilgi.ad}; })};
     if(typeof CartData !== "undefined" && document.getElementById("uaAramaBolumu")){ planUygula(plan); return; }
     try{ localStorage.setItem(PLAN_KEY, JSON.stringify(Object.assign({z: Date.now()}, plan))); }catch(e){}
     C.acik = false;
