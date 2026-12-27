@@ -1,4 +1,4 @@
-/* bolge.css — TKP.27.12.26-21:19.1924
+/* bolge.css — TKP.27.12.26-22:13.1925
    BÖLGELER (27.12.2026, ilk taslak): Ayarlar › Bölgeler penceresi + ortak "Bölge Seç" penceresi + cari kart bölge satırı. */
 .bl-oz{display:flex;gap:6px;margin:0 0 10px}
 .bl-oz div{flex:1;min-width:0;background:#F3F5F9;border-radius:11px;padding:7px 4px;text-align:center}
@@ -106,3 +106,28 @@ button.ck-bolge{cursor:pointer}
 .bg-g-m span{background:#e8f0fc;color:#0d2a55;border-radius:20px;padding:3px 9px;font-size:12.5px;font-weight:900}
 .bg-g-m em{flex-basis:100%;font-style:normal;font-size:11.5px;font-weight:700;color:#6b7684}
 .bg-daha{display:block;width:100%;margin:6px 0 0;border:0;background:#f3f5f9;border-radius:10px;padding:9px;font-family:inherit;font-weight:900;font-size:12.5px;color:#1257c7;cursor:pointer}
+
+/* GÜZERGAH BÖLGE SEÇİMİ (KM günlük, 27.12.2026): yazılmaz kutu + altında açılan kaydırılabilir liste */
+.bl-gz-kutu{cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#b7601f 50%),linear-gradient(135deg,#b7601f 50%,transparent 50%);
+  background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px !important;
+  text-overflow:ellipsis;caret-color:transparent}
+.bl-gz-kutu--acik{border-color:#1257c7 !important}
+.bl-gz-ac{border:2px solid #1257c7;border-radius:12px;background:#f7faff;padding:8px;margin:0 0 10px}
+.bl-gz-ust{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.bl-gz-ust b{flex:1;font-size:12px;font-weight:900;color:#073b70}
+.bl-gz-say{font-size:11.5px;font-weight:900;color:#16a34a}
+.bl-gz-ara{display:block;width:100%;box-sizing:border-box;border:2px solid #c9d6ea;border-radius:10px;padding:8px 10px;font-family:inherit;font-size:15px;margin:0 0 6px;background:#fff;color:#0d2a55}
+.bl-gz-l{max-height:236px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1.5px solid #E3E8EF;border-radius:10px;background:#fff}
+.bl-gz-s{display:flex;align-items:center;gap:9px;width:100%;border:0;border-bottom:1px solid #eef1f5;background:#fff;padding:10px;font-family:inherit;font-size:14.5px;font-weight:900;color:#0d2a55;text-align:left;cursor:pointer}
+.bl-gz-s:last-child{border-bottom:0}
+.bl-gz-s i{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #9aa6b5;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;color:#fff}
+.bl-gz-s span{flex:1;min-width:0}
+.bl-gz-s--on{background:#e8f7ee;color:#15803d}
+.bl-gz-s--on i{background:#16a34a;border-color:#16a34a}
+
+/* ELLE BÖLGE EKLE kutusu (Bölgeler penceresi, 27.12.2026) */
+.bl-elle{border:2px solid #16a34a;border-radius:12px;padding:9px;margin:0 0 8px;background:#f2fbf5}
+.bl-elle-b{font-size:12px;font-weight:900;color:#0e6b34;margin:0 0 6px;letter-spacing:.3px}
+.bl-elle input{display:block;width:100%;box-sizing:border-box;border:2px solid #b9e2c7;border-radius:10px;padding:9px 10px;font-family:inherit;font-size:15px;margin:0 0 6px;background:#fff;color:#0d2a55}
+.bl-elle .bl-iki input{flex:1;min-width:0}
+.bl-elle-tus{display:block;width:100%;padding:11px 8px;font-size:14.5px}
