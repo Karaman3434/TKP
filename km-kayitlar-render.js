@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.28.12.26-00:18.1932 */
+/* km-kayitlar-render.js — TKP.28.12.26-00:24.1933 */
 /*
   km-kayitlar-render.js
   ======================
@@ -289,8 +289,10 @@ function excelOlustur(imzali){
     var BILGI_HIZA = {1:"right", 2:"left", 3:"center", 4:"right", 5:"center", 6:"center", 7:"left", 8:"center"};
     for(var ic=SUTUN_ILK; ic<=SUTUN_SON; ic++){
       hucreAyarla(R_BILGI, ic, {
-        fill: {patternType:"solid", fgColor:{rgb:"EAF2FC"}, bgColor:{rgb:"EAF2FC"}},
-        font: {bold:true, sz:14, color:{rgb:"003A70"}},
+        // 27.12.2026 (Abdullah: "Excel tablosunun bilgi satırı da lacivert olsun"): ekrandaki/PNG'deki şeritle aynı lacivert,
+        // değerler beyaz; AD SOYAD / DÖNEM / PLAKA etiketleri daha küçük ve açık mavi.
+        fill: {patternType:"solid", fgColor:{rgb:"073B70"}, bgColor:{rgb:"073B70"}},
+        font: (ic === 1 || ic === 4 || ic === 6) ? {bold:true, sz:10, color:{rgb:"CFE0FF"}} : {bold:true, sz:14, color:{rgb:"FFFFFF"}},
         alignment: {horizontal:BILGI_HIZA[ic], vertical:"center"},
         border: {
           top:KENAR_ORTA, bottom:KENAR_ORTA,

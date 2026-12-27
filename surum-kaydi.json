@@ -3,23 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-00:18.1932",
-    "timestamp": 1798406317930,
-    "dateTime": "28.12.2026 00:18",
-    "title": "KM: imzalı PNG / Excel gönderimi",
-    "summary": "KM BİLGİLERİ'nde imza yükleme (beyaz zemin silinir, otomatik düzleştirme, açı ve büyüklük ayarı, önizleme). Gönder penceresinde '✍️ İmzamı ekle': imza PNG ve Excel'de İMZA çizgisinin üstüne oturur, büyükse son satırların üzerine taşar. İmza yalnız veritabanında (kmTakipAyarlari/imza) durur.",
+    "id": "TKP.28.12.26-00:24.1933",
+    "timestamp": 1798406691561,
+    "dateTime": "28.12.2026 00:24",
+    "title": "KM Excel: lacivert bilgi satırı",
+    "summary": "Excel'deki AD SOYAD · DÖNEM · PLAKA bilgi satırı ekrandaki/PNG'deki şeritle aynı lacivert; değerler beyaz, etiketler küçük açık mavi.",
     "changedFiles": [
-      "gonder-secim.js",
-      "km-data.js",
       "km-kayitlar-render.js",
-      "km-style.css",
       "surum-kaydi.json"
     ],
-    "version": "TKP.28.12.26-00:18.1932",
-    "date": "28.12.2026 00:18",
+    "version": "TKP.28.12.26-00:24.1933",
+    "date": "28.12.2026 00:24",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-00:24.1933",
+      "timestamp": 1798406691561,
+      "dateTime": "28.12.2026 00:24",
+      "title": "KM Excel: lacivert bilgi satırı",
+      "summary": "Excel'deki AD SOYAD · DÖNEM · PLAKA bilgi satırı ekrandaki/PNG'deki şeritle aynı lacivert; değerler beyaz, etiketler küçük açık mavi.",
+      "changedFiles": [
+        "km-kayitlar-render.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.28.12.26-00:18.1932",
       "timestamp": 1798406317930,
