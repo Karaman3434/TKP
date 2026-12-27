@@ -3,21 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-16:27.1920",
-    "timestamp": 1798378052803,
-    "dateTime": "27.12.2026 16:27",
-    "title": "Sesli Sipariş: ürün başına SEPETE EKLE, elle adet ve iskonto",
-    "summary": "Adet ve iskonto İşlem etiketlerinin altındaki kutulara elle yazılır. Her ürün kartının altında SEPETE EKLE / SEPETTE · geri al tuşu var; genel toplam, prim ve önizleme yalnız sepete eklenen ürünlerle yapılır.",
+    "id": "TKP.27.12.26-16:52.1921",
+    "timestamp": 1798379553801,
+    "dateTime": "27.12.2026 16:52",
+    "title": "Sesli Sipariş: Sepete Geç, önizleme standart rotada",
+    "summary": "İşlem türü etiketleri sesli pencereden kaldırıldı. \"Sepete Geç\" onaylanan ürünleri sepete işler ve standart Sepet sayfasını (tam ürün bilgisi tablosu) açar; önizleme, işlem türü ve gönderim standart rotayla Sepet'ten yürür, kendiliğinden önizleme/kayıt açılmaz.",
     "changedFiles": [
-      "sesli-siparis.css",
       "sesli-siparis.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-16:27.1920",
-    "date": "27.12.2026 16:27",
+    "version": "TKP.27.12.26-16:52.1921",
+    "date": "27.12.2026 16:52",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-16:52.1921",
+      "timestamp": 1798379553801,
+      "dateTime": "27.12.2026 16:52",
+      "title": "Sesli Sipariş: Sepete Geç, önizleme standart rotada",
+      "summary": "İşlem türü etiketleri sesli pencereden kaldırıldı. \"Sepete Geç\" onaylanan ürünleri sepete işler ve standart Sepet sayfasını (tam ürün bilgisi tablosu) açar; önizleme, işlem türü ve gönderim standart rotayla Sepet'ten yürür, kendiliğinden önizleme/kayıt açılmaz.",
+      "changedFiles": [
+        "sesli-siparis.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-16:27.1920",
       "timestamp": 1798378052803,
