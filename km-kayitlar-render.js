@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.12.12.26-20:47.1852 */
+/* km-kayitlar-render.js — TKP.27.12.26-22:33.1927 */
 /*
   km-kayitlar-render.js
   ======================
@@ -182,17 +182,22 @@ function bilgiSeridiniGuncelle(goruntulenenAy){
 // KURALI: bu renk/kenar değerleri km-style.css'teki .km-bilgi-serit /
 // .km-veri-tablo / .km-toplamlar-serit ile AYNI tutulmalı — biri
 // değişince diğeri de burada güncellenmeli.
+// 27.12.2026: Excel dosyası artık excelOlustur() ile hazırlanır; İndir (excelAktar) ve Gönder (kmGonder) aynısını kullanır.
 function excelAktar(){
+  var x = excelOlustur();
+  if(x) XLSX.writeFile(x.wb, x.dosyaAdi);
+}
+function excelOlustur(){
   try{
     if(typeof XLSX === "undefined"){
       hataGoster("Excel kütüphanesi yüklenemedi, internet bağlantınızı kontrol edin.");
-      return;
+      return null;
     }
     var goruntulenenAy2 = seciliYilAy || (function(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2); })();
     var kayitlar = KmData.ayinKayitlari(goruntulenenAy2); // eski tarih üstte, yeni altta
     if(kayitlar.length === 0){
       alert("Bu ayda hiç kayıt yok, aktarılacak veri bulunamadı.");
-      return;
+      return null;
     }
     var kayaliAyarlar = kmAyarlarOnbellek || {};
     var adSoyad = kayaliAyarlar.adSoyad || "";
@@ -333,8 +338,83 @@ function excelAktar(){
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "KM Takip");
     var dosyaAdi = ((plaka||"KM").replace(/\s/g,"_"))+"_"+donemEtiket.replace(/\s/g,"_")+".xlsx";
-    XLSX.writeFile(wb, dosyaAdi);
-  }catch(e){ hataGoster("Excel oluşturulamadı: " + e.message); }
+    return {wb: wb, dosyaAdi: dosyaAdi, donem: donemEtiket, plaka: plaka, isKm: toplamIsXl, ozelKm: toplamOzelXl};
+  }catch(e){ hataGoster("Excel oluşturulamadı: " + e.message); return null; }
+}
+
+// ============================================================
+// GÖNDER (27.12.2026, Abdullah: "Excel olarak indirebildiğim gibi Excel ya da PNG, WhatsApp ya da Mail ile
+// gönderebileceğim bir gönder tuşu ve dosya türü seçebileceğim bir sistem"). Ortak Gönder penceresi (gonder-secim.js):
+//   1 · NE GÖNDERİLSİN?  📊 Excel (.xlsx — İndir'deki dosyanın aynısı) · 🖼️ PNG Görsel (ekrandaki tablo)
+//   2 · NEREDEN?         💬 WhatsApp · ✉️ Mail
+// Dosya telefonun paylaş ekranıyla gider; Mail'de konu ve kısa mesaj dolu gelir.
+// ============================================================
+function kmPngOlustur(bitti){
+  html2canvasYukle(function(){
+    if(typeof html2canvas === "undefined"){ hataGoster("Görsel aracı yüklenemedi, internet bağlantınızı kontrol edin."); bitti(null); return; }
+    // Ekrandaki bilgi şeridi + tablo + toplamlar, tam genişlikte (yatay kaydırma olmadan) ekran dışında kopyalanır.
+    var kap = document.createElement("div");
+    kap.style.cssText = "position:fixed;left:-12000px;top:0;width:820px;background:#fff;padding:14px;box-sizing:border-box;";
+    ["kmBilgiSerit"].forEach(function(id){ kap.appendChild(document.getElementById(id).cloneNode(true)); });
+    var tk = document.querySelector(".data-table-container").cloneNode(true);
+    tk.style.overflow = "visible"; tk.style.maxHeight = "none";
+    kap.appendChild(tk);
+    kap.appendChild(document.querySelector(".km-toplamlar-serit").cloneNode(true));
+    Array.prototype.forEach.call(kap.querySelectorAll("[contenteditable]"), function(e){ e.removeAttribute("contenteditable"); });
+    Array.prototype.forEach.call(kap.querySelectorAll("[id]"), function(e){ e.removeAttribute("id"); });
+    // html2canvas büyük harfe çevirirken Türkçe "i"yi "I" yapıyor (TARIH, BITIŞ) → başlıklar Türkçe kuralla önceden çevrilir.
+    Array.prototype.forEach.call(kap.querySelectorAll("th, .km-bilgi-etiket"), function(e){
+      e.textContent = e.textContent.toLocaleUpperCase("tr-TR"); e.style.setProperty("text-transform", "none", "important");
+    });
+    document.body.appendChild(kap);
+    html2canvas(kap, {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false}).then(function(c){
+      kap.parentNode.removeChild(kap);
+      c.toBlob(function(b){ bitti(b); }, "image/png");
+    }).catch(function(e){
+      if(kap.parentNode) kap.parentNode.removeChild(kap);
+      hataGoster("Görsel oluşturulamadı: " + (e && e.message ? e.message : e)); bitti(null);
+    });
+  });
+}
+function kmGonder(){
+  if(typeof GonderSecim === "undefined"){ hataGoster("Gönder penceresi yüklenemedi."); return; }
+  var ayK = seciliYilAy || (function(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2); })();
+  if(!KmData.ayinKayitlari(ayK).length){ alert("Bu ayda hiç kayıt yok, gönderilecek veri bulunamadı."); return; }
+  GonderSecim.ac({
+    kopyalaYok: true,
+    sonAnahtar: "weiconv2_km_gonder_son_belge",
+    belgeler: [
+      {k: "excel", ikon: "📊", ad: "Excel", alt: ".xlsx dosyası"},
+      {k: "png", izin: "pngGonder", ikon: "🖼️", ad: "PNG Görsel", alt: "tablonun resmi"}
+    ],
+    notlar: {
+      "": "Dosya türünü seç, sonra WhatsApp ya da Mail'e dokun.",
+      excel: "Excel'e Aktar'daki dosyanın aynısı, telefonun paylaş ekranıyla gönderilir.",
+      png: "Ekrandaki tablonun resmi (bilgi şeridi + kayıtlar + toplamlar), paylaş ekranıyla gönderilir."
+    },
+    uygula: function(secim){
+      var ay = kmAyarlarOnbellek || {}, donem = KmData.ayAdiUret(ayK), plaka = ay.plaka || "";
+      var mail = secim.kanal === "mail";
+      var konu = "KM Takip — " + donem + (plaka ? " — " + plaka : "");
+      var isT = 0, ozT = 0;
+      KmData.ayinKayitlari(ayK).forEach(function(k){
+        if(k.km != null && k.bitisKm != null){ var f = k.bitisKm - k.km; if(k.kmKategori === "ozel") ozT += f; else isT += f; }
+      });
+      var metin = mail ? (donem + " KM kayıtları ektedir.\nİş KM: " + isT + " · Özel KM: " + ozT + (ay.adSoyad ? "\n\n" + ay.adSoyad : "")) : "";
+      var ad = ((plaka || "KM").replace(/\s/g, "_")) + "_" + donem.replace(/\s/g, "_");
+      if(secim.belge === "excel"){
+        var x = excelOlustur(); if(!x) return;
+        var dizi = XLSX.write(x.wb, {bookType: "xlsx", type: "array"});
+        GonderSecim.dosyaPaylas(new Blob([dizi], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), x.dosyaAdi,
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", mail ? konu : "", metin);
+      } else {
+        if(typeof bilgiGoster === "function") bilgiGoster("⏳ Tablo görseli hazırlanıyor…");
+        kmPngOlustur(function(b){
+          if(b) GonderSecim.dosyaPaylas(b, ad + ".png", "image/png", mail ? konu : "", metin);
+        });
+      }
+    }
+  });
 }
 
 window.addEventListener("error", function(ev){
@@ -346,6 +426,7 @@ document.addEventListener("DOMContentLoaded", function(){
   var btnMenuEl = document.getElementById("btnMenu");
   if(btnMenuEl) btnMenuEl.onclick = function(){ window.location.href = "menu.html"; };
   document.getElementById("btnExcel").onclick = excelAktar;
+  document.getElementById("btnKmGonder").onclick = kmGonder;
   document.getElementById("btnKmTabloKaydet").onclick = function(){
     // Tablodaki hücreler zaten yazarken (blur olunca) otomatik kaydediyor —
     // bu tuş, o an düzenlemede olan (henüz blur olmamış) bir hücre varsa

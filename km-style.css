@@ -1,4 +1,4 @@
-/* km-style.css — TKP.12.12.26-21:03.1853 */
+/* km-style.css — TKP.27.12.26-22:33.1927 */
 /* km-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -637,3 +637,21 @@ a.km-toplam-kutu--git:active { opacity: .7; }
   background: #e3e8ef !important; box-sizing: border-box;
 }
 
+/* GÖNDER tuşu (27.12.2026, Abdullah): Excel / PNG → WhatsApp / Mail */
+.km-gonder-buton {
+  background: #1257c7;
+  color: #fff;
+  border: 1px solid #0d3f94;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (max-width: 400px){
+  .km-tablo-baslik-butonlar { gap: 4px; }
+  .km-tablo-baslik-butonlar button { padding: 6px 7px; font-size: 11.5px; }
+  .km-tablo-baslik { font-size: 13px; }
+}
+.km-tablo-baslik-butonlar button { white-space: nowrap; }
+.km-tablo-baslik-satir { gap: 6px; }
