@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.27.12.26-23:40.1931 */
+/* km-kayitlar-render.js — TKP.28.12.26-00:18.1932 */
 /*
   km-kayitlar-render.js
   ======================
@@ -188,7 +188,7 @@ function excelAktar(){
   var x = excelOlustur();
   if(x) XLSX.writeFile(x.wb, x.dosyaAdi);
 }
-function excelOlustur(){
+function excelOlustur(imzali){
   try{
     if(typeof XLSX === "undefined"){
       hataGoster("Excel kütüphanesi yüklenemedi, internet bağlantınızı kontrol edin.");
@@ -261,6 +261,13 @@ function excelOlustur(){
     satirYukseklikleri[R_BASLIK] = {hpt:27};
     for(var ry=0; ry<n; ry++){ satirYukseklikleri[R_VERI0+ry] = {hpt:32}; }
     satirYukseklikleri[R_TOPLAM] = {hpt:19.5};
+    // İMZA (Gönder › İmzamı ekle): TOPLAMLAR'ın 2 satır altında, sağda (G:I) çizgi + "İMZA"; imza resmi (excelImzaEkle)
+    // bu çizginin üstüne oturur ve büyüklüğüne göre yukarıdaki satırların üzerine taşabilir (Abdullah, 27.12.2026).
+    var R_IMZA = R_TOPLAM + 2;
+    if(imzali){
+      ws[XLSX.utils.encode_cell({r:R_IMZA, c:6})] = {t:"s", v:"İMZA"};
+      satirYukseklikleri[R_IMZA] = {hpt:18};
+    }
     ws["!rows"] = satirYukseklikleri;
 
     ws["!merges"] = [
@@ -336,10 +343,19 @@ function excelOlustur(){
     hucreAyarla(R_TOPLAM, 7, { font:{bold:true, sz:14, color:{rgb:"FF0000"}}, alignment:{horizontal:"center"}, border:{bottom:KENAR_ORTA} });
     hucreAyarla(R_TOPLAM, 8, { font:{bold:true, sz:14, color:{rgb:"FF0000"}}, alignment:{horizontal:"center"}, border:{bottom:KENAR_ORTA, right:KENAR_ORTA} });
 
+    if(imzali){
+      ws["!merges"].push({s:{r:R_IMZA,c:6}, e:{r:R_IMZA,c:8}});
+      hucreAyarla(R_IMZA, 6, { font:{bold:true, sz:10, color:{rgb:"5A6676"}}, alignment:{horizontal:"center"}, border:{top:{style:"thin", color:{rgb:"333333"}}} });
+      [7, 8].forEach(function(c){ hucreAyarla(R_IMZA, c, { border:{top:{style:"thin", color:{rgb:"333333"}}} }); });
+      var ref = XLSX.utils.decode_range(ws["!ref"]); if(ref.e.r < R_IMZA){ ref.e.r = R_IMZA; ws["!ref"] = XLSX.utils.encode_range(ref); }
+    }
+    // İmza resmini konumlamak için satır yükseklikleri ve sütun genişlikleri (px).
+    var satirPx = [], sutunPx = ws["!cols"].map(function(c){ return Math.round(c.wch * 7 + 5); });
+    for(var sp = 0; sp <= R_IMZA; sp++) satirPx[sp] = Math.round(((satirYukseklikleri[sp] && satirYukseklikleri[sp].hpt) || 15) * 96 / 72);
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "KM Takip");
     var dosyaAdi = ((plaka||"KM").replace(/\s/g,"_"))+"_"+donemEtiket.replace(/\s/g,"_")+".xlsx";
-    return {wb: wb, dosyaAdi: dosyaAdi, donem: donemEtiket, plaka: plaka, isKm: toplamIsXl, ozelKm: toplamOzelXl};
+    return {wb: wb, dosyaAdi: dosyaAdi, donem: donemEtiket, plaka: plaka, isKm: toplamIsXl, ozelKm: toplamOzelXl, imza: imzali ? {satir: R_IMZA, satirPx: satirPx, sutunPx: sutunPx} : null};
   }catch(e){ hataGoster("Excel oluşturulamadı: " + e.message); return null; }
 }
 
@@ -350,7 +366,12 @@ function excelOlustur(){
 //   2 · NEREDEN?         💬 WhatsApp · ✉️ Mail
 // Dosya telefonun paylaş ekranıyla gider; Mail'de konu ve kısa mesaj dolu gelir.
 // ============================================================
-function kmPngOlustur(bitti){
+function kmPngOlustur(bitti, imzali){
+  var ay0 = kmAyarlarOnbellek || {};
+  if(imzali && ay0.imza && !kmPngOlustur._imza){
+    imzaCevir(ay0.imza, ay0.imzaAci, function(u, w, h){ kmPngOlustur._imza = {u: u, w: w, h: h}; kmPngOlustur(function(b){ kmPngOlustur._imza = null; bitti(b); }, true); });
+    return;
+  }
   html2canvasYukle(function(){
     if(typeof html2canvas === "undefined"){ hataGoster("Görsel aracı yüklenemedi, internet bağlantınızı kontrol edin."); bitti(null); return; }
     // Ekrandaki bilgi şeridi + tablo + toplamlar, tam genişlikte (yatay kaydırma olmadan) ekran dışında kopyalanır.
@@ -361,6 +382,7 @@ function kmPngOlustur(bitti){
     tk.style.overflow = "visible"; tk.style.maxHeight = "none";
     kap.appendChild(tk);
     kap.appendChild(document.querySelector(".km-toplamlar-serit").cloneNode(true));
+    if(imzali && kmPngOlustur._imza) kap.appendChild(imzaBloguOlustur(kmPngOlustur._imza.u, ay0, kmPngOlustur._imza.w, kmPngOlustur._imza.h));
     Array.prototype.forEach.call(kap.querySelectorAll("[contenteditable]"), function(e){ e.removeAttribute("contenteditable"); });
     Array.prototype.forEach.call(kap.querySelectorAll(".km-bilgi-ed"), function(e){ e.parentNode.removeChild(e); });   // ✎ görselde yok
     Array.prototype.forEach.call(kap.querySelectorAll("[id]"), function(e){ e.removeAttribute("id"); });
@@ -378,6 +400,145 @@ function kmPngOlustur(bitti){
     });
   });
 }
+// ============================================================
+// İMZA (27.12.2026, Abdullah: "Belgeleri İstanbul merkeze göndermem gerekiyor, ıslak imzalı olmalı …
+// istediğim zaman Gönder tuşundan sonra Excel sayfasına veya PNG görsele imzamı eklemeliyim").
+// İmza fotoğrafı telefonda işlenir: beyaz/açık zemin şeffaf olur, imzanın çevresi kırpılır, en fazla 600 px.
+// Kayıt yeri yalnız veritabanı (kmTakipAyarlari/imza) — depo herkese açık, imza dosyası depoya konmaz.
+// ============================================================
+// Kayıtlı alanlar: imza (zemini silinmiş, döndürülmemiş PNG), imzaAci (derece, + saat yönünün tersi), imzaBoyut (%, 50–250).
+var IMZA_TABAN_PX = 130;   // %100'de, 820 px genişlikteki görselde imzanın yüksekliği
+function imzaHazirla(dosya, bitti){
+  var url = URL.createObjectURL(dosya), img = new Image();
+  img.onload = function(){
+    URL.revokeObjectURL(url);
+    try{
+      var o = Math.min(1, 1400 / Math.max(img.width, img.height));
+      var w = Math.max(1, Math.round(img.width * o)), h = Math.max(1, Math.round(img.height * o));
+      var c = document.createElement("canvas"); c.width = w; c.height = h;
+      var x = c.getContext("2d"); x.drawImage(img, 0, 0, w, h);
+      var v = x.getImageData(0, 0, w, h), p = v.data;
+      var minX = w, minY = h, maxX = -1, maxY = -1, sn = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+      for(var i = 0; i < p.length; i += 4){
+        var L = 0.299 * p[i] + 0.587 * p[i+1] + 0.114 * p[i+2];
+        var a = L >= 215 ? 0 : (L <= 140 ? 255 : Math.round((215 - L) / 75 * 255));
+        p[i+3] = Math.min(p[i+3], a);
+        if(p[i+3] > 40){
+          var n = i / 4, px = n % w, py = (n - px) / w;
+          if(px < minX) minX = px; if(px > maxX) maxX = px; if(py < minY) minY = py; if(py > maxY) maxY = py;
+          sn++; sx += px; sy += py; sxx += px * px; syy += py * py; sxy += px * py;
+        }
+      }
+      if(maxX < 0){ bitti(null); return; }
+      // Otomatik düzeltme: imzanın ana ekseni (mürekkep noktalarının yönü) yatay olacak açı.
+      var mx = sx / sn, my = sy / sn, cxx = sxx / sn - mx * mx, cyy = syy / sn - my * my, cxy = sxy / sn - mx * my;
+      var aci = Math.round(0.5 * Math.atan2(2 * cxy, cxx - cyy) * 180 / Math.PI);
+      x.putImageData(v, 0, 0);
+      var pay = 6; minX = Math.max(0, minX - pay); minY = Math.max(0, minY - pay); maxX = Math.min(w - 1, maxX + pay); maxY = Math.min(h - 1, maxY + pay);
+      var kw = maxX - minX + 1, kh = maxY - minY + 1, k = Math.min(1, 600 / Math.max(kw, kh));
+      var c2 = document.createElement("canvas"); c2.width = Math.round(kw * k); c2.height = Math.round(kh * k);
+      c2.getContext("2d").drawImage(c, minX, minY, kw, kh, 0, 0, c2.width, c2.height);
+      bitti(c2.toDataURL("image/png"), aci);
+    }catch(e){ bitti(null); }
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); bitti(null); };
+  img.src = url;
+}
+// Kayıtlı imzayı verilen açıyla döndürür, boş kenarları kırpar → PNG data URL (aynı imza+açı için önbellekten).
+var imzaCevirOnbellek = {};
+function imzaCevir(dataUrl, aci, bitti){
+  aci = Math.round(aci || 0);
+  var anahtar = aci + "|" + dataUrl.length + "|" + dataUrl.slice(-40);
+  var ob = imzaCevirOnbellek[anahtar]; if(ob){ bitti(ob.u, ob.w, ob.h); return; }
+  var img = new Image();
+  img.onload = function(){
+    var r = -aci * Math.PI / 180, cs = Math.abs(Math.cos(r)), sn = Math.abs(Math.sin(r));
+    var W = Math.ceil(img.width * cs + img.height * sn), H = Math.ceil(img.width * sn + img.height * cs);
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d"); x.translate(W / 2, H / 2); x.rotate(r); x.drawImage(img, -img.width / 2, -img.height / 2);
+    var p = x.getImageData(0, 0, W, H).data, minX = W, minY = H, maxX = -1, maxY = -1;
+    for(var i = 3; i < p.length; i += 4){ if(p[i] > 30){ var n = (i - 3) / 4, px = n % W, py = (n - px) / W; if(px < minX) minX = px; if(px > maxX) maxX = px; if(py < minY) minY = py; if(py > maxY) maxY = py; } }
+    if(maxX < 0){ bitti(dataUrl, img.width, img.height); return; }
+    var c2 = document.createElement("canvas"); c2.width = maxX - minX + 1; c2.height = maxY - minY + 1;
+    c2.getContext("2d").drawImage(c, minX, minY, c2.width, c2.height, 0, 0, c2.width, c2.height);
+    var u = c2.toDataURL("image/png"); imzaCevirOnbellek[anahtar] = {u: u, w: c2.width, h: c2.height}; bitti(u, c2.width, c2.height);
+  };
+  img.onerror = function(){ bitti(dataUrl, 1, 1); };
+  img.src = dataUrl;
+}
+function imzaBoyu(ay){ var b = Number(ay && ay.imzaBoyut) || 100; return Math.round(IMZA_TABAN_PX * Math.max(50, Math.min(250, b)) / 100); }
+// PNG görselin altına: sağda çizgi + "İMZA"; imza çizginin üstüne oturur, büyükse tablonun son satırlarının üzerine taşar.
+function imzaBloguOlustur(url, ay, w, h){
+  // İmza, İMZA çizgisinin ortasına hizalanır; genişse sağ kenardan taşmasın diye sola kayar (görsel 820 px, çizgi ortası sağdan 145 px).
+  var yuk = imzaBoyu(ay), gen = Math.round(yuk * (w || 1) / (h || 1)), sag = Math.max(4, Math.round(145 - gen / 2));
+  var b = document.createElement("div"); b.className = "km-imza-blok";
+  b.innerHTML = "<div class='km-imza-et'>İMZA</div><img class='km-imza-img' alt='' src='" + url + "' style='height:" + yuk + "px;width:" + gen + "px;right:" + sag + "px'>";
+  return b;
+}
+// Excel'e imza resmi: xlsx-js-style resim yazamadığı için hazır .xlsx (zip) dosyasına çizim katmanı eklenir.
+var jszipYukleniyor = false, jszipBekleyen = [];
+function jszipYukle(hazir){
+  if(typeof JSZip !== "undefined"){ hazir(); return; }
+  jszipBekleyen.push(hazir); if(jszipYukleniyor) return; jszipYukleniyor = true;
+  var s = document.createElement("script"); s.crossOrigin = "anonymous";
+  s.src = "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
+  s.onload = s.onerror = function(){ jszipYukleniyor = false; var l = jszipBekleyen; jszipBekleyen = []; l.forEach(function(f){ f(); }); };
+  document.head.appendChild(s);
+}
+function excelImzaEkle(dizi, ay, yer, bitti){
+  jszipYukle(function(){
+    if(typeof JSZip === "undefined"){ hataGoster("İmza eklenemedi: kütüphane yüklenemedi, internet bağlantınızı kontrol edin."); bitti(null); return; }
+    imzaCevir(ay.imza, ay.imzaAci, function(imzaUrl){
+    var img = new Image();
+    img.onload = function(){
+      // Excel'deki tablo ≈ 760 px (PNG 820 px) → aynı oranda. İmza "İMZA" çizgisine oturur (5 px taşar), G:I ortasına hizalanır.
+      var EMU = 9525, ph = Math.round(imzaBoyu(ay) * 0.93), pw = Math.round(img.width * ph / img.height);
+      var sp = yer.sutunPx, rp = yer.satirPx, i;
+      var gx = 0; for(i = 0; i < 6; i++) gx += sp[i];
+      var tum = 0; for(i = 0; i < sp.length; i++) tum += sp[i];
+      var orta = gx + (sp[6] + sp[7] + sp[8]) / 2, sol = Math.max(0, Math.min(Math.round(orta - pw / 2), tum - pw - 4));   // I sütununun sağından taşmasın
+      var ust = 0; for(i = 0; i < yer.satir; i++) ust += rp[i];
+      ust = Math.max(0, ust + 5 - ph);
+      var col = 0; while(col < sp.length - 1 && sol >= sp[col]){ sol -= sp[col]; col++; }
+      var row = 0; while(row < yer.satir && ust >= rp[row]){ ust -= rp[row]; row++; }
+      var b64 = imzaUrl.split(",")[1];
+      var satir = row, solPay = sol, ustPay = ust;
+      JSZip.loadAsync(dizi).then(function(z){
+        var sayfa = "xl/worksheets/sheet1.xml", rels = "xl/worksheets/_rels/sheet1.xml.rels";
+        return Promise.all([z.file(sayfa).async("string"), z.file(rels) ? z.file(rels).async("string") : Promise.resolve(null), z.file("[Content_Types].xml").async("string")]).then(function(r){
+          var xml = r[0], rx = r[1], ct = r[2];
+          z.file("xl/media/kmimza.png", b64, {base64: true});
+          z.file("xl/drawings/drawing1.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            + '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+            + '<xdr:oneCellAnchor><xdr:from><xdr:col>' + col + '</xdr:col><xdr:colOff>' + (solPay * EMU) + '</xdr:colOff><xdr:row>' + satir + '</xdr:row><xdr:rowOff>' + (ustPay * EMU) + '</xdr:rowOff></xdr:from>'
+            + '<xdr:ext cx="' + (pw * EMU) + '" cy="' + (ph * EMU) + '"/>'
+            + '<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="İmza"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>'
+            + '<xdr:blipFill><a:blip r:embed="rIdImza1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>'
+            + '<xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + (pw * EMU) + '" cy="' + (ph * EMU) + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic>'
+            + '<xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>');
+          z.file("xl/drawings/_rels/drawing1.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdImza1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/kmimza.png"/></Relationships>');
+          var rel = '<Relationship Id="rIdImzaCizim" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/>';
+          z.file(rels, rx ? rx.replace("</Relationships>", rel + "</Relationships>")
+            : '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + rel + '</Relationships>');
+          if(xml.indexOf('xmlns:r=') === -1) xml = xml.replace("<worksheet ", '<worksheet xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ');
+          var cizim = '<drawing r:id="rIdImzaCizim"/>';
+          var sonra = xml.search(/<(legacyDrawing|legacyDrawingHF|picture|oleObjects|controls|webPublishItems|tableParts|extLst)[\s>\/]/);
+          xml = sonra === -1 ? xml.replace("</worksheet>", cizim + "</worksheet>") : xml.slice(0, sonra) + cizim + xml.slice(sonra);
+          z.file(sayfa, xml);
+          if(!/Extension="png"/i.test(ct)) ct = ct.replace("<Default ", '<Default Extension="png" ContentType="image/png"/><Default ');
+          ct = ct.replace("</Types>", '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>');
+          z.file("[Content_Types].xml", ct);
+          return z.generateAsync({type: "uint8array", compression: "DEFLATE"});
+        });
+      }).then(function(d){ bitti(d); }).catch(function(e){ hataGoster("İmza eklenemedi: " + (e && e.message ? e.message : e)); bitti(null); });
+    };
+    img.onerror = function(){ hataGoster("İmza resmi okunamadı."); bitti(null); };
+    img.src = imzaUrl;
+    });
+  });
+}
+
 // KM BİLGİLERİ (27.12.2026, Abdullah: "kullanıcı ve plaka değiştirilebilir olmalı"): Ad Soyad / Plaka düzenleme penceresi.
 // Kayıt: kmTakipAyarlari (tüm aylar için tek değer) — tablo, Excel, PNG ve Mail mesajı bunu kullanır.
 function kmBilgiDuzenle(){
@@ -388,24 +549,75 @@ function kmBilgiDuzenle(){
     + "<div class='km-dz-bas'><span>✎ KM BİLGİLERİ</span><button type='button' class='km-dz-x' data-dz-kapat aria-label='Kapat'>✕</button></div>"
     + "<label class='km-dz-et' for='kmDzAd'>AD SOYAD</label><input id='kmDzAd' class='km-dz-in' maxlength='60' autocomplete='off' value='" + esc(ay.adSoyad || "") + "'>"
     + "<label class='km-dz-et' for='kmDzPl'>PLAKA</label><input id='kmDzPl' class='km-dz-in km-dz-in--pl' maxlength='16' autocomplete='off' autocapitalize='characters' value='" + esc(ay.plaka || "") + "'>"
-    + "<div class='km-dz-not'>Değişiklik tüm aylara (tablo, Excel, PNG) yansır. Dönem, üstteki ay seçiminden gelir.</div>"
+    + "<div class='km-dz-et'>İMZA</div>"
+    + "<div class='km-dz-imza' id='kmDzImza'></div>"
+    + "<div class='km-dz-ayar' id='kmDzAyar'>"
+    +   "<div class='km-dz-ay-sat'><b>DÜZLEŞTİR</b><button type='button' data-aci='-1' aria-label='Sola çevir'>↺</button><input type='range' id='kmDzAci' min='-90' max='90' step='1'><button type='button' data-aci='1' aria-label='Sağa çevir'>↻</button><em id='kmDzAciY'></em></div>"
+    +   "<div class='km-dz-ay-sat'><b>BÜYÜKLÜK</b><button type='button' data-boy='-10' aria-label='Küçült'>−</button><input type='range' id='kmDzBoy' min='50' max='250' step='5'><button type='button' data-boy='10' aria-label='Büyüt'>+</button><em id='kmDzBoyY'></em></div>"
+    + "</div>"
+    + "<div class='km-dz-imza-tus'><button type='button' id='kmDzImzaYukle'>📷 İmza Yükle</button><button type='button' id='kmDzImzaOto'>✨ Otomatik Düzle</button><button type='button' id='kmDzImzaSil'>🗑 Sil</button></div>"
+    + "<input type='file' id='kmDzImzaDosya' accept='image/*' hidden>"
+    + "<div class='km-dz-not'>Değişiklik tüm aylara (tablo, Excel, PNG) yansır. Dönem, üstteki ay seçiminden gelir. İmza, Gönder'de “İmzamı ekle” seçilince eklenir; beyaz zemin kendiliğinden silinir. Büyük imza tablonun son satırlarının üzerine taşabilir.</div>"
     + "<div class='km-dz-tus'><button type='button' class='km-dz-vaz' data-dz-kapat>Vazgeç</button><button type='button' class='km-dz-kay' id='kmDzKaydet'>✓ Kaydet</button></div>"
     + "</div>";
   document.body.appendChild(d);
   function kapat(){ if(d.parentNode) d.parentNode.removeChild(d); }
   d.addEventListener("click", function(ev){ if(ev.target === d || (ev.target.closest && ev.target.closest("[data-dz-kapat]"))) kapat(); });
   var adEl = d.querySelector("#kmDzAd"), plEl = d.querySelector("#kmDzPl");
-  setTimeout(function(){ try{ adEl.focus(); }catch(e){} }, 50);
+  // İMZA: yeni seçilen imza, düzleştirme açısı ve büyüklük yalnız Kaydet'e basınca yazılır.
+  // Önizleme: küçük tablo örneğinin altındaki İMZA çizgisinin üstünde, gerçek orandaki imza.
+  var imza = ay.imza || "", imzaAci = Number(ay.imzaAci) || 0, imzaBoyut = Number(ay.imzaBoyut) || 100, otoAci = imzaAci, imzaDegisti = false;
+  var aciEl = d.querySelector("#kmDzAci"), boyEl = d.querySelector("#kmDzBoy");
+  function imzaCiz(){
+    var k = d.querySelector("#kmDzImza");
+    aciEl.value = imzaAci; boyEl.value = imzaBoyut;
+    d.querySelector("#kmDzAciY").textContent = (imzaAci > 0 ? "+" : "") + imzaAci + "°";
+    d.querySelector("#kmDzBoyY").textContent = "%" + imzaBoyut;
+    d.querySelector("#kmDzAyar").style.display = imza ? "" : "none";
+    d.querySelector("#kmDzImzaOto").disabled = !imza; d.querySelector("#kmDzImzaSil").disabled = !imza;
+    if(!imza){ k.className = "km-dz-imza"; k.innerHTML = "<span>İmza yüklü değil — 📷 İmza Yükle'ye dokunup imzanızın fotoğrafını seçin.</span>"; return; }
+    imzaCevir(imza, imzaAci, function(u){
+      k.className = "km-dz-imza km-dz-imza--onizle";
+      var sat = ""; for(var i = 0; i < 6; i++) sat += "<i></i>";
+      var olcek = (k.clientWidth || 330) / 820;
+      k.innerHTML = "<div class='km-dz-ornek'>" + sat + "<u>TOPLAMLAR — İş KM · Özel KM</u></div><div class='km-dz-cizgi'>İMZA</div>"
+        + "<img alt='İmza' src='" + u + "' style='height:" + Math.round(IMZA_TABAN_PX * imzaBoyut / 100 * olcek) + "px'>";
+    });
+  }
+  imzaCiz();
+  var dosyaEl = d.querySelector("#kmDzImzaDosya");
+  d.querySelector("#kmDzImzaYukle").onclick = function(){ dosyaEl.value = ""; dosyaEl.click(); };
+  dosyaEl.onchange = function(){
+    var f = dosyaEl.files && dosyaEl.files[0]; if(!f) return;
+    imzaHazirla(f, function(url, aci){ if(!url){ hataGoster("Fotoğrafta imza bulunamadı — beyaz kâğıda koyu renkle atılmış imzanın fotoğrafını seçin."); return; }
+      imza = url; imzaAci = otoAci = Math.max(-90, Math.min(90, aci || 0)); imzaDegisti = true; imzaCiz(); });
+  };
+  d.querySelector("#kmDzImzaOto").onclick = function(){
+    // Otomatik: imzanın ana yönü yatay olacak açı (fotoğraf yüklenirken hesaplanan).
+    imzaAci = otoAci; imzaDegisti = true; imzaCiz();
+  };
+  d.querySelector("#kmDzImzaSil").onclick = function(){ imza = ""; imzaDegisti = true; imzaCiz(); };
+  aciEl.oninput = function(){ imzaAci = Number(aciEl.value); imzaDegisti = true; imzaCiz(); };
+  boyEl.oninput = function(){ imzaBoyut = Number(boyEl.value); imzaDegisti = true; imzaCiz(); };
+  Array.prototype.forEach.call(d.querySelectorAll("[data-aci]"), function(b){ b.onclick = function(){ imzaAci = Math.max(-90, Math.min(90, imzaAci + Number(b.getAttribute("data-aci")))); imzaDegisti = true; imzaCiz(); }; });
+  Array.prototype.forEach.call(d.querySelectorAll("[data-boy]"), function(b){ b.onclick = function(){ imzaBoyut = Math.max(50, Math.min(250, imzaBoyut + Number(b.getAttribute("data-boy")))); imzaDegisti = true; imzaCiz(); }; });
   d.querySelector("#kmDzKaydet").onclick = function(){
     var ad = adEl.value.replace(/\s+/g, " ").trim(), pl = plEl.value.toLocaleUpperCase("tr-TR").replace(/\s+/g, " ").trim();
     if(!ad || !pl){ hataGoster("Ad Soyad ve Plaka boş bırakılamaz."); return; }
     var btn = this; btn.disabled = true; btn.textContent = "Kaydediliyor…";
     KmData.ayarlarKaydet(ad, pl, function(ok, err){
       if(!ok){ btn.disabled = false; btn.textContent = "✓ Kaydet"; hataGoster("Kaydedilemedi: " + (err && err.message ? err.message : "izin yok")); return; }
-      kmAyarlarOnbellek = {adSoyad: ad, plaka: pl};
-      var simdi = new Date();
-      bilgiSeridiniGuncelle(seciliYilAy || (simdi.getFullYear() + "-" + ("0" + (simdi.getMonth() + 1)).slice(-2)));
-      kapat();
+      function bitir(){
+        kmAyarlarOnbellek = {adSoyad: ad, plaka: pl, imza: imza || "", imzaAci: imzaAci, imzaBoyut: imzaBoyut};
+        var simdi = new Date();
+        bilgiSeridiniGuncelle(seciliYilAy || (simdi.getFullYear() + "-" + ("0" + (simdi.getMonth() + 1)).slice(-2)));
+        kapat();
+      }
+      if(!imzaDegisti){ bitir(); return; }
+      KmData.imzaKaydet(imza || null, imza ? {imzaAci: imzaAci, imzaBoyut: imzaBoyut} : null, function(ok2, err2){
+        if(!ok2){ btn.disabled = false; btn.textContent = "✓ Kaydet"; hataGoster("İmza kaydedilemedi: " + (err2 && err2.message ? err2.message : "izin yok")); return; }
+        bitir();
+      });
     });
   };
 }
@@ -421,6 +633,8 @@ function kmGonder(){
       {k: "excel", ikon: "📊", ad: "Excel", alt: ".xlsx dosyası"},
       {k: "png", izin: "pngGonder", ikon: "🖼️", ad: "PNG Görsel", alt: "tablonun resmi"}
     ],
+    ekSecim: {ad: "✍️ İmzamı ekle", alt: "İmzanız tablonun altına, İMZA çizgisinin üstüne eklenir", anahtar: "weiconv2_km_gonder_imza",
+      pasif: !(kmAyarlarOnbellek && kmAyarlarOnbellek.imza), pasifAlt: "İmza yüklü değil — AD SOYAD'a dokunup 📷 İmza Yükle"},
     notlar: {
       "": "Dosya türünü seç, sonra WhatsApp ya da Mail'e dokun.",
       excel: "Excel'e Aktar'daki dosyanın aynısı, telefonun paylaş ekranıyla gönderilir.",
@@ -436,16 +650,20 @@ function kmGonder(){
       });
       var metin = mail ? (donem + " KM kayıtları ektedir.\nİş KM: " + isT + " · Özel KM: " + ozT + (ay.adSoyad ? "\n\n" + ay.adSoyad : "")) : "";
       var ad = ((plaka || "KM").replace(/\s/g, "_")) + "_" + donem.replace(/\s/g, "_");
+      var imzali = !!(secim.ekSecim && ay.imza);
       if(secim.belge === "excel"){
-        var x = excelOlustur(); if(!x) return;
+        var x = excelOlustur(imzali); if(!x) return;
         var dizi = XLSX.write(x.wb, {bookType: "xlsx", type: "array"});
-        GonderSecim.dosyaPaylas(new Blob([dizi], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), x.dosyaAdi,
-          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", mail ? konu : "", metin, null, {kanal: secim.kanal});
+        var XL_TUR = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+        var paylas = function(d2){ GonderSecim.dosyaPaylas(new Blob([d2], {type: XL_TUR}), x.dosyaAdi, XL_TUR, mail ? konu : "", metin, null, {kanal: secim.kanal}); };
+        if(!imzali){ paylas(dizi); return; }
+        if(typeof bilgiGoster === "function") bilgiGoster("⏳ İmzalı Excel hazırlanıyor…");
+        excelImzaEkle(dizi, ay, x.imza, function(d3){ if(d3) paylas(d3); });
       } else {
         if(typeof bilgiGoster === "function") bilgiGoster("⏳ Tablo görseli hazırlanıyor…");
         kmPngOlustur(function(b){
           if(b) GonderSecim.dosyaPaylas(b, ad + ".png", "image/png", mail ? konu : "", metin, null, {kanal: secim.kanal});
-        });
+        }, imzali);
       }
     }
   });

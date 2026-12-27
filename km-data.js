@@ -384,10 +384,26 @@ var KmData = (function(){
   function ayarlarKaydet(adSoyad, plaka, geriBildir){
     try{
       var db = firebase.database();
-      var s = db.ref("kmTakipAyarlari").set({adSoyad:adSoyad, plaka:plaka});
+      // update: İMZA (kmTakipAyarlari/imza) silinmesin.
+      var s = db.ref("kmTakipAyarlari").update({adSoyad:adSoyad, plaka:plaka});
       if(s && s.then) s.then(function(){ if(geriBildir) geriBildir(true); }).catch(function(e){ if(geriBildir) geriBildir(false, e); });
       else if(geriBildir) geriBildir(true);
     }catch(e){ console.error("KM ayarları kaydedilemedi:", e); if(geriBildir) geriBildir(false, e); }
+  }
+
+  // İMZA (27.12.2026, Abdullah: "Belgeleri İstanbul merkeze göndermem gerekiyor, ıslak imzalı olmalı"):
+  // kullanıcının yüklediği imza, arka planı şeffaf PNG (data URL) olarak kmTakipAyarlari/imza'da.
+  // Depo herkese açık olduğu için imza dosyası ASLA depoya konmaz — yalnız veritabanında durur. null → siler.
+  // ayar: {imzaAci (derece), imzaBoyut (%)} — imza silinince ikisi de silinir.
+  function imzaKaydet(dataUrl, ayar, geriBildir){
+    try{
+      ayar = ayar || {};
+      var s = firebase.database().ref("kmTakipAyarlari").update({imza: dataUrl || null,
+        imzaAci: dataUrl && isFinite(ayar.imzaAci) ? Math.round(ayar.imzaAci) : null,
+        imzaBoyut: dataUrl && isFinite(ayar.imzaBoyut) ? Math.round(ayar.imzaBoyut) : null});
+      if(s && s.then) s.then(function(){ if(geriBildir) geriBildir(true); }).catch(function(e){ if(geriBildir) geriBildir(false, e); });
+      else if(geriBildir) geriBildir(true);
+    }catch(e){ if(geriBildir) geriBildir(false, e); }
   }
 
   // Eski uygulamanın kmAyBasiKontrolEt() ile AYNI mantık: sistemde HİÇ KM
@@ -518,6 +534,7 @@ var KmData = (function(){
     ayAdiUret: ayAdiUret,
     ayarlarOku: ayarlarOku,
     ayarlarKaydet: ayarlarKaydet,
+    imzaKaydet: imzaKaydet,
     baslangicGerekliMi: baslangicGerekliMi,
     baslangicKaydet: baslangicKaydet,
     hatirlatmaNotunuOku: hatirlatmaNotunuOku,

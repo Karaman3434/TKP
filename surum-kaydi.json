@@ -3,23 +3,37 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-23:40.1931",
-    "timestamp": 1798404000557,
-    "dateTime": "27.12.2026 23:40",
-    "title": "KM Kayıtları: lacivert bilgi şeridi + Ad Soyad/Plaka düzenleme",
-    "summary": "Ad Soyad · Dönem · Plaka şeridi tablo başlığıyla aynı lacivert ve tabloya bitişik (Seçenek C). Ad Soyad / Plaka'ya dokununca ✎ KM BİLGİLERİ penceresi; değişiklik tablo, Excel, PNG ve Mail mesajına yansır. Tabloda ve PNG'de sütunlar arasında ince çizgi.",
+    "id": "TKP.28.12.26-00:18.1932",
+    "timestamp": 1798406317930,
+    "dateTime": "28.12.2026 00:18",
+    "title": "KM: imzalı PNG / Excel gönderimi",
+    "summary": "KM BİLGİLERİ'nde imza yükleme (beyaz zemin silinir, otomatik düzleştirme, açı ve büyüklük ayarı, önizleme). Gönder penceresinde '✍️ İmzamı ekle': imza PNG ve Excel'de İMZA çizgisinin üstüne oturur, büyükse son satırların üzerine taşar. İmza yalnız veritabanında (kmTakipAyarlari/imza) durur.",
     "changedFiles": [
+      "gonder-secim.js",
       "km-data.js",
       "km-kayitlar-render.js",
-      "km-kayitlar.html",
       "km-style.css",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-23:40.1931",
-    "date": "27.12.2026 23:40",
+    "version": "TKP.28.12.26-00:18.1932",
+    "date": "28.12.2026 00:18",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-00:18.1932",
+      "timestamp": 1798406317930,
+      "dateTime": "28.12.2026 00:18",
+      "title": "KM: imzalı PNG / Excel gönderimi",
+      "summary": "KM BİLGİLERİ'nde imza yükleme (beyaz zemin silinir, otomatik düzleştirme, açı ve büyüklük ayarı, önizleme). Gönder penceresinde '✍️ İmzamı ekle': imza PNG ve Excel'de İMZA çizgisinin üstüne oturur, büyükse son satırların üzerine taşar. İmza yalnız veritabanında (kmTakipAyarlari/imza) durur.",
+      "changedFiles": [
+        "gonder-secim.js",
+        "km-data.js",
+        "km-kayitlar-render.js",
+        "km-style.css",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-23:40.1931",
       "timestamp": 1798404000557,

@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.27.12.26-23:13.1929
+  gonder-secim.js — TKP.28.12.26-00:18.1932
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -81,6 +81,13 @@ var GonderSecim = (function(){
     + ".gs-adim span{font-weight:700;}"
     + ".gs-tip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}"
     + ".gs-g{display:grid;grid-template-columns:1fr 1fr;gap:7px;}"
+    // Ek seçim anahtarı (27.12.2026 — KM: "✍️ İmzamı ekle"): aç/kapa kutusu, o.ekSecim ile.
+    + ".gs-es{display:flex;align-items:center;gap:9px;width:100%;margin-top:7px;border:2px solid #cfdcf3;border-radius:12px;padding:8px 10px;background:#f6f9fd;color:#0d2f63;font-family:inherit;font-weight:900;font-size:14px;text-align:left;cursor:pointer;min-height:52px;box-sizing:border-box;}"
+    + ".gs-es small{display:block;font-size:11px;font-weight:700;color:#5a6676;margin-top:1px;}"
+    + ".gs-es span{flex:1;min-width:0;}"
+    + ".gs-es i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #9fb3d1;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;color:#fff;}"
+    + ".gs-es.ac{border-color:#168a49;background:#eaf7ef;}.gs-es.ac i{background:#168a49;border-color:#168a49;}"
+    + ".gs-es:disabled{opacity:.6;cursor:default;}"
     + ".gs-b{border:2px solid #cfdcf3;border-radius:12px;padding:9px 8px;font-weight:900;font-size:14px;color:#0d2f63;background:#f6f9fd;display:flex;align-items:center;gap:7px;cursor:pointer;font-family:inherit;text-align:left;min-height:52px;}"
     + ".gs-b small{display:block;font-size:10.5px;color:#6b7686;font-weight:700;}"
     + ".gs-b.sec{border-color:#0d2f63;background:#0d2f63;color:#fff;}.gs-b.sec small{color:#cfe0ff;}"
@@ -191,6 +198,7 @@ var GonderSecim = (function(){
       + (sade ? "" : "<div class='gs-adim'>" + (o.tipSec ? "1 · " : "") + "NE GÖNDERİLSİN?</div><div class='gs-g' style='--gs-n:" + Math.max(1, s.belgeler.length) + "'>"
       +   s.belgeler.map(function(b){ return "<button type='button' class='gs-b' data-gs-belge='" + b.k + "'>" + b.ikon + "<span>" + esc(b.ad) + "<small>" + esc(b.alt) + "</small></span></button>"; }).join("")
       + "</div>")
+      + (o.ekSecim ? "<button type='button' class='gs-es' id='gsEkSecim'" + (o.ekSecim.pasif ? " disabled" : "") + "><i aria-hidden='true'>✓</i><span>" + esc(o.ekSecim.ad) + "<small>" + esc(o.ekSecim.pasif ? (o.ekSecim.pasifAlt || "") : (o.ekSecim.alt || "")) + "</small></span></button>" : "")
       + (o.ekDosya ? "<div class='gs-adim'>GÖNDERİLECEK DOSYALAR</div><div class='gs-ek'><div class='gs-ek-list' id='gsEkList'></div>"
           + "<button type='button' class='gs-ek-btn' id='gsEkBtn'>📎 <span>Fotoğraf / PDF ekle<small>Galeri, kamera veya dosyalardan</small></span></button>"
           + "<input type='file' id='gsEkInput' accept='image/*,application/pdf' multiple hidden></div>" : "")
@@ -206,6 +214,7 @@ var GonderSecim = (function(){
     function ciz(){
       Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-tip]"), function(b){ b.classList.toggle("sec", b.getAttribute("data-gs-tip") === tip); });
       Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-belge]"), function(b){ b.classList.toggle("sec", b.getAttribute("data-gs-belge") === belge); });
+      var esB = dim.querySelector("#gsEkSecim"); if(esB){ esB.classList.toggle("ac", ekAcik); esB.setAttribute("aria-pressed", ekAcik ? "true" : "false"); }
       Array.prototype.forEach.call(dim.querySelectorAll("[data-gs-kanal]"), function(b){
         b.disabled = !belge || (b.getAttribute("data-gs-kanal") === "kopyala" && belge === "pdf");
       });
@@ -225,9 +234,17 @@ var GonderSecim = (function(){
       var kopya = kanal === "kopyala";
       if(kopya && belge === "pdf"){ uyar("PDF panoya kopyalanamaz — WhatsApp veya Mail ile gönder."); return; }
       if(!sade) try{ localStorage.setItem(o.sonAnahtar || SON_BELGE, belge); }catch(e){}
-      var secim = {tip: tip || o.tip || "", belge: belge, kanal: kopya ? null : (kanal || null), kopyala: kopya, ekler: ekler.slice()};
+      var secim = {tip: tip || o.tip || "", belge: belge, kanal: kopya ? null : (kanal || null), kopyala: kopya, ekler: ekler.slice(), ekSecim: ekAcik};
+      if(o.ekSecim && o.ekSecim.anahtar) try{ localStorage.setItem(o.ekSecim.anahtar, ekAcik ? "1" : "0"); }catch(e){}
       kapat();
       if(typeof o.uygula === "function") o.uygula(secim);
+    }
+    // Ek seçim anahtarı: son seçim hatırlanır (o.ekSecim.anahtar), pasifse kapalı.
+    var ekAcik = false;
+    if(o.ekSecim && !o.ekSecim.pasif){
+      ekAcik = !!o.ekSecim.acik;
+      if(o.ekSecim.anahtar) try{ var es0 = localStorage.getItem(o.ekSecim.anahtar); if(es0 === "1" || es0 === "0") ekAcik = es0 === "1"; }catch(e){}
+      var esBtn = dim.querySelector("#gsEkSecim"); if(esBtn) esBtn.onclick = function(){ ekAcik = !ekAcik; ciz(); };
     }
     // EK DOSYALAR (10.12.2026): yalnız bu pencere açıkken bellekte tutulur.
     var ekler = [];
