@@ -3,25 +3,47 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.27.12.26-22:13.1925",
-    "timestamp": 1798398784697,
-    "dateTime": "27.12.2026 22:13",
-    "title": "Bölgeler: KM güzergah seçimi, takvim, elle ekleme",
-    "summary": "KM günlük: Seyir Güzergahı kutusu seçmeli (kaydırılabilir bölge listesi, günün bölge kaydına yazılır). Ana Sayfa takvimi: günün üstünde gidilen bölge adı (beyaz, ayrı zemin yok), hafta sonu sütunları dar, geçmiş gün zemini daha koyu bordo. Bölgeler penceresi: ELLE BÖLGE EKLE kutusu.",
+    "id": "TKP.27.12.26-22:27.1926",
+    "timestamp": 1798399652560,
+    "dateTime": "27.12.2026 22:27",
+    "title": "Ziyaret ve temas ekranlarına bölge seçimi",
+    "summary": "Ziyaret Takvimi yeni kayıt, müşteri Temas notu ve Ana Sayfa Temas penceresine 📍 BÖLGE satırı: firma seçilince müşterinin bölgesi (yoksa adresine göre önerilen) gelir, dokununca değiştirilir. Bölge temas kaydına yazılır; Ziyaret türünde günün gidilen bölgelerine eklenir; müşterinin bölgesi boşsa cari karta da yazılır.",
     "changedFiles": [
       "bolge.css",
       "bolge.js",
+      "customer-data.js",
+      "customer-temas-render.js",
+      "customer-temas.html",
       "home-takvim-render.js",
-      "home-takvim-style.css",
-      "km-render.js",
-      "km.html",
+      "home.html",
+      "ziyaret-render.js",
+      "ziyaret.html",
       "surum-kaydi.json"
     ],
-    "version": "TKP.27.12.26-22:13.1925",
-    "date": "27.12.2026 22:13",
+    "version": "TKP.27.12.26-22:27.1926",
+    "date": "27.12.2026 22:27",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.27.12.26-22:27.1926",
+      "timestamp": 1798399652560,
+      "dateTime": "27.12.2026 22:27",
+      "title": "Ziyaret ve temas ekranlarına bölge seçimi",
+      "summary": "Ziyaret Takvimi yeni kayıt, müşteri Temas notu ve Ana Sayfa Temas penceresine 📍 BÖLGE satırı: firma seçilince müşterinin bölgesi (yoksa adresine göre önerilen) gelir, dokununca değiştirilir. Bölge temas kaydına yazılır; Ziyaret türünde günün gidilen bölgelerine eklenir; müşterinin bölgesi boşsa cari karta da yazılır.",
+      "changedFiles": [
+        "bolge.css",
+        "bolge.js",
+        "customer-data.js",
+        "customer-temas-render.js",
+        "customer-temas.html",
+        "home-takvim-render.js",
+        "home.html",
+        "ziyaret-render.js",
+        "ziyaret.html",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.27.12.26-22:13.1925",
       "timestamp": 1798398784697,

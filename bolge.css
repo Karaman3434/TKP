@@ -1,4 +1,4 @@
-/* bolge.css — TKP.27.12.26-22:13.1925
+/* bolge.css — TKP.27.12.26-22:27.1926
    BÖLGELER (27.12.2026, ilk taslak): Ayarlar › Bölgeler penceresi + ortak "Bölge Seç" penceresi + cari kart bölge satırı. */
 .bl-oz{display:flex;gap:6px;margin:0 0 10px}
 .bl-oz div{flex:1;min-width:0;background:#F3F5F9;border-radius:11px;padding:7px 4px;text-align:center}
@@ -131,3 +131,10 @@ button.ck-bolge{cursor:pointer}
 .bl-elle input{display:block;width:100%;box-sizing:border-box;border:2px solid #b9e2c7;border-radius:10px;padding:9px 10px;font-family:inherit;font-size:15px;margin:0 0 6px;background:#fff;color:#0d2a55}
 .bl-elle .bl-iki input{flex:1;min-width:0}
 .bl-elle-tus{display:block;width:100%;padding:11px 8px;font-size:14.5px}
+
+/* TEMAS / ZİYARET BÖLGESİ satırı (Ziyaret Takvimi, Ana Sayfa temas penceresi, müşteri Temas sayfası — 27.12.2026) */
+.bl-tm{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;border:1.5px solid #1257c7;border-radius:12px;background:#fff;padding:8px 10px;margin:6px 0;font-family:inherit;text-align:left;cursor:pointer;color:#0d2a55}
+.bl-tm-et{flex:none;font-size:11px;font-weight:900;color:#5b6b7e;letter-spacing:.3px}
+.bl-tm-de{flex:1;min-width:0;font-size:15px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-tm-de--bos{color:#94a3b8;font-weight:800;font-size:13.5px}
+.bl-tm-on{flex:none;font-size:10px;font-weight:900;color:#1257c7;background:#e8f0fc;border-radius:20px;padding:2px 7px}
