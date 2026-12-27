@@ -3,22 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-00:43.1935",
-    "timestamp": 1798407832447,
-    "dateTime": "28.12.2026 00:43",
-    "title": "KM imza: konum ayarı (sürükle / ◀ ▲ ▼ ▶)",
-    "summary": "İmza önizlemede parmakla sürüklenebilir veya KONUM tuşlarıyla kaydırılır; Ortala ile sıfırlanır. Konum (imzaX/imzaY) PNG ve Excel'de aynı uygulanır.",
+    "id": "TKP.28.12.26-00:57.1936",
+    "timestamp": 1798408641145,
+    "dateTime": "28.12.2026 00:57",
+    "title": "KM imza: Tam Boy Önizle",
+    "summary": "KM BİLGİLERİ'nde '👁 Tam Boy Önizle': kaydetmeden, o anki açı/büyüklük/konumla gönderilecek imzalı sayfa ayrı pencerede; parmakla büyütülebilir.",
     "changedFiles": [
-      "km-data.js",
       "km-kayitlar-render.js",
       "km-style.css",
       "surum-kaydi.json"
     ],
-    "version": "TKP.28.12.26-00:43.1935",
-    "date": "28.12.2026 00:43",
+    "version": "TKP.28.12.26-00:57.1936",
+    "date": "28.12.2026 00:57",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-00:57.1936",
+      "timestamp": 1798408641145,
+      "dateTime": "28.12.2026 00:57",
+      "title": "KM imza: Tam Boy Önizle",
+      "summary": "KM BİLGİLERİ'nde '👁 Tam Boy Önizle': kaydetmeden, o anki açı/büyüklük/konumla gönderilecek imzalı sayfa ayrı pencerede; parmakla büyütülebilir.",
+      "changedFiles": [
+        "km-kayitlar-render.js",
+        "km-style.css",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.28.12.26-00:43.1935",
       "timestamp": 1798407832447,

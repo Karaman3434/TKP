@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.28.12.26-00:43.1935 */
+/* km-kayitlar-render.js — TKP.28.12.26-00:57.1936 */
 /*
   km-kayitlar-render.js
   ======================
@@ -368,10 +368,11 @@ function excelOlustur(imzali){
 //   2 · NEREDEN?         💬 WhatsApp · ✉️ Mail
 // Dosya telefonun paylaş ekranıyla gider; Mail'de konu ve kısa mesaj dolu gelir.
 // ============================================================
-function kmPngOlustur(bitti, imzali){
-  var ay0 = kmAyarlarOnbellek || {};
+// ayOzel: henüz kaydedilmemiş imza ayarlarıyla görsel (KM BİLGİLERİ › Tam Boy Önizle).
+function kmPngOlustur(bitti, imzali, ayOzel){
+  var ay0 = ayOzel || kmAyarlarOnbellek || {};
   if(imzali && ay0.imza && !kmPngOlustur._imza){
-    imzaCevir(ay0.imza, ay0.imzaAci, function(u, w, h){ kmPngOlustur._imza = {u: u, w: w, h: h}; kmPngOlustur(function(b){ kmPngOlustur._imza = null; bitti(b); }, true); });
+    imzaCevir(ay0.imza, ay0.imzaAci, function(u, w, h){ kmPngOlustur._imza = {u: u, w: w, h: h}; kmPngOlustur(function(b){ kmPngOlustur._imza = null; bitti(b); }, true, ayOzel); });
     return;
   }
   html2canvasYukle(function(){
@@ -562,6 +563,7 @@ function kmBilgiDuzenle(sec){
     +   "<div class='km-dz-ay-sat'><b>BÜYÜKLÜK</b><button type='button' data-boy='-10' aria-label='Küçült'>−</button><input type='range' id='kmDzBoy' min='50' max='250' step='5'><button type='button' data-boy='10' aria-label='Büyüt'>+</button><em id='kmDzBoyY'></em></div>"
     +   "<div class='km-dz-ay-sat km-dz-ay-sat--konum'><b>KONUM</b><button type='button' data-kx='-10' aria-label='Sola'>◀</button><button type='button' data-ky='-10' aria-label='Yukarı'>▲</button><button type='button' data-ky='10' aria-label='Aşağı'>▼</button><button type='button' data-kx='10' aria-label='Sağa'>▶</button><button type='button' id='kmDzKonumSifir' class='km-dz-sifir'>Ortala</button></div>"
     +   "<div class='km-dz-ay-ipucu'>İmzayı önizlemede parmağınızla da sürükleyebilirsiniz.</div>"
+    +   "<button type='button' class='km-dz-tamboy' id='kmDzTamBoy'>👁 Tam Boy Önizle<small>Gönderilecek sayfanın imzalı hâli</small></button>"
     + "</div>"
     + "<div class='km-dz-imza-tus'><button type='button' id='kmDzImzaYukle'>📷 İmza Yükle</button><button type='button' id='kmDzImzaOto'>✨ Otomatik Düzle</button><button type='button' id='kmDzImzaSil'>🗑 Sil</button></div>"
     + "<input type='file' id='kmDzImzaDosya' accept='image/*' hidden>"
@@ -588,6 +590,7 @@ function kmBilgiDuzenle(sec){
     d.querySelector("#kmDzAciY").textContent = (imzaAci > 0 ? "+" : "") + imzaAci + "°";
     d.querySelector("#kmDzBoyY").textContent = "%" + imzaBoyut;
     d.querySelector("#kmDzAyar").style.display = imza ? "" : "none";
+    d.querySelector("#kmDzTamBoy").style.display = imza ? "" : "none";
     d.querySelector("#kmDzImzaOto").disabled = !imza; d.querySelector("#kmDzImzaSil").disabled = !imza;
     if(!imza){ k.className = "km-dz-imza"; k.innerHTML = "<span>İmza yüklü değil — 📷 İmza Yükle'ye dokunup imzanızın fotoğrafını seçin.</span>"; return; }
     imzaCevir(imza, imzaAci, function(u, w, h){
@@ -616,6 +619,26 @@ function kmBilgiDuzenle(sec){
   d.querySelector("#kmDzImzaSil").onclick = function(){ imza = ""; imzaDegisti = true; imzaCiz(); };
   Array.prototype.forEach.call(d.querySelectorAll("[data-kx],[data-ky]"), function(b){ b.onclick = function(){
     imzaX += Number(b.getAttribute("data-kx") || 0); imzaY += Number(b.getAttribute("data-ky") || 0); konumSinirla(); imzaDegisti = true; imzaCiz(); }; });
+  // TAM BOY ÖNİZLE (27.12.2026, Abdullah: "imzayı ayarladıktan sonra sayfayı tam boy görmeliyim"): kaydetmeden, o anki
+  // açı / büyüklük / konumla gönderilecek PNG'nin aynısı ayrı pencerede; parmakla büyütülüp kaydırılabilir.
+  d.querySelector("#kmDzTamBoy").onclick = function(){
+    if(!imza) return;
+    var btn = this; btn.disabled = true;
+    var ayO = {adSoyad: ay.adSoyad, plaka: ay.plaka, imza: imza, imzaAci: imzaAci, imzaBoyut: imzaBoyut, imzaX: imzaX, imzaY: imzaY};
+    if(typeof bilgiGoster === "function") bilgiGoster("⏳ Önizleme hazırlanıyor…");
+    kmPngOlustur(function(b){
+      btn.disabled = false; if(!b) return;
+      var url = URL.createObjectURL(b);
+      var p = document.createElement("div"); p.className = "km-ob-dim";
+      p.innerHTML = "<div class='km-ob' role='dialog' aria-modal='true' aria-label='Tam boy önizleme'>"
+        + "<div class='km-dz-bas'><span>👁 ÖNİZLEME</span><button type='button' class='km-dz-x' data-ob-kapat aria-label='Kapat'>✕</button></div>"
+        + "<div class='km-ob-gov'><img alt='Sayfa önizlemesi' src='" + url + "'></div>"
+        + "<div class='km-ob-not'>Parmaklarınızla büyütüp kaydırabilirsiniz. Değiştirmek için kapatın, ayarlayın, yeniden önizleyin.</div>"
+        + "<button type='button' class='km-ob-tamam' data-ob-kapat>Tamam</button></div>";
+      document.body.appendChild(p);
+      p.addEventListener("click", function(ev){ if(ev.target === p || (ev.target.closest && ev.target.closest("[data-ob-kapat]"))){ p.parentNode.removeChild(p); URL.revokeObjectURL(url); } });
+    }, true, ayO);
+  };
   d.querySelector("#kmDzKonumSifir").onclick = function(){ imzaX = 0; imzaY = 0; imzaDegisti = true; imzaCiz(); };
   // Önizlemede sürükleme: parmak/fare hareketi, önizleme ölçeğine bölünerek X/Y'ye eklenir.
   (function(){

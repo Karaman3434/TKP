@@ -1,4 +1,4 @@
-/* km-style.css — TKP.28.12.26-00:43.1935 */
+/* km-style.css — TKP.28.12.26-00:57.1936 */
 /* km-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -736,3 +736,13 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 .km-dz-ay-sat--konum { grid-template-columns: 74px repeat(4, 1fr) 64px; }
 .km-dz-ay-sat .km-dz-sifir { font-size: 12.5px; }
 .km-dz-ay-ipucu { font-size: 11px; color: #5a6676; margin: 0 2px; }
+/* Tam boy önizleme (KM BİLGİLERİ › 👁 Tam Boy Önizle) */
+.km-dz-tamboy { width: 100%; min-height: 50px; border: 2px solid #0d2f63; border-radius: 12px; background: #0d2f63; color: #fff; font-weight: 900; font-size: 15px; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; margin-top: 2px; }
+.km-dz-tamboy small { font-size: 11px; font-weight: 700; color: #cfe0ff; }
+.km-dz-tamboy:disabled { opacity: .6; }
+.km-ob-dim { position: fixed; inset: 0; z-index: 100060; background: rgba(15,22,35,.72); display: flex; align-items: stretch; justify-content: center; padding: 10px 6px; box-sizing: border-box; }
+.km-ob { width: 100%; max-width: 900px; background: #fff; border-radius: 16px; padding: 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+.km-ob-gov { flex: 1; min-height: 0; overflow: auto; border: 1px solid #d8e0ea; border-radius: 10px; background: #f3f5f8; touch-action: pan-x pan-y pinch-zoom; }
+.km-ob-gov img { display: block; width: 100%; height: auto; }
+.km-ob-not { font-size: 11.5px; color: #5a6676; text-align: center; }
+.km-ob-tamam { height: 48px; border: 0; border-radius: 12px; background: #168a49; color: #fff; font-weight: 900; font-size: 15px; font-family: inherit; }
