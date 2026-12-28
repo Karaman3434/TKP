@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.28.12.26-23:22.1956
+/* islem-gorunum.css — TKP.28.12.26-23:38.1957
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -279,3 +279,17 @@ html body:has(#kmKayitTablo) .data-table-container:has(> #kmKayitTablo){border:1
 html body:has(#kmKayitTablo) #kmKayitTablo{border:0!important;border-radius:0!important}
 html body:has(#kmKayitTablo) #kmKayitTablo td{border-color:#d6e2f2!important}
 html body:has(#kmKayitTablo) .km-toplamlar-serit{border:1.5px solid #b9cbe6!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important}
+
+/* =====================================================================================================
+   TÜM SAYFALAR (28.12.2026, Abdullah: "Tek tek sormana gerek yok tüm sayfalara uygula kodla main'e al"):
+   Ana Sayfa (.as-sayfa) HARİÇ her sayfada — açık zemin, sayfa içeriğinde dar yazı tipi, beyaz/açık paneller aynı
+   ince açık mavi çerçeve (1,5px #b9cbe6) + 14px köşe + hafif gölge. Üst bar, tuşlar ve giriş kutuları değişmez;
+   uyarı kutuları (kırmızı/sarı) anlamı gereği kendi rengini korur.
+   ===================================================================================================== */
+html body:has(main.sayfa):not(:has(.as-sayfa)){background:#f4f7fc!important}
+html body:not(:has(.as-sayfa)) main.sayfa, html body:not(:has(.as-sayfa)) main.sayfa *,
+html body:not(:has(.as-sayfa)) main.sayfa *::before, html body:not(:has(.as-sayfa)) main.sayfa *::after{font-family:"TKP Dar","Roboto Condensed","Arial Narrow",sans-serif!important}
+html body:not(:has(.as-sayfa)) :is(.av-kirmizi-toplam-kutu,.ay-nav-liste,.bg-kart,.bg-liste-kart,.cz-yonetici-kart,.yg-kutu,.ce-kart,
+  .ym-ust,.ic-kutu,.ym-liste,.gs-log,.hareketler-tile,.hk-kart,.km-dun-ozet,.km-form-kutu,.km-hatirlatma-kutu,.mh-toplam-kutu,
+  .mh-ozet-satir,.ok-kutu,.okk-kart,.okk-fark,.gv-seritu,.ht-ozet,.ht-kalan-serit,.ko-carpan-serit,.ko-km-ozet-kutu,.ziy-takvim-kutu,
+  .tl-liste-kutu,.tl-kart,.ayar-kart,.bil-kart){border:1.5px solid #b9cbe6!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important}
