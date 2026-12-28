@@ -3,22 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-10:32.1938",
-    "timestamp": 1798443151605,
-    "dateTime": "28.12.2026 10:32",
-    "title": "İşlem tablosu: MÜŞTERİ BİLGİLERİ başlığı ve eşit boşluk",
-    "summary": "İşlem panosu → MÜŞTERİ BİLGİLERİ → … EDİLEN ÜRÜNLER arasında eşit (12px) boşluk; cari kartın üstünde ürün ayracıyla aynı tasarımda lacivert başlık. Belge Önizleme, Gönder, Mail ve WhatsApp PNG'de.",
+    "id": "TKP.28.12.26-10:50.1939",
+    "timestamp": 1798444205605,
+    "dateTime": "28.12.2026 10:50",
+    "title": "Sepet: MÜŞTERİ BİLGİLERİ başlığı",
+    "summary": "Sepet ekranında müşteri kartının üstünde 'MÜŞTERİ BİLGİLERİ' ayracı; HESAPLANAN ÜRÜNLER ayracı ile eşit 12px boşluk.",
     "changedFiles": [
-      "belge-render.js",
-      "hareket-tablo.js",
-      "send-render.js",
+      "cart-render.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.28.12.26-10:32.1938",
-    "date": "28.12.2026 10:32",
+    "version": "TKP.28.12.26-10:50.1939",
+    "date": "28.12.2026 10:50",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-10:50.1939",
+      "timestamp": 1798444205605,
+      "dateTime": "28.12.2026 10:50",
+      "title": "Sepet: MÜŞTERİ BİLGİLERİ başlığı",
+      "summary": "Sepet ekranında müşteri kartının üstünde 'MÜŞTERİ BİLGİLERİ' ayracı; HESAPLANAN ÜRÜNLER ayracı ile eşit 12px boşluk.",
+      "changedFiles": [
+        "cart-render.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.28.12.26-10:32.1938",
       "timestamp": 1798443151605,
