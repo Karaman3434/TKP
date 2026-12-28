@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.28.12.26-10:32.1938
-  (önceki: TKP.28.12.26-10:32.1938)
+  hareket-tablo.js — TKP.28.12.26-20:47.1948
+  (önceki: TKP.28.12.26-20:47.1948)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -531,16 +531,22 @@ var HareketTablo = (function(){
       : "<div class='ck-isim-satir'><b class='ck-isim-nokta'>•</b> " + htmlEsc(musteri.ad) + "</div>";
     var ikonVarMi = (typeof IkonSvg !== "undefined");
     function ik(ad, sinif){ return "<span class='" + sinif + "' aria-hidden='true'>" + (ikonVarMi ? IkonSvg.svg(ad) : "") + "</span>"; }
-    function karo(sinif, ikAd, et, de){
-      // 03.12.2026 (Abdullah): "45 gün" → "45 Gün", "TL fatura" → "TL Fatura" (yalnız gösterim; kayıtlı değer değişmez).
-      de = String(de || "").replace(/\bgün\b/gi, "Gün").replace(/\bfatura\b/gi, "Fatura");
-      return "<div class='cb-kt cb-kt--" + sinif + "'>" + ik(ikAd, "cb-kt-ik") + "<span class='cb-kt-ay'></span>"
-        + "<span class='cb-kt-metin'><span class='cb-kt-et'>" + et + "</span><span class='cb-kt-de'>" + htmlEsc(de || "-") + "</span></span></div>";
+    // 28.12.2026 (Abdullah onayı — "Vade, fatura, kargo tek satırda düz metin"): renkli karolar kalktı; adres panelinin (.cb-tek)
+    // EN ÜSTÜNDE tek satır: "Vade 30 Gün | Fatura TL | Kargo Alıcıya Aittir" (etiketler mavi/yeşil/turuncu, aralarında kısa çizgi).
+    function kosulParca(sinif, et, de){
+      // "45 gün" → "45 Gün"; fatura değerindeki "Fatura" kelimesi etiketle tekrar etmesin ("TL Fatura" → "TL") — yalnız gösterim.
+      de = String(de || "").replace(/\bgün\b/gi, "Gün");
+      if(sinif === "fatura") de = de.replace(/\s*\bfatura\b\s*/gi, " ").trim() || de;
+      return "<span class='cb-ks cb-ks--" + sinif + "'><span class='cb-ks-et'>" + et + "</span> <b class='cb-ks-de'>" + htmlEsc(de) + "</b></span>";
     }
-    // 26.12.2026 (Abdullah — NET KURAL): seçilmeyen (boş) vade/fatura/kargo kutusu basılmaz; hiçbiri yoksa satır da yok.
+    // 26.12.2026 (Abdullah — NET KURAL): seçilmeyen (boş) vade/fatura/kargo basılmaz; hiçbiri yoksa satır da yok.
     function dolu(v){ return !!(v && String(v).trim() && String(v).trim() !== "-"); }
-    var karolar = (dolu(vade) ? karo("vade", "vade", "VADE", vade) : "") + (dolu(faturaTuru) ? karo("fatura", "fatura", "FATURA", faturaTuru) : "") + (dolu(kargo) ? karo("kargo", "kargo", "KARGO", kargo) : "");
-    var html = isimHtml + (karolar ? "<div class='cb-kosul'>" + karolar + "</div>" : "");
+    var kosulParcalar = [];
+    if(dolu(vade)) kosulParcalar.push(kosulParca("vade", "Vade", vade));
+    if(dolu(faturaTuru)) kosulParcalar.push(kosulParca("fatura", "Fatura", faturaTuru));
+    if(dolu(kargo)) kosulParcalar.push(kosulParca("kargo", "Kargo", kargo));
+    var kosulSatiri = kosulParcalar.length ? "<div class='cb-kosul cb-kosul--satir'>" + kosulParcalar.join("<i class='cb-ks-ay' aria-hidden='true'></i>") + "</div>" : "";
+    var html = isimHtml;
     // ÖDEME GÜNÜ PANELİ (10.11.2026): yalnız Belge Önizleme 11. parametreyi geçirir (program içi bilgi; Gönder/Mail/WhatsApp'a hiç girmez).
     if(ekKosulHtml) html += ekKosulHtml;
     // 11.12.2026 (Abdullah isteği — "Kaldır"): Fatura / Teslimat adresi kutularındaki kopyala tuşu kaldırıldı.
@@ -632,7 +638,7 @@ var HareketTablo = (function(){
     // 06.12.2026 (Abdullah onayı — "Öneri 2"): Fatura / Teslimat / Yetkili / Not AYRI kutular yerine TEK kartta satır satır;
     // etiket yazının başında renkli kapsül (cari-blok-style.css .cb-tek). Bölüm sınıfları (cb-kart/cb-bas/cb-govde) aynen
     // korunur: Gönder'in "Değiştir" tuşu ve kopyala tuşu bunlara bağlı.
-    return html + (kartlar ? "<div class='cb-tek'>" + kartlar + "</div>" : "");
+    return html + ((kosulSatiri || kartlar) ? "<div class='cb-tek'>" + kosulSatiri + kartlar + "</div>" : "");
   }
 
   // Adres kartındaki kopyala tuşu (yalnız ekran; Mail/PNG'de basılmaz). Tek dinleyici — tüm sayfalar için.

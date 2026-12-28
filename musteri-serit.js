@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.28.12.26-20:24.1947
+  musteri-serit.js — TKP.28.12.26-20:47.1948
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -50,7 +50,7 @@ var MusteriSeridi = (function(){
     // 21.12.2026 (Abdullah: "M ile başlayan kod sadece program içinde kullanılır, mail/WhatsApp'ta olamaz"): koduGizle
     // (yalnız Mail/WhatsApp görseli ve Mail önizlemesi geçer) yeniden dikkate alınır → M-kodu basılmaz; Mail'de varsa
     // yalnız "ENGOMO ABAS KOD" kutusu. Program içi şeritler (koduGizle yok) DEĞİŞMEDİ.
-    return kart(musteri, {ok: true, tikla: !!opts.islemTablosu, ustKod: opts.ustKod, koduGizle: !!opts.koduGizle});
+    return kart(musteri, {ok: true, tikla: !!opts.islemTablosu, ustKod: opts.ustKod, koduGizle: !!opts.koduGizle, konumGizle: opts.konumGizle});
   }
 
   // ================================================================ YENİ MÜŞTERİ ŞERİDİ KARTI (02.12.2026, Abdullah'ın fotoğraflı tasarımı)
@@ -62,9 +62,10 @@ var MusteriSeridi = (function(){
   // sayfaya özel büyük/küçük ölçü kuralı tanımlanmaz. Uzun isim kesilmez, en çok 2 satıra iner.
   // 28.12.2026 (Abdullah onayı — "B2 + paylaştığım görsel" harmanı, son hâl): BEYAZ kart, mavi çerçeve; solda eğik lacivert şerit + bina ikonu;
   // en üstte TEK SATIR düz metin kodlar: "Program kodu M-xxxx" (KIRMIZI) | kısa dikey çizgi | "Engomo Abas kodu nnnn" (MAVİ);
-  // altında isim (tam genişlik), solan mavi çizgi, pin + İLÇE - İL; › oku yalnız isim/konum bloğunun yanında (kod satırı okun üstüne uzanır).
+  // altında isim (tam genişlik); › oku yalnız isim bloğunun yanında (kod satırı okun üstüne uzanır).
+  // 28.12.2026 (Abdullah — "B"): isim altındaki çizgi ve İLÇE - İL satırı kalktı (konum adres panelinde). İLÇE - İL yalnız çağıran
+  // AÇIKÇA konumGizle:false verirse basılır (fatura adresi olmayan müşteri — konum bilgisi kaybolmasın).
   // Mail/WhatsApp görseli (koduGizle): Program kodu (M-) ASLA yok, ok yok; yalnız "Engomo Abas kodu" satırı (kod varsa).
-  // html2canvas clip-path çizemediği için eğik şerit satır içi SVG ile çizilir.
   function kartStilEkle(){
     if(typeof document === "undefined" || document.getElementById("msKartStil")) return;
     var st = document.createElement("style");
@@ -73,11 +74,12 @@ var MusteriSeridi = (function(){
       ".ms-kart{position:relative;display:flex;align-items:stretch;box-sizing:border-box;background:linear-gradient(180deg,#ffffff,#eef2f8);border:2px solid #1b5fd1;border-radius:16px;overflow:hidden;box-shadow:0 3px 8px rgba(11,40,90,.15);color:#0b2545;font-family:inherit;text-align:left}"
     + ".ms-kart--tikla{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
     + ".ms-kart--tikla:active{opacity:.88}"
-    + ".ms-kart-serit{flex:none;position:relative;width:38px;align-self:stretch;min-height:56px}"
-    + ".ms-kart-serit svg.ms-kart-zemin{position:absolute;left:0;top:0;width:100%;height:100%;display:block}"
-    + ".ms-kart-bina{position:absolute;left:4px;top:50%;margin-top:-12px;width:24px;height:24px;color:#fff;display:block}"
-    + ".ms-kart-bina svg{display:block;width:24px;height:24px}"
-    + ".ms-kart-ic{flex:1 1 auto;min-width:0;padding:6px 6px 7px 2px}"
+    // 28.12.2026 (Abdullah — "B"): eğik şerit + bina logosu kalktı; başta kırmızı konum logosu + kısa dikey mavi çizgi.
+    + ".ms-kart-lp{flex:none;display:flex;align-items:center;gap:5px;padding:0 6px 0 7px}"
+    + ".ms-kart-lp .ms-kart-pin{display:block;width:21px;height:21px;color:#e0262d}"
+    + ".ms-kart-lp .ms-kart-pin svg{display:block;width:100%;height:100%}"
+    + ".ms-kart-lp i{display:block;width:2px;height:26px;border-radius:1px;background:#1b5fd1;opacity:.55}"
+    + ".ms-kart-ic{flex:1 1 auto;min-width:0;padding:6px 6px 7px 0}"
     + ".ms-kart-kodlar{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;white-space:nowrap;font-size:10px;font-weight:800;line-height:1.3;letter-spacing:-.1px;margin-bottom:1px}"
     + ".ms-kart-kodlar b{font-size:12px;font-weight:900;letter-spacing:0}"
     + ".ms-kart-pk{color:#d0202a}"
@@ -85,18 +87,14 @@ var MusteriSeridi = (function(){
     + ".ms-kart-ay{flex:none;display:block;width:1.5px;height:11px;margin:0 1px;background:#8a97a8}"
     + ".ms-kart-sat{display:flex;align-items:center;gap:4px}"
     + ".ms-kart-m{flex:1 1 auto;min-width:0}"
-    + ".ms-kart-ad{font-size:20.15px;font-weight:900;line-height:1.08;color:#0b2545;margin-top:1px;white-space:normal;overflow-wrap:break-word}"
-    + ".ms-kart-cz{height:2.5px;border-radius:2px;background:linear-gradient(90deg,#1b5fd1,#2f8cf5 70%,rgba(47,140,245,0));margin:3px 0;width:92%}"
-    + ".ms-kart-konum{display:flex;align-items:center;gap:4px;font-size:13.8px;font-weight:800;line-height:1.08;color:#0b2545;white-space:nowrap;overflow:hidden}"
+    + ".ms-kart-ad{font-size:20.15px;font-weight:900;line-height:1.1;color:#0b2545;margin-top:1px;white-space:normal;overflow-wrap:break-word}"
+    + ".ms-kart-konum{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:13.8px;font-weight:800;line-height:1.08;color:#0b2545;white-space:nowrap;overflow:hidden}"
     + ".ms-kart-konum span{overflow:hidden;text-overflow:ellipsis}"
     + ".ms-kart-ik{flex:none;display:block;width:15px;height:15px;color:#e0262d}"
     + ".ms-kart-ik svg,.ms-kart-ok svg{display:block;width:100%;height:100%}"
     + ".ms-kart-ok{flex:none;display:block;width:20px;height:20px;color:#1b5fd1}";
     document.head.appendChild(st);
   }
-  var SERIT_SVG = "<svg class='ms-kart-zemin' viewBox='0 0 38 100' preserveAspectRatio='none' aria-hidden='true'>"
-    + "<polygon points='0,0 34,0 24,100 0,100' fill='#073B70'/><polygon points='34,0 38,0 28,100 24,100' fill='#2f8cf5'/></svg>";
-  var BINA_SVG = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linejoin='round'><path d='M3 21h18M5 21V10h4v11M9 21V4h6v17M15 21V9h4v12'/><path d='M11.5 7h1M11.5 10h1M11.5 13h1M6.5 13h1M16.5 12h1M16.5 15h1M6.5 16h1'/></svg>";
   function kodlarHtml(programKod, eakKod){
     var p = [];
     if(programKod) p.push("<span class='ms-kart-pk'>Program kodu <b>" + esc(programKod) + "</b></span>");
@@ -153,7 +151,7 @@ var MusteriSeridi = (function(){
       ? CustomerData.konumMetni(musteri)
       : [musteri.sehir, musteri.il].filter(Boolean).join(" / ");
     konum = String(konum || "").replace(/\s*\/\s*/g, " - ").toLocaleUpperCase("tr-TR");   // fotoğraftaki biçim: "İLÇE - İL"
-    // 12.12.2026: konum her yerde şeritte görünür (Sepet tasarımı ortak; eski konumGizle kaldırıldı).
+    // 28.12.2026: konum şeritte yalnız opts.konumGizle === false ise (fatura adresi olmayan müşteri) görünür.
     // ustKod verilmişse (metin, boş da olabilir) AÇIK değerdir (Gönder önizlemesi / Mail PNG); verilmemişse müşteri kaydındaki engomuKod
     // yalnız program içi şeritlerde (koduGizle değilken) gösterilir — Mail/WhatsApp görseline kendiliğinden girmez.
     var acikKod = (opts.ustKod !== undefined && opts.ustKod !== null);
@@ -164,13 +162,12 @@ var MusteriSeridi = (function(){
     if(programMi) eakIzle();
     var okVar = !opts.koduGizle;   // 28.12.2026: Mail/WhatsApp görselinde › oku yok (onaylı tasarım)
     return "<div class='ms-kart" + (opts.tikla ? " ms-kart--tikla" : "") + "'" + (opts.tikla ? " role='button' tabindex='0' data-ms-tikla='1'" : "") + (programMi ? " data-ms-id=\"" + esc(musteri.id) + "\"" : "") + ">"
-      + "<span class='ms-kart-serit' aria-hidden='true'>" + SERIT_SVG + "<span class='ms-kart-bina'>" + BINA_SVG + "</span></span>"
+      + "<span class='ms-kart-lp' aria-hidden='true'>" + ik("pin", "ms-kart-pin") + "<i></i></span>"
       + "<div class='ms-kart-ic'>"
       + kodlarHtml(programKod, eakKod)
       + "<div class='ms-kart-sat'><div class='ms-kart-m'>"
       + "<div class='ms-kart-ad'>" + esc(musteri.ad) + "</div>"
-      + "<div class='ms-kart-cz'></div>"
-      + (konum ? "<div class='ms-kart-konum'>" + ik("pin", "ms-kart-ik") + "<span>" + esc(konum) + "</span></div>" : "")
+      + (konum && opts.konumGizle === false ? "<div class='ms-kart-konum'>" + ik("pin", "ms-kart-ik") + "<span>" + esc(konum) + "</span></div>" : "")
       + "</div>" + (okVar ? ik("sag", "ms-kart-ok") : "") + "</div>"
       + "</div></div>";
   }
