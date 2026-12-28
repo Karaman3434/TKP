@@ -28,15 +28,113 @@ var KmData = (function(){
   var hakkiDinleyicileri = [];
 
   var merkezKilit = {};
-  function ayKilidi(anahtar){ return (anahtar && merkezKilit[String(anahtar).slice(0, 7)]) || null; }
-  function kilitHatasi(anahtar){ return ayKilidi(anahtar) ? new Error("Bu ay merkeze gönderildi, liste kilitli — kayıt değiştirilemez.") : null; }
+  // DÖNEMLER (28.12.2026, Abdullah: "listeleri ay ay değil, kapatılan gün baz alınarak oluşturalım"):
+  // kmTakipAyarlari/merkezeGonderilen altında iki tür anahtar var:
+  //  · "YYYY-MM"    — ay dönemi kapatıldı (eski kayıtlar). Dönem ayın 1'inde başlar; sınır = sonraki ayın 1'i,
+  //                   ama ay bitmeden gönderildiyse (zaman o ayın içindeyse) sınır = gönderildiği gün.
+  //  · "YYYY-MM-DD" — açık dönem bu gün kapatıldı; bu gün YENİ dönemin ilk günüdür (o günün bitiş km'si ertesi sabah yazılır).
+  // Kapanan dönem = [başlangıç, sınır − 1 gün]. Son sınırdan sonrası tek bir AÇIK dönemdir (merkeze gönderilene kadar sürer).
+  // İlk kapanan dönemden önceki ve kapanan dönemler arasında kalan günler eskisi gibi aylara bölünür.
+  // Dönem adı: dönem ayın 1–15'inde başladıysa o ay, 16'sından sonra başladıysa sonraki ay (28.12.2026 → OCAK 2027).
+  var AYLAR_D = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  function gunStr(d){ return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function gunEkle(g, n){ var p = g.split("-"); return gunStr(new Date(+p[0], p[1] - 1, +p[2] + n)); }
+  function sonrakiAyBasi(ay){ var p = ay.split("-"); return gunStr(new Date(+p[0], +p[1], 1)); }
+  function ayinSonGunu(ay){ var p = ay.split("-"); return gunStr(new Date(+p[0], +p[1], 0)); }
+  function donemAdAyi(bas){ var p = bas.split("-"); return +p[2] <= 15 ? bas.slice(0, 7) : sonrakiAyBasi(bas.slice(0, 7)).slice(0, 7); }
+  function donemler(){
+    var bugun = gunStr(new Date());
+    var kayitGunleri = Object.keys(kayitlar).filter(function(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort();
+    var sinirlar = [];
+    Object.keys(merkezKilit || {}).forEach(function(k){
+      var v = merkezKilit[k]; if(!v) return;
+      if(/^\d{4}-\d{2}$/.test(k)){
+        var ab = k + "-01", sab = sonrakiAyBasi(k), zg = v.zaman ? gunStr(new Date(v.zaman)) : sab;
+        sinirlar.push({sinir: (zg > ab && zg < sab) ? zg : sab, bas: ab, anahtar: k, kilit: v});
+      } else if(/^\d{4}-\d{2}-\d{2}$/.test(k)) sinirlar.push({sinir: k, bas: null, anahtar: k, kilit: v});
+    });
+    sinirlar.sort(function(a, b){ return a.sinir < b.sinir ? -1 : a.sinir > b.sinir ? 1 : 0; });
+    var liste = [];
+    function ayDonemleri(bas, son){ // [bas, son] aralığını aylara böler (son null = sınırsız değil, çağıran verir)
+      var g = bas;
+      while(g <= son){
+        var ay = g.slice(0, 7), as = ayinSonGunu(ay), s2 = as < son ? as : son;
+        liste.push({bas: g, son: s2, adAy: ay, kilit: null, kapatAnahtar: ay, tur: "ay"});
+        g = gunEkle(s2, 1);
+      }
+    }
+    var onceki = null;
+    sinirlar.forEach(function(sn){
+      var bas = sn.bas || onceki || (gunEkle(sn.sinir, -1).slice(0, 7) + "-01");
+      if(onceki && bas < onceki) bas = onceki;
+      if(bas >= sn.sinir) return; // boş dönem
+      if(onceki && bas > onceki) ayDonemleri(onceki, gunEkle(bas, -1));
+      if(!onceki && kayitGunleri.length && kayitGunleri[0] < bas) ayDonemleri(kayitGunleri[0].slice(0, 7) + "-01", gunEkle(bas, -1));
+      liste.push({bas: bas, son: gunEkle(sn.sinir, -1), adAy: donemAdAyi(bas), kilit: sn.kilit, kapatAnahtar: null, tur: "kapali"});
+      onceki = sn.sinir;
+    });
+    if(onceki){
+      var sonKayit = kayitGunleri.length ? kayitGunleri[kayitGunleri.length - 1] : onceki;
+      var adAy = donemAdAyi(onceki), plan = ayinSonGunu(adAy);
+      liste.push({bas: onceki, son: null, planSon: sonKayit > plan ? sonKayit : plan, adAy: adAy, kilit: null, kapatAnahtar: "bugun", tur: "acik"});
+    } else {
+      // Hiç kapanan dönem yok: eskisi gibi aylar (bu ay dahil).
+      var ilk = kayitGunleri.length ? kayitGunleri[0].slice(0, 7) + "-01" : bugun.slice(0, 7) + "-01";
+      var sonA = kayitGunleri.length && kayitGunleri[kayitGunleri.length - 1] > bugun ? kayitGunleri[kayitGunleri.length - 1] : bugun;
+      ayDonemleri(ilk, ayinSonGunu(sonA.slice(0, 7)));
+    }
+    // Kayıt bulunmayan eski ay dönemlerini listeden çıkar (açık/kapalı dönemler ve bugünün dönemi hep kalır).
+    return liste.filter(function(d){
+      if(d.tur !== "ay") return true;
+      if(d.bas <= bugun && bugun <= d.son) return true;
+      return kayitGunleri.some(function(k){ return k >= d.bas && k <= d.son; });
+    }).map(function(d){
+      d.id = d.bas;
+      d.ad = AYLAR_D[+d.adAy.slice(5, 7) - 1] + " " + d.adAy.slice(0, 4);
+      d.gosterSon = d.son || d.planSon;
+      return d;
+    }).reverse(); // yeni dönem en üstte
+  }
+  function donemBul(id){ var l = donemler(); for(var i = 0; i < l.length; i++) if(l[i].id === id) return l[i]; return null; }
+  function gununDonemi(gun){
+    var l = donemler();
+    for(var i = 0; i < l.length; i++){ var d = l[i]; if(gun >= d.bas && (d.son === null || gun <= d.son)) return d; }
+    return null;
+  }
+  function donemKayitlari(d){
+    if(!d) return [];
+    return Object.keys(kayitlar).filter(function(k){ return k >= d.bas && (d.son === null || k <= d.son) && /^\d{4}-\d{2}-\d{2}$/.test(k); })
+      .sort().map(function(k){ return Object.assign({anahtar: k}, kayitlar[k]); });
+  }
+  // ayKilidi(gün "YYYY-MM-DD"): gün kapanmış (merkeze gönderilmiş) bir döneme aitse o dönemin kilit kaydı.
+  function ayKilidi(anahtar){
+    if(!anahtar) return null;
+    anahtar = String(anahtar);
+    if(anahtar.length === 7) return merkezKilit[anahtar] || null;
+    var d = gununDonemi(anahtar);
+    return (d && d.kilit) || null;
+  }
+  function kilitHatasi(anahtar){ return ayKilidi(anahtar) ? new Error("Bu gün merkeze gönderilmiş döneme ait, liste kilitli — kayıt değiştirilemez.") : null; }
+  // Dönemi kapat (merkeze gönderildi): açık dönemde anahtar = bugün (yeni dönemin ilk günü), ay döneminde "YYYY-MM".
+  function donemKapat(id, geriBildir){
+    try{
+      var d = donemBul(id);
+      if(!d || d.kilit){ geriBildir(false, new Error("Dönem bulunamadı ya da zaten gönderildi.")); return; }
+      var anahtar = d.kapatAnahtar === "bugun" ? gunStr(new Date()) : d.kapatAnahtar;
+      if(d.kapatAnahtar === "bugun" && anahtar <= d.bas){ geriBildir(false, new Error("Dönem bugün başladı; kapatılacak gün yok.")); return; }
+      var deger = {zaman: Date.now()};
+      firebase.database().ref("kmTakipAyarlari/merkezeGonderilen/" + anahtar).set(deger).then(function(){
+        merkezKilit[anahtar] = deger; geriBildir(true, deger);
+      }).catch(function(e){ geriBildir(false, e); });
+    }catch(e){ geriBildir(false, e); }
+  }
 
   function baslat(){
     try{
       if(!firebase.apps.length){ firebase.initializeApp(ISTAKIP_FIREBASE_CONFIG); }
       var db = firebase.database();
       // MERKEZE GÖNDERİLEN AYLAR (28.12.2026): kilitli ayın kayıtları hiçbir sayfadan değiştirilemez (bkz. kilitHatasi).
-      db.ref("kmTakipAyarlari/merkezeGonderilen").on("value", function(snap){ merkezKilit = snap.val() || {}; }, function(){});
+      db.ref("kmTakipAyarlari/merkezeGonderilen").on("value", function(snap){ merkezKilit = snap.val() || {}; dinleyiciler.forEach(function(fn){ fn(); }); }, function(){});
       db.ref("kmTakip").on("value", function(snap){
         kayitlar = snap.val() || {};
         dinleyiciler.forEach(function(fn){ fn(); });
@@ -614,6 +712,11 @@ var KmData = (function(){
     imzaKaydet: imzaKaydet,
     merkezeGonderildiKaydet: merkezeGonderildiKaydet,
     ayKilidi: ayKilidi,
+    donemler: donemler,
+    donemBul: donemBul,
+    gununDonemi: gununDonemi,
+    donemKayitlari: donemKayitlari,
+    donemKapat: donemKapat,
     baslangicGerekliMi: baslangicGerekliMi,
     baslangicKaydet: baslangicKaydet,
     hatirlatmaNotunuOku: hatirlatmaNotunuOku,

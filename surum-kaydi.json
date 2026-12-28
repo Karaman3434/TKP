@@ -3,26 +3,37 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-14:10.1945",
-    "timestamp": 1798467006376,
-    "dateTime": "28.12.2026 14:10",
-    "title": "KM Kayıtlar: ay listesinde MERKEZE GÖNDERİLDİ etiketi",
-    "summary": "Ay seçici artık programın kendi penceresinde açılır. Merkeze gönderilmiş ayın yanında 🔒 MERKEZE GÖNDERİLDİ etiketi, ay adının altında Ay kilitlendi yazısı ve gönderim günü görünür; seçili ay ✓ ile işaretlidir.",
+    "id": "TKP.28.12.26-15:19.1946",
+    "timestamp": 1798471140212,
+    "dateTime": "28.12.2026 15:19",
+    "title": "KM Kayıtlar: aylar yerine dönemler (merkeze gönderildiği günden bölünür)",
+    "summary": "Liste artık ay ay değil dönem dönem: Merkeze Gönder'e basılan gün yeni dönemin ilk günü olur, önceki dönem bir gün öncesinde biter ve kilitlenir. Dönem adı: dönem ayın 1–15'inde başladıysa o ay, sonra başladıysa sonraki ay (28.12.2026 → OCAK 2027). DÖNEM etiketi: tarih aralığı, altında çizgi, altında dönem adı (ekran, PNG, Excel). AY SEÇ penceresi (1945) DÖNEM SEÇ penceresine dönüştü (AÇIK / GÖNDERİLDİ etiketleri). Aralık 2026 bugün gönderildiği için 01.12–27.12 kilitli, 28.12'den itibaren günlük km girişi açık.",
     "changedFiles": [
-      "avans-takibi.html",
-      "avans-toplam.html",
+      "km-data.js",
       "km-kayitlar-render.js",
       "km-kayitlar.html",
       "km-style.css",
-      "km.html",
-      "surum-kaydi.json",
-      "yillik-km-odeme.html"
+      "surum-kaydi.json"
     ],
-    "version": "TKP.28.12.26-14:10.1945",
-    "date": "28.12.2026 14:10",
+    "version": "TKP.28.12.26-15:19.1946",
+    "date": "28.12.2026 15:19",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-15:19.1946",
+      "timestamp": 1798471140212,
+      "dateTime": "28.12.2026 15:19",
+      "title": "KM Kayıtlar: aylar yerine dönemler (merkeze gönderildiği günden bölünür)",
+      "summary": "Liste artık ay ay değil dönem dönem: Merkeze Gönder'e basılan gün yeni dönemin ilk günü olur, önceki dönem bir gün öncesinde biter ve kilitlenir. Dönem adı: dönem ayın 1–15'inde başladıysa o ay, sonra başladıysa sonraki ay (28.12.2026 → OCAK 2027). DÖNEM etiketi: tarih aralığı, altında çizgi, altında dönem adı (ekran, PNG, Excel). AY SEÇ penceresi (1945) DÖNEM SEÇ penceresine dönüştü (AÇIK / GÖNDERİLDİ etiketleri). Aralık 2026 bugün gönderildiği için 01.12–27.12 kilitli, 28.12'den itibaren günlük km girişi açık.",
+      "changedFiles": [
+        "km-data.js",
+        "km-kayitlar-render.js",
+        "km-kayitlar.html",
+        "km-style.css",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.28.12.26-14:10.1945",
       "timestamp": 1798467006376,
