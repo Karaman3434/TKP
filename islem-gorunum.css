@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.28.12.26-23:01.1953
+/* islem-gorunum.css — TKP.28.12.26-23:09.1954
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -223,3 +223,19 @@ html body #islemlerListesi .sr-kart .sr-kv > span{background:#d3e2f6!important;c
 html body #islemlerListesi .sr-kart .sr-kv--eur b,html body #islemlerListesi .sr-kart .sr-kv--eur .sr-tutar-h b{color:#1252b8!important}
 html body #islemlerListesi .sr-grup-baslik{background:linear-gradient(180deg,#0d4a8c,#0a2f63)!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(10,39,102,.18)!important}
 html body #islemlerListesi, html body #islemlerListesi *, html body #islemlerListesi *::before, html body #islemlerListesi *::after{font-family:"TKP Dar","Roboto Condensed","Arial Narrow",sans-serif!important}
+
+/* =====================================================================================================
+   DİĞER LİSTELER (28.12.2026, Abdullah: "Diğer listelerdeki kartları da bu tasarıma çevir"):
+   Müşteriler listesi (#musteriListesi .musteri-karti), Fatura Vade Takip (#vtListe .vt-a-kart), Takip Gerekenler
+   (#islemlerListesi .sr-kart, yukarıdaki kurallar) — aynı açık zemin, aynı ince açık mavi çerçeve + gölge,
+   tutar kutularında açık mavi zemin + etiket bandı, dar yazı tipi. Kart içeriği aynen kalır.
+   ===================================================================================================== */
+html body:has(#musteriListesi), html body:has(#vtListe){background:#f4f7fc!important}
+html body #musteriListesi .musteri-karti,
+html body #musteriListesi .musteri-karti:last-child,
+html body #vtListe .vt-a-kart{border:1.5px solid #b9cbe6!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important;background:#fff!important}
+html body #vtListe .vt-a-kv{background:#edf3fc!important;border:1px solid #d6e2f2!important;padding:0 0 3px!important;overflow:hidden}
+html body #vtListe .vt-a-kv span{background:#d3e2f6;color:#0b2a5b!important;padding:2px 2px 1.5px;margin:0 0 2px}
+html body #vtListe .vt-a-kv--eur b{color:#1252b8}
+html body #musteriListesi, html body #musteriListesi *, html body #vtListe, html body #vtListe *,
+html body #musteriListesi *::before, html body #musteriListesi *::after, html body #vtListe *::before, html body #vtListe *::after{font-family:"TKP Dar","Roboto Condensed","Arial Narrow",sans-serif!important}
