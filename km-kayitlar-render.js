@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.28.12.26-12:27.1942 */
+/* km-kayitlar-render.js — TKP.28.12.26-12:45.1943 */
 /*
   km-kayitlar-render.js
   ======================
@@ -115,6 +115,61 @@ function kmIslemMenusu(){
   document.body.appendChild(d);
 }
 
+function kmDuzenPenceresi(anahtar, alan){
+  var kayit = KmData.kaydiOku(anahtar) || {};
+  var mevcut = alan === "bitis" ? kayit.bitisKm : kayit.km;
+  mevcut = (mevcut === undefined || mevcut === null) ? "" : String(mevcut);
+  var GUN = ["PAZAR","PAZARTESİ","SALI","ÇARŞAMBA","PERŞEMBE","CUMA","CUMARTESİ"];
+  function tarihYaz(a){ var p = a.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
+  function gunAdi(a){ var p = a.split("-"); return GUN[new Date(+p[0], p[1] - 1, +p[2]).getDay()]; }
+  function deg(x){ return (x === null || x === undefined || x === "") ? "-" : x; }
+  function hucre(e, y){
+    if(String(deg(e)) === String(deg(y))) return "<td>" + deg(y) + "</td>";
+    return "<td class='kmd-degisti'><s>" + deg(e) + "</s><b>" + deg(y) + "</b></td>";
+  }
+  var d = document.createElement("div"); d.className = "kmm-dim";
+  d.innerHTML = "<div class='kmm kmd' role='dialog' aria-modal='true'>"
+    + "<div class='kmm-bas'>" + (alan === "bitis" ? "BİTİŞ KM" : "BAŞLANGIÇ KM") + " · " + tarihYaz(anahtar) + " " + gunAdi(anahtar) + "<button type='button' data-kmd-kapat aria-label='Kapat'>✕</button></div>"
+    + "<div class='kmd-govde'>"
+    +   "<label class='kmd-giris'><span>Yeni " + (alan === "bitis" ? "bitiş" : "başlangıç") + " km <small>şu an: " + deg(mevcut) + "</small></span>"
+    +   "<input type='text' inputmode='numeric' autocomplete='off' value='" + mevcut + "'></label>"
+    +   "<div class='kmd-bas2'>KAYDEDİNCE DEĞİŞECEKLER</div><div class='kmd-onizle'></div>"
+    + "</div>"
+    + "<div class='kmd-tuslar'><button type='button' class='kmd-vazgec' data-kmd-kapat>Vazgeç</button><button type='button' class='kmd-kaydet'>✓ Kaydet</button></div>"
+    + "</div>";
+  var inp = d.querySelector("input"), on = d.querySelector(".kmd-onizle"), kb = d.querySelector(".kmd-kaydet");
+  function ciz(){
+    var v = inp.value.replace(/[^0-9.,]/g, "").replace(",", ".");
+    if(v === mevcut || (v === "" && mevcut === "")){ on.innerHTML = "<p class='kmd-bos'>Henüz değişiklik yok. Yeni km'yi yazın.</p>"; kb.disabled = true; return; }
+    var plan = KmData.kmZincirPlani(anahtar, alan, v);
+    if(plan.hata){ on.innerHTML = "<p class='kmd-hata'>" + plan.hata + "</p>"; kb.disabled = true; return; }
+    var h = "<table><thead><tr><th>TARİH</th><th>BAŞL.</th><th>BİTİŞ</th><th>İŞ</th><th>ÖZEL</th></tr></thead><tbody>";
+    plan.gunler.forEach(function(g){
+      h += "<tr" + (g.anahtar === anahtar ? " class='kmd-bu'" : "") + "><td class='kmd-t'>" + tarihYaz(g.anahtar).slice(0, 5) + "<small>" + gunAdi(g.anahtar).slice(0, 3) + "</small></td>"
+        + hucre(g.eski.km, g.yeni.km) + hucre(g.eski.bitisKm, g.yeni.bitisKm) + hucre(g.eski.isKm, g.yeni.isKm) + hucre(g.eski.ozelKm, g.yeni.ozelKm) + "</tr>";
+    });
+    h += "</tbody></table>";
+    if(plan.kilitliKomsu) h += "<p class='kmd-not'>🔒 " + tarihYaz(plan.kilitliKomsu) + " merkeze gönderilmiş aya ait, o gün değişmez.</p>";
+    if(plan.uyari){ h += "<p class='kmd-hata'>⚠ " + tarihYaz(plan.uyari) + ": bitiş km başlangıçtan küçük olamaz.</p>"; kb.disabled = true; }
+    else kb.disabled = false;
+    on.innerHTML = h;
+  }
+  function kapat(){ if(d.parentNode) d.parentNode.removeChild(d); }
+  inp.addEventListener("input", ciz);
+  d.addEventListener("click", function(ev){ var t = ev.target; if(t === d || (t.closest && t.closest("[data-kmd-kapat]"))) kapat(); });
+  kb.addEventListener("click", function(){
+    var v = inp.value.replace(/[^0-9.,]/g, "").replace(",", ".");
+    kb.disabled = true; kb.textContent = "Kaydediliyor…";
+    KmData.kmZincirGuncelle(anahtar, alan, v, function(ok, err){
+      if(!ok){ kb.disabled = false; kb.textContent = "✓ Kaydet"; hataGoster("Kaydedilemedi: " + (err && err.message ? err.message : (err || "bilinmeyen hata"))); return; }
+      kapat();
+    });
+  });
+  document.body.appendChild(d);
+  ciz();
+  inp.focus(); try{ inp.setSelectionRange(0, inp.value.length); }catch(e){}
+}
+
 function tabloyuCiz(){
   try{
     var simdi0 = new Date();
@@ -163,8 +218,8 @@ function tabloyuCiz(){
         + "<td class='km-td-saat' contenteditable='" + ce + "' data-alan='saat'>" + saatGosterim + "</td>"
         + "<td class='km-td-metin' contenteditable='" + ce + "' data-alan='guzergah'>" + (k.guzergah||"-") + "</td>"
         + "<td class='km-td-metin' contenteditable='" + ce + "' data-alan='ziyaret'>" + (k.ziyaretYerleri||"-") + "</td>"
-        + "<td contenteditable='" + ce + "' data-alan='baslangic' class='km-td-baslangic" + baslangicSinifi + "'>" + (k.km!=null?k.km:"-") + "</td>"
-        + "<td contenteditable='" + ce + "' data-alan='bitis'>" + (k.bitisKm!=null?k.bitisKm:"-") + "</td>"
+        + "<td data-kmduzen='baslangic' class='km-td-baslangic km-td-kmduzen" + baslangicSinifi + "'>" + (k.km!=null?k.km:"-") + "</td>"
+        + "<td data-kmduzen='bitis' class='km-td-kmduzen'>" + (k.bitisKm!=null?k.bitisKm:"-") + "</td>"
         + "<td class='km-td-is' contenteditable='" + ce + "' data-alan='isKm'>" + (k.isKm!=null?k.isKm:"-") + "</td>"
         + "<td class='km-td-ozel' contenteditable='" + ce + "' data-alan='ozelKm'>" + (k.ozelKm!=null?k.ozelKm:"-") + "</td>"
         + "</tr>";
@@ -177,6 +232,11 @@ function tabloyuCiz(){
     bilgiSeridiniGuncelle(goruntulenenAy);
 
     if(kilitli) return; // merkeze gönderilmiş ay: hücreler düzenlenemez
+    // BAŞLANGIÇ / BİTİŞ KM (28.12.2026): tabloda doğrudan yazılmaz; dokununca düzenleme penceresi açılır, kaydetmeden önce
+    // komşu gün ve İş/Özel km'de ne değişeceğini gösterir (yanlışlıkla dokunma hiçbir şeyi değiştirmez).
+    govde.querySelectorAll("[data-kmduzen]").forEach(function(td){
+      td.addEventListener("click", function(){ kmDuzenPenceresi(this.closest("tr").getAttribute("data-anahtar"), this.getAttribute("data-kmduzen")); });
+    });
     govde.querySelectorAll("[contenteditable]").forEach(function(td){
       td.addEventListener("blur", function(){
         var tr = this.closest("tr");
