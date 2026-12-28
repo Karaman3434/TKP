@@ -27,10 +27,16 @@ var KmData = (function(){
   var hakkilar = {};
   var hakkiDinleyicileri = [];
 
+  var merkezKilit = {};
+  function ayKilidi(anahtar){ return (anahtar && merkezKilit[String(anahtar).slice(0, 7)]) || null; }
+  function kilitHatasi(anahtar){ return ayKilidi(anahtar) ? new Error("Bu ay merkeze gönderildi, liste kilitli — kayıt değiştirilemez.") : null; }
+
   function baslat(){
     try{
       if(!firebase.apps.length){ firebase.initializeApp(ISTAKIP_FIREBASE_CONFIG); }
       var db = firebase.database();
+      // MERKEZE GÖNDERİLEN AYLAR (28.12.2026): kilitli ayın kayıtları hiçbir sayfadan değiştirilemez (bkz. kilitHatasi).
+      db.ref("kmTakipAyarlari/merkezeGonderilen").on("value", function(snap){ merkezKilit = snap.val() || {}; }, function(){});
       db.ref("kmTakip").on("value", function(snap){
         kayitlar = snap.val() || {};
         dinleyiciler.forEach(function(fn){ fn(); });
@@ -210,6 +216,7 @@ var KmData = (function(){
     try{
       var db = firebase.database();
       var bugun = bugunAnahtari();
+      var kh = kilitHatasi(bugun); if(kh){ geriBildir(false, kh); return; }
 
       var bugunKaydi = Object.assign({}, kayitlar[bugun]||{}, {
         km: bugunkuKm,
@@ -226,6 +233,8 @@ var KmData = (function(){
       // (hafta sonu, tatil, izin) doğru önceki kayda bağlanır.
       var oncekiKayitliGun = sonKayitliGunAnahtari(bugun);
       var oncekiKayit = oncekiKayitliGun ? kayitlar[oncekiKayitliGun] : null;
+      // Önceki kayıt merkeze gönderilmiş (kilitli) bir aydaysa ona dokunulmaz — gönderilen liste olduğu gibi kalır.
+      if(oncekiKayitliGun && ayKilidi(oncekiKayitliGun)) oncekiKayit = null;
       if(oncekiKayit && oncekiKayit.km!==undefined && oncekiKayit.km!==null && oncekiKayit.km!==""){
         var fark = farkHesapla(bugunkuKm, oncekiKayit.km);
         var oncekiKategori = etkinKategori(oncekiKayitliGun, oncekiKayit);   // 27.12.2026: özel gün → ÖZEL
@@ -248,6 +257,7 @@ var KmData = (function(){
 
   function ziyaretYerleriniKaydet(anahtar, ziyaretYerleri, geriBildir){
     try{
+      var kh = kilitHatasi(anahtar); if(kh){ geriBildir(false, kh); return; }
       var mevcut = kayitlar[anahtar];
       if(!mevcut){ geriBildir(false, "Önce günün kilometresini girin."); return; }
       var db = firebase.database();
@@ -269,6 +279,7 @@ var KmData = (function(){
   };
   function hucreGuncelle(anahtar, alanAdi, deger, geriBildir){
     try{
+      var kh = kilitHatasi(anahtar); if(kh){ geriBildir(false, kh); return; }
       var firebaseAlan = ALAN_HARITA[alanAdi];
       if(!firebaseAlan){ geriBildir(false, "Bilinmeyen alan"); return; }
       var sayisalMi = (firebaseAlan==="km" || firebaseAlan==="bitisKm" || firebaseAlan==="isKm" || firebaseAlan==="ozelKm");
@@ -293,6 +304,7 @@ var KmData = (function(){
       if(d.getFullYear()!==yil || d.getMonth()!==ay-1 || d.getDate()!==gun){ geriBildir(false, "Geçersiz tarih."); return; }
       var yeniAnahtar = tarihAnahtari(d);
       if(yeniAnahtar === eskiAnahtar){ geriBildir(true); return; }
+      var kh = kilitHatasi(eskiAnahtar) || kilitHatasi(yeniAnahtar); if(kh){ geriBildir(false, kh); return; }
       if(kayitlar[yeniAnahtar]){ geriBildir(false, "Bu tarihte (" + yeniTarihGosterim + ") zaten başka bir kayıt var."); return; }
       var mevcutVeri = kayitlar[eskiAnahtar];
       if(!mevcutVeri){ geriBildir(false, "Taşınacak kayıt bulunamadı."); return; }
@@ -395,6 +407,16 @@ var KmData = (function(){
   // kullanıcının yüklediği imza, arka planı şeffaf PNG (data URL) olarak kmTakipAyarlari/imza'da.
   // Depo herkese açık olduğu için imza dosyası ASLA depoya konmaz — yalnız veritabanında durur. null → siler.
   // ayar: {imzaAci (derece), imzaBoyut (%)} — imza silinince ikisi de silinir.
+  // MERKEZE GÖNDERİLDİ (28.12.2026): kmTakipAyarlari/merkezeGonderilen/{YYYY-MM} = {zaman}. O ayın listesi kilitlenir.
+  function merkezeGonderildiKaydet(yilAy, geriBildir){
+    try{
+      var deger = {zaman: Date.now()};
+      var s = firebase.database().ref("kmTakipAyarlari/merkezeGonderilen/" + yilAy).set(deger);
+      if(s && s.then) s.then(function(){ if(geriBildir) geriBildir(true, deger); }).catch(function(e){ if(geriBildir) geriBildir(false, e); });
+      else if(geriBildir) geriBildir(true, deger);
+    }catch(e){ if(geriBildir) geriBildir(false, e); }
+  }
+
   function imzaKaydet(dataUrl, ayar, geriBildir){
     try{
       ayar = ayar || {};
@@ -421,6 +443,7 @@ var KmData = (function(){
   function baslangicKaydet(deger, geriBildir){
     try{
       var dun = dunAnahtari();
+      var kh = kilitHatasi(dun); if(kh){ geriBildir(false, kh); return; }
       var yeniKayit = Object.assign({}, kayitlar[dun]||{}, {km: deger, saat: (kayitlar[dun]&&kayitlar[dun].saat)||"23:59", sentetikBaslangic: true});
       firebase.database().ref("kmTakip/" + dun).set(yeniKayit).then(function(){
         geriBildir(true);
@@ -537,6 +560,8 @@ var KmData = (function(){
     ayarlarOku: ayarlarOku,
     ayarlarKaydet: ayarlarKaydet,
     imzaKaydet: imzaKaydet,
+    merkezeGonderildiKaydet: merkezeGonderildiKaydet,
+    ayKilidi: ayKilidi,
     baslangicGerekliMi: baslangicGerekliMi,
     baslangicKaydet: baslangicKaydet,
     hatirlatmaNotunuOku: hatirlatmaNotunuOku,

@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.28.12.26-00:57.1936 */
+/* km-kayitlar-render.js — TKP.28.12.26-12:27.1942 */
 /*
   km-kayitlar-render.js
   ======================
@@ -68,6 +68,53 @@ function yillikToplamiCiz(yil){
   document.getElementById("kmYilToplamOzel").textContent = toplamOzel + " km";
 }
 
+// MERKEZE GÖNDER (28.12.2026, Abdullah: "merkeze gönderildiği zaman … bir daha bu liste düzenlenemesin, tamamıyla kilitlensin").
+// Kayıt: kmTakipAyarlari/merkezeGonderilen/{YYYY-MM} = {zaman}. Kilitli ayda tablo hücreleri düzenlenemez, Kaydet pasif;
+// Excel'e Aktar ve Gönder (yalnız okur) açık kalır. Kilit geri alınmaz.
+function kmGorunenAy(){ var d = new Date(); return seciliYilAy || (d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2)); }
+function kmAyKilidi(ay){ var m = kmAyarlarOnbellek && kmAyarlarOnbellek.merkezeGonderilen; return (m && m[ay]) || (KmData.ayKilidi ? KmData.ayKilidi(ay) : null) || null; }
+function kmTarihSaat(ts){ var d = new Date(ts); var p = function(n){ return ("0" + n).slice(-2); }; return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes()); }
+function kmKilitUygula(ay){
+  var k = kmAyKilidi(ay), et = document.getElementById("kmKilitEt"), kb = document.getElementById("btnKmTabloKaydet");
+  if(et){ et.hidden = !k; et.innerHTML = k ? "🔒 MERKEZE GÖNDERİLDİ <small>" + kmTarihSaat(k.zaman).slice(0, 5) + "</small>" : ""; }
+  if(kb) kb.disabled = !!k;
+  var g = document.getElementById("kmTabloGovde"); if(g) g.classList.toggle("km-kilitli", !!k);
+}
+function kmIslemMenusu(){
+  var ay = kmGorunenAy(), k = kmAyKilidi(ay);
+  var d = document.createElement("div"); d.className = "kmm-dim";
+  d.innerHTML = "<div class='kmm' role='dialog' aria-modal='true' aria-label='İşlemler'>"
+    + "<div class='kmm-bas'>" + KmData.ayAdiUret(ay).toLocaleUpperCase("tr-TR") + " · İŞLEMLER<button type='button' data-kmm-kapat aria-label='Kapat'>✕</button></div>"
+    + "<button type='button' class='kmm-s' data-kmm='excel'><i>📊</i><span><b>Excel'e Aktar</b><small>.xlsx dosyası indirilir</small></span></button>"
+    + "<button type='button' class='kmm-s' data-kmm='gonder'><i>📤</i><span><b>Gönder</b><small>Excel ya da PNG · WhatsApp ya da Mail</small></span></button>"
+    + (k ? "<div class='kmm-s kmm-s--gitti'><i>🔒</i><span><b>Merkeze gönderildi</b><small>" + kmTarihSaat(k.zaman) + " · liste kilitli</small></span></div>"
+         : "<button type='button' class='kmm-s kmm-s--merkez' data-kmm='merkez'><i>🏢</i><span><b>Merkeze Gönder</b><small>Ayın listesini kilitler, bir daha düzenlenemez</small></span></button>")
+    + "</div>";
+  function kapat(){ if(d.parentNode) d.parentNode.removeChild(d); }
+  d.addEventListener("click", function(ev){
+    var t = ev.target;
+    if(t === d || (t.closest && t.closest("[data-kmm-kapat]"))){ kapat(); return; }
+    var b = t.closest ? t.closest("[data-kmm]") : null; if(!b) return;
+    var ne = b.getAttribute("data-kmm");
+    if(ne === "excel"){ kapat(); excelAktar(); return; }
+    if(ne === "gonder"){ kapat(); kmGonder(); return; }
+    if(ne === "merkez"){
+      if(!KmData.ayinKayitlari(ay).length){ alert("Bu ayda hiç kayıt yok."); return; }
+      if(!confirm(KmData.ayAdiUret(ay) + " listesi merkeze gönderildi olarak işaretlenecek ve KİLİTLENECEK.\nBu aydaki kayıtlar bir daha değiştirilemez. Emin misiniz?")) return;
+      if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); // yazılmakta olan hücre önce kaydedilsin
+      b.disabled = true;
+      KmData.merkezeGonderildiKaydet(ay, function(ok, deger){
+        if(!ok){ b.disabled = false; hataGoster("Kaydedilemedi: " + (deger && deger.message ? deger.message : "izin yok")); return; }
+        kmAyarlarOnbellek.merkezeGonderilen = kmAyarlarOnbellek.merkezeGonderilen || {};
+        kmAyarlarOnbellek.merkezeGonderilen[ay] = deger;
+        kapat(); tabloyuCiz();
+        if(typeof bilgiGoster === "function") bilgiGoster("🔒 " + KmData.ayAdiUret(ay) + " merkeze gönderildi, liste kilitlendi.");
+      });
+    }
+  });
+  document.body.appendChild(d);
+}
+
 function tabloyuCiz(){
   try{
     var simdi0 = new Date();
@@ -82,6 +129,8 @@ function tabloyuCiz(){
     var govde = document.getElementById("kmTabloGovde");
     var bugunAnahtar = KmData.bugunAnahtari();
 
+    kmKilitUygula(goruntulenenAy);
+    var kilitli = !!kmAyKilidi(goruntulenenAy), ce = kilitli ? "false" : "true";
     if(kayitlar.length === 0){
       govde.innerHTML = "<tr><td colspan='8' style='text-align:center;color:#44494f;padding:16px 0;'>Bu ayda hiç kayıt yok.</td></tr>";
       document.getElementById("kmAyToplamIs").textContent = "0 km";
@@ -110,14 +159,14 @@ function tabloyuCiz(){
       // başlangıç, altta bitiş); tek saat varsa tek satır.
       var saatGosterim = (k.saat||"-").split("-").map(function(s){ return s.trim(); }).join("\n");
       return "<tr" + satirSinifi + " data-anahtar='" + k.anahtar + "'>"
-        + "<td class='km-td-tarih'><div class='km-tarih-gun' contenteditable='true' data-alan='tarih'>" + tarihGosterim + "</div><div class='km-tarih-adi'>" + gunAdiGosterim + "</div></td>"
-        + "<td class='km-td-saat' contenteditable='true' data-alan='saat'>" + saatGosterim + "</td>"
-        + "<td class='km-td-metin' contenteditable='true' data-alan='guzergah'>" + (k.guzergah||"-") + "</td>"
-        + "<td class='km-td-metin' contenteditable='true' data-alan='ziyaret'>" + (k.ziyaretYerleri||"-") + "</td>"
-        + "<td contenteditable='true' data-alan='baslangic' class='km-td-baslangic" + baslangicSinifi + "'>" + (k.km!=null?k.km:"-") + "</td>"
-        + "<td contenteditable='true' data-alan='bitis'>" + (k.bitisKm!=null?k.bitisKm:"-") + "</td>"
-        + "<td class='km-td-is' contenteditable='true' data-alan='isKm'>" + (k.isKm!=null?k.isKm:"-") + "</td>"
-        + "<td class='km-td-ozel' contenteditable='true' data-alan='ozelKm'>" + (k.ozelKm!=null?k.ozelKm:"-") + "</td>"
+        + "<td class='km-td-tarih'><div class='km-tarih-gun' contenteditable='" + ce + "' data-alan='tarih'>" + tarihGosterim + "</div><div class='km-tarih-adi'>" + gunAdiGosterim + "</div></td>"
+        + "<td class='km-td-saat' contenteditable='" + ce + "' data-alan='saat'>" + saatGosterim + "</td>"
+        + "<td class='km-td-metin' contenteditable='" + ce + "' data-alan='guzergah'>" + (k.guzergah||"-") + "</td>"
+        + "<td class='km-td-metin' contenteditable='" + ce + "' data-alan='ziyaret'>" + (k.ziyaretYerleri||"-") + "</td>"
+        + "<td contenteditable='" + ce + "' data-alan='baslangic' class='km-td-baslangic" + baslangicSinifi + "'>" + (k.km!=null?k.km:"-") + "</td>"
+        + "<td contenteditable='" + ce + "' data-alan='bitis'>" + (k.bitisKm!=null?k.bitisKm:"-") + "</td>"
+        + "<td class='km-td-is' contenteditable='" + ce + "' data-alan='isKm'>" + (k.isKm!=null?k.isKm:"-") + "</td>"
+        + "<td class='km-td-ozel' contenteditable='" + ce + "' data-alan='ozelKm'>" + (k.ozelKm!=null?k.ozelKm:"-") + "</td>"
         + "</tr>";
     }).join("");
 
@@ -127,6 +176,7 @@ function tabloyuCiz(){
     document.getElementById("kmToplamlarOzel").textContent = "Özel KM: " + toplamOzel;
     bilgiSeridiniGuncelle(goruntulenenAy);
 
+    if(kilitli) return; // merkeze gönderilmiş ay: hücreler düzenlenemez
     govde.querySelectorAll("[contenteditable]").forEach(function(td){
       td.addEventListener("blur", function(){
         var tr = this.closest("tr");
@@ -595,13 +645,19 @@ function kmBilgiDuzenle(sec){
     if(!imza){ k.className = "km-dz-imza"; k.innerHTML = "<span>İmza yüklü değil — 📷 İmza Yükle'ye dokunup imzanızın fotoğrafını seçin.</span>"; return; }
     imzaCevir(imza, imzaAci, function(u, w, h){
       k.className = "km-dz-imza km-dz-imza--onizle";
-      var sat = ""; for(var i = 0; i < 6; i++) sat += "<i></i>";
       var olcek = (k.clientWidth || 330) / 820;
+      // 28.12.2026 (Abdullah: "imzayı tekrar tekrar düzenleyebilmeliyim"): imza yukarı (KM satırlarının üstüne) taşındığında
+      // küçük örneğin dışında kalıp görünmüyor, tutulamıyordu → örnek tablo, imzanın en üst noktasını içine alacak kadar uzar.
+      var satSay = 6;
+      var sat = ""; for(var i = 0; i < satSay; i++) sat += "<i></i>";
       // PNG'deki konumun küçültülmüşü: çizgi ortası sağdan 145 px, imza çizgiden 4 px yukarıda; X/Y kaydırması aynı oranda.
       var yuk = IMZA_TABAN_PX * imzaBoyut / 100, gen = yuk * (w || 1) / (h || 1), sag = Math.max(4, 145 - gen / 2);
       k.innerHTML = "<div class='km-dz-ornek'>" + sat + "<u>TOPLAMLAR — İş KM · Özel KM</u></div><div class='km-dz-cizgi'>İMZA</div>"
         + "<img alt='İmza' draggable='false' src='" + u + "' style='height:" + Math.round(yuk * olcek) + "px;width:" + Math.round(gen * olcek) + "px;right:" + Math.round((sag - imzaX) * olcek) + "px;bottom:" + Math.round(13 - imzaY * olcek) + "px'>";
       k._olcek = olcek;
+      var im = k.querySelector("img"), tepe = im ? im.offsetTop : 0;
+      var orn = k.querySelector(".km-dz-ornek");
+      for(var j = 0; im && tepe < 4 && j < 80; j++){ orn.insertAdjacentHTML("afterbegin", "<i></i>"); tepe = im.offsetTop; }
     });
   }
   imzaCiz();
@@ -766,6 +822,7 @@ document.addEventListener("DOMContentLoaded", function(){
     var simdiB = new Date();
     var buAyAnahtariB = simdiB.getFullYear()+"-"+("0"+(simdiB.getMonth()+1)).slice(-2);
     bilgiSeridiniGuncelle(seciliYilAy || buAyAnahtariB);
+    tabloyuCiz(); // merkeze gönderilmiş ayın kilidi ayarlar gelince uygulansın
   });
 
   aySeciciyiDoldur();
