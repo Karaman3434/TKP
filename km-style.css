@@ -769,6 +769,17 @@ a.km-toplam-kutu--git:active { opacity: .7; }
 .kmm-s--gitti { background: #F6C811; cursor: default; }
 .kmm-s--gitti small { color: #5a4500; }
 
+/* AY SEÇ PENCERESİ (28.12.2026): kilitli ayın yanında MERKEZE GÖNDERİLDİ etiketi. */
+.km-ay-secici--tus { display: flex; align-items: center; justify-content: space-between; font-family: inherit; text-align: left; cursor: pointer; }
+.km-ay-secici--tus::after { content: "▾"; font-size: 16px; line-height: 1; padding-right: 6px; }
+.kma { display: flex; flex-direction: column; max-height: 100%; }
+.kma-liste { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.kma .kmm-s { gap: 8px; min-height: 54px; }
+.kma .kmm-s i { flex: none; width: 22px; font-size: 18px; font-weight: 900; }
+.kma .kmm-s .km-kilit-et { flex: none; font-size: 11px; padding: 4px 8px; }
+.kma .kmm-s b, .kma .kmm-s small { white-space: nowrap; }
+.kma .kma-secili { background: #e3edfb; }
+
 /* KM DÜZENLEME PENCERESİ (28.12.2026): başlangıç / bitiş km'ye dokununca açılır, kaydetmeden önce zincirleme değişiklikleri gösterir. */
 .km-td-kmduzen { cursor: pointer; text-decoration: underline dotted #8aa2c4; text-underline-offset: 4px; }
 .kmd-govde { padding: 12px 14px 4px; }
