@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.26.12.26-23:06.1912
+  belge-render.js — TKP.28.12.26-10:32.1938
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -327,7 +327,8 @@ function belgeyiCiz(kayit, musteri){
     // Gönder'in giden görseliyle BİREBİR aynı çerçeve dili, 18.10.2026).
     // GENEL TOPLAM ve PRİM iki AYRI, bağımsız, tam yuvarlak köşeli kutu.
     // ONAYLI İŞLEM TABLOSU: işlem etiketi + tarih/saat tek ortak panelden.
-    var teklifUstHtml = HareketTablo.islemHareketHtml(kayit.tip || "siparis", kayit.tarih || kayit.ts || null);
+    var teklifUstHtml = HareketTablo.islemHareketHtml(kayit.tip || "siparis", kayit.tarih || kayit.ts || null)
+      + (typeof HareketTablo !== "undefined" && HareketTablo.musteriAyracHtml ? HareketTablo.musteriAyracHtml() : "");   // 28.12.2026: Seçenek B
     var html = teklifUstHtml + "<div class='belge-kart belge-kart--cari-ust tip-" + (kayit.tip||"siparis") + (sorunluMu?" belge-kutu--sorunlu":"") + "'>"
       + durumRozetHtml
       + musteriBlokHtml
@@ -460,7 +461,7 @@ function bhpAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(bhpAbkModulYukleniyor) return;
   bhpAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.26.12.26-23:06.1912";
+  s.src = "acik-belge-kontrol.js?v=TKP.28.12.26-10:32.1938";
   s.onload = function(){
     bhpAbkModulYukleniyor = false;
     bhpAbkModulBekleyenler.forEach(function(fn){ fn(); });
