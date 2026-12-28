@@ -290,6 +290,56 @@ var KmData = (function(){
     }catch(e){ geriBildir(false, e); }
   }
 
+  // ZİNCİRLEME KM DÜZELTME (28.12.2026, Abdullah: "Excel sayfası üzerinden km'yi değiştirdiğimde diğer hücreler de
+  // otomatik değişmeli"): kural günlük girişle aynı — bir günün BİTİŞ km'si = bir sonraki kayıtlı günün BAŞLANGIÇ km'si,
+  // günün kullanımı = bitiş − başlangıç (iş günü → İŞ KM, özel gün / Özel seçilmiş gün → ÖZEL KM).
+  //  · BİTİŞ değişince: o günün İş/Özel km'si + sonraki günün başlangıcı ve onun İş/Özel km'si yeniden hesaplanır.
+  //  · BAŞLANGIÇ değişince: o günün İş/Özel km'si + önceki günün bitişi ve onun İş/Özel km'si yeniden hesaplanır.
+  // Komşu gün merkeze gönderilmiş (kilitli) bir aydaysa ona dokunulmaz.
+  // kmZincirPlani: YAZMADAN önce ne değişeceğini hesaplar — KM Kayıtlar'daki düzenleme penceresi bu planı gösterir,
+  // Kaydet'e basılınca AYNI plan yazılır (önizleme = kayıt). Dönüş: {hata, gunler:[{anahtar, eski:{km,bitisKm,isKm,ozelKm},
+  // yeni:{…}, kilitli}], guncellemeler:{yol: değer}, uyari}.
+  function kmZincirPlani(anahtar, alanAdi, deger){
+    var kh = kilitHatasi(anahtar); if(kh) return {hata: kh.message};
+    if(!kayitlar[anahtar]) return {hata: "Kayıt bulunamadı."};
+    var v = (deger === "" || deger == null || isNaN(parseFloat(deger))) ? null : parseFloat(deger);
+    var sirali = Object.keys(kayitlar).filter(function(k){ var r = kayitlar[k]; return r && r.km !== undefined && r.km !== null && r.km !== ""; }).sort();
+    var g = {}, kopya = {}, sira = [], kilitliKomsu = null;
+    function sayi(x){ return (x === undefined || x === null || x === "") ? null : x; }
+    function al(a){ if(!kopya[a]){ kopya[a] = Object.assign({}, kayitlar[a] || {}); sira.push(a); } return kopya[a]; }
+    function kullanimYaz(a){
+      var r = al(a), f = farkHesapla(r.bitisKm, r.km), kat = etkinKategori(a, r);
+      r.isKm = kat === "is" ? f : null; r.ozelKm = kat === "ozel" ? f : null;
+      g["kmTakip/" + a + "/isKm"] = r.isKm; g["kmTakip/" + a + "/ozelKm"] = r.ozelKm;
+    }
+    if(alanAdi === "bitis"){
+      var sonraki = sirali.filter(function(k){ return k > anahtar; })[0];
+      var r0 = al(anahtar); r0.bitisKm = v; g["kmTakip/" + anahtar + "/bitisKm"] = v; kullanimYaz(anahtar);
+      if(sonraki && v !== null){ if(ayKilidi(sonraki)) kilitliKomsu = sonraki; else { al(sonraki).km = v; g["kmTakip/" + sonraki + "/km"] = v; kullanimYaz(sonraki); } }
+    } else if(alanAdi === "baslangic"){
+      if(v === null) return {hata: "Başlangıç km boş bırakılamaz."};
+      var onceki = sirali.filter(function(k){ return k < anahtar; }).pop();
+      if(onceki){ if(ayKilidi(onceki)) kilitliKomsu = onceki; else { al(onceki).bitisKm = v; g["kmTakip/" + onceki + "/bitisKm"] = v; kullanimYaz(onceki); } }
+      var r1 = al(anahtar); r1.km = v; g["kmTakip/" + anahtar + "/km"] = v; kullanimYaz(anahtar);
+    } else return {hata: "Bilinmeyen alan"};
+    var uyari = null;
+    var gunler = sira.sort().map(function(a){
+      var e = kayitlar[a] || {}, y = kopya[a];
+      var eb = sayi(y.bitisKm), ek = sayi(y.km);
+      if(eb !== null && ek !== null && parseFloat(eb) < parseFloat(ek)) uyari = a;
+      return {anahtar: a, eski: {km: sayi(e.km), bitisKm: sayi(e.bitisKm), isKm: sayi(e.isKm), ozelKm: sayi(e.ozelKm)},
+              yeni: {km: ek, bitisKm: eb, isKm: sayi(y.isKm), ozelKm: sayi(y.ozelKm)}};
+    });
+    return {gunler: gunler, guncellemeler: g, uyari: uyari, kilitliKomsu: kilitliKomsu};
+  }
+  function kmZincirGuncelle(anahtar, alanAdi, deger, geriBildir){
+    try{
+      var plan = kmZincirPlani(anahtar, alanAdi, deger);
+      if(plan.hata){ geriBildir(false, new Error(plan.hata)); return; }
+      firebase.database().ref().update(plan.guncellemeler).then(function(){ geriBildir(true); }).catch(function(err){ geriBildir(false, err); });
+    }catch(e){ geriBildir(false, e); }
+  }
+
   // Tablodaki Tarih hücresini elle değiştirmek için: kayıt Firebase'de
   // tarihe göre (YYYY-MM-DD) anahtarlanıyor, yani "tarihi değiştirmek"
   // aslında kaydı eski anahtardan yeni anahtara TAŞIMAK demek. Hedef
@@ -548,6 +598,8 @@ var KmData = (function(){
     etkinKategori: etkinKategori,
     ziyaretYerleriniKaydet: ziyaretYerleriniKaydet,
     hucreGuncelle: hucreGuncelle,
+    kmZincirPlani: kmZincirPlani,
+    kmZincirGuncelle: kmZincirGuncelle,
     tarihiDegistir: tarihiDegistir,
     buAyinKayitlari: buAyinKayitlari,
     ayinKayitlari: ayinKayitlari,
