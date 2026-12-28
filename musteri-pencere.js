@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.28.12.26-10:32.1938 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.28.12.26-20:47.1948 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -398,14 +398,14 @@ var MusteriPencere = (function(){
   var ortakHazir = false, ortakBekleyen = [];
   function ortakYukle(tamam){
     if(!document.querySelector("link[href*='cari-blok-style.css']")){
-      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "cari-blok-style.css?v=TKP.13.12.26-10:23.1858"; document.head.appendChild(l);
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "cari-blok-style.css?v=TKP.28.12.26-20:47.1948"; document.head.appendChild(l);
     }
     if(typeof HareketTablo !== "undefined" && typeof IkonSvg !== "undefined"){ ortakHazir = true; tamam(); return; }
     ortakBekleyen.push(tamam);
     if(ortakBekleyen.length > 1) return;
     var kuyruk = [];
     if(typeof IkonSvg === "undefined") kuyruk.push("ikon-svg.js?v=TKP.10.12.26-08:42.1806");
-    if(typeof HareketTablo === "undefined") kuyruk.push("hareket-tablo.js?v=TKP.28.12.26-10:32.1938");
+    if(typeof HareketTablo === "undefined") kuyruk.push("hareket-tablo.js?v=TKP.28.12.26-20:47.1948");
     (function sonraki(){
       if(!kuyruk.length){ ortakHazir = true; var b = ortakBekleyen; ortakBekleyen = []; b.forEach(function(fn){ try{ fn(); }catch(e){} }); return; }
       var sc = document.createElement("script"); sc.src = kuyruk.shift(); sc.onload = sonraki;
