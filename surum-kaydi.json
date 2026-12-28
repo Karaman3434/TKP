@@ -3,20 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-10:50.1939",
-    "timestamp": 1798444205605,
-    "dateTime": "28.12.2026 10:50",
-    "title": "Sepet: MÜŞTERİ BİLGİLERİ başlığı",
-    "summary": "Sepet ekranında müşteri kartının üstünde 'MÜŞTERİ BİLGİLERİ' ayracı; HESAPLANAN ÜRÜNLER ayracı ile eşit 12px boşluk.",
+    "id": "TKP.28.12.26-11:27.1940",
+    "timestamp": 1798457246817,
+    "dateTime": "28.12.2026 11:27",
+    "title": "Ana sayfa: ZİYARET TAKVİMİ şeridi ve büyük ziyaret penceresi",
+    "summary": "Takvimin üstüne tam genişlikte sarı ZİYARET TAKVİMİ şeridi eklendi. Dokununca büyük pencere açılır: hafta içi günleri, gün sayısı sol üstte, gidilen bölge ortada büyük; birden çok bölge alt alta. Ay okları ile diğer aylar; güne dokununca ana takvimde o gün açılır. Küçük takvim hücreleri eski sade hâline döndü (bölge adı pencerede).",
     "changedFiles": [
-      "cart-render.js",
+      "home-takvim-render.js",
+      "home-takvim-style.css",
       "surum-kaydi.json"
     ],
-    "version": "TKP.28.12.26-10:50.1939",
-    "date": "28.12.2026 10:50",
+    "version": "TKP.28.12.26-11:27.1940",
+    "date": "28.12.2026 11:27",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-11:27.1940",
+      "timestamp": 1798457246817,
+      "dateTime": "28.12.2026 11:27",
+      "title": "Ana sayfa: ZİYARET TAKVİMİ şeridi ve büyük ziyaret penceresi",
+      "summary": "Takvimin üstüne tam genişlikte sarı ZİYARET TAKVİMİ şeridi eklendi. Dokununca büyük pencere açılır: hafta içi günleri, gün sayısı sol üstte, gidilen bölge ortada büyük; birden çok bölge alt alta. Ay okları ile diğer aylar; güne dokununca ana takvimde o gün açılır. Küçük takvim hücreleri eski sade hâline döndü (bölge adı pencerede).",
+      "changedFiles": [
+        "home-takvim-render.js",
+        "home-takvim-style.css",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.28.12.26-10:50.1939",
       "timestamp": 1798444205605,

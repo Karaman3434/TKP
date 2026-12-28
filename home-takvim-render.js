@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.27.12.26-23:01.1928
+  home-takvim-render.js — TKP.28.12.26-11:27.1940
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -137,11 +137,15 @@
       // bu ay dışındayken sağ kenarda "BUGÜN" hapı (dokununca bu aya döner).
       +   "<span id='htAyBaslik' class='ht-ay-etiket' aria-live='polite'></span>"
       +   "<button type='button' id='htBugunDon' class='ht-bugun-don' hidden>BUGÜN ›</button>"
+      // 28.12.2026 (Abdullah onayı, seçenek 2 + C): takvimin üstünde tam genişlikte sarı ZİYARET TAKVİMİ şeridi;
+      // dokununca büyük Ziyaret Takvimi penceresi açılır (bölge adları küçük hücrelere sığmadığı için orada gösterilir).
+      +   "<button type='button' id='htZiyaretAc' class='ht-ziyaret-serit'><span class='ht-ziyaret-ik' aria-hidden='true'>📍</span><span>ZİYARET TAKVİMİ</span><span class='ht-ziyaret-ok' aria-hidden='true'>›</span></button>"
       +   "<div class='ht-gun-basliklari'><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span class='ht-tatil-baslik'>Cmt</span><span class='ht-tatil-baslik'>Paz</span></div>"
       +   "<div class='ht-grid' id='htGrid'></div>"
       + "</div>";
     grid = document.getElementById("htGrid");
     swipeKur(document.getElementById("htTakvimKutu"));
+    document.getElementById("htZiyaretAc").onclick = function(ev){ ev.stopPropagation(); panelKapat(); ziyaretAc(yil, ay); };
     document.getElementById("htBugunDon").onclick = function(){
       var b = new Date(); yil = b.getFullYear(); ay = b.getMonth();
       panelKapat(); takvimiCiz();
@@ -190,7 +194,7 @@
 
   // BÖLGELER (27.12.2026, Abdullah: "takvim tarihlerinin, günün üstünde gidilen bölge ismi olsun"):
   // Bölgeler sayfası / KM girişinde işaretlenen günlük bölgeler (Firebase bolgeZiyaretleri/{YYYY-MM-DD}).
-  // Hücre dar: ilk bölge adı tek satır (sığmazsa …), birden çoksa "+N". Tamamı title'da.
+  // 28.12.2026: küçük hücrelerde gösterilmez; büyük ZİYARET TAKVİMİ penceresinde gösterilir (ziyaretAc).
   var bolgeGun = {};
   function bolgeDinle(){
     try{
@@ -201,14 +205,81 @@
           var l = v[t] && v[t].bolgeler; l = Array.isArray(l) ? l : (l ? Object.values(l) : []);
           l = l.filter(Boolean); if(l.length) bolgeGun[t] = l;
         });
-        takvimiCiz();
+        takvimiCiz(); ziyaretCiz();
       }, function(){});
       return true;
     }catch(e){ return false; }
   }
-  function bolgeHtml(a){
-    var l = bolgeGun[a]; if(!l) return "";
-    return "<span class='ht-bolge' title='" + esc(l.join(", ")) + "'>" + esc(l[0]) + (l.length > 1 ? "<b>+" + (l.length - 1) + "</b>" : "") + "</span>";
+  // ZİYARET TAKVİMİ penceresi (28.12.2026, Abdullah onayı — seçenek C): büyük kutular, gün sayısı sol üstte,
+  // gidilen bölge ortada büyük; birden çok bölge alt alta "+ ad". Hafta sonu yalnız o ay hafta sonunda bölge varsa görünür.
+  // Ay okları ile önceki/sonraki aylar; güne dokununca pencere kapanır, ana takvimde o gün açılır.
+  var zkZemin = null, zkYil = 0, zkAy = 0;
+  function ziyaretAc(y, m){
+    zkYil = y; zkAy = m;
+    if(!zkZemin){
+      zkZemin = document.createElement("div");
+      zkZemin.className = "ht-zk-zemin";
+      zkZemin.addEventListener("click", function(ev){
+        ev.stopPropagation(); // belgedeki "dışarı dokununca gün panelini kapat" dinleyicisine ulaşmasın
+        var t = ev.target;
+        if(t === zkZemin || (t.closest && t.closest(".ht-zk-kapat"))){ ziyaretKapat(); return; }
+        if(t.closest && t.closest(".ht-zk-geri")){ ziyaretAyKaydir(-1); return; }
+        if(t.closest && t.closest(".ht-zk-ileri")){ ziyaretAyKaydir(1); return; }
+        var h = t.closest ? t.closest(".ht-zk-gun[data-a]") : null;
+        if(h){
+          var p = h.getAttribute("data-a").split("-");
+          ziyaretKapat();
+          yil = +p[0]; ay = +p[1] - 1; panelKapat(); takvimiCiz();
+          gunSecildi(h.getAttribute("data-a"));
+        }
+      });
+      document.body.appendChild(zkZemin);
+      document.addEventListener("keydown", function(ev){ if(ev.key === "Escape" && zkZemin && !zkZemin.hidden) ziyaretKapat(); });
+    }
+    zkZemin.hidden = false;
+    document.documentElement.classList.add("ht-zk-acik");
+    ziyaretCiz();
+  }
+  function ziyaretKapat(){ if(zkZemin) zkZemin.hidden = true; document.documentElement.classList.remove("ht-zk-acik"); }
+  function ziyaretAyKaydir(d){ var t = new Date(zkYil, zkAy + d, 1); zkYil = t.getFullYear(); zkAy = t.getMonth(); ziyaretCiz(); }
+  function ziyaretCiz(){
+    if(!zkZemin || zkZemin.hidden) return;
+    var gunSayisi = new Date(zkYil, zkAy + 1, 0).getDate();
+    var hs = false;
+    for(var g = 1; g <= gunSayisi; g++){ var w = new Date(zkYil, zkAy, g).getDay(); if((w === 0 || w === 6) && bolgeGun[anahtar(zkYil, zkAy, g)]) hs = true; }
+    var kol = hs ? 7 : 5;
+    var b = new Date(), bugunA = anahtar(b.getFullYear(), b.getMonth(), b.getDate());
+    var bugunDeger = new Date(b.getFullYear(), b.getMonth(), b.getDate()).getTime();
+    var basliklar = ["PZT","SAL","ÇAR","PER","CUM","CMT","PAZ"].slice(0, kol);
+    var html = basliklar.map(function(x){ return "<span class='ht-zk-gb'>" + x + "</span>"; }).join("");
+    var bos = (new Date(zkYil, zkAy, 1).getDay() + 6) % 7;
+    if(bos < kol) for(var i = 0; i < bos; i++) html += "<div class='ht-zk-gun ht-zk-gun--bos'></div>";
+    var toplam = 0, farkli = {};
+    for(var g2 = 1; g2 <= gunSayisi; g2++){
+      var w2 = (new Date(zkYil, zkAy, g2).getDay() + 6) % 7;
+      if(w2 >= kol) continue;
+      var a = anahtar(zkYil, zkAy, g2), l = bolgeGun[a] || [];
+      var d = new Date(zkYil, zkAy, g2).getTime();
+      var sinif = "ht-zk-gun" + (a === bugunA ? " ht-zk-gun--bugun" : (d < bugunDeger ? " ht-zk-gun--gecmis" : "")) + (l.length ? " ht-zk-gun--dolu" : "") + (w2 >= 5 ? " ht-zk-gun--hs" : "");
+      if(l.length){ toplam++; l.forEach(function(x){ farkli[String(x).toLocaleLowerCase("tr-TR")] = 1; }); }
+      html += "<div class='" + sinif + "' data-a='" + a + "'><span class='ht-zk-no'>" + g2 + "</span>"
+        + (l.length ? "<b class='ht-zk-ad'>" + esc(l[0]) + "</b>" + l.slice(1).map(function(x){ return "<small>+ " + esc(x) + "</small>"; }).join("") : "")
+        + "</div>";
+    }
+    var fs = Object.keys(farkli).length;
+    zkZemin.innerHTML = "<div class='ht-zk' role='dialog' aria-modal='true' aria-label='Ziyaret Takvimi'>"
+      + "<div class='ht-zk-ust'><b>📍 ZİYARET TAKVİMİ</b><button type='button' class='ht-zk-kapat' aria-label='Kapat'>✕</button></div>"
+      + "<div class='ht-zk-ayler'><span class='ht-zk-ay'><button type='button' class='ht-zk-geri' aria-label='Önceki ay'>‹</button><span>" + AY_ADLARI[zkAy].toLocaleUpperCase("tr-TR") + " " + zkYil + "</span><button type='button' class='ht-zk-ileri' aria-label='Sonraki ay'>›</button></span></div>"
+      + "<div class='ht-zk-iz' style='grid-template-columns:repeat(" + kol + ",minmax(0,1fr))'>" + html + "</div>"
+      + "<div class='ht-zk-alt'>" + (toplam ? "Bu ay " + toplam + " gün · " + fs + " farklı bölge" : "Bu ay kayıtlı bölge ziyareti yok") + "</div>"
+      + "</div>";
+    // Uzun bölge adı: önce kutuya sığana dek yazı küçülür (en az 10,5px); yine sığmayan tek uzun kelime
+    // kırpılmasın diye ikinci satıra bölünür (ör. "Kahramankazan" dar telefonda).
+    zkZemin.querySelectorAll(".ht-zk-ad, .ht-zk-gun small").forEach(function(el){
+      var fs = parseFloat(getComputedStyle(el).fontSize) || 12;
+      while(el.scrollWidth > el.clientWidth + 0.5 && fs > 10.5){ fs -= 0.5; el.style.fontSize = fs + "px"; }
+      if(el.scrollWidth > el.clientWidth + 0.5) el.style.overflowWrap = "anywhere";
+    });
   }
 
   function takvimiCiz(){
@@ -242,7 +313,6 @@
         else sinif += (new Date(yil, ay, g).getTime() >= bugunDeger) ? " ht-gun--kalan" : " ht-gun--gecmis";
         if(a === bugunA) sinif += " ht-gun--bugun";
         if(a === seciliAnahtar) sinif += " ht-gun--secili";
-        if(bolgeGun[a]) sinif += " ht-gun--bolgeli";
         // Ayrı veri kaynakları: mavi = günlük işlem/ödeme, turuncu = müşteri teması/ziyaret.
         var temasAdet = temas[a] || 0;
         var ajandaAdet = ajanda[a] || 0;
@@ -252,7 +322,6 @@
           +   (temasAdet > 0 ? "<span class='ht-rozet ht-rozet--temas'>" + temasAdet + "</span>" : "")
           +   (ajandaAdet > 0 ? "<span class='ht-rozet ht-rozet--ajanda'>" + ajandaAdet + "</span>" : "")
           + "</span>"
-          + bolgeHtml(a)
           + "<span class='ht-gun-no'>" + g + "</span>"
           + "</div>";
       }
