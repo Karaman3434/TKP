@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.28.12.26-23:16.1955
+/* islem-gorunum.css — TKP.28.12.26-23:22.1956
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -257,3 +257,25 @@ html body #buGovde .bu-kart-musteri{font-size:15px!important}
 html body #buGovde .bu-kart-sag{font-size:12px!important}
 html body #buGovde .bu-kart-satir2{font-size:13px!important;margin-top:2px}
 html body #buGovde, html body #buGovde *, html body #buGovde *::before, html body #buGovde *::after{font-family:"TKP Dar","Roboto Condensed","Arial Narrow",sans-serif!important}
+
+/* =====================================================================================================
+   KM KAYITLARI (28.12.2026, Abdullah: "KM kayıtları listesindeki kartları da bu tasarıma çevir"):
+   açık zemin, bölüm başlıkları lacivert + kalın çizgi, toplam kutuları ve tablo aynı ince açık mavi çerçeve + gölge
+   ve 14px köşe, tablo hücre çizgileri açık mavi, dar yazı tipi (tablo telefona daha çok sığar).
+   Renk anlamları (İş KM lacivert, Özel KM mor, hafta sonu sarı satır) AYNEN kalır.
+   ===================================================================================================== */
+html body:has(#kmKayitTablo){background:#f4f7fc!important}
+html body:has(#kmKayitTablo) main, html body:has(#kmKayitTablo) main *, html body:has(#kmKayitTablo) main *::before, html body:has(#kmKayitTablo) main *::after{font-family:"TKP Dar","Roboto Condensed","Arial Narrow",sans-serif!important}
+html body:has(#kmKayitTablo) .km-toplam-grup-baslik,
+html body:has(#kmKayitTablo) .km-tablo-baslik{display:flex;align-items:center;gap:8px;color:#0b2a5b!important;font-size:15px!important;font-weight:900!important;letter-spacing:.3px;text-transform:uppercase}
+html body:has(#kmKayitTablo) .km-toplam-grup-baslik *{color:#0b2a5b!important}
+html body:has(#kmKayitTablo) .km-toplam-grup-baslik::after{content:"";flex:1;height:2px;background:#1d3f7a;border-radius:1px}
+html body:has(#kmKayitTablo) .km-toplam-kutu{border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.12)!important}
+html body:has(#kmKayitTablo) .km-toplam-kutu--is,
+html body:has(#kmKayitTablo) .km-toplam-kutu--ozel{border-width:1.5px!important}
+html body:has(#kmKayitTablo) .km-toplam-kutu--is{background:#edf3fc!important;border-color:#b9cbe6!important}
+html body:has(#kmKayitTablo) .km-toplam-kutu--ozel{border-color:#d9c3ec!important}
+html body:has(#kmKayitTablo) .data-table-container:has(> #kmKayitTablo){border:1.5px solid #b9cbe6!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important;overflow:auto;background:#fff}
+html body:has(#kmKayitTablo) #kmKayitTablo{border:0!important;border-radius:0!important}
+html body:has(#kmKayitTablo) #kmKayitTablo td{border-color:#d6e2f2!important}
+html body:has(#kmKayitTablo) .km-toplamlar-serit{border:1.5px solid #b9cbe6!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important}
