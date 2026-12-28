@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.28.12.26-12:45.1943 */
+/* km-kayitlar-render.js — TKP.28.12.26-12:55.1944 */
 /*
   km-kayitlar-render.js
   ======================
@@ -86,6 +86,7 @@ function kmIslemMenusu(){
   d.innerHTML = "<div class='kmm' role='dialog' aria-modal='true' aria-label='İşlemler'>"
     + "<div class='kmm-bas'>" + KmData.ayAdiUret(ay).toLocaleUpperCase("tr-TR") + " · İŞLEMLER<button type='button' data-kmm-kapat aria-label='Kapat'>✕</button></div>"
     + "<button type='button' class='kmm-s' data-kmm='excel'><i>📊</i><span><b>Excel'e Aktar</b><small>.xlsx dosyası indirilir</small></span></button>"
+    + "<button type='button' class='kmm-s' data-kmm='imza'><i>✍️</i><span><b>İmzayı Düzenle</b><small>" + ((kmAyarlarOnbellek && kmAyarlarOnbellek.imza) ? "Yükle, büyüt, döndür, yerini değiştir" : "İmza yüklü değil — yüklemek için dokunun") + "</small></span></button>"
     + "<button type='button' class='kmm-s' data-kmm='gonder'><i>📤</i><span><b>Gönder</b><small>Excel ya da PNG · WhatsApp ya da Mail</small></span></button>"
     + (k ? "<div class='kmm-s kmm-s--gitti'><i>🔒</i><span><b>Merkeze gönderildi</b><small>" + kmTarihSaat(k.zaman) + " · liste kilitli</small></span></div>"
          : "<button type='button' class='kmm-s kmm-s--merkez' data-kmm='merkez'><i>🏢</i><span><b>Merkeze Gönder</b><small>Ayın listesini kilitler, bir daha düzenlenemez</small></span></button>")
@@ -98,6 +99,7 @@ function kmIslemMenusu(){
     var ne = b.getAttribute("data-kmm");
     if(ne === "excel"){ kapat(); excelAktar(); return; }
     if(ne === "gonder"){ kapat(); kmGonder(); return; }
+    if(ne === "imza"){ kapat(); kmBilgiDuzenle({imzaIcin: true, menudan: true}); return; }
     if(ne === "merkez"){
       if(!KmData.ayinKayitlari(ay).length){ alert("Bu ayda hiç kayıt yok."); return; }
       if(!confirm(KmData.ayAdiUret(ay) + " listesi merkeze gönderildi olarak işaretlenecek ve KİLİTLENECEK.\nBu aydaki kayıtlar bir daha değiştirilemez. Emin misiniz?")) return;
@@ -783,7 +785,7 @@ function kmBilgiDuzenle(sec){
         var simdi = new Date();
         bilgiSeridiniGuncelle(seciliYilAy || (simdi.getFullYear() + "-" + ("0" + (simdi.getMonth() + 1)).slice(-2)));
         kapat();
-        if(sec.imzaIcin && imza){ try{ localStorage.setItem("weiconv2_km_gonder_imza", "1"); }catch(e){} kmGonder({belge: sec.belge}); }
+        if(sec.imzaIcin && imza && !sec.menudan){ try{ localStorage.setItem("weiconv2_km_gonder_imza", "1"); }catch(e){} kmGonder({belge: sec.belge}); }
       }
       if(!imzaDegisti){ bitir(); return; }
       KmData.imzaKaydet(imza || null, imza ? {imzaAci: imzaAci, imzaBoyut: imzaBoyut, imzaX: imzaX, imzaY: imzaY} : null, function(ok2, err2){
@@ -808,7 +810,10 @@ function kmGonder(secOn){
     ekSecim: {ad: "✍️ İmzamı ekle", alt: "İmzanız tablonun altına, İMZA çizgisinin üstüne eklenir", anahtar: "weiconv2_km_gonder_imza",
       pasif: !(kmAyarlarOnbellek && kmAyarlarOnbellek.imza), pasifAlt: "İmza yüklü değil — imzanızı yüklemek için dokunun ›",
       // İmza yoksa: KM BİLGİLERİ İMZA bölümünde açılır; imza kaydedilince Gönder "İmzamı ekle" seçili olarak yeniden açılır.
-      pasifTikla: function(b){ kmBilgiDuzenle({imzaIcin: true, belge: b}); }},
+      pasifTikla: function(b){ kmBilgiDuzenle({imzaIcin: true, belge: b}); },
+      // İmza varken de "✎ Düzenle" (28.12.2026, Abdullah: "imzayı her seferinde yeniden düzenlemek istiyorum") — aynı İMZA bölümü açılır,
+      // kaydedince Gönder aynı seçimle geri gelir.
+      duzenle: function(b){ kmBilgiDuzenle({imzaIcin: true, belge: b}); }},
     belgeVarsayilan: (secOn && secOn.belge) || "",
     notlar: {
       "": "Dosya türünü seç, sonra WhatsApp ya da Mail'e dokun.",

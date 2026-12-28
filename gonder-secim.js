@@ -1,5 +1,5 @@
 /*
-  gonder-secim.js — TKP.28.12.26-00:33.1934
+  gonder-secim.js — TKP.28.12.26-12:55.1944
   ======================================
   📤 TEK GÖNDER PENCERESİ (07.12.2026, Abdullah onayı — "gonder-akis" taslağı onaylandı)
 
@@ -89,6 +89,8 @@ var GonderSecim = (function(){
     + ".gs-es.ac{border-color:#168a49;background:#eaf7ef;}.gs-es.ac i{background:#168a49;border-color:#168a49;}"
     + ".gs-es:disabled{opacity:.6;cursor:default;}"
     + ".gs-es--pasif{border-style:dashed;}.gs-es--pasif small{color:#1257c7;}"
+    + ".gs-es-sar{position:relative;}.gs-es--dz{padding-right:104px;}"
+    + ".gs-es-dzt{position:absolute;right:9px;top:50%;transform:translateY(-50%);margin-top:3.5px;border:2px solid #0d2f63;border-radius:10px;background:#fff;color:#0d2f63;font-family:inherit;font-weight:900;font-size:13.5px;padding:7px 9px;cursor:pointer;white-space:nowrap;}"
     + ".gs-b{border:2px solid #cfdcf3;border-radius:12px;padding:9px 8px;font-weight:900;font-size:14px;color:#0d2f63;background:#f6f9fd;display:flex;align-items:center;gap:7px;cursor:pointer;font-family:inherit;text-align:left;min-height:52px;}"
     + ".gs-b small{display:block;font-size:10.5px;color:#6b7686;font-weight:700;}"
     + ".gs-b.sec{border-color:#0d2f63;background:#0d2f63;color:#fff;}.gs-b.sec small{color:#cfe0ff;}"
@@ -200,7 +202,9 @@ var GonderSecim = (function(){
       + (sade ? "" : "<div class='gs-adim'>" + (o.tipSec ? "1 · " : "") + "NE GÖNDERİLSİN?</div><div class='gs-g' style='--gs-n:" + Math.max(1, s.belgeler.length) + "'>"
       +   s.belgeler.map(function(b){ return "<button type='button' class='gs-b' data-gs-belge='" + b.k + "'>" + b.ikon + "<span>" + esc(b.ad) + "<small>" + esc(b.alt) + "</small></span></button>"; }).join("")
       + "</div>")
-      + (o.ekSecim ? "<button type='button' class='gs-es" + (o.ekSecim.pasif ? " gs-es--pasif" : "") + "' id='gsEkSecim'" + (o.ekSecim.pasif && !o.ekSecim.pasifTikla ? " disabled" : "") + "><i aria-hidden='true'>✓</i><span>" + esc(o.ekSecim.ad) + "<small>" + esc(o.ekSecim.pasif ? (o.ekSecim.pasifAlt || "") : (o.ekSecim.alt || "")) + "</small></span></button>" : "")
+      + (o.ekSecim ? "<div class='gs-es-sar'><button type='button' class='gs-es" + (o.ekSecim.pasif ? " gs-es--pasif" : "") + (o.ekSecim.duzenle && !o.ekSecim.pasif ? " gs-es--dz" : "") + "' id='gsEkSecim'" + (o.ekSecim.pasif && !o.ekSecim.pasifTikla ? " disabled" : "") + "><i aria-hidden='true'>✓</i><span>" + esc(o.ekSecim.ad) + "<small>" + esc(o.ekSecim.pasif ? (o.ekSecim.pasifAlt || "") : (o.ekSecim.alt || "")) + "</small></span></button>"
+        // İsteğe bağlı "✎ Düzenle" (28.12.2026): ek seçimin ayarını (ör. KM imzası) pencereden çıkmadan düzenlemek için.
+        + (o.ekSecim.duzenle && !o.ekSecim.pasif ? "<button type='button' class='gs-es-dzt' id='gsEkDuzenle'>✎ Düzenle</button>" : "") + "</div>" : "")
       + (o.ekDosya ? "<div class='gs-adim'>GÖNDERİLECEK DOSYALAR</div><div class='gs-ek'><div class='gs-ek-list' id='gsEkList'></div>"
           + "<button type='button' class='gs-ek-btn' id='gsEkBtn'>📎 <span>Fotoğraf / PDF ekle<small>Galeri, kamera veya dosyalardan</small></span></button>"
           + "<input type='file' id='gsEkInput' accept='image/*,application/pdf' multiple hidden></div>" : "")
@@ -247,7 +251,9 @@ var GonderSecim = (function(){
       ekAcik = !!o.ekSecim.acik;
       if(o.ekSecim.anahtar) try{ var es0 = localStorage.getItem(o.ekSecim.anahtar); if(es0 === "1" || es0 === "0") ekAcik = es0 === "1"; }catch(e){}
       var esBtn = dim.querySelector("#gsEkSecim"); if(esBtn) esBtn.onclick = function(){ ekAcik = !ekAcik; ciz(); };
-    } else if(o.ekSecim && o.ekSecim.pasifTikla){
+    }
+    var esD = dim.querySelector("#gsEkDuzenle"); if(esD) esD.onclick = function(ev){ ev.stopPropagation(); kapat(); o.ekSecim.duzenle(belge); };
+    if(o.ekSecim && o.ekSecim.pasif && o.ekSecim.pasifTikla){
       // Pasifken dokunulursa (ör. imza yüklü değil): pencere kapanır, eksik olan yerin açılması sayfaya bırakılır.
       var esP = dim.querySelector("#gsEkSecim"); if(esP) esP.onclick = function(){ kapat(); o.ekSecim.pasifTikla(belge); };
     }
