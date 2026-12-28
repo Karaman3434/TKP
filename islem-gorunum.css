@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.28.12.26-22:49.1951
+/* islem-gorunum.css — TKP.28.12.26-22:57.1952
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -210,3 +210,16 @@ html body[class] .ckp-kosul, html body[class] .ckp-kosul *, html body[class] .ck
 html body[class] .ck-bolge, html body[class] .ck-bolge *{font-family:"TKP Dar","Roboto Condensed","Arial Narrow",sans-serif!important}
 html body[class] .ckp-kosul .ckp-kt-et{text-transform:lowercase}
 html body[class] .ckp-kosul .ckp-kt-et::first-letter{text-transform:uppercase}
+
+/* =====================================================================================================
+   SON İŞLEMLER LİSTESİ KARTLARI (28.12.2026, Abdullah: "Son işlemler listesindeki kartları da bu tasarıma çevir"):
+   aynı açık zemin, aynı ince açık mavi çerçeve + gölge, ürün hücreleriyle aynı açık mavi etiket bandı, dar yazı tipi,
+   gün başlığı Genel Toplam kutusuyla aynı lacivert geçiş. Kart içeriği ve renkli işlem türü kutusu aynen kalır.
+   ===================================================================================================== */
+html body:has(#islemlerListesi){background:#f4f7fc!important}
+html body #islemlerListesi .sr-kart{border:1.5px solid #b9cbe6!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important;background:#fff!important}
+html body #islemlerListesi .sr-kart .sr-kv{background:#edf3fc!important;border:1px solid #d6e2f2!important}
+html body #islemlerListesi .sr-kart .sr-kv > span{background:#d3e2f6!important;color:#0b2a5b!important;opacity:1!important}
+html body #islemlerListesi .sr-kart .sr-kv--eur b,html body #islemlerListesi .sr-kart .sr-kv--eur .sr-tutar-h b{color:#1252b8!important}
+html body #islemlerListesi .sr-grup-baslik{background:linear-gradient(180deg,#0d4a8c,#0a2f63)!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(10,39,102,.18)!important}
+html body #islemlerListesi, html body #islemlerListesi *, html body #islemlerListesi *::before, html body #islemlerListesi *::after{font-family:"TKP Dar","Roboto Condensed","Arial Narrow",sans-serif!important}
