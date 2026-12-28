@@ -3,23 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-15:19.1946",
-    "timestamp": 1798471140212,
-    "dateTime": "28.12.2026 15:19",
-    "title": "KM Kayıtlar: aylar yerine dönemler (merkeze gönderildiği günden bölünür)",
-    "summary": "Liste artık ay ay değil dönem dönem: Merkeze Gönder'e basılan gün yeni dönemin ilk günü olur, önceki dönem bir gün öncesinde biter ve kilitlenir. Dönem adı: dönem ayın 1–15'inde başladıysa o ay, sonra başladıysa sonraki ay (28.12.2026 → OCAK 2027). DÖNEM etiketi: tarih aralığı, altında çizgi, altında dönem adı (ekran, PNG, Excel). AY SEÇ penceresi (1945) DÖNEM SEÇ penceresine dönüştü (AÇIK / GÖNDERİLDİ etiketleri). Aralık 2026 bugün gönderildiği için 01.12–27.12 kilitli, 28.12'den itibaren günlük km girişi açık.",
+    "id": "TKP.28.12.26-20:24.1947",
+    "timestamp": 1798489496282,
+    "dateTime": "28.12.2026 20:24",
+    "title": "Müşteri kartı yeni tasarım: Program kodu | Engomo Abas kodu tek satır",
+    "summary": "Müşteri adının göründüğü ortak kart yenilendi: beyaz kart, mavi çerçeve, solda eğik lacivert şerit + bina ikonu. En üstte tek satır düz metin: 'Program kodu M-xxxx' (kırmızı) | kısa dikey çizgi | 'Engomo Abas kodu nnnn' (mavi). Altında isim tam genişlikte (uzun isim kesilmez), solan mavi çizgi, pin + İLÇE - İL; › oku isim yanında. Mail/WhatsApp görselinde M- kodu ve ok yok; Mail'de yalnız Engomo Abas kodu.",
     "changedFiles": [
-      "km-data.js",
-      "km-kayitlar-render.js",
-      "km-kayitlar.html",
-      "km-style.css",
+      "musteri-serit.js",
+      "detail-render.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.28.12.26-15:19.1946",
-    "date": "28.12.2026 15:19",
+    "version": "TKP.28.12.26-20:24.1947",
+    "date": "28.12.2026 20:24",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-20:24.1947",
+      "timestamp": 1798489496282,
+      "dateTime": "28.12.2026 20:24",
+      "title": "Müşteri kartı yeni tasarım: Program kodu | Engomo Abas kodu tek satır",
+      "summary": "Müşteri adının göründüğü ortak kart yenilendi: beyaz kart, mavi çerçeve, solda eğik lacivert şerit + bina ikonu. En üstte tek satır düz metin: 'Program kodu M-xxxx' (kırmızı) | kısa dikey çizgi | 'Engomo Abas kodu nnnn' (mavi). Altında isim tam genişlikte (uzun isim kesilmez), solan mavi çizgi, pin + İLÇE - İL; › oku isim yanında. Mail/WhatsApp görselinde M- kodu ve ok yok; Mail'de yalnız Engomo Abas kodu.",
+      "changedFiles": [
+        "musteri-serit.js",
+        "detail-render.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.28.12.26-15:19.1946",
       "timestamp": 1798471140212,
