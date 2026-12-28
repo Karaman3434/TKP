@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.27.12.26-01:20.1918 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.28.12.26-10:32.1938 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -405,7 +405,7 @@ var MusteriPencere = (function(){
     if(ortakBekleyen.length > 1) return;
     var kuyruk = [];
     if(typeof IkonSvg === "undefined") kuyruk.push("ikon-svg.js?v=TKP.10.12.26-08:42.1806");
-    if(typeof HareketTablo === "undefined") kuyruk.push("hareket-tablo.js?v=TKP.26.12.26-23:06.1912");
+    if(typeof HareketTablo === "undefined") kuyruk.push("hareket-tablo.js?v=TKP.28.12.26-10:32.1938");
     (function sonraki(){
       if(!kuyruk.length){ ortakHazir = true; var b = ortakBekleyen; ortakBekleyen = []; b.forEach(function(fn){ try{ fn(); }catch(e){} }); return; }
       var sc = document.createElement("script"); sc.src = kuyruk.shift(); sc.onload = sonraki;

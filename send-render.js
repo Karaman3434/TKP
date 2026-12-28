@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.26.12.26-23:06.1912
+  send-render.js — TKP.28.12.26-10:32.1938
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -410,7 +410,8 @@ function tamOnizlemeHtmlOlustur(musteri, sepet, tip, kur, kdv, kanal, kod){
     // artık Gönder canlı önizlemesinde de (kanal yok) Mail önizleme ve maile
     // giden görselle AYNI: müşteri cari isminin ÜST satırında.
     html = HareketTablo.islemHareketHtml(tip, new Date())
-      + (kanal !== "whatsapp" ? mailEngomuPaneliHtml() : "<div class='belge-kart-ayrac'></div>")
+      + (kanal !== "whatsapp" ? mailEngomuPaneliHtml() : "")
+      + (typeof HareketTablo !== "undefined" && HareketTablo.musteriAyracHtml ? HareketTablo.musteriAyracHtml() : "")   // 28.12.2026: Seçenek B
       + musteriBlokHtml
       + (typeof HareketTablo !== "undefined" && HareketTablo.urunAyracHtml ? HareketTablo.urunAyracHtml(tip) : "<div class='belge-kart-ayrac'></div>")   // 10.12.2026: sade ürün ayracı
       + "<div class='belge-kart belge-kart--urun-cerceveli'>";
@@ -580,7 +581,7 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
       // Yalnız ad + ilçe/il: M-kodu ve Engomo-Abas kodu WhatsApp'a girmez (koduGizle=true, açık kod verilmiyor).
       // Müşterisiz hızlı gönderim (cart.html) bu fonksiyonu kullanmaz, orada panel hiç olmaz.
       + ((musteri && musteri.ad && typeof MusteriSeridi !== "undefined")
-          ? "<div class='whatsapp-giden-musteri'>" + MusteriSeridi.html(musteri, {koduGizle: true, ustKod: ""}) + "</div>" : "");
+          ? (typeof HareketTablo !== "undefined" && HareketTablo.musteriAyracHtml ? HareketTablo.musteriAyracHtml() : "") + "<div class='whatsapp-giden-musteri'>" + MusteriSeridi.html(musteri, {koduGizle: true, ustKod: ""}) + "</div>" : "");
     cariGovdeHtml = "";
   } else {
     // BİRLEŞİK CARİ KUTUSU (27.09.2026): giden görsel de artık Cari Bilgi
@@ -599,11 +600,11 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
       // E-postaya eklenen görselde de canlı Mail Önizleme ile aynı üst başlık.
       // Eski işlem paneli müşteri kartının altından kaldırılır.
       cariBaslikHtml = HareketTablo.islemHareketHtml(tip, tarihStr)
-        + "<div class='belge-kart-ayrac'></div>"
+        + (typeof HareketTablo !== "undefined" && HareketTablo.musteriAyracHtml ? HareketTablo.musteriAyracHtml() : "")
         + HareketTablo.cariKutulariHtml(islemMusterisi(musteri), vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, true, true, true, null, true, mailEngomuKodunuOku());
       cariGovdeHtml = "";
     } else {
-      cariBaslikHtml = HareketTablo.cariKutulariHtml(islemMusterisi(musteri), vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, true, true, true);
+      cariBaslikHtml = (typeof HareketTablo !== "undefined" && HareketTablo.musteriAyracHtml ? HareketTablo.musteriAyracHtml() : "") + HareketTablo.cariKutulariHtml(islemMusterisi(musteri), vade, faturaTuru, kargo, faturaAdr, teslimatAdr, seciliYetkiliDizi, true, true, true);
       cariGovdeHtml = "<div class='belge-kart-ayrac'></div>" + HareketTablo.islemHareketHtml(tip, tarihStr);   // 24.12.2026
     }
   }

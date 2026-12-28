@@ -3,21 +3,35 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-10:06.1937",
-    "timestamp": 1798441564500,
-    "dateTime": "28.12.2026 10:06",
-    "title": "Fotoğraftan doldur: pencere öne alındı, adres forma yazılıyor",
-    "summary": "Fotoğraf penceresi Cari Düzenle panelinin arkasında kalıyordu; artık en üstte açılıyor, okunurken saniye sayacı görünüyor. Okunan açık adres, ilçe, il, telefon ve e-posta forma yazılıyor; fotoğraf daha küçük gönderiliyor.",
+    "id": "TKP.28.12.26-10:32.1938",
+    "timestamp": 1798443151605,
+    "dateTime": "28.12.2026 10:32",
+    "title": "İşlem tablosu: MÜŞTERİ BİLGİLERİ başlığı ve eşit boşluk",
+    "summary": "İşlem panosu → MÜŞTERİ BİLGİLERİ → … EDİLEN ÜRÜNLER arasında eşit (12px) boşluk; cari kartın üstünde ürün ayracıyla aynı tasarımda lacivert başlık. Belge Önizleme, Gönder, Mail ve WhatsApp PNG'de.",
     "changedFiles": [
-      "cari-panel.js",
-      "foto-doldur.js",
+      "belge-render.js",
+      "hareket-tablo.js",
+      "send-render.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.28.12.26-10:06.1937",
-    "date": "28.12.2026 10:06",
+    "version": "TKP.28.12.26-10:32.1938",
+    "date": "28.12.2026 10:32",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-10:32.1938",
+      "timestamp": 1798443151605,
+      "dateTime": "28.12.2026 10:32",
+      "title": "İşlem tablosu: MÜŞTERİ BİLGİLERİ başlığı ve eşit boşluk",
+      "summary": "İşlem panosu → MÜŞTERİ BİLGİLERİ → … EDİLEN ÜRÜNLER arasında eşit (12px) boşluk; cari kartın üstünde ürün ayracıyla aynı tasarımda lacivert başlık. Belge Önizleme, Gönder, Mail ve WhatsApp PNG'de.",
+      "changedFiles": [
+        "belge-render.js",
+        "hareket-tablo.js",
+        "send-render.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.28.12.26-10:06.1937",
       "timestamp": 1798441564500,

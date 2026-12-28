@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.26.12.26-23:06.1912
-  (önceki: TKP.26.12.26-23:06.1912)
+  hareket-tablo.js — TKP.28.12.26-10:32.1938
+  (önceki: TKP.28.12.26-10:32.1938)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -478,13 +478,19 @@ var HareketTablo = (function(){
     numune:   ["NUMUNE ÜRÜNLERİ", "#d92d3a", "rgba(217,45,58,.30)"]
   };
   // 13.12.2026 (Abdullah onayı): ürün etiketi %10 büyük (11,5→12,65px); ürünler ortak dış çerçevede (belge-urun-kart.css).
+  // 28.12.2026 (Abdullah onayı — Seçenek B): İşlem panosu → MÜŞTERİ BİLGİLERİ → … EDİLEN ÜRÜNLER arasında EŞİT boşluk (12px).
+  var BOLUM_BOSLUK = "12px";
   function urunAyracHtml(tip){
     var a = URUN_AYRAC[tip] || URUN_AYRAC.siparis;
-    return etiketAyracHtml(a[0], a[1], a[2]);
+    return etiketAyracHtml(a[0], a[1], a[2], BOLUM_BOSLUK);
+  }
+  // 28.12.2026 (Abdullah onayı — Seçenek B): cari kartın üstünde ürün ayracıyla aynı tasarımda lacivert "MÜŞTERİ BİLGİLERİ".
+  function musteriAyracHtml(){
+    return etiketAyracHtml("MÜŞTERİ BİLGİLERİ", "#073B70", "rgba(7,59,112,.30)", BOLUM_BOSLUK);
   }
   // 24.12.2026 (Abdullah onayı): aynı sade ayraç başka metinle (Sepet: "HESAPLANAN ÜRÜNLER", lacivert).
-  function etiketAyracHtml(metin, renk, cizgiRengi){
-    return "<div class='urun-ayrac' style='display:flex;align-items:center;gap:8px;margin:9px 4px 5.4px'>"
+  function etiketAyracHtml(metin, renk, cizgiRengi, ustBosluk){
+    return "<div class='urun-ayrac' style='display:flex;align-items:center;gap:8px;margin:" + (ustBosluk || "9px") + " 4px 5.4px'>"
       + "<span style='font-size:12.65px;font-weight:800;letter-spacing:1px;line-height:1.08;white-space:nowrap;color:" + renk + "'>" + metin + "</span>"
       + "<span style='flex:1;height:1px;background:" + cizgiRengi + "'></span></div>";
   }
@@ -705,6 +711,7 @@ var HareketTablo = (function(){
     cariKutulariHtml: cariKutulariHtml,
     teslimatKenariCiz: teslimatKenariCiz,
     urunAyracHtml: urunAyracHtml,
+    musteriAyracHtml: musteriAyracHtml,
     etiketAyracHtml: etiketAyracHtml,
     bakiyeNotuHtml: bakiyeNotuHtml,
     fmt: fmt,
