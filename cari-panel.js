@@ -1,5 +1,5 @@
 /*
-  cari-panel.js — TKP.11.12.26-14:24.1827
+  cari-panel.js — TKP.28.12.26-10:06.1937
   =======================================
   ORTAK CARİ PANELİ — yan yana 5 sekme: Cari · Fatura Adresi · Teslimat (kırmızı) · Yetkili · Not.
   Cari ile ilgili TÜM düzenleme (cari bilgi, fatura adresi, teslimat adresi, yetkili, not) buradan yapılır; Cari Kart
@@ -372,19 +372,31 @@ var CariPanel = (function(){
     render();
   }
 
+  // 28.12.2026 (Abdullah'ın bildirdiği hata — "açık adresi cari karta yazmıyor"): okunan bilgi artık panelin o anki
+  // durumuna bakmadan forma yazılır; form kapanmışsa aynı sekmede Ekle formu yeniden açılıp oraya yazılır.
+  // Okunan İlçe/İl, müşterinin hazır gelen ilçe/ilinin yerine geçer; telefon/e-posta boşsa doldurulur.
   function fotoDoldur(){
     var tip = aktif.sekme;
+    var a0 = aktif;
     function bos(id, deger){ var el = document.getElementById(id); if(deger && el && !el.value.trim()) el.value = deger; }
+    function yaz(id, deger){ var el = document.getElementById(id); if(deger && el) el.value = deger; }
     FotoDoldur.ac(function(veri){
-      if(!aktif || aktif.sekme !== tip) return;
+      if(!aktif || aktif !== a0) return;
+      if(aktif.sekme !== tip || !document.getElementById(tip === "yetkili" ? "cpFIsim" : "cpFAdres")){
+        aktif.sekme = tip; aktif.form = {eylem:"ekle", index:null}; aktif.silOnay = null; render();
+      }
+      aktif.kirli = true;
       if(tip === "fatura"){
         bos("cpFEtiket", "Fatura Adresi");
         var adres = veri.acikAdres || "";
         if(veri.vergiDairesi || veri.vergiNo) adres += (adres ? "\n" : "") + [veri.vergiDairesi, veri.vergiNo].filter(Boolean).join(" / ");
         bos("cpFAdres", adres);
+        if(veri.il){ yaz("cpFIl", veri.il); var ic = document.getElementById("cpFIlce"); if(ic) ic.value = veri.sehir || ""; }
+        bos("cpFTelefon", veri.telefon); bos("cpFFEposta", veri.eposta);
       } else if(tip === "teslimat"){
         bos("cpFEtiket", "Teslimat Adresi");
-        bos("cpFAdres", veri.teslimatAdresi || veri.acikAdresTam || veri.acikAdres);
+        bos("cpFAdres", veri.teslimatAdresi || veri.acikAdres || veri.acikAdresTam);
+        if(!veri.teslimatAdresi && veri.il){ yaz("cpFIl", veri.il); var ic2 = document.getElementById("cpFIlce"); if(ic2) ic2.value = veri.sehir || ""; }
       } else if(tip === "yetkili"){
         bos("cpFIsim", veri.yetkiliIsim); bos("cpFGorev", veri.yetkiliGorev);
         bos("cpFTel", veri.telefon); bos("cpFEposta", veri.eposta);

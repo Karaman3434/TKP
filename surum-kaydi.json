@@ -3,21 +3,33 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-00:57.1936",
-    "timestamp": 1798408641145,
-    "dateTime": "28.12.2026 00:57",
-    "title": "KM imza: Tam Boy Önizle",
-    "summary": "KM BİLGİLERİ'nde '👁 Tam Boy Önizle': kaydetmeden, o anki açı/büyüklük/konumla gönderilecek imzalı sayfa ayrı pencerede; parmakla büyütülebilir.",
+    "id": "TKP.28.12.26-10:06.1937",
+    "timestamp": 1798441564500,
+    "dateTime": "28.12.2026 10:06",
+    "title": "Fotoğraftan doldur: pencere öne alındı, adres forma yazılıyor",
+    "summary": "Fotoğraf penceresi Cari Düzenle panelinin arkasında kalıyordu; artık en üstte açılıyor, okunurken saniye sayacı görünüyor. Okunan açık adres, ilçe, il, telefon ve e-posta forma yazılıyor; fotoğraf daha küçük gönderiliyor.",
     "changedFiles": [
-      "km-kayitlar-render.js",
-      "km-style.css",
+      "cari-panel.js",
+      "foto-doldur.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.28.12.26-00:57.1936",
-    "date": "28.12.2026 00:57",
+    "version": "TKP.28.12.26-10:06.1937",
+    "date": "28.12.2026 10:06",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-10:06.1937",
+      "timestamp": 1798441564500,
+      "dateTime": "28.12.2026 10:06",
+      "title": "Fotoğraftan doldur: pencere öne alındı, adres forma yazılıyor",
+      "summary": "Fotoğraf penceresi Cari Düzenle panelinin arkasında kalıyordu; artık en üstte açılıyor, okunurken saniye sayacı görünüyor. Okunan açık adres, ilçe, il, telefon ve e-posta forma yazılıyor; fotoğraf daha küçük gönderiliyor.",
+      "changedFiles": [
+        "cari-panel.js",
+        "foto-doldur.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.28.12.26-00:57.1936",
       "timestamp": 1798408641145,
