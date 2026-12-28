@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="home-style.css?v=TKP.12.12.26-21:03.1853">
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.12.12.26-21:03.1853">
-<link rel="stylesheet" href="km-style.css?v=TKP.28.12.26-14:10.1945">
+<link rel="stylesheet" href="km-style.css?v=TKP.28.12.26-15:19.1946">
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.12.12.26-21:03.1853">
@@ -76,7 +76,7 @@
     </a>
   </section>
 
-  <div class="km-toplam-grup-baslik">AYLIK TOPLAM · <span id="kmAyEtiket">bu ay</span></div>
+  <div class="km-toplam-grup-baslik">DÖNEM TOPLAMI · <span id="kmAyEtiket">bu dönem</span></div>
   <section class="km-toplam-satir">
     <div class="km-toplam-kutu km-toplam-kutu--is">
       <div class="km-toplam-kutu-etiket">İŞ KM</div>
@@ -89,10 +89,11 @@
     </a>
   </section>
 
-  <button type="button" class="km-ay-secici km-ay-secici--tus" id="kmAySecici" aria-haspopup="dialog"></button>
+  <!-- 28.12.2026: ay seçici yerine DÖNEM seçici (dönemler merkeze gönderildiği günden bölünür) — dokununca DÖNEM SEÇ penceresi açılır -->
+  <button type="button" class="km-ay-secici km-donem-secici" id="kmAySecici" aria-haspopup="dialog" aria-label="Dönem seç"></button>
 
   <div class="km-tablo-baslik-satir">
-    <div class="km-tablo-baslik" id="kmTabloBaslik">Bu Ayın Kayıtları</div>
+    <div class="km-tablo-baslik" id="kmTabloBaslik">Bu Dönemin Kayıtları</div>
     <!-- 28.12.2026: bu tuşlar üst bardaki BİM menüsüne taşındı (yer kazanmak için); düğmeler gizli kalır, BİM ve üst Kaydet onları tetikler. -->
     <span class="km-kilit-et" id="kmKilitEt" hidden></span>
     <div class="km-tablo-baslik-butonlar" hidden>
@@ -144,16 +145,16 @@
 <script src="cihaz-isim-zorunlu.js?v=TKP.01.11.26-22:45.1346"></script>
 <script src="ust-bar-davranis.js?v=TKP.28.12.26-12:27.1942"></script>
 <script src="ust-bar-eylem.js?v=TKP.28.12.26-12:27.1942"></script>
-<script src="km-data.js?v=TKP.28.12.26-12:45.1943"></script>
+<script src="km-data.js?v=TKP.28.12.26-15:19.1946"></script>
 <script src="hata-log.js?v=WG.271026.2238.1128"></script>
 <script src="ortak-yardimci.js?v=TKP.26.12.26-19:55.1911"></script>
 <script src="ikon-svg.js?v=TKP.10.12.26-08:42.1806"></script>
 <script src="gonder-secim.js?v=TKP.28.12.26-12:55.1944"></script>
-<script src="km-kayitlar-render.js?v=TKP.28.12.26-14:10.1945"></script>
+<script src="km-kayitlar-render.js?v=TKP.28.12.26-15:19.1946"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.28.12.26-12:55.1944"></script>
+<script src="menu-cekmece.js?v=TKP.28.12.26-15:19.1946"></script>
 <!-- PANEL NOTLARI (23.12.2026, Abdullah): panele uzun bas → not; notlu panelde kırmızı üçgen. Yalnız yönetici. Paneller panel-not.js SAYFALAR listesinde. -->
 <script src="panel-not.js?v=TKP.23.12.26-19:49.1897"></script>
 </body>
