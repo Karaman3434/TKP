@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.28.12.26-20:47.1948 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.28.12.26-22:18.1950 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -169,7 +169,7 @@ var MusteriPencere = (function(){
     + ".mp-tek .mp-satir-oz{display:inline;font-size:14px;font-weight:600;color:#14243a;white-space:normal}"
     + ".mp-tek .mp-liste{margin:0;padding:2px 8px 6px 42px;border-left:0;border-top:1px dashed #d6e0ea;background:#fbfdff}"
     // Cari Kart sayfası içinde (kabuk statik)
-    + ".mp-win--sayfa{height:auto;overflow:visible}"   // Cari Kart: içerik kadar uzar, sayfa kayar
+    + ".mp-win--sayfa{height:auto;overflow:visible;border-bottom:0}"   // Cari Kart: içerik kadar uzar, sayfa kayar; 28.12.2026 (Abdullah): alttaki koyu düz çizgi kaldırıldı
     + ".mp-win--sayfa .mp-govde{overflow:visible;flex:none}"
     // 26.12.2026: 4 adımlı İşlem Yap penceresi
     + ".mp-adimlar{display:flex;gap:4px;margin:7px 0 6px}"
