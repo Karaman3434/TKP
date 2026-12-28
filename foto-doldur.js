@@ -1,5 +1,5 @@
 /*
-  foto-doldur.js — TKP.10.12.26-14:12.1816
+  foto-doldur.js — TKP.28.12.26-10:06.1937
   =====================================
   "📷 Fotoğraf/Ekran Görüntüsünden Doldur" — TEK KAYNAK paylaşılan modül
   (15.10.2026, Abdullah'ın isteğiyle, eski tek-dosyalık v1 uygulamadaki
@@ -35,8 +35,10 @@ var FotoDoldur = (function(){
     if(overlayHazirMi) return;
     var sarmal = document.createElement("div");
     sarmal.innerHTML =
-      "<div class='overlay' id='fdSecOverlay' hidden>" +
-        "<div class='sheet'>" +
+      // 28.12.2026 (Abdullah'ın bildirdiği hata): Cari Düzenle paneli (z-index 1900) bu pencerenin ÜSTÜNDE kalıyordu —
+      // seçim, "okunuyor" ve hata mesajları görünmüyordu. Artık her panelin üstünde, ekranın tamamında açılır.
+      "<div class='overlay' id='fdSecOverlay' style='z-index:100050;top:0;align-items:center;padding:12px;box-sizing:border-box' hidden>" +
+        "<div class='sheet' style='border-radius:16px;max-width:520px'>" +
           "<div class='sheet-baslik' id='fdSecBaslik'>Nasıl doldurmak istersiniz?</div>" +
           "<div class='sheet-alt'>Kartvizit, tabela, fatura başlığı veya WhatsApp/mail'den gelen ekran görüntüsü — sistem bilgileri okuyup ilgili alanlara otomatik dağıtır, kaydetmeden önce kontrol edersiniz.</div>" +
           "<button class='sheet-secenek' type='button' id='fdBtnKamera'><span class='ikon'>📷</span>Kamera ile Çek</button>" +
@@ -57,6 +59,7 @@ var FotoDoldur = (function(){
   }
 
   function kapatOverlay(){
+    sayacDurdur();
     document.getElementById("fdSecOverlay").hidden = true;
   }
 
@@ -65,10 +68,10 @@ var FotoDoldur = (function(){
     inputEl.value = "";
     if(!dosya) return;
 
-    document.getElementById("fdBtnKamera").hidden = true;
-    document.getElementById("fdBtnDosya").hidden = true;
+    document.getElementById("fdBtnKamera").style.display = "none";
+    document.getElementById("fdBtnDosya").style.display = "none";
     document.getElementById("fdSecBaslik").textContent = "⏳ Fotoğraf okunuyor...";
-    document.querySelector("#fdSecOverlay .sheet-alt").textContent = "Bu birkaç saniye sürebilir, lütfen bekleyin.";
+    sayacBaslat();
 
     // HATA DÜZELTME (20.10.2026, Abdullah'ın bildirdiği hata — "AI
     // servisinden geçerli bir yanıt alınamadı"): iPhone'da "Kamera ile Çek"
@@ -105,12 +108,23 @@ var FotoDoldur = (function(){
   // JPEG data URL'i olarak döner — OpenAI'nin görsel API'si sadece
   // png/jpeg/webp/gif kabul ediyor, HEIC'i değil. Uzun kenar 1600px'e
   // indirilir (okuma kalitesini etkilemez, yükleme hızını artırır).
+  // Bekleme sayacı: "Fotoğraf hazırlanıyor / gönderiliyor / okunuyor · 7 sn" — ekran donmuş sanılmasın.
+  var sayacId = null, sayacT0 = 0, asama = "Fotoğraf hazırlanıyor";
+  function sayacYaz(){
+    var el = document.querySelector("#fdSecOverlay .sheet-alt");
+    if(el) el.textContent = asama + "… " + Math.round((Date.now() - sayacT0) / 1000) + " sn — lütfen bekleyin.";
+  }
+  function sayacBaslat(){ sayacDurdur(); sayacT0 = Date.now(); asama = "Fotoğraf hazırlanıyor"; sayacYaz(); sayacId = setInterval(sayacYaz, 1000); }
+  function asamaYaz(a){ asama = a; sayacYaz(); }
+  function sayacDurdur(){ if(sayacId){ clearInterval(sayacId); sayacId = null; } }
+
   function resmiJpegeCevir(dosya){
     if(typeof createImageBitmap !== "function"){
       return Promise.reject(new Error("createImageBitmap desteklenmiyor"));
     }
-    return createImageBitmap(dosya).then(function(bitmap){
-      var maxKenar = 1600;
+    // 28.12.2026 (hız): uzun kenar 1280px, JPEG kalite 0,8 — yazı okumaya yeter, yükleme ~%40 küçülür.
+    return createImageBitmap(dosya, {imageOrientation: "from-image"}).catch(function(){ return createImageBitmap(dosya); }).then(function(bitmap){
+      var maxKenar = 1280;
       var olcek = Math.min(1, maxKenar / Math.max(bitmap.width, bitmap.height));
       var canvas = document.createElement("canvas");
       canvas.width = Math.round(bitmap.width * olcek);
@@ -118,7 +132,7 @@ var FotoDoldur = (function(){
       var ctx = canvas.getContext("2d");
       ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
       if(bitmap.close) bitmap.close();
-      return canvas.toDataURL("image/jpeg", 0.85);
+      return canvas.toDataURL("image/jpeg", 0.8);
     });
   }
 
@@ -131,6 +145,7 @@ var FotoDoldur = (function(){
       tamamlaHata("Oturum bulunamadı, sayfayı yenileyip tekrar deneyin.");
       return;
     }
+    asamaYaz("Fotoğraf gönderiliyor ve okunuyor");
     firebase.auth().currentUser.getIdToken().then(function(idToken){
       return fetch(ISTAKIP_AI_WORKER_URL, {
         method: "POST",
@@ -145,6 +160,7 @@ var FotoDoldur = (function(){
       });
     })
     .then(function(veri){
+      sayacDurdur();
       kapatOverlay();
       veri = veriDuzenle(veri || {});
       if(aktifDolduFn) aktifDolduFn(veri);
@@ -173,11 +189,12 @@ var FotoDoldur = (function(){
   }
 
   function tamamlaHata(mesaj){
+    sayacDurdur();
     document.getElementById("fdSecBaslik").textContent = "⚠️ Okunamadı";
     document.querySelector("#fdSecOverlay .sheet-alt").textContent = mesaj;
     document.getElementById("fdBtnVazgec").textContent = "Kapat";
-    document.getElementById("fdBtnKamera").hidden = true;
-    document.getElementById("fdBtnDosya").hidden = true;
+    document.getElementById("fdBtnKamera").style.display = "none";
+    document.getElementById("fdBtnDosya").style.display = "none";
   }
 
   // dolduFn(veri) — veri alanları: firmaAdi, sehir, acikAdres,
@@ -189,8 +206,8 @@ var FotoDoldur = (function(){
     document.getElementById("fdSecBaslik").textContent = "Nasıl doldurmak istersiniz?";
     document.querySelector("#fdSecOverlay .sheet-alt").textContent = "Kartvizit, tabela, fatura başlığı veya WhatsApp/mail'den gelen ekran görüntüsü — sistem bilgileri okuyup ilgili alanlara otomatik dağıtır, kaydetmeden önce kontrol edersiniz.";
     document.getElementById("fdBtnVazgec").textContent = "Vazgeç";
-    document.getElementById("fdBtnKamera").hidden = false;
-    document.getElementById("fdBtnDosya").hidden = false;
+    document.getElementById("fdBtnKamera").style.display = "";
+    document.getElementById("fdBtnDosya").style.display = "";
     document.getElementById("fdSecOverlay").hidden = false;
   }
 
