@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.27.12.26-20:37.1923
+  cari-kart-render.js — TKP.28.12.26-22:18.1950
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -263,9 +263,10 @@ function ckUstCiz(m){
   }
   el.innerHTML =
       (typeof MusteriSeridi !== "undefined" ? MusteriSeridi.kart(m, {tikla: ckDuzenlenebilirMi(), konumGizle: kayitlariGetir(m, "fatura").length > 0}) : "")
-    + "<div class='ckp-kosul'>" + kutu("vade", "vade", "VADE", d.vade) + kutu("fatura", "fatura", "FATURA", d.fatura) + kutu("kargo", "kargo", "KARGO", d.kargo) + "</div>"
+    // 28.12.2026 (Abdullah): BÖLGE cari isim kartının hemen altında; ayrı ENGOMO-ABAS KODU paneli kaldırıldı — kod artık
+    // isim kartının üst satırında ("Engomo Abas kodu …", musteri-serit.js). ckEakHtml yalnız eski çağrılar için duruyor.
     + ckBolgeHtml(m)
-    + ckEakHtml(m);
+    + "<div class='ckp-kosul'>" + kutu("vade", "vade", "VADE", d.vade) + kutu("fatura", "fatura", "FATURA", d.fatura) + kutu("kargo", "kargo", "KARGO", d.kargo) + "</div>";
 }
 // BÖLGE (27.12.2026, Abdullah — ziyaret takibi, ilk taslak): Ayarlar › Bölgeler listesinden seçilir (yazılmaz).
 // Düzenlenebilir modda satıra dokununca ortak Bölge Seç penceresi açılır; müşterinin adresine uyan bölge önerilir.
