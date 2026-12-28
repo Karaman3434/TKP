@@ -1,5 +1,5 @@
 /*
-  detail-render.js — TKP.28.12.26-20:47.1948
+  detail-render.js — TKP.28.12.26-20:53.1949
   ================
   Seçili müşterinin bilgilerini, sipariş geçmişini (ReportsData.sonIslemler
   üzerinden filtrelenmiş) ve ziyaret geçmişini gösterir.
@@ -281,7 +281,7 @@ function ugSecimSayaciniGuncelle(){
 // → Sepet. Seçilen ürünler SON satıştaki iskonto + adetle "weiconv2_gecmisten_sepete" ile Sepet'e gider; güncel
 // liste fiyatı Sepet'te katalogdan alınır (cart-render.js gecmistenGelenleriEkle), değiştiyse eski liste/net çizili.
 // Yeni işlem = temiz sepet kuralı (acik-belge-kontrol.js sepetiYeniIslemIcinTemizle) aynen geçerli.
-var UG_SURUM = "TKP.28.12.26-20:47.1948";
+var UG_SURUM = "TKP.28.12.26-20:53.1949";
 function ugBetikYukle(adimlar, tamam, hata){
   (function sira(i){
     if(i >= adimlar.length){ tamam(); return; }
