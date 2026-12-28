@@ -3,21 +3,39 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-11:46.1941",
-    "timestamp": 1798458375835,
-    "dateTime": "28.12.2026 11:46",
-    "title": "Ziyaret Takvimi: Gidilen Bölgeler çetelesi",
-    "summary": "Ziyaret Takvimi penceresinin altına GİDİLEN BÖLGELER listesi eklendi: ay içinde gidilen her bölge, gidilen günler için yeşil tik ve gün numaraları, sağda gidiş sayısı; en çok gidilen üstte, iki sütun. Takvim kutuları küçültüldü; 15 bölge tek ekrana sığar.",
+    "id": "TKP.28.12.26-12:27.1942",
+    "timestamp": 1798460832117,
+    "dateTime": "28.12.2026 12:27",
+    "title": "KM Kayıtlar: BİM menüsü, Merkeze Gönder kilidi, imza düzenleme düzeltmesi",
+    "summary": "Excel'e Aktar, Gönder ve yeni Merkeze Gönder üst bardaki Bilgi (BİM) tuşunun menüsüne taşındı; tablodaki tuş satırı kalktı. Merkeze gönderilen ay sarı MERKEZE GÖNDERİLDİ etiketiyle kilitlenir: tablo, Kaydet ve günlük KM girişi o ayın kayıtlarını değiştiremez. İmza önizlemesi imzanın yerine göre uzar; KM satırlarının üstüne taşınan imza yeniden düzenlenebilir.",
     "changedFiles": [
-      "home-takvim-render.js",
-      "home-takvim-style.css",
+      "km-data.js",
+      "km-kayitlar-render.js",
+      "km-kayitlar.html",
+      "km-style.css",
+      "ust-bar-eylem.js",
       "surum-kaydi.json"
     ],
-    "version": "TKP.28.12.26-11:46.1941",
-    "date": "28.12.2026 11:46",
+    "version": "TKP.28.12.26-12:27.1942",
+    "date": "28.12.2026 12:27",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-12:27.1942",
+      "timestamp": 1798460832117,
+      "dateTime": "28.12.2026 12:27",
+      "title": "KM Kayıtlar: BİM menüsü, Merkeze Gönder kilidi, imza düzenleme düzeltmesi",
+      "summary": "Excel'e Aktar, Gönder ve yeni Merkeze Gönder üst bardaki Bilgi (BİM) tuşunun menüsüne taşındı; tablodaki tuş satırı kalktı. Merkeze gönderilen ay sarı MERKEZE GÖNDERİLDİ etiketiyle kilitlenir: tablo, Kaydet ve günlük KM girişi o ayın kayıtlarını değiştiremez. İmza önizlemesi imzanın yerine göre uzar; KM satırlarının üstüne taşınan imza yeniden düzenlenebilir.",
+      "changedFiles": [
+        "km-data.js",
+        "km-kayitlar-render.js",
+        "km-kayitlar.html",
+        "km-style.css",
+        "ust-bar-eylem.js",
+        "surum-kaydi.json"
+      ]
+    },
     {
       "id": "TKP.28.12.26-11:46.1941",
       "timestamp": 1798458375835,

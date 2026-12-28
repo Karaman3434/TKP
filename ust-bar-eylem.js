@@ -1,5 +1,5 @@
 /*
-  ust-bar-eylem.js — TKP.24.12.26-17:47.1906
+  ust-bar-eylem.js — TKP.28.12.26-12:27.1942
   ==========================================
   Üst barın (.ub-bar) SONUNDAKİ sayfa eylem tuşları: Kaydet (mor) ve Gönder
   (turkuaz) — Menü/Geri/Beklet/Kapat ile aynı ölçüde (Abdullah onayı,
@@ -101,7 +101,11 @@
     "customer-add.html":    [ { tur:"kaydet", hedef:id("btnYeniMusteriKaydet") } ],
     "ziyaret.html":         [ { tur:"kaydet", hedef:id("btnZiyKaydet") } ],
     "km.html":              [ { tur:"kaydet", hedef:id("btnKmKaydet") } ],
-    "km-kayitlar.html":     [ { tur:"kaydet", hedef:id("btnKmTabloKaydet") } ],
+    // 28.12.2026 (Abdullah: "tuşlar çok yer kaplıyor … hepsini Kaydet'in yanına koyacağımız BİM tuşuna aktaralım"):
+    // BİM → Excel'e Aktar · Gönder · Merkeze Gönder menüsü (km-kayitlar-render.js kmIslemMenusu). Kaydet: tablodaki gizli tuş;
+    // merkeze gönderilmiş (kilitli) ayda pasif → üst barda görünmez.
+    "km-kayitlar.html":     [ { tur:"bilgi", aktifMi:function(){ return typeof kmIslemMenusu === "function"; }, tikla:function(){ kmIslemMenusu(); } },
+                              { tur:"kaydet", hedef:id("btnKmTabloKaydet") } ],
     "yillik-km-odeme.html": [ { tur:"kaydet", hedef:id("btnKoKaydet") } ]
   };
 
