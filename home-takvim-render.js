@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.28.12.26-11:27.1940
+  home-takvim-render.js — TKP.28.12.26-11:46.1941
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -267,17 +267,37 @@
         + "</div>";
     }
     var fs = Object.keys(farkli).length;
+    // GİDİLEN BÖLGELER çetelesi (28.12.2026, Abdullah onayı — seçenek 1): ayın tüm günlerindeki bölgeler (hafta sonu dahil)
+    // bölge başına toplanır; her gidilen gün bir yeşil ✔ + gün numarası. En çok gidilen üstte; iki sütun, 15+ bölge tek ekrana sığar.
+    var cet = {}, cetSira = [];
+    for(var g3 = 1; g3 <= gunSayisi; g3++){
+      (bolgeGun[anahtar(zkYil, zkAy, g3)] || []).forEach(function(x){
+        var ad = String(x).trim(); if(!ad) return;
+        var k = ad.toLocaleLowerCase("tr-TR");
+        if(!cet[k]){ cet[k] = {ad: ad, gunler: []}; cetSira.push(k); }
+        if(cet[k].gunler.indexOf(g3) < 0) cet[k].gunler.push(g3);
+      });
+    }
+    var cetL = cetSira.map(function(k){ return cet[k]; }).sort(function(a, b){ return b.gunler.length - a.gunler.length || a.ad.localeCompare(b.ad, "tr"); });
+    var cetHtml = !cetL.length ? "" : "<div class='ht-zk-cet'><div class='ht-zk-cet-bas'>✔ GİDİLEN BÖLGELER<span>" + cetL.length + " bölge</span></div><div class='ht-zk-cet-l'>"
+      + cetL.map(function(r){
+          return "<div class='ht-zk-cet-s' title='" + esc(r.ad) + "'><span class='ht-zk-cet-ad'><b>" + esc(r.ad) + "</b>"
+            + "<span class='ht-zk-cet-g'>" + r.gunler.map(function(){ return "✔"; }).join("") + " " + r.gunler.join(", ") + "</span></span>"
+            + "<span class='ht-zk-cet-say'>" + r.gunler.length + "</span></div>";
+        }).join("")
+      + "</div></div>";
     zkZemin.innerHTML = "<div class='ht-zk' role='dialog' aria-modal='true' aria-label='Ziyaret Takvimi'>"
       + "<div class='ht-zk-ust'><b>📍 ZİYARET TAKVİMİ</b><button type='button' class='ht-zk-kapat' aria-label='Kapat'>✕</button></div>"
       + "<div class='ht-zk-ayler'><span class='ht-zk-ay'><button type='button' class='ht-zk-geri' aria-label='Önceki ay'>‹</button><span>" + AY_ADLARI[zkAy].toLocaleUpperCase("tr-TR") + " " + zkYil + "</span><button type='button' class='ht-zk-ileri' aria-label='Sonraki ay'>›</button></span></div>"
       + "<div class='ht-zk-iz' style='grid-template-columns:repeat(" + kol + ",minmax(0,1fr))'>" + html + "</div>"
+      + cetHtml
       + "<div class='ht-zk-alt'>" + (toplam ? "Bu ay " + toplam + " gün · " + fs + " farklı bölge" : "Bu ay kayıtlı bölge ziyareti yok") + "</div>"
       + "</div>";
-    // Uzun bölge adı: önce kutuya sığana dek yazı küçülür (en az 10,5px); yine sığmayan tek uzun kelime
+    // Uzun bölge adı: önce kutuya sığana dek yazı küçülür (en az 8,5px); yine sığmayan tek uzun kelime
     // kırpılmasın diye ikinci satıra bölünür (ör. "Kahramankazan" dar telefonda).
     zkZemin.querySelectorAll(".ht-zk-ad, .ht-zk-gun small").forEach(function(el){
       var fs = parseFloat(getComputedStyle(el).fontSize) || 12;
-      while(el.scrollWidth > el.clientWidth + 0.5 && fs > 10.5){ fs -= 0.5; el.style.fontSize = fs + "px"; }
+      while(el.scrollWidth > el.clientWidth + 0.5 && fs > 8.5){ fs -= 0.5; el.style.fontSize = fs + "px"; }
       if(el.scrollWidth > el.clientWidth + 0.5) el.style.overflowWrap = "anywhere";
     });
   }
