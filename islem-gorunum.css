@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.28.12.26-23:09.1954
+/* islem-gorunum.css — TKP.28.12.26-23:16.1955
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -239,3 +239,21 @@ html body #vtListe .vt-a-kv span{background:#d3e2f6;color:#0b2a5b!important;padd
 html body #vtListe .vt-a-kv--eur b{color:#1252b8}
 html body #musteriListesi, html body #musteriListesi *, html body #vtListe, html body #vtListe *,
 html body #musteriListesi *::before, html body #musteriListesi *::after, html body #vtListe *::before, html body #vtListe *::after{font-family:"TKP Dar","Roboto Condensed","Arial Narrow",sans-serif!important}
+
+/* =====================================================================================================
+   BAKİYE ÜRÜNLER (B.STK / B.BAK) LİSTESİ (28.12.2026, Abdullah: "Bakiye ürünler listesindeki kartları da bu tasarıma çevir"):
+   grup kutusu yerine işlem sayfalarındaki bölüm başlığı (lacivert yazı + kalın çizgi); her kayıt ayrı kart —
+   aynı ince açık mavi çerçeve + gölge, açık zemin, dar yazı tipi. Kart içeriği ve renkli durum satırı aynen kalır.
+   ===================================================================================================== */
+html body:has(#buGovde){background:#f4f7fc!important}
+html body #buGovde .bekleyen-baslik{display:flex;align-items:center;gap:8px;background:transparent!important;border:0!important;border-radius:0!important;padding:4px 4px 6px!important;color:#0b2a5b!important;font-size:15px!important;font-weight:900!important;letter-spacing:.3px}
+html body #buGovde .bekleyen-baslik::after{content:"";flex:1;height:2px;background:#1d3f7a;border-radius:1px}
+html body #buGovde .tl-liste-kutu{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;display:flex;flex-direction:column;gap:7px;padding:0!important}
+html body #buGovde .bu-kart-ayrac{display:none!important}
+html body #buGovde .bu-kart{border:1.5px solid #b9cbe6!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important;background:#fff!important;overflow:hidden}
+html body #buGovde .bu-kart-serit{width:5px!important;border-right:0!important}
+html body #buGovde .bu-kart-govde{padding:8px 10px!important}
+html body #buGovde .bu-kart-musteri{font-size:15px!important}
+html body #buGovde .bu-kart-sag{font-size:12px!important}
+html body #buGovde .bu-kart-satir2{font-size:13px!important;margin-top:2px}
+html body #buGovde, html body #buGovde *, html body #buGovde *::before, html body #buGovde *::after{font-family:"TKP Dar","Roboto Condensed","Arial Narrow",sans-serif!important}
