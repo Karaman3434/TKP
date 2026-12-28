@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.28.12.26-20:47.1948
+  musteri-serit.js — TKP.28.12.26-20:53.1949
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -64,7 +64,7 @@ var MusteriSeridi = (function(){
   // en üstte TEK SATIR düz metin kodlar: "Program kodu M-xxxx" (KIRMIZI) | kısa dikey çizgi | "Engomo Abas kodu nnnn" (MAVİ);
   // altında isim (tam genişlik); › oku yalnız isim bloğunun yanında (kod satırı okun üstüne uzanır).
   // 28.12.2026 (Abdullah — "B"): isim altındaki çizgi ve İLÇE - İL satırı kalktı (konum adres panelinde). İLÇE - İL yalnız çağıran
-  // AÇIKÇA konumGizle:false verirse basılır (fatura adresi olmayan müşteri — konum bilgisi kaybolmasın).
+  // 28.12.2026 (Abdullah: "Fatura adresi olmayanlarda da ilçe il kaldır"): İLÇE - İL kartta HİÇBİR durumda basılmaz.
   // Mail/WhatsApp görseli (koduGizle): Program kodu (M-) ASLA yok, ok yok; yalnız "Engomo Abas kodu" satırı (kod varsa).
   function kartStilEkle(){
     if(typeof document === "undefined" || document.getElementById("msKartStil")) return;
@@ -147,11 +147,6 @@ var MusteriSeridi = (function(){
     opts = opts || {};
     kartStilEkle();
     function ik(ad, sinif){ return (typeof IkonSvg !== "undefined") ? "<span class='" + sinif + "' aria-hidden='true'>" + IkonSvg.svg(ad) + "</span>" : ""; }
-    var konum = (typeof CustomerData !== "undefined" && CustomerData.konumMetni)
-      ? CustomerData.konumMetni(musteri)
-      : [musteri.sehir, musteri.il].filter(Boolean).join(" / ");
-    konum = String(konum || "").replace(/\s*\/\s*/g, " - ").toLocaleUpperCase("tr-TR");   // fotoğraftaki biçim: "İLÇE - İL"
-    // 28.12.2026: konum şeritte yalnız opts.konumGizle === false ise (fatura adresi olmayan müşteri) görünür.
     // ustKod verilmişse (metin, boş da olabilir) AÇIK değerdir (Gönder önizlemesi / Mail PNG); verilmemişse müşteri kaydındaki engomuKod
     // yalnız program içi şeritlerde (koduGizle değilken) gösterilir — Mail/WhatsApp görseline kendiliğinden girmez.
     var acikKod = (opts.ustKod !== undefined && opts.ustKod !== null);
@@ -167,7 +162,6 @@ var MusteriSeridi = (function(){
       + kodlarHtml(programKod, eakKod)
       + "<div class='ms-kart-sat'><div class='ms-kart-m'>"
       + "<div class='ms-kart-ad'>" + esc(musteri.ad) + "</div>"
-      + (konum && opts.konumGizle === false ? "<div class='ms-kart-konum'>" + ik("pin", "ms-kart-ik") + "<span>" + esc(konum) + "</span></div>" : "")
       + "</div>" + (okVar ? ik("sag", "ms-kart-ok") : "") + "</div>"
       + "</div></div>";
   }
