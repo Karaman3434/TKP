@@ -1,0 +1,212 @@
+/* islem-gorunum.css — TKP.28.12.26-22:49.1951
+   =====================================================================================================
+   İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
+   Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
+   müşteri ve işlem listeleri — Ana Sayfa HARİÇ):
+   açık mavi-beyaz zemin, ince açık çerçeveli gölgeli kartlar, büyük lacivert bölüm başlıkları, kalın başlık çizgisi,
+   çerçevesiz SİPARİŞ başlığı, açık mavi koşul satırı, kesik çizgiyle ayrılan adres / yetkili bölümleri, yeşil YETKİLİ etiketi,
+   açık mavi ürün hücre başlıkları, Genel Toplam kutusunda dikey ayraç. Yalnız görünüm — veri ve davranış değişmez.
+   Bu dosya en son yüklenir; üst bar ve Bilgi tuşu (renkli üst bar kuralı) bu dosyanın KAPSAMI DIŞINDADIR.
+   ===================================================================================================== */
+
+/* Zemin */
+html body.belge-onizleme-sayfa,
+html body.belge-onizleme-sayfa main,
+html body.gonder-sayfa,
+html body.cart-sayfa{background:#f3f7fc}
+
+/* SİPARİŞ / TEKLİF … başlığı: çerçevesiz, zemin üstünde */
+
+html body[class] .islem-hareket-ayrac{background:#1d2f4f;opacity:1;width:2px;flex-basis:2px}
+
+/* Bölüm başlıkları (MÜŞTERİ BİLGİLERİ, SİPARİŞ EDİLEN ÜRÜNLER …): büyük lacivert yazı + kalın çizgi */
+html body[class] .urun-ayrac > span:first-child{font-size:15px!important;font-weight:900!important;letter-spacing:.4px!important;color:#0b2a5b!important}
+html body[class] .urun-ayrac > span:last-child{height:2px!important;background:#1d3f7a!important;border-radius:1px}
+
+/* Müşteri adı kartı: beyaz, ince açık çerçeve, yumuşak gölge; dolu kırmızı konum logosu, ayraç çizgisi yok */
+html body[class] .ms-kart{background:#fff!important;border:1.5px solid #cfdbec!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important}
+html body[class] .ms-kart .ms-kart-lp{padding:0 8px 0 10px}
+html body[class] .ms-kart .ms-kart-lp i{display:none}
+html body[class] .ms-kart .ms-kart-lp .ms-kart-pin{width:24px;height:24px;color:#e0262d}
+html body[class] .ms-kart .ms-kart-lp .ms-kart-pin svg *{fill:currentColor}
+html body[class] .ms-kart .ms-kart-lp .ms-kart-pin svg circle{fill:#fff;stroke:#fff}
+html body[class] .ms-kart .ms-kart-ad{font-weight:800}
+html body[class] .ms-kart + .cb-tek,html body[class] .ms-kart + .cb-kosul{margin-top:6px!important}
+
+/* Adres paneli (.cb-tek): ince açık çerçeve + gölge; koşul satırı açık mavi şerit */
+html body[class] .cb-tek{border:1.5px solid #cfdbec!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)}
+html body[class] .cb-tek > .cb-kosul--satir{background:#e5eefb;border-bottom:1px solid #cfdbec;padding:7px 12px;font-size:13px;gap:2px 7px}
+@media (min-width:380px){html body[class] .cb-tek > .cb-kosul--satir{font-size:14.5px;gap:2px 9px}}
+html body[class] .cb-tek > .cb-kosul--satir + .cb-kart{border-top:0!important}
+html body[class] .cb-tek .cb-ks-ay{background:#e0680a;width:2px;height:15px}
+html body[class] .cb-tek .cb-ks--vade .cb-ks-et{color:#1257c7}
+html body[class] .cb-tek .cb-ks--fatura .cb-ks-et{color:#15803d}
+html body[class] .cb-tek .cb-ks--kargo .cb-ks-et{color:#e0680a}
+/* Bölümler arası kesik çizgi (Fatura adresi ↔ Teslimat ↔ Yetkili ↔ Not) */
+html body[class] .cb-tek > .cb-kart + .cb-kart{border-top:0!important;background-image:linear-gradient(90deg,#9db3d6 55%,rgba(0,0,0,0) 0);background-size:8px 1.5px;background-repeat:repeat-x;background-position:12px 0;background-origin:border-box}
+html body[class] .cb-tek > .cb-kart--teslimat + .cb-kart,
+html body[class] .cb-tek > .cb-kart + .cb-kart--teslimat{background-color:transparent}
+html body[class] .cb-tek > .cb-kart{padding-left:12px;padding-right:12px}
+/* YETKİLİ etiketi yeşil, başında nokta */
+html body[class] .cb-tek .cb-bas--yetkili{background:#dcf3e3}
+html body[class] .cb-tek .cb-bas--yetkili .cb-bas-ad,
+html body[class] .cb-tek .cb-bas--yetkili .cb-bas-ik{color:#15803d}
+html body[class] .cb-tek .cb-bas--yetkili::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#15803d;margin:0 1px 0 2px}
+/* Telefon / e-posta ikonları mavi */
+html body[class] .cb-tek .cb-iletisim-ik{color:#1257c7}
+
+/* Ürün kartları: dış çerçeve açık + gölge; hücrede üstte koyu etiket bandı, altta açık ton.
+   Ürün kartı kuralları belge-urun-kart.css'te @layer urunKart içinde !important — katman içi !important katmansız kuralı
+   ezdiği için buradaki kurallar da AYNI katmanda ve daha yüksek öncelikli seçiciyle yazılır. */
+@layer urunKart {
+  html body[class] .data-table-container:has(> .belge-urun-tablo),
+  html body[class] *:has(> table.belge-urun-tablo--giden){border-color:#cfdbec!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important}
+  html body[class] .belge-urun-tablo tbody td.belge-td-adet,
+  html body[class] .belge-urun-tablo tbody td.belge-td-liste,
+  html body[class] .belge-urun-tablo tbody td.belge-td-toplam,
+  html body[class] .belge-urun-tablo tbody td.belge-td-prim{background:#edf3fc!important;border-color:#d6e2f2!important}
+  html body[class] .belge-urun-tablo td.belge-td-adet .bk-et,
+  html body[class] .belge-urun-tablo td.belge-td-liste .bk-et,
+  html body[class] .belge-urun-tablo td.belge-td-toplam .bk-et,
+  html body[class] .belge-urun-tablo td.belge-td-prim .bk-et{background:#d3e2f6!important;color:#0b2a5b!important}
+  html body[class] .belge-urun-tablo tbody td.belge-td-isk:not(.belge-td-bdl-iptal){background:#f9d2d6!important}
+  html body[class] .belge-urun-tablo tbody td.belge-td-isk:not(.belge-td-bdl-iptal) .bk-et{background:#f2aab3!important}
+  html body[class] .belge-urun-tablo tbody td.belge-td-net:not(.belge-td-bdl-iptal){background:#cdeed6!important}
+  html body[class] .belge-urun-tablo tbody td.belge-td-net:not(.belge-td-bdl-iptal) .bk-et{background:#a5dbb4!important}
+  html body[class] .belge-urun-tablo tbody td.belge-td-toplam .belge-birim-deger{color:#1252b8!important}
+}
+
+/* Genel Toplam: sol (prim / kur) ile sağ (toplam) arasında dikey ayraç */
+html body[class] .belge-gt-kutu .belge-gt-kur-ic:not(:empty) ~ .belge-gt-grup2{border-left:1.5px solid rgba(255,255,255,.35);padding-left:12px}
+
+/* 28.12.2026 (Abdullah ek istekleri): görseldeki gibi —
+   1) Vade/Fatura/Kargo: etiket orta kalın renkli, değer koyu kalın; ayraçlar ince (ilki mavi, ikincisi turuncu).
+   2) Fatura adresi, Teslimat adresi, Yetkili: aynı düz bölüm görünümü (kutu/kırmızı kenar yok), aralarında kesik çizgi,
+      adres satırları koyu ve kalın, iletişim ikonları mavi.
+   3) Genel Toplam ile Ödeme Günü arasında boşluk. */
+html body[class] .cb-tek .cb-ks-et{font-weight:650}
+html body[class] .cb-tek .cb-ks-de{font-weight:800;color:#14243a}
+html body[class] .cb-tek .cb-kosul--satir .cb-ks-ay{background:#1257c7}
+html body[class] .cb-tek .cb-kosul--satir .cb-ks-ay ~ .cb-ks-ay{background:#e0680a}
+html body[class] .cb-tek > .cb-kart.cb-kart--teslimat,
+html body[class] .cb-tek > .cb-kart.cb-kart--teslimat[data-tk-ciz]{margin:0!important;border:0!important;border-radius:0!important;background-color:transparent!important;padding:7px 12px 8px!important;
+  background-image:linear-gradient(90deg,#9db3d6 55%,rgba(0,0,0,0) 0)!important;background-size:8px 1.5px!important;background-repeat:repeat-x!important;background-position:12px 0!important}
+html body[class] .cb-tek > .cb-kart.cb-kart--teslimat:first-child{background-image:none!important}
+html body[class] .cb-tek > .cb-kart{padding-top:7px;padding-bottom:8px}
+html body[class] .cb-tek .cb-adres{font-size:15px;font-weight:650;color:#0f1c2e;line-height:1.25}
+html body[class] .cb-tek .cb-iletisim{font-size:13.5px;color:#14243a;margin-top:4px}
+html body[class] .cb-tek .cb-iletisim-ik{width:15px;height:15px;color:#1257c7}
+@media (max-width:379px){html body[class] .cb-tek .cb-adres{font-size:14px}html body[class] .cb-tek .cb-iletisim{font-size:12.5px}}
+html body[class] .belge-gt-kutu + .ozet-satir-3,
+html body[class] .ozet-satir-3.bo-odeme-gunu{margin-top:10px!important}
+
+/* Zemin: main.sayfa gri (#e3e8ef) yerine görseldeki çok açık mavi-beyaz */
+html body.belge-onizleme-sayfa main.sayfa,
+html body.gonder-sayfa main.sayfa,
+html body.cart-sayfa main.sayfa{background:#f4f7fc!important}
+
+/* Üst bar (yalnız bu üç işlem sayfası, görseldeki gibi): Geri beyaz tuş, Bilgi lacivert geçişli geniş tuş. Renkli bar korunur. */
+html body.belge-onizleme-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--geri,
+html body.gonder-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--geri,
+html body.cart-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--geri{background:linear-gradient(#ffffff,#eef3fb)!important;color:#14358a!important;box-shadow:inset 0 0 0 1.5px #c9d7ec,0 2px 5px rgba(20,55,110,.12)!important}
+html body.belge-onizleme-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--geri *,
+html body.gonder-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--geri *,
+html body.cart-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--geri *{color:#14358a!important}
+html body.belge-onizleme-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--geri::after,
+html body.gonder-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--geri::after,
+html body.cart-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--geri::after{color:#14358a!important}
+html body.belge-onizleme-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi,
+html body.gonder-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi,
+html body.cart-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi{background:radial-gradient(120% 140% at 100% 0,rgba(255,255,255,.22) 0 22%,rgba(255,255,255,0) 22.5%),linear-gradient(100deg,#0a2766,#1554c6)!important;box-shadow:inset 0 0 0 1.5px #0a2766,0 3px 7px rgba(10,39,102,.25)!important}
+/* Bilgi tuşu: düz "İ" harfi yerine görseldeki gibi daire içinde i simgesi (etiket ::after aynı kalır) */
+html body.belge-onizleme-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi,
+html body.gonder-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi,
+html body.cart-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi{font-size:0!important;gap:10px!important}
+html body.belge-onizleme-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi::before,
+html body.gonder-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi::before,
+html body.cart-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi::before{content:""!important;display:block!important;position:static!important;flex:none!important;width:26px!important;height:26px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 11v6'/%3E%3Ccircle cx='12' cy='7.3' r='.6' fill='white'/%3E%3C/svg%3E") center/contain no-repeat!important;border:0!important;box-shadow:none!important;opacity:1!important}
+html body.belge-onizleme-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi::after,
+html body.gonder-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi::after,
+html body.cart-sayfa:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-btn.ub-btn--bilgi::after{font-size:17px!important}
+/* Genel Toplam: "Bu işlem kuru" kutusu görseldeki gibi açık mavi çerçeveli */
+html body[class] .belge-gt-kutu .belge-gt-kur-ic:not(:empty){box-shadow:inset 0 0 0 1.5px rgba(125,170,245,.75)!important}
+
+/* 28.12.2026 (Abdullah): İşlem hareket panelinin çerçevesi KALIR; tüm panellerin dış çizgisi AYNI kalınlık ve AYNI renk:
+   1,5px #b9cbe6 (İşlem hareket paneli, müşteri adı kartı, adres paneli, ürün çerçevesi ve ürün kartları, Ödeme Günü). */
+html body[class] .islem-hareket-paneli{background:#fff!important;border:1.5px solid #b9cbe6!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important}
+html body[class] .ms-kart,
+html body[class] .cb-tek,
+html body[class] .ozet-satir-3.bo-odeme-gunu,
+html body[class] .belge-gt-kutu + .ozet-satir-3{border:1.5px solid #b9cbe6!important}
+html body[class] .cb-tek > .cb-kosul--satir{border-bottom-color:#b9cbe6}
+@layer urunKart {
+  html body[class] .data-table-container:has(> .belge-urun-tablo),
+  html body[class] *:has(> table.belge-urun-tablo--giden){border:1.5px solid #b9cbe6!important}
+  html body[class] .belge-urun-tablo tbody tr{border-color:#b9cbe6!important}
+}
+html body[class] .ozet-satir-3.bo-odeme-gunu,
+html body[class] .belge-gt-kutu + .ozet-satir-3{border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important;background:#fff!important}
+
+/* YAZI TİPİ (28.12.2026, Abdullah: "Yazı tipini de görseldeki gibi yap"): işlem sayfalarında dar harfli Roboto Condensed
+   (değişken ağırlık 400–900, sitede barındırılır, Türkçe harfler latin-ext dosyasında). Lisans: fonts/RobotoCondensed-LICENSE.txt (OFL). */
+@font-face{font-family:"TKP Dar";font-style:normal;font-weight:400 900;font-display:swap;src:url("fonts/roboto-condensed-var-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"TKP Dar";font-style:normal;font-weight:400 900;font-display:swap;src:url("fonts/roboto-condensed-var-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+html body.belge-onizleme-sayfa, html body.belge-onizleme-sayfa *, html body.belge-onizleme-sayfa *::before, html body.belge-onizleme-sayfa *::after,
+html body.gonder-sayfa, html body.gonder-sayfa *, html body.gonder-sayfa *::before, html body.gonder-sayfa *::after,
+html body.cart-sayfa, html body.cart-sayfa *, html body.cart-sayfa *::before, html body.cart-sayfa *::after,
+/* 28.12.2026 (Abdullah: "tüm cari kart ve ürün bilgisi tablolarına, PNG dahil ortak tasarım"): diğer sayfalarda yalnız ortak
+   cari / ürün / toplam bileşenleri dar yazı tipini alır (sayfanın geri kalanı ve Ana Sayfa değişmez). */
+html body[class] .ms-kart, html body[class] .ms-kart *, html body[class] .ms-kart *::before, html body[class] .ms-kart *::after,
+html body[class] .cb-tek, html body[class] .cb-tek *, html body[class] .cb-tek *::before, html body[class] .cb-tek *::after,
+html body[class] .cb-kosul, html body[class] .cb-kosul *, html body[class] .cb-kosul *::before, html body[class] .cb-kosul *::after,
+html body[class] .belge-urun-tablo, html body[class] .belge-urun-tablo *, html body[class] .belge-urun-tablo *::before, html body[class] .belge-urun-tablo *::after,
+html body[class] .data-table-container, html body[class] .data-table-container *, html body[class] .data-table-container *::before, html body[class] .data-table-container *::after,
+html body[class] .islem-hareket-paneli, html body[class] .islem-hareket-paneli *, html body[class] .islem-hareket-paneli *::before, html body[class] .islem-hareket-paneli *::after,
+html body[class] .belge-gt-kutu, html body[class] .belge-gt-kutu *, html body[class] .belge-gt-kutu *::before, html body[class] .belge-gt-kutu *::after,
+html body[class] .urun-ayrac, html body[class] .urun-ayrac *, html body[class] .urun-ayrac *::before, html body[class] .urun-ayrac *::after,
+html body[class] .ozet-satir-3, html body[class] .ozet-satir-3 *, html body[class] .ozet-satir-3 *::before, html body[class] .ozet-satir-3 *::after{font-family:"TKP Dar","Roboto Condensed","Arial Narrow",sans-serif!important}
+/* Geri tuşundaki "‹" ok işareti dar yazı tipinde çok ince kalıyor: ok eski yazı tipiyle (etiket dar yazı tipinde kalır) */
+html body.belge-onizleme-sayfa .ub-btn.ub-btn--geri, html body.gonder-sayfa .ub-btn.ub-btn--geri, html body.cart-sayfa .ub-btn.ub-btn--geri{font-family:"TKP Inter","Segoe UI",sans-serif!important}
+
+/* =====================================================================================================
+   CARİ KART (28.12.2026, Abdullah: "tüm cari kart ve ürün bilgisi tablolarına ortak tasarım"):
+   Bölge, Vade/Fatura/Kargo, Fatura adresi, Teslimat adresi, Yetkili, Not panelleri işlem sayfalarıyla aynı görünür:
+   aynı ince açık mavi çerçeve + gölge, beyaz zemin, renkli kapsül başlık, Vade/Fatura/Kargo tek satır düz metin, dar yazı tipi.
+   ===================================================================================================== */
+html body[class] .ck-bolge,
+html body[class] .ckp-kosul,
+html body[class] .ckp-kart,
+html body[class] .ckp-kart--teslimat,
+html body[class] .ckp-kart--not{border:1.5px solid #b9cbe6!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important;background:#fff!important}
+html body[class] .ckp-kart--fatura{border-left-width:1.5px!important}
+/* Vade / Fatura / Kargo: renkli kutular yerine açık mavi şeritte tek satır düz metin */
+html body[class] .ckp-kosul{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 0!important;padding:8px 12px!important;background:#e5eefb!important}
+html body[class] .ckp-kosul .ckp-kt{display:inline-flex!important;flex:none;border:0!important;background:transparent!important;padding:0!important;border-radius:0!important;color:#14243a!important;min-width:0}
+html body[class] .ckp-kosul .ckp-kt + .ckp-kt{border-left:2px solid #1257c7!important;margin-left:9px;padding-left:9px!important}
+html body[class] .ckp-kosul .ckp-kt + .ckp-kt--kargo{border-left-color:#e0680a!important}
+html body[class] .ckp-kosul .ckp-kt-ik,
+html body[class] .ckp-kosul .ckp-kt-ayrac{display:none!important}
+html body[class] .ckp-kosul .ckp-kt-metin{flex-direction:row!important;align-items:baseline;gap:5px}
+html body[class] .ckp-kosul .ckp-kt-et{font-size:16px!important;font-weight:650!important;letter-spacing:0!important;text-transform:capitalize;opacity:1!important}
+html body[class] .ckp-kosul .ckp-kt--vade .ckp-kt-et{color:#1257c7}
+html body[class] .ckp-kosul .ckp-kt--fatura .ckp-kt-et{color:#15803d}
+html body[class] .ckp-kosul .ckp-kt--kargo .ckp-kt-et{color:#e0680a}
+html body[class] .ckp-kosul .ckp-kt-de,
+html body[class] .ckp-kosul .ckp-kt-de--uzun{font-size:16px!important;font-weight:800!important;color:#14243a!important;line-height:1.2}
+/* Panel başlıkları: renkli bant yerine beyaz zemin + renkli kapsül (FATURA ADRESİ mavi, TESLİMAT kırmızı, YETKİLİ yeşil, NOT sarı) */
+html body[class] .ckp-kart .ckp-bas,
+html body[class] .ckp-kart--teslimat .ckp-bas,
+html body[class] .ckp-kart--not .ckp-bas{background:#fff!important;padding:8px 10px 2px!important}
+html body[class] .ckp-kart .ckp-bas-ad{font-size:13px!important;font-weight:800!important;letter-spacing:.2px;padding:2px 10px;border-radius:999px;background:#e3edfb;color:#0b3f94!important}
+html body[class] .ckp-kart--teslimat .ckp-bas-ad{background:#fde3e5;color:#c81e2a!important}
+html body[class] .ckp-kart--not .ckp-bas-ad{background:#fbedb5;color:#6b5200!important}
+html body[class] .ckp-kart:has(.ckp-satir[data-tip=yetkili]) .ckp-bas-ad{background:#dcf3e3;color:#15803d!important}
+html body[class] .ckp-kart:has(.ckp-satir[data-tip=yetkili]) .ckp-bas-ik{color:#15803d!important}
+html body[class] .ckp-kart .ckp-bas-ik{width:20px!important;height:20px!important}
+/* Cari Kart sayfası: tüm içerik dar yazı tipi */
+html body[class] .ckp-kosul, html body[class] .ckp-kosul *, html body[class] .ckp-kart, html body[class] .ckp-kart *,
+html body[class] .ck-bolge, html body[class] .ck-bolge *{font-family:"TKP Dar","Roboto Condensed","Arial Narrow",sans-serif!important}
+html body[class] .ckp-kosul .ckp-kt-et{text-transform:lowercase}
+html body[class] .ckp-kosul .ckp-kt-et::first-letter{text-transform:uppercase}
