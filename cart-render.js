@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.27.12.26-01:04.1917
+  cart-render.js — TKP.28.12.26-10:50.1939
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -234,7 +234,9 @@ function cariBilgiOzetiHtml(musteri, gonderDisabledMi){
   var kart = (typeof MusteriSeridi !== "undefined" && MusteriSeridi.kart)
     ? MusteriSeridi.kart(musteri, {tikla: true})
     : "<div class='ms-kart'><b>" + esc(musteri.ad||"") + "</b></div>";
-  return "<div class='cart-cari-kart'>" + kart + "</div>"
+  // 28.12.2026 (Abdullah isteği): Son İşlemler/Gönder ile aynı — cari kartın üstünde "MÜŞTERİ BİLGİLERİ" ayracı.
+  var baslik = (typeof HareketTablo !== "undefined" && HareketTablo.musteriAyracHtml) ? HareketTablo.musteriAyracHtml() : "";
+  return baslik + "<div class='cart-cari-kart'>" + kart + "</div>"
     + (izinVar ? "<button type='button' class='ms-gonder-btn cart-gizli-hedef' id='btnMusteriGonder' tabindex='-1' aria-hidden='true' style='display:none'" + (gonderDisabledMi ? " disabled" : "") + "></button>" : "");
 }
 
@@ -723,7 +725,7 @@ function sayfayiCiz(){
     var hesaplananToplam = 0;
     hesaplananlar.forEach(function(u){ hesaplananToplam += hesapla(u).toplamEuro; });
     // 24.12.2026 (Abdullah onayı): Son İşlemler'deki "… EDİLEN ÜRÜNLER" ile aynı sade ayraç — "HESAPLANAN ÜRÜNLER" (lacivert).
-    grupYesilAlani.innerHTML = hesaplananlar.length === 0 ? "" : (HareketTablo.etiketAyracHtml ? HareketTablo.etiketAyracHtml("HESAPLANAN ÜRÜNLER", "#0c2f66", "rgba(12,47,102,.30)") : "") + HareketTablo.grupHtml({
+    grupYesilAlani.innerHTML = hesaplananlar.length === 0 ? "" : (HareketTablo.etiketAyracHtml ? HareketTablo.etiketAyracHtml("HESAPLANAN ÜRÜNLER", "#0c2f66", "rgba(12,47,102,.30)", "12px") : "") + HareketTablo.grupHtml({
       tip: secilenTip,
       urunler: hesaplananlar,
       hesapla: hesapla,
