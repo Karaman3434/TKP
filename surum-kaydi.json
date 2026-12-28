@@ -3,21 +3,43 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.28.12.26-12:55.1944",
-    "timestamp": 1798462512112,
-    "dateTime": "28.12.2026 12:55",
-    "title": "KM Kayıtlar: İmzayı Düzenle girişleri",
-    "summary": "İmza yüklüyken de düzenlenebilir: BİM menüsüne ✍️ İmzayı Düzenle satırı, Gönder penceresindeki İmzamı ekle satırına ✎ Düzenle tuşu eklendi. Gönder'den açılınca kaydedince Gönder aynı seçimle geri gelir.",
+    "id": "TKP.28.12.26-14:10.1945",
+    "timestamp": 1798467006376,
+    "dateTime": "28.12.2026 14:10",
+    "title": "KM Kayıtlar: ay listesinde MERKEZE GÖNDERİLDİ etiketi",
+    "summary": "Ay seçici artık programın kendi penceresinde açılır. Merkeze gönderilmiş ayın yanında 🔒 MERKEZE GÖNDERİLDİ etiketi, ay adının altında Ay kilitlendi yazısı ve gönderim günü görünür; seçili ay ✓ ile işaretlidir.",
     "changedFiles": [
-      "gonder-secim.js",
+      "avans-takibi.html",
+      "avans-toplam.html",
       "km-kayitlar-render.js",
-      "surum-kaydi.json"
+      "km-kayitlar.html",
+      "km-style.css",
+      "km.html",
+      "surum-kaydi.json",
+      "yillik-km-odeme.html"
     ],
-    "version": "TKP.28.12.26-12:55.1944",
-    "date": "28.12.2026 12:55",
+    "version": "TKP.28.12.26-14:10.1945",
+    "date": "28.12.2026 14:10",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.28.12.26-14:10.1945",
+      "timestamp": 1798467006376,
+      "dateTime": "28.12.2026 14:10",
+      "title": "KM Kayıtlar: ay listesinde MERKEZE GÖNDERİLDİ etiketi",
+      "summary": "Ay seçici artık programın kendi penceresinde açılır. Merkeze gönderilmiş ayın yanında 🔒 MERKEZE GÖNDERİLDİ etiketi, ay adının altında Ay kilitlendi yazısı ve gönderim günü görünür; seçili ay ✓ ile işaretlidir.",
+      "changedFiles": [
+        "avans-takibi.html",
+        "avans-toplam.html",
+        "km-kayitlar-render.js",
+        "km-kayitlar.html",
+        "km-style.css",
+        "km.html",
+        "surum-kaydi.json",
+        "yillik-km-odeme.html"
+      ]
+    },
     {
       "id": "TKP.28.12.26-12:55.1944",
       "timestamp": 1798462512112,

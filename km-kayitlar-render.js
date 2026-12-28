@@ -1,4 +1,4 @@
-/* km-kayitlar-render.js — TKP.28.12.26-12:55.1944 */
+/* km-kayitlar-render.js — TKP.28.12.26-14:10.1945 */
 /*
   km-kayitlar-render.js
   ======================
@@ -41,16 +41,38 @@ function ozelGunMuHesapla(k){
 
 var seciliYilAy = null; // null = bu ay (varsayılan); "YYYY-MM" = geçmiş/seçilmiş ay
 
+// AY SEÇİCİ (28.12.2026, Abdullah): telefonun kendi listesi renkli etiket gösteremediği için pencere olarak açılır;
+// merkeze gönderilmiş (kilitli) ayın yanında etiket durur. Kilitler pencere her açıldığında yeniden okunur.
+function kmAyEtiketi(ya){
+  return KmData.ayAdiUret(ya) + (ya === KmData.bugunAnahtari().slice(0, 7) ? " (bu ay)" : "");
+}
 function aySeciciyiDoldur(){
-  var secici = document.getElementById("kmAySecici");
-  var aylar = KmData.kayitliAylar();
-  var simdi = new Date();
-  var buAyAnahtari = simdi.getFullYear()+"-"+("0"+(simdi.getMonth()+1)).slice(-2);
-  secici.innerHTML = aylar.map(function(ya){
-    var etiket = KmData.ayAdiUret(ya) + (ya===buAyAnahtari ? " (bu ay)" : "");
-    return "<option value='" + ya + "'>" + etiket + "</option>";
-  }).join("");
-  secici.value = seciliYilAy || buAyAnahtari;
+  document.getElementById("kmAySecici").textContent = kmAyEtiketi(kmGorunenAy());
+}
+function kmAyPenceresi(){
+  var gorunen = kmGorunenAy();
+  var d = document.createElement("div"); d.className = "kmm-dim";
+  d.innerHTML = "<div class='kmm kma' role='dialog' aria-modal='true' aria-label='Ay seç'>"
+    + "<div class='kmm-bas'>AY SEÇ<button type='button' data-kmm-kapat aria-label='Kapat'>✕</button></div><div class='kma-liste'>"
+    + KmData.kayitliAylar().map(function(ya){
+        var k = kmAyKilidi(ya), secili = ya === gorunen;
+        return "<button type='button' class='kmm-s" + (secili ? " kma-secili" : "") + "' data-kma='" + ya + "'" + (secili ? " aria-current='true'" : "") + ">"
+          + "<i aria-hidden='true'>" + (secili ? "✓" : "") + "</i><span><b>" + kmAyEtiketi(ya) + "</b>" + (k ? "<small>Ay kilitlendi" + (k.zaman ? " · " + kmTarihSaat(k.zaman).slice(0, 5) : "") + "</small>" : "") + "</span>"
+          + (k ? "<span class='km-kilit-et'>🔒 MERKEZE GÖNDERİLDİ</span>" : "")
+          + "</button>";
+      }).join("")
+    + "</div></div>";
+  d.addEventListener("click", function(ev){
+    var t = ev.target, b = t.closest("[data-kma]");
+    if(!b && t !== d && !t.closest("[data-kmm-kapat]")) return;
+    d.parentNode.removeChild(d);
+    if(!b) return;
+    seciliYilAy = b.getAttribute("data-kma");
+    aySeciciyiDoldur();
+    tabloyuCiz();
+  });
+  document.body.appendChild(d);
+  var s = d.querySelector(".kma-secili"); if(s) s.scrollIntoView({block: "nearest"});
 }
 
 // YILLIK TOPLAM (24.09.2026) — seçili ayın YILINDAKİ tüm kayıtların
@@ -875,10 +897,7 @@ document.addEventListener("DOMContentLoaded", function(){
       setTimeout(function(){ btn.textContent = eskiMetin; btn.disabled = false; }, 1500);
     }, 150);
   };
-  document.getElementById("kmAySecici").onchange = function(){
-    seciliYilAy = this.value;
-    tabloyuCiz();
-  };
+  document.getElementById("kmAySecici").onclick = kmAyPenceresi;
 
   KmData.ayarlarOku(function(ayarlar){
     kmAyarlarOnbellek = ayarlar || {};
