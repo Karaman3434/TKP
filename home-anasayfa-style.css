@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.12.12.26-21:03.1853 */
+/* home-anasayfa-style.css — TKP.29.12.26-12:36.1967 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -1090,3 +1090,10 @@ html body main.as-sayfa > #asTakipBlok{padding-top:0!important;}
 html body main.as-sayfa > #asTarihSatir.as-tarih-satir{margin:0!important;}
 /* Takvim: ay başlığı kutunun üst kenarından 11px taşar; görünen üst kenar da 8px'e oturur */
 html body main.as-sayfa #anaTakvimBlok #htTakvimKutu{margin-top:11px!important;margin-bottom:0!important;}
+
+/* 29.12.2026 (Abdullah: "geri tuşu standart geri tuşumuz olacak"): Müşteri İşlemleri / İşlem Yap penceresi açıkken
+   Ana Sayfa'da standart Geri tuşu Menü'nün yanında görünür (musteri-pencere.js html.mp-ana-geri sınıfını koyar).
+   Pencere kapalıyken Ana Sayfa üst barı eskisi gibi (yalnız Menü). */
+html.mp-ana-geri body:has(.as-sayfa) .app-ust-sabit .ub-grup > .ub-tus-kutu:has(> .ub-btn--geri){
+  display:flex!important;
+}
