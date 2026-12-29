@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-08:09.1962
+/* islem-gorunum.css — TKP.29.12.26-08:18.1963
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -402,3 +402,16 @@ html body:is([class],:not([class])) .ckp-kart--fatura{--bt:#e3edfb}html body:is(
 html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart{background:linear-gradient(var(--bt),var(--bt)) 0 0/100% 38px no-repeat,#fff!important;padding-top:8px!important}
 html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-bas{margin-bottom:10px!important}
 html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-bas{background:transparent!important;box-shadow:none!important;padding-left:0!important}
+
+/* =====================================================================================================
+   TAKİP GEREKENLER (29.12.2026, Abdullah: "Takip gerekenler listesindeki kartları da bu tasarıma çevir"):
+   panel başı renk şeridi tasarımı — kartın solunda 5px kademe renginde şerit (99+ bordo, 90 kırmızı, 60 turuncu,
+   30 sarı-turuncu, HİÇ gri) + üst satır (müşteri adı) kademe renginin açık tonunda bant. Bilgiler aynı.
+   ===================================================================================================== */
+html body:has(#tgOzet) #islemlerListesi .tg-kart{border-left:5px solid var(--tgr,#5B6B80)!important;background:linear-gradient(var(--tgb,#e6eaf0),var(--tgb,#e6eaf0)) 0 0/100% 40px no-repeat,#fff!important;overflow:hidden}
+html body:has(#tgOzet) #islemlerListesi .tg-kart .sr-ad-satir{min-height:30px;display:flex;align-items:center}
+html body:has(#tgOzet) #islemlerListesi .tg-kart:has(> .tg-tur[style*="7A1020"]){--tgr:#7A1020;--tgb:#f6e1e4}
+html body:has(#tgOzet) #islemlerListesi .tg-kart:has(> .tg-tur[style*="C81E2A"]){--tgr:#C81E2A;--tgb:#fde3e5}
+html body:has(#tgOzet) #islemlerListesi .tg-kart:has(> .tg-tur[style*="D9480F"]){--tgr:#D9480F;--tgb:#fde7da}
+html body:has(#tgOzet) #islemlerListesi .tg-kart:has(> .tg-tur[style*="E8930C"]){--tgr:#E8930C;--tgb:#fdf0d8}
+html body:has(#tgOzet) #islemlerListesi .tg-kart:has(> .tg-tur[style*="5B6B80"]){--tgr:#5B6B80;--tgb:#e6eaf0}
