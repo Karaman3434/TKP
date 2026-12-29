@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-22:25.1974
+/* islem-gorunum.css — TKP.29.12.26-22:39.1975
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -541,3 +541,24 @@ html body:has(#ziyGunPanel) .ziy-kayit-karti.ziy-kayit-karti:has(> .ziy-kayit-tu
 html body:has(#ziyGunPanel) .ziy-kayit-karti.ziy-kayit-karti:has(> .ziy-kayit-tur[style*="003a70"]){--zr:#003a70;--zb:#e3edfb}
 html body:has(#ziyGunPanel) .ziy-kayit-karti.ziy-kayit-karti:has(> .ziy-kayit-tur[style*="a8590c"]){--zr:#a8590c;--zb:#fdebd6}
 html body:has(#ziyGunPanel) .ziy-kayit-karti.ziy-kayit-karti:has(> .ziy-kayit-tur[style*="0e6b58"]){--zr:#0e6b58;--zb:#d9f2ec}
+
+/* =====================================================================================================
+   ÜRÜN GEÇMİŞİ + TEMAS — panel başı renk şeridi (29.12.2026, Abdullah: "Hareketler listesindeki kartları da bu
+   tasarıma çevir"). Müşterinin hareket listelerinden Son İşlemler/Satışlarım/Kaçan/İşlem Geçmişi zaten şeritli;
+   kalan iki liste: Ürün Geçmişi (.ug-kart, işlem türü rengi: SİP mavi, TEK yeşil, P.FAT turuncu, NUM pembe) ve
+   Temas (.tm-kart, temas türü rengi: Ziyaret mor, Telefon mavi, Mail turuncu, WhatsApp yeşil). Solda 5px şerit +
+   üst satır (ürün adı / tarih) açık renk bant. Bilgiler aynı.
+   ===================================================================================================== */
+html body .ug-kart.ug-kart, html body .tm-kart.tm-kart{
+  border-left:5px solid var(--hkr,#1257c7)!important;
+  background:linear-gradient(var(--hkb,#e3edfb),var(--hkb,#e3edfb)) 0 0/100% var(--hkh,36px) no-repeat,#fff!important;
+}
+html body .ug-kart.ug-kart--secili{background:linear-gradient(var(--hkb,#e3edfb),var(--hkb,#e3edfb)) 0 0/100% var(--hkh,36px) no-repeat,#f3f8ff!important}
+html body .ug-kart.ug-kart:has(> .ug-tur[style*="15803D"]){--hkr:#15803d;--hkb:#dcf3e3}
+html body .ug-kart.ug-kart:has(> .ug-tur[style*="D9730B"]){--hkr:#d9730b;--hkb:#fdebd6}
+html body .ug-kart.ug-kart:has(> .ug-tur[style*="B51C70"]){--hkr:#b51c70;--hkb:#f9e0ee}
+html body .tm-kart.tm-kart{--hkh:34px}
+html body .ug-kart.ug-kart{--hkh:28px}
+html body .tm-kart.tm-kart:has(> .tm-tur[style*="6a1b9a"]){--hkr:#6a1b9a;--hkb:#f0e3f7}
+html body .tm-kart.tm-kart:has(> .tm-tur[style*="e8820c"]){--hkr:#e8820c;--hkb:#fdebd6}
+html body .tm-kart.tm-kart:has(> .tm-tur[style*="169a4c"]){--hkr:#169a4c;--hkb:#dcf3e3}
