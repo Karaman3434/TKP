@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-08:47.1965
+/* islem-gorunum.css — TKP.29.12.26-21:54.1969
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -439,3 +439,40 @@ html body:has(#bildirimIcerik) .acik-surec-satir{background:var(--bdb,#fff)!impo
 html body:has(#bildirimIcerik) .acik-surec-satir[style*="f2994a"]{--bdb:#fef0e2}
 html body:has(#bildirimIcerik) .acik-surec-satir[style*="e0524a"]{--bdb:#fde5e3}
 html body:has(#bildirimIcerik) .acik-surec-satir[style*="c0392b"]{--bdb:#fbe1df}
+
+/* =====================================================================================================
+   ÜST BAR — AÇIK KUTU TASARIMI (29.12.2026, Abdullah: "örnek görseldeki gibi olan tasarımı kodla, kutu içindeki
+   logolar/çizgiler daha kalın ve koyu"): Menü·Geri·Beklet·Kapat açık renkli kutu + koyu renkli kalın ikon + lacivert yazı;
+   ortadaki sayfa kutusu dolu turuncu, ev ikonu + sayfa adı (yol satırı gizli; dokununca rota listesi açılır, ok sağ üstte).
+   Kapat ikonu güç simgesi. Ana Sayfa üst barı değişmez. Tuş işlevleri ve pasif (gri) durum aynı.
+   ===================================================================================================== */
+html body:not(:has(.as-sayfa)) .ub-bar{background:linear-gradient(#f5f8fe,#e9eff9)!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--menu:not(:disabled){background:linear-gradient(#f4f7fe,#e6edfb)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 2px 6px rgba(30,60,120,.16)!important;color:#132c86!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--menu:not(:disabled)::after{color:#0b1f44!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--menu::after{font-size:12.5px!important;font-weight:900!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--geri:not(:disabled){background:linear-gradient(#f4f7fe,#e6edfb)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 2px 6px rgba(30,60,120,.16)!important;color:#1442b8!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--geri:not(:disabled)::after{color:#0b1f44!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--geri::after{font-size:12.5px!important;font-weight:900!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--bekle:not(:disabled){background:linear-gradient(#f1faf3,#e0f2e6)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 2px 6px rgba(30,60,120,.16)!important;color:#0f6b32!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--bekle:not(:disabled)::after{color:#0b1f44!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--bekle::after{font-size:12.5px!important;font-weight:900!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--kapat:not(:disabled){background:linear-gradient(#fdf3f3,#fae3e4)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),0 2px 6px rgba(30,60,120,.16)!important;color:#c0111d!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--kapat:not(:disabled)::after{color:#0b1f44!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--kapat::after{font-size:12.5px!important;font-weight:900!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--menu .ub-cizgiler{gap:4px!important;width:26px!important;transform:none!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--menu .ub-cizgiler span{background:#132c86!important;height:5px!important;border-radius:5px!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--bekle .ub-bekle-cizgiler{gap:6px!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--bekle .ub-bekle-cizgiler span{width:8px!important;height:25px!important;border-radius:4px!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--bekle:not(:disabled) .ub-bekle-cizgiler span{background:#0f6b32!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--geri,html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--kapat{font-size:0!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--geri::before,html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--kapat::before{content:''!important;display:block!important;width:28px;height:28px;background:currentColor;-webkit-mask:var(--ubik) center/contain no-repeat;mask:var(--ubik) center/contain no-repeat}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--geri{--ubik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.5 4.5 8 12l7.5 7.5'/%3E%3C/svg%3E")}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--kapat{--ubik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v8.5'/%3E%3Cpath d='M6.2 6.6a8.2 8.2 0 1 0 11.6 0'/%3E%3C/svg%3E")}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--bekle.ub-btn--bekle-dolu:not(:disabled){background:linear-gradient(#f5f0fe,#e9dffc)!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-grup .ub-tus-kutu .ub-btn.ub-btn--bekle.ub-btn--bekle-dolu:not(:disabled) .ub-bekle-cizgiler span{background:#5b21b6!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-b2-hap.ub-b2-hap.ub-b2-hap{position:relative!important;background:linear-gradient(#ff9b2f,#f26b0f)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),0 3px 8px rgba(242,107,15,.35)!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:2px!important;padding:4px 5px!important;text-align:center!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-b2-hap.ub-b2-hap.ub-b2-hap::before{content:'';display:block;flex:none;width:28px;height:28px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5'/%3E%3Cpath d='M5.5 9.8V20h13V9.8'/%3E%3Cpath d='M10 20v-5.5h4V20'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 12 4l9 7.5'/%3E%3Cpath d='M5.5 9.8V20h13V9.8'/%3E%3Cpath d='M10 20v-5.5h4V20'/%3E%3C/svg%3E") center/contain no-repeat}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-b2-hap.ub-b2-hap.ub-b2-hap .ub-b2-hap-metin{flex:none!important;max-width:100%}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-b2-hap.ub-b2-hap.ub-b2-hap .ub-b2-hap-yol{display:none!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-b2-hap.ub-b2-hap.ub-b2-hap .ub-b2-hap-ad{font-size:14.5px!important}
+html body:not(:has(.as-sayfa)) .ub-bar .ub-b2-hap.ub-b2-hap.ub-b2-hap .ub-b2-hap-ok{position:absolute;right:5px;top:6px}
