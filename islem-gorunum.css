@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-23:00.1978
+/* islem-gorunum.css — TKP.29.12.26-23:10.1979
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -603,3 +603,22 @@ html body .ok-sayfa #okEkstraKutu > .ok-kutu-baslik, html body .ok-sayfa #okKomi
 html body .ok-sayfa #okEkstraKutu{--okr:#d9730b;--okb:#fdebd6}
 html body .ok-sayfa #okKomisyonKutu{--okr:#1257c7;--okb:#e3edfb}
 html body .ok-sayfa #okKontrolKutu{--okr:#15803d;--okb:#dcf3e3}
+
+/* =====================================================================================================
+   BÖLGELER (29.12.2026, Abdullah: "Bölgeler listesindeki kartları da bu tasarıma çevir"): panel başı renk şeridi —
+   Bölge Durumu satırları ve Geçmiş günleri ayrı kart: solda 5px şerit + üst satır açık renk bant. Bölge Durumu rengi
+   gidiş durumundan (14 gün içinde yeşil, 15–30 gün sarı, 30+ gün / hiç gidilmedi kırmızı); Geçmiş günleri mavi.
+   Bilgiler, sayaçlar ve dokunma davranışı aynı.
+   ===================================================================================================== */
+html body #bgDurum .bg-d.bg-d, html body #bgGecmis .bg-g.bg-g{
+  border:1.5px solid #b9cbe6!important; border-left:5px solid var(--bdr,#1257c7)!important; border-radius:12px!important;
+  background:linear-gradient(var(--bdb,#e3edfb),var(--bdb,#e3edfb)) 0 0/100% var(--bdh,31px) no-repeat,#fff!important;
+  box-shadow:0 1px 4px rgba(20,55,110,.08)!important; padding:8px 10px 8px 8px!important; margin:0 0 8px!important;
+}
+html body #bgDurum .bg-d.bg-d:last-child, html body #bgGecmis .bg-g.bg-g:last-of-type{margin-bottom:0!important}
+html body #bgDurum .bg-d.bg-d{align-items:flex-start!important}
+html body #bgDurum .bg-d:has(> .bg-gun--yesil){--bdr:#15803d;--bdb:#dcf3e3}
+html body #bgDurum .bg-d:has(> .bg-gun--sari){--bdr:#c9a227;--bdb:#fbf1cc}
+html body #bgDurum .bg-d:has(> .bg-gun--kirmizi){--bdr:#c8202a;--bdb:#fde3e5}
+html body #bgGecmis .bg-g.bg-g{--bdh:37px}
+html body #bgGecmis .bg-g.bg-g .bg-g-m span{background:#fff!important;box-shadow:inset 0 0 0 1.5px #b9cbe6!important}
