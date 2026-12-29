@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-22:15.1972
+/* islem-gorunum.css — TKP.29.12.26-22:21.1973
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -514,3 +514,18 @@ html body #musteriListesi .musteri-karti.musteri-karti:has(> .musteri-rozet-h[st
 html body #musteriListesi .musteri-karti.musteri-karti:has(> .musteri-rozet-h[style*="15803D"]){--mkr:#15803D;--mkb:#dcf3e3}
 html body #musteriListesi .musteri-karti.musteri-karti:has(> .musteri-rozet-h[style*="D9730B"]){--mkr:#D9730B;--mkb:#fdebd6}
 html body #musteriListesi .musteri-karti.musteri-karti:has(> .musteri-rozet-h[style*="B51C70"]){--mkr:#B51C70;--mkb:#f9e0ee}
+
+/* =====================================================================================================
+   SEPET (29.12.2026, Abdullah: "Sepet listesindeki kartları da bu tasarıma çevir"): ürün kartlarına panel başı renk
+   şeridi — solda 5px mavi şerit + üst kısım (SR no, BERTA/ABAS kodu, ürün adı) açık mavi bant. Yalnız Sepet sayfası;
+   İşlem Önizleme ve PNG/Mail tabloları değişmez. Bilgiler ve tutar kutuları aynı.
+   ===================================================================================================== */
+@layer urunKart {
+  html body.cart-sayfa .belge-urun-tablo.belge-urun-tablo tbody tr.hareket-satir:nth-child(n), html body.cart-sayfa .belge-urun-tablo.belge-urun-tablo tbody tr:nth-child(n){
+    border-left:5px solid #1257c7 !important; border-left-color:#1257c7 !important; overflow:hidden !important;
+  }
+  body.cart-sayfa .belge-urun-tablo tbody tr > td.belge-td-urun{
+    background:#e3edfb !important;
+    box-shadow:0 -10px 0 #e3edfb,-12px -10px 0 #e3edfb,12px -10px 0 #e3edfb,-12px 0 0 #e3edfb,12px 0 0 #e3edfb !important;
+  }
+}
