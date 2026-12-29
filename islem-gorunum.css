@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-21:59.1970
+/* islem-gorunum.css — TKP.29.12.26-22:08.1971
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -491,3 +491,15 @@ html body:has(#kmKayitTablo) .km-toplam-satir .km-toplam-kutu.km-toplam-kutu{
 html body:has(#kmKayitTablo) .km-toplam-satir .km-toplam-kutu.km-toplam-kutu:is(.km-toplam-kutu--ozel,.km-toplam-kutu--ozel-dolu){--kr:#8e3fb5;--kb:#f2e6fa;--ky:#5b1f7c;}
 html body:has(#kmKayitTablo) .km-toplam-satir .km-toplam-kutu .km-toplam-kutu-etiket{color:var(--kr)!important;font-weight:900!important;line-height:18px!important;margin-bottom:6px!important}
 html body:has(#kmKayitTablo) .km-toplam-satir .km-toplam-kutu .km-toplam-kutu-deger{color:var(--ky)!important}
+
+/* =====================================================================================================
+   VADE TAKİP (29.12.2026, Abdullah: "Vade takip listesindeki kartları da bu tasarıma çevir"): panel başı renk şeridi —
+   kartın solunda 5px grup renginde şerit (Plan mavi, Geçti kırmızı, Bugün turuncu, Yaklaşıyor sarı, Var yeşil) +
+   müşteri adı satırı aynı rengin açık tonunda bant. Bilgiler aynı.
+   ===================================================================================================== */
+html body #vtListe .vt-a-kart.vt-a-kart{border-left:5px solid var(--vtr,#1257c7)!important;background:linear-gradient(var(--vtb,#e3edfb),var(--vtb,#e3edfb)) 0 0/100% 33px no-repeat,#fff!important;overflow:hidden}
+html body #vtListe .vt-a-kart.vt-a-kart:has(> .vt-a-durum[style*="1257c7"]){--vtr:#1257c7;--vtb:#e3edfb}
+html body #vtListe .vt-a-kart.vt-a-kart:has(> .vt-a-durum[style*="c8202a"]){--vtr:#c8202a;--vtb:#fde3e5}
+html body #vtListe .vt-a-kart.vt-a-kart:has(> .vt-a-durum[style*="d96a0b"]){--vtr:#d96a0b;--vtb:#fdebd6}
+html body #vtListe .vt-a-kart.vt-a-kart:has(> .vt-a-durum[style*="b8900a"]){--vtr:#b8900a;--vtb:#fbf1cc}
+html body #vtListe .vt-a-kart.vt-a-kart:has(> .vt-a-durum[style*="0f7a3d"]){--vtr:#0f7a3d;--vtb:#dcf3e3}
