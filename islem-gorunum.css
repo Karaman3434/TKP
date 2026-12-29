@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-22:08.1971
+/* islem-gorunum.css — TKP.29.12.26-22:15.1972
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -503,3 +503,14 @@ html body #vtListe .vt-a-kart.vt-a-kart:has(> .vt-a-durum[style*="c8202a"]){--vt
 html body #vtListe .vt-a-kart.vt-a-kart:has(> .vt-a-durum[style*="d96a0b"]){--vtr:#d96a0b;--vtb:#fdebd6}
 html body #vtListe .vt-a-kart.vt-a-kart:has(> .vt-a-durum[style*="b8900a"]){--vtr:#b8900a;--vtb:#fbf1cc}
 html body #vtListe .vt-a-kart.vt-a-kart:has(> .vt-a-durum[style*="0f7a3d"]){--vtr:#0f7a3d;--vtb:#dcf3e3}
+
+/* =====================================================================================================
+   MÜŞTERİLER (29.12.2026, Abdullah: "Müşteriler listesindeki kartları da bu tasarıma çevir"): panel başı renk şeridi —
+   kartın solunda 5px son işlem türü renginde şerit (SİP mavi, F.TEK yeşil, P.FAT turuncu, NUM pembe-mor, işlem yok gri) +
+   kod ve müşteri adı satırları aynı rengin açık tonunda bant. Bilgiler aynı.
+   ===================================================================================================== */
+html body #musteriListesi .musteri-karti.musteri-karti{border-left:5px solid var(--mkr,#8a96a8)!important;background:linear-gradient(var(--mkb,#eceff4),var(--mkb,#eceff4)) 0 0/100% var(--mkh,52px) no-repeat,#fff!important;overflow:hidden}
+html body #musteriListesi .musteri-karti.musteri-karti:has(> .musteri-rozet-h[style*="1257C7"]){--mkr:#1257C7;--mkb:#e3edfb}
+html body #musteriListesi .musteri-karti.musteri-karti:has(> .musteri-rozet-h[style*="15803D"]){--mkr:#15803D;--mkb:#dcf3e3}
+html body #musteriListesi .musteri-karti.musteri-karti:has(> .musteri-rozet-h[style*="D9730B"]){--mkr:#D9730B;--mkb:#fdebd6}
+html body #musteriListesi .musteri-karti.musteri-karti:has(> .musteri-rozet-h[style*="B51C70"]){--mkr:#B51C70;--mkb:#f9e0ee}
