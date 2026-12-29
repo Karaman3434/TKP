@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.29.12.26-11:57.1966 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.29.12.26-12:36.1967 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -67,10 +67,6 @@ var MusteriPencere = (function(){
     + ".mp-head-ad{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
     + ".mp-x{flex:none;width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:24px;font-weight:700;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
     + ".mp-x:active{background:rgba(255,255,255,.16)}"
-    // 29.12.2026 (Abdullah: "geri gelmem, bilgiyi tekrar okumam gerekiyor"): başlıkta solda ‹ Geri — bir önceki adım/pencere.
-    + ".mp-geri{flex:none;display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 11px 0 6px;margin-left:-8px;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"
-    + ".mp-geri svg{width:20px!important;height:20px!important;stroke-width:3!important}"
-    + ".mp-geri:active{background:rgba(255,255,255,.3)}"
     // müşteri şeridi (kart görünümü musteri-serit.js'te — TEK kaynak)
     + ".mp-serit{flex:none;padding:8px;background:#fff;box-sizing:border-box}"
     // gövde
@@ -274,14 +270,12 @@ var MusteriPencere = (function(){
     win.setAttribute("role", "dialog");
     win.setAttribute("aria-label", opt.baslik || "Müşteri İşlemleri");
     win.innerHTML =
-        "<div class='mp-head'>" + (typeof opt.geri === "function" ? "<button type='button' class='mp-geri' aria-label='Geri'>" + sv("<path d='M15 5l-7 7 7 7'/>") + "Geri</button>" : "") + sv(ikYol(opt.ikon || "musteri")) + "<span class='mp-head-ad'>" + esc(opt.baslik || "Müşteri İşlemleri") + "</span>"
+        "<div class='mp-head'>" + sv(ikYol(opt.ikon || "musteri")) + "<span class='mp-head-ad'>" + esc(opt.baslik || "Müşteri İşlemleri") + "</span>"
       +   "<button type='button' class='mp-x' aria-label='Kapat'>✕</button></div>"
       + (opt.seritSiz ? "" : "<div class='mp-serit'>" + seritHtml(m, opt) + "</div>")
       + "<div class='mp-govde'></div>";
     var x = win.querySelector(".mp-x");
     x.addEventListener("click", function(ev){ ev.stopPropagation(); if(typeof opt.x === "function") opt.x(); });
-    var geriEl = win.querySelector(".mp-geri");
-    if(geriEl) geriEl.addEventListener("click", function(ev){ ev.stopPropagation(); opt.geri(); });
     var seritEl = win.querySelector(".mp-serit");
     if(seritEl && typeof opt.seritTikla === "function"){
       seritEl.addEventListener("click", function(ev){
@@ -303,9 +297,21 @@ var MusteriPencere = (function(){
   function konumla(){ if(kok) kok.style.top = ustPx() + "px"; }
   window.addEventListener("resize", konumla);
 
+  // 29.12.2026 (Abdullah: "geri tuşu standart geri tuşumuz olacak"): pencerede ayrı Geri YOK — üst bardaki standart Geri
+  // kullanılır (Nav.kapaticiEkle → ustKapat: önceki adım / menü / kapat). Ana Sayfa'da Geri normalde gizli ve pasif;
+  // pencere açıkken görünür ve etkin olur, pencere kapanınca eski hâline döner.
+  function anaGeri(acik){
+    try{
+      if(!document.querySelector(".as-sayfa")) return;
+      var g = document.querySelector(".ub-bar .ub-btn--geri");
+      if(g) g.disabled = !acik;
+      document.documentElement.classList.toggle("mp-ana-geri", !!acik);
+    }catch(e){}
+  }
   function sessizKapat(){
     if(kok && kok.parentNode) kok.parentNode.removeChild(kok);
     kok = null; kapandiCb = null;
+    anaGeri(false);
   }
   // Kullanıcı kapatması (dışına dokunma, ✕, Geri): temizleme fonksiyonunu çağırır.
   function kapat(){
@@ -328,6 +334,7 @@ var MusteriPencere = (function(){
     ov.addEventListener("click", function(e){ if(e.target === ov) kapat(); });
     document.body.appendChild(ov);
     kok = ov; kapandiCb = kapandi || null;
+    anaGeri(true);
     konumla();
     return ov;
   }
@@ -354,7 +361,7 @@ var MusteriPencere = (function(){
       sessizKapat();
       if(typeof opt.aksiyon === "function") opt.aksiyon(ad, m);
     }
-    var k = kabuk({baslik:"Müşteri İşlemleri", ikon:"musteri", musteri:m, x:kapat, geri:ustKapat, seritTikla:function(){ aksiyonVer("cari"); }});
+    var k = kabuk({baslik:"Müşteri İşlemleri", ikon:"musteri", musteri:m, x:kapat, seritTikla:function(){ aksiyonVer("cari"); }});
     k.govde.innerHTML =
         "<button type='button' class='mp-tam' data-aksiyon='islemyap'>" + sv(ikYol("islem")) + "<span class='mp-tam-ay'></span><span>İşlem Yap</span></button>"
       + "<div class='mp-izgara'>" + MENU_KUTULARI.map(function(o){
@@ -444,7 +451,7 @@ var MusteriPencere = (function(){
     var m = tamMusteri(musteriGelen), y = null;
     try{ y = JSON.parse(localStorage.getItem("weiconv2_secili_iletisim") || "null"); }catch(e){}
     if(y && y.musteriId && m.id && y.musteriId !== m.id) y = null;
-    var k = kabuk({baslik:"İşlem Bilgileri", ikon:"musteri", musteri:m, x:kapat, geri:ustKapat, seritSiz:true});
+    var k = kabuk({baslik:"İşlem Bilgileri", ikon:"musteri", musteri:m, x:kapat, seritSiz:true});
     k.win.classList.add("mp-win--uzun");
     function ciz(){
       k.govde.innerHTML = ozetHtml(m, y || {})
@@ -480,7 +487,7 @@ var MusteriPencere = (function(){
     var acikKosul = null;   // 4. adımda açık açılır liste: "vade" | "fatura" | "kargo" | null
 
     var menuden = sonMenu; sonMenu = null;
-    var k = kabuk({baslik:"Müşteri İşlemleri", ikon:"musteri", musteri:m, x:kapat, geri:ustKapat});
+    var k = kabuk({baslik:"Müşteri İşlemleri", ikon:"musteri", musteri:m, x:kapat});
     var win = k.win, govde = k.govde;
 
     function oge(alan, kod, on, ana, alt){
