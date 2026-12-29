@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-21:54.1969
+/* islem-gorunum.css — TKP.29.12.26-21:59.1970
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -476,3 +476,18 @@ html body:not(:has(.as-sayfa)) .ub-bar .ub-b2-hap.ub-b2-hap.ub-b2-hap .ub-b2-hap
 html body:not(:has(.as-sayfa)) .ub-bar .ub-b2-hap.ub-b2-hap.ub-b2-hap .ub-b2-hap-yol{display:none!important}
 html body:not(:has(.as-sayfa)) .ub-bar .ub-b2-hap.ub-b2-hap.ub-b2-hap .ub-b2-hap-ad{font-size:14.5px!important}
 html body:not(:has(.as-sayfa)) .ub-bar .ub-b2-hap.ub-b2-hap.ub-b2-hap .ub-b2-hap-ok{position:absolute;right:5px;top:6px}
+
+/* =====================================================================================================
+   KM KAYITLARI — toplam kartları panel başı renk şeridi (29.12.2026, Abdullah: "KM kayıtları listesindeki kartları
+   da bu tasarıma çevir"): beyaz kart, solda 5px şerit (İŞ KM mavi, ÖZEL KM mor) + etiket satırı açık renk bant.
+   Değerler aynı; Özel KM kartına dokununca Yıllık KM Ödeme yine açılır.
+   ===================================================================================================== */
+html body:has(#kmKayitTablo) .km-toplam-satir .km-toplam-kutu.km-toplam-kutu{
+  --kr:#1257c7;--kb:#e3edfb;--ky:#0b2a5b;
+  background:linear-gradient(var(--kb),var(--kb)) 0 0/100% 30px no-repeat,#fff!important;
+  border:1.5px solid #b9cbe6!important;border-left:5px solid var(--kr)!important;border-radius:14px!important;
+  box-shadow:0 2px 6px rgba(20,55,110,.1)!important;padding:6px 8px 9px!important;color:var(--ky)!important;
+}
+html body:has(#kmKayitTablo) .km-toplam-satir .km-toplam-kutu.km-toplam-kutu:is(.km-toplam-kutu--ozel,.km-toplam-kutu--ozel-dolu){--kr:#8e3fb5;--kb:#f2e6fa;--ky:#5b1f7c;}
+html body:has(#kmKayitTablo) .km-toplam-satir .km-toplam-kutu .km-toplam-kutu-etiket{color:var(--kr)!important;font-weight:900!important;line-height:18px!important;margin-bottom:6px!important}
+html body:has(#kmKayitTablo) .km-toplam-satir .km-toplam-kutu .km-toplam-kutu-deger{color:var(--ky)!important}
