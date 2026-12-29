@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-08:18.1963
+/* islem-gorunum.css — TKP.29.12.26-08:25.1964
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -415,3 +415,15 @@ html body:has(#tgOzet) #islemlerListesi .tg-kart:has(> .tg-tur[style*="C81E2A"])
 html body:has(#tgOzet) #islemlerListesi .tg-kart:has(> .tg-tur[style*="D9480F"]){--tgr:#D9480F;--tgb:#fde7da}
 html body:has(#tgOzet) #islemlerListesi .tg-kart:has(> .tg-tur[style*="E8930C"]){--tgr:#E8930C;--tgb:#fdf0d8}
 html body:has(#tgOzet) #islemlerListesi .tg-kart:has(> .tg-tur[style*="5B6B80"]){--tgr:#5B6B80;--tgb:#e6eaf0}
+
+/* =====================================================================================================
+   SON İŞLEMLER (29.12.2026, Abdullah: "Son işlemler listesindeki kartları da bu tasarıma çevir"):
+   panel başı renk şeridi — kartın solunda 5px işlem türü renginde şerit (SİP mavi, F.TEK yeşil, P.FAT turuncu,
+   NUM mor-pembe, KAÇTI kırmızı) + üst satır (müşteri adı) aynı rengin açık tonunda bant. Bilgiler aynı.
+   ===================================================================================================== */
+html body:not(:has(#tgOzet)) .sr-kart.sr-satir:not(.tg-kart){border-left:5px solid var(--srr,#1257C7)!important;background:linear-gradient(var(--srb,#e3edfb),var(--srb,#e3edfb)) 0 0/100% 31px no-repeat,#fff!important;overflow:hidden}
+html body:not(:has(#tgOzet)) .sr-kart.sr-satir:not(.tg-kart):has(> .sr-tur[style*="1257C7"]){--srr:#1257C7;--srb:#e3edfb}
+html body:not(:has(#tgOzet)) .sr-kart.sr-satir:not(.tg-kart):has(> .sr-tur[style*="15803D"]){--srr:#15803D;--srb:#dcf3e3}
+html body:not(:has(#tgOzet)) .sr-kart.sr-satir:not(.tg-kart):has(> .sr-tur[style*="D9730B"]){--srr:#D9730B;--srb:#fdebd6}
+html body:not(:has(#tgOzet)) .sr-kart.sr-satir:not(.tg-kart):has(> .sr-tur[style*="B51C70"]){--srr:#B51C70;--srb:#f9e0ee}
+html body:not(:has(#tgOzet)) .sr-kart.sr-satir:not(.tg-kart):has(> .sr-tur[style*="C81E2A"]){--srr:#C81E2A;--srb:#fde3e5}
