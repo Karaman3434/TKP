@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-07:32.1960
+/* islem-gorunum.css — TKP.29.12.26-07:45.1961
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -360,3 +360,25 @@ html body:has(#ziyGunPanel) .ziy-kayit-musteri :is(.cari-isim){color:#0b2a5b!imp
 html body:has(#ziyGunPanel) .ziy-kayit-musteri :is(.cari-kod){font-size:13px!important;font-weight:800!important;color:#d0202a!important}
 html body:has(#ziyGunPanel) .ziy-kayit-musteri :is(.cari-sehir,.cari-ayrac){font-size:13.5px!important;font-weight:650!important;color:#5b6b7e!important}
 html body:has(#ziyGunPanel) .ziy-kayit-tur{display:block;margin-top:7px!important;padding:6px 9px!important;background:#edf3fc;border-radius:9px;font-size:13.5px!important;font-weight:750!important;line-height:1.35}
+
+/* =====================================================================================================
+   BİLDİRİMLER (29.12.2026, Abdullah: "Bildirimler listesindeki kartları da bu tasarıma çevir"):
+   bölüm başlıkları lacivert + kalın çizgi; B.STK / Açık Süreç / Ziyaret Hatırlatma kartları beyaz, ortak ince açık mavi
+   çerçeve + gölge + 14px köşe; soldaki renk şeridi (seviye / tür anlamı) AYNEN kalır, 5px; cari adı kalın lacivert,
+   gün bilgisi renkli hap; B.STK detay satırı açık mavi kutuda.
+   ===================================================================================================== */
+html body:has(#bildirimIcerik) .bildirim-bolum-baslik{display:flex;align-items:center;gap:8px;color:#0b2a5b!important;font-size:15px!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.3px}
+html body:has(#bildirimIcerik) .bildirim-bolum-baslik::after{content:"";flex:1;height:2px;background:#1d3f7a;border-radius:1px}
+html body:has(#bildirimIcerik) :is(.beklemede-hatirlat-karti,.acik-surec-satir,.ziyaret-hatirlat-karti){background:#fff!important;border-top:1.5px solid #b9cbe6!important;border-right:1.5px solid #b9cbe6!important;border-bottom:1.5px solid #b9cbe6!important;border-left-width:5px!important;border-left-style:solid!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important}
+html body:has(#bildirimIcerik) .beklemede-hatirlat-karti{border-left-color:#b7791f!important}
+html body:has(#bildirimIcerik) .ziyaret-hatirlat-karti{border-left-color:#e0680a!important}
+html body:has(#bildirimIcerik) :is(.beklemede-hatirlat-karti,.acik-surec-satir,.ziyaret-hatirlat-karti) :is(.cari-isim,.as-firma){color:#0b2a5b!important;font-size:15.5px!important;font-weight:800!important}
+html body:has(#bildirimIcerik) :is(.beklemede-hatirlat-karti,.acik-surec-satir,.ziyaret-hatirlat-karti) :is(.cari-kod,.as-kod){color:#d0202a!important;font-weight:800!important}
+html body:has(#bildirimIcerik) :is(.beklemede-hatirlat-karti,.ziyaret-hatirlat-karti) :is(.cari-sehir,.cari-ayrac){color:#5b6b7e!important;font-weight:650!important}
+html body:has(#bildirimIcerik) .beklemede-hatirlat-karti .acik-surec-detay{background:#edf3fc;border-radius:9px;padding:6px 9px!important;margin-top:7px!important;color:#14243a!important;font-weight:650}
+html body:has(#bildirimIcerik) .beklemede-hatirlat-karti .beklemede-hatirlat-not{color:#a8590c!important;font-weight:650;margin-top:6px!important}
+html body:has(#bildirimIcerik) .beklemede-hatirlat-karti .acik-surec-seviye{background:#fbedb5;color:#6b4a00!important;border-radius:999px;padding:2px 9px;font-weight:800!important;white-space:nowrap}
+html body:has(#bildirimIcerik) .ziyaret-hatirlat-gun{background:#ffe8d4;color:#b4500a!important;border-radius:999px;padding:3px 10px;font-weight:800!important;white-space:nowrap}
+html body:has(#bildirimIcerik) .acik-surec-satir .as-gun{background:#edf3fc;color:#1d3f7a!important;border-radius:999px;padding:3px 9px;font-weight:800!important;white-space:nowrap}
+@media (max-width:380px){html body:has(#bildirimIcerik) :is(.beklemede-hatirlat-karti,.acik-surec-satir,.ziyaret-hatirlat-karti) :is(.cari-isim,.as-firma){font-size:14.5px!important}html body:has(#bildirimIcerik) .ziyaret-hatirlat-gun{padding:3px 8px}}
+html body:has(#bildirimIcerik) .ziyaret-hatirlat-karti{flex-wrap:nowrap!important;gap:6px}html body:has(#bildirimIcerik) .ziyaret-hatirlat-musteri{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body:has(#bildirimIcerik) .ziyaret-hatirlat-sag{flex:none}
