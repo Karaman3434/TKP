@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-22:21.1973
+/* islem-gorunum.css — TKP.29.12.26-22:25.1974
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -529,3 +529,15 @@ html body #musteriListesi .musteri-karti.musteri-karti:has(> .musteri-rozet-h[st
     box-shadow:0 -10px 0 #e3edfb,-12px -10px 0 #e3edfb,12px -10px 0 #e3edfb,-12px 0 0 #e3edfb,12px 0 0 #e3edfb !important;
   }
 }
+
+/* =====================================================================================================
+   ZİYARET — panel başı renk şeridi (29.12.2026, Abdullah: "Ziyaret listesindeki kartları da bu tasarıma çevir"):
+   kayıt kartının solunda 5px temas türü renginde şerit (Ziyaret yeşil, Telefon lacivert, Mail turuncu, WhatsApp
+   deniz yeşili) + müşteri satırı aynı rengin açık tonunda bant. Bilgiler aynı.
+   ===================================================================================================== */
+html body:has(#ziyGunPanel) .ziy-kayit-karti.ziy-kayit-karti{border-left:5px solid var(--zr,#0e6b34)!important;overflow:hidden!important}
+html body:has(#ziyGunPanel) .ziy-kayit-karti.ziy-kayit-karti > .ziy-kayit-musteri{background:var(--zb,#dcf3e3)!important;box-shadow:0 -20px 0 var(--zb,#dcf3e3),-24px -20px 0 var(--zb,#dcf3e3),24px -20px 0 var(--zb,#dcf3e3),-24px 0 0 var(--zb,#dcf3e3),24px 0 0 var(--zb,#dcf3e3),0 6px 0 var(--zb,#dcf3e3),-24px 6px 0 var(--zb,#dcf3e3),24px 6px 0 var(--zb,#dcf3e3)!important;margin-bottom:12px!important}
+html body:has(#ziyGunPanel) .ziy-kayit-karti.ziy-kayit-karti:has(> .ziy-kayit-tur[style*="0e6b34"]){--zr:#0e6b34;--zb:#dcf3e3}
+html body:has(#ziyGunPanel) .ziy-kayit-karti.ziy-kayit-karti:has(> .ziy-kayit-tur[style*="003a70"]){--zr:#003a70;--zb:#e3edfb}
+html body:has(#ziyGunPanel) .ziy-kayit-karti.ziy-kayit-karti:has(> .ziy-kayit-tur[style*="a8590c"]){--zr:#a8590c;--zb:#fdebd6}
+html body:has(#ziyGunPanel) .ziy-kayit-karti.ziy-kayit-karti:has(> .ziy-kayit-tur[style*="0e6b58"]){--zr:#0e6b58;--zb:#d9f2ec}
