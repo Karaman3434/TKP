@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-22:53.1977
+/* islem-gorunum.css — TKP.29.12.26-23:00.1978
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -586,3 +586,20 @@ html body #buGovde .bu-kart.bu-kart{background:linear-gradient(var(--bub,#f3e6d3
 html body #buGovde .bu-kart > .bu-kart-serit[style*="a9743b"]{background:#a9743b!important}
 html body #buGovde .bu-kart > .bu-kart-serit[style*="b7601f"]{background:#b7601f!important}
 html body #buGovde .bu-kart:has(> .bu-kart-serit[style*="b7601f"]){--bub:#fdebd6}
+
+/* =====================================================================================================
+   ÖDENEBİLİR KOMİSYON (29.12.2026, Abdullah: "Ödenebilir Komisyon listesindeki kartları da bu tasarıma çevir"):
+   panel başı renk şeridi — sayfanın üç paneli (Ekstra Kayıp Prim turuncu, Komisyon Bilgileri mavi, Komisyon
+   Kontrolü yeşil) solda 5px şerit + başlık satırı aynı rengin açık tonunda bant. Brüt/Net kutuları ve tüm
+   bilgiler/girişler aynı.
+   ===================================================================================================== */
+html body .ok-sayfa #okEkstraKutu, html body .ok-sayfa #okKomisyonKutu, html body .ok-sayfa #okKontrolKutu.okk-kart{
+  border-left:5px solid var(--okr,#1257c7)!important; overflow:hidden!important;
+}
+html body .ok-sayfa #okEkstraKutu > .ok-kutu-baslik, html body .ok-sayfa #okKomisyonKutu > .ok-kutu-baslik, html body .ok-sayfa #okKontrolKutu > .okk-baslik{
+  background:var(--okb,#e3edfb)!important; padding-bottom:7px!important; margin-bottom:10px!important;
+  box-shadow:-40px 0px 0 var(--okb,#e3edfb),40px 0px 0 var(--okb,#e3edfb),0px -20px 0 var(--okb,#e3edfb),-40px -20px 0 var(--okb,#e3edfb),40px -20px 0 var(--okb,#e3edfb),0px -40px 0 var(--okb,#e3edfb),-40px -40px 0 var(--okb,#e3edfb),40px -40px 0 var(--okb,#e3edfb)!important;
+}
+html body .ok-sayfa #okEkstraKutu{--okr:#d9730b;--okb:#fdebd6}
+html body .ok-sayfa #okKomisyonKutu{--okr:#1257c7;--okb:#e3edfb}
+html body .ok-sayfa #okKontrolKutu{--okr:#15803d;--okb:#dcf3e3}
