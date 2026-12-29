@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-22:39.1975
+/* islem-gorunum.css — TKP.29.12.26-22:49.1976
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -562,3 +562,17 @@ html body .ug-kart.ug-kart{--hkh:28px}
 html body .tm-kart.tm-kart:has(> .tm-tur[style*="6a1b9a"]){--hkr:#6a1b9a;--hkb:#f0e3f7}
 html body .tm-kart.tm-kart:has(> .tm-tur[style*="e8820c"]){--hkr:#e8820c;--hkb:#fdebd6}
 html body .tm-kart.tm-kart:has(> .tm-tur[style*="169a4c"]){--hkr:#169a4c;--hkb:#dcf3e3}
+
+/* =====================================================================================================
+   FATURA TAKİP (29.12.2026, Abdullah: "Fatura takip listesindeki kartları da bu tasarıma çevir"): panel başı renk
+   şeridi — müşterinin fatura kartlarında soldaki durum şeridi 5px + üst satır (📅 Ödeme tarihi + durum rozeti) aynı
+   rengin açık tonunda bant (Geçti kırmızı, Bugün turuncu, Yaklaşıyor sarı, Var/Ödendi yeşil, Vadesiz gri). Bilgiler,
+   SİP/İÇERİK kutusu, rozet ve açıklama satırı aynı. Yalnız müşteri ekranındaki Fatura Takip penceresi.
+   ===================================================================================================== */
+html body #faturaTakipOverlay .ft-liste .vt-satir.vt-satir{background:linear-gradient(var(--ftb,#eef1f5),var(--ftb,#eef1f5)) 0 0/100% var(--fth,36px) no-repeat,#fff!important}
+html body #faturaTakipOverlay .ft-liste .vt-satir.vt-satir--notlu{background:linear-gradient(var(--ftb,#eef1f5),var(--ftb,#eef1f5)) 0 0/100% var(--fth,36px) no-repeat,#f3f5f9!important}
+html body #faturaTakipOverlay .ft-liste .vt-satir > .vt-serit{width:5px!important;min-width:5px!important}
+html body #faturaTakipOverlay .ft-liste .vt-satir:has(> .vt-serit[style*="c0392b"]){--ftb:#fbe4e1}
+html body #faturaTakipOverlay .ft-liste .vt-satir:has(> .vt-serit[style*="b7601f"]){--ftb:#fdebd6}
+html body #faturaTakipOverlay .ft-liste .vt-satir:has(> .vt-serit[style*="c9a227"]){--ftb:#fbf1cc}
+html body #faturaTakipOverlay .ft-liste .vt-satir:has(> .vt-serit[style*="0f7a3d"]){--ftb:#dcf3e3}
