@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-23:23.1980
+/* islem-gorunum.css — TKP.29.12.26-23:28.1981
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -633,3 +633,10 @@ html body .ym-sayfa .ic-kutu.ic-kutu > .ic-kutu-baslik{background:var(--yb,#e3ed
 html body .ym-sayfa .ic-kutu.ic-kutu--kirmizi{--yr:#c8202a;--yb:#fde3e5}
 html body .ym-sayfa .ic-kutu.ic-kutu:has(> .ic-kutu-baslik .ym-cam):not(.ic-kutu--kirmizi){--yr:#8e3fb5;--yb:#f2e6fa}
 html body .ym-sayfa .ym-ust.ym-ust{border-left:5px solid #0d2f63!important;background:#e8eef8!important}
+
+/* =====================================================================================================
+   CARİ KART (29.12.2026, Abdullah: "Müşteri kartı sayfasındaki kartları da bu tasarıma çevir"): panel başı renk şeridi —
+   Bölge kartı mor şerit + açık mor zemin, Vade/Fatura/Kargo kartı lacivert şerit + açık lacivert zemin. Bilgiler aynı.
+   ===================================================================================================== */
+html body .ck-bolge.ck-bolge{border-left:5px solid #8e3fb5!important;background:#f2e6fa!important}
+html body .ckp-kosul.ckp-kosul{border-left:5px solid #0d2f63!important;background:#e8eef8!important}
