@@ -1,4 +1,4 @@
-/* home-takvim-style.css — TKP.28.12.26-11:46.1941
+/* home-takvim-style.css — TKP.29.12.26-20:04.1968
    ANA SAYFA TAKVİMİ (05.11.2026, Abdullah onayı — mockup onaylandı).
    Ürün görselinin yerine geçen aylık takvim + gün temas paneli (yukarı açılır)
    + not defteri penceresi. Tüm sınıflar "ht-" önekli.
@@ -908,3 +908,10 @@ main.as-sayfa .ht-grid .ht-gun--gecmis:not(.ht-gun--bugun) { background: #3E1533
 .ht-d-kayit--temas > em { order: 5; flex: 1 1 100%; min-width: 0; padding-left: 30px; }
 .ht-d-kayit--temas > em .bl-et { margin: 0 4px 0 0; }
 @media (min-width:700px){ .ht-zk-gun { min-height:80px; } .ht-zk-ad { font-size:14px; } .ht-zk-gun small { font-size:12px; } .ht-zk-cet-ad b { font-size:14.5px; } .ht-zk-cet-g { font-size:12.5px; } }
+/* TAKVİM GÜN RENKLERİ (29.12.2026, Abdullah): tüm günlerin zemini takvimin hakim mavisi; çerçeve günün durumunu
+   gösterir — geçmiş günler KIRMIZI, hafta sonu/tatil YEŞİL, gelecek günler MAVİ; bugün SARI zemin + SARI çerçeve. */
+main.as-sayfa .ht-grid .ht-gun.ht-gun:not(.ht-gun--bos):not(.ht-gun--bugun) { background: var(--ht-mavi, #134a8e) !important; }
+main.as-sayfa .ht-grid .ht-gun.ht-gun--gecmis:not(.ht-gun--bugun) { border-color: #ff3b55 !important; }
+main.as-sayfa .ht-grid .ht-gun.ht-gun--tatil:not(.ht-gun--bugun) { border-color: #1fe07c !important; }
+main.as-sayfa .ht-grid .ht-gun.ht-gun--kalan:not(.ht-gun--bugun) { border-color: #3fb6ff !important; }
+main.as-sayfa .ht-grid .ht-gun.ht-gun--bugun, main.as-sayfa .ht-grid .ht-gun.ht-gun--bugun .ht-gun-no { background: #ffd60a !important; border-color: #ffd60a !important; color: #062d58 !important; }
