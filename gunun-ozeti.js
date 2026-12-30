@@ -1,4 +1,4 @@
-/* gunun-ozeti.js — TKP.30.12.26-14:25.1987
+/* gunun-ozeti.js — TKP.30.12.26-14:44.1989
    GÜNÜN ÖZETİ sayfası (30.12.2026, Abdullah onayı — "p9" ajanda taslağı + uzun bas küçük menü).
    Veri: gunlukOzet/{YYYY-MM-DD} (sunucu her gün 08:00'de yazar — functions/gunun-ozeti.js; burada SALT OKUNUR).
    İşaretler: gunlukOzetIsaret/{YYYY-MM-DD}/{maddeId} = {d:"ok"|"yarin"|"ileri"|"temas"|"hat"|"sil", t?:"YYYY-MM-DD", z:ts}
@@ -9,7 +9,7 @@
   var BOLUM = {
     once: {ad: "Önce bunlar", s: "dk4"}, hatirlatma: {ad: "Randevu ve hatırlatmalar", s: "dk4"}, bugun: {ad: "Bugün", s: "on4"},
     teklif: {ad: "Teklifler", s: "mr4"}, sessiz: {ad: "Sessizleşenler", s: "dk4"}, plan: {ad: "Planlama", s: "on4"},
-    hedef: {ad: "Hedef", s: "yg4"}, dun: {ad: "Dün", s: ""}
+    potansiyel: {ad: "Potansiyel müşteriler", s: "on4"}, hedef: {ad: "Hedef", s: "yg4"}, dun: {ad: "Dün", s: ""}
   };
   var GUNLER = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
   var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -44,6 +44,13 @@
       h = h.split(e).join(j);
       yer.push([j, "<b class='m' data-mid='" + esc(m.id || "") + "' data-ad='" + e + "'>" + e + "</b>"]);
     });
+    // Potansiyel firmalar müşteri kaydında olmadığından yalnız kalın yazılır (dokununca bir şey açılmaz).
+    (md.vurgu || []).filter(Boolean).sort(function(a, b){ return b.length - a.length; }).forEach(function(v, i){
+      var e = esc(v); if(!e || h.indexOf(e) === -1) return;
+      var j = "\u0003" + i + "\u0004";
+      h = h.split(e).join(j);
+      yer.push([j, "<b>" + e + "</b>"]);
+    });
     if(md.bolum === "hedef"){
       h = h.replace(/^([^/]*?)([\d.,]+ €) \//, "$1<span class='yg'>$2</span> /").replace(/kalan ([\d.,]+ €)/, "kalan <span class='kr'>$1</span>");
     }else if(md.dikkat || md.bolum === "sessiz"){
@@ -53,7 +60,8 @@
     var bas = md.dikkat ? "<span class='dk'>DİKKAT</span>" : "";
     var on = md.oneri ? " <span class='on'>" + esc(md.oneri) + "</span>" : "";
     var bkz = md.bkz && md.bkz !== tarih ? " <span class='bkz' data-bkz='" + esc(md.bkz) + "'>bkz. " + bkzTarih(md.bkz) + "</span>" : "";
-    return bas + h + on + bkz;
+    var link = md.link === "potansiyel" ? " <span class='bkz' data-git='potansiyel-musteri.html'>Potansiyel Müşteri ›</span>" : "";
+    return bas + h + on + bkz + link;
   }
 
   function ciz(){
@@ -160,6 +168,7 @@
       var m = e.target.closest(".m");
       if(m){ musteriyeGit({mid: m.getAttribute("data-mid"), ad: m.getAttribute("data-ad")}, "customer-temas.html"); return; }
       var b = e.target.closest(".bkz");
+      if(b && b.getAttribute("data-git")){ location.href = b.getAttribute("data-git"); return; }
       if(b){ location.href = "gunun-ozeti.html?tarih=" + b.getAttribute("data-bkz"); }
     });
   }

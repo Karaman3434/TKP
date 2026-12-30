@@ -71,12 +71,12 @@ const OZET_MODEL = defineString("OZET_MODEL", { default: "gpt-4o-mini" });
 // Salt okunur veri toplama: yalnız özetin ihtiyaç duyduğu yollar (telefon/e-posta/adres yapay zekâya gitmez — gunun-ozeti.js).
 async function ozetVerisiOku(db, simdiMs){
   const oku = async (yol) => (await db.ref(yol).once("value")).val();
-  const [musteriler, arsiv, hedef, isaretler] = await Promise.all([oku("musteriler"), oku("arsiv"), oku("ayarlar/hedef"), oku("gunlukOzetIsaret")]);
+  const [musteriler, arsiv, hedef, isaretler, potansiyel, bolgeler] = await Promise.all([oku("musteriler"), oku("arsiv"), oku("ayarlar/hedef"), oku("gunlukOzetIsaret"), oku("potansiyelMusteriler"), oku("bolgeler")]);
   const oncekiOzetler = {};
   const bas = GunOzet.gunAnahtari(simdiMs - 30 * 86400000);
   const snap = await db.ref("gunlukOzet").orderByKey().startAt(bas).once("value");
   snap.forEach((c) => { if(c.key !== GunOzet.gunAnahtari(simdiMs)) oncekiOzetler[c.key] = c.val(); });
-  return { musteriler, arsiv, hedef, isaretler: isaretler || {}, oncekiOzetler };
+  return { musteriler, arsiv, hedef, isaretler: isaretler || {}, oncekiOzetler, potansiyel: potansiyel || {}, bolgeler: bolgeler || {} };
 }
 
 async function ozetUretVeYaz(neden){
