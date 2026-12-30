@@ -1,0 +1,207 @@
+/* gunun-ozeti.js — TKP.30.12.26-14:25.1987
+   GÜNÜN ÖZETİ sayfası (30.12.2026, Abdullah onayı — "p9" ajanda taslağı + uzun bas küçük menü).
+   Veri: gunlukOzet/{YYYY-MM-DD} (sunucu her gün 08:00'de yazar — functions/gunun-ozeti.js; burada SALT OKUNUR).
+   İşaretler: gunlukOzetIsaret/{YYYY-MM-DD}/{maddeId} = {d:"ok"|"yarin"|"ileri"|"temas"|"hat"|"sil", t?:"YYYY-MM-DD", z:ts}
+   Müşteri adına dokun → Temas sayfası; uzun bas → Cari Kart. Maddeye uzun bas → küçük menü.
+   ?tarih=YYYY-MM-DD → önceki gün (bkz. bağlantıları ve "Önceki günler"). */
+(function(){
+  var HAZIRLA_URL = "https://europe-west1-weicon-asist.cloudfunctions.net/gununOzetiHazirla";
+  var BOLUM = {
+    once: {ad: "Önce bunlar", s: "dk4"}, hatirlatma: {ad: "Randevu ve hatırlatmalar", s: "dk4"}, bugun: {ad: "Bugün", s: "on4"},
+    teklif: {ad: "Teklifler", s: "mr4"}, sessiz: {ad: "Sessizleşenler", s: "dk4"}, plan: {ad: "Planlama", s: "on4"},
+    hedef: {ad: "Hedef", s: "yg4"}, dun: {ad: "Dün", s: ""}
+  };
+  var GUNLER = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+  var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  var ISARET_SINIF = {ok: "ok", yarin: "yr", ileri: "il", temas: "tm", hat: "ht"};
+
+  function gunAnahtari(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function anahtarTarih(a){ var p = a.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function uzunTarih(a){ var d = anahtarTarih(a); return d.getDate() + " " + AYLAR[d.getMonth()] + " " + d.getFullYear() + ", " + GUNLER[d.getDay()]; }
+  function bkzTarih(a){ var d = anahtarTarih(a); return String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + d.getFullYear() + " " + GUNLER[d.getDay()]; }
+  function kisaTarih(a){ var p = a.split("-"); return p[2] + "." + p[1]; }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c]; }); }
+  function el(id){ return document.getElementById(id); }
+
+  var bugun = gunAnahtari();
+  var q = new URLSearchParams(location.search).get("tarih");
+  var tarih = /^\d{4}-\d{2}-\d{2}$/.test(q || "") ? q : bugun;
+  var ozet = null, isaret = {}, db = null;
+
+  function bildir(m){
+    var b = document.createElement("div"); b.className = "go-bildiri"; b.textContent = m;
+    document.body.appendChild(b); setTimeout(function(){ b.remove(); }, 2200);
+  }
+
+  // Metin → HTML: müşteri adları dokunulabilir, sayılar renkli.
+  function metinHtml(md){
+    var h = esc(md.metin || "");
+    var adlar = (md.musteriler || []).filter(function(m){ return m && m.ad; }).sort(function(a, b){ return b.ad.length - a.ad.length; });
+    var yer = [];
+    adlar.forEach(function(m, i){
+      var e = esc(m.ad); if(!e || h.indexOf(e) === -1) return;
+      var j = "\u0001" + i + "\u0002";
+      h = h.split(e).join(j);
+      yer.push([j, "<b class='m' data-mid='" + esc(m.id || "") + "' data-ad='" + e + "'>" + e + "</b>"]);
+    });
+    if(md.bolum === "hedef"){
+      h = h.replace(/^([^/]*?)([\d.,]+ €) \//, "$1<span class='yg'>$2</span> /").replace(/kalan ([\d.,]+ €)/, "kalan <span class='kr'>$1</span>");
+    }else if(md.dikkat || md.bolum === "sessiz"){
+      h = h.replace(/(\d+ gündür|%\d+)/g, "<span class='kr'>$1</span>");
+    }
+    yer.forEach(function(y){ h = h.split(y[0]).join(y[1]); });
+    var bas = md.dikkat ? "<span class='dk'>DİKKAT</span>" : "";
+    var on = md.oneri ? " <span class='on'>" + esc(md.oneri) + "</span>" : "";
+    var bkz = md.bkz && md.bkz !== tarih ? " <span class='bkz' data-bkz='" + esc(md.bkz) + "'>bkz. " + bkzTarih(md.bkz) + "</span>" : "";
+    return bas + h + on + bkz;
+  }
+
+  function ciz(){
+    var bas = el("goBas"), ic = el("goIc");
+    bas.innerHTML = "<div class='t'>" + uzunTarih(tarih) + "</div><div class='g'>" + (tarih === bugun
+      ? "Günaydın Abdullah Bey, dünü inceledim. Altı çizili müşteriye dokunun: Temas sayfası açılır."
+      : "Önceki gün özeti. Altı çizili müşteriye dokunun: Temas sayfası açılır.") + "</div>";
+    if(!ozet || !Array.isArray(ozet.maddeler)){
+      ic.innerHTML = "<div class='go-bos'>" + (tarih === bugun
+        ? "Bugünün özeti henüz hazırlanmadı. Özet her sabah 08:00'de kendiliğinden hazırlanır.<br><button type='button' id='goHazirla'>Şimdi hazırla</button>"
+        : "Bu güne ait özet yok.") + "</div>";
+      var hb = el("goHazirla"); if(hb) hb.onclick = hazirla;
+      return;
+    }
+    var html = "", son = null;
+    ozet.maddeler.forEach(function(md){
+      if(!md || !md.id) return;
+      var i = isaret[md.id];
+      if(i && i.d === "sil") return;
+      if(md.bolum !== son){ son = md.bolum; var b = BOLUM[son] || {ad: son, s: ""}; html += "<h4 class='" + b.s + "'>" + esc(b.ad) + "</h4>"; }
+      var sinif = (md.dikkat ? "d" : "n") + (i && ISARET_SINIF[i.d] ? " " + ISARET_SINIF[i.d] : "");
+      html += "<p class='" + sinif + "' data-id='" + esc(md.id) + "'" + (i && i.t ? " data-t='" + kisaTarih(i.t) + "'" : "") + ">" + metinHtml(md) + "</p>";
+    });
+    ic.innerHTML = html || "<div class='go-bos'>Bugün için not yok.</div>";
+    var saat = ozet.olusturma ? new Date(ozet.olusturma) : null;
+    el("goDip").innerHTML = (saat ? "Hazırlandı " + String(saat.getHours()).padStart(2, "0") + ":" + String(saat.getMinutes()).padStart(2, "0") : "")
+      + (tarih === bugun ? " · <a href='#' id='goYeniden'>yeniden hazırla</a>" : "");
+    var y = el("goYeniden"); if(y) y.onclick = function(e){ e.preventDefault(); hazirla(); };
+  }
+
+  function hazirla(){
+    var u = firebase.auth().currentUser;
+    if(!u){ bildir("Oturum bulunamadı."); return; }
+    bildir("Özet hazırlanıyor… (1 dakika sürebilir)");
+    u.getIdToken().then(function(t){
+      return fetch(HAZIRLA_URL, {method: "POST", headers: {"Authorization": "Bearer " + t, "Content-Type": "application/json"}, body: "{}"});
+    }).then(function(r){ if(!r.ok) throw new Error(r.status); bildir("Özet hazır."); })
+      .catch(function(){ bildir("Özet hazırlanamadı. Sunucu kurulumu tamamlanmamış olabilir."); });
+  }
+
+  function isaretle(id, d, t){
+    var v = {d: d, z: Date.now()}; if(t) v.t = t;
+    isaret[id] = v; ciz();
+    db.ref("gunlukOzetIsaret/" + tarih + "/" + id).set(v).catch(function(){ bildir("Kaydedilemedi."); });
+  }
+
+  // ---------------- dokunma / uzun basma
+  var basTimer = null, basHedef = null, uzunOldu = false, basX = 0, basY = 0;
+  function menuKapat(){ var g = el("goGol"); if(g) g.remove(); var k = el("goKm"); if(k) k.remove(); document.querySelectorAll(".go-ic p.sec").forEach(function(p){ p.classList.remove("sec"); }); }
+  function menuAc(icerik, ustY){
+    menuKapat();
+    var g = document.createElement("div"); g.className = "go-gol"; g.id = "goGol"; g.onclick = menuKapat;
+    var k = document.createElement("div"); k.className = "go-km"; k.id = "goKm"; k.innerHTML = icerik;
+    document.body.appendChild(g); document.body.appendChild(k);
+    var y = Math.min(ustY, window.innerHeight - k.offsetHeight - 70); k.style.top = Math.max(8, y) + "px";
+    return k;
+  }
+  function maddeMenusu(p){
+    var id = p.getAttribute("data-id");
+    p.classList.add("sec");
+    var k = menuAc("<button class='g' data-e='ok'><i>✓</i>Okudum</button><button data-e='yarin'><i>→</i>Yarına at</button>"
+      + "<button data-e='ileri'><i>📅</i>İleri tarihe at…</button><button data-e='temas'><i>●</i>Temas ekledim</button>"
+      + "<button data-e='hat'><i>⏰</i>Hatırlatma kurdum</button><button class='r' data-e='sil'><i>✕</i>Sil</button>", p.getBoundingClientRect().bottom + 2);
+    k.onclick = function(e){
+      var b = e.target.closest("button[data-e]"); if(!b) return;
+      var d = b.getAttribute("data-e"); menuKapat();
+      if(d === "ileri"){ tarihSor(function(t){ isaretle(id, "ileri", t); }); return; }
+      isaretle(id, d);
+    };
+  }
+  function tarihSor(cb){
+    var inp = document.createElement("input"); inp.type = "date"; inp.className = "go-tarih-gizli";
+    var yarin = new Date(); yarin.setDate(yarin.getDate() + 2); inp.min = gunAnahtari(yarin); inp.value = gunAnahtari(yarin);
+    document.body.appendChild(inp);
+    inp.onchange = function(){ if(inp.value) cb(inp.value); inp.remove(); };
+    inp.onblur = function(){ setTimeout(function(){ inp.remove(); }, 400); };
+    try{ inp.showPicker(); }catch(e){ inp.focus(); inp.click(); }
+  }
+  function musteriyeGit(m, sayfa){
+    var mus = (m.mid && CustomerData.musteriIdIleBul(m.mid)) || CustomerData.musteriBul(m.ad);
+    if(!mus){ bildir("Müşteri listesi yükleniyor, tekrar deneyin."); return; }
+    CustomerData.sec(mus);
+    location.href = sayfa;
+  }
+
+  function dokunmaKur(){
+    var ic = el("goIc");
+    ic.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+    ic.addEventListener("pointerdown", function(e){
+      basHedef = e.target; uzunOldu = false; basX = e.clientX; basY = e.clientY;
+      clearTimeout(basTimer);
+      basTimer = setTimeout(function(){
+        uzunOldu = true;
+        var m = basHedef.closest && basHedef.closest(".m");
+        if(m){ musteriyeGit({mid: m.getAttribute("data-mid"), ad: m.getAttribute("data-ad")}, "customer-cari-kart.html"); return; }
+        var p = basHedef.closest && basHedef.closest(".go-ic p[data-id]");
+        if(p) maddeMenusu(p);
+      }, 520);
+    });
+    ic.addEventListener("pointermove", function(e){ if(Math.abs(e.clientX - basX) > 10 || Math.abs(e.clientY - basY) > 10) clearTimeout(basTimer); });
+    ["pointerup", "pointercancel"].forEach(function(t){ ic.addEventListener(t, function(){ clearTimeout(basTimer); }); });
+    ic.addEventListener("click", function(e){
+      if(uzunOldu){ uzunOldu = false; return; }
+      var m = e.target.closest(".m");
+      if(m){ musteriyeGit({mid: m.getAttribute("data-mid"), ad: m.getAttribute("data-ad")}, "customer-temas.html"); return; }
+      var b = e.target.closest(".bkz");
+      if(b){ location.href = "gunun-ozeti.html?tarih=" + b.getAttribute("data-bkz"); }
+    });
+  }
+
+  function oncekiGunler(){
+    db.ref("gunlukOzet").orderByKey().limitToLast(60).once("value").then(function(s){
+      var l = []; s.forEach(function(c){ var v = c.val() || {}; l.push([c.key, (v.sayac && v.sayac.toplam) || (v.maddeler || []).length]); });
+      l.reverse();
+      var k = menuAc("<div class='go-km-b'>Önceki günler</div><div class='go-km-liste'>" + (l.length ? l.map(function(x){
+        return "<button data-t='" + x[0] + "'" + (x[0] === tarih ? " class='g'" : "") + ">" + bkzTarih(x[0]) + "<small>" + x[1] + " not</small></button>"; }).join("") : "<button disabled>Henüz kayıt yok</button>") + "</div>",
+        Math.round(window.innerHeight * 0.2));
+      k.onclick = function(e){ var b = e.target.closest("button[data-t]"); if(b) location.href = "gunun-ozeti.html?tarih=" + b.getAttribute("data-t"); };
+    }).catch(function(){ bildir("Liste okunamadı."); });
+  }
+
+  function altKur(){
+    el("goErtele").onclick = function(){
+      try{ localStorage.setItem("weiconv2_go_ertele", String(Date.now() + 3600000)); sessionStorage.removeItem("weiconv2_go_oto"); }catch(e){}
+      location.href = "home.html";
+    };
+    el("goOnceki").onclick = oncekiGunler;
+    el("goOkudum").onclick = function(){
+      if(!ozet || !Array.isArray(ozet.maddeler)){ location.href = "home.html"; return; }
+      var g = {}, z = Date.now();
+      ozet.maddeler.forEach(function(md){ if(md && md.id && !isaret[md.id]){ g[md.id] = {d: "ok", z: z}; isaret[md.id] = g[md.id]; } });
+      ciz();
+      var bitti = function(){ location.href = "home.html"; };
+      if(Object.keys(g).length) db.ref("gunlukOzetIsaret/" + tarih).update(g).then(bitti, function(){ bildir("Kaydedilemedi."); });
+      else bitti();
+    };
+  }
+
+  function baslat(){
+    if(!firebase.apps.length) firebase.initializeApp(ISTAKIP_FIREBASE_CONFIG);
+    db = firebase.database();
+    ciz(); dokunmaKur(); altKur();
+    try{ sessionStorage.setItem("weiconv2_go_oto", bugun); }catch(e){}
+    firebase.auth().onAuthStateChanged(function(u){
+      if(!u) return;
+      db.ref("gunlukOzet/" + tarih).on("value", function(s){ ozet = s.val(); ciz(); }, function(){ el("goIc").innerHTML = "<div class='go-bos'>Özet okunamadı (yetki yok).</div>"; });
+      db.ref("gunlukOzetIsaret/" + tarih).on("value", function(s){ isaret = s.val() || {}; ciz(); });
+    });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", baslat); else baslat();
+})();

@@ -1,0 +1,14 @@
+/* temas-hatirlatma.css — TKP.30.12.26-14:25.1987
+   Temas notu penceresindeki HATIRLATMA / RANDEVU kutusu (30.12.2026, Abdullah onayı — "tm" taslağı). */
+.hz-k{margin:8px 0 6px;border:1.5px solid #b9cbe6;border-radius:12px;background:#eef4fd;padding:8px 10px;text-align:left}
+.hz-k .hz-b{font-size:13px;font-weight:900;color:#0d2f63;margin-bottom:6px}
+.hz-tur{display:flex;gap:6px}
+.hz-tur button{flex:1;font:inherit;font-size:13px;font-weight:800;border-radius:9px;padding:6px 0;background:#fff;border:1.5px solid #c5d5ec;color:#0d2f63}
+.hz-tur button.a{background:#1b5fd1;color:#fff;border-color:#1b5fd1}
+.hz-s{display:flex;gap:6px;margin-top:7px}
+.hz-s[hidden],.hz-n[hidden]{display:none}
+.hz-s label{flex:1;min-width:0;background:#fff;border:1.5px solid #c5d5ec;border-radius:9px;padding:4px 8px}
+.hz-s small{display:block;font-size:10px;color:#6b7684;font-weight:800}
+.hz-s input{width:100%;border:0;background:none;font:inherit;font-size:15px;font-weight:800;color:#0b2545;padding:0}
+.hz-n{font-size:11.5px;color:#5a6b82;font-weight:600;margin-top:6px}
+.tm-hz{font-size:11.5px;font-weight:800;color:#1b5fd1;margin-top:2px}

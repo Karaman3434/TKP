@@ -34,3 +34,18 @@ Yükleme **yalnız elle** başlatılır. Önce şunlar hazır olmalı:
    görevi **"Eski kartOku'yu önce sil"** kutusu işaretli olarak yeniden çalıştırın (birkaç dakika kesinti olur).
 
 Görev sonunda adres bir CORS denemesiyle yoklanır; "kartOku yanıt veriyor" notu görünmelidir.
+
+---
+
+# Günün Özeti — her sabah 08:00 asistan notları (30.12.2026)
+
+| | |
+|---|---|
+| Fonksiyonlar | `gununOzeti` (zamanlanmış, her gün 08:00 İstanbul) · `gununOzetiHazirla` (elle, POST + oturum) |
+| Mantık | `gunun-ozeti.js` — kurallarla tespit (uydurma yok), OpenAI yalnız dili samimileştirir; OpenAI yanıt vermezse aynı tespitler hazır cümlelerle yazılır |
+| Okunan | `musteriler`, `arsiv`, `ayarlar/hedef`, `gunlukOzet` (son 30 gün), `gunlukOzetIsaret` |
+| Yazılan | **yalnız** `gunlukOzet/{YYYY-MM-DD}` |
+| Yapay zekâya gitmeyen | telefon, e-posta, adres, imza, vergi bilgisi |
+
+**Yükleme:** GitHub › Actions › **"Günün Özeti yükle"** › Run workflow. Ek olarak hizmet hesabına
+**Cloud Scheduler Admin** rolü gerekir (zamanlanmış görev için). `OPENAI_API_KEY` gizli değeri kartOku ile ortaktır.

@@ -1,0 +1,79 @@
+name: Günün Özeti yükle
+
+# 30.12.2026 (Abdullah onayı): GÜNÜN ÖZETİ bulut fonksiyonlarını weicon-asist projesine yükler.
+#   gununOzeti          — her gün 08:00 (İstanbul) kendiliğinden çalışır; telefon/program kapalı olsa da.
+#   gununOzetiHazirla   — sayfadaki "Yeniden hazırla" için (oturum + kısıtlı olmayan kullanıcı).
+# YALNIZ ELLE başlatılır (Actions › Günün Özeti yükle › Run workflow).
+# Gereken GitHub gizli değerleri: FIREBASE_SERVICE_ACCOUNT, OPENAI_API_KEY (ayrıntı: functions/README.md).
+# Fonksiyon veritabanında YALNIZ gunlukOzet/{tarih} yoluna yazar; diğer kayıtları salt okur.
+
+on:
+  workflow_dispatch:
+    inputs:
+      simdiCalistir:
+        description: "Yükledikten sonra bugünün özetini hemen hazırla"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: functions-yukle
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FIREBASE_PROJE: weicon-asist
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Gizli değerler tanımlı mı?
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          OK: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          [ -n "$SA" ] || { echo "::error::FIREBASE_SERVICE_ACCOUNT tanımlı değil."; exit 1; }
+          [ -n "$OK" ] || { echo "::error::OPENAI_API_KEY tanımlı değil. GitHub › Settings › Secrets and variables › Actions altına ekleyin."; exit 1; }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Bağımlılıklar ve testler
+        working-directory: functions
+        run: npm ci --no-audit --no-fund && npm test
+
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: OpenAI anahtarını Secret Manager'a aktar
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: printf '%s' "$OPENAI_API_KEY" | npx --yes firebase-tools@14 functions:secrets:set OPENAI_API_KEY --data-file=- --project "$FIREBASE_PROJE" --non-interactive --force
+
+      - name: Günün Özeti fonksiyonlarını yükle
+        run: npx --yes firebase-tools@14 deploy --only functions:gununOzeti,functions:gununOzetiHazirla --project "$FIREBASE_PROJE" --non-interactive --force
+
+      - name: Bugünün özetini hemen hazırla (isteğe bağlı)
+        if: ${{ inputs.simdiCalistir }}
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Zamanlanmış görevi bir kez çalıştır
+        if: ${{ inputs.simdiCalistir }}
+        run: |
+          gcloud scheduler jobs run firebase-schedule-gununOzeti-europe-west1 --location europe-west1 --project "$FIREBASE_PROJE" \
+            && echo "::notice::Özet hazırlanıyor; 1-2 dakika içinde Günün Özeti sayfasında görünür." \
+            || echo "::warning::Hemen çalıştırılamadı (Cloud Scheduler yetkisi). Özet yarın 08:00'de kendiliğinden hazırlanır; sayfadaki 'Yeniden hazırla' da kullanılabilir."
+
+      - name: Hazırla adresi yanıt veriyor mu?
+        run: |
+          sleep 20
+          K=$(curl -s -o /dev/null -w "%{http_code}" -X OPTIONS -H "Origin: https://karaman3434.github.io" -H "Access-Control-Request-Method: POST" https://europe-west1-weicon-asist.cloudfunctions.net/gununOzetiHazirla)
+          P=$(curl -s -o /dev/null -w "%{http_code}" -X POST -H "Origin: https://karaman3434.github.io" -H "Content-Type: application/json" -d '{}' https://europe-west1-weicon-asist.cloudfunctions.net/gununOzetiHazirla)
+          echo "::notice::OPTIONS=$K (beklenen 204), oturumsuz POST=$P (beklenen 401)"
+          [ "$K" = "204" ] && [ "$P" = "401" ] || { echo "::error::gununOzetiHazirla beklenen yanıtı vermedi."; exit 1; }
