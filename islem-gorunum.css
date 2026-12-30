@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.29.12.26-23:28.1981
+/* islem-gorunum.css — TKP.30.12.26-11:14.1984
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -640,3 +640,41 @@ html body .ym-sayfa .ym-ust.ym-ust{border-left:5px solid #0d2f63!important;backg
    ===================================================================================================== */
 html body .ck-bolge.ck-bolge{border-left:5px solid #8e3fb5!important;background:#f2e6fa!important}
 html body .ckp-kosul.ckp-kosul{border-left:5px solid #0d2f63!important;background:#e8eef8!important}
+
+/* =====================================================================================================
+   MÜŞTERİ CARİ İSMİ PANELİ (30.12.2026, Abdullah'ın paylaştığı görsel — "birebir aynısı, tüm tablolarda"):
+   lacivert çerçeveli kart; üstte BEYAZ bant: kırmızı ekran ikonu + "Program Kodu:" (kod kırmızı) | lacivert
+   veri ikonu + "Engomo Abas Kodu:" (kod lacivert); altında LACİVERT bant: kırmızı konum ikonu + beyaz isim + beyaz ›.
+   Tek bileşen (.ms-kart, musteri-serit.js): Sepet, Cari Kart, İşlem Önizleme, Gönder, Son İşlemler, Mail/WhatsApp PNG.
+   Mail/WhatsApp görselinde Program Kodu (M-) hiç basılmaz. Ana Sayfa (.as-sayfa) HARİÇ.
+   ===================================================================================================== */
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart.ms-kart{--msl:#0f2f60;background:var(--msl)!important;border:3px solid var(--msl)!important;
+  border-radius:16px!important;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(10,35,80,.22)!important;align-items:center!important;margin-left:3px;margin-right:3px}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart.ms-kart:has(.ms-kart-kodlar){padding-top:30px!important;
+  background:linear-gradient(#fff,#fff) 0 0/100% 30px no-repeat,var(--msl)!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kodlar{position:absolute;top:0;left:0;right:0;height:30px;margin:0!important;
+  display:flex;align-items:center;justify-content:space-evenly;gap:0 6px;padding:0 8px;box-sizing:border-box;flex-wrap:nowrap;overflow:hidden;
+  font-size:12px!important;font-weight:800!important;letter-spacing:-.2px}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kodlar b{font-size:15px!important;font-weight:900!important;margin-left:3px}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart :is(.ms-kart-pk,.ms-kart-ea){display:inline-flex;align-items:center;color:var(--msl)!important;white-space:nowrap}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-pk b{color:#d71f27!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ea b{color:var(--msl)!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kik{display:inline-block;width:18px;height:18px;margin-right:5px;flex:none}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kik svg{display:block;width:100%;height:100%}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-pk .ms-kart-kik{color:#d71f27}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ea .ms-kart-kik{color:var(--msl)}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ay{width:3px!important;height:16px!important;border-radius:2px;background:var(--msl)!important;border:0!important;opacity:1!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ic{padding:9px 8px 10px 0!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-lp .ms-kart-pin{color:#ef3b43!important;width:26px;height:26px}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-lp .ms-kart-pin svg circle{fill:var(--msl)!important;stroke:var(--msl)!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ad{color:#fff!important;font-weight:900!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ok{color:#fff!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ad{font-size:23px!important;line-height:1.12!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ok{width:24px!important;height:24px!important}
+/* dar ekranda (360px) kod satırı tek satıra sığsın */
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kodlar{font-size:clamp(9.6px,2.9vw,12px)!important;padding:0 5px;gap:0 4px}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kodlar b{font-size:clamp(12px,3.7vw,15px)!important;margin-left:2px}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kik{width:clamp(14px,4.3vw,18px);height:clamp(14px,4.3vw,18px);margin-right:3px}
+/* 30.12.2026 (Abdullah): "Engomo Abas Kodu:" etiketi koyu lacivert, rakamları KIRMIZI; tek kod varsa (Mail PNG) satır ortada */
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ea b{color:#d71f27!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kodlar:not(:has(.ms-kart-ay)){justify-content:center!important}
