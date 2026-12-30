@@ -1,5 +1,5 @@
 /*
-  home-render.js — TKP.24.12.26-13:45.1905
+  home-render.js — TKP.30.12.26-16:02.1992
   ==============
   Bu dosyanın TEK görevi: IsTakipData'dan veriyi okuyup ekrana (DOM'a) yazmak.
   Hiçbir hesaplama yapmaz, hiçbir Firebase çağrısı içermez.
@@ -217,6 +217,9 @@ function isGunuKutusunuGuncelle(){
     if(!el) return;
     var simdi = new Date();
     el.textContent = isGunuKaldiHesapla(simdi);
+    // 30.12.2026 (Abdullah onayı): aynı değer Ziyaret Takvimi sarı şeridinde de gösterilir.
+    var zt = document.getElementById("htZiyaretIsGunu");
+    if(zt) zt.textContent = el.textContent;
     isGunuSonHesaplananGun = simdi.getDate();
   }catch(e){ hataGoster("İş günü göstergesi güncellenemedi: " + e.message); }
 }

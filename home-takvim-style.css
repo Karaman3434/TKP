@@ -1,4 +1,4 @@
-/* home-takvim-style.css — TKP.29.12.26-20:04.1968
+/* home-takvim-style.css — TKP.30.12.26-16:02.1992
    ANA SAYFA TAKVİMİ (05.11.2026, Abdullah onayı — mockup onaylandı).
    Ürün görselinin yerine geçen aylık takvim + gün temas paneli (yukarı açılır)
    + not defteri penceresi. Tüm sınıflar "ht-" önekli.
@@ -915,3 +915,14 @@ main.as-sayfa .ht-grid .ht-gun.ht-gun--gecmis:not(.ht-gun--bugun) { border-color
 main.as-sayfa .ht-grid .ht-gun.ht-gun--tatil:not(.ht-gun--bugun) { border-color: #1fe07c !important; }
 main.as-sayfa .ht-grid .ht-gun.ht-gun--kalan:not(.ht-gun--bugun) { border-color: #3fb6ff !important; }
 main.as-sayfa .ht-grid .ht-gun.ht-gun--bugun, main.as-sayfa .ht-grid .ht-gun.ht-gun--bugun .ht-gun-no { background: #ffd60a !important; border-color: #ffd60a !important; color: #062d58 !important; }
+
+/* 30.12.2026 (Abdullah onayı): "Ayın bitmesine … iş günü kaldı" ayrı paneli kaldırıldı; bilgi sarı ZİYARET TAKVİMİ
+   şeridinin sağında (üstte küçük "AYIN BİTMESİNE", altta kırmızı "N İŞ GÜNÜ KALDI"). Şerit dikeyde %15 büyüdü (40→46 px). */
+html body main.as-sayfa > #htKalanSerit{display:none!important;}
+.ht-ziyaret-serit{height:46px;padding-top:0;padding-bottom:0;gap:6px;padding-left:10px;padding-right:10px;}
+.ht-ziyaret-serit > span:nth-child(2){white-space:nowrap;}
+.ht-ziyaret-kalan{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;text-align:right;}
+.ht-ziyaret-kalan small{font-size:9px;font-weight:800;letter-spacing:.2px;color:#6b4e00;}
+.ht-ziyaret-kalan span{font-size:12px;font-weight:900;color:#C8202A;white-space:nowrap;}
+.ht-ziyaret-kalan b{font-size:14px;}
+.ht-ziyaret-serit .ht-ziyaret-kalan + .ht-ziyaret-ok{margin-left:4px;}

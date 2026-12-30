@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.28.12.26-11:46.1941
+  home-takvim-render.js — TKP.30.12.26-16:02.1992
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -139,7 +139,10 @@
       +   "<button type='button' id='htBugunDon' class='ht-bugun-don' hidden>BUGÜN ›</button>"
       // 28.12.2026 (Abdullah onayı, seçenek 2 + C): takvimin üstünde tam genişlikte sarı ZİYARET TAKVİMİ şeridi;
       // dokununca büyük Ziyaret Takvimi penceresi açılır (bölge adları küçük hücrelere sığmadığı için orada gösterilir).
-      +   "<button type='button' id='htZiyaretAc' class='ht-ziyaret-serit'><span class='ht-ziyaret-ik' aria-hidden='true'>📍</span><span>ZİYARET TAKVİMİ</span><span class='ht-ziyaret-ok' aria-hidden='true'>›</span></button>"
+      +   "<button type='button' id='htZiyaretAc' class='ht-ziyaret-serit'><span class='ht-ziyaret-ik' aria-hidden='true'>📍</span><span>ZİYARET TAKVİMİ</span>"
+      // 30.12.2026 (Abdullah onayı): "Ayın bitmesine … iş günü kaldı" bilgisi ayrı panel yerine sarı şeridin sağında.
+      +     "<span class='ht-ziyaret-kalan'><small>AYIN BİTMESİNE</small><span><b id='htZiyaretIsGunu'>" + ((document.getElementById("isGunuDeger") || {}).textContent || "-") + "</b> İŞ GÜNÜ KALDI</span></span>"
+      +     "<span class='ht-ziyaret-ok' aria-hidden='true'>›</span></button>"
       +   "<div class='ht-gun-basliklari'><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span class='ht-tatil-baslik'>Cmt</span><span class='ht-tatil-baslik'>Paz</span></div>"
       +   "<div class='ht-grid' id='htGrid'></div>"
       + "</div>";
