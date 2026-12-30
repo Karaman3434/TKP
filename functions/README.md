@@ -34,3 +34,40 @@ Yükleme **yalnız elle** başlatılır. Önce şunlar hazır olmalı:
    görevi **"Eski kartOku'yu önce sil"** kutusu işaretli olarak yeniden çalıştırın (birkaç dakika kesinti olur).
 
 Görev sonunda adres bir CORS denemesiyle yoklanır; "kartOku yanıt veriyor" notu görünmelidir.
+
+
+## TKP satış brifingi — salt-okunur veri servisi
+
+| | |
+|---|---|
+| Adres | `https://europe-west1-weicon-asist.cloudfunctions.net/satisBrifingiVerisi` |
+| Yöntem | Yalnız `GET` (OPTIONS yalnız CORS ön kontrolü için) |
+| Kimlik doğrulama | `Authorization: Bearer <Firebase ID token>`; sunucuda iptal kontrolüyle doğrulanır |
+| Veri kaynakları | Yalnız `kisitliKullanicilar/{uid}`, `musteriler` ve `arsiv` |
+| Yetki | TKP'nin mevcut müşteri ve işlem geçmişi okuma izinleri sunucu tarafında ayrıca uygulanır |
+| Çıktı | Müşteri adı/kodu/konumu/temas geçmişi ile numune, teklif, proforma ve siparişlerin brifing için gerekli alanları |
+| Yazma | **YOK** — endpoint yalnız GET kabul eder; hiçbir Firebase yazma/silme/güncelleme çağrısı içermez |
+
+Telefon, e-posta, fatura/teslimat adresleri, cihaz bilgileri, kullanıcı/şifre kayıtları,
+yönetici ayarları ve ürün maliyeti gibi brifing için gerekmeyen alanlar yanıta dahil edilmez.
+Müşteri ve arşiv erişim yetkileri ayrı ayrı kontrol edilir; kısıtlı kullanıcıda ilgili
+izinlerden biri yoksa veri okunmadan 403 döndürülür. Yanıtlar `no-store` ile önbelleğe alınmaz.
+
+**Önemli:** Bu endpoint'in GitHub'da hazırlanması veya Firebase'e yüklenmesi, ChatGPT'nin
+Firebase oturumunu otomatik olarak aldığı anlamına gelmez. ChatGPT tarafındaki bağlantı,
+kullanıcının kimliğini güvenli biçimde doğrulayabilen ayrı bir OAuth/connector akışıyla
+tamamlanmalı ve test edilmelidir. Firebase ID token'ı sohbete, kaynak koda veya kalıcı
+bir metin dosyasına yapıştırılmamalıdır.
+
+### Test
+
+```
+cd functions && npm ci && npm test
+```
+
+### Yükleme
+
+GitHub Actions › **kartOku yükle** görevi artık `kartOku` ve
+`satisBrifingiVerisi` fonksiyonlarını birlikte yükleyecek şekilde güncellenmiştir.
+Görev yalnız elle başlatılır; bu geliştirme dalındaki kod, `main` dalına alınmadan
+ve yükleme görevi çalıştırılmadan canlı TKP'ye uygulanmaz.
