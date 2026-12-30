@@ -6,7 +6,7 @@
   OpenAI bu tespitleri samimi, kısa Türkçe notlara çevirir. OpenAI yanıt vermezse aynı tespitler
   hazır şablon cümlelerle yazılır — özet HER GÜN istisnasız oluşur.
 
-  Okunan yollar: musteriler (ziyaretGecmisi = temaslar), arsiv/{siparis,teklif,proforma,numune},
+  Okunan yollar: musteriler (ziyaretGecmisi = temaslar), arsiv/{siparis,teklif,proforma,numune}, potansiyelMusteriler, bolgeler,
                  ayarlar/hedef, gunlukOzet (önceki günler), gunlukOzetIsaret (dünkü işaretler).
   Yazılan yol:   YALNIZ gunlukOzet/{YYYY-MM-DD}.
   Yapay zekâya giden: firma adı, ilçe/il, tarih, tutar, iskonto, temas notu metni. Telefon/e-posta/adres/imza GİTMEZ.
@@ -15,7 +15,7 @@
 
 const GUN = 86400000;
 const TZ = "Europe/Istanbul";
-const BOLUMLER = ["once", "hatirlatma", "bugun", "teklif", "sessiz", "plan", "hedef", "dun"];
+const BOLUMLER = ["once", "hatirlatma", "bugun", "teklif", "sessiz", "plan", "potansiyel", "hedef", "dun"];
 
 // ---------------------------------------------------------------- tarih yardımcıları (İstanbul saati)
 function istParca(ms){
@@ -196,6 +196,40 @@ function tespitleriCikar(girdi, simdiMs){
       oneri: az.length ? "Önümüzdeki günlerde o tarafa bir tur planlayın." : "" });
   }
 
+  // 8b) POTANSİYEL MÜŞTERİLER (30.12.2026, Abdullah onayı): 7+ gündür iletişim kurulmayan her firma DİKKAT; genel durum satırı.
+  //     Yön önerisi yalnız notta bilinen bir yer adı (bölge listesi, müşteri ilçe/il) geçiyorsa yazılır.
+  const potansiyel = Object.values(girdi.potansiyel || {}).filter((p) => p && p.ts && p.metin);
+  if(potansiyel.length){
+    const katla = (x) => String(x || "").toLocaleLowerCase("tr-TR").trim();
+    const yerler = Array.from(new Set(diziyeCevir(girdi.bolgeler && girdi.bolgeler.liste).map((b) => b && b.ad)
+      .concat(musteriler.flatMap((m) => [m.sehir, m.il])).map((x) => String(x || "").trim()).filter((x) => x.length >= 3)));
+    const ayir = (metin) => {
+      const m = String(metin).trim(); const i = m.search(/\s[—–\-:]\s|,|:/);
+      if(i > 0) return { firma: m.slice(0, i).trim(), not: m.slice(i).replace(/^[\s—–\-:,]+/, "").trim() };
+      const p = m.split(/\s+/); return { firma: p.slice(0, 2).join(" "), not: p.slice(2).join(" ") };
+    };
+    const yerBul = (metin) => { const k = katla(metin); return yerler.find((y) => k.includes(katla(y))) || ""; };
+    const bekleyen = potansiyel.filter((p) => !p.temas);
+    bekleyen.filter((p) => gunFarki(p.ts, simdiMs) >= 7).sort((a, b) => a.ts - b.ts).slice(0, 5).forEach((p) => {
+      const { firma, not } = ayir(p.metin); const gun = gunFarki(p.ts, simdiMs); const yer = yerBul(p.metin);
+      t.push({ anahtar: "potansiyel:" + p.ts, bolum: "potansiyel", dikkat: true, musteriler: [], vurgu: [firma], link: "potansiyel",
+        veri: { firma, gunBekliyor: gun, not: not.slice(0, 160), yer },
+        sablon: firma + " " + gun + " gündür listenizde bekliyor, iletişim kurulmadı" + (not ? " (not: “" + not.slice(0, 120) + "”)" : "") + ".",
+        oneri: yer ? yer + " tarafına gittiğinizde uğrayın." : "Arayıp tanışın." });
+    });
+    const haftaBas = simdiMs - 7 * GUN;
+    const yeni = bekleyen.filter((p) => p.ts >= haftaBas).sort((a, b) => b.ts - a.ts).map((p) => ayir(p.metin).firma);
+    const ayAnah = bugun.slice(0, 7);
+    const oldu = potansiyel.filter((p) => p.temas && p.sonuc === "musteri" && p.temasTs && gunAnahtari(p.temasTs).slice(0, 7) === ayAnah).map((p) => ayir(p.metin).firma);
+    if(bekleyen.length || oldu.length){
+      t.push({ anahtar: "potansiyelOzet:" + bugun, bolum: "potansiyel", dikkat: false, musteriler: [], vurgu: yeni.slice(0, 4).concat(oldu.slice(0, 4)), link: "potansiyel",
+        veri: { bekleyen: bekleyen.length, buHaftaYeni: yeni.slice(0, 4), buAyMusteriOlan: oldu.slice(0, 4) },
+        sablon: "Listenizde " + bekleyen.length + " firma iletişim bekliyor" + (yeni.length ? ", bu hafta " + yeni.length + " yeni kayıt eklediniz: " + yeni.slice(0, 4).join(", ") : "") + "."
+          + (oldu.length ? " Bu ay " + oldu.length + " potansiyel firma müşteri oldu: " + oldu.slice(0, 4).join(", ") + "." : ""),
+        oneri: bekleyen.length >= 2 ? "Bu hafta en az ikisini arayın." : (bekleyen.length ? "Bu hafta arayın." : "") });
+    }
+  }
+
   // 9) Hedef: bu ay satış, kalan, kalan iş günü; ≤5 iş günü kala geçen ay/yıl bu dönemde sipariş verenler
   const hedef = Number(girdi.hedef) || 0;
   const ayAnahtar = bugun.slice(0, 7);
@@ -311,11 +345,12 @@ function maddeleriOlustur(tespitler, notlar){
     const n = notlar && notlar.find((y) => y && Number(y.i) === i);
     let metin = n && temizMetin(n.metin, 400);
     // yapay zekâ firma adını değiştirdiyse ya da boş döndüyse şablona düş
-    if(!metin || x.musteriler.some((m) => m.ad && !metin.includes(m.ad) && !x.sablon.includes("…"))) metin = null;
+    if(!metin || x.musteriler.some((m) => m.ad && !metin.includes(m.ad) && !x.sablon.includes("…")) || (x.vurgu || []).some((v) => v && !metin.includes(v))) metin = null;
     return {
       id: "m" + i, anahtar: x.anahtar, bolum: x.bolum, dikkat: !!x.dikkat,
       metin: metin || x.sablon, oneri: metin ? temizMetin(n.oneri, 240) : x.oneri,
       musteriler: x.musteriler.filter((m) => m.ad).slice(0, 8), bkz: x.bkz || null, oncekiSayi: x.oncekiSayi || 0,
+      vurgu: (x.vurgu || []).filter(Boolean).slice(0, 8), link: x.link || null,
       kaynak: metin ? "yz" : "kural"
     };
   });

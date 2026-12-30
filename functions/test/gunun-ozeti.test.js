@@ -29,6 +29,12 @@ function veri(){
       ],
       teklif: [{ ts: gun(9), musteriId: "M-3", musteri: "Öz Vagon", kod: "T-1", urunler: [urun(2500)] }]
     },
+    bolgeler: { liste: [{ ad: "Temelli" }] },
+    potansiyel: {
+      a: { ts: gun(10), metin: "Polat Kalıp — Temelli, kalıp tamiri yapıyorlar", temas: false },
+      b: { ts: gun(2), metin: "Öz Vagon büyük tesis", temas: false },
+      c: { ts: gun(20), metin: "Atlas Kauçuk, Ostim", temas: true, temasTs: gun(3), sonuc: "musteri" }
+    },
     isaretler: { "2026-12-30": { m0: { d: "ok" }, m1: { d: "yarin" } } },
     oncekiOzetler: { "2026-12-30": { maddeler: [
       { id: "m0", anahtar: "x", bolum: "once", metin: "a", musteriler: [] },
@@ -59,6 +65,13 @@ test("tespitler: sipariş zamanı, teklif, bekleyen, iskonto, randevu, notsuz zi
   assert.strictEqual(bul("bakilmayan:").veri.sayi, 1);
   assert.ok(bul("tasinan:2026-12-30:m1").sablon.includes("Dünkü konu"));
   assert.ok(bul("dun:"));
+  const p1 = bul("potansiyel:");
+  assert.strictEqual(p1.dikkat, true);
+  assert.ok(p1.sablon.startsWith("Polat Kalıp 10 gündür"));
+  assert.strictEqual(p1.oneri, "Temelli tarafına gittiğinizde uğrayın.");
+  const p2 = bul("potansiyelOzet:");
+  assert.ok(p2.sablon.includes("2 firma iletişim bekliyor") && p2.sablon.includes("Öz Vagon") && p2.sablon.includes("müşteri oldu: Atlas Kauçuk"));
+  assert.deepStrictEqual(p2.vurgu, ["Öz Vagon", "Atlas Kauçuk"]);
 });
 
 test("yapay zekâ yoksa şablonla yazılır; sıra bölümlere göre", async () => {
