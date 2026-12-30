@@ -1,5 +1,5 @@
 /*
-  urun-arama.js — TKP.24.12.26-18:16.1907
+  urun-arama.js — TKP.30.12.26-10:54.1983
   GÜNCELLEME (04.11.2026, Abdullah onayı): arama bölümü ikiye bölündü; müşteri paneli
   arama kutusu ile sonuç listesi arasında (uaIzinleriUygula iki bölümü birden gizler).
   GÜNCELLEME (27.10.2026, Abdullah onayı — mini arama özelliği): aşağıdaki
@@ -139,6 +139,14 @@ function uaSonuclariCiz(){
     // penceresi (urun-seçenek.js) açılır: 🌐 Web · 📖 Katalog · 📄 TDS · 🤖 AI. Satırdaki
     // "📖 s.N" etiketi ve 🤖 düğmesi kaldırıldı; satırda yalnız fiyat + HESAPLA kalır.
     var secenekVarMi = (typeof UrunSecenek !== "undefined") && (webAcVarMi || uaIzinVarMi("sepetKatalogAc") || uaIzinVarMi("sepetTdsAc") || aiVarMi);
+    // ESKİ / YENİ LİSTE (30.12.2026, Abdullah onayı): eski liste yüklüyse güncel fiyatın
+    // soluna gri eski fiyat sütunu eklenir; başlıkta liste adları. Hesaplama yeni fiyatla.
+    var lkVar = !!(ProductData.karsilastirmaVarMi && ProductData.karsilastirmaVarMi());
+    var islemTh = alan.querySelector("th.col-islem");
+    if(islemTh){
+      islemTh.classList.toggle("lk-th", lkVar);
+      islemTh.innerHTML = lkVar ? ProductData.listeBaslikHtml(hesaplaVarMi ? "İŞLEM" : "") : "İŞLEM";
+    }
     var html = "";
     for(var i=0;i<sonuclar.length;i++){
       var idx = sonuclar[i].idx;
@@ -157,7 +165,8 @@ function uaSonuclariCiz(){
         + "<div class='tablo-kod'>" + ekRozet + "<span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span> " + htmlEsc(bilgi.berta||"-") + "</span><span class='kod-ayrac' aria-hidden='true'></span><span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span> " + htmlEsc(bilgi.abas||"-") + "</span></div>"
         + "<div class='urun-adi'>" + htmlEsc(bilgi.ad) + "</div>"
         + "</td>"
-        + "<td class='urun-islem-hucre'><div class='urun-islem-grup'>"
+        + "<td class='urun-islem-hucre'><div class='urun-islem-grup" + (lkVar ? " lk-grup" : "") + "'>"
+        + (lkVar ? ProductData.listeEskiFiyatHtml(bilgi) : "")
         + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + (" " + PB_FS() + "</span>")
         + (hesaplaVarMi ? "<button class='btn-hesapla-ac' data-idx='" + idx + "' title='Seç ve Hesapla' aria-label='Seç ve Hesapla'>SEÇ VE<br>HESAPLA</button>" : "")
         + "</div></td>"

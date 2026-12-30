@@ -1,4 +1,4 @@
-/* urun-yukle-render.js — TKP.12.12.26-20:14.1850 */
+/* urun-yukle-render.js — TKP.30.12.26-10:54.1983 */
 /*
   urun-yukle-render.js (21.09.2026)
   ==================================
@@ -71,24 +71,91 @@ function onayVeYukle(){
   var eskiMetin = btn.textContent;
   btn.disabled = true;
   btn.textContent = "⏳ Yükleniyor...";
+  function bitir(){ btn.disabled = false; btn.textContent = eskiMetin; }
   try{
-    // KASITLI OLARAK sabit ve tek yol: sadece "urunler". Başka hiçbir
-    // db.ref() çağrısı bu dosyada yok.
-    firebase.database().ref("urunler").set(secilenUrunler).then(function(){
-      sonucGoster(true, secilenUrunler.length + " ürün başarıyla yüklendi. Sadece 'urunler' güncellendi, başka hiçbir veriye dokunulmadı.");
+    // ESKİ / YENİ LİSTE (30.12.2026, Abdullah onayı): o anki "urunler" listesi "urunlerOnceki"
+    // yoluna taşınır, eski liste adı = o anki yeni liste adı. Üç yol da SABİT ve tek bir
+    // güncellemede yazılır: urunler, urunlerOnceki, urunListeBilgi — başka hiçbir yere değil.
+    var db = firebase.database();
+    var yeniAd = lyTemiz(document.getElementById("lyYeni").value);
+    Promise.all([db.ref("urunler").once("value"), db.ref("urunListeBilgi").once("value")]).then(function(s){
+      var mevcut = s[0].val();
+      var bilgi = s[1].val() || {};
+      var guncelleme = {
+        "urunler": secilenUrunler,
+        "urunListeBilgi": {
+          eski: lyTemiz(bilgi.yeni) || (mevcut ? "Önceki liste" : ""),
+          yeni: yeniAd,
+          guncelleme: Date.now()
+        }
+      };
+      if(mevcut) guncelleme["urunlerOnceki"] = mevcut;
+      return db.ref().update(guncelleme).then(function(){ return !!mevcut; });
+    }).then(function(oncekiVar){
+      sonucGoster(true, secilenUrunler.length + " ürün başarıyla yüklendi." + (oncekiVar ? " Önceki liste “Eski Liste” olarak saklandı." : "") + " Müşterilere, işlem geçmişine ve ayarlara dokunulmadı.");
       document.getElementById("onizlemeKutu").hidden = true;
-      btn.disabled = false;
-      btn.textContent = eskiMetin;
+      bitir();
+      lyYukle();
     }).catch(function(err){
       sonucGoster(false, "Yükleme başarısız: " + (err && err.message ? err.message : "bilinmeyen hata"));
-      btn.disabled = false;
-      btn.textContent = eskiMetin;
+      bitir();
     });
   }catch(e){
     sonucGoster(false, "Yükleme başlatılamadı: " + e.message);
-    btn.disabled = false;
-    btn.textContent = eskiMetin;
+    bitir();
   }
+}
+
+// ---- Liste etiketleri (30.12.2026) ----
+function lyTemiz(t){ return String(t == null ? "" : t).replace(/\s+/g, " ").trim().slice(0, 30); }
+function lyYukle(){
+  var db = firebase.database();
+  db.ref("urunListeBilgi").once("value").then(function(s){
+    var b = s.val() || {};
+    document.getElementById("lyEski").value = lyTemiz(b.eski);
+    document.getElementById("lyYeni").value = lyTemiz(b.yeni);
+  }).catch(function(){});
+  db.ref("urunlerOnceki").limitToFirst(1).once("value").then(function(s){
+    document.getElementById("lyIlk").hidden = s.exists();
+  }).catch(function(){});
+}
+function lyKaydet(){
+  var btn = document.getElementById("btnLyKaydet");
+  btn.disabled = true;
+  firebase.database().ref("urunListeBilgi").update({
+    eski: lyTemiz(document.getElementById("lyEski").value),
+    yeni: lyTemiz(document.getElementById("lyYeni").value),
+    guncelleme: Date.now()
+  }).then(function(){
+    btn.disabled = false;
+    sonucGoster(true, "Liste etiketleri kaydedildi.");
+  }).catch(function(err){
+    btn.disabled = false;
+    sonucGoster(false, "Etiketler kaydedilemedi: " + (err && err.message ? err.message : "bilinmeyen hata"));
+  });
+}
+// İlk kurulum: 2026 listesi (programın içindeki 21.09.2026 kaydı, urunler-eski-2026.json)
+// "urunlerOnceki" yoluna bir kez yazılır. Yalnız eski liste HİÇ yoksa görünür.
+function lyIlkKaydet(){
+  var btn = document.getElementById("btnLyIlk");
+  btn.disabled = true;
+  btn.textContent = "⏳ Kaydediliyor...";
+  var db = firebase.database();
+  db.ref("urunlerOnceki").limitToFirst(1).once("value").then(function(s){
+    if(s.exists()) throw new Error("Eski liste zaten kayıtlı.");
+    return fetch("urunler-eski-2026.json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }).then(function(liste){
+    if(!Array.isArray(liste) || !liste.length) throw new Error("2026 listesi okunamadı.");
+    var eskiAd = lyTemiz(document.getElementById("lyEski").value) || "2026 Liste";
+    return db.ref().update({ "urunlerOnceki": liste, "urunListeBilgi/eski": eskiAd, "urunListeBilgi/guncelleme": Date.now() }).then(function(){ return liste.length; });
+  }).then(function(n){
+    sonucGoster(true, n + " ürünlük 2026 listesi “Eski Liste” olarak kaydedildi.");
+    lyYukle();
+  }).catch(function(err){
+    btn.disabled = false;
+    btn.textContent = "2026 listesini Eski Liste olarak kaydet";
+    sonucGoster(false, "Kaydedilemedi: " + (err && err.message ? err.message : "bilinmeyen hata"));
+  });
 }
 
 document.addEventListener("DOMContentLoaded", function(){
@@ -98,5 +165,8 @@ document.addEventListener("DOMContentLoaded", function(){
   document.getElementById("btnDosyaSec").onclick = function(){ document.getElementById("jsonFileInput").click(); };
   document.getElementById("jsonFileInput").onchange = function(e){ dosyaSecildi(e.target.files[0]); };
   document.getElementById("btnOnayYukle").onclick = onayVeYukle;
+  document.getElementById("btnLyKaydet").onclick = lyKaydet;
+  document.getElementById("btnLyIlk").onclick = lyIlkKaydet;
+  try{ firebase.auth().onAuthStateChanged(function(k){ if(k) lyYukle(); }); }catch(e){}
   document.documentElement.style.visibility = 'visible';
 });

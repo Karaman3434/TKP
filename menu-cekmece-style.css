@@ -1,5 +1,5 @@
 /*
-  menu-cekmece-style.css — TKP.12.12.26-21:03.1853
+  menu-cekmece-style.css — TKP.30.12.26-10:54.1983
   ============================================================================
   "Menü her sayfada" (23.10.2026, Abdullah'ın isteğiyle — mockup onaylandı).
   Bu dosya SADECE net-yeni sınıfları içerir:
@@ -1031,3 +1031,43 @@ body:has(.as-sayfa) .as-drawer-mini-sonuc-panel .cm-altmenu-oge {
 #asDrawerAltMenu .mm-pop-ikon{font-size:29px; width:auto; line-height:1;}
 #asDrawerAltMenu .mm-pop-oge.as-drawer-altmenu-oge--yesil{border-color:#249147; background:#eafaf0; color:#0e6b34;}
 @media (max-width:380px){ #asDrawerAltMenu .mm-pop-oge{font-size:14.5px; min-height:84px;} }
+
+/* =====================================================================================================
+   ESKİ / YENİ LİSTE (30.12.2026, Abdullah onayı — "tasarımları değiştirme, yalnız eski liste sütunu ekle"):
+   ürün arama sonuçlarında güncel fiyatın SOLUNA gri eski liste fiyatı eklenir; güncel fiyat, tuşlar ve
+   satır düzeni eskisi gibi. Başlıkta "ESKİ LİSTE" / "YENİ LİSTE" + Ürün Kataloğu Yükle'de yazılan adlar.
+   Hesaplamalar yeni liste fiyatıyla. Sepet (urun-arama.js), Hesapla (calc-render.js), mini arama (menu-cekmece.js).
+   ===================================================================================================== */
+html body .lk-eski{display:inline-block;flex:none;width:72px;text-align:right;font-size:15px;font-weight:700;color:#6b7684;
+  letter-spacing:-.6px;white-space:nowrap;font-variant-numeric:tabular-nums;margin-right:4px}
+html body .lk-bas{display:flex;align-items:flex-end;justify-content:flex-end;gap:2px}
+html body .lk-bas .lk-bh{flex:none;width:72px;margin-right:4px;text-align:right;line-height:1.05}
+html body .lk-bas .lk-bh--y{width:80px;margin-right:0}
+html body .lk-bas .lk-be{display:block;font-size:10px;font-weight:900;letter-spacing:.2px;color:#6b7684}
+html body .lk-bas .lk-ba{display:block;font-size:11px;font-weight:900;color:#6b7684;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .lk-bas .lk-bh--y .lk-be,html body .lk-bas .lk-bh--y .lk-ba{color:#c0392b}
+html body .lk-bas .lk-bi{flex:none;width:84px;text-align:center}
+html body .lk-th--sec .lk-bas .lk-bh--y{width:66.6px}
+html body .lk-th--sec .lk-bas .lk-bi{width:auto;min-width:40px}
+html body th.lk-th{padding-left:2px!important;padding-right:3px!important}
+html body .mc-kart.mc-lk-bas{padding:4px 10px!important;background:#e8eef8!important}
+html body .lk-bas .lk-bi{font-size:14px;font-weight:900;color:#0d2f63}
+html body .as-drawer-mini-sonuc-panel .lk-eski{width:58px;font-size:13.5px;margin-right:2px}
+html body .as-drawer-mini-sonuc-panel .lk-bas .lk-bh{width:58px;margin-right:2px}
+html body .as-drawer-mini-sonuc-panel .mc-urun{gap:6px}
+html body .as-drawer-mini-sonuc-panel .lk-bas .lk-ba{white-space:normal;overflow:visible;font-size:10.5px}
+/* 30.12.2026 (Abdullah): eski liste açıkken yer kazanmak için — fiyatlar ve SEÇ VE HESAPLA biraz küçük,
+   iki fiyatın arasında ince dikey çizgi. Eski liste yokken satırlar eskisi gibi. */
+html body .urun-islem-grup.lk-grup{align-items:center}
+html body .lk-grup .lk-eski{width:62px;font-size:13.5px;margin-right:0;padding-right:5px;border-right:1.5px solid #c9d3e0;
+  align-self:stretch;display:flex!important;align-items:center;justify-content:flex-end}
+html body .lk-grup .urun-fiyat-yazi{width:70px!important;font-size:16.5px!important;margin-left:3px}
+html body .lk-grup .btn-hesapla-ac{width:70px!important;height:40px!important;font-size:12.5px!important;margin-left:3px}
+html body .lk-bas .lk-bh{width:62px;margin-right:0;padding-right:5px}
+html body .lk-bas .lk-bh--y{width:70px;margin-left:3px;padding-right:0}
+html body .lk-bas .lk-bi{width:70px;margin-left:3px}
+html body .as-drawer-mini-sonuc-panel .lk-grup .lk-eski{width:58px;font-size:13px}
+html body .as-drawer-mini-sonuc-panel .lk-bas .lk-bh{width:58px;margin-right:0}
+html body .as-drawer-mini-sonuc-panel .lk-bas .lk-be,html body .as-drawer-mini-sonuc-panel .lk-bas .lk-ba{white-space:nowrap!important;overflow:visible!important;font-size:10px}
+html body .as-drawer-mini-sonuc-panel .lk-grup .urun-fiyat-yazi{width:74px!important;font-size:16px!important;letter-spacing:-.6px}
+html body .as-drawer-mini-sonuc-panel .lk-bas .lk-bh--y{width:74px}
