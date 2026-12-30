@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.30.12.26-11:14.1984
+/* islem-gorunum.css — TKP.30.12.26-11:27.1985
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -678,3 +678,10 @@ html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kik{w
 /* 30.12.2026 (Abdullah): "Engomo Abas Kodu:" etiketi koyu lacivert, rakamları KIRMIZI; tek kod varsa (Mail PNG) satır ortada */
 html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ea b{color:#d71f27!important}
 html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kodlar:not(:has(.ms-kart-ay)){justify-content:center!important}
+/* 30.12.2026 (Abdullah): panel yüksekliği SABİT; kod bandı dikeyde daraldı (30→24px), isim bandı o boşlukla genişledi, isim %10 büyük (23→25.3px) */
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart.ms-kart:has(.ms-kart-kodlar){padding-top:24px!important;
+  background:linear-gradient(#fff,#fff) 0 0/100% 24px no-repeat,var(--msl)!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kodlar{height:24px!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ad{font-size:25.3px!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart:has(.ms-kart-kodlar) .ms-kart-ic{padding:10.7px 8px 11.7px 0!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart:not(:has(.ms-kart-kodlar)) .ms-kart-ic{padding:7.7px 8px 8.7px 0!important}
