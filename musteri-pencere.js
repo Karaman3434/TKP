@@ -1,5 +1,5 @@
 /*
-  musteri-pencere.js — TKP.30.12.26-11:27.1985 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
+  musteri-pencere.js — TKP.30.12.26-11:47.1986 (YENİ DOSYA, 02.12.2026 — Abdullah'ın fotoğraflı tasarımı)
   =========================================================================================
   MÜŞTERİ PENCERELERİNİN TEK KAYNAĞI. Üç pencere AYNI kabuğu ve AYNI ölçüyü kullanır
   (Ana Sayfa menü paneliyle birebir: üst barın hemen altından başlar, kenardan kenara, 452 px yükseklik):
@@ -417,7 +417,7 @@ var MusteriPencere = (function(){
     }
     // 28.12.2026 (Abdullah onayı): ortak İşlem Görünümü 2 — cari/ürün tabloları her açılan pencerede aynı (Ana Sayfa hariç).
     if(!document.querySelector("link[href*='islem-gorunum.css']") && !document.querySelector(".as-sayfa")){
-      var l2 = document.createElement("link"); l2.rel = "stylesheet"; l2.href = "islem-gorunum.css?v=TKP.30.12.26-11:27.1985"; document.head.appendChild(l2);
+      var l2 = document.createElement("link"); l2.rel = "stylesheet"; l2.href = "islem-gorunum.css?v=TKP.30.12.26-11:47.1986"; document.head.appendChild(l2);
     }
     if(typeof HareketTablo !== "undefined" && typeof IkonSvg !== "undefined"){ ortakHazir = true; tamam(); return; }
     ortakBekleyen.push(tamam);

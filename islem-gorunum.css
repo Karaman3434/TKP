@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.30.12.26-11:27.1985
+/* islem-gorunum.css — TKP.30.12.26-11:47.1986
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -685,3 +685,16 @@ html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-kodla
 html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-ad{font-size:25.3px!important}
 html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart:has(.ms-kart-kodlar) .ms-kart-ic{padding:10.7px 8px 11.7px 0!important}
 html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart:not(:has(.ms-kart-kodlar)) .ms-kart-ic{padding:7.7px 8px 8.7px 0!important}
+
+/* =====================================================================================================
+   ORTAK SOL HİZA ÇİZGİSİ (30.12.2026, Abdullah — kırmızı çizgili fotoğraf): işlem tablolarında tüm etiket ve
+   açıklayıcı yazılar aynı dikey çizgiden ~1 mm (4px) sağda başlar; çizginin solunda harf kalmaz.
+   Çizgi = panellerin iç kenarı (adres / yetkili / ürün kartı yazılarının başladığı yer). Ana Sayfa HARİÇ.
+   ===================================================================================================== */
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .urun-ayrac{padding-left:13px!important;box-sizing:border-box}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .islem-hareket-paneli{padding-left:16px!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .eak-panel{padding-left:16px!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .cb-tek > .cb-kosul--satir{padding-left:16px!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .gonder-konu-satiri{padding-left:16px!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .ms-kart .ms-kart-lp{padding-left:11px!important}
+html body:is([class],:not([class])):not(:has(.as-sayfa)) .belge-gt-kutu{padding-left:15px!important}
