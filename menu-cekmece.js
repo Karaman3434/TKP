@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.30.12.26-14:25.1987
+// menu-cekmece.js — TKP.30.12.26-14:34.1988
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.30.12.26-14:25.1987";
+  var D = "TKP.30.12.26-14:34.1988";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -136,7 +136,9 @@ var MC_OGELER = [
   { anahtarlar: ["kmTakip"], tur: "km", etiket: "Araç KM", altMenu: "arackm", aracKmDurum: true },
   { anahtarlar: ["maasHesaplama", "netMaasHesaplama", "avansTakibi", "odenebilirKomisyon"], tur: "tus", ikon: "kisisel", etiket: "Kişisel", altMenu: "kisisel" },
   // BÖLGELER (27.12.2026, Abdullah): bölge listesini yükle/güncelle + günlük gidilen bölgeleri tarihle işaretle (bolgeler.html).
-  { anahtarlar: ["kmTakip", "ziyaret"], tur: "tus", ikon: "bolge", etiket: "Bölgeler", href: "bolgeler.html" }
+  { anahtarlar: ["kmTakip", "ziyaret"], tur: "tus", ikon: "bolge", etiket: "Bölgeler", href: "bolgeler.html" },
+  // POTANSİYEL MÜŞTERİ (30.12.2026, Abdullah onayı): Ana Sayfa'da değil, menüde — sahada görülen firmalar (potansiyel-musteri.html). Yalnız kısıtsız hesap.
+  { anahtarlar: ["potansiyelMusteri"], tur: "tus", ikon: "musteri", etiket: "Potansiyel Müşteri", href: "potansiyel-musteri.html" }
 ];
 var MC_ANASAYFA_ANAHTAR = "anaSayfa";
 

@@ -255,6 +255,10 @@
     "gunlukOzetIsaret": {
       ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
       ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()"
+    },
+    "potansiyelMusteriler": {
+      ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()"
     }
   }
 }
