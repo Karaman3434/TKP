@@ -20,9 +20,24 @@
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <link rel="stylesheet" href="bekleyen-islemler-style.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="veri-style.css?v=TKP.12.12.26-21:03.1853">
+<style>
+  /* ESKİ / YENİ LİSTE etiketleri (30.12.2026) — panel başı renk şeridi */
+  .ly-kutu{margin:12px 0;padding:10px;border:1.5px solid #b9cbe6;border-left:5px solid #0d2f63;border-radius:14px;background:#fff;overflow:hidden}
+  .ly-baslik{background:#e8eef8;margin:-10px -10px 10px;padding:9px 10px;font-weight:900;color:#0d2f63;font-size:14px}
+  .ly-sira{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ly-alan{display:block;min-width:0}
+  .ly-et{display:block;font-size:11px;font-weight:900;color:#5b6b7e;margin-bottom:4px}
+  .ly-et--y{color:#c8202a}
+  .ly-girdi{width:100%;box-sizing:border-box;border:1.5px solid #c9d6ea;border-radius:10px;padding:9px;font:inherit;font-weight:900;font-size:15px;color:#0d2f63;background:#f4f6f9}
+  .ly-girdi--y{border-color:#c8202a;background:#fff;color:#8f1119}
+  .ly-kaydet{width:100%;margin-top:8px}
+  .ly-not{font-size:11.5px;color:#556170;margin-top:8px;font-weight:700}
+  .ly-ilk{margin-top:10px;padding-top:10px;border-top:1px dashed #b9cbe6}
+  .ly-ilk-metin{font-size:12px;font-weight:700;color:#0d2f63;margin-bottom:8px}
+</style>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
 <link rel="stylesheet" href="home-anasayfa-style.css?v=TKP.29.12.26-12:36.1967">
-<link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.12.12.26-21:03.1853">
+<link rel="stylesheet" href="menu-cekmece-style.css?v=TKP.30.12.26-10:54.1983">
 <link rel="stylesheet" href="ust-bar-style.css?v=TKP.12.12.26-21:03.1853">
 <link rel="stylesheet" href="panel-not.css?v=TKP.23.12.26-19:49.1897">
   <link rel="stylesheet" href="ok-standardi.css?v=TKP.24.12.26-12:13.1902">
@@ -59,6 +74,23 @@
     verip JSON'a çevirtir, o JSON'u burada yüklersin.
   </p>
 
+  <!-- ESKİ / YENİ LİSTE (30.12.2026, Abdullah onayı): liste adları. Yeni liste yüklenince o anki
+       liste "urunlerOnceki" yoluna taşınır ve "Eski liste" olur; arama sonuçlarında eski ve yeni
+       fiyat iki sütun görünür, hesaplamalar yeni fiyatla yapılır. -->
+  <div class="ly-kutu" id="lyKutu">
+    <div class="ly-baslik">🏷️ Liste Etiketleri</div>
+    <div class="ly-sira">
+      <label class="ly-alan"><span class="ly-et">ESKİ LİSTE (önceki yükleme)</span><input class="ly-girdi" id="lyEski" maxlength="30" placeholder="örn. 2026 Liste"></label>
+      <label class="ly-alan"><span class="ly-et ly-et--y">YENİ LİSTE ADI</span><input class="ly-girdi ly-girdi--y" id="lyYeni" maxlength="30" placeholder="örn. 2027 1. Liste"></label>
+    </div>
+    <button class="veri-buton veri-buton--gri ly-kaydet" id="btnLyKaydet" type="button">Etiketleri Kaydet</button>
+    <div class="ly-not" id="lyNot">Yeni dosyayı yükleyince şu anki liste otomatik olarak “Eski Liste” olur. Etiketleri istediğin zaman buradan değiştirebilirsin.</div>
+    <div class="ly-ilk" id="lyIlk" hidden>
+      <div class="ly-ilk-metin">Henüz eski liste kayıtlı değil. 21.09.2026 tarihli 2026 listesini (programın içindeki eski kayıt) “Eski Liste” olarak kaydedebilirsin.</div>
+      <button class="veri-buton veri-buton--yesil" id="btnLyIlk" type="button" style="width:100%;">2026 listesini Eski Liste olarak kaydet</button>
+    </div>
+  </div>
+
   <button class="veri-buton veri-buton--gri" id="btnDosyaSec" style="width:100%;">📄 JSON Dosyası Seç</button>
   <input type="file" id="jsonFileInput" accept="application/json" hidden>
 
@@ -83,11 +115,11 @@
 <script src="ust-bar-davranis.js?v=TKP.28.12.26-12:27.1942"></script>
 <script src="hata-log.js?v=WG.271026.2238.1128"></script>
 <script src="ortak-yardimci.js?v=TKP.26.12.26-19:55.1911"></script>
-<script src="urun-yukle-render.js?v=TKP.12.12.26-20:14.1850"></script>
+<script src="urun-yukle-render.js?v=TKP.30.12.26-10:54.1983"></script>
 <!-- EKLENDİ (15.10.2026, Abdullah onayı) — "Beklet / Bekleyen İşlemler". -->
 <script src="bekleyen-islemler.js?v=TKP.12.12.26-11:40.1839"></script>
 <!-- EKLENDİ (23.10.2026, "Menü her sayfada" — mockup onaylandı). -->
-<script src="menu-cekmece.js?v=TKP.29.12.26-23:28.1981"></script>
+<script src="menu-cekmece.js?v=TKP.30.12.26-10:54.1983"></script>
 <!-- PANEL NOTLARI (23.12.2026, Abdullah): yalnız yönetici. Paneller panel-not.js SAYFALAR listesinde. -->
 <script src="panel-not.js?v=TKP.23.12.26-19:49.1897"></script>
 </body>

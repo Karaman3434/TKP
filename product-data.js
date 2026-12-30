@@ -1,5 +1,5 @@
 /*
-  product-data.js — TKP.12.12.26-20:47.1852
+  product-data.js — TKP.30.12.26-10:54.1983
   ===============
   TEK görevi: ürün kataloğunu Firebase'den çekmek ve sepet (basket)
   durumunu yönetmek. DOM'a dokunmaz.
@@ -23,6 +23,12 @@ var ProductData = (function(){
   // okuma tarafında (bellekte) ana katalogun SONUNA eklenir, böylece arama
   // ikisini birden tarar.
   var ekstraKatalog = [];
+  // ESKİ / YENİ LİSTE (30.12.2026, Abdullah onayı): Ürün Kataloğu Yükle yeni liste yüklerken
+  // o anki "urunler" listesini "urunlerOnceki" yoluna taşır; liste adları "urunListeBilgi"
+  // ({eski, yeni}) yolunda. Arama sonuçlarında eski fiyat YALNIZ GÖSTERİLİR — hesaplamalar
+  // her zaman güncel (yeni) liste fiyatıyla yapılır.
+  var oncekiHarita = null;
+  var listeBilgi = {};
   var sepet = [];
   var katalogDinleyicileri = [];
 
@@ -50,6 +56,7 @@ var ProductData = (function(){
 
       urunlerYoluHazirla(db);
       ekstraDinlemeyeBasla(db);
+      oncekiDinlemeyeBasla(db);
 
       // YEDEK KATALOG: Firebase'de aranan ürün bulunmuyorsa, depodaki
       // fiyat listesi JSON'u da katalog kaynağı olarak kullanılır.
@@ -240,6 +247,60 @@ var ProductData = (function(){
     });
     return sonuc;
   }
+  function lkKod(d){ d = String(d == null ? "" : d).trim().toLocaleLowerCase("tr-TR"); return (d && d !== "-" && d !== "nan") ? d : ""; }
+  function oncekiDinlemeyeBasla(db){
+    function bildir(){ katalogDinleyicileri.forEach(function(fn){ try{ fn(); }catch(e){} }); }
+    db.ref("urunlerOnceki").on("value", function(snap){
+      var v = snap.val(), h = null;
+      var liste = Array.isArray(v) ? v : (v && typeof v === "object" ? Object.keys(v).map(function(k){ return v[k]; }) : []);
+      liste.forEach(function(x){
+        if(!x || typeof x !== "object") return;
+        var f = parseFloat(String(x.fiyat).replace(",", "."));
+        if(isNaN(f)) return;
+        h = h || {b:{}, a:{}};
+        var b = lkKod(x.berta), a = lkKod(x.abas);
+        if(b && h.b[b] === undefined) h.b[b] = f;
+        if(a && h.a[a] === undefined) h.a[a] = f;
+      });
+      oncekiHarita = h;
+      bildir();
+    }, function(err){ tanilaKaydet("Eski ürün listesi okunamadı (izin sorunu olabilir).", err && err.message); });
+    db.ref("urunListeBilgi").on("value", function(snap){
+      var v = snap.val();
+      listeBilgi = (v && typeof v === "object") ? v : {};
+      bildir();
+    }, function(){});
+  }
+  function karsilastirmaVarMi(){ return !!oncekiHarita; }
+  // Ürünün eski liste fiyatı: önce Berta, yoksa ABAS kodu ile; bulunamazsa null (yeni ürün).
+  function eskiFiyat(bilgi){
+    if(!oncekiHarita || !bilgi || bilgi.ekstra) return null;
+    var b = lkKod(bilgi.berta), a = lkKod(bilgi.abas);
+    if(b && oncekiHarita.b[b] !== undefined) return oncekiHarita.b[b];
+    if(a && oncekiHarita.a[a] !== undefined) return oncekiHarita.a[a];
+    return null;
+  }
+  function lkEsc(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function listeEtiketleri(){
+    return { eski: String(listeBilgi.eski || "").trim(), yeni: String(listeBilgi.yeni || "").trim() };
+  }
+  // Başlık: ESKİ LİSTE / YENİ LİSTE + kullanıcının verdiği liste adları, sonda işlem sütunu yazısı.
+  function listeBaslikHtml(islemYazi){
+    var e = listeEtiketleri();
+    return "<div class='lk-bas'>"
+      + "<span class='lk-bh'><span class='lk-be'>ESKİ LİSTE</span>" + (e.eski ? "<span class='lk-ba'>" + lkEsc(e.eski) + "</span>" : "") + "</span>"
+      + "<span class='lk-bh lk-bh--y'><span class='lk-be'>YENİ LİSTE</span>" + (e.yeni ? "<span class='lk-ba'>" + lkEsc(e.yeni) + "</span>" : "") + "</span>"
+      + (islemYazi ? "<span class='lk-bi'>" + lkEsc(islemYazi) + "</span>" : "")
+      + "</div>";
+  }
+  // Satır: güncel fiyat hücresinin SOLUNA eklenen eski liste fiyatı (gri). Güncel fiyat ve tuş
+  // eskisi gibi kalır; eski listede olmayan üründe "—".
+  function listeEskiFiyatHtml(bilgi){
+    var sem = (typeof PB_FS === "function") ? PB_FS() : "€";
+    var e = eskiFiyat(bilgi);
+    return "<span class='lk-eski'>" + (e === null ? "—" : e.toFixed(2) + " " + lkEsc(sem)) + "</span>";
+  }
+
   function katalogKur(){
     var ana = ayniKodTekle(katalogBirlestir(firebaseKatalog, yedekKatalog));
     try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(ana)); }catch(e){}
@@ -462,6 +523,11 @@ var ProductData = (function(){
     katalogDegistiginde: katalogDegistiginde,
     ara: ara,
     urunBilgisi: urunBilgisi,
+    karsilastirmaVarMi: karsilastirmaVarMi,
+    eskiFiyat: eskiFiyat,
+    listeEtiketleri: listeEtiketleri,
+    listeBaslikHtml: listeBaslikHtml,
+    listeEskiFiyatHtml: listeEskiFiyatHtml,
     sepetteMi: sepetteMi,
     sepeteEkleCikar: sepeteEkleCikar,
     sepetSayisi: sepetSayisi,

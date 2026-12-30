@@ -1,4 +1,4 @@
-// menu-cekmece.js — TKP.29.12.26-23:28.1981
+// menu-cekmece.js — TKP.30.12.26-10:54.1983
 // GÜNCELLEME (27.10.2026, Abdullah onayı — mockup7b üzerinden, 2 tur geri
 // bildirim sonrası: "Okey tamamdır çok güzel olmuş onaylıyorum"): Müşteri
 // mini arama sonucuna dokununca ARTIK customer.html'e hiç GİTMİYOR — bunun
@@ -108,7 +108,7 @@
 // MÜŞTERİ PENCERESİ YÜKLEYİCİSİ (02.12.2026): ikon-svg.js → musteri-serit.js → musteri-pencere.js sırayla (hangisi yoksa).
 // Üç sayfa (customer / belge / menü çekmecesi) aynı yükleyiciyi kullanır — sürüm damgası TEK yerde.
 window.MusteriPencereYukle = function(tamam, hata){
-  var D = "TKP.29.12.26-23:28.1981";
+  var D = "TKP.30.12.26-10:54.1983";
   var adimlar = [["IkonSvg", "ikon-svg.js"], ["MusteriSeridi", "musteri-serit.js"], ["MusteriPencere", "musteri-pencere.js"]];
   (function sira(i){
     if(i >= adimlar.length){ try{ tamam(); }catch(e){ if(typeof hata === "function") hata(e); } return; }
@@ -306,7 +306,7 @@ function mcUrunModulunuYukle(hazirOlunca){
   if(mcUrunModulYukleniyor) return;
   mcUrunModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "product-data.js?v=TKP.12.12.26-20:47.1852";
+  s.src = "product-data.js?v=TKP.30.12.26-10:54.1983";
   s.onload = function(){
     mcUrunDinleyiciyiBagla();
     mcUrunModulBekleyenler.forEach(function(fn){ fn(); });
@@ -544,7 +544,9 @@ function mcUrunSonuclariniCiz(q, panel, katalogTekrar){
   panel.classList.remove("as-drawer-mini-sonuc-panel--musteri");
   panel.classList.add("as-drawer-mini-sonuc-panel--urun");
   // 03.12.2026 (Abdullah onayı — "Öneri 1"): her ürün BEYAZ bir kart; liste zemini arama motorunun mavisi.
-  var html = "<div class='mc-liste'>";
+  // ESKİ / YENİ LİSTE (30.12.2026, Abdullah onayı) — urun-arama.js ile aynı eski fiyat sütunu; başlık listenin üstünde.
+  var lkVar = !!(ProductData.karsilastirmaVarMi && ProductData.karsilastirmaVarMi());
+  var html = "<div class='mc-liste'>" + (lkVar ? "<div class='mc-kart mc-lk-bas'>" + ProductData.listeBaslikHtml(hesaplaVarMi ? "İŞLEM" : "") + "</div>" : "");
   for(var i=0;i<sonuclar.length;i++){
     var idx = sonuclar[i].idx;
     var bilgi = ProductData.urunBilgisi(sonuclar[i].item);
@@ -553,7 +555,8 @@ function mcUrunSonuclariniCiz(q, panel, katalogTekrar){
       + "<div class='tablo-kod'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span> " + mcHtmlEsc(bilgi.berta||"-") + "</span> <span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span> " + mcHtmlEsc(bilgi.abas||"-") + "</span></div>"
       + "<div class='urun-adi'>" + mcHtmlEsc(bilgi.ad) + "</div>"
       + "</div>"
-      + "<div class='urun-islem-grup'>"
+      + "<div class='urun-islem-grup" + (lkVar ? " lk-grup" : "") + "'>"
+      + (lkVar ? ProductData.listeEskiFiyatHtml(bilgi) : "")
       + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + (" " + PB_FS() + "</span>")
       + (hesaplaVarMi ? "<button class='btn-hesapla-ac' data-idx='" + idx + "' title='Seç ve Hesapla' aria-label='Seç ve Hesapla'>SEÇ VE<br>HESAPLA</button>" : "")
       + "</div>"

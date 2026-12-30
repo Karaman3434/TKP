@@ -1,5 +1,5 @@
 /*
-  calc-render.js — TKP.12.12.26-20:36.1851
+  calc-render.js — TKP.30.12.26-10:54.1983
   ====================================
   04.10.2026 (Abdullah'ın isteğiyle, İKİNCİ büyük değişiklik) — bu sayfanın
   KENDİ hesaplama kopyası (eski hesaplaVeGoster/kur seçimi/geçmiş alım
@@ -43,6 +43,14 @@ function aramaSonuclariniCiz(){
 
     // Ürün hücresine dokununca WEICON sayfası açılır — cart.html'in Ürün
     // Bul'uyla BİREBİR AYNI davranış (bkz. urun-arama.js uaSonuclariCiz).
+    // ESKİ / YENİ LİSTE (30.12.2026, Abdullah onayı) — urun-arama.js ile aynı eski fiyat sütunu.
+    var lkVar = !!(ProductData.karsilastirmaVarMi && ProductData.karsilastirmaVarMi());
+    var islemTh = alan.querySelector("th.col-islem");
+    if(islemTh){
+      islemTh.classList.toggle("lk-th", lkVar);
+      islemTh.classList.toggle("lk-th--sec", lkVar);
+      islemTh.innerHTML = lkVar ? ProductData.listeBaslikHtml("İŞLEM") : "İŞLEM";
+    }
     liste.innerHTML = sonuclar.map(function(s){
       var idx = s.idx;
       var bilgi = ProductData.urunBilgisi(s.item);
@@ -51,7 +59,8 @@ function aramaSonuclariniCiz(){
         + "<div class='tablo-kod'><span class='kod-blok kod-blok--b'><span class='kod-harf'>B</span> " + htmlEsc(bilgi.berta||"-") + "</span><span class='kod-ayrac' aria-hidden='true'></span><span class='kod-blok kod-blok--a'><span class='kod-harf'>A</span> " + htmlEsc(bilgi.abas||"-") + "</span></div>"
         + "<div class='urun-adi'>" + htmlEsc(bilgi.ad) + "</div>"
         + "</td>"
-        + "<td class='urun-islem-hucre'><div class='urun-islem-grup'>"
+        + "<td class='urun-islem-hucre'><div class='urun-islem-grup" + (lkVar ? " lk-grup" : "") + "'>"
+        + (lkVar ? ProductData.listeEskiFiyatHtml(bilgi) : "")
         + "<span class='urun-fiyat-yazi'>" + bilgi.fiyat.toFixed(2) + (" " + PB_FS() + "</span>")
         + "<button class='btn-add' data-idx='" + idx + "'>SEÇ</button>"
         + "</div></td>"
