@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: kartoku-yukle
+  group: functions-yukle
   cancel-in-progress: false
 
 jobs:

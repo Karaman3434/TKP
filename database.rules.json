@@ -247,6 +247,14 @@
       "$gun": {
         ".validate": "$gun.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.hasChildren(['zaman']) && newData.child('zaman').isNumber()"
       }
+    },
+    "gunlukOzet": {
+      ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      ".write": false
+    },
+    "gunlukOzetIsaret": {
+      ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()"
     }
   }
 }

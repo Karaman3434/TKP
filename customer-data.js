@@ -1,5 +1,5 @@
 /*
-  customer-data.js — TKP.27.12.26-23:01.1928
+  customer-data.js — TKP.30.12.26-14:25.1987
   ================
   Müşteri listesini Firebase'in "musteriler" yolundan okur/yazar.
 
@@ -389,6 +389,9 @@ var CustomerData = (function(){
       if(ekAlan && ekAlan.odemeNotu) kayit.odemeNotu = true;
       // BÖLGE (27.12.2026, Abdullah): temas/ziyaret formunda seçilen bölge (bolge.js BolgeTemas).
       if(ekAlan && ekAlan.bolge) kayit.bolge = String(ekAlan.bolge).trim().slice(0, 60);
+      // HATIRLATMA / RANDEVU (30.12.2026, Abdullah onayı): saat (SS:DD) ve randevu işareti — Günün Özeti + Ziyaret Takvimi gösterir.
+      if(hatirlatmaTarihi && ekAlan && /^\d{2}:\d{2}$/.test(ekAlan.hatirlatmaSaat || "")) kayit.hatirlatmaSaat = ekAlan.hatirlatmaSaat;
+      if(hatirlatmaTarihi && ekAlan && ekAlan.randevu) kayit.randevu = true;
       tazeListe[idx].ziyaretGecmisi.push(kayit);
       tazeListe[idx].ziyaretGecmisi.sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
       tazeListe[idx].sonZiyaret = tazeListe[idx].ziyaretGecmisi[0].ts;
@@ -457,7 +460,7 @@ var CustomerData = (function(){
       (m.ziyaretGecmisi||[]).forEach(function(z, i){
         sonuc.push({
           musteri: m.ad, musteriId: m.id||null, sehir: m.sehir||"", ts: z.ts, not: z.not||"", bolge: z.bolge||"",
-          tur: z.tur||"ziyaret", hatirlatmaTarihi: z.hatirlatmaTarihi||null, odeme: !!z.odeme, faturaTs: z.faturaTs||null, faturaKod: z.faturaKod||"", odemeNotu: !!z.odemeNotu, guncelTs: z.guncelTs||null, kayitIndex: i
+          tur: z.tur||"ziyaret", hatirlatmaTarihi: z.hatirlatmaTarihi||null, hatirlatmaSaat: z.hatirlatmaSaat||"", randevu: !!z.randevu, odeme: !!z.odeme, faturaTs: z.faturaTs||null, faturaKod: z.faturaKod||"", odemeNotu: !!z.odemeNotu, guncelTs: z.guncelTs||null, kayitIndex: i
         });
       });
     });

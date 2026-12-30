@@ -1,5 +1,5 @@
 /*
-  customer-temas-render.js — TKP.27.12.26-23:01.1928
+  customer-temas-render.js — TKP.30.12.26-14:25.1987
   customer-temas-render.js
   ========================
   Seçili müşterinin Temas Geçmişi — "➕ Temas Gir" (tür seç: Ziyaret/
@@ -67,6 +67,7 @@ function ziyaretGecmisiniCiz(musteri){
         +   "<div class='tm-ust'><span class='tm-tarih'>" + tarihStr + " <i>" + GUN_ADLARI[d.getDay()] + "</i></span><span class='tm-gecen'>" + tmGecen(z.ts) + "</span></div>"
         +   ((z.bolge && typeof BolgeTemas !== "undefined") ? "<div class='tm-bolge'>" + BolgeTemas.etiket(z.bolge) + "</div>" : "")
         +   (z.not ? "<div class='tm-not'>" + htmlEsc(z.not) + "</div>" : "<div class='tm-not tm-not--yok'>Not yazılmamış</div>")
+        +   (z.hatirlatmaTarihi && !z.odeme ? "<div class='tm-hz'>" + (z.randevu ? "📅 Randevu " : "⏰ Hatırlatma ") + z.hatirlatmaTarihi.split("-").reverse().join(".") + (z.hatirlatmaSaat ? " " + z.hatirlatmaSaat : "") + "</div>" : "")
         + "</div>"
         + "<button type='button' class='gecmis-sil-btn tm-sil' data-ts='" + z.ts + "' aria-label='Temas kaydını sil'>" + tmIkon("cop") + "</button>"
         + "</div>";
@@ -135,6 +136,7 @@ document.addEventListener("DOMContentLoaded", function(){
       document.getElementById("temasTurOverlay").hidden = true;
       document.getElementById("temasNotBaslik").textContent = tur.ikon + " " + tur.etiket + " Notu";
       document.getElementById("temasNotInput").value = "";
+      hzSifirla();
       if(temasBolgeSec) temasBolgeSec.musteri({id: seciliMusteriId, ad: seciliMusteriAdi});
       document.getElementById("temasNotOverlay").hidden = false;
       document.getElementById("temasNotInput").focus();
@@ -166,7 +168,13 @@ document.addEventListener("DOMContentLoaded", function(){
     var btn = this;
     btn.disabled = true;
     var bolgeK = temasBolgeSec ? temasBolgeSec.deger() : "", turK = secilenTemasTuru;
-    CustomerData.ziyaretEkle(seciliMusteriAdi, not, secilenTemasTuru, null, function(basarili, err){
+    // HATIRLATMA / RANDEVU (30.12.2026): seçildiyse tarih + saat kaydedilir (Günün Özeti, Ziyaret Takvimi).
+    var hz = hzDeger();
+    if(hz === false){ btn.disabled = false; hataGoster("Hatırlatma için tarih seçin."); return; }
+    var ek = {};
+    if(bolgeK) ek.bolge = bolgeK;
+    if(hz){ ek.hatirlatmaSaat = hz.saat; if(hz.randevu) ek.randevu = true; }
+    CustomerData.ziyaretEkle(seciliMusteriAdi, not, secilenTemasTuru, hz ? hz.tarih : null, function(basarili, err){
       btn.disabled = false;
       if(!basarili){
         hataGoster("Temas kaydedilemedi: " + (err && err.message ? err.message : err));
@@ -174,7 +182,7 @@ document.addEventListener("DOMContentLoaded", function(){
       }
       if(bolgeK && typeof BolgeTemas !== "undefined") BolgeTemas.sonra({id: seciliMusteriId, ad: seciliMusteriAdi}, bolgeK, turK);
       document.getElementById("temasNotOverlay").hidden = true;
-    }, seciliMusteriId, bolgeK ? {bolge: bolgeK} : undefined);
+    }, seciliMusteriId, Object.keys(ek).length ? ek : undefined);
   };
 
   // Firebase'den taze veri gelince listeyi tazele (kalıcı ID'yle bul).
@@ -185,4 +193,34 @@ document.addEventListener("DOMContentLoaded", function(){
     if(kEl && typeof MusteriSeridi !== "undefined" && MusteriSeridi.kart) kEl.innerHTML = MusteriSeridi.kart(tazeMusteri, {});
     ziyaretGecmisiniCiz(tazeMusteri);
   });
+});
+
+// HATIRLATMA / RANDEVU kutusu (30.12.2026, Abdullah onayı — "tm" taslağı): Yok / Hatırlat / Randevu + tarih + saat.
+var hzSecim = "yok";
+function hzYarin(){ var d = new Date(); d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function hzCiz(){
+  document.querySelectorAll("#temasHz [data-hz]").forEach(function(b){ b.classList.toggle("a", b.getAttribute("data-hz") === hzSecim); });
+  var acik = hzSecim !== "yok";
+  document.getElementById("temasHzSecim").hidden = !acik;
+  document.getElementById("temasHzNot").hidden = !acik;
+  var t = document.getElementById("temasHzTarih");
+  if(acik && !t.value) t.value = hzYarin();
+}
+function hzSifirla(){
+  hzSecim = "yok";
+  var t = document.getElementById("temasHzTarih"), s = document.getElementById("temasHzSaat");
+  if(t) t.value = ""; if(s) s.value = "10:00";
+  if(document.getElementById("temasHz")) hzCiz();
+}
+// null = hatırlatma yok; false = eksik; {tarih, saat, randevu}
+function hzDeger(){
+  if(!document.getElementById("temasHz") || hzSecim === "yok") return null;
+  var t = document.getElementById("temasHzTarih").value, s = document.getElementById("temasHzSaat").value || "";
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(t)) return false;
+  return {tarih: t, saat: /^\d{2}:\d{2}$/.test(s) ? s : "", randevu: hzSecim === "ran"};
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("#temasHz [data-hz]");
+  if(!b) return;
+  hzSecim = b.getAttribute("data-hz"); hzCiz();
 });
