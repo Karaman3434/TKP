@@ -1,4 +1,4 @@
-/* gunun-ozeti-tus.css — TKP.30.12.26-14:25.1987
+/* gunun-ozeti-tus.css — TKP.30.12.26-19:53.1993
    Ana Sayfa GÜNÜN ÖZETİ tuşu (30.12.2026, Abdullah onayı — "hb" taslağı): sarı kart, DİKKAT sayısı kırmızı, öneri sayısı mavi. */
 .go-tus{display:flex;align-items:center;gap:10px;margin:6px 6px 8px;padding:10px 12px;border-radius:16px;background:#fffbea;border:2px solid #e0a800;box-shadow:0 3px 8px rgba(160,110,0,.18);color:#1d2733;text-decoration:none}
 .go-tus[hidden]{display:none}
@@ -10,3 +10,16 @@
 .go-tus-k em{font-style:normal;font-size:11px;font-weight:800;color:#1b5fd1;white-space:nowrap}
 .go-tus-k em.yg{color:#13843f}
 .go-tus-o{font-size:26px;color:#0d2f63;font-weight:700;line-height:1}
+/* 30.12.2026 (Abdullah onayı, A): açılışta "Günün Özeti hazır" penceresi — KM penceresiyle aynı görünüm */
+.go-pen-zemin{position:fixed;inset:0;z-index:99990;background:rgba(9,28,54,.70);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.go-pen{width:100%;max-width:390px;background:#fff;border-radius:16px;padding:20px 18px 16px;box-sizing:border-box;box-shadow:0 18px 55px rgba(0,0,0,.28);text-align:center;color:#17365f}
+.go-pen-ik{font-size:36px;margin-bottom:6px}
+.go-pen-bas{font-size:21px;font-weight:800;margin:0 0 8px}
+.go-pen-m{margin:0 0 6px;font-size:15px;color:#4a5b72}
+.go-pen-say{display:flex;justify-content:center;gap:8px;margin:6px 0 16px}
+.go-pen-say span{background:#c8202a;color:#fff;font-weight:900;font-size:13px;border-radius:6px;padding:3px 9px}
+.go-pen-say em{font-style:normal;background:#e7efff;color:#1556c8;font-weight:900;font-size:13px;border-radius:6px;padding:3px 9px}
+.go-pen button{display:block;width:100%;font-family:inherit;cursor:pointer}
+.go-pen-oku{border:0;border-radius:10px;padding:14px 10px;background:linear-gradient(180deg,#1f8bff,#0759d8);color:#fff;font-size:17px;font-weight:800;margin-bottom:10px}
+.go-pen-ert{border:1px solid #e05b5b;border-radius:10px;padding:13px 10px;background:#fff;color:#c8202a;font-size:16px;font-weight:800;margin-bottom:10px}
+.go-pen-sorma{border:0;background:none;color:#6a7480;font-size:14px;font-weight:700;padding:6px}

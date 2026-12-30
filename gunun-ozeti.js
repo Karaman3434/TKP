@@ -1,4 +1,4 @@
-/* gunun-ozeti.js — TKP.30.12.26-14:44.1989
+/* gunun-ozeti.js — TKP.30.12.26-19:53.1993
    GÜNÜN ÖZETİ sayfası (30.12.2026, Abdullah onayı — "p9" ajanda taslağı + uzun bas küçük menü).
    Veri: gunlukOzet/{YYYY-MM-DD} (sunucu her gün 08:00'de yazar — functions/gunun-ozeti.js; burada SALT OKUNUR).
    İşaretler: gunlukOzetIsaret/{YYYY-MM-DD}/{maddeId} = {d:"ok"|"yarin"|"ileri"|"temas"|"hat"|"sil", t?:"YYYY-MM-DD", z:ts}
@@ -190,6 +190,11 @@
       location.href = "home.html";
     };
     el("goOnceki").onclick = oncekiGunler;
+    // 30.12.2026 (Abdullah onayı): Kapat — maddeleri işaretlemeden Ana Sayfa'ya döner; bugün açılış penceresi bir daha sorulmaz.
+    el("goKapat").onclick = function(){
+      try{ localStorage.setItem("weiconv2_go_sorma", bugun); }catch(e){}
+      location.href = "home.html";
+    };
     el("goOkudum").onclick = function(){
       if(!ozet || !Array.isArray(ozet.maddeler)){ location.href = "home.html"; return; }
       var g = {}, z = Date.now();
