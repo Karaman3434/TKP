@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.29.12.26-12:36.1967 */
+/* home-anasayfa-style.css — TKP.30.12.26-15:51.1991 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -1097,3 +1097,19 @@ html body main.as-sayfa #anaTakvimBlok #htTakvimKutu{margin-top:11px!important;m
 html.mp-ana-geri body:has(.as-sayfa) .app-ust-sabit .ub-grup > .ub-tus-kutu:has(> .ub-btn--geri){
   display:flex!important;
 }
+
+/* 30.12.2026 (Abdullah onayı): Ana Sayfa dikey boşluklar daraltıldı (S22 tek ekran); kutular arası 8→4 px,
+   Toplam satış üst/alt boşluk 4 px, "Bu ayın özeti" etiketi kaldırıldı (yazı panel içinde "Bu ayın toplam satışı"),
+   kutu içi üst/alt boşluklar azaltıldı. Yazı boyutları/renkler aynı. */
+html body main.as-sayfa{row-gap:4px!important;}
+html body main.as-sayfa > #asAyCerceve.as-ay-cerceve{margin:0!important;}
+html body main.as-sayfa .as-ay-cerceve > .as-hedef-blok{margin-bottom:4px!important;}
+html body main.as-sayfa #anaTakvimBlok #htTakvimKutu{margin-top:4px!important;}
+html body main.as-sayfa .as-ay-cerceve-baslik{padding-bottom:3px!important;}
+html body main.as-sayfa .as-hedef-kart{padding-top:6px!important;padding-bottom:6px!important;}
+html body main.as-sayfa .as-hedef-halka-blok{margin-top:4px!important;margin-bottom:2px!important;}
+html body main.as-sayfa .as-kart-satir .as-kart{padding-top:5px!important;padding-bottom:5px!important;}
+html body main.as-sayfa .as-bugun-k{padding-top:6px!important;padding-bottom:6px!important;}
+html body main.as-sayfa .go-tus{padding-top:6px!important;padding-bottom:6px!important;}
+html body main.as-sayfa #anaTakvimBlok #htTakvimKutu{padding-top:8px!important;}
+html body main.as-sayfa .as-ay-cerceve-baslik{display:none!important;}
