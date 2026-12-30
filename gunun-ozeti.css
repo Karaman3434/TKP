@@ -1,4 +1,4 @@
-/* gunun-ozeti.css — TKP.30.12.26-14:25.1987
+/* gunun-ozeti.css — TKP.30.12.26-19:53.1993
    GÜNÜN ÖZETİ (30.12.2026, Abdullah onayı — "p9" ajanda taslağı): sade ajanda, kenardan kenara, küçük yazı,
    DİKKAT kırmızı etiket, öneriler mavi, müşteri adları noktalı altı çizili; uzun bas → küçük menü. */
 .go-sayfa{background:#fbfaf6;color:#1d2733;min-height:100vh;padding-bottom:64px}
@@ -49,3 +49,6 @@
 .go-km-liste small{margin-left:auto;font-size:10.5px;color:#6a7480;font-weight:700}
 .go-tarih-gizli{position:fixed;left:-9999px;top:0;opacity:0}
 .go-bildiri{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:300;background:#1d2733;color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px}
+/* 30.12.2026 (Abdullah onayı): alt satıra Kapat tuşu */
+.go-alt{gap:8px}
+.go-alt button.go-kapat{color:#6a7480;border-color:#9aa3ad}
