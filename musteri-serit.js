@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.28.12.26-20:53.1949
+  musteri-serit.js — TKP.30.12.26-11:14.1984
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -95,10 +95,14 @@ var MusteriSeridi = (function(){
     + ".ms-kart-ok{flex:none;display:block;width:20px;height:20px;color:#1b5fd1}";
     document.head.appendChild(st);
   }
+  var IKON_EKRAN = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='2.5' y='3.5' width='19' height='13' rx='2'/><path d='M8 21h8M12 16.5V21'/></svg>";
+  var IKON_VERI = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='12' cy='5.5' rx='8' ry='3'/><path d='M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6'/><path d='M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6'/></svg>";
   function kodlarHtml(programKod, eakKod){
     var p = [];
-    if(programKod) p.push("<span class='ms-kart-pk'>Program kodu <b>" + esc(programKod) + "</b></span>");
-    if(eakKod) p.push("<span class='ms-kart-ea'>Engomo Abas kodu <b>" + esc(eakKod) + "</b></span>");
+    // 30.12.2026 (Abdullah'ın paylaştığı görsel): beyaz üst bantta ikonlu kodlar — kırmızı ekran ikonu + "Program Kodu:"
+    // (kod kırmızı) | lacivert veri ikonu + "Engomo Abas Kodu:" (kod lacivert). Mail/WhatsApp'ta Program Kodu yine YOK.
+    if(programKod) p.push("<span class='ms-kart-pk'><span class='ms-kart-kik' aria-hidden='true'>" + IKON_EKRAN + "</span>Program Kodu: <b>" + esc(programKod) + "</b></span>");
+    if(eakKod) p.push("<span class='ms-kart-ea'><span class='ms-kart-kik' aria-hidden='true'>" + IKON_VERI + "</span>Engomo Abas Kodu: <b>" + esc(eakKod) + "</b></span>");
     return p.length ? "<div class='ms-kart-kodlar'>" + p.join("<i class='ms-kart-ay' aria-hidden='true'></i>") + "</div>" : "";
   }
   // ENGOMO-ABAS KODU — program şeritlerinde (03.12.2026, Abdullah isteği: "her yerde"): işlem kaydından/anlık görüntüden gelen müşteri
