@@ -50,6 +50,18 @@ var MaasHesaplamaData = (function(){
         {ust: 5300000,       oran: 0.35},
         {ust: Infinity,      oran: 0.40}
       ]
+    },
+    // 31.12.2026 (Abdullah onayı): 2027 değerleri — 337 Seri No'lu GV Genel Tebliği (RG 31.12.2026,
+    // yeniden değerleme %27,83; ücret gelirleri tarifesi) ve Asgari Ücret Tespit Komisyonu 22.12.2026 kararı.
+    2027: {
+      asgariUcretBrut: 42966.00, // 2027 brüt asgari ücret (net 36.521,10)
+      dilimler: [
+        {ust: 240000,        oran: 0.15},
+        {ust: 500000,        oran: 0.20},
+        {ust: 1900000,       oran: 0.27},
+        {ust: 6700000,       oran: 0.35},
+        {ust: Infinity,      oran: 0.40}
+      ]
     }
   };
   function parametreAl(yil){
