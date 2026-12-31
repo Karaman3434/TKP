@@ -105,3 +105,14 @@ test("OpenAI hata verirse özet yine oluşur", async () => {
   assert.ok(oz.yzHata.includes("500"));
   assert.ok(oz.maddeler.length > 0);
 });
+
+test("madde kimliği anahtardan gelir: sıra değişse de aynı kalır (31.12.2026)", () => {
+  const t = (a, b) => ({ anahtar: a, bolum: b, dikkat: false, musteriler: [], sablon: a, oneri: "" });
+  const bir = G.maddeleriOlustur([t("teklif:T-1", "teklif"), t("mail:S-2", "once"), t("dun:2026-12-30", "dun")], null);
+  const iki = G.maddeleriOlustur([t("dun:2026-12-30", "dun"), t("mail:S-2", "once"), t("yeni:X", "once"), t("teklif:T-1", "teklif")], null);
+  const kimlik = (l) => Object.fromEntries(l.map((m) => [m.anahtar, m.id]));
+  ["teklif:T-1", "mail:S-2", "dun:2026-12-30"].forEach((a) => assert.strictEqual(kimlik(bir)[a], kimlik(iki)[a]));
+  assert.ok(bir.every((m) => /^k[0-9a-z]+(_\d+)?$/.test(m.id)));
+  const cift = G.maddeleriOlustur([t("x", "once"), t("x", "once")], null);
+  assert.notStrictEqual(cift[0].id, cift[1].id);
+});

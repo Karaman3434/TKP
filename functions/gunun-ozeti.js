@@ -347,7 +347,7 @@ function maddeleriOlustur(tespitler, notlar){
     // yapay zekâ firma adını değiştirdiyse ya da boş döndüyse şablona düş
     if(!metin || x.musteriler.some((m) => m.ad && !metin.includes(m.ad) && !x.sablon.includes("…")) || (x.vurgu || []).some((v) => v && !metin.includes(v))) metin = null;
     return {
-      id: "m" + i, anahtar: x.anahtar, bolum: x.bolum, dikkat: !!x.dikkat,
+      id: "", anahtar: x.anahtar, bolum: x.bolum, dikkat: !!x.dikkat,
       metin: metin || x.sablon, oneri: metin ? temizMetin(n.oneri, 240) : x.oneri,
       musteriler: x.musteriler.filter((m) => m.ad).slice(0, 8), bkz: x.bkz || null, oncekiSayi: x.oncekiSayi || 0,
       vurgu: (x.vurgu || []).filter(Boolean).slice(0, 8), link: x.link || null,
@@ -355,8 +355,23 @@ function maddeleriOlustur(tespitler, notlar){
     };
   });
   maddeler.sort((a, b) => sira(a.bolum) - sira(b.bolum) || (b.dikkat - a.dikkat));
-  maddeler.forEach((m, i) => { m.id = "m" + i; });
+  // 31.12.2026 (Abdullah onayı): kimlik sıra numarasından değil maddenin anahtarından üretilir;
+  // özet yeniden hazırlanınca işaretler (okundu / yarına at …) başka maddeye kaymaz.
+  const kullanilan = {};
+  maddeler.forEach((m) => {
+    let id = maddeKimligi(m.anahtar);
+    if(kullanilan[id]){ kullanilan[id]++; id += "_" + kullanilan[id]; } else kullanilan[id] = 1;
+    m.id = id;
+  });
   return maddeler;
+}
+
+// Anahtardan kısa, veritabanı anahtarına uygun kimlik (FNV-1a 32 bit, 36 tabanı): "k" + harf/rakam
+function maddeKimligi(anahtar){
+  let h = 0x811c9dc5;
+  const s = String(anahtar || "");
+  for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return "k" + h.toString(36);
 }
 
 async function ozetHazirla(girdi, simdiMs, ai){
@@ -371,4 +386,4 @@ async function ozetHazirla(girdi, simdiMs, ai){
   };
 }
 
-module.exports = { tespitleriCikar, maddeleriOlustur, ozetHazirla, yapayZekaNotlari, gunAnahtari, anahtardanMs, kalanIsGunu, trTarih, BOLUMLER };
+module.exports = { tespitleriCikar, maddeleriOlustur, maddeKimligi, ozetHazirla, yapayZekaNotlari, gunAnahtari, anahtardanMs, kalanIsGunu, trTarih, BOLUMLER };

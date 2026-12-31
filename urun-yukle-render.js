@@ -1,4 +1,4 @@
-/* urun-yukle-render.js — TKP.30.12.26-10:54.1983 */
+/* urun-yukle-render.js — TKP.31.12.26-08:50.1994 */
 /*
   urun-yukle-render.js (21.09.2026)
   ==================================
@@ -86,7 +86,8 @@ function onayVeYukle(){
         "urunListeBilgi": {
           eski: lyTemiz(bilgi.yeni) || (mevcut ? "Önceki liste" : ""),
           yeni: yeniAd,
-          guncelleme: Date.now()
+          guncelleme: Date.now(),
+          kilit: Date.now()   // 31.12.2026: yeni liste yüklenince liste kilitlenir
         }
       };
       if(mevcut) guncelleme["urunlerOnceki"] = mevcut;
@@ -95,6 +96,7 @@ function onayVeYukle(){
       sonucGoster(true, secilenUrunler.length + " ürün başarıyla yüklendi." + (oncekiVar ? " Önceki liste “Eski Liste” olarak saklandı." : "") + " Müşterilere, işlem geçmişine ve ayarlara dokunulmadı.");
       document.getElementById("onizlemeKutu").hidden = true;
       bitir();
+      lkAcik = false;
       lyYukle();
     }).catch(function(err){
       sonucGoster(false, "Yükleme başarısız: " + (err && err.message ? err.message : "bilinmeyen hata"));
@@ -108,15 +110,59 @@ function onayVeYukle(){
 
 // ---- Liste etiketleri (30.12.2026) ----
 function lyTemiz(t){ return String(t == null ? "" : t).replace(/\s+/g, " ").trim().slice(0, 30); }
+// ---- Liste kilidi (31.12.2026, Abdullah onayı) ----
+// Yeni liste yüklenince liste kilitlenir. Kilitliyken ya da kayıtlı bir Eski Liste varken
+// yeni dosya seçmeden önce uyarı penceresi açılır: o anki Yeni Liste → Eski Liste olur,
+// o anki Eski Liste kalıcı olarak silinir. "Vazgeç" hiçbir şeyi değiştirmez.
+var lkDurum = { kilitli: false, eski: "", yeni: "", ts: 0 };
+var lkAcik = false;
+function lkTarih(ts){
+  var d = new Date(ts), p = function(n){ return String(n).padStart(2, "0"); };
+  return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function lkCiz(){
+  var kutu = document.getElementById("lkKutu"), btn = document.getElementById("btnDosyaSec");
+  if(lkDurum.kilitli && !lkAcik){
+    var ad = lkDurum.yeni ? "“" + lkDurum.yeni + "”" : "Şu anki liste";
+    document.getElementById("lkMetin").textContent = ad + (lkDurum.ts ? " " + lkTarih(lkDurum.ts) + " tarihinde yüklendi." : " yüklü.")
+      + " Yeni liste yüklemek için aşağıdaki tuşa basın; önce uyarı gösterilir.";
+    kutu.hidden = false;
+    btn.textContent = "🔓 Yeni Liste Yükle";
+  } else {
+    kutu.hidden = true;
+    btn.textContent = "📄 JSON Dosyası Seç";
+  }
+}
+function lkEsc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function lkUyari(devam){
+  if(document.getElementById("lkZemin")) return;
+  var yeni = lkDurum.yeni || "Şu anki liste", eski = lkDurum.eski || "Şu anki Eski Liste";
+  var o = document.createElement("div"); o.id = "lkZemin"; o.className = "lk-zemin";
+  o.innerHTML = "<div class='lk-pen' role='dialog' aria-modal='true' aria-label='Yeni ürün listesi'>"
+    + "<div class='lk-ik' aria-hidden='true'>⚠️</div><div class='lk-bas'>Yeni ürün listesi yüklenecek</div>"
+    + "<div class='lk-m'>Yeni bir liste yüklerseniz:<br>• <b>“" + lkEsc(yeni) + "”</b> → <b>Eski Liste</b> olur"
+    + (lkDurum.eskiVar ? "<br>• <b class='lk-sil'>“" + lkEsc(eski) + "” kalıcı olarak silinir</b> (eski fiyatlar kaybolur)" : "")
+    + "<br>• Müşterilere ve işlem geçmişine dokunulmaz</div>"
+    + "<button type='button' class='lk-vazgec'>Vazgeç</button>"
+    + "<button type='button' class='lk-devam'>Anladım, yeni liste yükle</button></div>";
+  o.querySelector(".lk-vazgec").onclick = function(){ o.remove(); };
+  o.querySelector(".lk-devam").onclick = function(){ o.remove(); lkAcik = true; lkCiz(); devam(); };
+  document.body.appendChild(o);
+}
+function dosyaSecTiklandi(){
+  var sec = function(){ document.getElementById("jsonFileInput").click(); };
+  if(lkDurum.kilitli && !lkAcik) lkUyari(sec); else sec();
+}
+
 function lyYukle(){
   var db = firebase.database();
-  db.ref("urunListeBilgi").once("value").then(function(s){
-    var b = s.val() || {};
+  Promise.all([db.ref("urunListeBilgi").once("value"), db.ref("urunlerOnceki").limitToFirst(1).once("value")]).then(function(r){
+    var b = r[0].val() || {}, eskiVar = r[1].exists();
     document.getElementById("lyEski").value = lyTemiz(b.eski);
     document.getElementById("lyYeni").value = lyTemiz(b.yeni);
-  }).catch(function(){});
-  db.ref("urunlerOnceki").limitToFirst(1).once("value").then(function(s){
-    document.getElementById("lyIlk").hidden = s.exists();
+    document.getElementById("lyIlk").hidden = eskiVar;
+    lkDurum = { kilitli: !!b.kilit || eskiVar, eskiVar: eskiVar, eski: lyTemiz(b.eski), yeni: lyTemiz(b.yeni), ts: Number(b.kilit) || 0 };
+    lkCiz();
   }).catch(function(){});
 }
 function lyKaydet(){
@@ -162,7 +208,7 @@ document.addEventListener("DOMContentLoaded", function(){
   tarihiGuncelle();
   var btnMenuEl = document.getElementById("btnMenu");
   if(btnMenuEl) btnMenuEl.onclick = function(){ window.location.href = "menu.html"; };
-  document.getElementById("btnDosyaSec").onclick = function(){ document.getElementById("jsonFileInput").click(); };
+  document.getElementById("btnDosyaSec").onclick = dosyaSecTiklandi;
   document.getElementById("jsonFileInput").onchange = function(e){ dosyaSecildi(e.target.files[0]); };
   document.getElementById("btnOnayYukle").onclick = onayVeYukle;
   document.getElementById("btnLyKaydet").onclick = lyKaydet;
