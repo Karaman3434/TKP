@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.01.01.27-22:28.2008
+  islem-liste.js — TKP.01.01.27-22:33.2009
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -263,7 +263,7 @@ var IslemListesi = (function(){
     "islem-tablosu.css?v=TKP.01.01.27-21:18.2002",
     "belge-onizleme-style-v2.css?v=TKP.01.01.27-21:18.2002CARI-REF-02",
     "belge-sayisal-hucre-ortak.css?v=TKP.13.12.26-10:23.1858",
-    "belge-urun-kart.css?v=TKP.01.01.27-22:28.2008",
+    "belge-urun-kart.css?v=TKP.01.01.27-22:33.2009",
     "islem-formu-ortak-style.css?v=TKP.01.01.27-21:18.2002",
     "onayli-panel-standardi.css?v=TKP.13.12.26-10:23.1858"
   ];
