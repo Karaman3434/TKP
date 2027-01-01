@@ -1,4 +1,4 @@
-/* gunun-ozeti.js — TKP.01.01.27-15:52.1999
+/* gunun-ozeti.js — TKP.01.01.27-16:00.2000
    GÜNÜN ÖZETİ sayfası (30.12.2026, Abdullah onayı — "p9" ajanda taslağı + uzun bas küçük menü).
    Veri: gunlukOzet/{YYYY-MM-DD} (sunucu her gün 08:00'de yazar — functions/gunun-ozeti.js; burada SALT OKUNUR).
    İşaretler: gunlukOzetIsaret/{YYYY-MM-DD}/{maddeId} = {d:"ok"|"yarin"|"ileri"|"temas"|"hat"|"sil", t?:"YYYY-MM-DD", z:ts}
@@ -64,12 +64,34 @@
     return bas + h + on + bkz + link;
   }
 
+  // 01.01.2027 (Abdullah): sağa/sola kaydırınca (ya da başlıktaki ‹ › ile) bir önceki / sonraki günün özeti; bugünden ileri gidilmez.
+  function gunKaydir(n){
+    var d = anahtarTarih(tarih); d.setDate(d.getDate() + n);
+    var y = gunAnahtari(d);
+    if(y > bugun) return;
+    location.replace("gunun-ozeti.html" + (y === bugun ? "" : "?tarih=" + y));
+  }
+  function kaydirmaKur(){
+    var x0 = null, y0 = 0;
+    document.addEventListener("touchstart", function(e){
+      if(e.touches.length !== 1 || el("goKm")){ x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, {passive: true});
+    document.addEventListener("touchend", function(e){
+      if(x0 === null) return;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if(Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;
+      gunKaydir(dx < 0 ? 1 : -1);
+    }, {passive: true});
+  }
   var goFiltre = null; // 01.01.2027: sayaç kutucuğu filtresi (dk / on / ok / bk)
   function ciz(){
     var bas = el("goBas"), ic = el("goIc");
-    bas.innerHTML = "<div class='t'>" + uzunTarih(tarih) + "</div><div class='g'>" + (tarih === bugun
+    bas.innerHTML = "<div class='t'><button type='button' class='go-gun-ok' data-gun='-1' aria-label='Önceki gün'>‹</button><span>" + uzunTarih(tarih) + "</span>"
+      + (tarih < bugun ? "<button type='button' class='go-gun-ok' data-gun='1' aria-label='Sonraki gün'>›</button>" : "") + "</div><div class='g'>" + (tarih === bugun
       ? "Günaydın Abdullah Bey, dünü inceledim. Altı çizili müşteriye dokunun: Temas sayfası açılır."
       : "Önceki gün özeti. Altı çizili müşteriye dokunun: Temas sayfası açılır.") + "</div>";
+    bas.querySelectorAll("[data-gun]").forEach(function(b){ b.onclick = function(){ gunKaydir(+b.getAttribute("data-gun")); }; });
     if(!ozet || !Array.isArray(ozet.maddeler)){
       ic.innerHTML = "<div class='go-bos'>" + (tarih === bugun
         ? "Bugünün özeti henüz hazırlanmadı. Özet her sabah 08:00'de kendiliğinden hazırlanır.<br><button type='button' id='goHazirla'>Şimdi hazırla</button>"
@@ -246,7 +268,7 @@
   function baslat(){
     if(!firebase.apps.length) firebase.initializeApp(ISTAKIP_FIREBASE_CONFIG);
     db = firebase.database();
-    ciz(); dokunmaKur(); altKur();
+    ciz(); dokunmaKur(); altKur(); kaydirmaKur();
     try{ sessionStorage.setItem("weiconv2_go_oto", bugun); }catch(e){}
     firebase.auth().onAuthStateChanged(function(u){
       if(!u) return;
