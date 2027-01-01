@@ -47,5 +47,5 @@ Görev sonunda adres bir CORS denemesiyle yoklanır; "kartOku yanıt veriyor" no
 | Yazılan | **yalnız** `gunlukOzet/{YYYY-MM-DD}` |
 | Yapay zekâya gitmeyen | telefon, e-posta, adres, imza, vergi bilgisi |
 
-**Yükleme:** GitHub › Actions › **"Günün Özeti yükle"** › Run workflow. Ek olarak hizmet hesabına
+**Yükleme:** 01.01.2027'den beri `gunun-ozeti.js`, `resmi-tatiller.js`, `index.js`, `package*.json` veya `.env` main'e alınınca **kendiliğinden** yüklenir (bugünün özeti de yeniden hazırlanır). Yedek: GitHub › Actions › **"Günün Özeti yükle"** › Run workflow. Ek olarak hizmet hesabına
 **Cloud Scheduler Admin** rolü gerekir (zamanlanmış görev için). `OPENAI_API_KEY` gizli değeri kartOku ile ortaktır.
