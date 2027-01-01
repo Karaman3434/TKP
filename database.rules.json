@@ -252,6 +252,10 @@
       ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
       ".write": false
     },
+    "rotaPlan": {
+      ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
+      ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()"
+    },
     "gunlukOzetIsaret": {
       ".read": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()",
       ".write": "auth != null && !root.child('kisitliKullanicilar').child(auth.uid).exists()"
