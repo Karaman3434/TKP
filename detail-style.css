@@ -1,4 +1,4 @@
-/* detail-style.css — TKP.01.01.27-21:18.2002 */
+/* detail-style.css — TKP.01.01.27-23:58.2010 */
 /* detail-style.css — eski uygulamanın "musteriKartModal" (İŞLEMLER)
    ekranıyla BİREBİR aynı: ortalı başlık şeridi, navy müşteri adı şeridi,
    tek satır özet, 4 büyük eylem kutucuğu, alt Sil/Kapat. */
@@ -831,3 +831,15 @@
 .ug-sepete-ekle svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 @media (max-width: 370px){ .ug-tur { flex-basis: 48px; font-size: 13px; } }
 @media (min-width: 700px){ .ug-tur { flex-basis: 64px; min-height: 70px; font-size: 17px; } .ug-tur small { font-size: 11px; } }
+
+/* ÜRÜN GEÇMİŞİ — KART TASARIMI (01.01.2027, Abdullah onayı): ürün, İşlem Önizleme'deki kartla aynı (belge-urun-kart.css). */
+.ug-kart.ug-kart--b { display:block; padding:0; border:0; background:transparent; border-radius:0; }
+.ug-kart--b .ugb-ust { display:flex; align-items:center; gap:6px; margin:0 2px 3px; font-size:11.5px; font-weight:800; color:#5a6676; flex-wrap:wrap; }
+.ug-kart--b .ug-cb { flex:0 0 auto; }
+.ug-kart--b .ugb-tur { border:0; color:#fff; border-radius:5px; padding:2px 7px; font:inherit; font-size:10.5px; font-weight:900; letter-spacing:.3px; cursor:pointer; }
+.ug-kart--b .ugb-son u { color:#7a2ca0; }
+.ug-kart--b .ugb-kodsuz { color:#c0392b; font-size:10.5px; }
+.ug-kart--b .belge-kart { margin:0; }
+.ug-kart--b.ug-kart--secili .belge-kart--urun-cerceveli .data-table-container { box-shadow:0 0 0 2.5px #13a84a; border-radius:12px; }
+.ug-kart--b.ug-kart--kodsuz .belge-kart { opacity:.75; }
+.ug-kart--b .ug-cb { width:28px; height:28px; flex-basis:28px; margin:0; } .ug-kart--b .ug-cb span { width:22px; height:22px; font-size:14px; border-radius:6px; }

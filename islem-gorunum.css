@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.01.01.27-22:11.2006
+/* islem-gorunum.css — TKP.01.01.27-23:58.2010
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -558,6 +558,8 @@ html body .ug-kart.ug-kart:has(> .ug-tur[style*="D9730B"]){--hkr:#d9730b;--hkb:#
 html body .ug-kart.ug-kart:has(> .ug-tur[style*="B51C70"]){--hkr:#b51c70;--hkb:#f9e0ee}
 html body .tm-kart.tm-kart{--hkh:34px}
 html body .ug-kart.ug-kart{--hkh:28px}
+/* 01.01.2027: Ürün Geçmişi artık ürün kartı tasarımında (detail-style.css .ug-kart--b) — şerit/bant uygulanmaz. */
+html body .ug-kart.ug-kart.ug-kart--b{border-left:0!important;background:transparent!important}
 html body .tm-kart.tm-kart:has(> .tm-tur[style*="6a1b9a"]){--hkr:#6a1b9a;--hkb:#f0e3f7}
 html body .tm-kart.tm-kart:has(> .tm-tur[style*="e8820c"]){--hkr:#e8820c;--hkb:#fdebd6}
 html body .tm-kart.tm-kart:has(> .tm-tur[style*="169a4c"]){--hkr:#169a4c;--hkb:#dcf3e3}

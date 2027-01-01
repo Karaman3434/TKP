@@ -1,5 +1,5 @@
 /*
-  bakiye-urunler-render.js — TKP.09.11.26-18:48.1530
+  bakiye-urunler-render.js — TKP.01.01.27-23:58.2010
   GÜNCELLEME (05.11.2026, Abdullah onayı): Ekran artık "Stok Bekleyen ve Bakiye
   Bekleyen" — çipler (Tümü / ⏳ Stok Bekleyen / 📦 Bakiye Bekleyen), sipariş
   seviyesinde "Stok Bekliyor" kayıtları (ReportsData.stokBekleyenSiparisler)
@@ -73,6 +73,16 @@ function ekSatirHTML(termin, ilerleme){
 // kalanı bakiyede) ayrımı SADECE bu satırda, ikon/renk/metin olarak
 // yapılır — veri modeline yeni alan eklenmez (21.10.2026, Abdullah'ın
 // isteğiyle). Her iki satır da KESİN 2 SATIR için nowrap+ellipsis.
+// ÜRÜN KARTI (01.01.2027, Abdullah onayı — "tüm tablolarda bu tasarım"): B.STK kaydının altında siparişin ürünleri,
+// B.BAK kaydının altında bakiyedeki ürün, İşlem Önizleme'deki kartla aynı (ADET · LİSTE · İSK · NET ≈ TL · TOPLAM).
+// B.BAK'ta ADET = bakiyedeki adet, zemin sarı (Önizleme'deki "BAKİYE ÜRÜN" gibi). PRİM bu listede gösterilmez.
+function buUrunKartiHTML(urunler, kur, zemin){
+  if(!urunler || !urunler.length || typeof HareketTablo === "undefined") return "";
+  var k = kur || (parseFloat(localStorage.getItem("weicon_kur")) || 0);
+  return "<div class='bu-urunler'><div class='belge-kart belge-kart--urun-cerceveli'>"
+    + HareketTablo.urunTablosuHtml(urunler, function(u){ return HareketTablo.kayitSatirDeger(u, u.adet, k); }, zemin || "", false, true, k || null, null, false)
+    + "</div></div>";
+}
 function bakiyeKartHTML(s){
   var tamamenYokMu = !((s.adet||0) > 0);
   var renk = tamamenYokMu ? "#c0392b" : "#b7601f";
@@ -88,6 +98,7 @@ function bakiyeKartHTML(s){
     + "</div>"
     + "<div class='bu-kart-satir2' style='color:" + renk + ";'>" + satir2 + "</div>"
     + ekSatirHTML(s.termin, s.bekleyenIlerleme)
+    + (s.urun ? buUrunKartiHTML([Object.assign({}, s.urun, {adet: s.bakiyeAdet||0})], s.kur, "hareket-satir--sari") : "")
     + "</div>"
     + "</div>";
 }
@@ -146,6 +157,7 @@ function stokKartHTML(s){
     + "</div>"
     + "<div class='bu-kart-satir2' style='color:#a9743b;'>" + satir2 + "</div>"
     + ekSatirHTML(s.termin, s.bekleyenIlerleme)
+    + buUrunKartiHTML(s.urunler, s.kur)
     + "</div>"
     + "</div>";
 }
