@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.30.12.26-15:51.1991 */
+/* home-anasayfa-style.css — TKP.01.01.27-15:18.1998 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -1113,3 +1113,54 @@ html body main.as-sayfa .as-bugun-k{padding-top:6px!important;padding-bottom:6px
 html body main.as-sayfa .go-tus{padding-top:6px!important;padding-bottom:6px!important;}
 html body main.as-sayfa #anaTakvimBlok #htTakvimKutu{padding-top:8px!important;}
 html body main.as-sayfa .as-ay-cerceve-baslik{display:none!important;}
+
+/* 01.01.2027 (Abdullah onayı): Ana Sayfa S22 ekranına (360×747) kaydırmadan tam sığar — kutu yok/kaldırma yok,
+   yalnız boşluk, yükseklik ve yazı boyu küçültüldü; 6 satırlı aylarda takvim kutucukları kendiliğinden alçalır. */
+html body main.as-sayfa{padding-bottom:6px!important;row-gap:4px!important}
+html body main.as-sayfa .tp-panel{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important}
+html body main.as-sayfa .tp-gun-sayi{font-size:30px!important;line-height:1!important}
+html body main.as-sayfa .tp-ayirac{height:34px!important}
+html body main.as-sayfa .go-tus{padding-top:3px!important;padding-bottom:3px!important;min-height:0!important}
+html body main.as-sayfa .go-tus-m{display:flex!important;align-items:baseline;gap:8px;flex-wrap:nowrap}
+html body main.as-sayfa .go-tus-m .t{font-size:15px!important;white-space:nowrap}
+html body main.as-sayfa .go-tus-m .a{font-size:11px!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body main.as-sayfa .go-tus-o{font-size:20px!important;line-height:1!important}
+html body main.as-sayfa .ht-ozet{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important}
+html body main.as-sayfa .ht-ozet-bugun,html body main.as-sayfa .ht-ozet-oge{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;height:auto!important}
+html body main.as-sayfa .as-bugun-k{padding-top:3px!important;padding-bottom:3px!important;gap:0!important;min-height:0!important}
+html body main.as-sayfa .as-bugun-et{font-size:10.5px!important}
+html body main.as-sayfa .as-bugun-tut{font-size:18px!important;line-height:1.1!important}
+html body main.as-sayfa .as-bugun-tut > span{font-size:18px!important}
+html body main.as-sayfa .as-hedef-kart{padding-top:3px!important;padding-bottom:4px!important}
+html body main.as-sayfa .as-hedef-deger-satir{margin-top:1px!important}
+html body main.as-sayfa .as-hedef-halka-blok{margin-top:0!important;margin-bottom:0!important}
+html body main.as-sayfa .as-hedef-halka-sarmal,html body main.as-sayfa .as-hedef-halka-yuzde,html body main.as-sayfa .as-hedef-halka{width:52px!important;height:52px!important}
+html body main.as-sayfa .as-hedef-halka-yuzde{font-size:13px!important}
+html body main.as-sayfa .as-hedef-halka-bilgi{gap:2px!important}
+html body main.as-sayfa .as-kart-satir .as-kart{padding-top:3px!important;padding-bottom:3px!important;min-height:0!important}
+html body main.as-sayfa .as-kart-deger{margin-top:1px!important;font-size:19px!important}
+html body main.as-sayfa .as-kart-ikon{width:22px!important;height:22px!important}
+html body main.as-sayfa .as-ay-cerceve > .as-hedef-blok{margin-bottom:4px!important}
+html body main.as-sayfa #anaTakvimBlok #htTakvimKutu{padding-top:5px!important;padding-bottom:4px!important;margin-top:0!important}
+html body main.as-sayfa .ht-ziyaret-serit{height:36px!important;margin-bottom:4px!important}
+html body main.as-sayfa .ht-gun-basliklari{margin-bottom:2px!important}
+html body main.as-sayfa .ht-gun-basliklari > span{height:16px!important;line-height:16px!important;font-size:10.5px!important;padding:0!important}
+html body main.as-sayfa .ht-grid{gap:2px!important}
+html body main.as-sayfa .ht-gun{height:27px!important;min-height:0!important;padding-top:6px!important;padding-bottom:0!important}
+html body main.as-sayfa .ht-gun-no{font-size:14px!important;line-height:1!important}
+html body main.as-sayfa .ht-yildiz{font-size:11px!important}
+html body main.as-sayfa .as-tak-btn{height:32px!important;min-height:0!important;font-size:15px!important}
+html body main.as-sayfa .as-tak-pop{margin-top:3px!important}
+html body main.as-sayfa .as-tak-satir{padding-top:4px!important;padding-bottom:4px!important;min-height:0!important}
+html body main.as-sayfa .as-tak-metin b{font-size:14px!important}
+html body main.as-sayfa .as-tak-metin small{font-size:11px!important;margin:0!important}
+html body main.as-sayfa .as-tak-ikon{font-size:18px!important}
+html body main.as-sayfa .as-tarih-satir .tp-panel#asTarihPanel{min-height:44px!important;height:44px!important}
+html body main.as-sayfa .go-tus#goTus .go-tus-m{flex-direction:row!important;align-items:baseline!important}
+html body main.as-sayfa .go-tus#goTus{padding-top:5px!important;padding-bottom:5px!important;margin-top:0!important;margin-bottom:0!important}
+html body main.as-sayfa .ht-ozet#htOzet{height:38px!important;padding:2px!important}
+html body main.as-sayfa .ht-ozet#htOzet > *{padding-top:2px!important;padding-bottom:2px!important}
+html body main.as-sayfa .ht-gun{height:26px!important}
+html body main.as-sayfa .as-tak-btn{height:30px!important}
+html body main.as-sayfa .as-hedef-halka-sarmal,html body main.as-sayfa .as-hedef-halka-yuzde,html body main.as-sayfa .as-hedef-halka{width:50px!important;height:50px!important}
+html body main.as-sayfa .ht-grid:has(> .ht-gun:nth-child(36)) > .ht-gun{height:21px!important;padding-top:3px!important}
