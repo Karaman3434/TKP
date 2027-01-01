@@ -1,4 +1,4 @@
-/* cari-blok-style.css — TKP.01.01.27-21:18.2002
+/* cari-blok-style.css — TKP.01.01.27-22:07.2005
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
@@ -172,3 +172,41 @@
 .cb-ks--fatura .cb-ks-et{color:#169146}
 .cb-ks--kargo .cb-ks-et{color:#c96d06}
 .cb-ks-ay{display:block;flex:none;width:1.5px;height:13px;background:#9aa6b6}
+
+/* =====================================================================================================
+   MÜŞTERİ BİLGİLERİ TEK KART — "D2" (01.01.2027, Abdullah onayı — "tüm işlem hareket tablolarına, tüm sayfalara,
+   Mail / WhatsApp PNG ve Cari Kart"): Vade/Fatura/Kargo + Fatura + Teslimat + Yetkili + Not arada boşluk olmadan TEK kartta.
+   Vade satırı açık sarı zeminde ortalı; her satırda solda koyu renk çizgi + renkli etiket sütunu, bilgi sağda.
+   Ortak bileşen (HareketTablo.cariKutulariHtml) → tek yer burası. Cari Kart penceresinin (.ckp-*) eşi: islem-gorunum.css sonu.
+   ===================================================================================================== */
+html body .cb-tek.cb-tek.cb-tek{background:#fff!important;border:1.5px solid #16488A!important;border-radius:14px!important;overflow:hidden!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important}
+html body .cb-tek.cb-tek.cb-tek > .cb-kosul--satir{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin:0!important;background:#fff6dc!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 6px!important;gap:3px 14px}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart{display:grid!important;grid-template-columns:96px minmax(0,1fr);margin:0!important;padding:0!important;border:0!important;border-left:6px solid var(--d2c)!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart--fatura{--d2c:#1257c7;--d2z:#e3edfb}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart--teslimat{--d2c:#c81e2a;--d2z:#fde3e5}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart--yetkili{--d2c:#15803d;--d2z:#dcf3e3}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart--not{--d2c:#d4a20a;--d2z:#fbf1cc}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart + .cb-kart.cb-kart.cb-kart.cb-kart{border-top:1.5px solid #cbd8ea!important}
+html body .cb-tek.cb-tek.cb-tek > .cb-kosul--satir + .cb-kart.cb-kart.cb-kart.cb-kart{border-top:1.5px solid #ecd9a0!important}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-bas.cb-bas{float:none;display:flex;align-items:center;gap:5px;width:auto!important;max-width:none!important;margin:0!important;padding:0 6px 0 9px!important;border-radius:0!important;background:var(--d2z)!important}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-bas .cb-bas-ad.cb-bas-ad{font-size:11px!important;color:var(--d2c)}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-bas .cb-bas-ik.cb-bas-ik{color:var(--d2c)}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart--not > .cb-bas :is(.cb-bas-ad.cb-bas-ad,.cb-bas-ik.cb-bas-ik){color:#7a5a00}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-bas .cb-bas-ek{display:none}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-bas::before{display:none!important}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-govde.cb-govde{display:block;padding:6px 12px 7px!important;min-width:0}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-govde.cb-govde:first-child{grid-column:1 / -1}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart:has(.gs-degistir-tus) > .cb-govde.cb-govde{padding-right:96px!important;min-height:36px;box-sizing:border-box}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-yk-ilet,html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-iletisim-parca{min-width:0;overflow-wrap:anywhere}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-iletisim-parca{white-space:normal}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart:has(.gs-degistir-tus) .cb-ilce-satir{white-space:normal}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .gs-secim-liste{grid-column:1 / -1;margin:0 8px 8px}
+@media (max-width:400px){
+html body .cb-tek.cb-tek.cb-tek > .cb-kosul--satir{gap:3px 8px}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart{grid-template-columns:86px minmax(0,1fr)}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-bas.cb-bas{padding:0 4px 0 7px!important}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-govde.cb-govde{padding-left:10px!important;padding-right:8px!important}
+}
+/* Ana Sayfa'dan açılan pencerede yazı tipi daha geniş: etiket sütunu biraz açılır ("TESLİMAT" kesilmesin). */
+html body:has(.as-sayfa) .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart{grid-template-columns:98px minmax(0,1fr)}
+html body:has(.as-sayfa) .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-bas .cb-bas-ad.cb-bas-ad{font-size:10.5px!important;letter-spacing:0}

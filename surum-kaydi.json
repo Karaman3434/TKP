@@ -3,20 +3,37 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.01.01.27-21:47.2004",
-    "timestamp": 1798829220000,
-    "dateTime": "01.01.2027 21:47",
-    "title": "Dar telefonda BUGÜN şeridi taşması düzeltildi",
-    "summary": "Ana Sayfa'da 400 px ve altı ekranlarda iki haneli işlem / sipariş / temas sayıları yan kutuya taşmıyor: BUGÜN kutusu biraz daraldı, şeritteki ikon ve yazılar az küçüldü. Daha geniş ekranlar aynı.",
+    "id": "TKP.01.01.27-22:07.2005",
+    "timestamp": 1798830420000,
+    "dateTime": "01.01.2027 22:07",
+    "title": "Müşteri bilgileri tek kart (D2) — tüm tablolar",
+    "summary": "Vade/Fatura/Kargo, Fatura, Teslimat, Yetkili ve Not panelleri arada boşluk olmadan tek kartta birleşti: vade satırı açık sarı ve ortalı, her satırda solda koyu renk çizgi ve renkli etiket, bilgi sağda. İşlem Önizleme, Gönder, Mail/WhatsApp PNG, Sepet ve İşlem Yap özet pencereleri ile Cari Kart aynı tasarımda. Seçim kutuları, Değiştir tuşu ve açma-kapama aynen çalışır.",
     "changedFiles": [
-      "home-anasayfa-style.css",
-      "45 HTML dosyası (yalnız sürüm damgası)"
+      "cari-blok-style.css",
+      "cari-kart-render.js",
+      "hareket-tablo.js",
+      "islem-gorunum.css",
+      "51 HTML dosyası (yalnız sürüm damgası)"
     ],
-    "version": "TKP.01.01.27-21:47.2004",
-    "date": "01.01.2027 21:47",
+    "version": "TKP.01.01.27-22:07.2005",
+    "date": "01.01.2027 22:07",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.01.01.27-22:07.2005",
+      "timestamp": 1798830420000,
+      "dateTime": "01.01.2027 22:07",
+      "title": "Müşteri bilgileri tek kart (D2) — tüm tablolar",
+      "summary": "Vade/Fatura/Kargo, Fatura, Teslimat, Yetkili ve Not panelleri arada boşluk olmadan tek kartta birleşti: vade satırı açık sarı ve ortalı, her satırda solda koyu renk çizgi ve renkli etiket, bilgi sağda. İşlem Önizleme, Gönder, Mail/WhatsApp PNG, Sepet ve İşlem Yap özet pencereleri ile Cari Kart aynı tasarımda. Seçim kutuları, Değiştir tuşu ve açma-kapama aynen çalışır.",
+      "changedFiles": [
+        "cari-blok-style.css",
+        "cari-kart-render.js",
+        "hareket-tablo.js",
+        "islem-gorunum.css",
+        "51 HTML dosyası (yalnız sürüm damgası)"
+      ]
+    },
     {
       "id": "TKP.01.01.27-21:47.2004",
       "timestamp": 1798829220000,

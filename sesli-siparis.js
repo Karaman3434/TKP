@@ -1,4 +1,4 @@
-/* sesli-siparis.js — TKP.28.12.26-20:47.1948 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.js — TKP.01.01.27-22:07.2005 (YENİ DOSYA, 13.12.2026)
   ============================================================
   SESLİ SİPARİŞ — CANLI (14.12.2026, Abdullah: "arama motoru gibi, söyledikçe eşleşsin; 1-2 harfte öneri;
   karışık söyleyeyim, gerekli yerleri tahmin etsin, doldursun").
@@ -843,7 +843,7 @@ var SesliSiparis = (function(){
     });
     if(typeof HareketTablo !== "undefined"){ tabloHazir = true; return; }
     tabloYukleniyor = true;
-    var sc = document.createElement("script"); sc.src = "hareket-tablo.js?v=TKP.28.12.26-20:47.1948";
+    var sc = document.createElement("script"); sc.src = "hareket-tablo.js?v=TKP.01.01.27-22:07.2005";
     sc.onload = function(){ tabloHazir = true; tabloYukleniyor = false; if(C && C.acik) canliCiz(); };
     sc.onerror = function(){ tabloYukleniyor = false; };
     document.head.appendChild(sc);

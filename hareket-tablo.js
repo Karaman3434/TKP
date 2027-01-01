@@ -1,5 +1,5 @@
 /*
-  hareket-tablo.js — TKP.28.12.26-20:47.1948
+  hareket-tablo.js — TKP.01.01.27-22:07.2005
   (önceki: TKP.28.12.26-20:47.1948)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
@@ -595,7 +595,7 @@ var HareketTablo = (function(){
     // 26.12.2026 (Abdullah — NET KURAL): fatura adresi seçilmediyse kutu HER YERDE basılmaz ("Girilmemiş" yok).
     var kartlar = (!faturaParcalar.length)
       ? (iletisim ? "<section class='cb-kart cb-kart--fatura'><div class='cb-govde'>" + iletisim + "</div></section>" : "")
-      : "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA ADRESİ", faturaAdr ? kopyaTusu() : "")
+      : "<section class='cb-kart cb-kart--fatura'>" + bas("fatura", "dosya", "FATURA<span class='cb-bas-ek'> ADRESİ</span>", faturaAdr ? kopyaTusu() : "")
       + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + faturaMetin + "</div>" + iletisim + "</div></section>";
     // 10.12.2026 (Abdullah onayı — "C" sade kutu): etiket "TESLİMAT ADRESİ"; stil cari-blok-style.css sonunda, kesik çerçeve teslimatKenariCiz().
     // TESLİMAT ADRESİ YOKSA NOT (10.12.2026, Abdullah onayı): müşterinin fatura adresi dışında teslimat adresi yoksa
@@ -603,7 +603,7 @@ var HareketTablo = (function(){
     var tesDolu = tesParcalar(teslimatAdr).length > 0;
     var faturaDolu = !!(faturaAdr && String(faturaAdr).trim());
     if(tesDolu){
-      kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT ADRESİ", kopyaTusu())
+      kartlar += "<section class='cb-kart cb-kart--teslimat'>" + bas("teslimat", "kargo", "TESLİMAT<span class='cb-bas-ek'> ADRESİ</span>", kopyaTusu())
         + "<div class='cb-govde'><div class='cb-adres' data-cb-adres='1'>" + teslimatMetni(String(teslimatAdr)) + "</div></div></section>";
     } else if(false && faturaDolu){
       // 24.12.2026 (Abdullah: "Teslimat adresi ve fatura adresi aynıdır" yalnız seçilirse yazılsın): teslimat seçilmediyse
