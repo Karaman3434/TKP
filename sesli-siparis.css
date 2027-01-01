@@ -1,4 +1,4 @@
-/* sesli-siparis.css — TKP.27.12.26-16:27.1920 (YENİ DOSYA, 13.12.2026)
+/* sesli-siparis.css — TKP.01.01.27-21:18.2002 (YENİ DOSYA, 13.12.2026)
    SESLİ SİPARİŞ (Abdullah onayı — 5 ekranlı tasarım): Ana Sayfa tuşu, Sepet mikrofonu ve alt panel.
    Renkler programın ortak paletinden: lacivert degrade, #1257c7 çerçeve, kırmızı #e0262b. */
 
@@ -229,13 +229,13 @@ button.ss-c-kart{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .ss-c-cip{ border:1.5px solid #9cc3f5; background:#eef6ff; color:#0d2a55; border-radius:20px; padding:5px 10px; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .ss-c-cip--on{ background:#1257c7; border-color:#1257c7; color:#fff; }
 .ss-c-tip{ display:flex; gap:5px; margin:0 12px; }
-.ss-c-tip .ss-c-cip{ flex:1; min-width:0; text-align:center; padding:8px 2px; font-size:12.5px; border-radius:12px; }
+.ss-c-tip .ss-c-cip{ flex:1; min-width:0; text-align:center; font-size:12.5px; border-radius:12px; }
 .ss-c-isk{ flex:none; border:2px solid #ff9800; background:#fff8ec; border-radius:12px; padding:6px 8px; font-family:inherit; font-weight:900; font-size:12.5px; color:#9a5a00; cursor:pointer; white-space:nowrap; }
 .ss-c-f{ margin-left:auto; flex:none; text-align:right; font-weight:900; font-size:15px; white-space:nowrap; color:#0d2a55; }
 .ss-c-f small{ display:block; font-size:9.5px; color:#55657e; }
 .ss-c-yok{ margin:0 12px 6px; padding:10px; border:1.5px dashed #9cc3f5; border-radius:12px; background:#f7f9fc; font-size:13px; font-weight:700; color:#55657e; line-height:1.4; }
-.ss-c-ur{ margin:0 12px 8px; border:2.5px solid #16a34a; background:#f3fbf5; border-radius:14px; padding:8px 10px; }
-.ss-c-ur--t{ border-color:#ff9800; background:#fff8ec; }
+.ss-c-ur{ border:2.5px solid #16a34a; border-radius:14px; }
+.ss-c-ur--t{ border-color:#ff9800; }
 .ss-c-duy{ display:flex; gap:6px; align-items:center; font-size:11.5px; font-weight:800; color:#55657e; }
 .ss-c-duy > span:first-child{ min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .ss-c-ad{ font-size:16px; font-weight:900; margin:3px 0 1px; line-height:1.2; color:#0d2a55; }

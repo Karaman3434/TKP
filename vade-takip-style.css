@@ -1,4 +1,4 @@
-/* vade-takip-style.css — TKP.12.12.26-21:03.1853
+/* vade-takip-style.css — TKP.01.01.27-21:18.2002
    Fatura·Vade·Ödeme Takip satırları (Vade Takip ekranı + Müşteri Kartı'nda
    ortak kullanılır). Satır İKİ satırdır: üstte müşteri+rozet, altta belge
    kodu+tutar — ayrı bir "ödendi" butonu/satırı yok, rozet dokunulabilir. */
@@ -35,7 +35,6 @@
 .vt-tutar { font-size: 12px; color: #062d58; font-weight: 600; flex-shrink: 0; }
 
 /* Ödenmiş satır hafif soluk görünür */
-.vt-rozet--odendi { }
 .vt-satir:has(.vt-rozet--odendi) { opacity: .72; }
 
 /* Müşteri Kartı üstündeki "vadesi geçmiş toplam bakiye" uyarı kutusu */
@@ -93,11 +92,10 @@
 #vtListe .vt-a-baslik-top { font-size:15px; font-weight:900; }
 #vtListe .vt-grup--m { border:none; border-radius:0; overflow:visible; display:flex; flex-direction:column; gap:8px; margin-bottom:0; }
 #vtListe .vt-a-kart {
-  display:flex; align-items:stretch; gap:10px; padding:8px;
-  background:#fff; border:1.5px solid #e3e8ef !important; border-radius:12px;
-  box-shadow:0 1px 3px rgba(15,40,80,.06);
+  display:flex; align-items:stretch; gap:10px;
+  background:#fff;
 }
-#vtListe .vt-a-kart.vt-musteri--acik { background:#f3f5f9; border-color:#8fb3ec !important; border-radius:12px 12px 0 0; }
+#vtListe .vt-a-kart.vt-musteri--acik { background:#f3f5f9; }
 #vtListe .vt-a-durum {
   flex:0 0 74px; border-radius:12px; color:#fff;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; text-align:center; padding:6px 2px;
@@ -106,19 +104,18 @@
 #vtListe .vt-a-durum small { font-size:9.5px; font-weight:900; letter-spacing:.3px; line-height:1.1; }
 #vtListe .vt-a-govde { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:5px; }
 #vtListe .vt-a-ad { display:flex; align-items:baseline; gap:6px; min-width:0; }
-#vtListe .vt-a-firma { font-size:15.5px; font-weight:800; color:#0f1b2d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:0 1 auto; }
-#vtListe .vt-a-firma i { font-style:normal; color:#c81e2a; font-weight:900; }
-#vtListe .vt-a-konum { font-size:12px; font-weight:600; color:#7a8699; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1 1 0; }
+#vtListe .vt-a-firma { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:0 1 auto; }
+#vtListe .vt-a-firma i { font-style:normal; }
+#vtListe .vt-a-konum { font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1 1 0; }
 #vtListe .vt-a-kutular { display:grid; grid-template-columns:1.35fr 1.15fr .6fr; gap:6px; }
-#vtListe .vt-a-kv { border:1.5px solid #e3e8ef; border-radius:8px; padding:3px 4px; text-align:center; min-width:0; }
-#vtListe .vt-a-kv span { display:block; font-size:9.5px; font-weight:900; letter-spacing:.3px; white-space:nowrap; overflow:hidden; }
+#vtListe .vt-a-kv { text-align:center; min-width:0; }
+#vtListe .vt-a-kv span { display:block; white-space:nowrap; overflow:hidden; }
 #vtListe .vt-a-kv b { display:block; font-size:14.5px; font-weight:900; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #vtListe .vt-a-kv--eur { color:#1257c7; }
 #vtListe .vt-a-kv--tl { color:#c81e2a; }
 #vtListe .vt-a-kv--fat { color:#334155; }
 #vtListe .vt-a-alt { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-#vtListe .vt-a-hap { font-size:11px; font-weight:900; color:#087b4a; background:#eafaf0; border-radius:999px; padding:2px 9px; white-space:nowrap; }
-#vtListe .vt-a-hap--yok { color:#8a96a3; background:#e3e8ef; }
+#vtListe .vt-a-hap { font-size:11px; border-radius:999px; white-space:nowrap; }
 #vtListe .vt-a-not { font-size:12px; color:#334155; line-height:1.3; overflow-wrap:anywhere; }
 #vtListe .vt-acilan { margin-top:-8px; border:1.5px solid #8fb3ec; border-top:none; border-radius:0 0 12px 12px; }
 @media (max-width:380px){

@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.01.01.27-15:18.1998 */
+/* home-anasayfa-style.css — TKP.01.01.27-21:18.2002 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -166,32 +166,14 @@
   gap: 6px;
   color: #fff;
 }
-.as-tarih-gun-sayi {
-  font-size: 40px; /* 09.11.2026 (mockup A): 31 → 40 */ /* eski gün-adı yazısından (23px) %20 büyük büyük rakam */
-  font-weight: 900;
-  color: #fff;
-  line-height: 1;
+.as-tarih-gun-sayi { /* 09.11.2026 (mockup A): 31 → 40 */ /* eski gün-adı yazısından (23px) %20 büyük büyük rakam */
   flex-shrink: 0;
-}
-.as-tarih-metin-yeni { line-height: 1.15; text-align: left; min-width: 0; }
-.as-tarih-gun-yeni {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: .2px;
-  white-space: nowrap;
 }
 .as-tarih-ayirac {
   border-top: 1px solid rgba(255,255,255,.55);
   margin: 2px 0;
   width: 100%;
-}
-.as-tarih-ayyil {
-  font-size: 18px; /* 09.11.2026 (mockup A): belirgin ay etiketi */
-  font-weight: 900;
-  color: #fff;
-  white-space: nowrap;
-}
+} /* 09.11.2026 (mockup A): belirgin ay etiketi */
 @media (max-width: 400px) {
   .as-tarih-panel { gap: 4px; padding: 8px 2px; }
   .as-tarih-gun-sayi { font-size: 31px; }
@@ -223,14 +205,14 @@
 @media (max-width: 400px) { .as-isgunu-deger { font-size: 31px; } } /* tarih rakamıyla aynı boy */
 
 /* TARİH + İŞ GÜNÜ SATIRI (09.11.2026, Abdullah onayı — mockup): iki panel AYNI boyda yan yana (1fr 1fr). */
-.as-tarih-satir { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm; margin: 0 0 1mm; box-sizing: border-box; }
+.as-tarih-satir { box-sizing: border-box; }
 .as-tarih-satir .as-tarih-panel,
 .as-tarih-satir .as-isgunu-panel { min-height: 51px; width: auto; padding-top: 5px; padding-bottom: 5px; } /* 10.11.2026 (Abdullah): paneller dikeyde %10 kısaldı (57→51px) */
 
 /* .as-kur-panel / .as-kur-etiket / .as-kur-deger KALDIRILDI (09.11.2026, Abdullah onayı): yerine kur-panel.js sabit döviz paneli (.dv-sabit). */
 
 /* ---------- Hedef kartı (koyu lacivert) ---------- */
-.as-hedef-blok { padding: 0; box-sizing: border-box; } /* 05.11.2026: boşluklar -1mm; 09.11.2026: altı 10px (Bugün satış/prim kutuları artık kartın ÜSTÜNDE, alttaki boşluk eskisi gibi kalsın) */
+.as-hedef-blok { box-sizing: border-box; } /* 05.11.2026: boşluklar -1mm; 09.11.2026: altı 10px (Bugün satış/prim kutuları artık kartın ÜSTÜNDE, alttaki boşluk eskisi gibi kalsın) */
 .as-hedef-kart {
   background: #0c2f66;
   border-radius: 18px;
@@ -292,7 +274,6 @@
 .as-kart-satir {
   display: flex;
   gap: 1mm;
-  padding: 0 0 1mm;
   box-sizing: border-box;
 }
 .as-kart {
@@ -406,7 +387,7 @@ body.as-drawer-kilit { overflow: hidden; }
   pointer-events: none;
 }
 .as-drawer-ustbar > * { position: relative; z-index: 1; }
-.as-drawer-logo { color: #ffffff; font-size: 18px; font-weight: 900; letter-spacing: .5px; }
+.as-drawer-logo { color: #ffffff; letter-spacing: .5px; }
 .as-drawer-kapat {
   background: none;
   border: none;
@@ -439,8 +420,8 @@ body.as-drawer-kilit { overflow: hidden; }
   flex-shrink: 0;
 }
 .as-drawer-isim-blok { flex: 1; min-width: 0; }
-.as-drawer-isim { color: #ffffff; font-size: 12px; font-weight: 800; }
-.as-drawer-eposta { color: #9db9dc; font-size: 9.5px; margin-top: 1px; word-break: break-all; }
+.as-drawer-isim { color: #ffffff; }
+.as-drawer-eposta { color: #9db9dc; margin-top: 1px; word-break: break-all; }
 .as-drawer-ok { color: #9db9dc; font-size: 15px; flex-shrink: 0; }
 
 /* KULLANICI ADI — drawer "Hesabım" satırı (03.10.2026, Abdullah'ın isteğiyle) */
@@ -475,7 +456,7 @@ body.as-drawer-kilit { overflow: hidden; }
   gap: 10px;
   text-decoration: none;
 }
-.as-drawer-anasayfa span.as-drawer-etiket { color: #ffffff; font-size: 15px; font-weight: 800; flex: 1; }  /* 08.11.2026: 12.5px → +%20 (Abdullah) */
+.as-drawer-anasayfa span.as-drawer-etiket { color: #ffffff; flex: 1; }  /* 08.11.2026: 12.5px → +%20 (Abdullah) */
 .as-drawer-anasayfa .as-drawer-ok { color: #ffffff; }
 
 .as-drawer-liste {
@@ -514,8 +495,6 @@ body.as-drawer-kilit { overflow: hidden; }
   border-radius: 999px;
   background: var(--renk-kirmizi);
   color: #ffffff;
-  font-size: 11px;
-  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -591,9 +570,7 @@ body.as-drawer-kilit { overflow: hidden; }
   color: #ffffff;
   border-radius: 12px;
   margin: 6px 12px 14px;
-  padding: 12px 14px;
-  font-size: 15px;   /* 08.11.2026: +%20 (12.5px idi) */
-  font-weight: 800;
+  padding: 12px 14px;   /* 08.11.2026: +%20 (12.5px idi) */
   cursor: pointer;
 }
 
@@ -605,7 +582,6 @@ body.as-drawer-kilit { overflow: hidden; }
 .as-hedef-ust-satir--orta { justify-content: center; }
 .as-hedef-satis-satir { margin-top: 2px; gap: 10px; }
 .as-satis-tut {
-  font-size: clamp(22px, calc((100vw - 64px) / 12), 40px);
   font-weight: 800; line-height: 1; white-space: nowrap;
 }
 .as-satis-tut small { font-size: .5em; font-weight: 700; margin-left: .3em; letter-spacing: .5px; }
@@ -665,7 +641,7 @@ body.as-drawer-kilit { overflow: hidden; }
   width: 100%; height: 46px; box-sizing: border-box;
   display: flex; align-items: center; justify-content: center; gap: 10px;
   background: #d9730b; color: #fff; border: 1.5px solid #b45a00; border-radius: 14px;
-  font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+  font-family: inherit; font-size: 17px; font-weight: 800;
 }
 .as-tak-rozet {
   background: var(--renk-kirmizi); border: 2px solid #fff; border-radius: 999px;
@@ -673,10 +649,8 @@ body.as-drawer-kilit { overflow: hidden; }
   font-size: 14px; font-weight: 800; text-align: center; line-height: 1.3;
 }
 .as-tak-rozet[hidden] { display: none; }
-.as-tak-pop {
-  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 50;
+.as-tak-pop { left: 0; right: 0; top: calc(100% + 4px);
   background: #fff; border: 1.5px solid #b45a00; border-radius: 14px; overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0,0,0,.22);
 }
 .as-tak-pop[hidden] { display: none; }
 .as-tak-pop--yukari { top: auto; bottom: calc(100% + 4px); }
@@ -699,8 +673,7 @@ body.as-drawer-kilit { overflow: hidden; }
 
 
 /* 13.11.2026 — Tek satırlı tarih paneli; iş günü sayacı özet şeridinde. */
-.as-tarih-satir { grid-template-columns:minmax(0,1fr)!important; }
-.as-tarih-satir .as-tarih-panel { width:100%;min-height:58px;padding-top:7px;padding-bottom:7px; }
+.as-tarih-satir .as-tarih-panel {padding-top:7px;padding-bottom:7px; }
 
 
 /* 13.11.2026 — Onaylı mobil ana sayfa referans görseli.
@@ -831,7 +804,6 @@ body:has(.as-sayfa) .app-ust-sabit .ub-btn--kapat {
 .as-sayfa #dovizSabitPanel .dv-kur { color:var(--as-kurumsal-lacivert) !important; }
 
 .as-sayfa .as-tarih-panel {
-  background:var(--as-kurumsal-mavi) !important;
   border:1px solid #0a56a8 !important;
   box-shadow:0 2px 5px rgba(18,59,112,.12) !important;
 }
@@ -840,14 +812,11 @@ body:has(.as-sayfa) .app-ust-sabit .ub-btn--kapat {
   box-shadow:none !important;
 }
 .as-sayfa .as-hedef-kart {
-  background:var(--as-kurumsal-lacivert) !important;
   border:1px solid #062d58 !important;
   box-shadow:0 3px 8px rgba(18,59,112,.12) !important;
 }
 .as-sayfa .as-hedef-tutar,
 .as-sayfa .as-hedef-birim { color:#fff !important; opacity:1 !important; }
-.as-sayfa .as-satis-tut--tl { color:#8cc9ee !important; }
-.as-sayfa .as-satis-tut--eur { color:#fff !important; }
 .as-sayfa .as-hedef-bar-track { background:rgba(255,255,255,.22) !important; }
 .as-sayfa .as-hedef-bar-dolu { background:var(--as-kurumsal-yesil) !important; }
 .as-sayfa .as-hedef-daire {
@@ -855,18 +824,12 @@ body:has(.as-sayfa) .app-ust-sabit .ub-btn--kapat {
   color:#fff !important;
   border:2px solid #fff !important;
 }
-.as-sayfa .as-hedef-rozet {
-  background:rgba(255,255,255,.13) !important;
-  color:#fff !important;
-}
 .as-sayfa .as-kart {
   border:1px solid rgba(18,59,112,.12) !important;
   box-shadow:0 2px 5px rgba(18,59,112,.08) !important;
 }
-.as-sayfa .as-kart--satis { background:var(--as-kurumsal-mavi) !important; }
 .as-sayfa .as-kart--satis .as-kart-etiket,
 .as-sayfa .as-kart--satis .as-kart-deger { color:#fff !important; }
-.as-sayfa .as-kart--prim { background:var(--as-kurumsal-yesil) !important; }
 .as-sayfa .as-kart--prim .as-kart-etiket,
 .as-sayfa .as-kart--prim .as-kart-deger { color:#fff !important; }
 
@@ -1065,7 +1028,6 @@ html body main.as-sayfa .ht-kalan-serit{height:34px!important;min-height:0!impor
 /* 08.12.2026 (Abdullah onayı — mockup): Tarih + kur paneli dikeyde +%20 (48 → 58 px) ve
    GÜNÜN TARİHİ büyüdü. Döviz kurları (EUR/USD kutuları) aynı boyutta kaldı.
    Yalnız Ana Sayfa (#asTarihPanel); Ürün Bul / Hesapla'daki aynı panel değişmedi. */
-html body main.as-sayfa .as-tarih-satir .tp-panel#asTarihPanel{min-height:58px!important;}
 #asTarihPanel{padding:5px 11px; gap:9px;}
 #asTarihPanel .tp-gun-sayi{font-size:45px;}
 #asTarihPanel .tp-metin{gap:3px;}
@@ -1083,13 +1045,13 @@ html body main.as-sayfa .as-tarih-satir .tp-panel#asTarihPanel{min-height:58px!i
 
 /* 08.12.2026 (Abdullah onayı): Ana sayfa panelleri arası dikey boşluklar eşit — 8px. */
 html body:has(.as-sayfa) .app-ust-sabit .ub-bar{padding-bottom:8px!important;}
-html body main.as-sayfa{display:flex!important;flex-direction:column!important;row-gap:8px!important;padding-top:0!important;}
+html body main.as-sayfa{display:flex!important;flex-direction:column!important;padding-top:0!important;}
 html body main.as-sayfa > *{margin-top:0!important;margin-bottom:0!important;}
 html body main.as-sayfa > #anaTakvimBlok{padding-bottom:0!important;}
 html body main.as-sayfa > #asTakipBlok{padding-top:0!important;}
 html body main.as-sayfa > #asTarihSatir.as-tarih-satir{margin:0!important;}
 /* Takvim: ay başlığı kutunun üst kenarından 11px taşar; görünen üst kenar da 8px'e oturur */
-html body main.as-sayfa #anaTakvimBlok #htTakvimKutu{margin-top:11px!important;margin-bottom:0!important;}
+html body main.as-sayfa #anaTakvimBlok #htTakvimKutu{margin-bottom:0!important;}
 
 /* 29.12.2026 (Abdullah: "geri tuşu standart geri tuşumuz olacak"): Müşteri İşlemleri / İşlem Yap penceresi açıkken
    Ana Sayfa'da standart Geri tuşu Menü'nün yanında görünür (musteri-pencere.js html.mp-ana-geri sınıfını koyar).
@@ -1101,17 +1063,8 @@ html.mp-ana-geri body:has(.as-sayfa) .app-ust-sabit .ub-grup > .ub-tus-kutu:has(
 /* 30.12.2026 (Abdullah onayı): Ana Sayfa dikey boşluklar daraltıldı (S22 tek ekran); kutular arası 8→4 px,
    Toplam satış üst/alt boşluk 4 px, "Bu ayın özeti" etiketi kaldırıldı (yazı panel içinde "Bu ayın toplam satışı"),
    kutu içi üst/alt boşluklar azaltıldı. Yazı boyutları/renkler aynı. */
-html body main.as-sayfa{row-gap:4px!important;}
 html body main.as-sayfa > #asAyCerceve.as-ay-cerceve{margin:0!important;}
-html body main.as-sayfa .as-ay-cerceve > .as-hedef-blok{margin-bottom:4px!important;}
-html body main.as-sayfa #anaTakvimBlok #htTakvimKutu{margin-top:4px!important;}
 html body main.as-sayfa .as-ay-cerceve-baslik{padding-bottom:3px!important;}
-html body main.as-sayfa .as-hedef-kart{padding-top:6px!important;padding-bottom:6px!important;}
-html body main.as-sayfa .as-hedef-halka-blok{margin-top:4px!important;margin-bottom:2px!important;}
-html body main.as-sayfa .as-kart-satir .as-kart{padding-top:5px!important;padding-bottom:5px!important;}
-html body main.as-sayfa .as-bugun-k{padding-top:6px!important;padding-bottom:6px!important;}
-html body main.as-sayfa .go-tus{padding-top:6px!important;padding-bottom:6px!important;}
-html body main.as-sayfa #anaTakvimBlok #htTakvimKutu{padding-top:8px!important;}
 html body main.as-sayfa .as-ay-cerceve-baslik{display:none!important;}
 
 /* 01.01.2027 (Abdullah onayı): Ana Sayfa S22 ekranına (360×747) kaydırmadan tam sığar — kutu yok/kaldırma yok,
@@ -1134,7 +1087,6 @@ html body main.as-sayfa .as-bugun-tut > span{font-size:18px!important}
 html body main.as-sayfa .as-hedef-kart{padding-top:3px!important;padding-bottom:4px!important}
 html body main.as-sayfa .as-hedef-deger-satir{margin-top:1px!important}
 html body main.as-sayfa .as-hedef-halka-blok{margin-top:0!important;margin-bottom:0!important}
-html body main.as-sayfa .as-hedef-halka-sarmal,html body main.as-sayfa .as-hedef-halka-yuzde,html body main.as-sayfa .as-hedef-halka{width:52px!important;height:52px!important}
 html body main.as-sayfa .as-hedef-halka-yuzde{font-size:13px!important}
 html body main.as-sayfa .as-hedef-halka-bilgi{gap:2px!important}
 html body main.as-sayfa .as-kart-satir .as-kart{padding-top:3px!important;padding-bottom:3px!important;min-height:0!important}
@@ -1146,10 +1098,10 @@ html body main.as-sayfa .ht-ziyaret-serit{height:36px!important;margin-bottom:4p
 html body main.as-sayfa .ht-gun-basliklari{margin-bottom:2px!important}
 html body main.as-sayfa .ht-gun-basliklari > span{height:16px!important;line-height:16px!important;font-size:10.5px!important;padding:0!important}
 html body main.as-sayfa .ht-grid{gap:2px!important}
-html body main.as-sayfa .ht-gun{height:27px!important;min-height:0!important;padding-top:6px!important;padding-bottom:0!important}
+html body main.as-sayfa .ht-gun{min-height:0!important;padding-top:6px!important;padding-bottom:0!important}
 html body main.as-sayfa .ht-gun-no{font-size:14px!important;line-height:1!important}
 html body main.as-sayfa .ht-yildiz{font-size:11px!important}
-html body main.as-sayfa .as-tak-btn{height:32px!important;min-height:0!important;font-size:15px!important}
+html body main.as-sayfa .as-tak-btn{min-height:0!important;font-size:15px!important}
 html body main.as-sayfa .as-tak-pop{margin-top:3px!important}
 html body main.as-sayfa .as-tak-satir{padding-top:4px!important;padding-bottom:4px!important;min-height:0!important}
 html body main.as-sayfa .as-tak-metin b{font-size:14px!important}

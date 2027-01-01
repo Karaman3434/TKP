@@ -1,5 +1,5 @@
 /*
-  arama-stili.css — TKP.12.12.26-21:03.1853
+  arama-stili.css — TKP.01.01.27-21:18.2002
   =========================================
   TÜM ARAMA KUTULARI VE FİLTRELER İÇİN TEK, ORTAK GÖRÜNÜM (08.11.2026,
   Abdullah onayı — mockup üzerinden: "Tüm programdaki arama motoru ve
@@ -78,7 +78,7 @@
 }
 
 /* Takvim defterindeki "Firma ara": sarmalayıcı oval, içindeki input saydam kalır */
-.ht-yaz--ara{ height:36px !important; padding:0 14px !important; }
+.ht-yaz--ara{ padding:0 14px !important; }
 .ht-yaz--ara input{ background:transparent !important; border:0 !important; color:var(--ak-yazi) !important; }
 
 /* ---- FİLTRE DÜĞMELERİ (Tarih, filtre ikonu) ---- */

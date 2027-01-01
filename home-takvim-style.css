@@ -1,11 +1,10 @@
-/* home-takvim-style.css — TKP.01.01.27-16:35.2001
+/* home-takvim-style.css — TKP.01.01.27-21:18.2002
    ANA SAYFA TAKVİMİ (05.11.2026, Abdullah onayı — mockup onaylandı).
    Ürün görselinin yerine geçen aylık takvim + gün temas paneli (yukarı açılır)
    + not defteri penceresi. Tüm sınıflar "ht-" önekli.
    NOT: gradient KULLANILMAZ (home-style.css kuralı) — defter çizgileri SVG arka plan. */
 
-.ht-blok { padding: 0 0 1mm; box-sizing: border-box; }
-.ht-kapsayici { position: relative; }
+.ht-blok { box-sizing: border-box; }
 
 .ht-ay-btn {
   width: 100%;
@@ -15,56 +14,33 @@
   padding: 10px 8px; font-size: 14px; font-weight: 800; cursor: pointer;
   margin-bottom: 6px;
 }
-.ht-ozet {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin: 0 0 1mm; padding: 7px 14px; /* 10.11.2026: dikeyde %10 */
-  background: #fff; border: 1.5px solid #a9c6e4; border-radius: 12px;
-  font-weight: 700; font-size: 15px;
-}
-.ht-ozet[hidden] { display: none; }  /* 09.11.2026: özet şeridi artık home.html'de, izinsiz kullanıcıda gizli */
+.ht-ozet { justify-content: space-between; /* 10.11.2026: dikeyde %10 */
+}  /* 09.11.2026: özet şeridi artık home.html'de, izinsiz kullanıcıda gizli */
 .ht-ozet b { color: #062d58; }
 .ht-ozet-oge { white-space: nowrap; }
 /* "Bugün" etiketi dokunulabilir hap (08.11.2026): bugünün Not + Ajanda penceresini açar. */
-.ht-ozet .ht-ozet-bugun { background: #e3edfb; border: 1.5px solid #073b70; border-radius: 999px; padding: 3px 13px; cursor: pointer; }
-.ht-ozet-oge i { font-style: normal; font-size: 17px; margin-right: 4px; vertical-align: -2px; }
-.ht-ozet-oge--islem { color: var(--renk-mavi,#1257c7); }
-.ht-ozet-oge--siparis { color: #b5760f; }
-.ht-ozet-oge--temas { color: #15803d; } /* beyaz zeminde okunsun diye koyu yeşil (standart yeşil açık kalıyor) */
+.ht-ozet .ht-ozet-bugun { border-radius: 999px; cursor: pointer; }
+.ht-ozet-oge i { margin-right: 4px; } /* beyaz zeminde okunsun diye koyu yeşil (standart yeşil açık kalıyor) */
 @media (max-width: 400px) {
   .ht-ozet { padding: 7px 8px; gap: 4px; font-size: 13.5px; }
   .ht-ozet .ht-ozet-bugun { padding: 3px 9px; }
   .ht-ozet-oge i { font-size: 15px; margin-right: 2px; }
 }
-.ht-takvim-kutu {
-  background: var(--tk-zemin, #e3e8ef); border: 2px solid #062d58; border-radius: 12px; /* 10.11.2026 (Abdullah): koyu ama daha açık gri zemin + çerçeve çizgisi */
-  padding: 7px 10px; margin-bottom: 0; /* 10.11.2026 (Abdullah): takvim dikeyde %10 kısaldı */
+.ht-takvim-kutu { /* 10.11.2026 (Abdullah): koyu ama daha açık gri zemin + çerçeve çizgisi */ margin-bottom: 0; /* 10.11.2026 (Abdullah): takvim dikeyde %10 kısaldı */
   touch-action: pan-y; /* 09.11.2026: yatay kaydırma ay değiştirir */
 }
-.ht-ay-baslik {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 6px 3px; font-size: 14px; font-weight: 800; color: #062d58;
+.ht-ay-baslik { font-size: 14px; font-weight: 800;
 }
 .ht-ay-baslik i { font-style: normal; font-size: 18px; color: #26405f; padding: 0 8px; cursor: pointer; }
 .ht-gun-basliklari {
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px;
-  font-size: 15px; font-weight: 900; text-align: center; color: #062d58; margin-bottom: 2px;  /* 08.11.2026 (Abdullah): gün kısaltmaları +%50 (10px idi) */
+  font-size: 15px; font-weight: 900; text-align: center; color: #062d58;  /* 08.11.2026 (Abdullah): gün kısaltmaları +%50 (10px idi) */
 }
 .ht-tatil-baslik { color: var(--renk-kirmizi,#ff0000); }
-.ht-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-.ht-gun {
-  position: relative; text-align: center; padding: 1px 0 2px; /* 08.11.2026: gün kutusu dikeyde ~%10 kısaldı (Abdullah) */
-  font-size: 12px; font-weight: 700; color: #333; border-radius: 8px;
-  border: 2px solid transparent; cursor: pointer; user-select: none;
+.ht-gun { text-align: center; /* 08.11.2026: gün kutusu dikeyde ~%10 kısaldı (Abdullah) */ color: #333; cursor: pointer; user-select: none;
 }
-.ht-gun--bos { cursor: default; }
-.ht-gun--tatil { color: #0c2f66; }
 /* TAKVİM RENKLERİ (11.11.2026, Abdullah onayı): sayfanın tek yeşil/mavi/kırmızısından (home-anasayfa-style.css) bağımsız,
    takvime özel daha açık tonlar — takvimin rengini değiştirmek için sadece bu 5 satır:
    kırmızı +%20, mavi +%20, yeşil +%10 açık; gri alt zemin ayrıca açıldı. Hafta sonu (açık yeşil zemin) rakamı okunurluk için lacivert. */
-.ht-takvim-kutu { --tk-zemin: #e3e8ef; --tk-kirmizi: #ff4747; --tk-mavi: #3e81ee; --tk-yesil: #42df81; }
-.ht-gun--kalan { background: var(--tk-mavi); color: #fff; border-color: #1257c7; }
-.ht-gun--tatil { background: var(--tk-yesil); color: #0c2f66; border-color: #27c468; }
-.ht-gun--gecmis { background: var(--tk-kirmizi); color: #fff; border-color: #e12626; }
 /* Seçili gün: zemin değişmez, sadece turuncu çerçeve (koyu zeminde beyaz rakam kaybolmasın) */
 .ht-gun--secili { border-color: #e8a317; box-shadow: 0 0 0 1.5px #fff inset; }
 /* BUGÜN (11.11.2026, Abdullah onayı): parlak sarı zemin + lacivert çerçeve + kalın lacivert rakam. Seçiliyken çerçeve turuncu. */
@@ -72,22 +48,13 @@
 .ht-gun--bugun.ht-gun--secili, .ht-gun--bugun.ht-gun--secili.ht-gun--kalan,
 .ht-gun--bugun.ht-gun--secili.ht-gun--tatil, .ht-gun--bugun.ht-gun--secili.ht-gun--gecmis { background: #ffe600; color: #062d58; border-color: #062d58; }
 .ht-gun--bugun.ht-gun--secili { border-color: #e8a317; }
-.ht-gun--bugun .ht-gun-no { color: #062d58; font-size: 13px; line-height: 1.01; font-weight: 900; }
+.ht-gun--bugun .ht-gun-no { line-height: 1.01; }
 
-.ht-bildirim { display: flex; justify-content: center; align-items: center; gap: 3px; height: 15px; margin-bottom: 0; }
-.ht-gun--bos .ht-bildirim { display: none; }
-.ht-gun-no { display: block; line-height: 1.1; }
-.ht-gun--kalan .ht-gun-no, .ht-gun--gecmis .ht-gun-no { color: #fff; }
-.ht-gun--tatil .ht-gun-no { color: #0c2f66; }
+.ht-bildirim { margin-bottom: 0; }
 .ht-gun.ht-gun--bugun .ht-gun-no { color: #062d58; }
-.ht-rozet {
-  min-width: 15px; height: 15px; padding: 0 3px;
-  border-radius: 8px; font-size: 10px; font-weight: 900; color: #fff;
-  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
-}
 /* Rozetler (Öneri A, Abdullah onayı): her gün renginde okunsun diye beyaz zemin + lacivert çerçeve + renkli sayı */
-.ht-rozet--temas { background: #fff; color: var(--renk-mavi,#1257c7); border: 1.5px solid #062d58; }
-.ht-rozet--ajanda { background: #fff; color: var(--renk-kirmizi,#ff0000); border: 1.5px solid #062d58; }
+.ht-rozet--temas { border: 1.5px solid #062d58; }
+.ht-rozet--ajanda { border: 1.5px solid #062d58; }
 
 /* GÜN PANELİ — güne dokununca günün ÜSTÜNDE açılır (yarı genişlik, ok işaretli) */
 .ht-panel {
@@ -286,56 +253,22 @@
    ========================================================= */
 .ht-blok { padding:0 0 2mm; }
 .ht-kapsayici { position:relative; }
-.ht-takvim-kutu {
-  --tk-zemin:#f3f5f9; --tk-kirmizi:#ff3b3b; --tk-mavi:#1769d2; --tk-yesil:#22cc66;
-  padding:0 10px 9px; margin:0 0 2px;
-  border:2px solid #1769c2; border-radius:18px;
-  background:linear-gradient(180deg,#ffffff 0%,#f3f5f9 100%);
-  box-shadow:0 5px 16px rgba(10,47,92,.16),inset 0 1px 0 rgba(255,255,255,.95);
-  overflow:visible;
+.ht-takvim-kutu { margin:0 0 2px;
 }
-.ht-ay-baslik {
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  min-height:54px;margin:0 -10px 8px;padding:5px 13px;
-  border-radius:14px 14px 0 0;color:#fff;
-  background:linear-gradient(115deg,#073b70 0%,#0a56a8 52%,#062d58 100%);
-  box-shadow:inset 0 -2px 0 rgba(255,255,255,.12);
-}
-.ht-ay-baslik-orta {
-  display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;
-  color:#fff;font-size:clamp(17px,4.2vw,23px);font-weight:900;
+.ht-ay-baslik-orta {gap:9px;font-size:clamp(17px,4.2vw,23px);font-weight:900;
   letter-spacing:.1px;text-shadow:0 1px 2px rgba(0,0,0,.2);
 }
-.ht-ay-baslik-orta svg {
-  width:25px;height:25px;flex:none;fill:none;stroke:#fff;stroke-width:2;
-  stroke-linecap:round;stroke-linejoin:round;
-}
-.ht-nav-btn {
-  width:39px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;
-  border:1px solid rgba(255,255,255,.4);border-radius:12px;
-  background:linear-gradient(180deg,#1684e9,#004f99);color:#fff;
-  font-family:inherit;font-size:25px;font-weight:900;line-height:1;
-  box-shadow:0 3px 7px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.3);
-  cursor:pointer;padding:0;
+.ht-ay-baslik-orta svg {flex:none;
 }
 .ht-gun-basliklari {
-  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 7px;
+  display:grid;
 }
-.ht-gun-basliklari > span {
-  min-width:0;min-height:30px;display:flex;align-items:center;justify-content:center;
-  border:1px solid #c9d8ea;border-radius:12px;
-  background:linear-gradient(180deg,#0d477e,#062d58);
-  color:#fff;font-size:clamp(11px,2.9vw,15px);font-weight:900;
-  box-shadow:0 2px 4px rgba(8,43,84,.15);
+.ht-gun-basliklari > span {display:flex;align-items:center;justify-content:center;
 }
-.ht-gun-basliklari > .ht-tatil-baslik {
-  color:#fff;border-color:#d62828;background:linear-gradient(180deg,#ff5555,#d90000);
-}
-.ht-grid { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px; }
+.ht-grid { display:grid; }
 .ht-gun {
-  min-width:0;min-height:39px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:2px 1px 3px;border:2px solid transparent;border-radius:12px;
-  font-size:clamp(13px,3.4vw,18px);font-weight:900;box-sizing:border-box;
+  min-width:0;flex-direction:column;border:2px solid transparent;border-radius:12px;
+  font-size:clamp(13px,3.4vw,18px);font-weight:900;
   box-shadow:0 2px 5px rgba(9,37,72,.14),inset 0 1px 0 rgba(255,255,255,.35);
   transition:filter .12s ease,transform .12s ease;
 }
@@ -348,57 +281,24 @@
   background:linear-gradient(145deg,#ffe600,#ffd600);color:#062d58;border:3px solid #004f99;
   box-shadow:0 2px 7px rgba(7,55,105,.2),inset 0 1px 0 rgba(255,255,255,.6);
 }
-.ht-gun--bugun .ht-gun-no { color:#062d58;font-size:clamp(14px,3.7vw,19px);font-weight:950; }
 .ht-gun--secili:not(.ht-gun--bugun) { outline:2px solid #fff;outline-offset:-4px; }
 .ht-gun--bos { background:transparent;border-color:transparent;box-shadow:none;cursor:default; }
-.ht-bildirim { height:15px;min-height:15px;gap:3px;margin:0 0 1px; }
 .ht-rozet {
-  min-width:16px;height:16px;padding:0 3px;border:2px solid #062d58;border-radius:50%;
-  background:#fff;color:#0a56a8;font-size:10px;font-weight:950;line-height:1;
-  box-shadow:0 1px 2px rgba(0,0,0,.18);
+  background:#fff;
 }
-.ht-rozet--temas,.ht-rozet--ajanda { background:#fff;color:#0a56a8;border-color:#062d58; }
+.ht-rozet--temas,.ht-rozet--ajanda {color:#0a56a8; }
 .ht-gun--kalan .ht-gun-no,.ht-gun--gecmis .ht-gun-no { color:#fff; }
 .ht-gun--tatil .ht-gun-no { color:#063d2a; }
 
 /* Alt özet: Bugün + işlem + sipariş + temas aynı kartın içinde. */
 .ht-ozet {
-  display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;align-items:stretch;gap:5px;
-  margin:10px -1px 0;padding:6px;border:1.5px solid #9dc8ef;border-radius:14px;
-  background:linear-gradient(180deg,#ffffff,#e3e8ef);
-  box-shadow:inset 0 1px 0 #fff;font-size:clamp(10px,2.7vw,14px);
-  font-weight:900;box-sizing:border-box;
-}
-.ht-ozet[hidden] { display:none; }
-.ht-ozet > * {
-  min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;
-  padding:5px 2px;border-radius:12px;white-space:nowrap;text-align:center;box-sizing:border-box;
-}
-.ht-ozet .ht-ozet-bugun {
-  border:1px solid #004f99;background:linear-gradient(145deg,#0879d8,#073b70);
-  color:#fff;padding:5px 3px;box-shadow:0 2px 5px rgba(0,43,93,.2);
+  font-weight:900;
 }
 .ht-ozet .ht-ozet-bugun:active { filter:brightness(.92); }
-.ht-ozet-oge--islem { color:#073b78;background:linear-gradient(145deg,#e3edfb,#c3dcf4); }
-.ht-ozet-oge--siparis { color:#825000;background:linear-gradient(145deg,#faeeda,#ffe0a8); }
-.ht-ozet-oge--temas { color:#006d72;background:linear-gradient(145deg,#e0ffff,#b8f5f5); }
-.ht-ozet-oge i { font-style:normal;font-size:clamp(14px,3.5vw,20px);margin:0;vertical-align:middle; }
-.ht-ozet-oge span { display:inline; }
-.ht-ozet-oge span[id] { font-variant-numeric:tabular-nums; }
 @media (max-width:400px) {
-  .ht-takvim-kutu { padding:0 7px 7px;border-radius:14px; }
-  .ht-ay-baslik { margin:0 -7px 7px;padding:4px 9px;min-height:48px; }
-  .ht-nav-btn { width:34px;height:32px;font-size:22px; }
-  .ht-ay-baslik-orta svg { width:21px;height:21px; }
-  .ht-gun-basliklari { gap:3px;margin-bottom:5px; }
-  .ht-gun-basliklari > span { min-height:27px;border-radius:8px; }
-  .ht-grid { gap:3px; }
-  .ht-gun { min-height:35px;border-radius:8px;padding:1px 0 2px; }
-  .ht-bildirim { height:13px;min-height:13px; }
-  .ht-rozet { min-width:14px;height:14px;font-size:9px;border-width:1.5px; }
-  .ht-ozet { gap:3px;padding:4px;margin-top:8px;border-radius:12px; }
-  .ht-ozet > * { gap:2px;padding:5px 1px;border-radius:8px; }
-  .ht-ozet-oge i { font-size:14px; }
+  .ht-gun {border-radius:8px; }
+  .ht-rozet {border-width:1.5px; }
+  .ht-ozet {margin-top:8px;border-radius:12px; }
 }
 
 
@@ -409,12 +309,11 @@
   margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;
   white-space:nowrap!important;border:0!important;
 }
-.ht-ay-baslik { min-height:40px; }
 .ht-ay-baslik .ht-nav-btn:first-child { margin-right:auto; }
 .ht-ay-baslik .ht-nav-btn:last-child { margin-left:auto; }
 .ht-ozet {
   display:grid!important;grid-template-columns:1.05fr 1fr 1fr 1fr 1.18fr;
-  align-items:stretch;gap:4px;width:100%;margin:7px 0 8px;padding:5px;
+  align-items:stretch;gap:4px;width:100%;padding:5px;
   border:1.5px solid #9dc8ef;border-radius:14px;
   background:linear-gradient(180deg,#ffffff,#e3e8ef);
   box-shadow:0 3px 9px rgba(10,47,92,.10),inset 0 1px 0 #fff;
@@ -451,29 +350,19 @@
 .ht-ozet-oge i { font-style:normal;font-size:clamp(14px,3.5vw,19px);margin:0;vertical-align:middle; }
 .ht-ozet-oge span { display:inline; }
 .ht-ozet-oge span[id] { font-variant-numeric:tabular-nums; }
-.ht-gun {
-  position:relative;min-height:48px;padding:17px 2px 4px!important;
+.ht-gun {padding:17px 2px 4px!important;
   display:flex;align-items:center;justify-content:center;box-sizing:border-box;
 }
-.ht-bildirim {
-  position:absolute;top:2px;left:3px;right:3px;height:20px;min-height:20px;
-  margin:0;padding:0;display:flex;align-items:flex-start;justify-content:space-between;
-  gap:3px;pointer-events:none;
-}
-.ht-rozet {
-  min-width:20px;height:19px;padding:0 4px;display:inline-flex;
-  align-items:center;justify-content:center;border-radius:8px;
-  font-size:11px;font-weight:950;line-height:1;border:1px solid transparent;
-  box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.22);
+.ht-bildirim {align-items:flex-start;justify-content:space-between;
+  gap:3px;
 }
 .ht-rozet--islem {
   background:linear-gradient(145deg,#1684ff,#1257c7);color:#fff;border-color:#0c3f9e;
 }
-.ht-rozet--temas {
-  background:linear-gradient(145deg,#ffad32,#f07800);color:#fff;border-color:#e0680a;
+.ht-rozet--temas {color:#fff;
 }
 .ht-gun-no {
-  position:relative;z-index:1;display:block;text-align:center;line-height:1.05;
+  position:relative;z-index:1;display:block;text-align:center;
   font-size:clamp(14px,3.6vw,19px);font-weight:950;
 }
 .ht-gun--bos .ht-bildirim { display:none!important; }
@@ -482,19 +371,14 @@
   .ht-ozet > * { gap:2px;padding:5px 1px;border-radius:8px; }
   .ht-ozet-oge i { font-size:14px; }
   .ht-ozet-oge--isgunu .ht-isgunu-etiket { font-size:.92em; }
-  .ht-gun { min-height:45px;padding:16px 1px 3px!important; }
-  .ht-bildirim { top:2px;left:2px;right:2px;height:18px;min-height:18px; }
-  .ht-rozet { min-width:18px;height:17px;padding:0 3px;font-size:10px;border-radius:8px; }
+  .ht-gun {padding:16px 1px 3px!important; }
+  .ht-bildirim { top:2px;left:2px;right:2px; }
+  .ht-rozet {padding:0 3px; }
 }
 
 
 /* 13.11.2026 — Onaylı referans: ay okları/üst mavi ok şeridi kaldırıldı.
    Ay geçişi dokunmatik sağ-sol kaydırma ile çalışır. */
-.ht-ay-baslik { display:none!important; }
-.ht-takvim-kutu { padding-top:10px; }
-.ht-gun {
-  min-height:43.2px;
-}
 .ht-gun .ht-bildirim { top:2px; }
 .ht-gun-no { line-height:1; }
 .ht-ozet { margin:1mm 0!important; }
@@ -503,7 +387,6 @@
   .ht-takvim-kutu { padding-top:7px; }
   .ht-gun { min-height:40.5px!important; }
   .ht-bildirim { height:16px!important;min-height:16px!important; }
-  .ht-rozet { min-width:17px;height:16px;font-size:9.5px; }
 }
 
 
@@ -511,46 +394,17 @@
    Geçmiş hafta içi: mavi çerçeve; hafta sonu: kırmızı çerçeve;
    gelecek hafta içi: yeşil çerçeve; bugün: sarı zemin.
    Gün kutularının iç zemini beyaz, çerçeveler 3px kalınlığındadır. */
-.ht-gun:not(.ht-gun--bos) {
-  box-sizing: border-box !important;
-  background: #ffffff !important;
-  color: #062d58 !important;
-  border-width: 3px !important;
-  border-style: solid !important;
-  border-radius: 8px !important;
-}
 .ht-gun--gecmis:not(.ht-gun--bugun) {
   background: #ffffff !important;
   color: #062d58 !important;
-  border-color: #1769c2 !important;
 }
 .ht-gun--kalan:not(.ht-gun--bugun) {
-  background: #ffffff !important;
   color: #062d58 !important;
-  border-color: #20b96b !important;
 }
 .ht-gun--tatil:not(.ht-gun--bugun) {
-  background: #ffffff !important;
   color: #062d58 !important;
-  border-color: #e64b52 !important;
-}
-.ht-gun--bugun,
-.ht-gun--bugun.ht-gun--kalan,
-.ht-gun--bugun.ht-gun--tatil,
-.ht-gun--bugun.ht-gun--gecmis {
-  background: #ffe600 !important;
-  color: #062d58 !important;
-  border: 3px solid #062d58 !important;
-}
-.ht-gun:not(.ht-gun--bos) .ht-gun-no,
-.ht-gun--kalan:not(.ht-gun--bugun) .ht-gun-no,
-.ht-gun--gecmis:not(.ht-gun--bugun) .ht-gun-no,
-.ht-gun--tatil:not(.ht-gun--bugun) .ht-gun-no {
-  color: #062d58 !important;
-  font-weight: 900 !important;
 }
 .ht-gun--bugun .ht-gun-no {
-  color: #062d58 !important;
   font-weight: 900 !important;
 }
 .ht-gun--secili:not(.ht-gun--bugun) {
@@ -561,11 +415,9 @@
 /* ABDULLAH ONAYI — ANA SAYFA TAKVİM DİKEY ÖLÇÜLERİ %10 AZALTILDI 14.11.2026 */
 /* Gün kutularının ve takvim şeridinin yalnız dikey ölçüleri azaltılır.
    3px renkli çerçeve, yatay genişlik ve yazı boyları aynen korunur. */
-.ht-takvim-kutu { padding-top:6.3px !important; padding-bottom:6.3px !important; }
+.ht-takvim-kutu { padding-bottom:6.3px !important; }
 .ht-gun-basliklari { margin-bottom:4.5px !important; }
-.ht-gun-basliklari > span { min-height:24.3px !important; }
 .ht-gun { min-height:36.45px !important; padding-top:14.4px !important; padding-bottom:2.7px !important; }
-.ht-bildirim { top:1.8px !important; }
 .ht-ozet { padding-top:3.6px !important; padding-bottom:3.6px !important; }
 .ht-ozet > * { padding-top:4.5px !important; padding-bottom:4.5px !important; }
 
@@ -575,16 +427,13 @@
    Mavi rozet = Temas, kırmızı rozet = Ajanda. */
 .ht-takvim-kutu {
   --tk-zemin:#031a36; --tk-kirmizi:#ff344b; --tk-mavi:#1684ff; --tk-yesil:#12e879;
-  padding:0 10px 10px !important;
   border:3px solid #55caff !important;
   border-radius:18px !important;
   background:radial-gradient(ellipse at 50% 0%,#062d58 0%,#031a36 58%,#011329 100%) !important;
   box-shadow:0 0 0 1px rgba(110,220,255,.22),0 7px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12) !important;
   overflow:visible !important;
 }
-.ht-ay-baslik {
-  display:flex !important; align-items:center; justify-content:space-between; gap:8px;
-  min-height:62px !important; margin:0 -10px 10px !important; padding:7px 13px !important;
+.ht-ay-baslik { align-items:center; justify-content:space-between; gap:8px;
   border-radius:18px 18px 0 0 !important;
   border-bottom:2px solid #1689df;
   color:#fff !important;
@@ -596,21 +445,18 @@
   color:#fff; line-height:1;
 }
 .ht-ay-baslik-orta svg {
-  display:block; width:37px; height:37px; fill:none; stroke:#fff; stroke-width:2.1;
+  display:block; fill:none; stroke:#fff; stroke-width:2.1;
   stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));
 }
-.ht-nav-btn {
-  width:48px !important; height:43px !important; flex:none;
+.ht-nav-btn { flex:none;
   display:flex; align-items:center; justify-content:center;
   border:1px solid rgba(160,225,255,.65) !important; border-radius:14px !important;
   background:linear-gradient(180deg,#1684e9,#0a56a8) !important; color:#fff !important;
-  font-family:inherit; font-size:32px !important; font-weight:900; line-height:1;
+  font-family:inherit; font-weight:900; line-height:1;
   box-shadow:0 3px 8px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.32) !important;
   cursor:pointer; padding:0;
 }
-.ht-gun-basliklari { gap:5px !important; margin:0 0 10px !important; }
-.ht-gun-basliklari > span {
-  min-height:35px !important; border:2px solid #1689df !important; border-radius:12px !important;
+.ht-gun-basliklari > span { border:2px solid #1689df !important;
   background:linear-gradient(180deg,#0d477e,#062d58) !important; color:#fff !important;
   font-size:clamp(12px,3.2vw,16px) !important; font-weight:950;
   box-shadow:0 2px 5px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.13) !important;
@@ -619,11 +465,9 @@
   border-color:#ff5967 !important;
   background:linear-gradient(180deg,#ff344b,#b90e2b) !important; color:#fff !important;
 }
-.ht-grid { gap:6px !important; }
 .ht-gun:not(.ht-gun--bos) {
-  position:relative; min-height:clamp(49px,10vw,67px) !important;
-  padding:16px 2px 4px !important; overflow:visible !important;
-  border-width:3px !important; border-style:solid !important; border-radius:14px !important;
+  position:relative; overflow:visible !important;
+  border-width:3px !important; border-style:solid !important;
   background:linear-gradient(145deg,#031a36,#031a36) !important;
   color:#fff !important;
   box-shadow:0 2px 7px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09) !important;
@@ -648,41 +492,30 @@
 .ht-gun--tatil:not(.ht-gun--bugun) .ht-gun-no {
   color:#fff !important; font-size:clamp(15px,4vw,22px) !important; font-weight:950 !important;
 }
-.ht-gun--bugun .ht-gun-no { color:#062d58 !important; font-size:clamp(16px,4.2vw,23px) !important; }
+.ht-gun--bugun .ht-gun-no { color:#062d58 !important; }
 .ht-bildirim {
-  position:absolute !important; top:0 !important; left:0 !important; right:0 !important;
+  position:absolute !important; left:0 !important; right:0 !important;
   height:0 !important; min-height:0 !important; margin:0 !important; padding:0 !important;
   display:block !important; z-index:5 !important; pointer-events:none !important;
 }
 .ht-rozet {
-  position:absolute !important; top:-10px !important;
-  min-width:27px !important; height:25px !important; padding:0 5px !important;
+  position:absolute !important;
   display:inline-flex !important; align-items:center !important; justify-content:center !important;
-  border:2px solid #fff !important; border-radius:8px !important;
-  color:#fff !important; font-size:13px !important; font-weight:950 !important; line-height:1 !important;
+  border:2px solid #fff !important;
+  color:#fff !important; font-weight:950 !important; line-height:1 !important;
   box-sizing:border-box !important; box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3) !important;
 }
-.ht-rozet--temas { left:-9px !important; right:auto !important; background:linear-gradient(145deg,#168dff,#0648b2) !important; border-color:#a9e6ff !important; }
-.ht-rozet--ajanda { left:auto !important; right:-9px !important; background:linear-gradient(145deg,#ff5967,#c90020) !important; border-color:#f6c2c7 !important; }
+.ht-rozet--temas { right:auto !important; background:linear-gradient(145deg,#168dff,#0648b2) !important; border-color:#a9e6ff !important; }
+.ht-rozet--ajanda { left:auto !important; background:linear-gradient(145deg,#ff5967,#c90020) !important; border-color:#f6c2c7 !important; }
 @media (max-width:400px) {
-  .ht-takvim-kutu { padding:0 7px 8px !important; border-radius:18px !important; }
-  .ht-ay-baslik { min-height:53px !important; margin:0 -7px 8px !important; padding:6px 9px !important; }
-  .ht-nav-btn { width:41px !important; height:38px !important; font-size:28px !important; }
-  .ht-ay-baslik-orta svg { width:32px; height:32px; }
-  .ht-gun-basliklari { gap:4px !important; margin-bottom:8px !important; }
-  .ht-gun-basliklari > span { min-height:30px !important; border-radius:12px !important; }
-  .ht-grid { gap:5px !important; }
-  .ht-gun:not(.ht-gun--bos) { min-height:49px !important; padding-top:15px !important; border-radius:12px !important; }
-  .ht-gun:not(.ht-gun--bos) .ht-gun-no { font-size:18px !important; }
-  .ht-rozet { min-width:24px !important; height:23px !important; top:-9px !important; font-size:12px !important; border-radius:8px !important; }
-  .ht-rozet--temas { left:-8px !important; }
-  .ht-rozet--ajanda { right:-8px !important; }
+  .ht-takvim-kutu { border-radius:18px !important; }
+  .ht-gun-basliklari > span { border-radius:12px !important; }
+  .ht-rozet { border-radius:8px !important; }
 }
 
 
 /* ABDULLAH ONAYI — TAKVİM MOBİL DİKEY ALANINI AZALT / 16.11.2026
    Gün kutuları, satır araları ve başlık daraltıldı; renk/rozet işlevi korunur. */
-.ht-takvim-kutu { padding:0 8px 8px !important; }
 .ht-ay-baslik {
   min-height:48px !important;
   margin:0 -8px 6px !important;
@@ -690,35 +523,21 @@
 }
 .ht-nav-btn { width:43px !important; height:38px !important; font-size:28px !important; }
 .ht-ay-baslik-orta svg { width:32px !important; height:32px !important; }
-.ht-gun-basliklari { gap:4px !important; margin:0 0 6px !important; }
-.ht-gun-basliklari > span { min-height:28px !important; border-radius:12px !important; }
-.ht-grid { gap:4px !important; }
+.ht-gun-basliklari > span { border-radius:12px !important; }
 .ht-gun:not(.ht-gun--bos) {
   box-sizing:border-box !important;
-  min-height:40px !important;
-  padding:13px 2px 2px !important;
   border-radius:12px !important;
 }
 .ht-gun:not(.ht-gun--bos) .ht-gun-no { font-size:18px !important; line-height:1 !important; }
 .ht-gun--bugun .ht-gun-no { font-size:19px !important; }
-.ht-bildirim { top:0 !important; }
 .ht-rozet {
-  top:-8px !important; min-width:23px !important; height:21px !important;
-  padding:0 4px !important; font-size:11px !important; border-radius:8px !important;
+  padding:0 4px !important; border-radius:8px !important;
 }
-.ht-rozet--temas { left:-7px !important; }
-.ht-rozet--ajanda { right:-7px !important; }
 @media (max-width:400px) {
-  .ht-takvim-kutu { padding:0 6px 6px !important; }
   .ht-ay-baslik { min-height:44px !important; margin:0 -6px 5px !important; padding:4px 8px !important; }
   .ht-nav-btn { width:39px !important; height:35px !important; font-size:26px !important; }
   .ht-ay-baslik-orta svg { width:29px !important; height:29px !important; }
-  .ht-gun-basliklari { gap:3px !important; margin-bottom:5px !important; }
-  .ht-gun-basliklari > span { min-height:25px !important; }
-  .ht-grid { gap:3px !important; }
-  .ht-gun:not(.ht-gun--bos) { min-height:37px !important; padding-top:12px !important; border-radius:12px !important; }
-  .ht-gun:not(.ht-gun--bos) .ht-gun-no { font-size:16px !important; }
-  .ht-rozet { min-width:21px !important; height:19px !important; top:-7px !important; font-size:10px !important; }
+  .ht-gun:not(.ht-gun--bos) { padding-top:12px !important; border-radius:12px !important; }
 }
 
 
@@ -843,7 +662,7 @@
 
 /* ZİYARET TAKVİMİ (28.12.2026, Abdullah onayı — seçenek 2 + C): takvimin üstünde tam genişlikte sarı şerit;
    dokununca büyük pencere (gün sayısı sol üstte, bölge adı ortada büyük). Bölge adı küçük hücrelerde gösterilmez. */
-.ht-ziyaret-serit { display:flex; align-items:center; gap:8px; width:100%; box-sizing:border-box; margin:0 0 8px;
+.ht-ziyaret-serit { display:flex; align-items:center; width:100%; box-sizing:border-box; margin:0 0 8px;
   background:linear-gradient(180deg,#FFD93B,#F2B705); color:#062d58; border:2px solid #fff; border-radius:12px;
   padding:7px 12px; font-family:inherit; font-size:15px; font-weight:900; letter-spacing:.3px; line-height:1.2;
   box-shadow:0 2px 6px rgba(0,0,0,.25); cursor:pointer; text-align:left; }
@@ -855,24 +674,24 @@ html.ht-zk-acik, html.ht-zk-acik body { overflow:hidden; }
   padding:calc(env(safe-area-inset-top,0px) + 10px) 6px 10px; box-sizing:border-box; overflow-y:auto; }
 .ht-zk-zemin[hidden] { display:none; }
 .ht-zk { width:100%; max-width:760px; background:#0b3d75; border-radius:18px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.4); }
-.ht-zk-ust { display:flex; align-items:center; gap:6px; padding:9px 10px; background:#062d58; color:#fff; }
+.ht-zk-ust { display:flex; align-items:center; gap:6px; background:#062d58; color:#fff; }
 .ht-zk-ust > b { flex:1; min-width:0; font-size:18px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .ht-zk-ayler { display:flex; justify-content:center; padding:8px 8px 0; }
-.ht-zk-ay { display:inline-flex; gap:4px; align-items:center; background:#fff; color:#062d58; border-radius:999px; font-size:13px; font-weight:900; white-space:nowrap; }
+.ht-zk-ay { display:inline-flex; gap:4px; align-items:center; background:#fff; color:#062d58; border-radius:999px; font-weight:900; white-space:nowrap; }
 .ht-zk-ay { font-size:15px; }
 .ht-zk-ay button { background:none; border:0; color:#062d58; font:inherit; font-size:22px; font-weight:900; line-height:1; padding:4px 14px; cursor:pointer; }
 .ht-zk-kapat { background:none; border:0; color:#fff; font-size:22px; font-weight:900; line-height:1; padding:2px 4px 2px 6px; cursor:pointer; }
-.ht-zk-iz { display:grid; gap:5px; padding:8px; }
+.ht-zk-iz { display:grid; }
 .ht-zk-gb { text-align:center; color:#fff; font-weight:900; font-size:13px; border:1.5px solid #8DB7EA; border-radius:999px; padding:3px 0; }
-.ht-zk-gun { position:relative; min-height:78px; min-width:0; border-radius:10px; border:2px solid #8DB7EA; background:#123f78; color:#fff;
+.ht-zk-gun { position:relative; min-width:0; border:2px solid #8DB7EA; background:#123f78; color:#fff;
   padding:19px 3px 5px; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; overflow:hidden; cursor:pointer; }
 .ht-zk-gun--bos { visibility:hidden; cursor:default; }
 .ht-zk-gun--gecmis { background:#3E1533; border-color:#E0262B; }
 .ht-zk-gun--bugun { background:#F6C811; border-color:#fff; color:#062d58; }
 .ht-zk-gun--hs { border-color:#4caf7a; }
-.ht-zk-no { position:absolute; top:3px; left:6px; font-size:14px; font-weight:900; line-height:1.1; }
-.ht-zk-ad { display:block; max-width:100%; font-size:12.5px; font-weight:900; line-height:1.12; overflow-wrap:normal; word-break:normal; }
-.ht-zk-gun small { display:block; max-width:100%; font-size:11px; font-weight:800; opacity:.85; margin-top:2px; line-height:1.1; overflow-wrap:normal; word-break:normal; }
+.ht-zk-no { position:absolute; font-weight:900; line-height:1.1; }
+.ht-zk-ad { display:block; max-width:100%; font-weight:900; line-height:1.12; overflow-wrap:normal; word-break:normal; }
+.ht-zk-gun small { display:block; max-width:100%; font-weight:800; opacity:.85; line-height:1.1; overflow-wrap:normal; word-break:normal; }
 /* Takvim küçük (28.12.2026, seçenek 1): çeteleyle birlikte 15 bölge tek ekrana sığsın. */
 .ht-zk-ust { padding:7px 10px; }
 .ht-zk-ayler { padding-top:6px; }

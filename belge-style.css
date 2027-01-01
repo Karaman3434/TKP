@@ -1,7 +1,7 @@
-/* belge-style.css — TKP.13.12.26-10:23.1858
+/* belge-style.css — TKP.01.01.27-21:18.2002
    GÜNCELLEME (04.11.2026, Abdullah onayı): BEDELSİZ satır — .belge-bdl-yazi
    (kırmızı BEDELSİZ) ve .belge-td-bdl-iptal/.belge-bdl-cizgi (boş hücre + kırmızı çizgi).
-   (önceki: TKP.13.12.26-10:23.1858)
+   (önceki: TKP.01.01.27-21:18.2002)
    GÜNCELLEME (02.11.2026): PRİM, GENEL TOPLAM kutusunun içine alındı (ortak
    .belge-gt-prim-* kuralları); eski .belge-prim-toplam-serit/.belge-prim-serit/
    .belge-pt-etiket/-deger ve .belge-prim-etiket/-deger kuralları kaldırıldı.
@@ -415,21 +415,17 @@
   color: var(--tbl-baslik-renk);
   border: var(--bu-th-border);
   border-bottom: var(--bu-th-border-bottom);
-  padding: var(--bu-th-padding);
   text-align: center;
-  font-size: var(--bu-th-font-size);
   font-weight: var(--bu-th-font-weight);
   white-space: nowrap;
 }
 .belge-urun-tablo td {
   border: var(--bu-td-border);
   border-top: var(--bu-td-border-top);
-  padding: var(--bu-td-padding);
   text-align: center;
   vertical-align: middle;
   font-weight: var(--bu-td-font-weight);
   color: var(--bu-td-color);
-  font-size: var(--bu-td-font-size);
   white-space: normal;
   word-break: break-word;
 }
@@ -459,8 +455,6 @@
 /* TEK İSTİSNA #1 (14.10.2026, Abdullah onayı): EURO/TL birim etiketi 3-boy
    kuralına dahil değil — dar tablo sütununa sığması için küçük kalıyor
    (11px'te "EUR/O" diye satır bölünüyordu). */
-.belge-para-birim { display: block; font-size: 8px; font-weight: 700; color: #5b6b7e; line-height: 1.035; }
-.belge-para-sayi { white-space: nowrap; font-size: 13px; }
 /* TEK İSTİSNA #2 (14.10.2026, Abdullah onayı): 1000+ sayılar otomatik
    biraz küçülür — dikey sütun çizgisine yapışmasın/komşu sütunla
    karışmasın diye (bkz. belge para hücreleri). */
@@ -1062,7 +1056,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
-  flex: 0 0 auto;
 }
 .belge-form-baslik-kod {
   font-size: 9.54px;
@@ -1073,7 +1066,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   min-width: 0;
-  flex: 0 0 auto;
 }
 .belge-form-baslik.tip-teklif   { color:#249147; }
 .belge-form-baslik.tip-siparis  { color:#38469a; }
@@ -1175,8 +1167,7 @@
   font-size: 15px !important;         /* 12.5px -> +%20 */
   padding: 4px 2px !important;
 }
-.belge-urun-tablo .belge-td-urun-kod {
-  font-size: 11.52px !important;      /* 9.6px -> +%20 */
+.belge-urun-tablo .belge-td-urun-kod {      /* 9.6px -> +%20 */
   line-height: 1.035 !important;
   letter-spacing: -0.15px;
 }
@@ -1184,26 +1175,12 @@
   font-size: 15.44px !important;      /* 14.3px -> +%20 */
   line-height: 1.035 !important;
   margin-top: 0.9px !important;
-}
-.belge-urun-tablo .belge-para-sayi,
-.belge-urun-tablo .belge-td-sayi {
-  font-size: 15.6px !important;       /* 13px -> +%20 */
-  line-height: 1.035 !important;
-  font-variant-numeric: tabular-nums;
-}
-.belge-urun-tablo .belge-para-sayi--buyuk,
-.belge-urun-tablo .belge-td-sayi--buyuk {
-  font-size: 12.8px !important;       /* 1000+ rakamlar da eski ölçüye göre +%20 */
-}
+}       /* 13px -> +%20 */       /* 1000+ rakamlar da eski ölçüye göre +%20 */
 .belge-urun-tablo .belge-para-birim,
 .belge-urun-tablo .belge-td-birim {
   font-size: 9.6px !important;        /* 8px -> +%20 */
   line-height: 0.99 !important;
-}
-.belge-urun-tablo .belge-td-prim,
-.belge-urun-tablo .belge-td-prim-tek {
-  font-size: 13.2px !important;       /* 11px -> +%20 */
-}
+}       /* 11px -> +%20 */
 .belge-urun-tablo .belge-td-sira {
   font-size: 13.2px !important;
 }
@@ -1301,12 +1278,10 @@
 
 
 /* 23.11.2026 — ABDULLAH ONAYI: Cari formu tek dış çerçeve, Fatura/Teslimat/Yetkili bölümleri arasında yalnız yatay çizgi. Belge Önizleme (Son İşlemler) kapsamı. */
-.belge-onizleme-sayfa .belge-adres-yetkili-cerceve .cari-form-bolum { display:block!important; width:100%!important; box-sizing:border-box!important; }
-.belge-onizleme-sayfa .belge-adres-yetkili-cerceve .cari-form-ayrac { display:block!important; width:100%!important; height:1px!important; min-height:1px!important; background:#073B70!important; margin:2mm 0!important; border:0!important; }
-.belge-onizleme-sayfa .belge-adres-yetkili-cerceve .cari-form-bolum .ck-blok-etiket { margin:0 0 1mm!important; }
+.belge-onizleme-sayfa .belge-adres-yetkili-cerceve .cari-form-ayrac { display:block!important; width:100%!important; height:1px!important; min-height:1px!important; background:#073B70!important; border:0!important; }
 .belge-onizleme-sayfa .belge-adres-yetkili-cerceve .cari-form-bolum .ck-blok,
-.belge-onizleme-sayfa .belge-adres-yetkili-cerceve .cari-form-bolum .ck-kart { border:0!important; box-shadow:none!important; border-radius:0!important; background:transparent!important; }
-.belge-onizleme-sayfa .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu { border:2px solid #d62828!important; border-radius:12px!important; padding:2mm!important; margin:0!important; box-sizing:border-box!important; background:#fff!important; }
+.belge-onizleme-sayfa .belge-adres-yetkili-cerceve .cari-form-bolum .ck-kart { border-radius:0!important; }
+.belge-onizleme-sayfa .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu { border:2px solid #d62828!important; border-radius:12px!important; box-sizing:border-box!important; background:#fff!important; }
 
 
 /* 24.11.2026 — ABDULLAH ONAYI: Belge Önizleme/Son İşlemler cari panelinde
@@ -1416,19 +1391,11 @@
 
 
 /* İSK: hücre boyunca düz kırmızı; iç yüzde grubu ortalı ve köşesiz. */
-.cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5),
-.gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5),
-.belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5),
-#belgeGorselAlani .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5){background:var(--urun-isk-bg,#ed394b)!important;border-radius:0!important;}
 .cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5) .belge-isk-metin,
 .gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5) .belge-isk-metin,
 .belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5) .belge-isk-metin,
 #belgeGorselAlani .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(5) .belge-isk-metin{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;background:transparent!important;border-radius:0!important;padding:0!important;margin:0!important;}
 /* NET: hücre boyunca düz yeşil; .rozet-net'in rozet/kapsül görünümü kaldırılır. */
-.cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
-.gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
-.belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6),
-#belgeGorselAlani .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6){background:#249147!important;border-radius:0!important;color:#fff!important;}
 .cart-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6) .rozet-net,
 .gonder-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6) .rozet-net,
 .belge-onizleme-sayfa .belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(6) .rozet-net,
@@ -1523,11 +1490,9 @@
   border-bottom: 1px solid #ffffff !important;
 }
 .belge-urun-tablo:not(.belge-urun-tablo--basit) thead th:nth-child(5) {
-  background: var(--urun-isk-bg,#ed394b) !important;
   border-bottom: 1px solid #ffffff !important;
 }
 .belge-urun-tablo:not(.belge-urun-tablo--basit) thead th:nth-child(6) {
-  background: var(--urun-net-bg, #07852e) !important;
   border-bottom: 1px solid #ffffff !important;
 }
 /* Etiket satırı ile ilk ürün hücreleri arasındaki beyaz ayırıcı;
@@ -1547,7 +1512,6 @@
   border-bottom: 1px solid #ffffff !important;
 }
 .belge-urun-tablo--basit thead th:nth-child(3) {
-  background: var(--urun-net-bg, #07852e) !important;
   border-bottom: 1px solid #ffffff !important;
 }
 .belge-urun-tablo--basit tbody tr:first-child td:nth-child(3) {

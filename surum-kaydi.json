@@ -3,26 +3,29 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.01.01.27-16:35.2001",
-    "timestamp": 1798810510407,
-    "dateTime": "01.01.2027 16:35",
-    "title": "Günün Özeti: Rota önerileri (seçim sizde)",
-    "summary": "Günün Özeti sayfasına \"Rota önerileri\" kartı eklendi. Program rota dayatmaz: bölgeler sıralı öneri olarak gelir, müşterileri kullanıcı işaretler ve farklı bölgelerden seçebilir. Son 14 günde ziyaret edilenler çıkarılır; müşteriler ziyaretin siparişe dönüşmesine göre A/B/C niteliklenir; o günün randevusu otomatik işaretli gelir. \"Rotamı oluştur\" seçimi kaydeder ve Ziyaret Takvimi'nde o güne \"Rota: bölgeler\" yazar; \"Bugün rota yok\" o gün sormaz.",
+    "id": "TKP.01.01.27-21:18.2002",
+    "timestamp": 1798827531295,
+    "dateTime": "01.01.2027 21:18",
+    "title": "Genel tasarım kontrolü: CSS temizliği",
+    "summary": "37 CSS dosyasında aynı öğe için sonradan kesin ezilen, hiç etkisi olmayan 1.796 satır ve içi boşalan 298 kural kaldırıldı (~60 KB). Görünüm değişmedi: 53 sayfa 360/810 px ve 14 açılır pencere önce/sonra piksel piksel aynı. Dosyalar arası ezmeler ve eski tarayıcı yedekleri bilerek bırakıldı.",
     "changedFiles": [
-      "rota-oneri.js",
-      "gunun-ozeti.js",
-      "gunun-ozeti.css",
-      "gunun-ozeti.html",
-      "home-takvim-render.js",
-      "home-takvim-style.css",
-      "database.rules.json",
-      "tests/rota-oneri.test.js"
+      "37 CSS dosyası"
     ],
-    "version": "TKP.01.01.27-16:35.2001",
-    "date": "01.01.2027 16:35",
+    "version": "TKP.01.01.27-21:18.2002",
+    "date": "01.01.2027 21:18",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.01.01.27-21:18.2002",
+      "timestamp": 1798827531295,
+      "dateTime": "01.01.2027 21:18",
+      "title": "Genel tasarım kontrolü: CSS temizliği",
+      "summary": "37 CSS dosyasında aynı öğe için sonradan kesin ezilen, hiç etkisi olmayan 1.796 satır ve içi boşalan 298 kural kaldırıldı (~60 KB). Görünüm değişmedi: 53 sayfa 360/810 px ve 14 açılır pencere önce/sonra piksel piksel aynı. Dosyalar arası ezmeler ve eski tarayıcı yedekleri bilerek bırakıldı.",
+      "changedFiles": [
+        "37 CSS dosyası"
+      ]
+    },
     {
       "id": "TKP.01.01.27-16:35.2001",
       "timestamp": 1798810510407,

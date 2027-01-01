@@ -1,4 +1,4 @@
-/* reports-style.css — TKP.27.12.26-23:01.1928 */
+/* reports-style.css — TKP.01.01.27-21:18.2002 */
 /* reports-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -58,7 +58,6 @@
   margin-bottom: 8px;
   background: #ffffff;
 }
-.islem-karti--kacan { opacity: .85; }
 
 .islem-rozet-satir {
   display: flex;

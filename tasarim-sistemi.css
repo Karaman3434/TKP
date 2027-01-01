@@ -1,4 +1,4 @@
-/* tasarim-sistemi.css — TKP.13.12.26-10:23.1858
+/* tasarim-sistemi.css — TKP.01.01.27-21:18.2002
    =====================================================================
    TABLO TASARIMI — TEK KONTROL NOKTASI (02.11.2026, Abdullah onayı)
    Programdaki tüm tabloların renk / çizgi / yazı boyu / iç boşluk değerleri
@@ -31,53 +31,16 @@
      şerit diğer etiketlerden %30 büyük (12px x 1.3). TÜM tablolarda ortak. */
   --serit-yazi: 14.04px; /* 05.11.2026 ikinci tur: %30 büyütme (15.6px) sonrası %10 küçültüldü (Abdullah) */
   /* ---- ORTAK (birden çok tablo türünün AYNI değeri paylaştığı — burayı değiştirince hepsi birden değişir) ---- */
-  --tbl-kutu-cerceve: 1px solid #3569b8;
-  --tbl-kutu-radius: 8px;
-  --tbl-baslik-bg: #e3e8ef;
-  --tbl-baslik-renk: #073b70;
-  --tbl-baslik-alt-cizgi: 2px solid #3569b8;
-  --tbl-hucre-alt-cizgi: 1px solid #e3e8ef;
-  --tbl-hucre-renk: #111111;
-  --tbl-dikey-cizgi: 1px solid #e3e8ef;
-  --tbl-zebra: #ffffff;
 
   /* ---- VERİ TABLOSU (.data-table — Ürün Bul, arama sonuçları, detay, çekmece) ---- */
-  --vt-th-font-size: 11.7px;
-  --vt-th-font-weight: 900;
-  --vt-th-padding: 10px 6px;
-  --vt-td-padding: 10px 6px;
-  --vt-td-font-weight: 500;
-  --vt-td-font-size: 12.15px;
 
   /* ---- BELGE/ÜRÜN TABLOSU (.belge-urun-tablo — Sepet, Belge Önizleme, Gönder, Cari Kart) ---- */
-  --bu-tablo-font-size: 11.25px;
-  --bu-th-border: none;
-  --bu-th-border-bottom: 1px solid #ffffff;
-  --bu-th-padding: 8px 3px;
-  --bu-th-font-size: 11px;
-  --bu-th-font-weight: 800;
-  --bu-td-border: none;
-  --bu-td-border-top: 1px solid #ffffff;
-  --bu-td-padding: 8px 4px;
-  --bu-td-font-weight: 600;
-  --bu-td-color: #1a2a3a;
-  --bu-td-font-size: 13px;
 
   /* ---- Belge Önizleme'ye özel ezme ---- */
   --buo-th-padding: 4px 3px;
 
   /* ---- KM VERİ TABLOSU (.km-veri-tablo — KM, Avans, Yıllık KM) ---- */
-  --kv-container-border: 2px solid #505050;
-  --kv-container-border-top: none;
-  --kv-container-border-radius: 0 0 8px 8px;
   --kv-tablo-font-size: 10px;
-  --kv-th-background: #faeeda;
-  --kv-th-color: #073b70;
-  --kv-th-font-weight: 900;
-  --kv-th-padding: 6px 3px;
-  --kv-th-border: 1px solid #333;
-  --kv-td-padding: 6px 3px;
-  --kv-td-border: 1px solid #333;
   --kv-td-font-weight: 500;
   --kv-ozel-color: #b7601f;
   --kv-ozel-font-weight: 800;
@@ -86,48 +49,21 @@
 
   /* ---- AYLIK ÖZET TABLOSU (.aylik-ozet-tablo — Raporlar) ---- */
   --ao-tablo-font-size: 11px;
-  --ao-th-border: 1px solid #3569b8;
-  --ao-th-padding: 7px 2px;
-  --ao-th-font-size: 9px;
-  --ao-td-border: 1px solid #3569b8;
-  --ao-td-padding: 6px 2px;
-  --ao-td-font-weight: 700;
-  --ao-td-font-size: 10px;
 
   /* ---- MAAŞ HARCAMA TABLOSU (.mh-harcama-tablo) ---- */
   --mh-tablo-font-size: 11px;
-  --mh-th-background: #faeeda;
-  --mh-th-color: #b7601f;
-  --mh-th-padding: 5px 4px;
-  --mh-th-font-size: 9px;
-  --mh-th-font-weight: 900;
-  --mh-th-border: 1.5px solid #b7601f;
-  --mh-td-border-bottom: 1px solid #f0ede0;
-  --mh-td-padding: 6px 4px;
 
   /* ---- ÖDENEBİLİR KOMİSYON — ortak başlık ---- */
-  --ok-th-padding: 6px 4px;
-  --ok-th-font-size: 9px;
-  --ok-th-font-weight: 900;
-  --ok-th-border: 1.5px solid #79b1e6;
 
   /* ---- ÖDENEBİLİR KOMİSYON — giriş tablosu ---- */
   --okg-tablo-font-size: 11px;
-  --okg-td-border-bottom: 1px solid #e3e8ef;
-  --okg-td-padding: 5px 4px;
 
   /* ---- ÖDENEBİLİR KOMİSYON — fark tablosu ---- */
   --okf-tablo-font-size: 11px;
-  --okf-td-border-bottom: 1px solid #e3e8ef;
-  --okf-td-padding: 6px 4px;
   --okf-td-font-weight: 800;
 
   /* ---- ZİYARET İŞLEM TABLOSU (.ziy-islem-tablo) ---- */
   --zi-tablo-font-size: 11.5px;
-  --zi-thtd-border: 1px solid #e3e8ef;
-  --zi-thtd-padding: 6px;
-  --zi-th-background: #ffffff;
-  --zi-th-color: #5b6b7e;
   --zi-th-font-weight: 700;
 
   /* ---- MENÜ ÇEKMECESİ mini arama sonucu tablosu ---- */
@@ -328,10 +264,6 @@
 .aylik-ozet-tablo th,
 .aylik-ozet-tablo td {
   vertical-align: middle;
-}
-.sepet-tablo th,
-.sepet-tablo td {
-  padding: 6px 3px !important;
 }
 .belge-urun-tablo th { padding: 6px 3px !important; }
 .belge-urun-tablo td { padding: 7px 4px !important; }

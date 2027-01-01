@@ -1,4 +1,4 @@
-/* İŞ TAKİP V2 — VERSİYON: TKP.12.12.26-21:03.1853 — ust-bar-style.css
+/* İŞ TAKİP V2 — VERSİYON: TKP.01.01.27-21:18.2002 — ust-bar-style.css
    ===========================================================================
    GÜNCELLEME (03.11.2026, 14:45, Abdullah onayı — mockup v2 onaylandı):
    1) Sayfa adı etiketi (turuncu) artık Menü/Geri/Beklet/Kapat ile aynı
@@ -69,21 +69,17 @@
 }
 .ub-grup {
   display: flex;
-  gap: 8px;
   background: #e3e8ef;
   border-radius: 12px;
   padding: 4px;
   flex-shrink: 0;
 }
 .ub-btn {
-  width: 48.4px;
-  height: 44px;
   border: none;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 19px;
   font-weight: 900;
   color: #fff;
   position: relative;
@@ -92,7 +88,7 @@
   box-shadow: 0 2px 0 rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.3);
   -webkit-tap-highlight-color: transparent;
 }
-.ub-btn--menu  { width: 58.08px; background: linear-gradient(180deg,#123b63 0%, #0d3d8c 60%, #0c2f66 100%); }
+.ub-btn--menu  { background: linear-gradient(180deg,#123b63 0%, #0d3d8c 60%, #0c2f66 100%); }
 .ub-btn--geri  { background: linear-gradient(180deg,#4f8bf0 0%, #2a6bea 55%, #1452d6 100%); }
 .ub-btn--bekle { background: var(--renk-yesil,#22cc66); } /* 11.11.2026: standart yeşil (home-anasayfa-style.css değişkeni) */
 .ub-btn--kapat { background: linear-gradient(180deg,#e0485c 0%, #c81e2a 55%, #9c0d17 100%); }
@@ -131,23 +127,17 @@
 .ub-logo {
   height: 44px;
   flex: 1;
-  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   overflow: hidden;
 }
-.ub-logo img { height: 100%; width: auto; object-fit: contain; }
+.ub-logo img { width: auto; }
 
 /* Diğer sayfalarda: sayfa adı etiketi — aynı kutu ölçüsü/boşlukları */
 .ub-sayfa-etiket {
-  height: 44px;
-  flex: 1;
   min-width: 0;
-  display: flex;
   align-items: center;
-  justify-content: flex-end;
-  overflow: hidden;
 }
 .ub-sayfa-etiket span,
 .ub-sayfa-etiket b {
@@ -156,15 +146,12 @@
      sağa yaslanan ".ub-sayfa-etiket" kutusunun TAMAMI değil, sadece yazı
      kadar (aksi hâlde örn. iPad'de 810px geniş boş alanı da turuncuya
      boyardı). Renk, Gönder ikonuyla aynı aile (#d9730b/#b7601f). */
-  display: inline-flex;
   align-items: center;
-  height: 44px;
   box-sizing: border-box;
   max-width: 100%;
   background: #d9730b;
   border: 1.5px solid #b7601f;
   border-radius: 8px;
-  padding: 0 10px;
   font-size: 15px;
   font-weight: 800;
   color: #fff;
@@ -188,10 +175,7 @@
 .ub-sayfa-etiket b {
   flex: 1;
   min-width: 0;
-  justify-content: center;
-  display: block;
-  line-height: 41px;   /* 44px − 2×1.5px çerçeve: dikey ortalama (block + ellipsis için) */
-  text-align: center;
+  justify-content: center;   /* 44px − 2×1.5px çerçeve: dikey ortalama (block + ellipsis için) */
 }
 
 
@@ -232,7 +216,6 @@
 .ub-eylem {
   order: 2;
   display: flex;
-  gap: 5px;
   background: #e3e8ef;
   border-radius: 12px;
   padding: 4px 3px;
@@ -242,7 +225,6 @@
 .ub-btn--kaydet { background: linear-gradient(180deg,#9a6df0 0%,#7a45dc 55%,#5b2dba 100%); }
 .ub-btn--gonder { background: linear-gradient(180deg,#27c3d6 0%,#0f9fb5 55%,#0a7487 100%); }
 .ub-btn svg {
-  width: 22px; height: 22px;
   fill: none; stroke: #fff; stroke-width: 2;
   stroke-linecap: round; stroke-linejoin: round;
 }

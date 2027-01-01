@@ -1,5 +1,5 @@
 /*
-  belge-onizleme-style-v2.css — TKP.13.12.26-10:23.1858
+  belge-onizleme-style-v2.css — TKP.01.01.27-21:18.2002
   ===================================================
   AŞAMA: "Belge Önizleme" ekranı yeniden tasarımı (11.10.2026).
 
@@ -20,11 +20,8 @@
 .belge-onizleme-sayfa {
   --brand-blue: #1769c2;
   --brand-blue-light: #e3e8ef;
-  --page-bg: #e3e8ef;
   --surface: #FFFFFF;
-  --text-primary: #14243a;
   --text-secondary: #5b6b7e;
-  --border-color: #e3edfb;
   --success: #087b4a;
   --danger: #e12626;
   --warning: #fc8d33;
@@ -48,7 +45,6 @@
      artık 2px 10px. Panelin TOPLAM YÜKSEKLİĞİ (min-height:40px, aşağıda)
      KESİNLİKLE DEĞİŞMEDİ — sadece iç dolgu azaltıldı ki sağdaki büyütülmüş
      ikon grubu (32px) aynı sabit kutuya sığsın. Ölçümle doğrulandı. */
-  padding: 2px 10px;
   letter-spacing: .4px;
   align-items: center;
   /* YENİDEN SAĞA/SOLA YASLAMA (01.11.2026, Abdullah onayı): panel artık
@@ -67,8 +63,6 @@
      olarak küçülüyordu (28px) — Gönder (.belge-form-baslik, 40px sabit) ve
      Sepet (.belge-belge-baslik-serit--mavi, 40px sabit) ile aynı aileden
      olduğu halde kendi min-height'ı hiç yokmuş, şimdi eklendi. */
-  min-height: 40px;
-  box-sizing: border-box;
 }
 /* YENİ (01.11.2026, Abdullah onayı — mockup-panel.html Varyant A) —
    .bmb-sol'un sağındaki ikon grubu: Gönder (paylaş) + Ayrıntı ("i").
@@ -152,7 +146,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  flex: 0 0 auto;
 }
 /* HARF BOYU %20 BÜYÜTÜLDÜ (29.10.2026, Abdullah onayı — "sadece işlem
    kısa kodu" turu): SADECE .bmb-kod (SP.001 gibi kısa kod) büyütüldü —
@@ -166,7 +159,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  flex: 0 0 auto;
 }
 /* DÜZELTME (14.10.2026, Abdullah'ın isteğiyle): etiketin ALT ZEMİNİ artık
    türe göre DEĞİŞMİYOR — hepsi aynı (yukarıdaki tek, ortak .belge-musteri-
@@ -437,7 +429,6 @@
    budur). .belge-adres-yetkili-cerceve PAYLAŞILAN bir sınıf (Cari Kart/
    Gönder/Mail'de de kullanılıyor) — bu yüzden değişiklik SADECE Belge
    Önizleme'ye özgü kalsın diye ".belge-onizleme-sayfa" ile sınırlandı. ---- */
-.belge-onizleme-sayfa .belge-adres-yetkili-cerceve { background: #FFFFFF; }
 
 /* ---- FİYAT TEKLİFİ / müşteri ticari unvanı — aynı boy (18.10.2026,
    Abdullah onayı): müşteri ismi (.ms-ad, PAYLAŞILAN musteri-serit bileşeni)
@@ -480,7 +471,6 @@
    alındı — satır sarsa bile blok dikeyde ortalanır); yatay: .ms-ad
    (flex:1, tam genişlik) içindeki metin text-align:center ile ortalanır
    — 2 satıra sardığında da her satır kendi içinde ortalı durur. ---- */
-.belge-onizleme-sayfa .musteri-serit { align-items: center; justify-content: center; }
 .belge-onizleme-sayfa .musteri-serit .ms-ad { text-align: center; }
 
 /* ---- Müşteri cari ismi paneli — zemin + iç dolgu (28.10.2026, Abdullah
@@ -492,8 +482,7 @@
    Zemin: artık mavi değil, programın VADE/FATURA/KARGO ve SİPARİŞ
    şeridiyle aynı standart gri (#e3e8ef). Çerçeve (lacivert) AYNEN kaldı.
    İç dolgu: eskiden 6px 12px — artık her yönde sadece 1mm (işlem/kod
-   paneliyle, .belge-musteri-baslik yukarıda, BİREBİR aynı kural). ---- */
-.belge-onizleme-sayfa .musteri-serit { padding: 1mm; } /* zemin artık ortak (musteri-serit.css, 05.11.2026) */
+   paneliyle, .belge-musteri-baslik yukarıda, BİREBİR aynı kural). ---- */ /* zemin artık ortak (musteri-serit.css, 05.11.2026) */
 
 /* ---- Cari kutusu ile işlem/kod paneli arası boşluk (28.10.2026, Abdullah
    onayı — "işlem etiketi taşıma" turu, mockup üzerinden onaylandı):
@@ -532,7 +521,6 @@
   width: 91.45px;
   height: 29px;
   padding: 0;
-  display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
@@ -954,18 +942,8 @@
 }
 
 /* Ürün tablosu: koyu lacivert başlık ve referanstaki vurgu renkleri */
-.belge-onizleme-sayfa .belge-kart--urun-cerceveli {
-  border: 2px solid #073b70 !important;
-  border-radius: 14px !important;
-  background: #fff !important;
-}
 .belge-onizleme-sayfa .belge-urun-tablo thead th {
-  background: linear-gradient(180deg,#0d477e 0%,#073b70 100%) !important;
-  color: #fff !important;
   border-color: #073b70 !important;
-}
-.belge-onizleme-sayfa .belge-urun-tablo tbody td {
-  border-color: #cbd5e1 !important;
 }
 .belge-onizleme-sayfa .belge-urun-tablo tbody td:nth-child(5) .belge-isk-metin {
   background: var(--urun-isk-bg,#ed394b) !important;
@@ -979,13 +957,7 @@
 }
 
 /* Genel toplam: referanstaki lacivert finansal panel */
-.belge-onizleme-sayfa .belge-gt-kutu {
-  background: linear-gradient(180deg,#0d477e 0%,#073b70 65%,#062d58 100%) !important;
-  border: 1.5px solid #073b70 !important;
-  border-radius: 14px !important;
-}
 .belge-onizleme-sayfa .belge-gt-prim-ic {
-  background: #169a4c !important;
   border-color: #fff !important;
 }
 
@@ -1001,7 +973,6 @@
 /* 23.11.2026 — Abdullah onaylı kompakt panel tasarımı: işlem başlığı ve cari isim paneli %20 kısa, çizgi/etiket iç boşlukları %50 dar. */
 .belge-onizleme-sayfa .belge-musteri-baslik{min-height:28.8px!important;padding:0.9px 10px!important;box-sizing:border-box!important;}
 .belge-onizleme-sayfa .belge-musteri-baslik .bmb-sol{gap:1.5mm!important;}
-.belge-onizleme-sayfa .musteri-serit{min-height:32px!important;padding:1.5px 6px!important;box-sizing:border-box!important;}
 
 
 /* 23.11.2026 — Mail/Belge önizleme cari panelinde kırpılmayı düzelt; +1mm üst-alt dolgu ve merkezleme. */
@@ -1020,9 +991,6 @@
    Yalnızca belge-onizleme-sayfa kapsamında; prim/kuru gösteren iç ekranlar ve diğer
    sayfalar korunur. Mail önizlemesindeki referans görünümü: adres, not, ürün tablosu,
    genel toplam. */
-.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve{
-  padding:4.5px 9px!important;margin:2.7px 0 4.5px!important;box-sizing:border-box!important;
-}
 .belge-onizleme-sayfa .belge-kart--cari-ust .ck-blok{
   margin:0!important;padding:5px 0!important;border-bottom:1px solid #9db9dc!important;
 }
@@ -1031,7 +999,6 @@
   border:2px solid #c81e2a!important;border-radius:12px!important;background:#fff!important;
   padding:6px 8px!important;margin:4px 0!important;
 }
-.belge-onizleme-sayfa .belge-kart--cari-ust .ck-blok-etiket--teslimat{color:#c81e2a!important;}
 .belge-onizleme-sayfa .mail-not-giden{
   background:#faeeda!important;border:1.5px solid #e7bd39!important;
   border-radius:14px!important;padding:8px 10px!important;margin:5px 0 7px!important;
@@ -1043,22 +1010,15 @@
 .belge-onizleme-sayfa .belge-urun-tablo{
   width:100%!important;border-collapse:collapse!important;table-layout:fixed!important;
 }
-.belge-onizleme-sayfa .belge-urun-tablo th:last-child,
-.belge-onizleme-sayfa .belge-urun-tablo td:last-child{display:none!important;}
 .belge-onizleme-sayfa .belge-urun-tablo thead th{
   background:#073b70!important;color:#fff!important;font-weight:900!important;
 }
 .belge-onizleme-sayfa .belge-urun-tablo tbody td{
   border-color:#cbd5e1!important;padding:3px!important;
 }
-.belge-onizleme-sayfa .belge-gt-prim-ic,
-.belge-onizleme-sayfa .belge-gt-kur-ic{display:none!important;}
 .belge-onizleme-sayfa .belge-gt-kutu{
   background:linear-gradient(180deg,#0d477e 0%,#073b70 65%,#062d58 100%)!important;
   border:1.5px solid #073b70!important;border-radius:14px!important;margin:4.5px 0!important;
-}
-.belge-onizleme-sayfa .belge-gt-satir{
-  justify-content:flex-end!important;gap:7.2px 8px!important;
 }
 .belge-onizleme-sayfa .belge-gt-grup2,
 .belge-onizleme-sayfa .belge-gt-etiket-deger-grup{margin-left:auto!important;}
@@ -1125,18 +1085,8 @@
 
 
 /* 25.11.2026 — ABDULLAH ONAYI: Ortak referans panel ölçüleri; işlem önizlemesi Gönder ve PNG formuyla eşitlenir. */
-.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve{display:block!important;width:100%!important;box-sizing:border-box!important;padding:2mm!important;margin:1mm 0!important;border:2px solid #073B70!important;border-radius:14px!important;background:#fff!important;gap:0!important;}
-.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .cari-form-bolum{display:block!important;width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important;}
-.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .cari-form-ayrac{height:1px!important;min-height:1px!important;margin:1.5mm 0!important;background:#073B70!important;border:0!important;}
 .belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .ck-blok-etiket{display:block!important;margin:0 0 1mm!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:14px!important;line-height:1.15!important;font-weight:800!important;color:#073B70!important;}
 .belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .ck-blok,.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .ck-kart{display:block!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:16px!important;line-height:1.25!important;box-sizing:border-box!important;}
-.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .ck-kart-liste{display:block!important;margin:0!important;padding:0!important;gap:0!important;}
-.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .ck-kart-iletisim{margin-top:1mm!important;padding-top:0!important;font-size:14px!important;line-height:1.2!important;}
-.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .ck-iletisim-parca{font-size:14px!important;line-height:1.2!important;}
-.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .belge-yetkili-satir{margin:0!important;padding:0!important;border:0!important;font-size:16px!important;line-height:1.125!important;}
-.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .belge-yetkili-detay{font-size:14px!important;}
-.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu{display:block!important;margin:1mm 0!important;padding:1.5mm!important;border:2px solid #d62828!important;border-radius:12px!important;background:#fff!important;box-sizing:border-box!important;}
-.belge-onizleme-sayfa .belge-kart--cari-ust .belge-adres-yetkili-cerceve .ck-blok-etiket--teslimat{color:#c81e2a!important;}
 
 
 /* ABDULLAH ONAYLI ORTAK CARI PANEL STANDARDI — 25.11.2026

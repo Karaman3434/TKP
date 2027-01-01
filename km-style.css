@@ -1,4 +1,4 @@
-/* km-style.css — TKP.28.12.26-15:19.1946 */
+/* km-style.css — TKP.01.01.27-21:18.2002 */
 /* km-style.css — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -207,24 +207,16 @@
    de burada güncellenmeli. */
 .km-bilgi-serit {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
   gap: 0;
-  background: #e3e8ef;
-  border: 2px solid #505050;
-  border-radius: 8px 8px 0 0;
   border-bottom: none;
   overflow: hidden;
   margin-bottom: 0;
 }
 .km-bilgi-hucre {
-  padding: 7px 6px;
   text-align: center;
-  border-right: 1px solid #333;
   min-width: 0;
 }
 .km-bilgi-hucre:last-child { border-right: none; }
-.km-bilgi-etiket { font-size: 8.5px; font-weight: 900; color: #073b70; letter-spacing: .2px; }
-.km-bilgi-deger { font-size: 12px; font-weight: 900; color: #073b70; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .data-table-container {
   overflow-x: auto;
@@ -665,7 +657,6 @@ a.km-toplam-kutu--git:active { opacity: .7; }
    AD SOYAD ve PLAKA'ya dokununca ✎ KM BİLGİLERİ penceresi açılır. PNG görselinde ✎ çıkmaz.
    ============================================================ */
 .km-bilgi-serit {
-  grid-template-columns: 1.35fr 1fr 1fr;
   background: linear-gradient(180deg,#0d477e,#073b70);
   border: 0; border-radius: 10px 10px 0 0; color: #fff;
 }
