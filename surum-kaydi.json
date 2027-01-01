@@ -3,19 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.01.01.27-21:18.2002",
-    "timestamp": 1798827531295,
-    "dateTime": "01.01.2027 21:18",
-    "title": "Genel tasarım kontrolü: CSS temizliği",
-    "summary": "37 CSS dosyasında aynı öğe için sonradan kesin ezilen, hiç etkisi olmayan 1.796 satır ve içi boşalan 298 kural kaldırıldı (~60 KB). Görünüm değişmedi: 53 sayfa 360/810 px ve 14 açılır pencere önce/sonra piksel piksel aynı. Dosyalar arası ezmeler ve eski tarayıcı yedekleri bilerek bırakıldı.",
+    "id": "TKP.01.01.27-21:42.2003",
+    "timestamp": 1798828920000,
+    "dateTime": "01.01.2027 21:42",
+    "title": "Ana Sayfa panelleri büyütüldü",
+    "summary": "Ana Sayfa panelleri yaklaşık %10 büyütüldü. Bugünün satışı, Bugünün primi, Bu ayın toplam satışı, Tahsilattan hakediş ve Satıştan komisyon (prim) panelleri ile tarih + döviz kuru paneli ayrıca %15 daha büyüdü. Takvim gün rakamları kutunun ortasına alındı. Renkler ve paneller arası 1 mm boşluk aynı; dar telefonda sayfa biraz kaydırılır.",
     "changedFiles": [
-      "37 CSS dosyası"
+      "home-anasayfa-style.css",
+      "45 HTML dosyası (yalnız sürüm damgası)"
     ],
-    "version": "TKP.01.01.27-21:18.2002",
-    "date": "01.01.2027 21:18",
+    "version": "TKP.01.01.27-21:42.2003",
+    "date": "01.01.2027 21:42",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.01.01.27-21:42.2003",
+      "timestamp": 1798828920000,
+      "dateTime": "01.01.2027 21:42",
+      "title": "Ana Sayfa panelleri büyütüldü",
+      "summary": "Ana Sayfa panelleri yaklaşık %10 büyütüldü. Bugünün satışı, Bugünün primi, Bu ayın toplam satışı, Tahsilattan hakediş ve Satıştan komisyon (prim) panelleri ile tarih + döviz kuru paneli ayrıca %15 daha büyüdü. Takvim gün rakamları kutunun ortasına alındı. Renkler ve paneller arası 1 mm boşluk aynı; dar telefonda sayfa biraz kaydırılır.",
+      "changedFiles": [
+        "home-anasayfa-style.css",
+        "45 HTML dosyası (yalnız sürüm damgası)"
+      ]
+    },
     {
       "id": "TKP.01.01.27-21:18.2002",
       "timestamp": 1798827531295,
