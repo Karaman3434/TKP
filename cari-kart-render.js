@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.01.01.27-22:07.2005
+  cari-kart-render.js — TKP.01.01.27-22:11.2006
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -350,7 +350,7 @@ function ckBos(metin){ return "<div class='ckp-bos'>" + metin + "</div>"; }
 function ckIletisimHtml(tel, eposta){
   var p = [];
   if(tel) p.push("<span class='ckp-il'><span class='ckp-il-ik'>" + ckIk("telefon") + "</span>" + escapeText(tel) + "</span>");
-  if(eposta) p.push("<span class='ckp-il'><span class='ckp-il-ik'>" + ckIk("mail") + "</span>" + escapeText(eposta) + "</span>");
+  if(eposta) p.push("<span class='ckp-il'><span class='ckp-il-ik'>" + ckIk("mail") + "</span><span class='ckp-eposta'><span>" + escapeText(eposta).replace("@", "</span><wbr><span>@") + "</span></span></span>");
   return p.length ? "<div class='ckp-iletisim'>" + p.join("<span class='ckp-il-ayrac'>|</span>") + "</div>" : "";
 }
 

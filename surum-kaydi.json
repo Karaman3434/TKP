@@ -3,11 +3,11 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.01.01.27-22:07.2005",
-    "timestamp": 1798830420000,
-    "dateTime": "01.01.2027 22:07",
-    "title": "Müşteri bilgileri tek kart (D2) — tüm tablolar",
-    "summary": "Vade/Fatura/Kargo, Fatura, Teslimat, Yetkili ve Not panelleri arada boşluk olmadan tek kartta birleşti: vade satırı açık sarı ve ortalı, her satırda solda koyu renk çizgi ve renkli etiket, bilgi sağda. İşlem Önizleme, Gönder, Mail/WhatsApp PNG, Sepet ve İşlem Yap özet pencereleri ile Cari Kart aynı tasarımda. Seçim kutuları, Değiştir tuşu ve açma-kapama aynen çalışır.",
+    "id": "TKP.01.01.27-22:11.2006",
+    "timestamp": 1798830660000,
+    "dateTime": "01.01.2027 22:11",
+    "title": "Müşteri bilgilerinde telefon ve e-posta kesilmez",
+    "summary": "Ortak müşteri bilgileri kartında (İşlem Önizleme, Gönder, Mail/WhatsApp PNG, özet pencereleri) ve Cari Kart'ta telefon, e-posta, adres ve isimler ortadan bölünmez, üç noktayla kesilmez; sığmayan bilgi bütün hâlde alt satıra geçer. Tek satıra hiç sığmayan e-posta yalnız @ işaretinden ayrılır.",
     "changedFiles": [
       "cari-blok-style.css",
       "cari-kart-render.js",
@@ -15,11 +15,25 @@
       "islem-gorunum.css",
       "51 HTML dosyası (yalnız sürüm damgası)"
     ],
-    "version": "TKP.01.01.27-22:07.2005",
-    "date": "01.01.2027 22:07",
+    "version": "TKP.01.01.27-22:11.2006",
+    "date": "01.01.2027 22:11",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.01.01.27-22:11.2006",
+      "timestamp": 1798830660000,
+      "dateTime": "01.01.2027 22:11",
+      "title": "Müşteri bilgilerinde telefon ve e-posta kesilmez",
+      "summary": "Ortak müşteri bilgileri kartında (İşlem Önizleme, Gönder, Mail/WhatsApp PNG, özet pencereleri) ve Cari Kart'ta telefon, e-posta, adres ve isimler ortadan bölünmez, üç noktayla kesilmez; sığmayan bilgi bütün hâlde alt satıra geçer. Tek satıra hiç sığmayan e-posta yalnız @ işaretinden ayrılır.",
+      "changedFiles": [
+        "cari-blok-style.css",
+        "cari-kart-render.js",
+        "hareket-tablo.js",
+        "islem-gorunum.css",
+        "51 HTML dosyası (yalnız sürüm damgası)"
+      ]
+    },
     {
       "id": "TKP.01.01.27-22:07.2005",
       "timestamp": 1798830420000,

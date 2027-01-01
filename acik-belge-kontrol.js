@@ -1,5 +1,5 @@
 /*
-  acik-belge-kontrol.js — TKP.01.01.27-22:07.2005 (YENİ DOSYA, 27.10.2026)
+  acik-belge-kontrol.js — TKP.01.01.27-22:11.2006 (YENİ DOSYA, 27.10.2026)
   (önceki: TKP.01.01.27-21:18.2002) — 30.11.2026: ortak sayısal hücre CSS'i de yüklenir
   ============================================================
   ROTA DEĞİŞİKLİĞİ (Abdullah onayı): "İşlem Yap" → tip seç akışı artık
@@ -67,7 +67,7 @@ var AcikBelgeKontrol = (function(){
       return;
     }
     var s = document.createElement("script");
-    s.src = "hareket-tablo.js?v=TKP.01.01.27-22:07.2005";
+    s.src = "hareket-tablo.js?v=TKP.01.01.27-22:11.2006";
     s.onload = function(){
       kaynaklarHazir = true;
       kaynaklarYukleniyor = false;

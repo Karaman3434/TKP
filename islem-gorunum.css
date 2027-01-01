@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.01.01.27-22:07.2005
+/* islem-gorunum.css — TKP.01.01.27-22:11.2006
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -719,12 +719,18 @@ html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart > .ckp-bas .ckp-bas-
 html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart > .ckp-bas .ckp-top-sade{flex:0 0 100%;margin:0;font-size:11px;white-space:normal}
 html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart > .ckp-bas .okk{position:absolute;right:8px;top:7px;margin:0}
 html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart > .ckp-govde-ic{grid-column:2;min-width:0;align-self:center}
-html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart:has(> .ckp-bas .okk) > .ckp-govde-ic > :first-child{padding-right:44px}
-html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart .ckp-il{overflow-wrap:anywhere;word-break:break-word}
+/* KESİLMEYEN BİLGİ (01.01.2027, Abdullah): telefon / e-posta / kelime ortadan bölünmez, "…" ile kesilmez; sığmayan bilgi bütün hâlde alt satıra geçer. */
+html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart:has(> .ckp-bas .okk) > .ckp-govde-ic > :first-child:is(.ckp-adres,.ckp-bos)::before,
+html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart:has(> .ckp-bas .okk) > .ckp-govde-ic > .ckp-satir:first-child > .ckp-metin::before{content:"";float:right;width:36px;height:34px}
 html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart .ckp-il-ayrac{display:none}
-html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart .ckp-iletisim{gap:1px 10px}
+html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart .ckp-iletisim{display:block}
+html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart .ckp-il{margin-right:10px;white-space:nowrap}
+html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart .ckp-eposta{min-width:0;white-space:normal}
+html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart .ckp-eposta > span{white-space:nowrap}
+html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart :is(.ckp-baslik,.ckp-alt,.ckp-adres,.ckp-ilce-il){display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:normal!important;overflow-wrap:break-word}
 html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart > .ckp-alt-sira{grid-column:2}
 @media (max-width:400px){
 html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart{grid-template-columns:86px minmax(0,1fr)}
+html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart .ckp-satir-ik{display:none}
 html body #ckKartAlani.ckp-d2 > .ckp-kart.ckp-kart.ckp-kart > .ckp-bas.ckp-bas{padding-left:6px!important}
 }

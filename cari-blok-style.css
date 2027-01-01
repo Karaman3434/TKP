@@ -1,4 +1,4 @@
-/* cari-blok-style.css — TKP.01.01.27-22:07.2005
+/* cari-blok-style.css — TKP.01.01.27-22:11.2006
    CARİ BLOĞU TEK STİL KAYNAĞI (02.12.2026, Abdullah'ın fotoğraflı tasarımı — "tam görselde olduğu gibi"):
    HareketTablo.cariKutulariHtml() (hareket-tablo.js) bu sınıfları üretir; Belge Önizleme, Gönder (canlı önizleme),
    Mail / WhatsApp PNG görseli hepsi aynı kodu + bu dosyayı kullanır. Düz renk (gradyan/gölge yok), her renkli kutu kendi renginin
@@ -196,10 +196,17 @@ html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-bas .cb
 html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-bas::before{display:none!important}
 html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-govde.cb-govde{display:block;padding:6px 12px 7px!important;min-width:0}
 html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .cb-govde.cb-govde:first-child{grid-column:1 / -1}
-html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart:has(.gs-degistir-tus) > .cb-govde.cb-govde{padding-right:96px!important;min-height:36px;box-sizing:border-box}
-html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-yk-ilet,html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-iletisim-parca{min-width:0;overflow-wrap:anywhere}
-html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-iletisim-parca{white-space:normal}
-html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart:has(.gs-degistir-tus) .cb-ilce-satir{white-space:normal}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart:has(.gs-degistir-tus) > .cb-govde.cb-govde{min-height:38px;box-sizing:border-box}
+/* KESİLMEYEN BİLGİ (01.01.2027, Abdullah): telefon, e-posta ve kelimeler ortadan bölünmez, "…" ile kesilmez; sığmayan bilgi
+   BÜTÜN hâlde alt satıra geçer. "Değiştir" tuşunun yanındaki boşluk yalnız tuş boyunca; altındaki satırlar tam genişlik. */
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-yk-ilet,html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-iletisim{display:block}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-iletisim-parca{max-width:100%;margin-right:10px;white-space:nowrap}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-eposta{min-width:0;white-space:normal}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-eposta > span{white-space:nowrap}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-adres.cb-adres{clear:none}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-adres,html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-not-metin,html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-yk{word-break:normal;overflow-wrap:break-word}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart .cb-ilce-satir{white-space:normal;overflow:visible;text-overflow:clip}
+html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart:has(.gs-degistir-tus) > .cb-govde.cb-govde::before{content:"";float:right;width:88px;height:30px}
 html body .cb-tek.cb-tek.cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart > .gs-secim-liste{grid-column:1 / -1;margin:0 8px 8px}
 @media (max-width:400px){
 html body .cb-tek.cb-tek.cb-tek > .cb-kosul--satir{gap:3px 8px}
