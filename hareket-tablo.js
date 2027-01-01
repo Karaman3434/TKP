@@ -1,5 +1,5 @@
 /*
-  hareket-tablo.js — TKP.01.01.27-22:07.2005
+  hareket-tablo.js — TKP.01.01.27-22:11.2006
   (önceki: TKP.28.12.26-20:47.1948)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
@@ -557,12 +557,14 @@ var HareketTablo = (function(){
       // etiket sınıfı (ck-blok-etiket--X yerine cb-bas--X): send-render.js "Değiştir" tuşu başlığa (cb-bas--teslimat/yetkili) eklenir
       return "<div class='cb-bas cb-bas--" + sinifTip + "'>" + ik(ikAd, "cb-bas-ik") + "<span class='cb-bas-ad'>" + ad + "</span>" + (sag || "") + "</div>";
     }
+    // 01.01.2027 (Abdullah): bilgi kesilmez / ortadan bölünmez — e-posta tek satıra hiç sığmazsa yalnız "@" işaretinden alt satıra geçer.
+    function epostaHtml(e){ return "<span class='cb-eposta'><span>" + htmlEsc(e).replace("@", "</span><wbr><span>@") + "</span></span>"; }
     var iletisim = "";
     var telefon = musteri.telefon && String(musteri.telefon).trim(), eposta = musteri.eposta && String(musteri.eposta).trim();
     if(telefon || eposta){
       iletisim = "<div class='cb-iletisim'>"
         + (telefon ? "<span class='cb-iletisim-parca'>" + ik("telefon", "cb-iletisim-ik") + htmlEsc(telefon) + "</span>" : "")
-        + (eposta ? "<span class='cb-iletisim-parca'>" + ik("mail", "cb-iletisim-ik") + htmlEsc(eposta) + "</span>" : "") + "</div>";
+        + (eposta ? "<span class='cb-iletisim-parca'>" + ik("mail", "cb-iletisim-ik") + epostaHtml(eposta) + "</span>" : "") + "</div>";
     }
     // İLÇE-İL AYRI SATIR (11.12.2026, Abdullah onayı): açık adresin altında, bölünmeden tek satır "İLÇE - İL".
     // Gizli ", " ayracı kopyalanan metinde adres ile konumu ayırır.
@@ -622,7 +624,7 @@ var HareketTablo = (function(){
               + "<span class='cb-yk-ad'>" + htmlEsc(k.isim || "-") + "</span>"
               + ((k.telefon || k.eposta) ? "<span class='cb-yk-ilet'>"
                   + (k.telefon ? "<span class='cb-iletisim-parca'>" + ik("telefon", "cb-iletisim-ik") + htmlEsc(k.telefon) + "</span>" : "")
-                  + (k.eposta ? "<span class='cb-iletisim-parca'>" + ik("mail", "cb-iletisim-ik") + htmlEsc(k.eposta) + "</span>" : "") + "</span>" : "")
+                  + (k.eposta ? "<span class='cb-iletisim-parca'>" + ik("mail", "cb-iletisim-ik") + epostaHtml(k.eposta) + "</span>" : "") + "</span>" : "")
               + "</div>";
           }).join("") + "</div></section>";
     }
