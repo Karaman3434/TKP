@@ -1,4 +1,4 @@
-/* islem-formu-ortak-style.css — TKP.13.12.26-10:23.1858 */
+/* islem-formu-ortak-style.css — TKP.01.01.27-21:18.2002 */
 /* islem-formu-ortak-style.css — Ortak işlem formu tasarım katmanı (Aşama 1)
    Yalnızca belge-onizleme-sayfa kapsamındadır. İş mantığı ve veri akışına dokunmaz.
    Bu aşamada token altyapısı kurulur; görünüm değişiklikleri kontrollü olarak sonraki adımlarda yapılır. */
@@ -16,9 +16,6 @@
   --islem-formu-aralik: 4px;
 }
 /* Aşama 1 token eşlemesi — sadece bu sayfada */
-.belge-onizleme-sayfa .belge-kart--urun-cerceveli {
-  border-color: var(--islem-formu-mavi);
-}
 .belge-onizleme-sayfa .belge-adres-yetkili-cerceve {
   border-color: var(--islem-formu-mavi);
 }

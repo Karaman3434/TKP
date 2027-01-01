@@ -1,4 +1,4 @@
-/* bolge.css — TKP.27.12.26-23:01.1928
+/* bolge.css — TKP.01.01.27-21:18.2002
    BÖLGELER (27.12.2026, ilk taslak): Ayarlar › Bölgeler penceresi + ortak "Bölge Seç" penceresi + cari kart bölge satırı. */
 .bl-oz{display:flex;gap:6px;margin:0 0 10px}
 .bl-oz div{flex:1;min-width:0;background:#F3F5F9;border-radius:11px;padding:7px 4px;text-align:center}
@@ -38,7 +38,7 @@
 .bl-sh{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:14px 12px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;max-height:88vh;overflow:auto;font-family:inherit}
 .bl-b{font-size:16px;font-weight:900;color:#073b70}
 .bl-a{font-size:12px;color:#6b7684;margin:3px 0 10px;line-height:1.35}
-.bl-et{font-size:11.5px;font-weight:900;color:#1257c7;letter-spacing:.3px;margin:10px 0 6px}
+.bl-et{letter-spacing:.3px}
 .bl-cipler{display:flex;flex-wrap:wrap;gap:6px}
 .bl-cip{border:2px solid #c9d6ea;background:#f4f7fb;border-radius:20px;padding:7px 12px;font-family:inherit;font-size:13.5px;font-weight:900;color:#0d2a55;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bl-cip--on{border-color:#16a34a;background:#e8f7ee;color:#15803d}

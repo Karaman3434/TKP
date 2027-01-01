@@ -1,4 +1,4 @@
-/* cari-kart-style.css — TKP.24.12.26-12:32.1904 */
+/* cari-kart-style.css — TKP.01.01.27-21:18.2002 */
 .cari-baslik-serit {
   background: #073b70;
   color: #ffffff;
@@ -110,8 +110,6 @@
   font-size: var(--etiket-yazi, 12px);
   font-weight: var(--etiket-agirlik, 700);
   letter-spacing: var(--etiket-harf-araligi, .2px);
-  display: flex;
-  align-items: center;
   gap: 7px;
   /* DÜZELTME (18.10.2026, Abdullah onayı — Cari Kart mockup v3): etiket ile
      KENDİ içeriği arasındaki boşluk ("Fatura Adresi" yazısı ile altındaki
@@ -684,7 +682,7 @@
 .sheet-buton-satir { display: flex; gap: 8px; margin-top: 16px; }
 .btn-kaydet, .btn-vazgec {
   flex: 1; border-radius: 8px; padding: 12px; min-height: 44px;
-  font-size: 13px; font-weight: 900; cursor: pointer; border: none;
+  font-size: 13px; font-weight: 900; cursor: pointer;
 }
 .btn-kaydet { background: #16a085; color: #fff; border: 1.5px solid #128770;}
 .btn-kaydet--tehlike { background: #fdeaea; border: 1.5px solid #c0392b;}
@@ -800,7 +798,6 @@
 .belge-not-cerceve {
   border: 1.5px solid #073B70;
   border-radius: 12px;
-  padding: 1.8px 10px 7.2px;
   margin-bottom: 1mm;
 }
 .belge-not-cerceve .ck-blok-etiket { margin-top: 0; }
@@ -878,7 +875,7 @@
 .ckp-metin{flex:1;min-width:0}
 .ckp-baslik{font-size:15.5px;font-weight:800;color:#0f1b2d;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ckp-gorev{font-size:13px;font-weight:600;color:#667085}
-.ckp-alt{font-size:13.5px;font-weight:500;color:#1a2a3a;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.ckp-alt{font-size:13.5px;font-weight:500;color:#1a2a3a;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;word-break:break-word}
 .ckp-detay .ckp-baslik,.ckp-detay .ckp-alt{white-space:normal;word-break:break-word}
 .ckp-sag{flex:none}
 .ckp-btn{display:block;min-width:56px;text-align:center;border:1.5px solid #9fb1c9;background:#e3e8ef;color:#0c2f66;border-radius:8px;font-size:14px;font-weight:800;padding:6px 10px}
@@ -925,7 +922,7 @@
 }
 @media (max-width:380px){.ckp-top-t{display:none}}
 /* 10.12.2026 (Abdullah isteği): fatura açık adresinin sonunda ", İLÇE - İL" (kalın) — kesilmesin diye en çok 2 satır */
-.ckp-adres[data-tip='fatura']:not(.ckp-detay){white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ckp-adres[data-tip='fatura']:not(.ckp-detay){white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 .ckp-ilce-il{display:block;font-weight:800;color:#14243a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 11.12.2026: ilçe-il açık adresin altında ayrı satır → adres 2 satır + ilçe-il 1 satır görünür */
 .ckp-adres[data-tip='fatura']:not(.ckp-detay),.ckp-alt{-webkit-line-clamp:3}

@@ -1,5 +1,5 @@
 /*
-  islem-liste.js — TKP.22.12.26-13:48.1872
+  islem-liste.js — TKP.01.01.27-21:18.2002
   ==========================================================================
   ORTAK İŞLEM LİSTESİ (02.11.2026, Abdullah onayı — "tek tablo, tuş = hazır
   filtre" turu; mockup: Son İşlemler satır tasarımı + arama kutusu yanında
@@ -258,13 +258,13 @@ var IslemListesi = (function(){
     window.location.href = "belge-onizleme.html";
   }
   var POP_CSS = [
-    "tasarim-sistemi.css?v=TKP.13.12.26-10:23.1858",
-    "belge-style.css?v=TKP.13.12.26-10:23.1858",
-    "islem-tablosu.css?v=TKP.13.12.26-10:23.1858",
-    "belge-onizleme-style-v2.css?v=TKP.13.12.26-10:23.1858CARI-REF-02",
+    "tasarim-sistemi.css?v=TKP.01.01.27-21:18.2002",
+    "belge-style.css?v=TKP.01.01.27-21:18.2002",
+    "islem-tablosu.css?v=TKP.01.01.27-21:18.2002",
+    "belge-onizleme-style-v2.css?v=TKP.01.01.27-21:18.2002CARI-REF-02",
     "belge-sayisal-hucre-ortak.css?v=TKP.13.12.26-10:23.1858",
-    "belge-urun-kart.css?v=TKP.22.12.26-13:42.1871",
-    "islem-formu-ortak-style.css?v=TKP.13.12.26-10:23.1858",
+    "belge-urun-kart.css?v=TKP.01.01.27-21:18.2002",
+    "islem-formu-ortak-style.css?v=TKP.01.01.27-21:18.2002",
     "onayli-panel-standardi.css?v=TKP.13.12.26-10:23.1858"
   ];
   var ustHtmlUret = null;   // listedeki gün şeridi + müşteri satırını tek kayıt için aynı kodla üretir (ciz() doldurur)

@@ -1,4 +1,4 @@
-/* product-style.css — TKP.12.12.26-21:03.1853 */
+/* product-style.css — TKP.01.01.27-21:18.2002 */
 /*
   product-style.css
   =================
@@ -393,9 +393,7 @@ body {
 .col-islem { width: 1%; }
 
 .tablo-kod {
-  font-size: 9.6px;
   font-weight: 500;
-  line-height: 1.3;
   margin-bottom: 2px;
   color: #2d3540;
 }
@@ -411,8 +409,7 @@ body {
 /* BERTA kırmızı, ABAS mavi — ürün kodlarının tüm ürün listelerinde ortak renk standardı. */
 .kod-blok--a { color: #1769c2; }
 .kod-ayrac { display:inline-block; flex:0 0 2px; width:2px; height:1.15em; margin:0 7px; background:#5b6b7e; vertical-align:middle; opacity:1; border-radius:4px; }
-.urun-adi {
-  font-size: 11.7px; /* 06.10.2026, Abdullah'ın isteğiyle: İŞLEM sütunu (fiyat/H/SEÇ) büyüdüğü için ürün adı %20 küçültüldü (14.6px * 0.8) */
+.urun-adi { /* 06.10.2026, Abdullah'ın isteğiyle: İŞLEM sütunu (fiyat/H/SEÇ) büyüdüğü için ürün adı %20 küçültüldü (14.6px * 0.8) */
   font-weight: 500;
   color: #111;
   overflow: hidden;
@@ -431,14 +428,11 @@ body {
   padding: 4px 6px;
   border-radius: 4px;
   font-weight: bold;
-  font-size: 10.8px;
   white-space: nowrap;
   display: inline-block; border: 1.5px solid #c0392b;
-  font-variant-numeric: tabular-nums;
 }
 /* KURAL (23.09.2026): 1000 EURO ve üzeri fiyatlarda otomatik biraz küçük
    yazı — sütun genişliği sabit olduğu için büyük fiyatlar taşmasın diye. */
-.tablo-fiyat--buyuk { font-size: 10.2px; }
 /* İŞLEM ALANI YENİDEN TASARIMI (01.10.2026, Abdullah'ın isteğiyle, mockup
    üzerinden onaylandı) — EURO sütunu kaldırıldı, fiyat + WEICON bağlantısı +
    AI bilgi + Seç artık tek hücrede, yan yana, kenara yakın. */
@@ -509,25 +503,7 @@ body {
    buton artık tek başına — eskiden ikisinin birlikte kapladığı alanı
    (36.72 + 6 + 50.54 ≈ 93px) dolduracak şekilde genişletildi, metin de
    tek harf "H" yerine "HESAPLA" oldu. SATIRIN/HÜCRENİN TOPLAM GENİŞLİĞİ
-   DEĞİŞMEDİ — sadece tek kalan buton, iki butonun yerini dolduruyor. */
-.btn-hesapla-ac {
-  width: 93px; /* 26.10.2026: eski H (36.72) + boşluk (6) + SEÇ (50.54) yerini aldı */
-  height: 30.24px; /* 28*1.2*0.9 — değişmedi */
-  border: none;
-  border-radius: 8px;
-  font-size: 13px; /* 26.10.2026: "HESAPLA" sığsın diye 16.2px'ten küçültüldü */
-  font-weight: 900;
-  letter-spacing: .3px;
-  line-height: 1;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  padding: 0;
-  background: #1a2a3a;
-  color: #ffffff;
-}
+   DEĞİŞMEDİ — sadece tek kalan buton, iki butonun yerini dolduruyor. */ /* 26.10.2026: eski H (36.72) + boşluk (6) + SEÇ (50.54) yerini aldı */ /* 28*1.2*0.9 — değişmedi */ /* 26.10.2026: "HESAPLA" sığsın diye 16.2px'ten küçültüldü */
 /* 09.12.2026 (Abdullah onayı, B tasarımı): "SEÇ VE / HESAPLA" — yeşil zemin, beyaz, büyük harf, iki satır */
 .btn-hesapla-ac { width:84px; height:44px; border:0; border-radius:8px; font-size:14.5px; font-weight:900; letter-spacing:-.3px; line-height:1.05; white-space:normal; text-align:center; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; background:#249147; color:#fff; box-shadow:0 2px 0 #0e6b34; font-family:inherit; }
 .btn-hesapla-ac:active { opacity: .6; }

@@ -1,41 +1,41 @@
-/* gunun-ozeti.css — TKP.01.01.27-16:35.2001
+/* gunun-ozeti.css — TKP.01.01.27-21:18.2002
    GÜNÜN ÖZETİ (30.12.2026, Abdullah onayı — "p9" ajanda taslağı): sade ajanda, kenardan kenara, küçük yazı,
    DİKKAT kırmızı etiket, öneriler mavi, müşteri adları noktalı altı çizili; uzun bas → küçük menü. */
 .go-sayfa{background:#fbfaf6;color:#1d2733;min-height:100vh;padding-bottom:64px}
 .go-sayfa,.go-sayfa *{-webkit-touch-callout:none}
 .go-bas{padding:5px 5px 4px;border-bottom:2px solid #1d2733}
-.go-bas .t{font-size:16px;font-weight:800;letter-spacing:-.2px}
-.go-bas .g{font-size:11px;color:#6a7480;font-weight:600;margin-top:1px}
+.go-bas .t{font-weight:800;letter-spacing:-.2px}
+.go-bas .g{color:#6a7480;font-weight:600;margin-top:1px}
 .go-ic{padding:0 5px 4px}
-.go-ic h4{margin:6px 0 0;font-size:10px;font-weight:800;letter-spacing:.8px;color:#8a6d2f;text-transform:uppercase}
+.go-ic h4{margin:6px 0 0;font-weight:800;letter-spacing:.8px;color:#8a6d2f;text-transform:uppercase}
 .go-ic h4.dk4{color:#c8202a}
 .go-ic h4.on4{color:#1b5fd1}
 .go-ic h4.yg4{color:#13843f}
 .go-ic h4.mr4{color:#8e3fb5}
-.go-ic p{margin:0;font-size:12px;line-height:1.33;font-weight:500;padding:3px 0;border-bottom:1px solid #e6e2d8;-webkit-user-select:none;user-select:none}
+.go-ic p{margin:0;line-height:1.33;font-weight:500;padding:3px 0;border-bottom:1px solid #e6e2d8;-webkit-user-select:none;user-select:none}
 .go-ic p b{font-weight:800}
 .go-ic p.n{padding-left:9px;text-indent:-9px}
 .go-ic p.n::before{content:"– ";color:#8a6d2f;font-weight:800}
-.go-ic p .dk{display:inline-block;font-size:9.5px;font-weight:900;color:#fff;background:#c8202a;border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:1px;letter-spacing:.3px;text-indent:0}
+.go-ic p .dk{display:inline-block;font-weight:900;color:#fff;background:#c8202a;border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:1px;letter-spacing:.3px;text-indent:0}
 .go-ic p .on{color:#1b5fd1;font-weight:600}
 .go-ic p .kr{color:#c8202a;font-weight:800}
 .go-ic p .yg{color:#13843f;font-weight:800}
-.go-ic p .bkz{color:#1b5fd1;font-weight:700;text-decoration:underline;font-size:11.5px;cursor:pointer}
+.go-ic p .bkz{color:#1b5fd1;font-weight:700;text-decoration:underline;cursor:pointer}
 .go-ic p .m{font-weight:800;color:#0b2545;text-decoration:underline dotted #1b5fd1 1.5px;text-underline-offset:2px;cursor:pointer}
 .go-ic p.ok{background:#dcf3e3;border-bottom-color:#b9e2c6}
-.go-ic p.ok::after{content:" ✓ okundu";font-size:10px;font-weight:900;color:#13843f}
+.go-ic p.ok::after{content:" ✓ okundu";font-weight:900;color:#13843f}
 .go-ic p.yr{background:#eef1f5;color:#6a7480}
-.go-ic p.yr::after{content:" → yarına atıldı";font-size:10px;font-weight:900;color:#5a6b82}
+.go-ic p.yr::after{content:" → yarına atıldı";font-weight:900;color:#5a6b82}
 .go-ic p.il{background:#eef1f5;color:#6a7480}
-.go-ic p.il::after{content:" → " attr(data-t) " tarihine atıldı";font-size:10px;font-weight:900;color:#5a6b82}
-.go-ic p.tm::after{content:" ● temas eklendi";font-size:10px;font-weight:900;color:#1b5fd1}
-.go-ic p.ht::after{content:" ⏰ hatırlatma kuruldu";font-size:10px;font-weight:900;color:#1b5fd1}
+.go-ic p.il::after{content:" → " attr(data-t) " tarihine atıldı";font-weight:900;color:#5a6b82}
+.go-ic p.tm::after{content:" ● temas eklendi";font-weight:900;color:#1b5fd1}
+.go-ic p.ht::after{content:" ⏰ hatırlatma kuruldu";font-weight:900;color:#1b5fd1}
 .go-ic p.sec{background:#fff6c9;outline:2px solid #e0a800;outline-offset:-2px}
-.go-bos{padding:14px 5px;font-size:12.5px;color:#5a6b82;font-weight:600;line-height:1.45}
+.go-bos{padding:14px 5px;color:#5a6b82;font-weight:600;line-height:1.45}
 .go-bos button{margin-top:8px;font:inherit;font-weight:800;color:#1d2733;background:#fff;border:1.5px solid #1d2733;border-radius:8px;padding:5px 14px}
-.go-dip{padding:6px 5px 0;font-size:10px;color:#8a94a2;font-weight:600}
+.go-dip{padding:6px 5px 0;color:#8a94a2;font-weight:600}
 .go-dip a{color:#1b5fd1;text-decoration:underline}
-.go-alt{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:16px;justify-content:space-between;align-items:center;padding:5px 6px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #d9d5ca;background:#fbfaf6;font-size:12.5px;font-weight:800}
+.go-alt{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:5px 6px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #d9d5ca;background:#fbfaf6;font-size:12.5px;font-weight:800}
 .go-alt button{font:inherit;background:none;border:0;padding:4px 0;color:#6a7480}
 .go-alt button.o{color:#1d2733;border:1.5px solid #1d2733;border-radius:8px;padding:4px 14px}
 .go-gol{position:fixed;inset:0;background:rgba(0,0,0,.12);z-index:200}
@@ -53,7 +53,6 @@
 .go-alt{gap:8px}
 .go-alt button.go-kapat{color:#6a7480;border-color:#9aa3ad}
 /* 01.01.2027 (Abdullah): üstte kısa özet — sayaç kutucukları + bölüm satırı; yazı boyu --go-b ölçeğiyle büyütülür */
-.go-sayfa{--go-b:1}
 .go-say{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:5px 0 3px}
 .go-say-k{border-radius:8px;padding:3px 2px 2px;text-align:center;border:1.5px solid}
 .go-say-k b{display:block;font-size:calc(19px * var(--go-b));font-weight:900;line-height:1.1}

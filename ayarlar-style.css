@@ -1,4 +1,4 @@
-/* ayarlar-style.css — TKP.12.12.26-21:03.1853 */
+/* ayarlar-style.css — TKP.01.01.27-21:18.2002 */
 .sayfa { padding: 4px 6px 16px; }
 .sayfa-baslik { font-size: 18px; font-weight: 900; color: #073b70; margin-bottom: 16px; }
 
@@ -172,7 +172,7 @@
 .sheet-buton-satir { display: flex; gap: 4px; margin-top: 11px; }
 .btn-kaydet, .btn-vazgec {
   flex: 1; border-radius: 8px; padding: 12px; min-height: 44px;
-  font-size: 13px; font-weight: 900; cursor: pointer; border: none;
+  font-size: 13px; font-weight: 900; cursor: pointer;
 }
 .btn-kaydet { background: #16a085; color: #fff; border: 1.5px solid #128770; }
 .btn-vazgec { background: #c0392b; color: #fff; border: 1.5px solid #9a2e22; }

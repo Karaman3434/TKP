@@ -1,4 +1,4 @@
-/* cihazlar-style.css — TKP.12.12.26-21:03.1853 */
+/* cihazlar-style.css — TKP.01.01.27-21:18.2002 */
 /* cihazlar-style.css */
 
 .sayfa { padding: 4px 6px 16px; }
@@ -64,7 +64,6 @@
 
 .cz-engelle-btn, .cz-kaldir-btn {
   width: 100%;
-  border: none;
   border-radius: 8px;
   padding: 10px;
   font-size: 13px;
@@ -269,7 +268,6 @@
   padding: 9px 10px;
   font-size: 12.5px;
   font-weight: 800;
-  border: none;
   cursor: pointer;
   width: 100%;
 }

@@ -1,4 +1,4 @@
-/* cihaz-onay-style.css — TKP.26.12.26-23:50.1914
+/* cihaz-onay-style.css — TKP.01.01.27-21:18.2002
    CİHAZ TANITMA + İSTİSNASIZ ONAY (23.12.2026, Abdullah onayı — 4 ekranlı tasarım):
    Giriş ekranındaki "Cihazını Tanıt" adımı ve Onay Bekleniyor ekranı bu ortak parçaları kullanır. */
 .co-adim{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin:0 0 14px; }
@@ -45,7 +45,7 @@
 .co-kart-m{ min-width:0; }
 .co-kart-ad{ font-size:16px; font-weight:900; color:#073b70; word-break:break-word; }
 .co-kart-alt{ font-size:12px; font-weight:700; color:#6a7a8a; margin-top:2px; }
-.co-roz{ margin-left:auto; flex:0 0 auto; font-size:10.5px; font-weight:900; color:#a66a0a; background:#FFF1D6; border-radius:20px; padding:4px 9px; }
+.co-roz{ margin-left:auto; flex:0 0 auto; }
 .co-kv{ display:flex; gap:6px; margin-top:10px; }
 .co-kv > div{ flex:1; min-width:0; background:#F1F4F8; border-radius:10px; padding:6px 8px; }
 .co-kv small{ display:block; font-size:9.5px; font-weight:900; color:#7a8a9a; }

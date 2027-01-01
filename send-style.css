@@ -1,4 +1,4 @@
-/* send-style.css — TKP.13.12.26-10:23.1858 — aynı kural: gradyan/gölge yığılması yok.
+/* send-style.css — TKP.01.01.27-21:18.2002 — aynı kural: gradyan/gölge yığılması yok.
    GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim açılır listesi + Mail/WhatsApp/Tablo
    önizleme pencereleri kenardan kenara (dosya sonundaki iki blok). */
 
@@ -399,7 +399,7 @@ body.as-drawer-kilit { overflow: hidden; }
 .sheet-buton-satir { display: flex; gap: 4px; margin-top: 11px; }
 .btn-kaydet, .btn-vazgec {
   flex: 1; border-radius: 8px; padding: 12px; min-height: 44px;
-  font-size: 13px; font-weight: 900; cursor: pointer; border: none;
+  font-size: 13px; font-weight: 900; cursor: pointer;
 }
 .btn-kaydet { background: #16a085; color: #fff; border: 1.5px solid #128770;}
 .btn-vazgec { background: #c0392b; color: #fff; border: 1.5px solid #9a2e22;}
@@ -672,12 +672,12 @@ body.as-drawer-kilit { overflow: hidden; }
 /* E-POSTA GÖRSELİ: Mail Önizleme ile birebir aynı işlem/tarih paneli. */
 #belgeGorselAlani .mail-giden-belge-baslik{width:100%;box-sizing:border-box;padding:0;margin:0 0 3.78px;}
 #belgeGorselAlani .mail-giden-belge-baslik .belge-form-baslik{
-  display:block;min-height:0;box-sizing:border-box;padding:0;margin:0 0 3.4px;
+  display:block;margin:0 0 3.4px;
   border:0;border-radius:0;background:transparent;text-align:center;
   font-size:23px;line-height:1.008;font-weight:950;letter-spacing:.2px;
 }
 #belgeGorselAlani .mail-giden-belge-baslik .belge-form-baslik-etiket{
-  display:block;font-size:inherit;line-height:inherit;font-weight:inherit;color:inherit;
+  display:block;font-size:inherit;font-weight:inherit;color:inherit;
 }
 #belgeGorselAlani .mail-onizleme-tarih-saat{
   min-height:33px;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:center;
@@ -913,7 +913,7 @@ body.as-drawer-kilit { overflow: hidden; }
 /* 23.11.2026 — Belgeye kalıcı bağlanan Mail NOT paneli */
 .mail-not-sheet textarea{width:100%;box-sizing:border-box;min-height:110px;padding:12px;border:1px solid #9db9dc;border-radius:12px;font:inherit;resize:vertical;}
 .mail-not-aciklama{font-size:14px;color:#5b6b7e;margin:0 0 12px;}
-.mail-not-giden{box-sizing:border-box;width:100%;margin:0 0 3.78px;padding:6px 12px;border:1px solid #e7c34a;border-radius:12px;background:#fff8dc;color:#101820;font-family:Arial,sans-serif;font-size:15px;line-height:1.35;}
+.mail-not-giden{margin:0 0 3.78px;padding:6px 12px;border:1px solid #e7c34a;border-radius:12px;background:#fff8dc;color:#101820;font-family:Arial,sans-serif;font-size:15px;line-height:1.35;}
 .mail-not-giden-baslik{font-weight:800;color:#073b78;margin-bottom:3px;}
 
 
@@ -922,33 +922,17 @@ body.as-drawer-kilit { overflow: hidden; }
    Dar ekranlarda sabit 7 sütun ölçülerinin içerik tarafından ezilip sıkışmasını önle. */
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-kart--urun-cerceveli {
   width:100%; max-width:100%; min-width:0; box-sizing:border-box;
-  overflow:hidden; border:2px solid #073b70; border-radius:14px;
 }
 #mailOnizlemeOverlay #mailOnizlemeTablo .data-table-container {
   width:100%; max-width:100%; min-width:0; overflow-x:auto; overflow-y:hidden;
   box-sizing:border-box; margin:0; padding:0; -webkit-overflow-scrolling:touch;
 }
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) {
-  width:100%; min-width:560px; table-layout:fixed; border-collapse:collapse; box-sizing:border-box;
+#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) { min-width:560px; box-sizing:border-box;
 }
 #mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) th,
 #mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) td {
   box-sizing:border-box; padding:3px 2px!important; overflow-wrap:anywhere;
 }
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) th:nth-child(1),
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) td:nth-child(1) {width:3%!important;}
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) th:nth-child(2),
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) td:nth-child(2) {width:34%!important;}
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) th:nth-child(3),
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) td:nth-child(3) {width:9%!important;}
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) th:nth-child(4),
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) td:nth-child(4) {width:10%!important;}
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) th:nth-child(5),
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) td:nth-child(5) {width:10%!important;}
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) th:nth-child(6),
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) td:nth-child(6) {width:16%!important;}
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) th:nth-child(7),
-#mailOnizlemeOverlay #mailOnizlemeTablo table.belge-urun-tablo:not(.belge-urun-tablo--basit) td:nth-child(7) {width:18%!important;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .mail-not-giden {
   display:block; width:100%; max-width:100%; box-sizing:border-box;
   margin:0 0 3.78px!important; padding:6px 12px!important; border:1.5px solid #e7c34a!important;
@@ -962,27 +946,17 @@ body.as-drawer-kilit { overflow: hidden; }
 
 /* 23.11.2026 — MAIL ÖNİZLEME: onaylanan yeni sipariş formu görünümü.
    Sadece Mail önizleme alanına kapsamlıdır; diğer sayfalara/çıktılara taşınmaz. */
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve {
-  background:#fff; border:2px solid #073B70; border-radius:14px;
-  padding:7.2px 10px; margin:3.6px 0 7.2px; box-sizing:border-box;
-}
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok {
-  border-bottom:1px solid #9db9dc; margin:0; padding:5px 0;
-}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok:last-child {border-bottom:0;padding-bottom:2px;}
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok-etiket {margin:5px 0 2px;color:#073B70;font-weight:800;}
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-kart {background:#ffffff;border:0;border-radius:8px;padding:6px 8px;}
+#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok-etiket {font-weight:800;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok-etiket:first-child {margin-top:0;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-not-cerceve {
-  border:1.5px solid #e7bd39; background:#faeeda; border-radius:14px;
-  padding:6.3px 10px; margin:5.4px 0 7.2px; box-sizing:border-box;
+  border:1.5px solid #e7bd39; background:#faeeda; border-radius:14px; box-sizing:border-box;
 }
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-not-cerceve .ck-kart {background:transparent;border:0;padding:2px 0;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-not-cerceve .ck-blok-etiket {color:#073b78;font-weight:900;margin:0 0 4px;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .ozet-satir-3--birlesik {display:flex;gap:4.5px 5px;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .ozet-alan {min-width:0;flex:1;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-kart--urun-cerceveli {border:2px solid #073B70;border-radius:14px;overflow:hidden;}
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-kart--urun-cerceveli .data-table-container {overflow-x:auto;max-width:100%;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-gt-kutu {border-radius:14px;margin-top:0;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-kart {margin-bottom:3.6px;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-kart-ayrac {height:0;margin:0;}
@@ -990,36 +964,25 @@ body.as-drawer-kilit { overflow: hidden; }
 
 /* 23.11.2026 — MAIL GİDEN FORM: yeni Sipariş formu görsel dilini mail canvas çıktısına uygula.
    Yalnız mail kanalı wrapper'ı (.mail-giden-yeni-form-tasarim) kapsamındadır. */
-.mail-giden-yeni-form-tasarim { width:100%; max-width:900px; margin:0 auto; padding:3.6px 2mm 9px; box-sizing:border-box; background:#fff; font-family:Arial,sans-serif; }
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve { border:2px solid #073B70; border-radius:14px; padding:3.6px 10px 7.2px; margin:3.6px 0 5.4px; box-sizing:border-box; background:#fff; }
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok { border-bottom:1px solid #9db9dc; padding:6px 0; margin:0; }
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok:last-child { border-bottom:0; }
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok-etiket { color:#073B70; font-weight:800; margin:4px 0 3px; }
-.mail-giden-yeni-form-tasarim .mail-not-giden{ border:1.5px solid #e7bd39!important; background:#faeeda!important; border-radius:14px!important; padding:8px 10px!important; margin:6px 0 8px!important; box-sizing:border-box; }
-.mail-giden-yeni-form-tasarim .belge-not-cerceve{ border:1.5px solid #e7bd39!important; background:#faeeda!important; border-radius:14px!important; padding:7.2px 10px!important; margin:5.4px 0 7.2px!important; box-sizing:border-box; }
-.mail-giden-yeni-form-tasarim .belge-kart--urun-cerceveli { border:2px solid #073B70; border-radius:14px; overflow:hidden; box-sizing:border-box; margin:0 0 3.4px; }
-.mail-giden-yeni-form-tasarim .belge-kart--urun-cerceveli .data-table-container { margin:0; border:0; border-radius:0; overflow-x:auto; }
-.mail-giden-yeni-form-tasarim .belge-gt-kutu { border-radius:14px; margin-top:0; }
-.mail-giden-yeni-form-tasarim .belge-kart-ayrac { height:0; margin:0; }
+.mail-giden-yeni-form-tasarim { padding:3.6px 2mm 9px; background:#fff; font-family:Arial,sans-serif; }
+.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok-etiket { font-weight:800; }
 
 
 /* 23.11.2026 — MAIL PREVIEW FORM STYLE ENFORCEMENT (isolated to mail preview) */
-#mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim { width:100%; max-width:900px; margin:0 auto; padding:3.6px 2mm 9px!important; box-sizing:border-box!important; background:#fff!important; font-family:Arial,sans-serif!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve { border:2px solid #073B70!important; border-radius:14px!important; padding:3.6px 10px 7.2px!important; margin:3.6px 0 5.4px!important; box-sizing:border-box!important; background:#fff!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok { border-bottom:1px solid #9db9dc!important; padding:6px 0!important; margin:0!important; }
+#mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim { padding:3.6px 2mm 9px!important; background:#fff!important; font-family:Arial,sans-serif!important; }
+#mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve { margin:3.6px 0 5.4px!important; }
+#mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok { border-bottom:1px solid #9db9dc!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok:last-child { border-bottom:0!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok-etiket { color:#073B70!important; font-weight:800!important; margin:4px 0 3px!important; }
+#mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok-etiket { color:#073B70!important; font-weight:800!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .mail-not-giden{ border:1.5px solid #e7bd39!important; background:#faeeda!important; border-radius:14px!important; padding:8px 10px!important; margin:6px 0 8px!important; box-sizing:border-box!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-not-cerceve{ border:1.5px solid #e7bd39!important; background:#faeeda!important; border-radius:14px!important; padding:7.2px 10px!important; margin:5.4px 0 7.2px!important; box-sizing:border-box!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-kart--urun-cerceveli { border:2px solid #073B70!important; border-radius:14px!important; overflow:hidden!important; box-sizing:border-box!important; margin:0 0 3.4px!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-kart--urun-cerceveli .data-table-container { margin:0!important; border:0!important; border-radius:0!important; overflow-x:auto!important; }
+#mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-kart--urun-cerceveli .data-table-container { margin:0!important; border:0!important; border-radius:0!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-gt-kutu { border-radius:14px!important; margin-top:0!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim .belge-kart-ayrac { height:0!important; margin:0!important; }
 
 
 /* 23.11.2026 — ABDULLAH ONAYI: Mail önizleme + mail gövdesi cari blok tek çerçeve; ürün tablosu başlıkları lacivert (İSK/NET hariç). */
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve { border:2px solid #073B70!important; border-radius:14px!important; box-sizing:border-box!important; background:#fff!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .teslimat-adres-vurgulu,
 .mail-giden-yeni-form-tasarim .teslimat-adres-vurgulu { border:2px solid #d62828!important; border-radius:12px!important; padding:7px 8px 8px!important; margin:4px 0!important; box-sizing:border-box!important; background:#fff!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .teslimat-adres-vurgulu .ck-blok-etiket--teslimat,
@@ -1036,31 +999,11 @@ body.as-drawer-kilit { overflow: hidden; }
 
 
 /* 23.11.2026 — Kullanıcının açık onayı: Mail önizleme + mail çıktısı, onaylanan mockup'taki beyaz cari alanları ve ölçülü ortak çerçeve. */
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve { background:#fff!important; border:2px solid #073B70!important; border-radius:14px!important; padding:7.2px 10px!important; box-sizing:border-box!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok { background:#fff!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-kart,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-kart { background:#fff!important; border:0!important; border-radius:0!important; box-shadow:none!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu { background:#fff!important; border:2px solid #d62828!important; border-radius:12px!important; padding:7px 8px!important; margin:4px 0!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok-etiket--teslimat,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok-etiket--teslimat { color:#c81e2a!important; }
 
 
 /* 23.11.2026 — ABDULLAH onayı: Mail önizleme + mail gövdesi cari bölümünün 1 mm sıkı yerleşimi ve kenar boşlukları. */
-#mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim,
-.mail-giden-yeni-form-tasarim { padding-left:1mm!important; padding-right:1mm!important; box-sizing:border-box!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve { margin:1mm 0!important; padding:1mm!important; box-sizing:border-box!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok { padding:1mm 0!important; margin:0!important; border-bottom:0!important; background:#fff!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok-etiket,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok-etiket { display:flex!important; align-items:center!important; gap:1mm!important; margin:0 0 1mm!important; padding:0!important; line-height:1.15!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-kart,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-kart { padding:1mm!important; margin:0!important; border:0!important; border-radius:0!important; background:#fff!important; box-shadow:none!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu { padding:1mm!important; margin:1mm 0!important; border:2px solid #d62828!important; border-radius:12px!important; background:#fff!important; }
+.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok { border-bottom:0!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-kart--urun-cerceveli,
 .mail-giden-yeni-form-tasarim .belge-kart--urun-cerceveli { margin:0 0 3.4px!important; }
 
@@ -1090,22 +1033,16 @@ body.as-drawer-kilit { overflow: hidden; }
 .mail-giden-yeni-form-tasarim { width:100%!important; max-width:none!important; margin:0!important; padding-left:1mm!important; padding-right:1mm!important; box-sizing:border-box!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .mail-giden-yeni-form-tasarim { width:100%!important; max-width:none!important; margin:0!important; padding-left:1mm!important; padding-right:1mm!important; box-sizing:border-box!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo { width:100%!important; max-width:none!important; box-sizing:border-box!important; }
-#belgeGorselAlani .mail-giden-yeni-form-tasarim { width:100%!important; max-width:none!important; margin:0!important; padding-left:1mm!important; padding-right:1mm!important; box-sizing:border-box!important; }
+#belgeGorselAlani .mail-giden-yeni-form-tasarim { margin:0!important; padding-left:1mm!important; padding-right:1mm!important; }
 
 
 /* 23.11.2026 — ABDULLAH ONAYI: Mail önizleme + mail gövdesine kopyalanan form, cari alanlar tek dış çerçeve içinde yatay ayraçlı. */
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .cari-form-bolum,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .cari-form-bolum { display:block!important; width:100%!important; box-sizing:border-box!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .cari-form-ayrac,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .cari-form-ayrac { display:block!important; width:100%!important; height:1px!important; min-height:1px!important; background:#073B70!important; margin:2mm 0!important; border:0!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .cari-form-bolum .ck-blok-etiket,
 .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .cari-form-bolum .ck-blok-etiket { margin:0 0 1mm!important; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .cari-form-bolum .ck-blok,
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .cari-form-bolum .ck-kart,
 .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .cari-form-bolum .ck-blok,
 .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .cari-form-bolum .ck-kart { border:0!important; box-shadow:none!important; border-radius:0!important; background:transparent!important; }
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu { border:2px solid #d62828!important; border-radius:12px!important; padding:2mm!important; margin:0!important; box-sizing:border-box!important; background:#fff!important; }
 
 
 /* 23.11.2026 — Abdullah onaylı kompakt işlem/cari paneli; mail önizleme ve gönderilen mail formu kapsamı. */
@@ -1117,10 +1054,6 @@ body.as-drawer-kilit { overflow: hidden; }
 #tamOnizlemeAlani .belge-form-baslik-etiket,
 #belgeGorselAlani .mail-giden-belge-baslik .belge-form-baslik-etiket,
 .mail-giden-yeni-form-tasarim .belge-form-baslik-etiket{line-height:0.945!important;padding:0!important;}
-#mailOnizlemeTablo .musteri-serit,
-#tamOnizlemeAlani .musteri-serit,
-#belgeGorselAlani .musteri-serit,
-.mail-giden-yeni-form-tasarim .musteri-serit{min-height:32px!important;padding:1.5px 6px!important;box-sizing:border-box!important;}
 
 
 /* 23.11.2026 — Mail önizleme/giden mail cari panelinde isim kırpılmasını düzelt; +1mm üst-alt dolgu ve merkezleme. */
@@ -1133,11 +1066,11 @@ body.as-drawer-kilit { overflow: hidden; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve,
 #tamOnizlemeAlani .belge-adres-yetkili-cerceve,
 #belgeGorselAlani .belge-adres-yetkili-cerceve,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve{border:2px solid #073B70!important;border-radius:14px!important;background:#fff!important;padding:2mm!important;margin:1mm 0!important;box-sizing:border-box!important;}
+.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve{border:2px solid #073B70!important;border-radius:14px!important;background:#fff!important;box-sizing:border-box!important;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .cari-form-ayrac,
 #tamOnizlemeAlani .belge-adres-yetkili-cerceve .cari-form-ayrac,
 #belgeGorselAlani .belge-adres-yetkili-cerceve .cari-form-ayrac,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .cari-form-ayrac{display:block!important;height:1px!important;min-height:1px!important;width:100%!important;background:#073B70!important;border:0!important;margin:1.5mm 0!important;}
+.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .cari-form-ayrac{display:block!important;height:1px!important;min-height:1px!important;width:100%!important;background:#073B70!important;border:0!important;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .cari-form-bolum,
 #tamOnizlemeAlani .belge-adres-yetkili-cerceve .cari-form-bolum,
 #belgeGorselAlani .belge-adres-yetkili-cerceve .cari-form-bolum,
@@ -1145,19 +1078,19 @@ body.as-drawer-kilit { overflow: hidden; }
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok-etiket,
 #tamOnizlemeAlani .belge-adres-yetkili-cerceve .ck-blok-etiket,
 #belgeGorselAlani .belge-adres-yetkili-cerceve .ck-blok-etiket,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok-etiket{display:flex!important;align-items:center!important;gap:1mm!important;margin:0 0 1mm!important;padding:0 1mm!important;line-height:1.15!important;color:#073B70!important;}
+.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok-etiket{display:flex!important;align-items:center!important;color:#073B70!important;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok,
 #tamOnizlemeAlani .belge-adres-yetkili-cerceve .ck-blok,
 #belgeGorselAlani .belge-adres-yetkili-cerceve .ck-blok,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok{margin:0!important;padding:0 1mm 1mm!important;border:0!important;background:#fff!important;box-shadow:none!important;}
+.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok{margin:0!important;border:0!important;background:#fff!important;box-shadow:none!important;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-kart,
 #tamOnizlemeAlani .belge-adres-yetkili-cerceve .ck-kart,
 #belgeGorselAlani .belge-adres-yetkili-cerceve .ck-kart,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-kart{padding:0 1mm!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;}
+.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-kart{margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu,
 #tamOnizlemeAlani .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu,
 #belgeGorselAlani .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu{border:2px solid #d62828!important;border-radius:12px!important;padding:2mm!important;margin:1mm 0!important;background:#fff!important;box-sizing:border-box!important;}
+.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu{border:2px solid #d62828!important;border-radius:12px!important;background:#fff!important;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .ck-blok-etiket--teslimat,
 #tamOnizlemeAlani .belge-adres-yetkili-cerceve .ck-blok-etiket--teslimat,
 #belgeGorselAlani .belge-adres-yetkili-cerceve .ck-blok-etiket--teslimat,
@@ -1273,12 +1206,6 @@ body.as-drawer-kilit { overflow: hidden; }
 #belgeGorselAlani .belge-adres-yetkili-cerceve .ck-kart,
 .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-kart{
   padding:0 .5mm!important; line-height:1.15!important;
-}
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu,
-#tamOnizlemeAlani .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu,
-#belgeGorselAlani .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu,
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu{
-  padding:1.25mm!important; margin:.5mm 0!important;
 }
 
 
@@ -1406,9 +1333,6 @@ body.as-drawer-kilit { overflow: hidden; }
 .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .cari-form-bolum .ck-kart {
   margin:0!important; padding:0!important;
 }
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu {
-  margin:1mm 0!important; padding:1mm!important;
-}
 
 
 /* 24.11.2026 — ABDULLAH ONAYI: Mail uygulamasına kopyalanan işlem formu
@@ -1423,9 +1347,6 @@ body.as-drawer-kilit { overflow: hidden; }
 #belgeGorselAlani .belge-adres-yetkili-cerceve .cari-form-bolum .ck-blok,
 #belgeGorselAlani .belge-adres-yetkili-cerceve .cari-form-bolum .ck-kart{
   padding:0!important; margin:0!important;
-}
-#belgeGorselAlani .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu{
-  padding:1mm!important; margin:.5mm 0!important;
 }
 
 /* 24.11.2026 — Onaylı referans işlem formu mail tablosu: PRİM sütunu yok; 7 sütunun genişlikleri yeniden dağıtılır. */
@@ -1468,13 +1389,10 @@ body.as-drawer-kilit { overflow: hidden; }
 }
 .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve {
   background:#fff!important; border:2px solid #073B70!important; border-radius:14px!important;
-  padding:4.5px 10px 6.3px!important; margin:3.6px 0 5.4px!important; box-sizing:border-box!important;
 }
 .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok {
-  background:#fff!important; margin:0!important; padding:5px 0!important;
-  border-bottom:1px solid #9db9dc!important;
+  background:#fff!important;
 }
-.mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok:last-child {border-bottom:0!important;}
 .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-kart {
   background:#fff!important; border:0!important; border-radius:0!important; box-shadow:none!important;
 }
@@ -1599,9 +1517,9 @@ body.as-drawer-kilit { overflow: hidden; }
 
 /* 24.11.2026 — Mail önizleme NOT paneli kompakt/satır içi */
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-not-cerceve{padding:2.7px 8px!important;margin:3.6px 0 5.4px!important;}
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-not-satir{display:flex;align-items:flex-start;gap:6.3px 7px;padding:0;margin:0;}
+#mailOnizlemeOverlay #mailOnizlemeTablo .belge-not-satir{gap:6.3px 7px;padding:0;margin:0;}
 #mailOnizlemeOverlay #mailOnizlemeTablo .belge-not-etiket{flex:0 0 auto;color:#d62828;font-weight:900;font-size:12px;line-height:1.26;}
-#mailOnizlemeOverlay #mailOnizlemeTablo .belge-not-metin{flex:1;min-width:0;font-size:12px;line-height:1.26;white-space:pre-line;overflow-wrap:anywhere;}
+#mailOnizlemeOverlay #mailOnizlemeTablo .belge-not-metin{font-size:12px;line-height:1.26;}
 
 /* 24.11.2026 — Mail PNG tablosunda SR başlığı boş; sütun ve sıra numaraları korunur, sayısal hücre tipografisi standart. */
 #belgeGorselAlani table.belge-urun-tablo:not(.belge-urun-tablo--basit) tbody td:nth-child(4),
@@ -1753,7 +1671,6 @@ body.as-drawer-kilit { overflow: hidden; }
 
 
 /* WhatsApp PNG sade tablo NET etiketi: yeşil başlık zemini. */
-#belgeGorselAlani table.belge-urun-tablo.belge-urun-tablo--basit thead th:nth-child(3){background:#07852e!important;color:#fff!important;}
 
 
 /* 25.11.2026 Abdullah onayı — NOT paneli: NOT etiketi ve içerik aynı satırdan başlar; uzun içerik metin alanında doğal olarak sarar. Yalnız işlem formu NOT paneli. */
@@ -1850,18 +1767,8 @@ body.as-drawer-kilit { overflow: hidden; }
 
 
 /* 25.11.2026 — ABDULLAH ONAYI: Fatura/Teslimat/Yetkili ortak referans ölçüsü. Gönder canlı önizlemesi ve PNG mail işlem formu aynı panel ölçülerini kullanır. */
-#tamOnizlemeAlani .belge-adres-yetkili-cerceve,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve{display:block!important;width:100%!important;box-sizing:border-box!important;padding:2mm!important;margin:1mm 0!important;border:2px solid #073B70!important;border-radius:14px!important;background:#fff!important;gap:0!important;}
-#tamOnizlemeAlani .belge-adres-yetkili-cerceve .cari-form-bolum,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .cari-form-bolum{display:block!important;width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important;}
-#tamOnizlemeAlani .belge-adres-yetkili-cerceve .cari-form-ayrac,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .cari-form-ayrac{height:1px!important;min-height:1px!important;margin:1.5mm 0!important;background:#073B70!important;border:0!important;}
 #tamOnizlemeAlani .belge-adres-yetkili-cerceve .ck-blok-etiket,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok-etiket{display:block!important;margin:0 0 1mm!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:14px!important;line-height:1.15!important;font-weight:800!important;color:#073B70!important;}
 #tamOnizlemeAlani .belge-adres-yetkili-cerceve .ck-blok,#tamOnizlemeAlani .belge-adres-yetkili-cerceve .ck-kart,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-kart{display:block!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:16px!important;line-height:1.25!important;box-sizing:border-box!important;}
-#tamOnizlemeAlani .belge-adres-yetkili-cerceve .ck-kart-liste,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-kart-liste{display:block!important;margin:0!important;padding:0!important;gap:0!important;}
-#tamOnizlemeAlani .belge-adres-yetkili-cerceve .ck-kart-iletisim,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-kart-iletisim{margin-top:1mm!important;padding-top:0!important;font-size:14px!important;line-height:1.2!important;}
-#tamOnizlemeAlani .belge-adres-yetkili-cerceve .ck-iletisim-parca,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-iletisim-parca{font-size:14px!important;line-height:1.2!important;}
-#tamOnizlemeAlani .belge-adres-yetkili-cerceve .belge-yetkili-satir,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .belge-yetkili-satir{margin:0!important;padding:0!important;border:0!important;font-size:16px!important;line-height:1.125!important;}
-#tamOnizlemeAlani .belge-adres-yetkili-cerceve .belge-yetkili-detay,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .belge-yetkili-detay{font-size:14px!important;}
-#tamOnizlemeAlani .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .teslimat-adres-vurgulu{display:block!important;margin:1mm 0!important;padding:1.5mm!important;border:2px solid #d62828!important;border-radius:12px!important;background:#fff!important;box-sizing:border-box!important;}
-#tamOnizlemeAlani .belge-adres-yetkili-cerceve .ck-blok-etiket--teslimat,#belgeGorselAlani .mail-giden-yeni-form-tasarim .belge-adres-yetkili-cerceve .ck-blok-etiket--teslimat{color:#c81e2a!important;}
 
 
 /* ABDULLAH ONAYLI ORTAK CARI PANEL STANDARDI — 25.11.2026

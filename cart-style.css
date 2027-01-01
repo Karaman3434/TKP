@@ -1,5 +1,5 @@
 /*
-  cart-style.css — TKP.13.12.26-10:23.1858
+  cart-style.css — TKP.01.01.27-21:18.2002
   GÜNCELLEME (04.11.2026, Abdullah onayı — mockup üzerinden): İşlem Geçmişi
   penceresi (#musteriGecmisOverlay) kenardan kenara + büyük okunaklı tablo.
   (önceki: TKP.15.11.26-14:45.1648)
@@ -90,26 +90,10 @@
   margin-bottom: 8px;
   gap: 8px;
 }
-.sepet-urun-ad {
-  font-size: 15px;
-  font-weight: 800;
-  color: #111;
-}
-.sepet-urun-kod {
-  font-size: 11px;
-  color: #44494f;
-  margin-top: 2px;
-}
 .sepet-sil-btn {
   flex-shrink: 0;
-  background: #fdeaea;
-  color: #c0392b;
-  border: 1px solid #c0392b;
   border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 12px;
   font-weight: 800;
-  cursor: pointer;
 }
 
 .hesap-alan-grid {
@@ -237,8 +221,6 @@
   padding: 8px 10px;
   text-align: left;
 }
-.sepet-grup-baslik--sari { background: #faeeda; color: #b7601f; border: 1.5px solid #b7601f;}
-.sepet-grup-baslik--yesil { background: #eafaf0; color: #0e6b34; border: 1.5px solid #0e6b34;}
 .sepet-satir--sari { background: #faeeda; }
 .sepet-satir--yesil { background: #eafaf0; }
 .sepet-urun-ad {
@@ -553,7 +535,6 @@
 .hesapla-overlay {
   position: fixed;
   top: var(--ust-sabit-yukseklik, 100px); left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.55);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -779,8 +760,6 @@
 }
 /* 08.11.2026: pencerenin üst boşluğu 18px → 9px (%50) — yalnız cart.html (ortak
    .hesapla-kutu'yu kullanan calc.html etkilenmesin diye ayrı sınıf). */
-.hesapla-kutu.hesapla-kutu--sepet { padding-top: 9px; }
-.hesapla-kutu.hesapla-kutu--sepet .hesapla-baslik { line-height: 1.1; }
 .hesapla-kutu.hesapla-kutu--sepet .hesapla-kod { margin-bottom: 0; line-height: 1.15; }
 .hesapla-kutu .hp-baslik-sol { flex: 1; min-width: 0; }
 .hesapla-kutu .hp-baslik-sol .hesapla-kod { margin-bottom: 0; }
@@ -1006,11 +985,6 @@ body.cart-sayfa .belge-belge-baslik-serit--mavi { justify-content: center; }
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }
-.hesapla-kutu.hesapla-kutu--sepet .hc-kutu--isk {
-  height: auto;
-  min-height: 68px;
-  overflow: visible;
-}
 .hesapla-kutu.hesapla-kutu--sepet .hc-kutu--fatura {
   background: linear-gradient(180deg, #004f99 0%, #073b70 100%);
   border: 1.5px solid #062d58;
@@ -1057,76 +1031,12 @@ body.cart-sayfa .ub-sayfa-etiket b {
 
 /* Günün EUR kuru: ana sayfadaki güncel döviz kartı diliyle uyumlu,
    mevcut hpKurDeger ve hpKurIpucu kimlikleri/olayları aynen korunur. */
-body.cart-sayfa .kur-ust-satir {
-  display: grid;
-  grid-template-columns: minmax(105px, 1fr) minmax(120px, 1.15fr) minmax(88px, .9fr);
-  align-items: center;
-  gap: 6px;
-  width: calc(100% - 16px);
-  min-height: 58px;
-  margin: 6px 8px 7px;
-  padding: 6px 9px;
-  border: 1.5px solid #95bdf0;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #f3f5f9 0%, #e3edfb 100%);
-  color: #073b70;
-  box-shadow: 0 2px 5px rgba(12,55,105,.10);
-  text-align: left;
-}
-body.cart-sayfa .kur-ust-baslik {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  min-width: 0;
-  color: #004f99;
-  line-height: 1.1;
-}
-body.cart-sayfa .kur-ust-baslik strong {
-  display: flex; align-items: center; gap: 5px;
-  font-size: 12px;
-  font-weight: 900;
-  white-space: nowrap;
-}
-body.cart-sayfa .kur-ust-baslik small {
-  font-size: 9.6px;
-  font-weight: 700;
-  color: #5b6b7e;
-  white-space: nowrap;
-}
 body.cart-sayfa .kur-ust-deger {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
-  padding: 4px 6px;
   border-left: 1px solid #b8c9df;
   border-right: 1px solid #b8c9df;
-  white-space: nowrap;
-  color: #073b70;
 }
-body.cart-sayfa .kur-ust-deger b {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-size: 13.2px;
-  font-weight: 900;
-}
-body.cart-sayfa .kur-ust-satir #hpKurDeger {
-  font-size: 22.8px;
-  font-weight: 900;
-  color: #073b70;
-  font-variant-numeric: tabular-nums;
-}
-body.cart-sayfa .kur-ust-ipucu {
-  min-width: 0;
-  font-size: 10.8px;
-  line-height: 1.2;
-  font-weight: 800;
-  color: #45627f;
-  text-align: center;
-}
-.kur-ust-logo { display:inline-flex; font-size:18px; line-height:1; vertical-align:middle; }
-.kur-ust-bayrak { display:inline-flex; font-size:18px; line-height:1; vertical-align:middle; }
+.kur-ust-logo { vertical-align:middle; }
+.kur-ust-bayrak { vertical-align:middle; }
 @media (max-width: 380px) {
   body.cart-sayfa .kur-ust-satir {
     grid-template-columns: minmax(91px, 1fr) minmax(112px, 1.1fr) minmax(72px, .8fr);
@@ -1143,9 +1053,6 @@ body.cart-sayfa .kur-ust-ipucu {
 }
 
 /* PRİM paneli: başlık, ORAN/TUTAR etiketleri ve iki değer birlikte %20 küçültüldü. */
-.hesapla-kutu.hesapla-kutu--sepet .hp-prim {
-  margin-top: 8px;
-}
 .hesapla-kutu.hesapla-kutu--sepet .hp-prim-baslik {
   top: -7px;
   padding: 0 6px;
@@ -1177,13 +1084,12 @@ body.cart-sayfa .kur-ust-ipucu {
 
 /* 13.11.2026 — İSKONTO ETİKETİ TAM GÖRÜNSÜN */
 .hesapla-kutu.hesapla-kutu--sepet .hc-kutu--isk {
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  height:74px; min-height:74px; padding:5px 8px 4px; gap:3px;
+  display:flex; flex-direction:column; align-items:center;
+  height:74px; min-height:74px; padding:5px 8px 4px;
   overflow:visible; box-sizing:border-box;
 }
 .hesapla-kutu.hesapla-kutu--sepet .hc-kutu--isk .hc-kutu-etiket {
-  display:block; flex:0 0 auto; width:100%; min-height:15px;
-  padding:2px 0 1px; line-height:1.2; white-space:nowrap;
+  display:block; flex:0 0 auto; width:100%; white-space:nowrap;
   overflow:visible; position:relative; z-index:1;
 }
 .hesapla-kutu.hesapla-kutu--sepet .hc-kutu--isk input {
@@ -1328,8 +1234,7 @@ body.cart-sayfa .kur-sr-only {
   font-size: 15px !important;         /* 12.5px -> +%20 */
   padding: 4px 2px !important;
 }
-.belge-urun-tablo .belge-td-urun-kod {
-  font-size: 11.52px !important;      /* 9.6px -> +%20 */
+.belge-urun-tablo .belge-td-urun-kod {      /* 9.6px -> +%20 */
   line-height: 1.035 !important;
   letter-spacing: -0.15px;
 }
@@ -1337,26 +1242,12 @@ body.cart-sayfa .kur-sr-only {
   font-size: 15.44px !important;      /* 14.3px -> +%20 */
   line-height: 1.035 !important;
   margin-top: 0.9px !important;
-}
-.belge-urun-tablo .belge-para-sayi,
-.belge-urun-tablo .belge-td-sayi {
-  font-size: 15.6px !important;       /* 13px -> +%20 */
-  line-height: 1.035 !important;
-  font-variant-numeric: tabular-nums;
-}
-.belge-urun-tablo .belge-para-sayi--buyuk,
-.belge-urun-tablo .belge-td-sayi--buyuk {
-  font-size: 12.8px !important;       /* 1000+ rakamlar da eski ölçüye göre +%20 */
-}
+}       /* 13px -> +%20 */       /* 1000+ rakamlar da eski ölçüye göre +%20 */
 .belge-urun-tablo .belge-para-birim,
 .belge-urun-tablo .belge-td-birim {
   font-size: 9.6px !important;        /* 8px -> +%20 */
   line-height: 0.99 !important;
-}
-.belge-urun-tablo .belge-td-prim,
-.belge-urun-tablo .belge-td-prim-tek {
-  font-size: 13.2px !important;       /* 11px -> +%20 */
-}
+}       /* 11px -> +%20 */
 .belge-urun-tablo .belge-td-sira {
   font-size: 13.2px !important;
 }
@@ -1393,11 +1284,8 @@ body.cart-sayfa .kur-sr-only {
 .cart-sayfa .ub-sayfa-etiket.cart-islem-etiketi {
   display:flex !important;
   align-items:center;
-  justify-content:center;
-  width:100%;
   min-height:38px;
   box-sizing:border-box;
-  margin:0 !important;
   padding:4px 8px !important;
   background:#fff !important;
   color:#073b70 !important;
@@ -1485,51 +1373,27 @@ body.cart-sayfa .belge-td-urun-kod .kod-blok { display:block !important; white-s
 
 /* Tarih paneli, ortak belge başlık şeritleriyle aynı 40px ölçü standardında. */
 body.cart-sayfa .cart-tarih-paneli {
-  min-height:36px !important;
-  height:40px;
-  margin:1mm 0 !important;
-  padding:2.25px 16px !important;
   box-sizing:border-box !important;
   border-radius:12px !important;
   border-width:1.5px !important;
-  font-size:13.2px !important;
-  gap:3mm !important;
 }
-body.cart-sayfa .cart-tarih-takvim,
-body.cart-sayfa .cart-tarih-saat-ikon { font-size:16px !important; }
 
 
 /* Geçmiş alımları penceresi: sağ/sol kenara bağlı değil, ekranın tam ortasında. */
 body.cart-sayfa .cart-gecmis-popover:not([hidden]) {
-  position:fixed !important;
-  inset:0 !important;
   z-index:100500 !important;
-  display:flex !important;
   align-items:center !important;
   justify-content:center !important;
   padding:16px 12px !important;
   box-sizing:border-box !important;
   overflow-y:auto !important;
-  background:rgba(7,22,43,.48) !important;
-  pointer-events:auto !important;
 }
 body.cart-sayfa .cart-gecmis-popover > .tip-secim-kutu {
-  position:relative !important;
   inset:auto !important;
   left:auto !important;
   top:auto !important;
-  transform:none !important;
   flex:0 1 480px !important;
-  width:100% !important;
-  max-width:480px !important;
   max-height:min(78dvh,680px) !important;
-  overflow:auto !important;
-  margin:0 !important;
-  padding:10px 8px 12px !important;
-  border:1.5px solid #0d477e !important;
-  border-radius:14px !important;
-  box-shadow:0 10px 30px rgba(0,0,0,.28) !important;
-  background:#fff !important;
 }
 body.cart-sayfa .cart-gecmis-popover .data-table-container { overflow-x:auto !important; }
 
@@ -1588,7 +1452,6 @@ body.cart-sayfa .cart-gecmis-popover > .tip-secim-kutu {
   overflow:auto !important;
   padding:10px 8px 12px !important;
   border:1.5px solid #0d477e !important;
-  border-radius:12px !important;
   box-shadow:0 8px 24px rgba(0,0,0,.24) !important;
   background:#fff !important;
   pointer-events:auto !important;
@@ -1621,10 +1484,8 @@ body.cart-sayfa #musteriGecmisOverlay .mg-urun .tablo-kod .kod-blok {
    Arama ile SEPET HESAP arası 3 mm, diğer tüm panel araları 1 mm (sıra cart.html'deki DOM sırasıyla verilir). */
 body.cart-sayfa .kur-ust-satir,
 body.cart-sayfa #hpKurRozetBtn.kur-ust-satir { margin-bottom: 0 !important; }
-body.cart-sayfa .sayfa { padding-top: 1mm !important; }
 body.cart-sayfa #uaAramaBolumu { margin: 0 !important; }
 body.cart-sayfa #uaAramaBolumu .yeni-arama-satiri { margin-bottom: 0 !important; }
-body.cart-sayfa #rotaSeridi.cart-islem-etiketi { margin: 3mm 8px 1mm !important; }
 
 body.cart-sayfa #cariBilgiAlani .musteri-serit:not(.musteri-serit--asili) { margin-top: 0 !important; margin-bottom: 1mm !important; }
 
@@ -1748,68 +1609,37 @@ body.cart-sayfa #musterisizGonderOverlay[hidden]{display:none !important;}
 body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-popup{
   position:fixed !important;
   box-sizing:border-box !important;
-  width:52vw;
-  min-width:200px;
-  max-width:288px;
   max-height:calc(100dvh - 125px);
   overflow-y:auto;
   margin:0 !important;
-  padding:13px 10px 11px !important;
-  border:3px solid #0d477e !important;
-  border-radius:18px !important;
   background:#fff !important;
-  box-shadow:0 10px 30px rgba(0,0,0,.28) !important;
   display:flex;
   flex-direction:column;
-  gap:8px;
 }
 body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ok{
   position:absolute;
-  top:-13px;
   left:var(--hareket-ok-sol,calc(100% - 58px));
-  width:22px;
-  height:22px;
   box-sizing:border-box;
-  background:#fff;
   border-top:2.5px solid #0d477e;
   border-left:2.5px solid #0d477e;
   transform:rotate(45deg);
   z-index:2;
 }
 body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-baslik{
-  min-height:43px;
   display:flex;
   align-items:center;
-  justify-content:center;
-  margin:0 0 2px;
-  padding:5px 4px;
-  border-radius:12px;
-  background:#073b78;
   color:#fff;
-  font-size:clamp(17px,4.4vw,22px);
   line-height:1.1;
-  font-weight:950;
   text-align:center;
   white-space:nowrap;
 }
 body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-secim{
   width:100%;
-  min-height:50px;
   box-sizing:border-box;
   display:grid;
-  grid-template-columns:36px minmax(0,1fr);
   align-items:center;
-  justify-items:center;
-  gap:4px;
-  padding:6px 7px;
-  border:2px solid currentColor;
-  border-radius:14px;
-  background:#f3f5f9;
   font-family:inherit;
-  font-size:clamp(14px,3.7vw,18px);
   line-height:1.1;
-  font-weight:950;
-  text-align:center;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
@@ -1821,8 +1651,6 @@ body.cart-sayfa #musterisizGonderOverlay .musterisiz-hareket-ikon{
   display:flex;
   align-items:center;
   justify-content:center;
-  width:29px;
-  font-size:22px;
   line-height:1;
 }
 body.cart-sayfa #musterisizGonderOverlay .tip-siparis{color:#0c3f9e;background:#f6f0fd;}
@@ -1889,56 +1717,40 @@ body.cart-sayfa #musterisizOnizlemeTablo.musterisiz-gorsel-kaynak{
 /* 23.11.2026 — Sepet Hesapla cari şeridi: müşteri kodu kırmızı, %20 daha küçük,
    sola yakın; müşteri adı sol hizalı ve konum ikinci satırda. Yalnız cart.html. */
 body.cart-sayfa .musteri-serit.cart-cari-panel{
-  position:relative!important;display:flex!important;align-items:center!important;
-  justify-content:flex-start!important;min-height:58px!important;height:auto!important;
-  box-sizing:border-box!important;padding:5px 8px!important;overflow:hidden!important;
+  position:relative!important;display:flex!important;
+  justify-content:flex-start!important;
   background:#073B70!important;border:1.5px solid #073B70!important;
   border-radius:12px!important;margin:0 0 1mm!important;gap:6px!important;
 }
 body.cart-sayfa .cart-cari-panel .cart-cari-bilgi{
-  position:static!important;transform:none!important;display:flex!important;flex:1 1 auto!important;
-  min-width:0!important;width:auto!important;max-width:none!important;pointer-events:none!important;
-  flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
-  gap:2px!important;text-align:left!important;
+  position:static!important;transform:none!important;max-width:none!important;pointer-events:none!important;
 }
-body.cart-sayfa .cart-cari-panel .cart-cari-kod{
-  display:block!important;flex:0 0 auto!important;color:#ff5555!important;
-  font-size:19.2px!important;font-weight:900!important;line-height:1.05!important;
+body.cart-sayfa .cart-cari-panel .cart-cari-kod{flex:0 0 auto!important;color:#ff5555!important;font-weight:900!important;
   text-align:left!important;white-space:nowrap!important;
 }
 body.cart-sayfa .cart-cari-panel .cart-cari-ad{
-  display:block!important;width:100%!important;min-width:0!important;overflow:hidden!important;
+  display:block!important;min-width:0!important;
   text-overflow:ellipsis!important;white-space:nowrap!important;color:#fff!important;
-  font-size:24px!important;font-weight:850!important;line-height:1.08!important;text-align:left!important;
+  font-size:24px!important;font-weight:850!important;line-height:1.08!important;
 }
 body.cart-sayfa .cart-cari-panel .cart-cari-konum{
-  display:block!important;width:100%!important;min-width:0!important;overflow:hidden!important;
+  display:block!important;min-width:0!important;
   text-overflow:ellipsis!important;white-space:nowrap!important;color:#fff!important;
-  font-size:14px!important;font-weight:500!important;line-height:1.1!important;text-align:left!important;
+  font-size:14px!important;font-weight:500!important;line-height:1.1!important;
 }
 body.cart-sayfa .cart-cari-panel .ms-gonder-btn,
 body.cart-sayfa .cart-cari-panel .ms-gecmis-btn{position:relative!important;flex:0 0 auto!important;z-index:1!important;}
 @media(max-width:380px){
  body.cart-sayfa .cart-cari-panel .cart-cari-ad{font-size:22px!important;}
- body.cart-sayfa .cart-cari-panel .cart-cari-kod{font-size:19.2px!important;}
 }
 
 
 /* 23.11.2026 — Sepet cari panelinde müşteri kodunun üstten kırpılması:
    3 satırlı (kod/ad/konum) içeriğe yeterli yükseklik ve görünür taşma alanı. */
-body.cart-sayfa .musteri-serit.cart-cari-panel{
-  min-height:78px!important;
-  height:auto!important;
-  padding:7px 8px 8px!important;
-  overflow:visible!important;
-  align-items:center!important;
-}
 body.cart-sayfa .cart-cari-panel .cart-cari-bilgi{
-  overflow:visible!important;
   align-self:center!important;
 }
 body.cart-sayfa .cart-cari-panel .cart-cari-kod{
-  line-height:1.15!important;
   padding-top:1px!important;
   overflow:visible!important;
 }
@@ -1952,21 +1764,14 @@ body.cart-sayfa .cart-cari-panel .cart-cari-konum{
    Cari kod %20 küçültüldü; kod sol kenara yakın, ayraçla ayrılıyor;
    müşteri adı + il/il bilgisi ayraç tarafına daha yakın hizalanıyor. */
 body.cart-sayfa .cart-cari-panel .cart-cari-bilgi{
-  display:grid!important;
   grid-template-columns:76px minmax(0,1fr)!important;
   grid-template-rows:auto auto!important;
   column-gap:6px!important;
   row-gap:1px!important;
-  align-items:center!important;
-  justify-content:start!important;
-  width:100%!important;
-  flex:1 1 auto!important;
-  min-width:0!important;
-  text-align:left!important;
 }
 body.cart-sayfa .cart-cari-panel .cart-cari-kod{
   grid-column:1!important;grid-row:1 / span 2!important;
-  align-self:stretch!important;display:flex!important;align-items:center!important;
+  align-self:stretch!important;align-items:center!important;
   justify-content:flex-start!important;
   box-sizing:border-box!important;width:76px!important;
   padding:0 7px 0 3px!important;margin:0!important;
@@ -1975,11 +1780,9 @@ body.cart-sayfa .cart-cari-panel .cart-cari-kod{
 }
 body.cart-sayfa .cart-cari-panel .cart-cari-ad{
   grid-column:2!important;grid-row:1!important;
-  text-align:left!important;margin:0!important;padding:0!important;
 }
 body.cart-sayfa .cart-cari-panel .cart-cari-konum{
   grid-column:2!important;grid-row:2!important;
-  text-align:left!important;margin:0!important;padding:0!important;
 }
 @media(max-width:380px){
   body.cart-sayfa .cart-cari-panel .cart-cari-bilgi{grid-template-columns:70px minmax(0,1fr)!important;}
@@ -2086,17 +1889,13 @@ body.cart-sayfa #rotaSeridi.cart-islem-etiketi { margin-bottom: 0 !important; }
 .hesapla-kutu.hesapla-kutu--sepet {
   display: flex;
   flex-direction: column;
-  margin-top: 1mm;
   padding: 1mm 8px 12px;
-  height: calc(100% - 1mm);
   max-height: none;
   border-radius: 14px 14px 0 0;
   box-sizing: border-box;
 }
 .hesapla-kutu.hesapla-kutu--sepet > * { flex: none; }
-.hesapla-kutu.hesapla-kutu--sepet .hp-baslik-satir { margin-bottom: 1mm; }
-.hesapla-kutu.hesapla-kutu--sepet .hc-grid-2 { gap: 1mm; margin-bottom: 1mm; }
-.hesapla-kutu.hesapla-kutu--sepet .hp-prim { margin-top: 1mm; margin-bottom: 1mm; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-grid-2 { gap: 1mm; }
 .hesapla-kutu.hesapla-kutu--sepet .gecmis-alim-ipucu { margin-bottom: 1mm; }
 
 .hesapla-kutu.hesapla-kutu--sepet .hesapla-baslik { font-size: 18px; line-height: 1.15; }
@@ -2153,19 +1952,14 @@ body.cart-sayfa #rotaSeridi.cart-islem-etiketi { margin-bottom: 0 !important; }
   position: relative;
   flex: 1 1 auto;
   min-height: 150px;
-  display: flex; align-items: center; justify-content: center;
-  border: 2px solid #e3e8ef;
-  border-radius: 12px;
-  background: #ffffff;
+  display: flex; justify-content: center;
   overflow: hidden;
 }
 .hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim[hidden] { display: none; }
 .hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim img {
   /* 04.12.2026: resim alana TAM sığar (kırpılmaz): kutu boyunun %72'si (kenarlarda %14 pay) + contain */
   display: block;
-  position: absolute; left: 14%; top: 14%; margin: 0;
-  width: 72%; height: 72%;
-  object-fit: contain;
+  position: absolute; margin: 0;
 }
 .hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim--tik { cursor: pointer; }
 .hesapla-kutu.hesapla-kutu--sepet .hp-urun-resim img[hidden] { display: none; }
@@ -2200,21 +1994,19 @@ body.cart-sayfa #rotaSeridi.cart-islem-etiketi { margin-bottom: 0 !important; }
   position: absolute;
   left: 8px; bottom: 4px;
   display: flex; align-items: baseline; gap: 4px;
-  margin: 0; padding: 0;
-  font-size: 11px; font-weight: 800; line-height: 1;
+  margin: 0; padding: 0; line-height: 1;
   white-space: nowrap;
   z-index: 2;
 }
 .hesapla-kutu.hesapla-kutu--sepet .hc-mini-sol .hc-mini-etiket,
-.hesapla-kutu.hesapla-kutu--sepet .hc-mini-sol .hc-mini-deger { font-size: 11px; font-weight: 800; line-height: 1; }
+.hesapla-kutu.hesapla-kutu--sepet .hc-mini-sol .hc-mini-deger { line-height: 1; }
 /* DİP: kırmızı harf + rakam */
 .hesapla-kutu.hesapla-kutu--sepet .hc-mini-dip,
 .hesapla-kutu.hesapla-kutu--sepet .hc-mini-dip .hc-mini-etiket { color: #d62828; }
 .hesapla-kutu.hesapla-kutu--sepet .hc-kutu .hc-mini-dip input {
   order: 0; display: inline-block !important;
   width: 9ch !important; min-width: 0; height: auto; min-height: 0;
-  margin: 0; padding: 0; border: 0; background: transparent;
-  font-size: 11px !important; font-weight: 800 !important; line-height: 1 !important;
+  margin: 0; padding: 0; border: 0; background: transparent; line-height: 1 !important;
   color: #d62828 !important; text-align: left !important;
   -moz-appearance: textfield; appearance: textfield;
 }

@@ -1,4 +1,4 @@
-/* ortak-tablo.css — TKP.12.12.26-21:03.1853
+/* ortak-tablo.css — TKP.01.01.27-21:18.2002
    =====================================================================
    MADDE 4 / 7 — ORTAK TABLO (12.12.2026, Abdullah onayı: "ONAYLIYORUM kodlayalım")
    İstatistikler, Km Kayıtları, Yıllık Km Ödeme, Avans Takibi, Avans Toplam, Ödenebilir Komisyon tabloları AYNI görünüm:
@@ -16,8 +16,7 @@
   background:linear-gradient(180deg,#0d477e,#073b70) !important; color:#fff !important; font-size:11px !important; font-weight:800 !important;
   letter-spacing:.3px !important; padding:9px 6px !important; border:0 !important; text-transform:uppercase; line-height:1.2 !important;
 }
-:is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) tbody td{
-  font-size:13px !important; font-weight:700 !important; padding:8px 6px !important;
+:is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) tbody td{ font-weight:700 !important;
   border:0 !important; border-bottom:1px solid #e3e8ef !important; background:#fff !important; font-variant-numeric:tabular-nums;
 }
 :is(.mh-harcama-tablo,.km-veri-tablo,.aylik-ozet-tablo,.ok-fark-tablo) tbody tr:nth-child(even) td{ background:#ffffff !important; }

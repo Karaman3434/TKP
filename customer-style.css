@@ -1,4 +1,4 @@
-/* customer-style.css — TKP.24.12.26-12:13.1902 — aynı kural: gradyan/gölge yığılması yok. */
+/* customer-style.css — TKP.01.01.27-21:18.2002 — aynı kural: gradyan/gölge yığılması yok. */
 
 .sayfa { padding: 4px 6px 16px; }
 
@@ -64,7 +64,6 @@
    kutu/çerçeve YOK, program kuralı: kutu içinde kutu kullanılmaz. Ok kırmızı
    (#E12626, referansın kesin isteği). Temas bilgisi bu satırdan kalktı —
    hâlâ müşteri hızlı penceresinde "Temas" butonu üzerinden erişilebilir. */
-.musteri-liste-kutu { }
 .musteri-karti {
   cursor: pointer;
   display: grid;
@@ -147,20 +146,9 @@
 }
 
 .yeni-musteri-form {
-  border: 1px solid #e3e8ef;
-  border-radius: 12px;
-  padding: 16px;
   margin-bottom: 16px;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 .yeni-musteri-form input {
-  border: 2px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-size: 14px;
   color: #111;
 }
 .form-satir-2 {

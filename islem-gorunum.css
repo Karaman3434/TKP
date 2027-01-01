@@ -1,4 +1,4 @@
-/* islem-gorunum.css — TKP.30.12.26-11:47.1986
+/* islem-gorunum.css — TKP.01.01.27-21:18.2002
    =====================================================================================================
    İŞLEM GÖRÜNÜMÜ 2 (28.12.2026, Abdullah: "Bu tasarım muhteşem … birebir bu tasarımı kodla")
    Tüm cari ve ürün tabloları için ortak yumuşak görünüm (İşlem Önizleme, Gönder, Sepet, Mail-WhatsApp PNG, Cari Kart,
@@ -24,7 +24,7 @@ html body:is([class],:not([class])) .urun-ayrac > span:first-child{font-size:15p
 html body:is([class],:not([class])) .urun-ayrac > span:last-child{height:2px!important;background:#1d3f7a!important;border-radius:1px}
 
 /* Müşteri adı kartı: beyaz, ince açık çerçeve, yumuşak gölge; dolu kırmızı konum logosu, ayraç çizgisi yok */
-html body:is([class],:not([class])) .ms-kart{background:#fff!important;border:1.5px solid #cfdbec!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important}
+html body:is([class],:not([class])) .ms-kart{background:#fff!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important}
 html body:is([class],:not([class])) .ms-kart .ms-kart-lp{padding:0 8px 0 10px}
 html body:is([class],:not([class])) .ms-kart .ms-kart-lp i{display:none}
 html body:is([class],:not([class])) .ms-kart .ms-kart-lp .ms-kart-pin{width:24px;height:24px;color:#e0262d}
@@ -34,7 +34,7 @@ html body:is([class],:not([class])) .ms-kart .ms-kart-ad{font-weight:800}
 html body:is([class],:not([class])) .ms-kart + .cb-tek,html body:is([class],:not([class])) .ms-kart + .cb-kosul{margin-top:6px!important}
 
 /* Adres paneli (.cb-tek): ince açık çerçeve + gölge; koşul satırı açık mavi şerit */
-html body:is([class],:not([class])) .cb-tek{border:1.5px solid #cfdbec!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)}
+html body:is([class],:not([class])) .cb-tek{border-radius:14px!important}
 html body:is([class],:not([class])) .cb-tek > .cb-kosul--satir{background:#e5eefb;border-bottom:1px solid #cfdbec;padding:7px 12px;font-size:13px;gap:2px 7px}
 @media (min-width:380px){html body:is([class],:not([class])) .cb-tek > .cb-kosul--satir{font-size:14.5px;gap:2px 9px}}
 html body:is([class],:not([class])) .cb-tek > .cb-kosul--satir + .cb-kart{border-top:0!important}
@@ -53,7 +53,6 @@ html body:is([class],:not([class])) .cb-tek .cb-bas--yetkili .cb-bas-ad,
 html body:is([class],:not([class])) .cb-tek .cb-bas--yetkili .cb-bas-ik{color:#15803d}
 html body:is([class],:not([class])) .cb-tek .cb-bas--yetkili::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#15803d;margin:0 1px 0 2px}
 /* Telefon / e-posta ikonları mavi */
-html body:is([class],:not([class])) .cb-tek .cb-iletisim-ik{color:#1257c7}
 
 /* Ürün kartları: dış çerçeve açık + gölge; hücrede üstte koyu etiket bandı, altta açık ton.
    Ürün kartı kuralları belge-urun-kart.css'te @layer urunKart içinde !important — katman içi !important katmansız kuralı
@@ -189,7 +188,7 @@ html body:is([class],:not([class])) .ckp-kosul .ckp-kt + .ckp-kt--kargo{border-l
 html body:is([class],:not([class])) .ckp-kosul .ckp-kt-ik,
 html body:is([class],:not([class])) .ckp-kosul .ckp-kt-ayrac{display:none!important}
 html body:is([class],:not([class])) .ckp-kosul .ckp-kt-metin{flex-direction:row!important;align-items:baseline;gap:5px}
-html body:is([class],:not([class])) .ckp-kosul .ckp-kt-et{font-size:16px!important;font-weight:650!important;letter-spacing:0!important;text-transform:capitalize;opacity:1!important}
+html body:is([class],:not([class])) .ckp-kosul .ckp-kt-et{font-size:16px!important;font-weight:650!important;letter-spacing:0!important;opacity:1!important}
 html body:is([class],:not([class])) .ckp-kosul .ckp-kt--vade .ckp-kt-et{color:#1257c7}
 html body:is([class],:not([class])) .ckp-kosul .ckp-kt--fatura .ckp-kt-et{color:#15803d}
 html body:is([class],:not([class])) .ckp-kosul .ckp-kt--kargo .ckp-kt-et{color:#e0680a}
@@ -391,11 +390,11 @@ html body:has(#bildirimIcerik) .ziyaret-hatirlat-karti{flex-wrap:nowrap!importan
    ===================================================================================================== */
 html body:is([class],:not([class])) .cb-tek{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
 html body:is([class],:not([class])) .cb-tek .cb-kosul{border:1.5px solid #b9cbe6!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important}
-html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart{background:#fff!important;background-image:none!important;border:1.5px solid #b9cbe6!important;border-left:5px solid var(--sr)!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important;margin:8px 0 0!important}
+html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart{background-image:none!important;border:1.5px solid #b9cbe6!important;border-left:5px solid var(--sr)!important;border-radius:14px!important;box-shadow:0 2px 7px rgba(20,55,110,.10)!important;margin:8px 0 0!important}
 html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart--fatura{--sr:#1257c7}html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart--teslimat{--sr:#c81e2a}html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart--yetkili{--sr:#15803d}
 html body:is([class],:not([class])) .ckp-kart{border-left:5px solid var(--sr)!important}
 html body:is([class],:not([class])) .ckp-kart--fatura{--sr:#1257c7}html body:is([class],:not([class])) .ckp-kart--teslimat{--sr:#c81e2a}html body:is([class],:not([class])) .ckp-kart:has(.ckp-satir[data-tip=yetkili]){--sr:#15803d}html body:is([class],:not([class])) .ckp-kart--not{--sr:#d4a20a}
-html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart{overflow:hidden!important;padding-top:0!important}
+html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart{overflow:hidden!important}
 html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart--fatura{--bt:#e3edfb}html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart--teslimat{--bt:#fde3e5}html body:is([class],:not([class])) .cb-tek > .cb-kart.cb-kart.cb-kart.cb-kart--yetkili{--bt:#dcf3e3}
 html body:is([class],:not([class])) .ckp-kart .ckp-bas{background:var(--bt)!important;padding:8px 10px!important}
 html body:is([class],:not([class])) .ckp-kart--fatura{--bt:#e3edfb}html body:is([class],:not([class])) .ckp-kart--teslimat{--bt:#fde3e5}html body:is([class],:not([class])) .ckp-kart:has(.ckp-satir[data-tip=yetkili]){--bt:#dcf3e3}html body:is([class],:not([class])) .ckp-kart--not{--bt:#fbf1cc}

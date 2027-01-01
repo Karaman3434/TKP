@@ -1,5 +1,5 @@
 /*
-  cart-tablo-style-v2.css — TKP.13.12.26-10:23.1858
+  cart-tablo-style-v2.css — TKP.01.01.27-21:18.2002
   ================================================================
   Belge Önizleme'de onaylanan tasarım dili (açık gri zemin + türün
   rengi SADECE kendi rozetinde) Sepet/Hesapla tablosuna taşındı
@@ -152,7 +152,6 @@ body.cart-sayfa .belge-urun-tablo thead th {
   background: #073b70 !important;
   color: #ffffff !important;
   border-color: #ffffff !important;
-  font-weight: 800 !important;
 }
 body.cart-sayfa .belge-urun-tablo thead th:nth-child(5) {
   background: var(--urun-isk-bg,#ed394b) !important;
@@ -179,7 +178,6 @@ body.cart-sayfa .belge-urun-tablo tbody td:nth-child(6) .rozet-net {
 body.cart-sayfa .belge-gt-kutu {
   background: linear-gradient(180deg,#0d477e 0%,#073b70 65%,#062d58 100%) !important;
   border: 1.5px solid #073b70 !important;
-  border-radius: 14px !important;
 }
 body.cart-sayfa .belge-gt-prim-ic {
   background: #169a4c !important;

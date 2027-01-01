@@ -1,4 +1,4 @@
-/* detail-style.css — TKP.23.12.26-10:01.1879 */
+/* detail-style.css — TKP.01.01.27-21:18.2002 */
 /* detail-style.css — eski uygulamanın "musteriKartModal" (İŞLEMLER)
    ekranıyla BİREBİR aynı: ortalı başlık şeridi, navy müşteri adı şeridi,
    tek satır özet, 4 büyük eylem kutucuğu, alt Sil/Kapat. */
@@ -818,7 +818,7 @@
 .ug-kart--kodsuz { opacity: .6; }
 .ug-alt-bar { position: sticky; bottom: 0; margin: 4px -8px -24px; padding: 10px 8px 16px; background: linear-gradient(rgba(255,255,255,0), #fff 30%); z-index: 2; }
 .ug-alt-bar[hidden] { display: none; }
-.ug-sepete-ekle { width: 100%; min-height: 56px; border: 0; border-radius: 18px; background: #13a84a; color: #fff; font-family: inherit; font-size: 17px; font-weight: 900; box-shadow: 0 6px 16px rgba(19,168,74,.35); cursor: pointer; }
+.ug-sepete-ekle { width: 100%; min-height: 56px; border: 0; border-radius: 18px; color: #fff; font-family: inherit; font-size: 17px; font-weight: 900; cursor: pointer; }
 .ug-sepete-ekle:active { opacity: .85; }
 @media (min-width: 700px){ .ug-cb { flex-basis: 44px; width: 44px; height: 44px; } .ug-cb span { width: 32px; height: 32px; font-size: 20px; } .ug-alt-bar { margin: 4px -12px -28px; padding: 12px 12px 20px; } }
 /* 23.12.2026 (Abdullah onayı): Ürün Geçmişi satır başında Son İşlemler tarzı işlem kutusu (dokununca işlem geçmişi) ve

@@ -1,4 +1,4 @@
-/* islem-liste-style.css — TKP.22.12.26-13:48.1872
+/* islem-liste-style.css — TKP.01.01.27-21:18.2002
    ORTAK İŞLEM LİSTESİ STİLİ (02.11.2026, Abdullah onayı): Son İşlemler,
    Satış Listesi, Ay Detay ve Kaçan Satışlar artık bu TEK dosyadan stillenir
    (islem-liste.js). Satır / gün bandı / rozet kuralları, onaylı "Son
@@ -46,14 +46,10 @@
    SADECE #islemlerListesi (bu sayfa) ile scope'lu — diğer liste
    sayfalarındaki (Satışlarım/Kaçan Satışlar/Ay Detayı/İşlem Geçmişi)
    ".tl-grup-baslik" ve kendi ".sr-grup-baslik" kopyalarına DOKUNULMADI. */
-#islemlerListesi .sr-grup-baslik {
-  background: #0d3d8c; color: #ffffff; display: flex; justify-content: space-between;
+#islemlerListesi .sr-grup-baslik { display: flex; justify-content: space-between;
   /* YAZI BOYU %15 KÜÇÜLTÜLDÜ (01.11.2026, Abdullah onayı): 13.5px -> 11.475px
-     — hem tarih hem gün toplamı aynı font-size'ı paylaşıyor. */
-  align-items: center; padding: 7px 3mm; border-radius: 8px; font-size: 13.2px;
-  font-weight: 800; line-height: 1.2; margin: 8px 0 4px; letter-spacing: .1px;
+     — hem tarih hem gün toplamı aynı font-size'ı paylaşıyor. */ line-height: 1.2; letter-spacing: .1px;
 }
-#islemlerListesi .sr-grup-baslik:first-child { margin-top: 0; }
 #islemlerListesi .sr-liste-kutu { margin-bottom: 0; }
 /* İŞLEM KODU SÜTUNU DARALTILDI (01.11.2026, Abdullah onayı — "listeyi
    rahatlatmak" turu): "Belge" sütunu artık işlem kodu basmıyor (bkz.
@@ -266,60 +262,44 @@
    ===================================================================================================== */
 #islemlerListesi .sr-liste-kutu { display:flex; flex-direction:column; gap:6px; background:transparent !important; }
 #islemlerListesi .sr-satir.sr-kart {
-  display:flex !important; gap:9px; align-items:stretch; min-height:0;
-  padding:8px !important; margin:0 !important; cursor:default;
-  background:#fff !important; border:0 !important; border-radius:12px !important;
-  box-shadow:0 1px 2px rgba(7,59,112,.12), 0 0 0 1px #e3e8ef;
+  display:flex !important; align-items:stretch; min-height:0; margin:0 !important; cursor:default;
+  background:#fff !important;
 }
-#islemlerListesi .sr-satir.sr-kart.sr-satir--beklemede { background:#fffaf0 !important; }
 #islemlerListesi .sr-kart .sr-tur {
-  flex:0 0 52px; border-radius:8px; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  font-weight:900; font-size:13px; line-height:1.1; text-align:center; letter-spacing:.2px;
+  flex:0 0 52px; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; text-align:center; letter-spacing:.2px;
 }
-#islemlerListesi .sr-kart .sr-tur small { font-size:8.5px; font-weight:700; opacity:.92; margin-top:2px; letter-spacing:0; }
+#islemlerListesi .sr-kart .sr-tur small { margin-top:2px; letter-spacing:0; }
 #islemlerListesi .sr-kart .sr-govde { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; }
 #islemlerListesi .sr-kart .sr-ad-satir { display:flex; align-items:baseline; gap:6px; min-width:0; white-space:nowrap; }
 #islemlerListesi .sr-kart .sr-firma-h {
-  flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  font-size:14.5px !important; font-weight:800 !important; color:#14243a !important; line-height:1.2;
+  flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.2;
 }
-#islemlerListesi .sr-kart .sr-firma-h .mk-kod,
-#islemlerListesi .sr-kart .sr-firma-h b { color:#c81e2a !important; font-weight:900 !important; }
 #islemlerListesi .sr-kart .sr-konum-h {
   flex:0 10 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   font-size:11px !important; font-weight:600; color:#8a96a3 !important;
 }
-#islemlerListesi .sr-kart .sr-kutular { display:flex; gap:4px; }
+#islemlerListesi .sr-kart .sr-kutular { display:flex; }
 #islemlerListesi .sr-kart .sr-kv {
-  flex:1 1 0; min-width:0; border:1px solid #cbd5e1; border-radius:8px; padding:2px 3px 3px; text-align:center; background:#fff;
+  flex:1 1 0; min-width:0; text-align:center;
 }
-#islemlerListesi .sr-kart .sr-kv--eur { flex-grow:1.15; }
-#islemlerListesi .sr-kart .sr-kv > span { display:block; font-size:8.5px; font-weight:900; letter-spacing:.3px; line-height:1.2; opacity:.8; }
+#islemlerListesi .sr-kart .sr-kv > span { display:block; line-height:1.2; }
 #islemlerListesi .sr-kart .sr-kv b,
 #islemlerListesi .sr-kart .sr-kv .sr-tutar-h b {
-  display:block; font-size:14.5px; font-weight:900; line-height:1.2; white-space:nowrap; overflow:hidden; letter-spacing:-.2px;
+  display:block; line-height:1.2; white-space:nowrap; overflow:hidden; letter-spacing:-.2px;
 }
 #islemlerListesi .sr-kart .sr-tutar-h { color:inherit !important; }
-#islemlerListesi .sr-kart .sr-kv--eur { color:#1257c7; }
-#islemlerListesi .sr-kart .sr-kv--tl { color:#c81e2a; }
-#islemlerListesi .sr-kart .sr-kv--prim { color:#15803d; }
-#islemlerListesi .sr-kart .sr-kv b.sr-kv-yok { color:#cbd5e1 !important; }
 #islemlerListesi .sr-kart .sr-kv b.sr-prim-yok { color:#d62828 !important; font-weight:900; }   /* 06.12.2026: primsiz satış = kırmızı çarpı */
 #islemlerListesi .sr-kart .sr-kv--olasi { color:#8a96a3; border-style:dashed !important; }   /* 06.12.2026: teklif/proforma olası prim — gri, kesik çerçeve */
 #islemlerListesi .sr-kart .sr-kv--olasi span { color:#8a96a3 !important; white-space:nowrap; }
-#islemlerListesi .sr-kart .sr-kv--olasi b { color:#7a8699 !important; }
 #islemlerListesi .sr-kart .sr-kv b.sr-kv-yazi { font-size:12px; color:#b45a00; }
 #islemlerListesi .sr-kart .sr-rota-satir {
   display:flex; align-items:center; gap:4px; white-space:nowrap; overflow:hidden; min-width:0;
   font-size:10.5px; font-weight:800; color:#5b6b7e;
 }
-#islemlerListesi .sr-kart .sr-rota-et { font-size:9px; font-weight:900; color:#8a96a3; letter-spacing:.4px; margin-right:2px; }
-#islemlerListesi .sr-kart .sr-rh { flex:none; border-radius:999px; padding:1px 7px; font-weight:900; font-size:10px; line-height:1.5; }
-#islemlerListesi .sr-kart .sr-rh--kacan { color:#a32d2d; background:#fdeaea; }
-#islemlerListesi .sr-kart .sr-rh--rvz { color:#b45a00; background:#fff1d6; }
-#islemlerListesi .sr-kart .sr-rh--bak { color:#825000; background:#faeeda; }
+#islemlerListesi .sr-kart .sr-rota-et { font-size:9px; letter-spacing:.4px; margin-right:2px; }
+#islemlerListesi .sr-kart .sr-rh { flex:none; border-radius:999px; line-height:1.5; }
 #islemlerListesi .sr-kart .sr-ro { flex:none; color:#9aa5b1; }
-#islemlerListesi .sr-kart .sr-kanal { display:inline-flex; align-items:center; gap:3px; font-weight:700; color:#5b6b7e; }
+#islemlerListesi .sr-kart .sr-kanal { display:inline-flex; align-items:center; gap:3px; }
 #islemlerListesi .sr-kart .sr-kanal i {
   font-style:normal; display:inline-flex; width:14px; height:14px; border-radius:4px; color:#fff;
   font-size:9px; font-weight:900; align-items:center; justify-content:center;
@@ -332,16 +312,7 @@
 .sr-kart .sr-rh.sr-rh--gd-zin { background:#6d3fc0; }
 .sr-kart .sr-rh.sr-rh--gd-gnd { background:#f26b0f; }
 /* gün şeridi: işlem sayısı + günün TL toplamı */
-#islemlerListesi .sr-grup-baslik { margin:10px 0 6px !important; }
-#islemlerListesi .sr-grup-baslik .sr-gun-say { font-size:11px; font-weight:700; opacity:.8; margin-left:6px; }
-#islemlerListesi .sr-grup-baslik span.sr-gun-top { height:auto !important; line-height:1.2 !important; gap:8px; align-items:baseline !important; }
-#islemlerListesi .sr-grup-baslik .sr-gun-tl { font-size:11.5px; font-weight:800; color:#ffb3b8; }
-@media (max-width:380px){
-  #islemlerListesi .sr-kart .sr-tur { flex-basis:46px; font-size:12px; }
-  #islemlerListesi .sr-kart .sr-kv b,
-  #islemlerListesi .sr-kart .sr-kv .sr-tutar-h b { font-size:13px; }
-  #islemlerListesi .sr-kart .sr-firma-h { font-size:13.5px !important; }
-}
+#islemlerListesi .sr-grup-baslik .sr-gun-say { margin-left:6px; }
 #islemlerListesi .sr-kart .sr-kv .sr-tutar-h {
   display:block !important; width:auto !important; min-width:0 !important; margin:0 !important; padding:0 !important;
   text-align:center !important; justify-content:center !important; font-size:inherit !important; background:none !important;
@@ -361,8 +332,8 @@
 .il-sabit-baslik b{font-weight:900}
 .il-sabit-baslik span{background:#0d3d8c;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
 /* SON İŞLEMLER: İLÇE - İL İSİM ALTINDA (10.12.2026, Abdullah isteği) — kesilmez */
-#islemlerListesi .sr-kart .sr-konum-alt { display:flex; align-items:center; gap:3px; margin:1px 0 3px; font-size:11.5px; font-weight:700; color:#1769c2; line-height:1.2; letter-spacing:.1px; white-space:normal; overflow-wrap:anywhere; }
-#islemlerListesi .sr-kart .sr-konum-ik { display:inline-flex; width:12px; height:12px; flex:none; color:#d62828; }
+#islemlerListesi .sr-kart .sr-konum-alt { display:flex; align-items:center; gap:3px; line-height:1.2; letter-spacing:.1px; white-space:normal; overflow-wrap:anywhere; }
+#islemlerListesi .sr-kart .sr-konum-ik { display:inline-flex; width:12px; height:12px; flex:none; }
 #islemlerListesi .sr-kart .sr-konum-ik svg { width:12px; height:12px; }
 
 /* =====================================================================================================
@@ -402,25 +373,19 @@
 #islemlerListesi .sr-kart .sr-kv { padding-top:0 !important; overflow:hidden; }
 #islemlerListesi .sr-kart .sr-kv > span { background:rgba(15,27,45,.14); margin:0 -4px 4px; padding:3px 0 2.5px; border-radius:8px 8px 0 0; }   /* 22.12.2026: rota satırı kutuların ÜSTÜNDE; Abdullah: tüm rota etiketleri %30 küçük (zoom .7) */
 #islemlerListesi .sr-kart .sr-rota-et { color:#8a96a3; font-weight:700; }
-#islemlerListesi .sr-kart .sr-rh { font-weight:800; font-size:11px; padding:1px 8px; }
+#islemlerListesi .sr-kart .sr-rh { font-size:11px; padding:1px 8px; }
 #islemlerListesi .sr-kart .sr-rh.sr-rh--gd { font-weight:800; font-size:11px; padding:1px 8px; }
 /* gönderim durumu rozetleri: dolu renk yerine açık zemin + renkli yazı (diğer ROTA çipleriyle aynı aile) */
-#islemlerListesi .sr-kart .sr-rh.sr-rh--gd-mus { background:#eafaf0; color:#15803D; }
-#islemlerListesi .sr-kart .sr-rh.sr-rh--gd-zin { background:#F1EAFD; color:#6D28D9; }
-#islemlerListesi .sr-kart .sr-rh.sr-rh--gd-gnd { background:#fffaf0; color:#B45309; }
 /* Gün başlığı: düz satır — solda tarih + işlem sayısı, sağda lacivert € toplamı, altında gri TL */
-#islemlerListesi .sr-grup-baslik {
-  background:transparent !important; color:#0F1B2D !important; border-radius:0 !important;
-  padding:4px 4px 0 !important; margin:12px 0 6px !important; align-items:flex-end !important;
-  font-size:14px !important; font-weight:800 !important;
+#islemlerListesi .sr-grup-baslik { font-weight:800 !important;
 }
 #islemlerListesi .sr-grup-baslik:first-child { margin-top:2px !important; }
-#islemlerListesi .sr-grup-baslik .sr-gun-say { font-size:12px; font-weight:600; color:#5B6B7E; opacity:1; }
+#islemlerListesi .sr-grup-baslik .sr-gun-say { font-size:12px; font-weight:600; opacity:1; }
 #islemlerListesi .sr-grup-baslik span.sr-gun-top {
   flex-direction:column !important; align-items:flex-end !important; gap:0 !important;
-  font-size:15px !important; font-weight:900; color:#073B70; height:auto !important; line-height:1.15 !important;
+  font-size:15px !important; font-weight:900; height:auto !important; line-height:1.15 !important;
 }
-#islemlerListesi .sr-grup-baslik .sr-gun-tl { font-size:11px; font-weight:600; color:#5B6B7E; line-height:1.15; }
+#islemlerListesi .sr-grup-baslik .sr-gun-tl { font-size:11px; font-weight:600; line-height:1.15; }
 @media (max-width:380px){
   #islemlerListesi .sr-kart .sr-tur { flex-basis:44px; font-size:12.5px; }
   #islemlerListesi .sr-kart .sr-kv b,
