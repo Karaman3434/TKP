@@ -1,5 +1,5 @@
 /*
-  belge-render.js — TKP.01.01.27-21:18.2002
+  belge-render.js — TKP.01.01.27-22:07.2005
   ===============
   GÜNCELLENDİ (02.11.2026, 10:22, Abdullah onayı — mockup üzerinden):
   GENEL TOPLAM kutusu artık burada elle yazılmıyor, ortak
@@ -461,7 +461,7 @@ function bhpAcikBelgeKontrolIleDevamEt(musteri, tip){
   if(bhpAbkModulYukleniyor) return;
   bhpAbkModulYukleniyor = true;
   var s = document.createElement("script");
-  s.src = "acik-belge-kontrol.js?v=TKP.01.01.27-21:18.2002";
+  s.src = "acik-belge-kontrol.js?v=TKP.01.01.27-22:07.2005";
   s.onload = function(){
     bhpAbkModulYukleniyor = false;
     bhpAbkModulBekleyenler.forEach(function(fn){ fn(); });

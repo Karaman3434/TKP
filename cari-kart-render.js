@@ -1,5 +1,5 @@
 /*
-  cari-kart-render.js — TKP.28.12.26-22:18.1950
+  cari-kart-render.js — TKP.01.01.27-22:07.2005
   ====================
   01.12.2026 (Abdullah onayı): sayfa YALNIZ GÖRÜNTÜLER; tüm düzenleme üst bardaki BİM tuşundan açılan sekmeli panelde
   (cari-panel.js). Aşağıdaki eski "Bilgiyi Düzenle/akordiyon/form" anlatımı tarihçe olarak kaldı.
@@ -367,7 +367,7 @@ function ckFaturaHtml(m){
   if(tel || ep) ek = "<div class='ckp-firma-il'>" + ckIletisimHtml(tel, ep) + "</div>";
   // 12.12.2026 (Abdullah isteği): Cari Kart fatura adresindeki kopyala tuşu da kaldırıldı (adres kutularında kopyala yok).
   var alt = ckAltSira("fatura", liste.length, "Fatura Adresi Ekle", sr.gizli, sr.acik);
-  return ckKartIskelet("fatura", "dosya", "FATURA ADRESİ", liste.length > 1 ? "Toplam " + liste.length + " adres" : "", govde + ek, alt, ckKalemDugmesi("fatura"));
+  return ckKartIskelet("fatura", "dosya", "FATURA<span class='ckp-bas-ek'> ADRESİ</span>", liste.length > 1 ? "Toplam " + liste.length + " adres" : "", govde + ek, alt, ckKalemDugmesi("fatura"));
 }
 
 function ckSatirHtml(tip, k, i, seciliMi, detay){
@@ -391,7 +391,7 @@ function ckSatirHtml(tip, k, i, seciliMi, detay){
 
 function ckListeKart(tip, m){
   var liste = kayitlariGetir(m, tip);
-  var ad = tip === "teslimat" ? "TESLİMAT ADRESİ" : "YETKİLİ BİLGİSİ";
+  var ad = tip === "teslimat" ? "TESLİMAT<span class='ckp-bas-ek'> ADRESİ</span>" : "YETKİLİ<span class='ckp-bas-ek'> BİLGİSİ</span>";
   var tekil = tip === "teslimat" ? "Adres" : "Yetkili";
   if(tip === "teslimat" && secimler.teslimat >= liste.length) secimler.teslimat = 0;
   if(tip === "yetkili"){
@@ -478,7 +478,7 @@ function ckPencereKur(m){
     x: function(){ var b = document.getElementById("btnUstKapat"); if(b && !b.disabled) b.click(); }
   });
   k.govde.classList.add("ckp-govde");
-  k.govde.innerHTML = "<div id='ckUst'></div><div id='ckKartAlani'></div>";
+  k.govde.innerHTML = "<div id='ckUst'></div><div id='ckKartAlani' class='ckp-d2'></div>";
   kok.appendChild(k.win);
   ckPencere = k;
   ckKartAlaniOlaylari(document.getElementById("ckKartAlani"));
