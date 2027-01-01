@@ -31,15 +31,13 @@ function trTarih(a){ const [y, m, d] = a.split("-"); return d + "." + m + "." + 
 function kisaTarih(ms){ const a = gunAnahtari(ms).split("-"); return a[2] + "." + a[1]; }
 function euro(n){ return (Math.round(n * 100) / 100).toLocaleString("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " €"; }
 function diziyeCevir(v){ return v ? (Array.isArray(v) ? v.filter(Boolean) : Object.values(v).filter(Boolean)) : []; }
-function isGunuMu(ms){ const g = new Date(anahtardanMs(gunAnahtari(ms)) + 3 * 3600000).getUTCDay(); return g !== 0 && g !== 6; }
+// 01.01.2027: resmî/dini tatiller ve arifeler (yarım gün = 0,5) Ana Sayfa ile aynı tablodan düşülür.
+const ResmiTatil = require("./resmi-tatiller");
 function kalanIsGunu(simdiMs){
-  const p = istParca(simdiMs); let say = 0;
-  for(let ms = anahtardanMs(gunAnahtari(simdiMs)); ; ms += GUN){
-    const q = istParca(ms); if(q.month !== p.month) break;
-    if(isGunuMu(ms)) say++;
-  }
-  return say;
+  const p = istParca(simdiMs);
+  return ResmiTatil.calismaGunuKaldi(new Date(Number(p.year), Number(p.month) - 1, Number(p.day), 12));
 }
+function gunSayisiYaz(n){ return String(n).replace(".", ","); }
 const TIP_AD = { siparis: "sipariş", teklif: "teklif", proforma: "proforma", numune: "numune" };
 function kayitToplam(k){ return diziyeCevir(k.urunler).reduce((t, u) => t + (Number(u.toplamEuro) || 0), 0); }
 function gecerliKayit(k){ return k && k.ts && !["kacan", "iptal", "iade"].includes(k.durum); }
@@ -250,7 +248,7 @@ function tespitleriCikar(girdi, simdiMs){
       const adlar = ga.concat(gy).map((x) => x.m);
       if(adlar.length) oneri = "Geçen ay/yıl bu günlerde sipariş verenler: " + ga.concat(gy).map((x) => x.m.ad + " (" + euro(x.top) + ")").join(", ") + ". Arasanız farkı kapatabilirsiniz.";
       t.push({ anahtar: "hedef:" + bugun, bolum: "hedef", dikkat: true, musteriler: adlar.map(mKisa), veri,
-        sablon: "Ayın bitmesine " + ig + " iş günü kaldı: " + veri.gerceklesen + " / " + veri.hedef + ", kalan " + veri.kalan + ".", oneri });
+        sablon: "Ayın bitmesine " + gunSayisiYaz(ig) + " iş günü kaldı: " + veri.gerceklesen + " / " + veri.hedef + ", kalan " + veri.kalan + ".", oneri });
     }else{
       t.push({ anahtar: "hedef:" + bugun, bolum: "hedef", dikkat: false, musteriler: [], veri,
         sablon: "Bu ay " + veri.gerceklesen + " / " + veri.hedef + " (%" + veri.yuzde + "), kalan " + veri.kalan + ", " + ig + " iş günü.", oneri });

@@ -116,3 +116,13 @@ test("madde kimliği anahtardan gelir: sıra değişse de aynı kalır (31.12.20
   const cift = G.maddeleriOlustur([t("x", "once"), t("x", "once")], null);
   assert.notStrictEqual(cift[0].id, cift[1].id);
 });
+
+test("kalan iş günü resmî/dini tatilleri düşer; sunucu tatil dosyası kökteki ile aynı (01.01.2027)", () => {
+  const ms = (s) => Date.parse(s + "T08:00:00+03:00");
+  assert.strictEqual(G.kalanIsGunu(ms("2027-01-01")), 20);     // 1 Ocak tatil; Ocak 2027'de 21 hafta içi gün
+  assert.strictEqual(G.kalanIsGunu(ms("2027-03-01")), 19.5);   // 8 Mart arife 0,5 · 9-10 Mart bayram
+  assert.strictEqual(G.kalanIsGunu(ms("2026-12-31")), 1);
+  const fs = require("fs"), path = require("path");
+  const temiz = (f) => fs.readFileSync(f, "utf8").replace(/TKP\.[0-9.:\-]+\.[0-9]{4}/, "").split("// 01.01.2027: sunucu")[0];
+  assert.strictEqual(temiz(path.join(__dirname, "..", "resmi-tatiller.js")), temiz(path.join(__dirname, "..", "..", "resmi-tatiller.js")));
+});
