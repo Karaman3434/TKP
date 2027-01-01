@@ -3,23 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.01.01.27-22:11.2006",
-    "timestamp": 1798830660000,
-    "dateTime": "01.01.2027 22:11",
-    "title": "Müşteri bilgilerinde telefon ve e-posta kesilmez",
-    "summary": "Ortak müşteri bilgileri kartında (İşlem Önizleme, Gönder, Mail/WhatsApp PNG, özet pencereleri) ve Cari Kart'ta telefon, e-posta, adres ve isimler ortadan bölünmez, üç noktayla kesilmez; sığmayan bilgi bütün hâlde alt satıra geçer. Tek satıra hiç sığmayan e-posta yalnız @ işaretinden ayrılır.",
+    "id": "TKP.01.01.27-22:19.2007",
+    "timestamp": 1798831140000,
+    "dateTime": "01.01.2027 22:19",
+    "title": "Ana Sayfa: tarih/kur ve satış panelleri yükseltildi",
+    "summary": "Ana Sayfa'da yalnız dikey yönde: günün tarihi + döviz kuru paneli %20 (55→66 px), Bugünün satışı / primi, Bu ayın toplam satışı, Tahsilattan hakediş ve Satıştan komisyon (prim) panelleri %10 büyüdü. Gün rakamının yanındaki dikey çizgi ortalandı. Yazı boyları ve renkler aynı.",
     "changedFiles": [
-      "cari-blok-style.css",
-      "cari-kart-render.js",
-      "hareket-tablo.js",
-      "islem-gorunum.css",
-      "51 HTML dosyası (yalnız sürüm damgası)"
+      "home-anasayfa-style.css",
+      "45 HTML dosyası (yalnız sürüm damgası)"
     ],
-    "version": "TKP.01.01.27-22:11.2006",
-    "date": "01.01.2027 22:11",
+    "version": "TKP.01.01.27-22:19.2007",
+    "date": "01.01.2027 22:19",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.01.01.27-22:19.2007",
+      "timestamp": 1798831140000,
+      "dateTime": "01.01.2027 22:19",
+      "title": "Ana Sayfa: tarih/kur ve satış panelleri yükseltildi",
+      "summary": "Ana Sayfa'da yalnız dikey yönde: günün tarihi + döviz kuru paneli %20 (55→66 px), Bugünün satışı / primi, Bu ayın toplam satışı, Tahsilattan hakediş ve Satıştan komisyon (prim) panelleri %10 büyüdü. Gün rakamının yanındaki dikey çizgi ortalandı. Yazı boyları ve renkler aynı.",
+      "changedFiles": [
+        "home-anasayfa-style.css",
+        "45 HTML dosyası (yalnız sürüm damgası)"
+      ]
+    },
     {
       "id": "TKP.01.01.27-22:11.2006",
       "timestamp": 1798830660000,

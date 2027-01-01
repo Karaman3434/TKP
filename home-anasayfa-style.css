@@ -1,4 +1,4 @@
-/* home-anasayfa-style.css — TKP.01.01.27-21:47.2004 */
+/* home-anasayfa-style.css — TKP.01.01.27-22:19.2007 */
 /* ---------- RENK STANDARDI (11.11.2026, Abdullah onayı) ----------
    Sayfada TEK yeşil / TEK mavi / TEK kırmızı: değiştirmek için sadece bu üç satır.
    Yeşil  = "Kasım satışı" Euro sayısının rengi (biraz koyulaştırıldı)
@@ -1071,11 +1071,12 @@ html body main.as-sayfa .as-ay-cerceve-baslik{display:none!important;}
    yalnız boşluk, yükseklik ve yazı boyu küçültüldü; 6 satırlı aylarda takvim kutucukları kendiliğinden alçalır.
    01.01.2027 akşam (Abdullah: "çok sıkışık oldu, tüm panelleri %10 büyüt"): aşağıdaki yükseklik ve yazı boyları ~%10 büyütüldü;
    takvim gün rakamları kutunun tam ortasında. Paneller arası boşluk (1mm) ve renkler aynı.
-   Ardından (Abdullah): Bugünün satışı/primi, Bu ayın toplam satışı, Tahsilattan hakediş, Satıştan komisyon dikeyde %15 daha büyüdü; tarih + döviz kuru paneli de %15 büyüdü (48→55 px). */
+   Ardından (Abdullah): Bugünün satışı/primi, Bu ayın toplam satışı, Tahsilattan hakediş, Satıştan komisyon dikeyde %15 daha büyüdü; tarih + döviz kuru paneli de %15 büyüdü (48→55 px).
+   22:17 (Abdullah): yalnız dikeyde — tarih + kur paneli %20 daha (55→66 px), satış panelleri %10 daha büyüdü. */
 html body main.as-sayfa{padding-bottom:6px!important;row-gap:4px!important}
 html body main.as-sayfa .tp-panel{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important}
 html body main.as-sayfa .tp-gun-sayi{font-size:35px!important;line-height:1!important}
-html body main.as-sayfa .tp-ayirac{height:43px!important}
+html body main.as-sayfa .tp-ayirac{height:50px!important;align-self:center!important}
 html body main.as-sayfa .go-tus{padding-top:3px!important;padding-bottom:3px!important;min-height:0!important}
 html body main.as-sayfa .go-tus-m{display:flex!important;align-items:baseline;gap:8px;flex-wrap:nowrap}
 html body main.as-sayfa .go-tus-m .t{font-size:15px!important;white-space:nowrap}
@@ -1083,17 +1084,17 @@ html body main.as-sayfa .go-tus-m .a{font-size:11px!important;margin:0!important
 html body main.as-sayfa .go-tus-o{font-size:22px!important;line-height:1!important}
 html body main.as-sayfa .ht-ozet{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important}
 html body main.as-sayfa .ht-ozet-bugun,html body main.as-sayfa .ht-ozet-oge{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;height:auto!important}
-html body main.as-sayfa .as-bugun-k{padding-top:7px!important;padding-bottom:7px!important;gap:1px!important;min-height:0!important}
+html body main.as-sayfa .as-bugun-k{padding-top:9px!important;padding-bottom:10px!important;gap:1px!important;min-height:0!important}
 html body main.as-sayfa .as-bugun-et{font-size:11.5px!important}
 html body main.as-sayfa .as-bugun-tut{font-size:20px!important;line-height:1.1!important}
 html body main.as-sayfa .as-bugun-tut > span{font-size:20px!important}
-html body main.as-sayfa .as-hedef-kart{padding-top:10px!important;padding-bottom:12px!important}
-html body main.as-sayfa .as-hedef-deger-satir{margin-top:5px!important}
-html body main.as-sayfa .as-hedef-halka-blok{margin-top:6px!important;margin-bottom:0!important}
+html body main.as-sayfa .as-hedef-kart{padding-top:14px!important;padding-bottom:16px!important}
+html body main.as-sayfa .as-hedef-deger-satir{margin-top:8px!important}
+html body main.as-sayfa .as-hedef-halka-blok{margin-top:10px!important;margin-bottom:0!important}
 html body main.as-sayfa .as-hedef-halka-yuzde{font-size:14.5px!important}
 html body main.as-sayfa .as-hedef-halka-bilgi{gap:2px!important;font-size:10.5px!important}
 html body main.as-sayfa .as-hedef-halka-bilgi b{font-size:14px!important}
-html body main.as-sayfa .as-kart-satir .as-kart{padding-top:7px!important;padding-bottom:7px!important;min-height:0!important}
+html body main.as-sayfa .as-kart-satir .as-kart{padding-top:9px!important;padding-bottom:10px!important;min-height:0!important}
 html body main.as-sayfa .as-kart-deger{margin-top:2px!important;font-size:21px!important}
 html body main.as-sayfa .as-kart-ikon{width:24px!important;height:24px!important}
 html body main.as-sayfa .as-ay-cerceve > .as-hedef-blok{margin-bottom:4px!important}
@@ -1111,8 +1112,8 @@ html body main.as-sayfa .as-tak-satir{padding-top:5px!important;padding-bottom:5
 html body main.as-sayfa .as-tak-metin b{font-size:15.5px!important}
 html body main.as-sayfa .as-tak-metin small{font-size:12px!important;margin:0!important}
 html body main.as-sayfa .as-tak-ikon{font-size:20px!important}
-html body main.as-sayfa .as-tarih-satir .tp-panel#asTarihPanel{min-height:55px!important;height:55px!important}
-html body main.as-sayfa #dovizSabitPanel .dv-kutu{padding-top:4px!important;padding-bottom:5px!important}
+html body main.as-sayfa .as-tarih-satir .tp-panel#asTarihPanel{min-height:66px!important;height:66px!important}
+html body main.as-sayfa #dovizSabitPanel .dv-kutu{padding-top:8px!important;padding-bottom:9px!important}
 html body main.as-sayfa .go-tus#goTus .go-tus-m{flex-direction:row!important;align-items:baseline!important}
 html body main.as-sayfa .go-tus#goTus{padding-top:7px!important;padding-bottom:7px!important;margin-top:0!important;margin-bottom:0!important}
 html body main.as-sayfa .ht-ozet#htOzet{height:42px!important;padding:2px!important}
@@ -1130,7 +1131,7 @@ html body main.as-sayfa .go-tus-m .t{font-size:16.5px!important}
 html body main.as-sayfa .go-tus-m .a{font-size:12px!important}
 html body main.as-sayfa .tp-gun-sayi{font-size:38px!important}
 html body main.as-sayfa .tp-gun-adi,html body main.as-sayfa .tp-ay-saat{font-size:17px!important}
-html body main.as-sayfa #dovizSabitPanel .dv-kutu{padding:3px 10px 4px!important}
+html body main.as-sayfa #dovizSabitPanel .dv-kutu{padding:7px 10px 8px!important}
 html body main.as-sayfa #dovizSabitPanel .dv-kod{font-size:11.5px!important}
 html body main.as-sayfa #dovizSabitPanel .dv-bayrak{font-size:12.5px!important}
 html body main.as-sayfa #dovizSabitPanel .dv-kur{font-size:18px!important}
