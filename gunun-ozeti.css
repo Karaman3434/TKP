@@ -1,4 +1,4 @@
-/* gunun-ozeti.css — TKP.01.01.27-16:00.2000
+/* gunun-ozeti.css — TKP.01.01.27-16:35.2001
    GÜNÜN ÖZETİ (30.12.2026, Abdullah onayı — "p9" ajanda taslağı): sade ajanda, kenardan kenara, küçük yazı,
    DİKKAT kırmızı etiket, öneriler mavi, müşteri adları noktalı altı çizili; uzun bas → küçük menü. */
 .go-sayfa{background:#fbfaf6;color:#1d2733;min-height:100vh;padding-bottom:64px}
@@ -87,3 +87,29 @@
 .go-bas .t{display:flex;align-items:center;gap:6px}
 .go-gun-ok{font:inherit;font-size:calc(20px * var(--go-b));line-height:1;font-weight:900;color:#1b5fd1;background:#eaf1fc;border:1.5px solid #9fbde9;border-radius:8px;padding:0 9px 2px;cursor:pointer}
 .go-bas .t > .go-gun-ok:last-child{margin-left:auto}
+
+/* ROTA ÖNERİLERİ (01.01.2027, Abdullah onayı — "seçim sizde"): bölgeler öneri, müşterileri kullanıcı işaretler. */
+.gp{margin:6px 0 4px;border:2px solid #13843f;border-radius:10px;background:#f3fbf5;overflow:hidden}
+.gp-bas{display:flex;align-items:center;gap:6px;background:#13843f;color:#fff;padding:4px 8px;font-weight:900;font-size:13px;letter-spacing:.3px}
+.gp-bas small{margin-left:auto;font-size:11px;font-weight:700;opacity:.9;letter-spacing:0}
+.gp-a{padding:4px 8px;font-size:11px;font-weight:700;color:#5a6b82;border-bottom:1px solid #d6ecdc;line-height:1.35}
+.gr{border-bottom:1px solid #d6ecdc}
+.gr-b{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;padding:5px 8px;font-size:13px;font-weight:900;color:#0b2545;cursor:pointer}
+.gr-b .o{font-size:14px;color:#13843f;width:12px}
+.gr-b small{font-size:11px;font-weight:700;color:#5a6b82}
+.gr-b .tag{margin-left:auto;font-size:10px;font-weight:900;color:#fff;background:#13843f;border-radius:5px;padding:1px 5px}
+.gp-s{display:flex;align-items:flex-start;gap:6px;padding:4px 8px 4px 10px;border-top:1px solid #e2f1e6;font-size:13px;line-height:1.3;background:#fff}
+.gp-s.saat{background:#fff6c9}
+.gp-c{flex:0 0 22px;height:22px;border-radius:5px;border:2px solid #13843f;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;background:#fff;cursor:pointer;box-sizing:border-box}
+.gp-c.on{background:#13843f}
+.gp-n,.gp-no{flex:0 0 20px;height:20px;border-radius:5px;font-weight:900;font-size:11.5px;display:flex;align-items:center;justify-content:center;color:#fff;margin-top:1px}
+.gp-n.A,.gp-no{background:#13843f}.gp-n.B{background:#d98a00}.gp-n.C{background:#8a94a2}
+.gp-s .x{flex:1;min-width:0}
+.gp-s .x span{display:block;font-size:11.5px;color:#5a6b82;font-weight:600}
+.gp-sec{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#e3f4e8;font-size:11.5px;font-weight:800;color:#13843f;flex-wrap:wrap}
+.gp-sec button{font:inherit;font-size:12px;font-weight:900;border-radius:8px;padding:5px 10px;white-space:nowrap}
+.gp-sec .ok{margin-left:auto;border:0;background:#13843f;color:#fff}
+.gp-sec .ok:disabled{background:#9fc9ad}
+.gp-sec .yok{border:1.5px solid #9aa3ad;background:#fff;color:#5a6b82}
+.gp-kapali .gp-sec .yok{margin-left:auto}
+.gp .m{font-weight:800;color:#0b2545;text-decoration:underline dotted #1b5fd1 1.5px;text-underline-offset:2px;cursor:pointer}

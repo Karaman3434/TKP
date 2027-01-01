@@ -1,4 +1,4 @@
-/* gunun-ozeti.js — TKP.01.01.27-16:00.2000
+/* gunun-ozeti.js — TKP.01.01.27-16:35.2001
    GÜNÜN ÖZETİ sayfası (30.12.2026, Abdullah onayı — "p9" ajanda taslağı + uzun bas küçük menü).
    Veri: gunlukOzet/{YYYY-MM-DD} (sunucu her gün 08:00'de yazar — functions/gunun-ozeti.js; burada SALT OKUNUR).
    İşaretler: gunlukOzetIsaret/{YYYY-MM-DD}/{maddeId} = {d:"ok"|"yarin"|"ileri"|"temas"|"hat"|"sil", t?:"YYYY-MM-DD", z:ts}
@@ -95,7 +95,7 @@
     if(!ozet || !Array.isArray(ozet.maddeler)){
       ic.innerHTML = "<div class='go-bos'>" + (tarih === bugun
         ? "Bugünün özeti henüz hazırlanmadı. Özet her sabah 08:00'de kendiliğinden hazırlanır.<br><button type='button' id='goHazirla'>Şimdi hazırla</button>"
-        : "Bu güne ait özet yok.") + "</div>";
+        : "Bu güne ait özet yok.") + "</div>" + rotaHtml();
       var hb = el("goHazirla"); if(hb) hb.onclick = hazirla;
       return;
     }
@@ -126,6 +126,7 @@
       + (goFiltre
         ? "<div class='go-say-f'>Yalnız <b>" + FILTRE_AD[goFiltre] + "</b> maddeleri gösteriliyor · <span data-f='" + goFiltre + "'>Tümünü göster</span></div>"
         : "<div class='go-say-b'>" + bolumSay.map(function(x, j){ return "<span data-git-b='" + j + "'>" + esc((BOLUM[x.b] || {ad: x.b}).ad) + " <b>" + x.n + "</b></span>"; }).join(" · ") + "</div>");
+    html += rotaHtml();
     var gosterilen = 0;
     ozet.maddeler.forEach(function(md){
       if(!md || !md.id) return;
@@ -206,6 +207,97 @@
     location.href = sayfa;
   }
 
+  // ---------- ROTA ÖNERİLERİ (01.01.2027, Abdullah onayı — "seçim sizde") ----------
+  // Program rota dayatmaz: bölgeler öneri olarak sıralanır, müşterileri kullanıcı işaretler (farklı bölgelerden de).
+  // Otomatik işaretli gelen tek satır o günün randevusu. Hesap rota-oneri.js'te; seçim rotaPlan/{tarih} altına yazılır.
+  var rMus = null, rSip = null, rPlan, rSecim = null, rAcik = {}, rDiger = false, rDuzenle = false, rOneri = null;
+  function rotaHesapla(){
+    if(!rMus || !rSip || typeof RotaOneri === "undefined"){ rOneri = null; return; }
+    try{ rOneri = RotaOneri.hesapla(rMus, rSip, Date.now()); }catch(e){ rOneri = null; }
+    if(rOneri && !rSecim){
+      rSecim = {};
+      rOneri.bolgeler.forEach(function(b, i){
+        b.musteriler.forEach(function(m){ if(m.randevu) rSecim[m.id || m.ad] = 1; });
+        if(i === 0) rAcik[b.anahtar] = 1;
+      });
+    }
+  }
+  function rotaSecililer(){
+    var l = [];
+    if(!rOneri) return l;
+    rOneri.bolgeler.forEach(function(b){ b.musteriler.forEach(function(m){ if(rSecim[m.id || m.ad]) l.push(m); }); });
+    return l;
+  }
+  function rotaHtml(){
+    if(tarih !== bugun || rPlan === undefined) return "";
+    var bas = function(t, k){ return "<div class='gp-bas'>📍 " + t + "<small>" + k + "</small></div>"; };
+    if(rPlan && !rDuzenle){
+      if(rPlan.yok) return "<div class='gp gp-kapali'>" + bas("ROTA ÖNERİLERİ", "bugün rota yok") + "<div class='gp-sec'>Bugün için rota oluşturmadınız.<button type='button' class='yok' data-rota='duzenle'>Önerileri göster</button></div></div>";
+      var pl = Array.isArray(rPlan.musteriler) ? rPlan.musteriler : [];
+      return "<div class='gp'>" + bas("BUGÜNÜN ROTASI", pl.length + " durak")
+        + pl.map(function(m, i){ return "<div class='gp-s'><div class='gp-no'>" + (i + 1) + "</div><div class='x'><b class='m' data-mid='" + esc(m.id || "") + "' data-ad='" + esc(m.ad) + "'>" + esc(m.ad) + "</b><span>" + esc(m.bolge || "") + "</span></div></div>"; }).join("")
+        + "<div class='gp-sec'>Rotayı siz oluşturdunuz; istediğiniz zaman değiştirebilirsiniz.<button type='button' class='yok' data-rota='duzenle'>Değiştir</button></div></div>";
+    }
+    if(!rOneri) return "<div class='gp'>" + bas("ROTA ÖNERİLERİ", "seçim sizde") + "<div class='gp-a'>Müşteri ve sipariş kayıtları yükleniyor…</div></div>";
+    var bl = rOneri.bolgeler;
+    if(!bl.length) return "<div class='gp'>" + bas("ROTA ÖNERİLERİ", "seçim sizde") + "<div class='gp-a'>Bugün önerilecek müşteri yok (son " + rOneri.filtreGun + " günde ziyaret edilenler çıkarıldı).</div></div>";
+    var satir = function(m){
+      var k = m.id || m.ad, sec = !!rSecim[k];
+      return "<div class='gp-s" + (m.randevu ? " saat" : "") + "'><div class='gp-c" + (sec ? " on" : "") + "' role='checkbox' aria-checked='" + sec + "' data-sec='" + esc(k) + "'>" + (sec ? "✓" : "") + "</div>"
+        + "<div class='gp-n " + m.not + "'>" + m.not + "</div><div class='x'><b class='m' data-mid='" + esc(m.id || "") + "' data-ad='" + esc(m.ad) + "'>" + esc(m.ad) + "</b><span>" + esc(m.neden) + "</span></div></div>";
+    };
+    var grup = function(b, no){
+      var acik = !!rAcik[b.anahtar];
+      return "<div class='gr" + (acik ? "" : " kapali") + "'><div class='gr-b' data-bolge='" + esc(b.anahtar) + "'><span class='o'>" + (acik ? "▾" : "▸") + "</span>" + (no ? no + ". " : "") + esc(b.ad.toLocaleUpperCase("tr-TR"))
+        + " <small>· " + b.musteriler.length + " bekleyen · " + ["A", "B", "C"].filter(function(n){ return b.sayi[n]; }).map(function(n){ return b.sayi[n] + n; }).join(" ")
+        + (b.sonGidis !== null ? " · son gidiş " + b.sonGidis + " gün" : "") + "</small>" + (no === 1 ? "<span class='tag'>ÖNERİ</span>" : "") + "</div>"
+        + (acik ? b.musteriler.map(satir).join("") : "") + "</div>";
+    };
+    var ilk = bl.slice(0, 3), kalan = bl.slice(3);
+    var sl = rotaSecililer(), bs = {};
+    sl.forEach(function(m){ bs[m.bolge] = (bs[m.bolge] || 0) + 1; });
+    return "<div class='gp'>" + bas("ROTA ÖNERİLERİ", "seçim sizde")
+      + "<div class='gp-a'>Bugün için " + ilk.length + " bölge öneriliyor. Bölgeyi açın, gitmek istediğiniz müşterileri işaretleyin; farklı bölgelerden de seçebilirsiniz. Son " + rOneri.filtreGun + " günde ziyaret edilen " + rOneri.cikarilan.length + " müşteri çıkarıldı.</div>"
+      + ilk.map(function(b, i){ return grup(b, i + 1); }).join("")
+      + (kalan.length ? (rDiger ? kalan.map(function(b){ return grup(b, 0); }).join("")
+        : "<div class='gr kapali'><div class='gr-b' data-bolge='~diger'><span class='o'>▸</span>Diğer bölgeler <small>· " + kalan.slice(0, 4).map(function(b){ return esc(b.ad) + " " + b.musteriler.length; }).join(" · ") + (kalan.length > 4 ? " …" : "") + "</small></div></div>") : "")
+      + "<div class='gp-sec'>" + (sl.length ? "Seçili: " + sl.length + " müşteri · " + Object.keys(bs).map(function(k){ return esc(k) + " " + bs[k]; }).join(", ") : "Henüz müşteri seçmediniz")
+      + "<button type='button' class='yok' data-rota='yok'>Bugün rota yok</button><button type='button' class='ok' data-rota='olustur'" + (sl.length ? "" : " disabled") + ">Rotamı oluştur</button></div></div>";
+  }
+  function rotaKaydet(v, mesaj){
+    db.ref("rotaPlan/" + bugun).set(v).then(function(){ rDuzenle = false; bildir(mesaj); }, function(){ bildir("Kaydedilemedi, bağlantıyı kontrol edin."); });
+  }
+  function rotaTikla(e){
+    var c = e.target.closest(".gp-c");
+    if(c){ var k = c.getAttribute("data-sec"); if(rSecim[k]) delete rSecim[k]; else rSecim[k] = 1; ciz(); return true; }
+    var g = e.target.closest(".gr-b");
+    if(g && !e.target.closest(".m")){
+      var b = g.getAttribute("data-bolge");
+      if(b === "~diger") rDiger = true; else if(rAcik[b]) delete rAcik[b]; else rAcik[b] = 1;
+      ciz(); return true;
+    }
+    var r = e.target.closest("[data-rota]");
+    if(!r) return false;
+    var t = r.getAttribute("data-rota");
+    if(t === "duzenle"){
+      rDuzenle = true;
+      if(rPlan && Array.isArray(rPlan.musteriler)){ rSecim = {}; rPlan.musteriler.forEach(function(m){ rSecim[m.id || m.ad] = 1; }); }
+      ciz();
+    } else if(t === "yok") rotaKaydet({yok: true, zaman: Date.now()}, "Bugün rota yok olarak kaydedildi.");
+    else if(t === "olustur"){
+      var sl = rotaSecililer();
+      if(sl.length) rotaKaydet({zaman: Date.now(), musteriler: sl.map(function(m){ return {id: m.id || "", ad: m.ad, bolge: m.bolge}; })}, "Rotanız oluşturuldu: " + sl.length + " müşteri.");
+    }
+    return true;
+  }
+  function rotaDinle(){
+    if(tarih !== bugun) return;
+    var diz = function(v){ return v ? (Array.isArray(v) ? v : Object.keys(v).map(function(k){ return v[k]; })) : []; };
+    db.ref("musteriler").on("value", function(s){ rMus = diz(s.val()); rotaHesapla(); ciz(); }, function(){});
+    db.ref("arsiv/siparis").on("value", function(s){ rSip = diz(s.val()); rotaHesapla(); ciz(); }, function(){});
+    db.ref("rotaPlan/" + bugun).on("value", function(s){ rPlan = s.val(); ciz(); }, function(){ rPlan = null; ciz(); });
+  }
+
   function dokunmaKur(){
     var ic = el("goIc");
     ic.addEventListener("contextmenu", function(e){ e.preventDefault(); });
@@ -224,6 +316,7 @@
     ["pointerup", "pointercancel"].forEach(function(t){ ic.addEventListener(t, function(){ clearTimeout(basTimer); }); });
     ic.addEventListener("click", function(e){
       if(uzunOldu){ uzunOldu = false; return; }
+      if(rotaTikla(e)) return;
       var m = e.target.closest(".m");
       if(m){ musteriyeGit({mid: m.getAttribute("data-mid"), ad: m.getAttribute("data-ad")}, "customer-temas.html"); return; }
       var b = e.target.closest(".bkz");
@@ -274,6 +367,7 @@
       if(!u) return;
       db.ref("gunlukOzet/" + tarih).on("value", function(s){ ozet = s.val(); ciz(); }, function(){ el("goIc").innerHTML = "<div class='go-bos'>Özet okunamadı (yetki yok).</div>"; });
       db.ref("gunlukOzetIsaret/" + tarih).on("value", function(s){ isaret = s.val() || {}; ciz(); });
+      rotaDinle();
     });
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", baslat); else baslat();

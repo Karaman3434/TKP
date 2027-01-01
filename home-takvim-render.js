@@ -1,5 +1,5 @@
 /*
-  home-takvim-render.js — TKP.30.12.26-16:02.1992
+  home-takvim-render.js — TKP.01.01.27-16:35.2001
   =================================================
   ANA SAYFA TAKVİMİ.
 
@@ -199,6 +199,7 @@
   // Bölgeler sayfası / KM girişinde işaretlenen günlük bölgeler (Firebase bolgeZiyaretleri/{YYYY-MM-DD}).
   // 28.12.2026: küçük hücrelerde gösterilmez; büyük ZİYARET TAKVİMİ penceresinde gösterilir (ziyaretAc).
   var bolgeGun = {};
+  var rotaGun = {};
   function bolgeDinle(){
     try{
       if(typeof firebase === "undefined" || !firebase.apps || !firebase.apps.length) return false;
@@ -209,6 +210,18 @@
           l = l.filter(Boolean); if(l.length) bolgeGun[t] = l;
         });
         takvimiCiz(); ziyaretCiz();
+      }, function(){});
+      // ROTA (01.01.2027, Abdullah onayı): Günün Özeti'nde "Rotamı oluştur" ile seçilen müşterilerin bölgeleri
+      // Ziyaret Takvimi'nde o güne "Rota: …" olarak yazılır (bugün ve sonrası). "Bugün rota yok" gösterilmez.
+      firebase.database().ref("rotaPlan").orderByKey().limitToLast(62).on("value", function(snap){
+        var v = snap.val() || {}; rotaGun = {};
+        Object.keys(v).forEach(function(t){
+          var l = v[t] && v[t].musteriler; l = Array.isArray(l) ? l : (l ? Object.values(l) : []);
+          var b = [], g = {};
+          l.forEach(function(m){ var ad = String((m && m.bolge) || "").trim(); if(ad && !g[ad]){ g[ad] = 1; b.push(ad); } });
+          if(l.length) rotaGun[t] = {n: l.length, b: b};
+        });
+        ziyaretCiz();
       }, function(){});
       return true;
     }catch(e){ return false; }
@@ -267,6 +280,7 @@
       if(l.length){ toplam++; l.forEach(function(x){ farkli[String(x).toLocaleLowerCase("tr-TR")] = 1; }); }
       html += "<div class='" + sinif + "' data-a='" + a + "'><span class='ht-zk-no'>" + g2 + "</span>"
         + (l.length ? "<b class='ht-zk-ad'>" + esc(l[0]) + "</b>" + l.slice(1).map(function(x){ return "<small>+ " + esc(x) + "</small>"; }).join("") : "")
+        + (rotaGun[a] && d >= bugunDeger ? "<small class='ht-zk-rota'>📍 Rota: " + esc(rotaGun[a].b.join(", ") || (rotaGun[a].n + " müşteri")) + "</small>" : "")
         + "</div>";
     }
     var fs = Object.keys(farkli).length;

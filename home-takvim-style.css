@@ -1,4 +1,4 @@
-/* home-takvim-style.css — TKP.30.12.26-16:02.1992
+/* home-takvim-style.css — TKP.01.01.27-16:35.2001
    ANA SAYFA TAKVİMİ (05.11.2026, Abdullah onayı — mockup onaylandı).
    Ürün görselinin yerine geçen aylık takvim + gün temas paneli (yukarı açılır)
    + not defteri penceresi. Tüm sınıflar "ht-" önekli.
@@ -926,3 +926,5 @@ html body main.as-sayfa > #htKalanSerit{display:none!important;}
 .ht-ziyaret-kalan span{font-size:12px;font-weight:900;color:#C8202A;white-space:nowrap;}
 .ht-ziyaret-kalan b{font-size:14px;}
 .ht-ziyaret-serit .ht-ziyaret-kalan + .ht-ziyaret-ok{margin-left:4px;}
+/* Ziyaret Takvimi: Günün Özeti'nde oluşturulan rota (01.01.2027) */
+.ht-zk-gun small.ht-zk-rota { display:block; margin-top:2px; color:inherit; font-weight:900; font-size:10px; line-height:1.15; overflow-wrap:anywhere; }
