@@ -1,4 +1,4 @@
-/* gunun-ozeti.js — TKP.30.12.26-19:53.1993
+/* gunun-ozeti.js — TKP.01.01.27-15:52.1999
    GÜNÜN ÖZETİ sayfası (30.12.2026, Abdullah onayı — "p9" ajanda taslağı + uzun bas küçük menü).
    Veri: gunlukOzet/{YYYY-MM-DD} (sunucu her gün 08:00'de yazar — functions/gunun-ozeti.js; burada SALT OKUNUR).
    İşaretler: gunlukOzetIsaret/{YYYY-MM-DD}/{maddeId} = {d:"ok"|"yarin"|"ileri"|"temas"|"hat"|"sil", t?:"YYYY-MM-DD", z:ts}
@@ -64,6 +64,7 @@
     return bas + h + on + bkz + link;
   }
 
+  var goFiltre = null; // 01.01.2027: sayaç kutucuğu filtresi (dk / on / ok / bk)
   function ciz(){
     var bas = el("goBas"), ic = el("goIc");
     bas.innerHTML = "<div class='t'>" + uzunTarih(tarih) + "</div><div class='g'>" + (tarih === bugun
@@ -77,15 +78,51 @@
       return;
     }
     var html = "", son = null;
+    // 01.01.2027 (Abdullah): sayfanın üstünde kısa özet — sayaç kutucukları + bölüm satırı (bölüme dokun → oraya kayar)
+    var say = {dikkat: 0, oneri: 0, okundu: 0, bekleyen: 0}, bolumSay = [], bolumNo = 0;
     ozet.maddeler.forEach(function(md){
       if(!md || !md.id) return;
       var i = isaret[md.id];
       if(i && i.d === "sil") return;
-      if(md.bolum !== son){ son = md.bolum; var b = BOLUM[son] || {ad: son, s: ""}; html += "<h4 class='" + b.s + "'>" + esc(b.ad) + "</h4>"; }
+      if(md.dikkat) say.dikkat++; else say.oneri++;
+      if(i && i.d === "ok") say.okundu++; else if(!(i && (i.d === "yarin" || i.d === "ileri"))) say.bekleyen++;
+      var sonB = bolumSay[bolumSay.length - 1];
+      if(!sonB || sonB.b !== md.bolum) bolumSay.push({b: md.bolum, n: 1}); else sonB.n++;
+    });
+    // Kutucuğa dokun → yalnız o maddeler gösterilir; aynı kutucuğa yeniden dokun → tümü.
+    var kutu = function(s, ad, n){ return "<div class='go-say-k " + s + (goFiltre === s ? " sec" : "") + "' role='button' tabindex='0' data-f='" + s + "'><b>" + n + "</b><span>" + ad + "</span></div>"; };
+    var uyar = function(md, i){
+      if(!goFiltre) return true;
+      var d = i && i.d;
+      if(goFiltre === "dk") return !!md.dikkat;
+      if(goFiltre === "on") return !md.dikkat;
+      if(goFiltre === "ok") return d === "ok";
+      return d !== "ok" && d !== "yarin" && d !== "ileri";
+    };
+    var FILTRE_AD = {dk: "DİKKAT", on: "ÖNERİ", ok: "OKUNDU", bk: "BEKLEYEN"};
+    html += "<div class='go-say'>" + kutu("dk", "DİKKAT", say.dikkat) + kutu("on", "ÖNERİ", say.oneri) + kutu("ok", "OKUNDU", say.okundu) + kutu("bk", "BEKLEYEN", say.bekleyen) + "</div>"
+      + (goFiltre
+        ? "<div class='go-say-f'>Yalnız <b>" + FILTRE_AD[goFiltre] + "</b> maddeleri gösteriliyor · <span data-f='" + goFiltre + "'>Tümünü göster</span></div>"
+        : "<div class='go-say-b'>" + bolumSay.map(function(x, j){ return "<span data-git-b='" + j + "'>" + esc((BOLUM[x.b] || {ad: x.b}).ad) + " <b>" + x.n + "</b></span>"; }).join(" · ") + "</div>");
+    var gosterilen = 0;
+    ozet.maddeler.forEach(function(md){
+      if(!md || !md.id) return;
+      var i = isaret[md.id];
+      if(i && i.d === "sil") return;
+      if(!uyar(md, i)) return;
+      gosterilen++;
+      if(md.bolum !== son){ son = md.bolum; var b = BOLUM[son] || {ad: son, s: ""}; html += "<h4 class='" + b.s + "' data-b='" + (bolumNo++) + "'>" + esc(b.ad) + "</h4>"; }
       var sinif = (md.dikkat ? "d" : "n") + (i && ISARET_SINIF[i.d] ? " " + ISARET_SINIF[i.d] : "");
       html += "<p class='" + sinif + "' data-id='" + esc(md.id) + "'" + (i && i.t ? " data-t='" + kisaTarih(i.t) + "'" : "") + ">" + metinHtml(md) + "</p>";
     });
+    if(goFiltre && !gosterilen) html += "<div class='go-bos'>Bu grupta madde yok.</div>";
     ic.innerHTML = html || "<div class='go-bos'>Bugün için not yok.</div>";
+    ic.querySelectorAll("[data-f]").forEach(function(x){
+      x.onclick = function(){ var f = x.getAttribute("data-f"); goFiltre = goFiltre === f ? null : f; ciz(); window.scrollTo(0, 0); };
+    });
+    ic.querySelectorAll("[data-git-b]").forEach(function(x){
+      x.onclick = function(){ var h = ic.querySelector("h4[data-b='" + x.getAttribute("data-git-b") + "']"); if(h) h.scrollIntoView({behavior: "smooth", block: "start"}); };
+    });
     var saat = ozet.olusturma ? new Date(ozet.olusturma) : null;
     el("goDip").innerHTML = (saat ? "Hazırlandı " + String(saat.getHours()).padStart(2, "0") + ":" + String(saat.getMinutes()).padStart(2, "0") : "")
       + (tarih === bugun ? " · <a href='#' id='goYeniden'>yeniden hazırla</a>" : "");

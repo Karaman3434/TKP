@@ -1,4 +1,4 @@
-/* gunun-ozeti.css — TKP.30.12.26-19:53.1993
+/* gunun-ozeti.css — TKP.01.01.27-15:52.1999
    GÜNÜN ÖZETİ (30.12.2026, Abdullah onayı — "p9" ajanda taslağı): sade ajanda, kenardan kenara, küçük yazı,
    DİKKAT kırmızı etiket, öneriler mavi, müşteri adları noktalı altı çizili; uzun bas → küçük menü. */
 .go-sayfa{background:#fbfaf6;color:#1d2733;min-height:100vh;padding-bottom:64px}
@@ -52,3 +52,34 @@
 /* 30.12.2026 (Abdullah onayı): alt satıra Kapat tuşu */
 .go-alt{gap:8px}
 .go-alt button.go-kapat{color:#6a7480;border-color:#9aa3ad}
+/* 01.01.2027 (Abdullah): üstte kısa özet — sayaç kutucukları + bölüm satırı; yazı boyu --go-b ölçeğiyle büyütülür */
+.go-sayfa{--go-b:1}
+.go-say{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:5px 0 3px}
+.go-say-k{border-radius:8px;padding:3px 2px 2px;text-align:center;border:1.5px solid}
+.go-say-k b{display:block;font-size:calc(19px * var(--go-b));font-weight:900;line-height:1.1}
+.go-say-k span{display:block;font-size:calc(9px * var(--go-b));font-weight:900;letter-spacing:.4px}
+.go-say-k.dk{background:#fdecec;border-color:#e7a1a4;color:#c8202a}
+.go-say-k.on{background:#eaf1fc;border-color:#9fbde9;color:#1b5fd1}
+.go-say-k.ok{background:#dcf3e3;border-color:#9fd3b0;color:#13843f}
+.go-say-k.bk{background:#eef1f5;border-color:#c3ccd7;color:#4d5b6e}
+.go-say-b{font-size:calc(11px * var(--go-b));font-weight:700;color:#5a6b82;line-height:1.5;padding-bottom:3px;border-bottom:1px solid #d9d5ca}
+.go-say-b span{cursor:pointer;white-space:nowrap}
+.go-say-b b{color:#1d2733}
+.go-bas .t{font-size:calc(16px * var(--go-b))}
+.go-bas .g{font-size:calc(11px * var(--go-b))}
+.go-ic h4{font-size:calc(10px * var(--go-b))}
+.go-ic p{font-size:calc(12px * var(--go-b))}
+.go-ic p .dk{font-size:calc(9.5px * var(--go-b))}
+.go-ic p .bkz{font-size:calc(11.5px * var(--go-b))}
+.go-ic p.ok::after,.go-ic p.yr::after,.go-ic p.il::after,.go-ic p.tm::after,.go-ic p.ht::after{font-size:calc(10px * var(--go-b))}
+.go-bos{font-size:calc(12.5px * var(--go-b))}
+.go-dip{font-size:calc(10px * var(--go-b))}
+.go-alt button{white-space:nowrap}
+/* 01.01.2027 (Abdullah onayı): yazılar %15 büyük; kutucuğa dokununca filtre */
+.go-sayfa{--go-b:1.15}
+.go-say-k{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.go-say-k.sec{box-shadow:0 0 0 2.5px currentColor inset;transform:translateY(1px)}
+.go-say:has(.sec) .go-say-k:not(.sec){opacity:.55}
+.go-say-f{font-size:calc(11px * var(--go-b));font-weight:700;color:#5a6b82;padding:2px 0 4px;border-bottom:1px solid #d9d5ca}
+.go-say-f b{color:#1d2733}
+.go-say-f span{color:#1b5fd1;text-decoration:underline;cursor:pointer;font-weight:800}
