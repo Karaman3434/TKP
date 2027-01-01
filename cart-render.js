@@ -1,5 +1,5 @@
 /*
-  cart-render.js — TKP.28.12.26-10:50.1939
+  cart-render.js — TKP.01.01.27-23:58.2010
   GÜNCELLEME (04.11.2026, Abdullah onayı): İşlem Geçmişi penceresi satırları —
   tarih tek satır + altında (Tip), sayılar altında küçük EURO/% (cart-style.css).
   (önceki: TKP.13.11.26-00:15.1587)
@@ -1434,6 +1434,7 @@ function musterisizGorselCiz(tip){
       hesapla: function(u){ return CartData.hesapla(u, kur, kdv); },
       kanal: "whatsapp",
       primGizli: true,
+      kur: kur,
       genelToplam: CartData.genelToplam(kur, kdv).toplamEuro
     });
 }

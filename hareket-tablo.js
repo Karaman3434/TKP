@@ -1,6 +1,6 @@
 /*
-  hareket-tablo.js — TKP.01.01.27-22:11.2006
-  (önceki: TKP.28.12.26-20:47.1948)
+  hareket-tablo.js — TKP.01.01.27-23:58.2010
+  (önceki: TKP.01.01.27-23:58.2010)
   ============================================================
   GÜNCELLEME (30.11.2026, Abdullah onayı): sayısal hücre (ADET/LİSTE/İSK/NET/TOPLAM/PRİM)
   rakamları TEK YERDEN hizalanır — satır içi !important ile üstten 8px, üstten hizalı,
@@ -322,8 +322,9 @@ var HareketTablo = (function(){
   // gidecek görsele/önizlemeye karışmaz, sadece Abdullah'ın kendi ekranlarında
   // (Sepet, İşlem Geçmişi) görünür.
   function grupHtml(opts){
-    var basit = opts.kanal === "whatsapp";
-    var primGizli = !!opts.primGizli;
+    // 01.01.2027 (Abdullah onayı): WhatsApp da tam kart tasarımında (ADET·LİSTE·İSK·NET·TOPLAM); PRİM müşteriye hiç gitmez.
+    var basit = false;
+    var primGizli = !!opts.primGizli || opts.kanal === "whatsapp";
     // Madde 5 (22.09.2026): HESAPLANACAK grubunun soluk/kirli sarısı
     // (eskiden #fff9e6 şerit / #faeeda satır) yerine daha canlı, doygun
     // bir sarı — hem başlık şeridi hem satır zemini aynı ton.

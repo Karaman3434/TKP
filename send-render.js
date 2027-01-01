@@ -1,5 +1,5 @@
 /*
-  send-render.js — TKP.28.12.26-10:32.1938
+  send-render.js — TKP.01.01.27-23:58.2010
   GÜNCELLEME (04.11.2026, Abdullah onayı): İletişim artık Gönder tuşunun altında açılan
   tek sıra liste (iletisimPaneliKonumla/iletisimAcilirAc/Kapat, altKutuKonumla).
   27.10.2026 PERFORMANS KAZANIMI: html2canvas artık sayfa açılışında değil,
@@ -520,10 +520,12 @@ function belgeGorselHtmlOlustur(musteri, sepet, tip, kur, kdv, kod, kanal, oriji
   // çıktısı değişmedi.
   // 23.12.2026 (Abdullah): ofise giden Mail PNG'sinde NET hücresinde YALNIZ EURO — "≈ TL" karşılığı
   // yalnız programın kendi ekranlarında (Sepet, Belge Önizleme) kalır. WhatsApp zaten TL'siz.
-  var tabloKuru = null;
-  var urunTablosuHtmlStr = HareketTablo.urunTablosuHtml(sepet, hesaplaFn, "", basit, true, tabloKuru, "belge-urun-tablo--giden");
+  // 01.01.2027 (Abdullah onayı — kart tasarımı her yerde): Mail ve WhatsApp PNG'si Önizleme'deki kartla aynı —
+  // ADET · LİSTE · İSK · NET (≈ TL) · TOPLAM. PRİM yine hiçbir PNG'de yok.
+  var tabloKuru = kur || null;
+  var urunTablosuHtmlStr = HareketTablo.urunTablosuHtml(sepet, hesaplaFn, "", false, true, tabloKuru, "belge-urun-tablo--giden");
   // 24.11.2026 — Mail PNG: gizli PRİM nedeniyle boş kalan SR başlığını görünür yap.
-  if(kanal === "mail") urunTablosuHtmlStr = urunTablosuHtmlStr.replace("<th style='width:2.5%;'></th>", "<th style='width:2.5%;'>SR</th>");
+  urunTablosuHtmlStr = urunTablosuHtmlStr.replace("<th style='width:2.5%;'></th>", "<th style='width:2.5%;'>SR</th>");
   var netEuro = sepet.reduce(function(s, u){ var h = hesaplaFn(u); return s + (h.toplamEuro||0); }, 0);
 
   // Yeni kaydedilen bir belge gönderiliyorsa "şu an" doğrudur (kayıt az

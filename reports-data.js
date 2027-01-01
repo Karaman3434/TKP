@@ -1,5 +1,5 @@
 /*
-  reports-data.js — TKP.27.12.26-00:19.1916
+  reports-data.js — TKP.01.01.27-23:58.2010
   ===============
   TEK görevi: arşiv kayıtlarını ("arsiv/numune|teklif|proforma|siparis") ve
   görevleri ("gorevler") Firebase'den okumak/yazmak. Eski uygulamayla AYNI
@@ -399,7 +399,9 @@ var ReportsData = (function(){
           urunAd:u.ad||"İsimsiz Ürün", bakiyeAdet:u.bakiyeAdet, bakiyeNot:u.bakiyeNot||"",
           adet:u.adet||0,
           // 08.11.2026: termin tarihi + "teklif/proforma verildi" bilgisi (salt eklenti)
-          termin:u.bakiyeTermin||"", bekleyenIlerleme:k.bekleyenIlerleme||null
+          termin:u.bakiyeTermin||"", bekleyenIlerleme:k.bekleyenIlerleme||null,
+          // 01.01.2027 (salt eklenti): ürün kartı için satırın kendisi + kaydın kuru
+          urun:u, kur:k.kur||0
         });
       });
     });
@@ -423,7 +425,9 @@ var ReportsData = (function(){
         gun: Math.floor((bugun-(k.ts||0))/86400000),
         beklemedeNot: k.beklemedeNot||"", urunSayisi:(k.urunler||[]).length,
         // 08.11.2026 (salt eklenti): termin tarihi + "teklif/proforma verildi" bilgisi
-        termin: k.terminTarihi||"", bekleyenIlerleme: k.bekleyenIlerleme||null
+        termin: k.terminTarihi||"", bekleyenIlerleme: k.bekleyenIlerleme||null,
+        // 01.01.2027 (salt eklenti): ürün kartları için siparişin ürünleri + kaydın kuru
+        urunler: k.urunler||[], kur: k.kur||0
       };
     }).sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
   }

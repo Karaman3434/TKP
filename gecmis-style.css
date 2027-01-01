@@ -1,4 +1,4 @@
-/* gecmis-style.css — TKP.12.12.26-21:03.1853 */
+/* gecmis-style.css — TKP.01.01.27-23:58.2010 */
 .gecmis-musteri-sayac { font-size: 13px; font-weight: 700; opacity: .85; margin-top: 4px; color: #ffffff; }
 
 .gecmis-beklemede-satir {
@@ -104,3 +104,7 @@
 .gc-sayfa > * { margin: 0 !important; }
 .gc-musteri:empty { display: none; }
 .gc-sayfa .si-liste-kutu { margin-top: 8px; }
+
+/* B.STK / B.BAK — ÜRÜN KARTI (01.01.2027, Abdullah onayı): kayıt altında İşlem Önizleme'deki ürün kartı. */
+.bu-kart .bu-urunler{ margin:6px 0 2px; }
+.bu-kart .bu-urunler .belge-kart{ margin:0; }

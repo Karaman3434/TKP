@@ -1,5 +1,5 @@
 /*
-  detail-render.js — TKP.28.12.26-22:49.1951
+  detail-render.js — TKP.01.01.27-23:58.2010
   ================
   Seçili müşterinin bilgilerini, sipariş geçmişini (ReportsData.sonIslemler
   üzerinden filtrelenmiş) ve ziyaret geçmişini gösterir.
@@ -189,21 +189,31 @@ var UG_TUR = {
   proforma: {ad:"Proforma", zemin:"#D9730B"},
   numune:   {ad:"Numune",   zemin:"#B51C70"}
 };
+// KART TASARIMI (01.01.2027, Abdullah onayı — "tüm tablolarda bu tasarım"): her ürün İşlem Önizleme'deki ürün kartıyla
+// aynı (BERTA · ABAS, ürün adı, ADET · LİSTE · İSK · NET ≈ TL · TOPLAM); kutular SON işlemin değerleri. Kartın üstünde
+// seçim kutusu + son işlem türü (dokununca ürünün işlem geçmişi) + "SON: tarih · N KEZ". Karta dokunmak yine geçmişi açar.
 function ugKartHtml(g, i){
   var son = g.kayitlar[0] || {};
-  var kod = [son.berta ? "B " + htmlEsc(son.berta) : "", son.abas ? "A " + htmlEsc(son.abas) : ""].filter(Boolean).join(" · ");
   var tur = UG_TUR[son.tip] || UG_TUR.siparis;
   var kisa = TIP_ETIKET[son.tip] || TIP_ETIKET.siparis || "SİP";
   var eklenebilir = ugSepeteEklenebilirMi(g), izin = ugSepetIzniVarMi();
   var secili = eklenebilir && !!ugSecili[g.ad];
-  return "<div class='ug-kart" + (secili ? " ug-kart--secili" : "") + (izin && !eklenebilir ? " ug-kart--kodsuz" : "") + "' role='button' tabindex='0' data-urun-i='" + i + "'>"
-    + (izin ? "<button type='button' class='ug-cb' data-cb-i='" + i + "'" + (eklenebilir ? "" : " disabled") + " aria-label='" + (eklenebilir ? "İşlem için seç" : "Kodu yok — işleme eklenemez") + "'><span>" + (secili ? "✓" : "") + "</span></button>" : "")
-    + "<button type='button' class='ug-tur' style='background:" + tur.zemin + ";' aria-label='İşlem geçmişini aç'>" + htmlEsc(kisa) + "<small>" + tur.ad + "</small></button>"
-    + "<div class='ug-orta'><div class='ug-ad'>" + htmlEsc(g.ad) + "</div>"
-    +   (kod ? "<div class='ug-kod'>" + kod + "</div>" : (izin ? "<div class='ug-kod'>Kodu yok — işleme eklenemez</div>" : ""))
-    +   "<div class='ug-son'>SON: " + htmlEsc(ugTarihKisa(son.tarih)) + " · <u>" + g.kayitlar.length + " KEZ</u></div></div>"
-    + "<div class='ug-sag'><span class='ug-alt'>SON NET</span><span class='ug-net'>" + fmtG(son.netFiyat) + (" " + PB_FS() + "</span>")
-    +   ((son.iskonto||0) > 0 ? "<span class='ug-isk'>%" + son.iskonto + "</span>" : "") + "</div>"
+  var kur = son.kur || 0;
+  if(!kur) g.kayitlar.some(function(r){ if(r.kur){ kur = r.kur; return true; } return false; });
+  if(!kur) kur = parseFloat(localStorage.getItem("weicon_kur")) || 0;
+  var satir = { ad: g.ad, berta: son.berta || "", abas: son.abas || "", adet: son.adet, listeFiyat: son.listeFiyat,
+    iskonto: son.iskonto, iskBirim: son.netFiyat, dipFiyat: son.dipFiyat || 0, ozelEtiket: son.ozelEtiket || "" };
+  var tablo = (typeof HareketTablo !== "undefined")
+    ? HareketTablo.urunTablosuHtml([satir], function(u){ return HareketTablo.kayitSatirDeger(u, u.adet, kur); }, "", false, true, kur || null, null, false)
+    : "<div class='ug-ad'>" + htmlEsc(g.ad) + "</div>";
+  return "<div class='ug-kart ug-kart--b" + (secili ? " ug-kart--secili" : "") + (izin && !eklenebilir ? " ug-kart--kodsuz" : "") + "' role='button' tabindex='0' data-urun-i='" + i + "'>"
+    + "<div class='ugb-ust'>"
+    +   (izin ? "<button type='button' class='ug-cb' data-cb-i='" + i + "'" + (eklenebilir ? "" : " disabled") + " aria-label='" + (eklenebilir ? "İşlem için seç" : "Kodu yok — işleme eklenemez") + "'><span>" + (secili ? "✓" : "") + "</span></button>" : "")
+    +   "<button type='button' class='ugb-tur' style='background:" + tur.zemin + ";' aria-label='İşlem geçmişini aç'>" + htmlEsc(kisa) + "</button>"
+    +   "<span class='ugb-son'>SON: " + htmlEsc(ugTarihKisa(son.tarih)) + " · <u>" + g.kayitlar.length + " KEZ</u></span>"
+    +   (izin && !eklenebilir ? "<span class='ugb-kodsuz'>Kodu yok — işleme eklenemez</span>" : "")
+    + "</div>"
+    + "<div class='belge-kart belge-kart--urun-cerceveli'>" + tablo + "</div>"
     + "</div>";
 }
 function ugArsivKaydi(r){
@@ -342,6 +352,10 @@ function urunGecmisiniAc(){
       var adlar = {}; ugGruplar.forEach(function(g){ adlar[g.ad] = 1; });
       Object.keys(ugSecili).forEach(function(a){ if(!adlar[a]) delete ugSecili[a]; });
       listesiEl.innerHTML = ugGruplar.map(ugKartHtml).join("");
+      // Her kart tek ürünlük tablo: sıra numarası listedeki yerini göstersin.
+      listesiEl.querySelectorAll(".ug-kart--b").forEach(function(k, n){
+        k.querySelectorAll(".belge-td-sira, .bk-sira").forEach(function(el){ el.textContent = n + 1; });
+      });
       listesiEl.querySelectorAll("[data-cb-i]").forEach(function(cb){
         cb.onclick = function(ev){
           ev.stopPropagation();
