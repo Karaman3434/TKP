@@ -3,20 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.01.01.27-22:28.2008",
-    "timestamp": 1798831680000,
-    "dateTime": "01.01.2027 22:28",
-    "title": "Ürün tablosu: tek çerçeve, arada tek çizgi",
-    "summary": "Ortak ürün tablosunda her ürünün ayrı çerçevesi ve aradaki boşluk kalktı; ürünler köşeleri oval (20 px) tek lacivert çerçevede, aralarında tek lacivert çizgiyle ayrılır. İşlem Önizleme, Gönder, Sepet, Mail/WhatsApp PNG ve işlem pencerelerinde ortak. Bilgiler ve hesaplar aynı.",
+    "id": "TKP.01.01.27-22:33.2009",
+    "timestamp": 1798831980000,
+    "dateTime": "01.01.2027 22:33",
+    "title": "Ürün tablosu: ürünler arası çizginin kenarları oval",
+    "summary": "Ortak ürün tablosunda ürünler arasındaki tek lacivert çizgi sağ ve sol kenarda yukarı ve aşağı oval kıvrılır; her ürünün dört köşesi yuvarlak (18 px), arada boşluk yok. İşlem Önizleme, Gönder, Sepet, Mail/WhatsApp PNG ve işlem pencerelerinde ortak. Bilgiler ve hesaplar aynı.",
     "changedFiles": [
       "belge-urun-kart.css",
       "45 HTML dosyası (yalnız sürüm damgası)"
     ],
-    "version": "TKP.01.01.27-22:28.2008",
-    "date": "01.01.2027 22:28",
+    "version": "TKP.01.01.27-22:33.2009",
+    "date": "01.01.2027 22:33",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.01.01.27-22:33.2009",
+      "timestamp": 1798831980000,
+      "dateTime": "01.01.2027 22:33",
+      "title": "Ürün tablosu: ürünler arası çizginin kenarları oval",
+      "summary": "Ortak ürün tablosunda ürünler arasındaki tek lacivert çizgi sağ ve sol kenarda yukarı ve aşağı oval kıvrılır; her ürünün dört köşesi yuvarlak (18 px), arada boşluk yok. İşlem Önizleme, Gönder, Sepet, Mail/WhatsApp PNG ve işlem pencerelerinde ortak. Bilgiler ve hesaplar aynı.",
+      "changedFiles": [
+        "belge-urun-kart.css",
+        "45 HTML dosyası (yalnız sürüm damgası)"
+      ]
+    },
     {
       "id": "TKP.01.01.27-22:28.2008",
       "timestamp": 1798831680000,
