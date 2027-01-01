@@ -3,20 +3,31 @@
   "product": "İŞ TAKİP",
   "timezone": "Europe/Istanbul",
   "current": {
-    "id": "TKP.01.01.27-21:42.2003",
-    "timestamp": 1798828920000,
-    "dateTime": "01.01.2027 21:42",
-    "title": "Ana Sayfa panelleri büyütüldü",
-    "summary": "Ana Sayfa panelleri yaklaşık %10 büyütüldü. Bugünün satışı, Bugünün primi, Bu ayın toplam satışı, Tahsilattan hakediş ve Satıştan komisyon (prim) panelleri ile tarih + döviz kuru paneli ayrıca %15 daha büyüdü. Takvim gün rakamları kutunun ortasına alındı. Renkler ve paneller arası 1 mm boşluk aynı; dar telefonda sayfa biraz kaydırılır.",
+    "id": "TKP.01.01.27-21:47.2004",
+    "timestamp": 1798829220000,
+    "dateTime": "01.01.2027 21:47",
+    "title": "Dar telefonda BUGÜN şeridi taşması düzeltildi",
+    "summary": "Ana Sayfa'da 400 px ve altı ekranlarda iki haneli işlem / sipariş / temas sayıları yan kutuya taşmıyor: BUGÜN kutusu biraz daraldı, şeritteki ikon ve yazılar az küçüldü. Daha geniş ekranlar aynı.",
     "changedFiles": [
       "home-anasayfa-style.css",
       "45 HTML dosyası (yalnız sürüm damgası)"
     ],
-    "version": "TKP.01.01.27-21:42.2003",
-    "date": "01.01.2027 21:42",
+    "version": "TKP.01.01.27-21:47.2004",
+    "date": "01.01.2027 21:47",
     "deploymentStatus": "Kayıtlı"
   },
   "history": [
+    {
+      "id": "TKP.01.01.27-21:47.2004",
+      "timestamp": 1798829220000,
+      "dateTime": "01.01.2027 21:47",
+      "title": "Dar telefonda BUGÜN şeridi taşması düzeltildi",
+      "summary": "Ana Sayfa'da 400 px ve altı ekranlarda iki haneli işlem / sipariş / temas sayıları yan kutuya taşmıyor: BUGÜN kutusu biraz daraldı, şeritteki ikon ve yazılar az küçüldü. Daha geniş ekranlar aynı.",
+      "changedFiles": [
+        "home-anasayfa-style.css",
+        "45 HTML dosyası (yalnız sürüm damgası)"
+      ]
+    },
     {
       "id": "TKP.01.01.27-21:42.2003",
       "timestamp": 1798828920000,
