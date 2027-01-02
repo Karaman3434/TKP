@@ -1,5 +1,5 @@
 /*
-  musteri-serit.js — TKP.30.12.26-11:14.1984
+  musteri-serit.js — TKP.02.01.27-09:00.2012
   ========================================
   TEK KURAL (22.09.2026): Müşteri adının göründüğü hiçbir sayfa kendi
   HTML'ini elle yazmaz — hepsi MusteriSeridi.html(musteri) çağırır. Yeni
@@ -85,6 +85,10 @@ var MusteriSeridi = (function(){
     + ".ms-kart-pk{color:#d0202a}"
     + ".ms-kart-ea{color:#1b5fd1}"
     + ".ms-kart-ay{flex:none;display:block;width:1.5px;height:11px;margin:0 1px;background:#8a97a8}"
+    // 02.01.2027: kod ikonlarının temel boyutu — islem-gorunum.css'in lacivert kart kuralları Ana Sayfa'da (Müşteri İşlemleri
+    // penceresi) uygulanmadığı için ikonlar tüm genişliğe yayılıyordu. Diğer sayfalarda islem-gorunum.css bunu ezer.
+    + ".ms-kart-kik{flex:none;display:inline-block;width:13px;height:13px;margin-right:3px;vertical-align:-2px}"
+    + ".ms-kart-kik svg{display:block;width:100%;height:100%}"
     + ".ms-kart-sat{display:flex;align-items:center;gap:4px}"
     + ".ms-kart-m{flex:1 1 auto;min-width:0}"
     + ".ms-kart-ad{font-size:20.15px;font-weight:900;line-height:1.1;color:#0b2545;margin-top:1px;white-space:normal;overflow-wrap:break-word}"
